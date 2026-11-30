@@ -55,7 +55,7 @@ function Candidates({ order }: { order: Placement }) {
   </section>;
 }
 
-function MyPlacements({ identity, ready, version, onEdit }: { identity: string; ready: boolean; version: number; onEdit: (order: Placement) => void }) {
+function MyPlacements({ identity, ready, portalReady, version, onEdit }: { identity: string; ready: boolean; portalReady: boolean; version: number; onEdit: (order: Placement) => void }) {
   const orders = useResource(getPlacements, identity + "/" + version);
   const [selected, setSelected] = useState("");
   const [busy, setBusy] = useState("");
@@ -70,6 +70,17 @@ function MyPlacements({ identity, ready, version, onEdit }: { identity: string; 
     const timer = window.setTimeout(() => { setPoll(v => v + 1); retryOrders(); }, 4000);
     return () => window.clearTimeout(timer);
   }, [returned, pending, poll, retryOrders]);
+  async function openBilling(order?: Placement) {
+    setBusy("billing"); setError(""); setMessage("");
+    try {
+      const path = order ? "/placements/" + order.id + "/payment-document" : "/billing/portal";
+      const result = await privateRequest<{url: string}>(path, order ? "GET" : "POST");
+      const target = new URL(result.url);
+      const origins = order ? ["https://invoice.stripe.com", "https://pay.stripe.com"] : ["https://billing.stripe.com"];
+      if (!origins.includes(target.origin) || target.username || target.password) throw new Error("Could not verify the billing address.");
+      window.location.assign(target.href);
+    } catch (e) { setError(errorText(e)); } finally { setBusy(""); }
+  }
   async function action(o: Placement, name: "checkout" | "close") {
     if (name === "close" && !window.confirm("End this paid placement now? It will disappear from the board and unused time will be lost.")) return;
     setBusy(o.id); setError(""); setMessage("");
@@ -83,7 +94,9 @@ function MyPlacements({ identity, ready, version, onEdit }: { identity: string; 
     } catch (e) { setError(errorText(e)); } finally { orders.retry(); setBusy(""); }
   }
   return <section className="market-panel" id="my-placements"><div className="panel-title"><h2>My placements</h2>
-    <button className="text-button" onClick={orders.retry}>Refresh</button></div>
+    <div className="record-actions">{portalReady && orders.data?.some(o => o.has_payment_document) &&
+      <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling()}>Billing history</button>}
+      <button className="text-button" onClick={orders.retry}>Refresh</button></div></div>
     {returned === "return" && <p className="muted">Payment status updates here after Stripe confirms the order.</p>}
     {returned === "cancel" && <p className="muted">You left checkout. You can resume from your placement below.</p>}
     {error && <p className="error-text" role="alert">{error}</p>}
@@ -91,12 +104,13 @@ function MyPlacements({ identity, ready, version, onEdit }: { identity: string; 
     {orders.failed ? <p role="alert">Placements could not be loaded.</p> : !orders.data ? <p>Loading placements…</p> : !orders.data.length
       ? <p className="muted">Your drafts, purchases, and applicants will appear here.</p> :
       <ul className="records">{orders.data.map(o => <li key={o.id}>
-        <div className="panel-title"><strong>{o.title}</strong><span className="order-status">{o.status}</span></div>
+        <div className="panel-title"><strong>{o.title}</strong><span className="order-status">{o.status === "test_paid" ? "Test payment" : o.status}</span></div>
         <p>{o.company} · {o.plan} · {money(o.amount)} USD · {o.days} days{o.ends_at ? " · Ends " + date(o.ends_at) : ""}</p>
         {o.checkout_hold && ["draft", "pending"].includes(o.status) && <p>{o.checkout_hold}</p>}
         <div className="record-actions">{o.status === "draft" &&
           <button className="secondary-button" onClick={() => onEdit(o)}>Edit draft</button>}{["draft", "pending"].includes(o.status) &&
           <button className="secondary-button" disabled={!ready || !!o.checkout_hold || !!busy} onClick={() => void action(o, "checkout")}>Open checkout</button>}
+          {o.has_payment_document && <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling(o)}>Invoice or receipt</button>}
           {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>Applicants</button>}
           {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>End placement</button>}</div>
         {selected === o.id && <Candidates order={o} />}
@@ -127,13 +141,14 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
           <span className="tier-name">{p.name}</span><strong>{money(p.amount)}</strong><span className="tier-duration">{p.days} days</span><p>{p.description}</p>
         </button>)}</div>
       {!offers.data.checkout_ready && <p className="merchant-note">Checkout is awaiting merchant setup. Employers can save drafts now.</p>}
+      {offers.data.checkout_mode === "test" && <p className="merchant-note">Stripe test mode is active. Use a test payment method. No money is collected.</p>}
       {user?.role === "employer" && plan ? <>
         <ListingForm key={draft?.id ?? plan.id} plan={plan} draft={draft} onCancel={() => setDraft(undefined)} countries={countries} onSave={() => {
           setVersion(v => v + 1); setDraft(undefined); setMessage("Draft saved to My placements.");
           document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
         }} />
         {message && <p className="feedback" role="status">{message}</p>}
-        <MyPlacements identity={String(user.id)} ready={offers.data.checkout_ready} version={version} onEdit={order => {
+        <MyPlacements identity={String(user.id)} ready={offers.data.checkout_ready} portalReady={offers.data.billing_portal_ready} version={version} onEdit={order => {
           setSelected(order.plan); setDraft(order); setMessage("");
           document.getElementById("placement-editor")?.scrollIntoView({ block: "start" });
         }} />

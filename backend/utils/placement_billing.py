@@ -1,13 +1,14 @@
 """One-time Checkout purchases. Serialize publishing and reversals per payment."""
 import time
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 import stripe
 from flask import abort, current_app
 from sqlalchemy.exc import IntegrityError
 
 from extensions import db
-from models import Job, JobDeadline, Placement, PlacementPayment
+from models import EmployerBillingCustomer, Job, JobDeadline, Placement, PlacementPayment
 from utils.countries import COUNTRIES
 from utils.application_policy import checkout_hold
 
@@ -19,10 +20,22 @@ PLANS = {
 }
 
 
+def stripe_mode():
+    key = current_app.config["STRIPE_SECRET_KEY"] or ""
+    for mode in ("test", "live"):
+        if key.startswith((f"sk_{mode}_", f"rk_{mode}_")):
+            return mode
+    return None
+
+
+def stripe_client():
+    return stripe.StripeClient(current_app.config["STRIPE_SECRET_KEY"], max_network_retries=1)
+
+
 def checkout_ready():
     config = current_app.config
     url = urlsplit(config["PUBLIC_APP_URL"])
-    return bool(config["STRIPE_SECRET_KEY"] and config["STRIPE_WEBHOOK_SECRET"]
+    return bool(stripe_mode() and config["STRIPE_WEBHOOK_SECRET"]
                 and url.scheme == "https" and url.hostname and not url.query and not url.fragment)
 
 
@@ -38,6 +51,68 @@ def remaining_status(order):
     return "expired" if order.status == "active" and order.ends_at <= int(time.time()) else order.status
 
 
+def customer_for_checkout(owner_id, client):
+    # Commit a random per-employer reference before calling Stripe. Concurrent attempts and
+    # retries after a crash use the same idempotency key, even across independent databases.
+    identity = (owner_id, stripe_mode() == "live")
+    customer = db.session.get(EmployerBillingCustomer, identity)
+    if not customer:
+        try:
+            with db.session.begin_nested():
+                customer = EmployerBillingCustomer(owner_id=owner_id, livemode=identity[1], reference=str(uuid4()))
+                db.session.add(customer)
+                db.session.flush()
+        except IntegrityError:
+            customer = db.session.get(EmployerBillingCustomer, identity)
+            if not customer:
+                raise
+    reference, existing = customer.reference, customer.customer_id
+    db.session.commit()
+    if existing:
+        return existing
+    remote = client.v1.customers.create({"metadata": {"jobboard_billing_id": reference}},
+                                        options={"idempotency_key": f"jobboard-customer-{reference}"})
+    db.session.execute(db.update(EmployerBillingCustomer).where(EmployerBillingCustomer.reference == reference,
+        EmployerBillingCustomer.customer_id.is_(None)).values(customer_id=remote.id))
+    db.session.commit()
+    return db.session.get(EmployerBillingCustomer, identity).customer_id
+
+
+def stripe_url(value, hosts):
+    try:
+        url = urlsplit(value or "")
+        if (url.scheme == "https" and url.hostname in hosts and url.port in (None, 443)
+                and url.username is None and url.password is None):
+            return value
+    except (TypeError, ValueError):
+        pass
+    return None
+
+
+def create_session(sessions, client, order, base):
+    attempt = order.attempt
+    meta = {"placement": order.id, "attempt": str(attempt)}
+    line = {"currency": "usd", "unit_amount": order.amount,
+            "product_data": {"name": "CodeDiggs Job Board · " + PLANS[order.plan][0]}}
+    common = {"mode": "payment", "client_reference_id": order.id, "metadata": meta,
+              "success_url": base + "&checkout=return", "cancel_url": base + "&checkout=cancel"}
+    options = {"idempotency_key": f"placement-{order.id}-{attempt}"}
+    item = {**line, "product_data": {**line["product_data"], "description": f"{order.days}-day placement"}}
+    params = {**common, "customer": customer_for_checkout(order.owner_id, client),
+              "line_items": [{"quantity": 1, "price_data": item}],
+              "integration_identifier": "codediggs_jobboard_ksjuzqnf",
+              "adaptive_pricing": {"enabled": False},
+              "payment_intent_data": {"metadata": meta},
+              "invoice_creation": {"enabled": True, "invoice_data": {"metadata": meta}}}
+    try:
+        return sessions.create(params, options=options)
+    except stripe.IdempotencyError:
+        # A previous release could have created an older session and lost its response.
+        # Replay its exact parameters under the original key to recover that purchase.
+        return sessions.create({**common, "payment_method_types": ["card"],
+            "line_items": [{"quantity": 1, "price_data": line}]}, options=options)
+
+
 def checkout_session(order):
     hold = checkout_hold(order)
     if hold:
@@ -46,39 +121,45 @@ def checkout_session(order):
         abort(503, "Checkout is awaiting merchant setup. Your draft is saved.")
     if order.status not in ("draft", "pending"):
         abort(409, "This placement is no longer awaiting payment.")
-    key, attempt = order.id, order.attempt
+    key = order.id
+    if order.status == "pending" and order.session_id:
+        if stripe_mode() == "test" and order.session_id.startswith("cs_live_"):
+            abort(409, "This checkout belongs to the live payment environment.")
+        if stripe_mode() == "live" and order.session_id.startswith("cs_test_"):
+            db.session.execute(db.update(Placement).where(Placement.id == key, Placement.status == "pending",
+                Placement.session_id == order.session_id).values(status="draft", session_id=None, attempt=Placement.attempt + 1))
+            db.session.commit()
+            db.session.refresh(order)
+    attempt = order.attempt
     db.session.execute(db.update(Placement).where(Placement.id == key, Placement.status == "draft",
                        Placement.attempt == attempt).values(status="pending"))
     db.session.commit()
     db.session.refresh(order)
     if order.status != "pending" or order.attempt != attempt:
         abort(409, "This placement has changed. Refresh your placements.")
-    client = stripe.StripeClient(current_app.config["STRIPE_SECRET_KEY"], max_network_retries=1)
+    client = stripe_client()
     sessions = client.v1.checkout.sessions
     base = current_app.config["PUBLIC_APP_URL"].rstrip("/") + "/?view=employer"
     try:
         if order.session_id:
             session = sessions.retrieve(order.session_id).to_dict()
         else:
-            session = sessions.create({
-                "mode": "payment", "payment_method_types": ["card"], "client_reference_id": key,
-                "metadata": {"placement": key, "attempt": str(attempt)},
-                "success_url": base + "&checkout=return", "cancel_url": base + "&checkout=cancel",
-                "line_items": [{"quantity": 1, "price_data": {"currency": "usd", "unit_amount": order.amount,
-                    "product_data": {"name": "CodeDiggs Job Board · " + PLANS[order.plan][0]}}}],
-            }, options={"idempotency_key": f"placement-{key}-{attempt}"}).to_dict()
+            session = create_session(sessions, client, order, base).to_dict()
     except stripe.StripeError:
         abort(503, "Checkout is temporarily unavailable. Retry this placement.")
+    if session.get("livemode") is not (stripe_mode() == "live"):
+        abort(503, "The checkout environment does not match this board.")
     if session.get("status") == "expired":
-        expire(session)
+        reopen_draft(session)
         db.session.commit()
         abort(409, "The previous checkout expired. Open checkout again.")
     if session.get("status") == "complete":
+        if session.get("payment_status") == "unpaid":
+            return {"message": "Stripe is processing your payment. Your placement will update when it settles."}
         fulfill(session)
         db.session.commit()
         return {"message": "Checkout completed. Refresh your placements for its status."}
-    url = urlsplit(session.get("url") or "")
-    if session.get("status") != "open" or url.scheme != "https" or url.hostname != "checkout.stripe.com":
+    if session.get("status") != "open" or not stripe_url(session.get("url"), {"checkout.stripe.com"}):
         abort(503, "A hosted checkout could not be opened.")
     updated = db.session.execute(db.update(Placement).where(Placement.id == key, Placement.attempt == attempt,
                                  Placement.status == "pending").values(session_id=session["id"]))
@@ -92,17 +173,19 @@ def session_order(session):
     meta = session.get("metadata") or {}
     order = db.session.get(Placement, meta.get("placement")) if meta.get("placement") else None
     if (not order or session.get("client_reference_id") != order.id or session.get("mode") != "payment"
+            or session.get("livemode") is not (stripe_mode() == "live")
             or not session.get("id") or str(order.attempt) != meta.get("attempt")
             or (order.session_id and order.session_id != session["id"])):
         return None
     return order
 
 
-def expire(session):
+def reopen_draft(session):
     order = session_order(session)
     if order:
         db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "pending",
-            Placement.attempt == order.attempt).values(status="draft", attempt=Placement.attempt + 1, session_id=None))
+            Placement.attempt == order.attempt, db.or_(Placement.session_id.is_(None), Placement.session_id == session["id"])
+            ).values(status="draft", attempt=Placement.attempt + 1, session_id=None))
 
 
 def lock_payment(intent):
@@ -129,10 +212,15 @@ def fulfill(session):
     payment = lock_payment(intent)
     now = int(time.time())
     ends = now + order.days * 86400
+    status = "active"
+    if payment.reversed:
+        status = "reversed"
+    elif current_app.config["JOBBOARD_ENV"] == "production" and not session["livemode"]:
+        status = "test_paid"
     updated = db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "pending",
-        Placement.attempt == order.attempt).values(status="reversed" if payment.reversed else "active",
+        Placement.attempt == order.attempt).values(status=status,
         session_id=session["id"], payment_intent=intent, starts_at=now, ends_at=now if payment.reversed else ends))
-    if updated.rowcount and not payment.reversed and order.plan != "sponsor":
+    if updated.rowcount and status == "active" and order.plan != "sponsor":
         job = Job(title=order.title, country=COUNTRIES[order.country].name, region=order.region or "",
                   description=order.description, deadline=JobDeadline(expires_at=ends))
         order.job = job

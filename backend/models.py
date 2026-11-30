@@ -131,6 +131,13 @@ class PlacementPayment(db.Model):
     reversed = db.Column(db.Boolean, nullable=False, default=False)
 
 
+class EmployerBillingCustomer(db.Model):
+    owner_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    livemode = db.Column(db.Boolean, primary_key=True)
+    reference = db.Column(db.String(36), unique=True, nullable=False)
+    customer_id = db.Column(db.String(255), unique=True)
+
+
 class ApplicantResume(db.Model):
     version = db.Column(db.String(36), nullable=False)
     owner_id = db.Column(db.ForeignKey("user.id"), primary_key=True)

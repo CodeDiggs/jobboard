@@ -12,6 +12,7 @@ class Config:
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY") or SECRET_KEY
     STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY")
     STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET")
+    STRIPE_BILLING_PORTAL_CONFIGURATION = os.environ.get("STRIPE_BILLING_PORTAL_CONFIGURATION")
     PUBLIC_APP_URL = os.environ.get("PUBLIC_APP_URL") or os.environ.get("RENDER_EXTERNAL_URL", "")
     RESUME_ENCRYPTION_KEY = os.environ.get("RESUME_ENCRYPTION_KEY")
     JOBBOARD_ENV = os.environ.get("JOBBOARD_ENV", "development")

@@ -23,6 +23,7 @@ def create_app(config=None):
     from routes.marketplace import market
     from utils.import_jobs import refresh_jobs
     from utils.coverage import source_coverage
+    from utils.employer_billing import setup_billing_portal
 
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(market, url_prefix="/api")
@@ -34,6 +35,7 @@ def create_app(config=None):
     app.register_blueprint(health_bp)
     app.cli.add_command(refresh_jobs)
     app.cli.add_command(source_coverage)
+    app.cli.add_command(setup_billing_portal)
     with app.app_context():
         db.create_all()
     return app
