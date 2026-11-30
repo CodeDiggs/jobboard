@@ -10,6 +10,8 @@ export function useListingUpdates() {
     let stream: EventSource | undefined;
     let request: AbortController | undefined;
     let connected = false;
+    let retryStreamAt = 0;
+    let retryDelay = 15000;
 
     async function check() {
       if (document.hidden || connected || request) return;
@@ -41,18 +43,29 @@ export function useListingUpdates() {
       events.onmessage = event => {
         if (stream !== events) return;
         connected = true;
+        retryDelay = 15000;
         setStreaming(true);
         setRevision(event.data);
       };
       events.onerror = () => {
         if (stream !== events) return;
         connected = false;
+        if (events.readyState === EventSource.CLOSED) {
+          retryStreamAt = Date.now() + retryDelay;
+          retryDelay = Math.min(retryDelay * 2, 120000);
+        }
         setStreaming(false);
         void check();
       };
     }
     connect();
-    const timer = window.setInterval(check, 15000);
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      // A proxy error or 204 can close EventSource permanently. Keep checking
+      // versions while periodically trying a fresh stream on the recovered host.
+      if (stream && stream.readyState === EventSource.CLOSED && Date.now() >= retryStreamAt) connect();
+      else void check();
+    }, 15000);
     document.addEventListener("visibilitychange", connect);
     window.addEventListener("online", connect);
     window.addEventListener("pageshow", connect);
