@@ -53,12 +53,12 @@ export async function apiRequest<T>(path: string, options?: RequestInit): Promis
 
 export const getCountries = () => apiRequest<string[]>("/api/countries");
 export const getDirectory = (_key: string, signal: AbortSignal) =>
-  apiRequest<Country[]>("/api/countries?view=directory", { signal });
+  apiRequest<Country[]>("/api/countries?view=directory", { signal, cache: "no-store" });
 
 export const getRegions = (country: string) =>
   apiRequest<string[]>("/api/regions?" + new URLSearchParams({ country }));
 export const getRegionGroups = (country: string, signal: AbortSignal) =>
-  apiRequest<RegionGroup[]>("/api/regions?" + new URLSearchParams({ country, grouped: "1" }), { signal });
+  apiRequest<RegionGroup[]>("/api/regions?" + new URLSearchParams({ country, grouped: "1" }), { signal, cache: "no-store" });
 
 type JobSource = "local" | "indeed" | "japanjobs" | "gaijinpot" | "all";
 const jobPaths: Record<JobSource, string> = {
@@ -71,23 +71,23 @@ export function getJobs(params: { source?: JobSource; country?: string; region?:
   if (params.country) query.set("country", params.country);
   if (params.region) query.set("region", params.region);
   const path = jobPaths[params.source ?? "local"];
-  return apiRequest<Job[]>(query.size ? path + "?" + query : path, { signal });
+  return apiRequest<Job[]>(query.size ? path + "?" + query : path, { signal, cache: "no-store" });
 }
 
 type JobPage = { jobs: Job[]; total: number; page: number; pages: number };
 export const getJobPage = (query: string, signal: AbortSignal) =>
-  apiRequest<JobPage>("/api/jobs?" + query, { signal });
+  apiRequest<JobPage>("/api/jobs?" + query, { signal, cache: "no-store" });
 
 export type BelgianPage = JobPage & { edition: string; credit: string; license: string; source_url: string };
 export const getBelgianPage = (query: string, signal: AbortSignal) =>
-  apiRequest<BelgianPage>("/api/collections/leforem?" + query, { signal });
+  apiRequest<BelgianPage>("/api/collections/leforem?" + query, { signal, cache: "no-store" });
 export const belgianDownload = apiBase + "/api/collections/leforem/download";
 
 export async function getJobById(id: number | string, signal?: AbortSignal): Promise<Job | null> {
   try {
     const path = typeof id === "string" && /^forem-\d+$/.test(id)
       ? "/api/collections/leforem/" + id.slice(6) : "/api/jobs/" + encodeURIComponent(id);
-    return await apiRequest<Job>(path, { signal });
+    return await apiRequest<Job>(path, { signal, cache: "no-store" });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;

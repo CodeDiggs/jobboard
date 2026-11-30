@@ -1,16 +1,17 @@
 import json
+import sqlite3
 import time
 import unittest
 from datetime import datetime, timedelta
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from app import create_app
 from extensions import db
 from models import StreamCursor
-from utils.forem import LINK, ZONE, store_collection
+from utils.forem import LINK, ZONE, refresh_forem, store_collection
 from utils.import_jobs import publish_snapshot
 from utils.listing_version import mark_listings_changed
 from utils.platsbanken_stream import refresh_changes
@@ -89,6 +90,34 @@ class LiveListingTests(unittest.TestCase):
             yield self.event("100", "Old delta", 100)
         self.delta(replaced(), self.now + 20)
         self.assertEqual(self.client.get("/api/jobs?country=SE&page=1").json["jobs"][0]["title"], "Full reconciliation")
+
+    def test_belgian_export_changes_during_same_publisher_edition(self):
+        day = datetime.now(ZONE).date()
+        item = {"numerooffreforem": "12", "titreoffre": "Before", "nomemployeur": "Employer",
+                "datedebutdiffusion": day.isoformat(), "datefindiffusion": (day + timedelta(days=1)).isoformat(),
+                "lieuxtravailregionnuts": ["BE"], "url": LINK + "12"}
+        published = "2026-11-30T12:00:00+00:00"
+        # Existing deployments have a publication table with only an edition.
+        with sqlite3.connect(self.sidecar) as old:
+            old.execute("CREATE TABLE publication (edition TEXT NOT NULL)")
+            old.execute("INSERT INTO publication VALUES (?)", (published,))
+        def response(url, **kwargs):
+            result = MagicMock()
+            with_result = result.__enter__.return_value
+            if url.endswith("/exports/json"):
+                with_result.iter_content.return_value = [json.dumps([item]).encode()]
+            else:
+                with_result.json.return_value = {"metas": {"default": {
+                    "license": "CC BY-SA 4.0", "publisher": "Le Forem", "data_processed": published}}}
+            return result
+        with self.app.app_context(), patch("utils.forem.fetch_response", side_effect=response):
+            refresh_forem()
+            first = self.sidecar.stat().st_mtime_ns
+            refresh_forem()
+            self.assertEqual(first, self.sidecar.stat().st_mtime_ns)
+            item["titreoffre"] = "After"
+            refresh_forem()
+        self.assertEqual(self.client.get("/api/collections/leforem/12").json["title"], "After")
 
     def test_separate_belgian_pages_reuse_credit_dates_and_atomicity(self):
         day = datetime.now(ZONE).date()

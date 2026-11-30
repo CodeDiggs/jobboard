@@ -183,7 +183,7 @@ def close_order(user, order_id):
         abort(409, "Only an active placement can be closed.")
     # Acquire the same placement write lock used by fulfillment before closing.
     changed = db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "active")
-                                 .values(status="closed"))
+                                 .values(status=Placement.status))
     if not changed.rowcount:
         abort(409, "This placement has changed.")
     billing.end_placement(order, "closed")
