@@ -17,7 +17,7 @@ Open `/?view=employer` for pricing and placements, or `/?view=account` to manage
 
 ## Render hosting
 
-The root `render.yaml` deploys the public directory to one free Render web service. The build packages current listings from approved sources. Visitors browse by country or region and apply through the publisher. Accounts, résumé storage and paid placements require a durable database. [Hosting and Stripe setup](docs/marketplace.md#render-deployment)
+The root `render.yaml` configures one always-on Render web service for `ijoboard.com`. Its 5 GB disk holds the job catalog, accounts, encrypted résumés and employer drafts. The service refreshes approved job feeds. Imported listings link to the original publisher. [Hosting and Stripe setup](docs/marketplace.md#render-deployment)
 
 ## Listing refresh
 
