@@ -2,10 +2,15 @@ import { useEffect, useState, type ReactNode } from "react";
 import { apiRequest, ApiError } from "../api";
 import { AuthContext, type Session, type User } from "./auth";
 
-const storageKey = "codediggs.jobboard.token";
+import { tokenKey as storageKey, expiredEvent } from "../market";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  useEffect(() => {
+    const clear = () => setUser(null);
+    window.addEventListener(expiredEvent, clear);
+    return () => window.removeEventListener(expiredEvent, clear);
+  }, []);
   useEffect(() => {
     const token = sessionStorage.getItem(storageKey);
     if (!token) return;
@@ -27,8 +32,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(session.user);
   }
   function logout() {
+    const token = sessionStorage.getItem(storageKey);
     sessionStorage.removeItem(storageKey);
     setUser(null);
+    if (token) void apiRequest("/api/logout", {
+      method: "POST", headers: { Authorization: "Bearer " + token }, keepalive: true,
+    }).catch(() => { /* The browser session has already ended. */ });
   }
   return <AuthContext.Provider value={{ user, signIn, logout }}>{children}</AuthContext.Provider>;
 }

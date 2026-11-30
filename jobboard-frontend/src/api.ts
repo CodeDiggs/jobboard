@@ -10,6 +10,8 @@ export interface Job {
   description?: string | null;
   company?: string | null;
   source?: string | null;
+  placement_plan?: string;
+  application_method?: "direct";
   source_date?: string;
   source_name?: string;
   source_url?: string;
@@ -34,13 +36,17 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiRequest<T>(path: string, options?: RequestInit): Promise<T> {
+export async function apiResponse(path: string, options?: RequestInit): Promise<Response> {
   const response = await fetch(apiBase + path, options);
   if (!response.ok) {
     const error = await response.json().catch(() => null);
-    throw new ApiError(error?.message ?? "The service could not complete this request.", response.status);
+    throw new ApiError(error?.message ?? error?.msg ?? "The service could not complete this request.", response.status);
   }
-  return response.json() as Promise<T>;
+  return response;
+}
+
+export async function apiRequest<T>(path: string, options?: RequestInit): Promise<T> {
+  return (await apiResponse(path, options)).json() as Promise<T>;
 }
 
 export const getCountries = () => apiRequest<string[]>("/api/countries");

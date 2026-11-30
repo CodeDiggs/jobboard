@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export type User = { email: string; role: "seeker" | "employer" | "admin" };
+export type User = { id: number; email: string; role: "seeker" | "employer" | "admin" };
 export type Session = { access_token: string; user: User };
 export const AuthContext = createContext<{
   user: User | null;

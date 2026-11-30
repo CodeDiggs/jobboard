@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { getJobPage, getDirectory, getRegionGroups, type Region } from "./api";
+import { useAuth } from "./context/auth";
+import AuthDialog, { type AuthMode } from "./components/AuthDialog";
+import AccountAccess from "./components/AccountAccess";
+import ApplicantAccount from "./components/ApplicantAccount";
+import EmployerDesk from "./components/EmployerDesk";
+import BannerSlot from "./components/BannerSlot";
 import JobList from "./components/JobList";
 import CountryDirectory from "./components/CountryDirectory";
 import LeftNav from "./components/LeftNav";
@@ -13,6 +19,8 @@ function Retry({ message, onRetry }: { message: string; onRetry: () => void }) {
 }
 
 export default function App() {
+  const { user } = useAuth();
+  const [auth, setAuth] = useState<AuthMode | null>(null);
   const main = useRef<HTMLElement>(null);
   const [route, setRoute] = useState(readBrowseLocation);
   const [search, setSearch] = useState("");
@@ -37,11 +45,17 @@ export default function App() {
     window.addEventListener("popstate", readHistory);
     return () => window.removeEventListener("popstate", readHistory);
   }, []);
-  useEffect(() => { main.current?.scrollTo(0, 0); }, [route.country, route.region, route.page]);
+  useEffect(() => { main.current?.scrollTo(0, 0); }, [route.country, route.region, route.page, route.view]);
 
   function navigate(code: string | null, regionCode: string | null = null, page = 1) {
     const href = browseHref(code, regionCode, page);
     if (href !== window.location.pathname + window.location.search) window.history.pushState(null, "", href);
+    setRoute(readBrowseLocation());
+    setMenuOpen(false);
+  }
+  function desk(view: "employer" | "account") {
+    const href = window.location.pathname + "?view=" + view;
+    if (window.location.pathname + window.location.search !== href) window.history.pushState(null, "", href);
     setRoute(readBrowseLocation());
     setMenuOpen(false);
   }
@@ -53,7 +67,7 @@ export default function App() {
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
   return <div className="workspace-shell">
     <a className="skip-link" href="#main">Skip to jobs</a>
-    <TopNav onHome={() => navigate(null)} />
+    <TopNav onHome={() => navigate(null)} onEmployers={() => desk("employer")} onAccount={() => desk("account")} />
     <aside className="workspace-sidebar">{menu}</aside>
     {menuOpen && <Modal label="Browse locations" onClose={() => setMenuOpen(false)}>
       <div className="mobile-close"><button className="close-button" aria-label="Close locations" onClick={() => setMenuOpen(false)}>×</button></div>{menu}
@@ -62,17 +76,26 @@ export default function App() {
       <div className="workspace-view">
         <div className="browse-controls">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            {country ? <><button onClick={() => navigate(null)}>Countries</button><span aria-hidden="true">/</span>
+            {route.view === "account" || route.view === "employer" ? <><button onClick={() => navigate(null)}>Countries</button>
+              <span aria-hidden="true">/</span><span>{route.view === "employer" ? "For employers" : "My account"}</span></> : country ? <><button onClick={() => navigate(null)}>Countries</button><span aria-hidden="true">/</span>
               {region ? <><button onClick={() => chooseRegion(null)}>{label}</button><span aria-hidden="true">/</span><span>{region.name}</span></> : <span>{label}</span>}
             </> : <span>Countries</span>}
           </nav>
           <button className="secondary-button mobile-locations" onClick={() => setMenuOpen(true)}>Locations <span aria-hidden="true">☰</span></button>
         </div>
-        {!route.country ? <>
+        {route.view === "employer" || (route.view === "account" && user?.role === "employer")
+          ? <><EmployerDesk key={user?.id ?? "guest"} countries={directory.data ?? []} />
+              {user?.role === "employer" && <AccountAccess key={user.id} />}</>
+          : route.view === "account" ? (user?.role === "seeker"
+            ? <div key={user.id}><ApplicantAccount identity={String(user.id)} email={user.email} /><AccountAccess /></div>
+            : <section className="market-panel"><h1>My account</h1>{user ? <p>{user.email}</p> :
+              <><p>Log in to manage your account.</p><button className="primary-button" onClick={() => setAuth("login")}>Log in</button></>}</section>)
+          : !route.country ? <>
           <section className="directory-hero">
             <div><h1>International Job Board</h1><p>Find job openings by country, territory, or region.</p></div>
             <div className="globe" aria-hidden="true"><i /><b /></div>
           </section>
+          <BannerSlot />
           <section aria-labelledby="countries-heading">
             <h2 id="countries-heading" className="section-heading">Browse by country</h2>
             {directory.failed ? <Retry message="The country directory could not be loaded." onRetry={directory.retry} /> :
@@ -87,6 +110,7 @@ export default function App() {
           <header className="page-heading"><h1>Jobs in {region?.name ?? label}</h1>
             {listings.data && <p aria-live="polite">{total.toLocaleString()} {total === 1 ? "listing" : "listings"}</p>}
           </header>
+          <BannerSlot country={country.code} />
           {listings.failed ? <Retry message="Job listings could not be loaded." onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">Loading listings…</p> :
             jobs.length ? <JobList key={query.toString()} jobs={jobs} /> :
@@ -109,6 +133,7 @@ export default function App() {
         </>}
       </div>
     </main>
+    {auth && <AuthDialog mode={auth} onClose={() => setAuth(null)} />}
     <footer className="workspace-footer"><span>© {new Date().getFullYear()} CodeDiggs</span>
       <nav aria-label="CodeDiggs links"><a href="https://codediggs.com/">Made by CodeDiggs</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:codediggs@gmail.com">Support</a></nav>
     </footer>

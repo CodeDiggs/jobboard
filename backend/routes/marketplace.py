@@ -1,0 +1,300 @@
+import time
+from functools import wraps
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+import stripe
+from flask import Blueprint, abort, current_app, jsonify, request
+from flask_jwt_extended import get_jwt_identity, jwt_required
+from sqlalchemy.exc import IntegrityError
+from werkzeug.exceptions import HTTPException
+
+from extensions import db
+from models import ApplicantResume, JobApplication, Placement, User
+from utils import placement_billing as billing
+from utils import resumes
+from utils.countries import find_country
+
+market = Blueprint("market", __name__)
+
+
+@market.after_request
+def no_cache(response):
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@market.errorhandler(HTTPException)
+def api_error(error):
+    return jsonify(message=error.description), error.code
+
+
+def account(role):
+    def decorate(view):
+        @wraps(view)
+        @jwt_required()
+        def protected(**kwargs):
+            user = db.session.get(User, int(get_jwt_identity()))
+            if not user:
+                abort(401, "Log in again.")
+            if user.role != role:
+                abort(403, "This feature requires a job seeker account." if role == "seeker"
+                      else "This feature requires an employer or advertiser account.")
+            return view(user, **kwargs)
+        return protected
+    return decorate
+
+
+def payload():
+    value = request.get_json(silent=True)
+    if not isinstance(value, dict):
+        abort(400, "Send the completed form.")
+    return value
+
+
+def field(data, key, maximum, required=True):
+    value = data.get(key, "")
+    if not isinstance(value, str) or len(value.strip()) > maximum or (required and not value.strip()):
+        abort(400, f"Enter a valid {key.replace('_', ' ')} of up to {maximum} characters.")
+    return value.strip()
+
+
+def owner_order(user, order_id):
+    order = db.session.scalar(db.select(Placement).where(Placement.id == order_id, Placement.owner_id == user.id))
+    if not order:
+        abort(404, "Placement unavailable.")
+    return order
+
+
+@market.get("/plans")
+def plans():
+    return {"plans": [billing.public_plan(k) for k in billing.PLANS], "checkout_ready": billing.checkout_ready()}
+
+
+@market.get("/banners")
+def banners():
+    country = find_country(request.args.get("country"))
+    now = int(time.time())
+    q = db.select(Placement).where(Placement.status == "active", Placement.starts_at <= now, Placement.ends_at > now,
+                                   Placement.plan.in_(("spotlight", "sponsor")))
+    if request.args.get("country"):
+        q = q.where(db.or_(Placement.country.is_(None), Placement.country == (country.code if country else "")))
+    rows = db.session.scalars(q.order_by(Placement.id))
+    return jsonify([dict(id=o.id, title=o.title, company=o.company, text=o.description if o.plan == "sponsor" else o.region,
+                         job_id=o.job_id, url=o.url, ends_at=o.ends_at) for o in rows])
+
+
+def placement_fields(data, key):
+    banner = key == "sponsor"
+    target = field(data, "country", 120, required=not banner)
+    country = find_country(target)
+    if target and not country:
+        abort(400, "Choose a country from the directory.")
+    url = field(data, "url", 2048) if banner else None
+    if url:
+        try:
+            parsed = urlsplit(url)
+            port = parsed.port
+            valid = (parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password
+                     and (port is None or port > 0))
+        except ValueError:
+            valid = False
+        if not valid or any(c.isspace() or ord(c) < 32 or c == "\\" for c in url):
+            abort(400, "Enter an HTTPS website address.")
+    return dict(title=field(data, "title", 120), company=field(data, "company", 120),
+        description=field(data, "description", 180 if banner else 12000),
+        country=country.code if country else None, url=url, region=field(data, "region", 120, required=not banner),
+        salary_text=field(data, "salary_text", 120, False))
+
+
+@market.post("/placements")
+@account("employer")
+def create_order(user):
+    data = payload()
+    key = field(data, "plan", 16)
+    if key not in billing.PLANS:
+        abort(400, "Choose a placement plan.")
+    plan = billing.public_plan(key)
+    order = Placement(id=str(uuid4()), owner_id=user.id, plan=key, amount=plan["amount"], days=plan["days"],
+                      created_at=int(time.time()), **placement_fields(data, key))
+    db.session.add(order)
+    db.session.commit()
+    return order_data(order), 201
+
+
+@market.put("/placements/<order_id>")
+@account("employer")
+def edit_draft(user, order_id):
+    order = owner_order(user, order_id)
+    fields = placement_fields(payload(), order.plan)
+    updated = db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "draft")
+                                 .values(**fields))
+    if not updated.rowcount:
+        abort(409, "Only a draft can be edited. Refresh your placements.")
+    db.session.commit()
+    return order_data(order)
+
+
+def order_data(order):
+    return dict(id=order.id, title=order.title, company=order.company, plan=order.plan, amount=order.amount,
+                days=order.days, country=order.country, status=billing.remaining_status(order), job_id=order.job_id,
+                starts_at=order.starts_at, ends_at=order.ends_at, description=order.description, region=order.region,
+                salary_text=order.salary_text, url=order.url)
+
+
+@market.get("/placements")
+@account("employer")
+def my_orders(user):
+    rows = db.session.scalars(db.select(Placement).where(Placement.owner_id == user.id)
+                              .order_by(Placement.created_at.desc(), Placement.id))
+    return jsonify([order_data(o) for o in rows])
+
+
+@market.post("/placements/<order_id>/checkout")
+@account("employer")
+def checkout(user, order_id):
+    return billing.checkout_session(owner_order(user, order_id))
+
+
+@market.post("/placements/<order_id>/close")
+@account("employer")
+def close_order(user, order_id):
+    order = owner_order(user, order_id)
+    if billing.remaining_status(order) != "active":
+        abort(409, "Only an active placement can be closed.")
+    # Acquire the same placement write lock used by fulfillment before closing.
+    changed = db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "active")
+                                 .values(status="closed"))
+    if not changed.rowcount:
+        abort(409, "This placement has changed.")
+    billing.end_placement(order, "closed")
+    db.session.commit()
+    return order_data(order)
+
+
+@market.post("/billing/webhook")
+def webhook():
+    secret = current_app.config["STRIPE_WEBHOOK_SECRET"]
+    if not secret:
+        abort(503, "Billing is awaiting configuration.")
+    request.max_content_length = 1024 * 1024
+    try:
+        event = stripe.Webhook.construct_event(request.get_data(), request.headers.get("Stripe-Signature", ""), secret).to_dict()
+    except (ValueError, stripe.SignatureVerificationError):
+        abort(400, "Invalid payment notification.")
+    kind = event["type"]
+    obj = event["data"]["object"]
+    if kind in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
+        billing.fulfill(obj)
+    elif kind == "checkout.session.expired":
+        billing.expire(obj)
+    elif (kind == "charge.refunded" and obj.get("refunded") is True) or kind == "charge.dispute.created":
+        billing.reverse(obj.get("payment_intent"))
+    db.session.commit()
+    return {"received": True}
+
+
+def resume_info(record):
+    return dict(filename=record.filename, updated_at=record.updated_at, version=record.version) if record else None
+
+
+@market.route("/me/resume", methods=["GET", "PUT", "DELETE"])
+@account("seeker")
+def my_resume(user):
+    record = db.session.get(ApplicantResume, user.id)
+    if request.method == "PUT":
+        request.max_content_length = resumes.MAX_BYTES + 64 * 1024
+        filename, contents = resumes.read_upload(request.files.get("resume"))
+        if not record:
+            record = ApplicantResume(owner_id=user.id)
+            db.session.add(record)
+        record.filename, record.document, record.updated_at = filename, contents, int(time.time())
+        record.version = str(uuid4())
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            abort(409, "Your résumé changed. Reload and retry.")
+    elif request.method == "DELETE" and record:
+        db.session.delete(record)
+        db.session.commit()
+        record = None
+    return {"resume": resume_info(record)}
+
+
+@market.get("/me/resume/download")
+@account("seeker")
+def my_resume_file(user):
+    record = db.session.get(ApplicantResume, user.id)
+    if not record:
+        abort(404, "Upload a résumé first.")
+    return resumes.download(record)
+
+
+@market.post("/jobs/<int:job_id>/applications")
+@account("seeker")
+def apply_job(user, job_id):
+    data = payload()
+    if data.get("consent") is not True:
+        abort(400, "Confirm that this employer may receive your email and résumé.")
+    name = field(data, "name", 120)
+    now = int(time.time())
+    # Serialize with closures and reversals while taking the résumé snapshot.
+    eligible = (Placement.job_id == job_id, Placement.status == "active", Placement.ends_at > now)
+    if not db.session.execute(db.update(Placement).where(*eligible).values(status=Placement.status)).rowcount:
+        abort(404, "This job is no longer accepting direct applications.")
+    order = db.session.scalar(db.select(Placement).where(*eligible))
+    resume = db.session.get(ApplicantResume, user.id)
+    if not resume:
+        abort(409, "Upload a résumé before applying.")
+    if data.get("resume_version") != resume.version:
+        abort(409, "Your profile résumé changed. Reopen the application to review the current file.")
+    submission = JobApplication(id=str(uuid4()), placement_id=order.id, applicant_id=user.id,
+        name=name, email=user.email, filename=resume.filename, document=resume.document, created_at=now)
+    db.session.add(submission)
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        abort(409, "You already applied to this listing.")
+    return {"id": submission.id}, 201
+
+
+@market.get("/me/applications")
+@account("seeker")
+def my_applications(user):
+    rows = db.session.scalars(db.select(JobApplication).where(JobApplication.applicant_id == user.id)
+        .options(db.joinedload(JobApplication.placement)).order_by(JobApplication.created_at.desc()))
+    return jsonify([dict(id=a.id, job_id=a.placement.job_id, title=a.placement.title, company=a.placement.company,
+                         filename=a.filename, created_at=a.created_at) for a in rows])
+
+
+@market.delete("/me/applications/<application_id>")
+@account("seeker")
+def withdraw(user, application_id):
+    deleted = db.session.execute(db.delete(JobApplication).where(JobApplication.id == application_id,
+                                                                  JobApplication.applicant_id == user.id))
+    if not deleted.rowcount:
+        abort(404, "Application unavailable.")
+    db.session.commit()
+    return {"message": "Application withdrawn."}
+
+
+@market.get("/placements/<order_id>/applications")
+@account("employer")
+def applications(user, order_id):
+    order = owner_order(user, order_id)
+    rows = db.session.scalars(db.select(JobApplication).where(JobApplication.placement_id == order.id)
+                              .order_by(JobApplication.created_at.desc()))
+    return jsonify([dict(id=a.id, name=a.name, email=a.email, filename=a.filename, created_at=a.created_at) for a in rows])
+
+
+@market.get("/placements/<order_id>/applications/<application_id>/resume")
+@account("employer")
+def submitted_resume(user, order_id, application_id):
+    order = owner_order(user, order_id)
+    record = db.session.scalar(db.select(JobApplication).where(JobApplication.id == application_id,
+                                                               JobApplication.placement_id == order.id))
+    if not record:
+        abort(404, "Application unavailable.")
+    return resumes.download(record)

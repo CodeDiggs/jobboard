@@ -28,7 +28,7 @@ The report identifies configured domestic sources, overseas workplace listings, 
 
 ### Japan launch review
 
-Japan’s Ministry of Health, Labour and Welfare describes a separate advance notification for certain recruitment-information services that collect and use information about job seekers. Its examples include member registration and email addresses. CodeDiggs currently asks seekers to log in before following an application link. Before a public Japan rollout, confirm whether the rule applies to this U.S.-operated service and its account flow. The National Personnel Authority licence covers reuse of its vacancy notices. [Ministry guidance](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/boshuujouhouteikyou.html) · [Ministry examples](https://www.mhlw.go.jp/content/001250176.pdf)
+Japan’s Ministry of Health, Labour and Welfare describes a separate advance notification for certain recruitment-information services that collect and use information about job seekers. Its examples include member registration and email addresses. CodeDiggs asks seekers to log in before following an application link. Its direct employer listings also let applicants store résumés and share a copy with a hiring company. Before a public Japan rollout, confirm whether the rule applies to this U.S.-operated service and its account flow. The National Personnel Authority licence covers reuse of its vacancy notices. [Ministry guidance](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/boshuujouhouteikyou.html) · [Ministry examples](https://www.mhlw.go.jp/content/001250176.pdf)
 
 ## Boards awaiting agreements
 

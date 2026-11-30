@@ -5,11 +5,15 @@ Browse all 249 ISO countries and territories plus Kosovo, search by country name
 ## Local development
 
 1. From the repository root, install the backend dependencies in a Python 3.12 virtual environment with `python -m pip install -r requirements.txt`.
-2. On a fresh checkout, set `DATABASE_URL=sqlite:///listings.db` in the environment for both the web server and the refresh command. This stores live data in the ignored `backend/instance/listings.db`. Existing installations can keep their current database and accounts. The historical default is `backend/instance/jobboard.db`.
-3. From `backend/`, run `python app.py`. The first startup adds the tables for imported jobs.
+2. Use the same `DATABASE_URL` for the server and the refresh command. An explicit database URL keeps its existing jobs and accounts. With no override, the first startup copies the historical SQLite database into `backend/instance/jobboard-private.db` for private writes. Keep active databases outside version control.
+3. From `backend/`, run `python app.py`. The first startup adds the tables for listings, accounts, and paid placements.
 4. From `jobboard-frontend/`, run `npm ci` and `npm run dev`. Vite forwards `/api` and `/health` to Flask on port 5000.
 
 For a production build, run `npm run build` in the frontend directory. Serve the API on the same origin or set `VITE_API_URL` to the Flask origin at build time and include the frontend origin in Flask’s comma-separated `CORS_ORIGINS`. Set a stable `JWT_SECRET_KEY` for sessions across server restarts and workers. To use another SQLite file, set `DATABASE_URL`.
+
+## Employer listings, advertising, and applicants
+
+Open `/?view=employer` for pricing and placements, or `/?view=account` to manage an account. Active paid banners take priority in their market. The CodeDiggs sites rotate in available space. Applicants can share a private PDF when applying to a directly posted job. [Payments, advertising, and applicant accounts](docs/marketplace.md)
 
 ## Listing refresh
 

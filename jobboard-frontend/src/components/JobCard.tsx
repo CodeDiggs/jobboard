@@ -3,7 +3,8 @@ import { jobPay, jobLocation } from "../data/jobs";
 
 export default function JobCard({ job, onOpen }: { job: Job; onOpen?: (job: Job) => void }) {
   const pay = jobPay(job);
-  return <article className="job-card">
+  return <article className={"job-card" + (job.placement_plan && job.placement_plan !== "standard" ? " featured-card" : "")}>
+    {job.placement_plan && <p className="featured-label">{job.placement_plan === "standard" ? "Employer listing" : "Sponsored · Featured job"}</p>}
     {job.company && <p className="company">{job.company}</p>}
     <h3><button className="job-title" onClick={() => onOpen?.(job)}>{job.title}</button></h3>
     <p className="location">{jobLocation(job)}</p>

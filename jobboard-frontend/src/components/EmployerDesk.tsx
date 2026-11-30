@@ -1,0 +1,146 @@
+import { useEffect, useState, type FormEvent } from "react";
+import type { Country } from "../api";
+import { useAuth } from "../context/auth";
+import { countryName } from "../data/locations";
+import { useResource } from "../hooks/useResource";
+import { date, downloadPdf, errorText, getCandidates, getOffers, getPlacements, money, privateRequest, type Plan, type Placement } from "../market";
+import AuthDialog, { type AuthMode } from "./AuthDialog";
+
+function ListingForm({ plan, countries, draft, onCancel, onSave }: {
+  plan: Plan; countries: Country[]; draft?: Placement; onCancel: () => void; onSave: () => void;
+}) {
+  const banner = plan.id === "sponsor";
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setBusy(true); setError("");
+    try {
+      await privateRequest(draft ? "/placements/" + draft.id : "/placements", draft ? "PUT" : "POST", { ...data, plan: plan.id });
+      form.reset(); onSave();
+    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+  }
+  return <section className="market-panel" id="placement-editor"><h2>{draft ? "Edit draft" : banner ? "Create a banner" : "Create a job listing"}</h2>
+    <form className="auth-form employer-form" onSubmit={submit}>
+      <label>{banner ? "Banner headline" : "Job title"}<input name="title" defaultValue={draft?.title} required maxLength={120} /></label>
+      <label>{banner ? "Advertiser" : "Company"}<input name="company" defaultValue={draft?.company} autoComplete="organization" required maxLength={120} /></label>
+      <label>{banner ? "Audience" : "Country or territory"}<select name="country" required={!banner} defaultValue={draft?.country ?? ""}>
+        <option value="">{banner ? "Worldwide" : "Choose location"}</option>
+        {countries.map(c => <option key={c.code} value={c.code}>{countryName(c.name, c.code)}</option>)}</select></label>
+      {banner ? <label>Destination URL<input name="url" defaultValue={draft?.url ?? ""} type="url" placeholder="https://" required maxLength={2048} /></label>
+        : <><label>Region or city<input name="region" defaultValue={draft?.region} required maxLength={120} /></label>
+          <label>Pay range (optional)<input name="salary_text" defaultValue={draft?.salary_text} placeholder="e.g. USD 65,000–80,000 per year" maxLength={120} /></label></>}
+      <label className="full-span">{banner ? "Banner message" : "Job description"}<textarea rows={banner ? 2 : 5} name="description" defaultValue={draft?.description} required maxLength={banner ? 180 : 12000} /></label>
+      <div className="form-footer full-span"><span>{plan.name} · {money(draft?.amount ?? plan.amount)} USD · {draft?.days ?? plan.days} days</span>
+        {draft && <button type="button" className="text-button" onClick={onCancel}>Cancel edit</button>}
+        <button className="primary-button" disabled={busy}>{busy ? "Saving…" : draft ? "Save changes" : "Save draft"}</button></div>
+      {error && <p className="error-text full-span" role="alert">{error}</p>}
+    </form></section>;
+}
+
+function Candidates({ order }: { order: Placement }) {
+  const records = useResource(getCandidates, order.id);
+  const [error, setError] = useState("");
+  return <section className="candidates"><h3>Applicants for {order.title}</h3>
+    {records.failed ? <button className="text-button" onClick={records.retry}>Retry</button> : !records.data ? <p>Loading applicants…</p>
+      : !records.data.length ? <p className="muted">No applications yet.</p> : <ul>{records.data.map(a => <li key={a.id}>
+        <strong>{a.name}</strong> · <a href={"mailto:" + a.email}>{a.email}</a> · {date(a.created_at)}
+        <button className="detail-link" onClick={() => {
+          setError(""); void downloadPdf("/placements/" + order.id + "/applications/" + a.id + "/resume", a.filename).catch(e => setError(errorText(e)));
+        }}>Download {a.filename}</button>
+      </li>)}</ul>}
+    {error && <p className="error-text" role="alert">{error}</p>}
+  </section>;
+}
+
+function MyPlacements({ identity, ready, version, onEdit }: { identity: string; ready: boolean; version: number; onEdit: (order: Placement) => void }) {
+  const orders = useResource(getPlacements, identity + "/" + version);
+  const [selected, setSelected] = useState("");
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [poll, setPoll] = useState(0);
+  const returned = new URLSearchParams(window.location.search).get("checkout");
+  const pending = orders.data?.some(o => o.status === "pending");
+  const retryOrders = orders.retry;
+  useEffect(() => {
+    if (returned !== "return" || !pending || poll >= 6) return;
+    const timer = window.setTimeout(() => { setPoll(v => v + 1); retryOrders(); }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [returned, pending, poll, retryOrders]);
+  async function action(o: Placement, name: "checkout" | "close") {
+    if (name === "close" && !window.confirm("End this paid placement now? It will disappear from the board and unused time will be lost.")) return;
+    setBusy(o.id); setError(""); setMessage("");
+    try {
+      const result = await privateRequest<{ url?: string; message?: string }>("/placements/" + o.id + "/" + name, "POST");
+      if (result.url) {
+        const target = new URL(result.url);
+        if (target.origin !== "https://checkout.stripe.com") throw new Error("Could not verify the checkout address.");
+        window.location.assign(target.href);
+      } else { setMessage(result.message ?? "Placement closed."); }
+    } catch (e) { setError(errorText(e)); } finally { orders.retry(); setBusy(""); }
+  }
+  return <section className="market-panel" id="my-placements"><div className="panel-title"><h2>My placements</h2>
+    <button className="text-button" onClick={orders.retry}>Refresh</button></div>
+    {returned === "return" && <p className="muted">Payment status updates here after Stripe confirms the order.</p>}
+    {returned === "cancel" && <p className="muted">You left checkout. You can resume from your placement below.</p>}
+    {error && <p className="error-text" role="alert">{error}</p>}
+    {message && <p className="feedback" role="status">{message}</p>}
+    {orders.failed ? <p role="alert">Placements could not be loaded.</p> : !orders.data ? <p>Loading placements…</p> : !orders.data.length
+      ? <p className="muted">Your drafts, purchases, and applicants will appear here.</p> :
+      <ul className="records">{orders.data.map(o => <li key={o.id}>
+        <div className="panel-title"><strong>{o.title}</strong><span className="order-status">{o.status}</span></div>
+        <p>{o.company} · {o.plan} · {money(o.amount)} USD · {o.days} days{o.ends_at ? " · Ends " + date(o.ends_at) : ""}</p>
+        <div className="record-actions">{o.status === "draft" &&
+          <button className="secondary-button" onClick={() => onEdit(o)}>Edit draft</button>}{["draft", "pending"].includes(o.status) &&
+          <button className="secondary-button" disabled={!ready || !!busy} onClick={() => void action(o, "checkout")}>Open checkout</button>}
+          {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>Applicants</button>}
+          {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>End placement</button>}</div>
+        {selected === o.id && <Candidates order={o} />}
+      </li>)}</ul>}
+  </section>;
+}
+
+export default function EmployerDesk({ countries }: { countries: Country[] }) {
+  const { user } = useAuth();
+  const offers = useResource(getOffers, "all");
+  const [selected, setSelected] = useState(() => new URLSearchParams(window.location.search).get("plan") ?? "standard");
+  const [auth, setAuth] = useState<AuthMode | null>(null);
+  const [draft, setDraft] = useState<Placement>();
+  const [version, setVersion] = useState(0);
+  const [message, setMessage] = useState("");
+  const plan = offers.data?.plans.find(p => p.id === selected) ?? offers.data?.plans[0];
+  function choosePlan(id: string) {
+    const location = new URL(window.location.href);
+    location.searchParams.set("plan", id);
+    window.history.replaceState(null, "", location.pathname + location.search);
+    setSelected(id); setDraft(undefined); setMessage("");
+  }
+  return <div className="employer-desk">
+    <header className="page-heading"><h1>For employers &amp; advertisers</h1><p>Post a job, feature an opening, or sponsor the board. Each placement is a one-time purchase in USD.</p></header>
+    {offers.failed ? <button className="secondary-button" onClick={offers.retry}>Retry pricing</button> : !offers.data ? <p>Loading plans…</p> : <>
+      <div className="tier-grid" role="group" aria-label="Choose a placement">{offers.data.plans.map(p =>
+        <button key={p.id} className="tier" aria-pressed={p.id === plan?.id} onClick={() => choosePlan(p.id)}>
+          <span className="tier-name">{p.name}</span><strong>{money(p.amount)}</strong><span className="tier-duration">{p.days} days</span><p>{p.description}</p>
+        </button>)}</div>
+      {!offers.data.checkout_ready && <p className="merchant-note">Checkout is awaiting merchant setup. Employers can save drafts now.</p>}
+      {user?.role === "employer" && plan ? <>
+        <ListingForm key={draft?.id ?? plan.id} plan={plan} draft={draft} onCancel={() => setDraft(undefined)} countries={countries} onSave={() => {
+          setVersion(v => v + 1); setDraft(undefined); setMessage("Draft saved to My placements.");
+          document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
+        }} />
+        {message && <p className="feedback" role="status">{message}</p>}
+        <MyPlacements identity={String(user.id)} ready={offers.data.checkout_ready} version={version} onEdit={order => {
+          setSelected(order.plan); setDraft(order); setMessage("");
+          document.getElementById("placement-editor")?.scrollIntoView({ block: "start" });
+        }} />
+      </> : user ? <p className="market-panel">You’re signed in as a job seeker. Use an employer account to post a listing or sponsor a banner.</p> :
+        <div className="market-panel employer-signin"><div><h2>Start a placement</h2><p>Save a draft in your employer account, then check out when you’re ready.</p></div>
+          <div className="record-actions"><button className="primary-button" onClick={() => setAuth("register")}>Create employer account</button>
+            <button className="secondary-button" onClick={() => setAuth("login")}>Log in</button></div></div>}
+    </>}
+    {auth && <AuthDialog role="employer" mode={auth} onClose={() => setAuth(null)} />}
+  </div>;
+}
