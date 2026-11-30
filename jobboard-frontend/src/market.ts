@@ -6,7 +6,7 @@ export type Plan = { id: string; name: string; days: number; amount: number; cur
 export type Offer = { plans: Plan[]; checkout_ready: boolean };
 export type Placement = { id: string; plan: string; title: string; company: string; amount: number; days: number;
   description: string; region: string; salary_text: string; url: string | null;
-  status: string; job_id: number | null; country: string | null; ends_at: number | null };
+  checkout_hold?: string | null; status: string; job_id: number | null; country: string | null; ends_at: number | null };
 export type Banner = { id: string; title: string; company: string; text: string; url: string | null; job_id: number | null; ends_at: number };
 export type Resume = { version: string; filename: string; updated_at: number };
 export type Application = { id: string; job_id: number; title: string; company: string; filename: string; created_at: number };

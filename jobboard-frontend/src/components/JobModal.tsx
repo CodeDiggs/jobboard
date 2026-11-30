@@ -24,6 +24,7 @@ export default function JobModal({ job, onClose }: { job: Job | null; onClose: (
   if (signingIn) return <AuthDialog mode="login" onClose={() => setSigningIn(false)} />;
   const full = needsDetail ? detail.data : job;
   const url = applicationUrl(full?.apply_url);
+  const publisherOnly = full?.application_method === "publisher";
   const shown = full ?? job;
   const pay = jobPay(shown);
   return <Modal label={job.title} onClose={onClose}>
@@ -43,12 +44,13 @@ export default function JobModal({ job, onClose }: { job: Job | null; onClose: (
       full === undefined ? <p role="status">Loading job details…</p> :
       full === null ? <p role="status">This listing is no longer available.</p> :
       full.description && <p className="description">{full.description}</p>}
-    {url && user?.role === "seeker" && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">Apply on original site <span aria-hidden="true">↗</span></a>}
+    {url && (publisherOnly || user?.role === "seeker") && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">Apply on original site <span aria-hidden="true">↗</span></a>}
     {full?.application_method === "direct" && (user?.role === "seeker"
       ? <DirectApplication id={full.id} company={full.company ?? "this employer"} />
       : user && <p className="muted">Applicants can apply with a job seeker account.</p>)}
-    {(url || full?.application_method === "direct") && !user && <button className="primary-button" onClick={() => setSigningIn(true)}>Log in to apply</button>}
-    {full && !url && !full.application_method && (job.source_url
+    {full?.application_method === "paused" && <p className="muted">Direct applications are paused for this listing.</p>}
+    {((url && !publisherOnly) || full?.application_method === "direct") && !user && <button className="primary-button" onClick={() => setSigningIn(true)}>Log in to apply</button>}
+    {full && !url && (!full.application_method || publisherOnly) && (job.source_url
       ? <a className="secondary-button" href={job.source_url} target="_blank" rel="noopener noreferrer">Find this listing on {job.source_name} ↗</a>
       : <p className="muted">An application link is unavailable for this listing.</p>)}
   </Modal>;

@@ -261,3 +261,30 @@ class MarketplaceTests(unittest.TestCase):
                          ("Updated systems instructor", "spotlight", 9900))
         self.checkout(order)
         self.assertEqual(self.client.put(path, json=values, headers=self.employer).status_code, 409)
+
+    def test_japan_publisher_flow_preserves_links_and_holds_direct_checkout(self):
+        self.app.config["JAPAN_PUBLISHER_APPLICATIONS_ONLY"] = True
+        with self.app.app_context():
+            jp = Job(title="Published position", country="Japan", region="Tokyo", apply_url="https://publisher.example/job")
+            db.session.add(jp)
+            db.session.commit()
+            job_id = jp.id
+        detail = self.client.get("/api/jobs/" + str(job_id)).json
+        self.assertEqual(detail["application_method"], "publisher")
+        self.assertEqual(detail["apply_url"], "https://publisher.example/job")
+        order = self.draft("standard", "JP")
+        self.assertTrue(order["checkout_hold"])
+        path = "/api/placements/" + order["id"] + "/checkout"
+        with patch("utils.placement_billing.stripe.StripeClient") as provider:
+            self.assertEqual(self.client.post(path, headers=self.employer).status_code, 409)
+            provider.assert_not_called()
+        self.assertIsNone(self.draft("sponsor", "JP")["checkout_hold"])
+        self.assertIsNone(self.draft("standard", "US")["checkout_hold"])
+        # Existing direct listings also respect the change if the review setting is enabled later.
+        self.app.config["JAPAN_PUBLISHER_APPLICATIONS_ONLY"] = False
+        self.event("checkout.session.completed", self.checkout(order))
+        job_id = next(o["job_id"] for o in self.client.get("/api/placements", headers=self.employer).json if o["id"] == order["id"])
+        self.app.config["JAPAN_PUBLISHER_APPLICATIONS_ONLY"] = True
+        self.assertEqual(self.client.get("/api/jobs/" + str(job_id)).json["application_method"], "paused")
+        self.assertEqual(self.client.post(f"/api/jobs/{job_id}/applications", json={"consent":True, "name":"Test"},
+                                          headers=self.seeker).status_code, 409)

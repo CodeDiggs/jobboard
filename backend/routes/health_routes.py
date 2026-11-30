@@ -1,14 +1,20 @@
-from flask import Blueprint, jsonify
 import time
 
+from flask import Blueprint, jsonify
+from sqlalchemy.exc import SQLAlchemyError
+
+from extensions import db
+from models import Job
+
 health_bp = Blueprint("health", __name__)
+started = time.monotonic()
 
-start_time = time.time()
 
-@health_bp.route("/health", methods=["GET"])
+@health_bp.get("/health")
 def health_check():
-    uptime = round(time.time() - start_time, 2)
-    return jsonify({
-        "status": "ok",
-        "uptime_seconds": uptime
-    }), 200
+    try:
+        db.session.execute(db.select(Job.id).limit(1)).first()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify(status="unavailable"), 503
+    return jsonify(status="ok", uptime_seconds=round(time.monotonic() - started, 2))

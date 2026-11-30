@@ -93,9 +93,10 @@ function MyPlacements({ identity, ready, version, onEdit }: { identity: string; 
       <ul className="records">{orders.data.map(o => <li key={o.id}>
         <div className="panel-title"><strong>{o.title}</strong><span className="order-status">{o.status}</span></div>
         <p>{o.company} · {o.plan} · {money(o.amount)} USD · {o.days} days{o.ends_at ? " · Ends " + date(o.ends_at) : ""}</p>
+        {o.checkout_hold && ["draft", "pending"].includes(o.status) && <p>{o.checkout_hold}</p>}
         <div className="record-actions">{o.status === "draft" &&
           <button className="secondary-button" onClick={() => onEdit(o)}>Edit draft</button>}{["draft", "pending"].includes(o.status) &&
-          <button className="secondary-button" disabled={!ready || !!busy} onClick={() => void action(o, "checkout")}>Open checkout</button>}
+          <button className="secondary-button" disabled={!ready || !!o.checkout_hold || !!busy} onClick={() => void action(o, "checkout")}>Open checkout</button>}
           {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>Applicants</button>}
           {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>End placement</button>}</div>
         {selected === o.id && <Candidates order={o} />}
