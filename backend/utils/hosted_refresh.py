@@ -10,7 +10,7 @@ from models import SourceRefresh
 from utils.import_jobs import refresh_source
 from utils.source_policy import CATALOG
 
-DAY_NS = 24 * 60 * 60 * 1_000_000_000
+HOUR_NS = 60 * 60 * 1_000_000_000
 RETRY_SECONDS = 60 * 60
 
 
@@ -25,10 +25,11 @@ def refresh_due(app):
             return
         with app.app_context():
             published = dict(db.session.execute(db.select(SourceRefresh.source, SourceRefresh.started_ns)).all())
-        due_before = time.time_ns() - DAY_NS
+        now = time.time_ns()
         sources = [s for s, entry in CATALOG.items() if entry["access"] == "open"]
         for source in sorted(sources, key=lambda s: (s not in {"jinji", "usajobs"}, s)):
-            if published.get(source, 0) > due_before:
+            period = CATALOG[source].get("refresh_hours", 24) * HOUR_NS
+            if published.get(source, 0) > now - period:
                 continue
             try:
                 with app.app_context():

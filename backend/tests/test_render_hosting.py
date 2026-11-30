@@ -114,3 +114,11 @@ class RenderTests(unittest.TestCase):
                 run.assert_not_called()
             refresh_due(app)
             self.assertEqual([c.args[0] for c in run.call_args_list], ["jinji", "usajobs"])
+            with app.app_context():
+                two_hours_ago = time.time_ns() - 2 * 3600 * 1_000_000_000
+                for key in ("jerseyjobs", "platsbanken", "euskadiope"):
+                    db.session.get(SourceRefresh, key).started_ns = two_hours_ago
+                db.session.commit()
+            run.reset_mock()
+            refresh_due(app)
+            self.assertEqual([c.args[0] for c in run.call_args_list], ["jinji", "usajobs", "jerseyjobs"])

@@ -132,7 +132,7 @@ def get_countries():
         approvals = grants()
         local_boards = {}
         for policy in CATALOG.values():
-            if len(policy["markets"]) == 1:
+            if len(policy["markets"]) == 1 and policy.get("directory_link", True):
                 local_boards.setdefault(policy["markets"][0], []).append({"name": policy["name"], "url": policy["site"]})
         return jsonify([{"name": c.name, "code": c.code, "aliases": c.aliases, "count": counts.get(c.name, 0),
                          "boards": local_boards.get(c.code, []),

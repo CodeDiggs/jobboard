@@ -1,36 +1,33 @@
-import json
 import sqlite3
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from requests import Response
 from requests.exceptions import ChunkedEncodingError
 
 from app import create_app
 from extensions import db
 from utils.import_jobs import publish_snapshot
-from utils.platsbanken import AD_URL, SNAPSHOT_URL, normalize_ad
+from utils.platsbanken import AD_URL, SWEDEN, normalize_ad
 
 
 def ad(ad_id, county="Skåne län", **fields):
     return {
-        "id": str(ad_id), "headline": "Fordonstekniker", "removed": False,
+        "id": str(ad_id), "publication_date": "2025-01-01T12:00:00", "headline": "Fordonstekniker", "removed": False,
         "workplace_address": {"country_concept_id": "i46j_HmG_v64", "region": county},
         "employer": {"name": "Exempel AB"}, "description": {"text": "En svensk beskrivning."},
         **fields,
     }
 
 
-def snapshot(*ads, status=200, media_type="application/jsonl"):
-    body = b"\n".join(json.dumps(item, ensure_ascii=False).encode() if isinstance(item, dict) else item for item in ads)
-    response = Response()
-    response.status_code = status
-    response.headers["Content-Type"] = media_type
-    response._content = body
-    response._content_consumed = True
-    return response
+def search_results(ads):
+    def search(session, **params):
+        rows = [a for a in ads if params.get("published-after", "") <= a["publication_date"] <= params["published-before"]]
+        rows.sort(key=lambda a: a["publication_date"] if params["sort"] == "pubdate-asc" else a["id"])
+        offset = params.get("offset", 0)
+        return len(rows), rows[offset:offset + params["limit"]]
+    return search
 
 
 class PlatsbankenTests(unittest.TestCase):
@@ -38,19 +35,12 @@ class PlatsbankenTests(unittest.TestCase):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
         self.client = self.app.test_client()
 
-    def refresh(self, response):
-        with patch("utils.platsbanken.requests.get", return_value=response) as get:
-            result = self.app.test_cli_runner().invoke(args=["refresh-jobs", "platsbanken"])
-        self.assertEqual(get.call_args.args[0], SNAPSHOT_URL)
-        self.assertTrue(get.call_args.kwargs["stream"])
-        return result
+    def refresh(self, ads):
+        with patch("utils.platsbanken._search", side_effect=search_results(ads)):
+            return self.app.test_cli_runner().invoke(args=["refresh-jobs", "platsbanken"])
 
     def test_country_counties_and_official_listing_details(self):
-        result = self.refresh(snapshot(
-            ad(1, salary_description="Lön enligt avtal"), ad(2, county=None),
-            ad(3, workplace_address={"country_code": "155", "country": "Norge"}),
-            {"id": "4", "removed": True}, ad(5, workplace_address={}),
-        ))
+        result = self.refresh([ad(1, salary_description="Lön enligt avtal"), ad(2, county=None)])
         self.assertEqual(result.exit_code, 0, result.output)
         self.assertIn("Published 2", result.output)
         counts = {c["name"]: c["count"] for c in self.client.get("/api/countries?counts=1").json}
@@ -67,20 +57,43 @@ class PlatsbankenTests(unittest.TestCase):
                          ("platsbanken", "En svensk beskrivning.", AD_URL + "1"))
         self.assertEqual(normalize_ad(ad(9, workplace_address={"country_code": "199"}))["region"], "")
         self.assertIsNone(normalize_ad(ad(9, workplace_address={"country": "Finland"})))
+        self.assertIsNone(normalize_ad({"id": "4", "removed": True}))
 
     def test_incomplete_or_unrecognized_feed_preserves_publication(self):
-        self.assertEqual(self.refresh(snapshot(ad(1))).exit_code, 0)
-        previous = self.client.get("/api/jobs?country=Sweden").json
-        broken_transfer = snapshot()
-        def interrupted(**kwargs):
-            yield json.dumps(ad(2)).encode()
-            raise ChunkedEncodingError("interrupted")
-        broken_transfer.iter_lines = interrupted
-        for response in [snapshot(), snapshot(ad(2), b'{"id":'), snapshot({"error": "unavailable"}),
-                         snapshot(ad(2), status=206), snapshot(ad(2), media_type="text/html"), broken_transfer]:
-            result = self.refresh(response)
-            self.assertNotEqual(result.exit_code, 0)
-            self.assertEqual(self.client.get("/api/jobs?country=Sweden").json, previous)
+        self.assertEqual(self.refresh([ad(1)]).exit_code, 0)
+        previous = self.client.get("/api/jobs?country=SE").json
+        for broken in ((1, []), (2, [ad(2), ad(2)]), (1, [ad(2, workplace_address={})]),
+                       (1, [{"error": "unavailable"}]), ChunkedEncodingError("interrupted")):
+            def search(session, **params):
+                if params["limit"] == 1:
+                    return 1, [ad(1)]
+                if isinstance(broken, Exception):
+                    raise broken
+                return broken
+            with patch("utils.platsbanken._search", side_effect=search):
+                result = self.app.test_cli_runner().invoke(args=["refresh-jobs", "platsbanken"])
+                self.assertNotEqual(result.exit_code, 0)
+                self.assertEqual(self.client.get("/api/jobs?country=SE").json, previous)
+
+    def test_search_windows_preserve_boundary_seconds_and_check_country(self):
+        from unittest.mock import MagicMock
+        from utils.platsbanken import _current_ads, _search
+        first = "2026-04-01T12:00:00"
+        last = "2026-04-01T12:00:01"
+        ads = [ad(i, publication_date=first if i <= 3 else last) for i in range(1, 5)]
+        with patch("utils.platsbanken._search", side_effect=search_results(ads)), \
+                patch("utils.platsbanken.PAGE_SIZE", 2):
+            rows = list(_current_ads(None, last))
+        self.assertCountEqual([a["id"] for a in rows], ["1", "2", "3", "4"])
+        session = MagicMock()
+        response = session.get.return_value.__enter__.return_value
+        response.status_code = 200
+        response.json.return_value = {"hits": [], "total": {"value": 0}}
+        self.assertEqual(_search(session, limit=1), (0, []))
+        self.assertEqual(session.get.call_args.kwargs["params"]["country"], SWEDEN)
+        response.status_code = 206
+        with self.assertRaises(ValueError):
+            _search(session, limit=1)
 
     def test_sqlite_readers_see_last_snapshot_during_large_publication(self):
         with TemporaryDirectory() as folder:
@@ -111,8 +124,7 @@ class PlatsbankenTests(unittest.TestCase):
 
     def test_batched_refresh_and_page_navigation(self):
         ads = [ad(i, county="Stockholms län" if i % 2 else "Skåne län") for i in range(1, 266)]
-        # The duplicate crosses the database batch boundary.
-        self.assertEqual(self.refresh(snapshot(*ads, ad(1, headline="Ny rubrik"))).exit_code, 0)
+        self.assertEqual(self.refresh(ads).exit_code, 0)
         first = self.client.get("/api/jobs?country=Sweden&page=1").json
         last = self.client.get("/api/jobs?country=Sweden&page=99").json
         self.assertEqual((len(first["jobs"]), first["total"], first["pages"]), (100, 265, 3))
@@ -125,7 +137,7 @@ class PlatsbankenTests(unittest.TestCase):
         keep_id = last["jobs"][-1]["id"]
         with self.app.app_context():
             publish_snapshot("nva", [{"id": "1", "title": "Another job", "country": "Germany", "region": ""}], 1)
-        self.assertEqual(self.refresh(snapshot(ad(1, headline="Återpublicerad"))).exit_code, 0)
+        self.assertEqual(self.refresh([ad(1, headline="Återpublicerad")]).exit_code, 0)
         self.assertEqual(self.client.get(f"/api/jobs/{keep_id}").json["title"], "Återpublicerad")
         self.assertEqual(self.client.get(f"/api/jobs/{first['jobs'][0]['id']}").status_code, 404)
         self.assertEqual(len(self.client.get("/api/jobs?country=Germany").json), 1)
