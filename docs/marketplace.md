@@ -15,11 +15,22 @@ Worldwide directory visitors see all current paid banners in rotation. Country p
 
 Employers can save and edit drafts before checkout. Opening checkout locks the creative and purchase details. The saved terms and price carry through checkout. `JOBBOARD_STANDARD_CENTS`, `JOBBOARD_FEATURED_CENTS`, `JOBBOARD_SPOTLIGHT_CENTS`, and `JOBBOARD_SPONSOR_CENTS` override the defaults for future drafts. The upper and lower price limits are 99,999,999 and 50 cents.
 
+## Stripe implementation plan
+
+CodeDiggs sells its own ad space to employers and advertisers. The employer chooses a placement on the board and pays CodeDiggs through a server-created Stripe Checkout Session. Each order covers exactly one term from the offers above. Applicants use the board for free. Any future subscription would require separate renewal terms and employer enrollment.
+
+Flask takes the amount from the saved placement and reconciles signed payment events against it. Stripe generates the paid invoice and hosts the employer's invoice history. A dedicated customer for each employer keeps purchases on this board together. Stripe metadata contains opaque billing or placement identifiers. Application and résumé data stays on the board. [Checkout](https://docs.stripe.com/checkout) · [Stripe Billing customer portal](https://docs.stripe.com/customer-management)
+
 ## Configure payments
 
 1. Set the HTTPS frontend origin in `PUBLIC_APP_URL`. Configure the server with the Stripe secret key in `STRIPE_SECRET_KEY` and the endpoint signing secret in `STRIPE_WEBHOOK_SECRET`. Start with Stripe test-mode credentials.
-2. Register the public **backend** URL ending in `/api/billing/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, `charge.refunded`, and `charge.dispute.created`. Use the signing secret for this specific endpoint and mode.
-3. In test mode, create a draft, pay by test card, and verify the placement, start date, and expiry in the employer account. Test a full refund and verify the placement disappears. Use the matching live credentials and endpoint when the merchant account is ready to sell.
+2. Register the public **backend** URL ending in `/api/billing/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`, and `charge.dispute.created`. Use the signing secret for this specific endpoint and mode. For local testing, `stripe listen --forward-to localhost:5000/api/billing/webhook` supplies a separate signing secret.
+3. From `backend/`, run `flask --app app setup-billing-portal` with the sandbox key in the environment. Set `STRIPE_BILLING_PORTAL_CONFIGURATION` to the returned configuration ID. The command reuses the board's invoice-history configuration. Repeat in live mode when ready to sell. New purchases use a dedicated Stripe Customer for each employer and mode.
+4. Open an eligible draft in an employer account and complete checkout with a Stripe test card. Check **Invoice or receipt** on the placement and **Billing history** in the dashboard. A production server records sandbox purchases as **Test payment** and keeps them private. Development databases allow testing public placement ranking and expiry. Test full refunds and delayed settlement before switching to live credentials.
+
+Stripe hosts checkout and supports eligible payment methods selected in the merchant Dashboard. Each purchase uses the saved USD price and duration. The board requests an itemized paid invoice after payment. The invoice and payment carry the internal placement ID for reconciliation. Stripe charges a separate fee for post-payment invoices in live mode. Earlier purchases with no invoice can open their Stripe receipt. The signed-in employer can also open Stripe Billing's customer portal for invoice history. [Paid invoices](https://docs.stripe.com/receipts#paid-invoice-receipts) · [US Checkout pricing](https://stripe.com/us/pricing) · [Customer portal](https://docs.stripe.com/customer-management/integrate-customer-portal)
+
+A delayed payment keeps the draft locked until Stripe confirms settlement. A signed payment failure or checkout expiry unlocks the draft for another attempt. Closing the browser or returning to the site leaves Stripe's payment decision intact. The publishable key is unnecessary for this server-created, Stripe-hosted redirect.
 
 A saved draft and a browser return from Checkout carry no publication rights. The server verifies the paid session, amount, USD currency, attempt, and placement identity. Delivery retries reuse the purchase and listing. Full refunds and opened disputes end the placement, including when the notification precedes fulfillment. Partial refunds preserve the placement. Employers can end a placement early. Closing a placement does not issue a refund. The dashboard retains the purchase record and submitted applications. [Stripe Checkout fulfillment](https://docs.stripe.com/checkout/fulfillment) · [Stripe webhook signatures](https://docs.stripe.com/webhooks/signature)
 
@@ -47,8 +58,8 @@ The production Blueprint enables `JOBBOARD_JAPAN_PUBLISHER_APPLICATIONS_ONLY`. A
 
 ### Activate Stripe on the hosted service
 
-1. Open the live Render service's HTTPS URL. In Stripe Workbench, add an event destination on that origin at `/api/billing/webhook`. Select the five events listed under **Configure payments** above. Choose events from your own account.
-2. In Render, enter `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` on the service's **Environment** page and deploy the saved changes. Both values must belong to the same Stripe account and mode. Use the Render-generated `RENDER_EXTERNAL_URL` for checkout returns or set `PUBLIC_APP_URL` to the verified custom HTTPS origin. The Blueprint leaves the merchant keys in Render.
+1. Open the live Render service's HTTPS URL. In Stripe Workbench, add an event destination on that origin at `/api/billing/webhook`. Select the six events listed under **Configure payments** above. Choose events from your own account.
+2. In Render, enter `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `STRIPE_BILLING_PORTAL_CONFIGURATION` on the service's **Environment** page and deploy the saved changes. Use values from the same Stripe account and mode. The Render-generated `RENDER_EXTERNAL_URL` supplies checkout returns, or set `PUBLIC_APP_URL` to the verified custom HTTPS origin. Store replacement secrets directly in the hosting environment. [Stripe key management](https://docs.stripe.com/keys-best-practices)
 3. Check that `/api/plans` reports `checkout_ready` and that **For employers** offers checkout for an eligible draft. Complete the Stripe test-mode purchase, verify delivery and refund in the dashboard, then switch both secrets to the live configuration when ready. The board accepts drafts and runs its house banners while the merchant connection is pending.
 
 [Stripe event destinations](https://docs.stripe.com/webhooks) · [Render persistent disks](https://render.com/docs/disks)

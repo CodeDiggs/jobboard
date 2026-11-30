@@ -12,6 +12,7 @@ from werkzeug.exceptions import HTTPException
 from extensions import db
 from models import ApplicantResume, JobApplication, Placement, User
 from utils import placement_billing as billing
+from utils import employer_billing
 from utils import resumes
 from utils.countries import find_country
 from utils.application_policy import checkout_hold, publisher_only
@@ -69,7 +70,10 @@ def owner_order(user, order_id):
 
 @market.get("/plans")
 def plans():
-    return {"plans": [billing.public_plan(k) for k in billing.PLANS], "checkout_ready": billing.checkout_ready()}
+    ready = billing.checkout_ready()
+    return {"plans": [billing.public_plan(k) for k in billing.PLANS], "checkout_ready": ready,
+            "checkout_mode": billing.stripe_mode() if ready else None,
+            "billing_portal_ready": bool(ready and current_app.config["STRIPE_BILLING_PORTAL_CONFIGURATION"])}
 
 
 @market.get("/banners")
@@ -140,7 +144,8 @@ def order_data(order):
     return dict(id=order.id, title=order.title, company=order.company, plan=order.plan, amount=order.amount,
                 days=order.days, country=order.country, status=billing.remaining_status(order), job_id=order.job_id,
                 starts_at=order.starts_at, ends_at=order.ends_at, description=order.description, region=order.region,
-                salary_text=order.salary_text, url=order.url, checkout_hold=checkout_hold(order))
+                salary_text=order.salary_text, url=order.url, checkout_hold=checkout_hold(order),
+                has_payment_document=employer_billing.has_payment_document(order))
 
 
 @market.get("/placements")
@@ -155,6 +160,18 @@ def my_orders(user):
 @account("employer")
 def checkout(user, order_id):
     return billing.checkout_session(owner_order(user, order_id))
+
+
+@market.post("/billing/portal")
+@account("employer")
+def billing_portal(user):
+    return employer_billing.portal_session(user.id)
+
+
+@market.get("/placements/<order_id>/payment-document")
+@account("employer")
+def payment_document(user, order_id):
+    return employer_billing.payment_document(owner_order(user, order_id))
 
 
 @market.post("/placements/<order_id>/close")
@@ -176,19 +193,24 @@ def close_order(user, order_id):
 @market.post("/billing/webhook")
 def webhook():
     secret = current_app.config["STRIPE_WEBHOOK_SECRET"]
-    if not secret:
+    if not secret or not billing.stripe_mode():
         abort(503, "Billing is awaiting configuration.")
     request.max_content_length = 1024 * 1024
     try:
         event = stripe.Webhook.construct_event(request.get_data(), request.headers.get("Stripe-Signature", ""), secret).to_dict()
     except (ValueError, stripe.SignatureVerificationError):
         abort(400, "Invalid payment notification.")
+    if event.get("livemode") is not (billing.stripe_mode() == "live"):
+        abort(400, "Payment notification environment mismatch.")
     kind = event["type"]
     obj = event["data"]["object"]
     if kind in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
         billing.fulfill(obj)
-    elif kind == "checkout.session.expired":
-        billing.expire(obj)
+    elif kind == "checkout.session.expired" and obj.get("status") == "expired":
+        billing.reopen_draft(obj)
+    elif (kind == "checkout.session.async_payment_failed" and obj.get("status") == "complete"
+            and obj.get("payment_status") == "unpaid"):
+        billing.reopen_draft(obj)
     elif (kind == "charge.refunded" and obj.get("refunded") is True) or kind == "charge.dispute.created":
         billing.reverse(obj.get("payment_intent"))
     db.session.commit()

@@ -15,7 +15,7 @@ from cryptography.fernet import Fernet
 
 from app import create_app
 from extensions import db
-from models import ApplicantResume, Job, JobApplication, Placement
+from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement
 from utils.local_database import private_database
 
 
@@ -34,7 +34,8 @@ class MarketplaceTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.app = create_app(dict(TESTING=True, SQLALCHEMY_DATABASE_URI="sqlite:///" + self.temp.name + "/test.db",
             JWT_SECRET_KEY="fixture-key-for-jobboard-accounts-testing", RESUME_ENCRYPTION_KEY=Fernet.generate_key(),
-            STRIPE_SECRET_KEY="sk_test_fixture", STRIPE_WEBHOOK_SECRET="whsec_fixture", PUBLIC_APP_URL="https://board.example"))
+            STRIPE_SECRET_KEY="sk_test_fixture", STRIPE_WEBHOOK_SECRET="whsec_fixture", STRIPE_BILLING_PORTAL_CONFIGURATION="bpc_fixture",
+            PUBLIC_APP_URL="https://board.example"))
         self.client = self.app.test_client()
         self.employer = self.register("purchaser", "employer")
         self.seeker = self.register("applicant", "seeker")
@@ -55,9 +56,10 @@ class MarketplaceTests(unittest.TestCase):
         return r.json
 
     def checkout(self, order):
-        session = dict(id="cs_" + order["id"], mode="payment", status="open", url="https://checkout.stripe.com/c/pay/test",
+        session = dict(id="cs_test_" + order["id"], livemode=False, mode="payment", status="open", url="https://checkout.stripe.com/c/pay/test",
                        client_reference_id=order["id"], metadata={"placement": order["id"], "attempt": "1"})
         with patch("utils.placement_billing.stripe.StripeClient") as client:
+            client.return_value.v1.customers.create.return_value.id = "cus_purchaser"
             sessions = client.return_value.v1.checkout.sessions
             sessions.create.return_value.to_dict.return_value = session
             sessions.retrieve.return_value.to_dict.return_value = session
@@ -66,6 +68,11 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertEqual(r.json, {"url": session["url"]})
             params = sessions.create.call_args.args[0]
             self.assertEqual(params["line_items"][0]["price_data"]["unit_amount"], order["amount"])
+            self.assertEqual(params["mode"], "payment")
+            self.assertEqual(params["customer"], "cus_purchaser")
+            self.assertEqual(params["invoice_creation"], {"enabled": True, "invoice_data": {"metadata": params["metadata"]}})
+            self.assertEqual(params["payment_intent_data"]["metadata"], params["metadata"])
+            self.assertNotIn("payment_method_types", params)
             self.assertEqual(sessions.create.call_args.kwargs["options"]["idempotency_key"], "placement-" + order["id"] + "-1")
             sessions.create.assert_called_once()
             sessions.retrieve.assert_called_once_with(session["id"])
@@ -73,7 +80,8 @@ class MarketplaceTests(unittest.TestCase):
                 "currency": "usd", "payment_intent": "pi_" + order["id"]}
 
     def event_body(self, kind, obj):
-        raw = json.dumps({"id": "evt_fixture", "object": "event", "type": kind, "data": {"object": obj}}).encode()
+        raw = json.dumps({"id": "evt_fixture", "object": "event", "type": kind, "livemode": obj.get("livemode", False),
+                          "data": {"object": obj}}).encode()
         stamp = str(int(time.time()))
         sig = hmac.new(b"whsec_fixture", stamp.encode() + b"." + raw, hashlib.sha256).hexdigest()
         return dict(data=raw, content_type="application/json", headers={"Stripe-Signature": f"t={stamp},v1={sig}"})
@@ -157,6 +165,74 @@ class MarketplaceTests(unittest.TestCase):
         self.app.config["STRIPE_SECRET_KEY"] = ""
         self.assertFalse(self.client.get("/api/plans").json["checkout_ready"])
         self.assertEqual(self.client.post("/api/placements/" + order["id"] + "/checkout", headers=self.employer).status_code, 503)
+
+    def test_delayed_settlement_and_retry(self):
+        order = self.draft()
+        paid = self.checkout(order)
+        waiting = {**paid, "payment_status": "unpaid"}
+        self.event("checkout.session.completed", waiting)
+        self.assertEqual(self.client.get("/api/banners").json, [])
+        with patch("utils.placement_billing.stripe_client") as client:
+            client.return_value.v1.checkout.sessions.retrieve.return_value.to_dict.return_value = waiting
+            response = self.client.post(f'/api/placements/{order["id"]}/checkout', headers=self.employer)
+            self.assertIn("processing", response.json["message"])
+        self.event("checkout.session.async_payment_failed", waiting)
+        self.event("checkout.session.async_payment_failed", waiting)
+        self.event("checkout.session.async_payment_succeeded", paid)
+        with self.app.app_context():
+            reopened = db.session.get(Placement, order["id"])
+            self.assertEqual((reopened.status, reopened.attempt, reopened.session_id), ("draft", 2, None))
+        paid2 = self.checkout(self.draft())
+        self.event("checkout.session.completed", {**paid2, "payment_status": "unpaid"})
+        self.event("checkout.session.async_payment_succeeded", paid2)
+        self.event("checkout.session.async_payment_failed", {**paid2, "payment_status": "unpaid"})
+        self.assertEqual(len(self.client.get("/api/banners").json), 1)
+
+    def test_hosted_sandbox_purchases_and_mode_mismatch(self):
+        self.app.config["JOBBOARD_ENV"] = "production"
+        order = self.draft()
+        paid = self.checkout(order)
+        self.assertEqual(self.client.get("/api/plans").json["checkout_mode"], "test")
+        wrong_mode = self.event_body("checkout.session.completed", {**paid, "livemode": True})
+        self.assertEqual(self.client.post("/api/billing/webhook", **wrong_mode).status_code, 400)
+        self.event("checkout.session.completed", paid)
+        status = self.client.get("/api/placements", headers=self.employer).json[0]
+        self.assertEqual(status["status"], "test_paid")
+        self.assertIsNone(status["job_id"])
+        self.assertTrue(status["has_payment_document"])
+        self.assertEqual(self.client.get("/api/banners").json, [])
+        self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 1)
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": True})
+        self.assertEqual(self.client.get("/api/placements", headers=self.employer).json[0]["status"], "reversed")
+
+    def test_billing_portal_and_payment_documents_are_owner_only(self):
+        other = self.register("second-employer", "employer")
+        order = self.draft()
+        path = f'/api/placements/{order["id"]}/payment-document'
+        self.assertEqual(self.client.get(path, headers=self.employer).status_code, 404)
+        paid = self.checkout(order)
+        self.event("checkout.session.completed", paid)
+        self.assertEqual(self.client.get(path, headers=other).status_code, 404)
+        self.assertEqual(self.client.post("/api/billing/portal", headers=self.seeker).status_code, 403)
+        self.assertEqual(self.client.post("/api/billing/portal", headers=other, json={"customer": "cus_purchaser"}).status_code, 409)
+        intent = {"id": paid["payment_intent"], "latest_charge": {"receipt_url": "https://pay.stripe.com/receipts/test"}}
+        invoice = {"status": "paid", "hosted_invoice_url": "https://invoice.stripe.com/i/test"}
+        with patch("utils.employer_billing.stripe_client") as client:
+            provider = client.return_value.v1
+            provider.billing_portal.sessions.create.return_value.url = "https://billing.stripe.com/p/session/test"
+            self.assertEqual(self.client.post("/api/billing/portal", headers=self.employer,
+                json={"customer": "cus_other"}).json["url"], "https://billing.stripe.com/p/session/test")
+            provider.billing_portal.sessions.create.assert_called_once_with({"customer": "cus_purchaser",
+                "configuration": "bpc_fixture", "return_url": "https://board.example/?view=employer"})
+            retrieve = provider.checkout.sessions.retrieve.return_value.to_dict
+            retrieve.return_value = {**paid, "invoice": invoice, "payment_intent": intent}
+            self.assertEqual(self.client.get(path, headers=self.employer).json["url"], invoice["hosted_invoice_url"])
+            retrieve.return_value = {**paid, "invoice": None, "payment_intent": intent}
+            self.assertEqual(self.client.get(path, headers=self.employer).json["url"], intent["latest_charge"]["receipt_url"])
+            retrieve.return_value = {**paid, "invoice": invoice, "payment_intent": {**intent, "id": "pi_other"}}
+            self.assertEqual(self.client.get(path, headers=self.employer).status_code, 404)
+        with self.app.app_context():
+            self.assertEqual(db.session.scalar(db.select(EmployerBillingCustomer)).customer_id, "cus_purchaser")
 
     def test_private_immutable_application_and_withdrawal(self):
         other_employer = self.register("other-buyer", "employer")
