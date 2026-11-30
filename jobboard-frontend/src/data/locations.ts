@@ -1,4 +1,4 @@
-const countryCodes: Record<string, string> = { Japan: "JP", USA: "US", Germany: "DE" };
+const countryCodes: Record<string, string> = { Japan: "JP", USA: "US", Germany: "DE", Sweden: "SE" };
 
 export function countryName(country: string) {
   return country === "USA" ? "United States" : country;

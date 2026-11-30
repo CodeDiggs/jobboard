@@ -1,5 +1,5 @@
 from flask import Blueprint, abort, jsonify, request
-from sqlalchemy.orm import contains_eager
+from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
 from models import Job, JobOrigin
@@ -30,6 +30,20 @@ def listing_response(source=None):
         query = query.where(db.or_(*(Job.region.icontains(term, autoescape=True) for term in terms)))
     if source:
         query = query.where(JobOrigin.source == source)
+    if "page" in request.args or "page_size" in request.args:
+        try:
+            page = int(request.args.get("page", "1"))
+            page_size = int(request.args.get("page_size", "100"))
+        except ValueError:
+            return jsonify(message="Page and page size must be integers."), 400
+        if page < 1 or not 1 <= page_size <= 100:
+            return jsonify(message="Use a positive page and a page size from 1 to 100."), 400
+        total = db.session.scalar(query.with_only_columns(db.func.count(Job.id)))
+        pages = max(1, (total + page_size - 1) // page_size)
+        page = min(page, pages)
+        summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(Job.id.desc())
+        jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
+        return jsonify(jobs=[job.to_dict(summary=True) for job in jobs], total=total, page=page, pages=pages)
     jobs = db.session.scalars(query.order_by(Job.id.desc())).all()
     return jsonify([job.to_dict() for job in jobs])
 

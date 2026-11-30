@@ -1,6 +1,7 @@
 import { useState } from "react";
-import type { Job } from "../api";
+import { getJobById, type Job } from "../api";
 import { useAuth } from "../context/auth";
+import { useResource } from "../hooks/useResource";
 import { jobLocation, jobPay } from "../data/jobs";
 import AuthDialog from "./AuthDialog";
 import Modal from "./Modal";
@@ -13,12 +14,17 @@ function applicationUrl(value?: string | null) {
   } catch { /* Some older local rows have no valid application URL. */ }
 }
 
+const sourceNames: Record<string, string> = { gaijinpot: "GaijinPot", platsbanken: "Platsbanken" };
+
 export default function JobModal({ job, onClose }: { job: Job | null; onClose: () => void }) {
   const [signingIn, setSigningIn] = useState(false);
   const { user } = useAuth();
+  const needsDetail = job != null && job.description === undefined;
+  const detail = useResource(getJobById, needsDetail ? String(job.id) : null);
   if (!job) return null;
   if (signingIn) return <AuthDialog mode="login" onClose={() => setSigningIn(false)} />;
-  const url = applicationUrl(job.apply_url);
+  const full = needsDetail ? detail.data : job;
+  const url = applicationUrl(full?.apply_url);
   const pay = jobPay(job);
   return <Modal label={job.title} onClose={onClose}>
     <div className="modal-heading"><div>
@@ -28,11 +34,15 @@ export default function JobModal({ job, onClose }: { job: Job | null; onClose: (
       {jobLocation(job) && <><dt>Location</dt><dd>{jobLocation(job)}</dd></>}
       {pay && <><dt>Salary</dt><dd>{pay}</dd></>}
       {job.visa_type && <><dt>Visa</dt><dd>{job.visa_type}</dd></>}
-      {job.source && job.source !== "local" && <><dt>Source</dt><dd>{job.source === "gaijinpot" ? "GaijinPot" : job.source}</dd></>}
+      {job.source && job.source !== "local" && <><dt>Source</dt><dd>{sourceNames[job.source] ?? job.source}</dd></>}
     </dl>
-    {job.description && <p className="description">{job.description}</p>}
+    {detail.failed ? <div role="alert"><p>Job details could not be loaded.</p>
+      <button className="secondary-button" onClick={detail.retry}>Try again</button></div> :
+      full === undefined ? <p role="status">Loading job details…</p> :
+      full === null ? <p role="status">This listing is no longer available.</p> :
+      full.description && <p className="description">{full.description}</p>}
     {url && user?.role === "seeker" && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">Apply on original site <span aria-hidden="true">↗</span></a>}
     {url && !user && <button className="primary-button" onClick={() => setSigningIn(true)}>Log in to apply</button>}
-    {!url && <p className="muted">An application link is unavailable for this listing.</p>}
+    {full && !url && <p className="muted">An application link is unavailable for this listing.</p>}
   </Modal>;
 }

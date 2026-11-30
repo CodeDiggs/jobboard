@@ -21,15 +21,18 @@ class Job(db.Model):
     apply_url = db.Column(db.String(255))
     origin = db.relationship("JobOrigin", back_populates="job", uselist=False, cascade="all, delete-orphan")
 
-    def to_dict(self):
-        return {
+    def to_dict(self, *, summary=False):
+        data = {
             "id": self.id, "title": self.title, "country": self.country,
             "region": self.region, "visa_type": self.visa_type, "salary": self.salary,
-            "currency": self.currency, "description": self.description, "apply_url": self.apply_url,
+            "currency": self.currency,
             "source": self.origin.source if self.origin else "local",
             "company": self.origin.company if self.origin else None,
             "salary_text": self.origin.salary_text if self.origin else None,
         }
+        if not summary:
+            data.update(description=self.description, apply_url=self.apply_url)
+        return data
 
 
 class JobOrigin(db.Model):

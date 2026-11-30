@@ -1,6 +1,6 @@
 # CodeDiggs International Job Board
 
-Browse listings by country, narrow Japan to a prefecture, and open the original application from a job seeker account. Flask serves stored listings from SQLite. React and Vite render the country directory and job details.
+Browse listings by country, filter Sweden by county or Japan by prefecture, and open the original listing from a job seeker account. Flask serves stored listings from SQLite. React and Vite render the country directory and job details.
 
 ## Local development
 
@@ -12,7 +12,12 @@ For a production build, run `npm run build` in the frontend directory. Serve the
 
 ## Listing refresh
 
-With publication rights for GaijinPot, run `python -m flask --app app:create_app refresh-jobs gaijinpot` from `backend/`. A successful full fetch updates existing listings, reopens returning listings, and retires entries absent from that source. A failed or incomplete fetch preserves the previous publication. Browsing reads the database immediately. Indeed and JapanJobs have no live importer. The original HTML capture is an offline test fixture.
+Run the refresh from `backend/`, with the same `DATABASE_URL` as the web service.
+
+- **Sweden · Platsbanken.** Run `python -m flask --app app:create_app refresh-jobs platsbanken`. It downloads Arbetsförmedlingen’s complete JobStream snapshot, selects active ads whose primary workplace is in Sweden, and links to the original Swedish ad. Ads without a named county appear in the national results. The feed is available under CC0 and requires no API key. [Official data and terms](https://data.arbetsformedlingen.se/dataservice/jobstream/) · [JobStream API](https://jobstream.api.jobtechdev.se/)
+- **Japan · GaijinPot.** With publication rights for this source, run `python -m flask --app app:create_app refresh-jobs gaijinpot`. The original HTML capture is an offline test fixture.
+
+Refreshes finish downloading before updating the database. A successful refresh preserves listing IDs, reopens returning ads, and retires ads missing from that source. A failed transfer leaves the previous publication available. The website reads stored results in pages of 100 and loads full descriptions when opened. Indeed and JapanJobs have no live importer.
 
 ## Verification
 

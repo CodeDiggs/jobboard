@@ -59,11 +59,13 @@ export function getJobs(params: { source?: JobSource; country?: string; region?:
   return apiRequest<Job[]>(query.size ? path + "?" + query : path, { signal });
 }
 
-export const getCountryJobs = (country: string, signal: AbortSignal) => getJobs({ country }, signal);
+type JobPage = { jobs: Job[]; total: number; page: number; pages: number };
+export const getJobPage = (query: string, signal: AbortSignal) =>
+  apiRequest<JobPage>("/api/jobs?" + query, { signal });
 
-export async function getJobById(id: number | string): Promise<Job | null> {
+export async function getJobById(id: number | string, signal?: AbortSignal): Promise<Job | null> {
   try {
-    return await apiRequest<Job>("/api/jobs/" + encodeURIComponent(id));
+    return await apiRequest<Job>("/api/jobs/" + encodeURIComponent(id), { signal });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;

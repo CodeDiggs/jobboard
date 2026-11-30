@@ -3,7 +3,10 @@ from pathlib import Path
 
 JAPAN_GROUPS = json.loads((Path(__file__).resolve().parents[1] / "data" / "japan_regions.json").read_text(encoding="utf-8"))
 PREFECTURES = {p["code"]: p["name"] for group in JAPAN_GROUPS for p in group["regions"]}
-COUNTRY_REGIONS = {"Japan": list(PREFECTURES.values()), "USA": ["California", "New Jersey"], "Germany": ["Berlin", "Hamburg"]}
+COUNTRY_REGIONS = {
+    "Japan": list(PREFECTURES.values()), "USA": ["California", "New Jersey"],
+    "Germany": ["Berlin", "Hamburg"], "Sweden": [],
+}
 
 
 def region_terms(region):
