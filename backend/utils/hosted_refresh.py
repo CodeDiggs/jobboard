@@ -11,7 +11,7 @@ from utils.import_jobs import refresh_source
 from utils.source_policy import CATALOG
 
 MINUTE_NS = 60 * 1_000_000_000
-FREQUENT = {"jerseyjobs", "jinji"}
+FREQUENT = {"jerseyjobs", "jinji", "helsinkicity"}
 
 
 def refresh_due(app, *, group=None, retry_after=None):
