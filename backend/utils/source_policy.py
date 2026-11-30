@@ -61,7 +61,8 @@ def grant_digest(source, approvals):
 
 
 def market_sources(code, approvals):
-    opened, held, review = [], [], []
+    # Le Forem is served as its own CC BY-SA collection.
+    opened, held, review = (["leforem"] if code == "BE" else []), [], []
     for source, policy in CATALOG.items():
         if code not in policy["markets"]:
             continue

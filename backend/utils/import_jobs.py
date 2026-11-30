@@ -12,6 +12,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from extensions import db
 from models import Job, JobOrigin, JobPlace, JobDeadline, SourceRefresh, SourcePublication
 from utils.source_policy import CATALOG, grant_digest, grants, require_permission
+from utils.listing_version import mark_listings_changed
 from utils.feed_common import country_code
 from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
 from utils.jinji_feed import fetch_jinji
@@ -68,6 +69,43 @@ def permitted_rows(source, rows):
             yield {**permitted, "country": allowed[0][0], "region": allowed[0][1], "locations": allowed[1:]}
 
 
+def write_batch(source, current):
+    query = db.select(JobOrigin).options(
+        db.joinedload(JobOrigin.job).selectinload(Job.places),
+        db.joinedload(JobOrigin.job).joinedload(Job.deadline),
+    ).where(
+        JobOrigin.source == source, JobOrigin.external_id.in_(current),
+    )
+    existing = {origin.external_id: origin for origin in db.session.scalars(query)}
+    for external_id, row in current.items():
+        origin = existing.get(external_id)
+        if origin is None:
+            origin = JobOrigin(source=source, external_id=external_id, job=Job())
+            db.session.add(origin)
+        origin.active = True
+        origin.company = row.get("company")
+        origin.salary_text = row.get("salary_text")
+        for field in ("title", "country", "region", "salary", "currency", "description", "visa_type", "apply_url"):
+            setattr(origin.job, field, row.get(field))
+        job = origin.job
+        places = {tuple(p) for p in row.get("locations", ())} - {(job.country, job.region)}
+        by_place = {(p.country, p.region): p for p in job.places}
+        for place in by_place.keys() - places:
+            job.places.remove(by_place[place])
+        for country, region in sorted(places - by_place.keys()):
+            job.places.append(JobPlace(country=country, region=region))
+        expires_at = row.get("expires_at")
+        if expires_at is None:
+            job.deadline = None
+        elif job.deadline:
+            job.deadline.expires_at = expires_at
+        else:
+            job.deadline = JobDeadline(expires_at=expires_at)
+    changed = bool(db.session.new) or any(db.session.is_modified(obj) for obj in db.session.dirty)
+    db.session.flush()
+    return changed
+
+
 def publish_snapshot(source, rows, started_ns, *, collected_under=None):
     """Publish a complete fetch atomically. Preserve IDs, including for jobs that reopen."""
     digest = current_digest(source)
@@ -82,47 +120,18 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
         if not _claim_refresh(source, started_ns):
             return False
         source_date = None
+        changed = False
         active_ids = db.select(JobOrigin.external_id).where(JobOrigin.source == source, JobOrigin.active.is_(True))
         missing = set(db.session.scalars(active_ids))
         for batch in _batches(permitted_rows(source, rows)):
             current = {str(row["id"]): row for row in batch}
-            query = db.select(JobOrigin).options(
-                db.joinedload(JobOrigin.job).selectinload(Job.places),
-                db.joinedload(JobOrigin.job).joinedload(Job.deadline),
-            ).where(
-                JobOrigin.source == source, JobOrigin.external_id.in_(current),
-            )
-            existing = {origin.external_id: origin for origin in db.session.scalars(query)}
-            for external_id, row in current.items():
+            for row in current.values():
                 edition = row.get("source_date")
                 if edition:
                     if source_date and source_date != edition:
                         raise ValueError("Inconsistent publication dates within the inventory")
                     source_date = edition
-                origin = existing.get(external_id)
-                if origin is None:
-                    origin = JobOrigin(source=source, external_id=external_id, job=Job())
-                    db.session.add(origin)
-                origin.active = True
-                origin.company = row.get("company")
-                origin.salary_text = row.get("salary_text")
-                for field in ("title", "country", "region", "salary", "currency", "description", "visa_type", "apply_url"):
-                    setattr(origin.job, field, row.get(field))
-                job = origin.job
-                places = {tuple(p) for p in row.get("locations", ())} - {(job.country, job.region)}
-                by_place = {(p.country, p.region): p for p in job.places}
-                for place in by_place.keys() - places:
-                    job.places.remove(by_place[place])
-                for country, region in sorted(places - by_place.keys()):
-                    job.places.append(JobPlace(country=country, region=region))
-                expires_at = row.get("expires_at")
-                if expires_at is None:
-                    job.deadline = None
-                elif job.deadline:
-                    job.deadline.expires_at = expires_at
-                else:
-                    job.deadline = JobDeadline(expires_at=expires_at)
-            db.session.flush()
+            changed |= write_batch(source, current)
             missing.difference_update(current)
         for batch in _batches(missing):
             db.session.execute(db.update(JobOrigin).where(
@@ -130,6 +139,9 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
             ).values(active=False))
         if current_digest(source) != digest:
             raise ValueError("The source agreement changed during publication")
+        previous = db.session.get(SourcePublication, source)
+        if changed or missing or previous is None or (previous.digest, previous.source_date) != (digest, source_date):
+            mark_listings_changed()
         db.session.merge(SourcePublication(source=source, digest=digest, source_date=source_date))
     return True
 

@@ -263,3 +263,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 .account-access p { margin-top:10px; }
 .account-access form { max-width:28rem; }
 .account-access code { display:block; margin-top:6px; padding:12px; background:var(--field); user-select:all; }
+
+.belgian-collection { margin-bottom: 2rem; }
+.collection-credit { margin: .4rem 0 1rem; font-size: .9rem; }
+.collection-credit a { text-decoration: underline; }

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { ListingUpdates } from "../hooks/useListingUpdates";
+import { useContext, useEffect, useState } from "react";
 import { apiRequest, type Job } from "../api";
 import { type Banner } from "../market";
 import JobModal from "./JobModal";
@@ -18,6 +19,7 @@ function BannerArt({ theme }: { theme: string }) {
 }
 
 export default function BannerSlot({ country }: { country?: string }) {
+  const revision = useContext(ListingUpdates);
   const [inventory, setInventory] = useState<{ country?: string; ads: Banner[] }>();
   const [now, setNow] = useState(Date.now);
   const [index, setIndex] = useState(() => Math.floor(Math.random() * 10000));
@@ -37,7 +39,7 @@ export default function BannerSlot({ country }: { country?: string }) {
     void refresh();
     const update = window.setInterval(refresh, 30000);
     return () => { controller.abort(); window.clearInterval(update); };
-  }, [country]);
+  }, [country, revision]);
   const ads = inventory?.ads.filter(a => a.ends_at * 1000 > now) ?? [];
   const creatives: Creative[] = ads.length ? ads.map(a => ({
     id: a.id, title: a.title, label: "Sponsored · " + a.company, details: a.text,

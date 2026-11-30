@@ -1,12 +1,15 @@
 import time
+from threading import Lock
 
 from flask import Blueprint, Response, abort, current_app, jsonify, request, stream_with_context
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
 from models import Job, JobDeadline, JobOrigin, JobPlace, Placement, SourcePublication
+from utils import forem
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
+from utils.listing_version import listing_version
 from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
 
 job_bp = Blueprint("job", __name__)
@@ -85,7 +88,13 @@ def listing_response(source=None):
         page = min(page, pages)
         summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(*ordering)
         jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
-        return jsonify(jobs=[job.to_dict(summary=True, country=country, terms=terms, editions=editions) for job in jobs], total=total, page=page, pages=pages)
+        result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in jobs],
+                  "total": total, "page": page, "pages": pages}
+        if country == "Belgium" and source is None:
+            domestic = forem.country_count(region)
+            result.update(total_with_collections=total + domestic, collections=[
+                {"id": "leforem", "total": domestic, "url": "/api/collections/leforem", "license": forem.LICENSE}])
+        return jsonify(result)
     # Keep the original full-array API usable for feeds larger than worker memory.
     @stream_with_context
     def all_listings():
@@ -122,22 +131,44 @@ def country_counts():
     aliases = {raw: location_country(raw) for raw in stored_country_names() if raw != location_country(raw)}
     name = db.case(aliases, value=places.c.country, else_=places.c.country) if aliases else places.c.country
     query = db.select(name, db.func.count(db.distinct(places.c.id))).group_by(name).order_by(name)
-    return dict(db.session.execute(query).all())
+    counts = dict(db.session.execute(query).all())
+    domestic = forem.country_count()
+    if domestic:
+        counts["Belgium"] = counts.get("Belgium", 0) + domestic
+    return counts
+
+
+def directory_rows():
+    counts = country_counts()
+    approvals = grants()
+    local_boards = {}
+    for policy in CATALOG.values():
+        if len(policy["markets"]) == 1 and policy.get("directory_link", True):
+            local_boards.setdefault(policy["markets"][0], []).append({"name": policy["name"], "url": policy["site"]})
+    local_boards.setdefault("BE", []).append({"name": "Le Forem", "url": forem.SOURCE})
+    return [{"name": c.name, "code": c.code, "aliases": c.aliases, "count": counts.get(c.name, 0),
+                     "boards": local_boards.get(c.code, []),
+                     "has_domestic_source": bool(market_sources(c.code, approvals)[0])}
+                    for c in sorted(COUNTRIES.values(), key=lambda c: c.name)]
+
+
+_directory_lock = Lock()
 
 
 @job_bp.get("/countries")
 def get_countries():
     if request.args.get("view") == "directory":
-        counts = country_counts()
-        approvals = grants()
-        local_boards = {}
-        for policy in CATALOG.values():
-            if len(policy["markets"]) == 1 and policy.get("directory_link", True):
-                local_boards.setdefault(policy["markets"][0], []).append({"name": policy["name"], "url": policy["site"]})
-        return jsonify([{"name": c.name, "code": c.code, "aliases": c.aliases, "count": counts.get(c.name, 0),
-                         "boards": local_boards.get(c.code, []),
-                         "has_domestic_source": bool(market_sources(c.code, approvals)[0])}
-                        for c in sorted(COUNTRIES.values(), key=lambda c: c.name)])
+        if current_app.config["JOBBOARD_ENV"] != "production":
+            return jsonify(directory_rows())
+        # All open tabs receive the same signal. Count the national inventory
+        # once per public revision when those tabs revalidate concurrently.
+        with _directory_lock:
+            version = listing_version()
+            cached = current_app.extensions.get("country_directory")
+            if cached is None or cached[0] != version:
+                cached = version, directory_rows()
+                current_app.extensions["country_directory"] = cached
+        return jsonify(cached[1])
     counts = country_counts()
     countries = list(dict.fromkeys([*COUNTRY_REGIONS, *sorted(c.name for c in COUNTRIES.values()), *counts]))
     if request.args.get("counts") == "1":
@@ -155,6 +186,8 @@ def get_regions():
     if country == "Japan" and request.args.get("grouped") == "1":
         return jsonify(JAPAN_GROUPS)
     regions = set(COUNTRY_REGIONS.get(country, ()))
+    if country == "Belgium" and forem.edition():
+        regions.update(forem.REGIONS.values())
     if country != "Japan":
         places = visible_places()
         active = db.select(places.c.region).where(places.c.country.in_(matching_country_names(country))).distinct()
@@ -168,3 +201,15 @@ def get_regions():
 @job_bp.get("/jobs")
 def get_jobs():
     return listing_response()
+
+
+@job_bp.get("/listing-version")
+def get_listing_version():
+    return jsonify(revision=listing_version()), 200, {"Cache-Control": "no-store"}
+
+
+@job_bp.get("/listing-events")
+def listing_events_fallback():
+    # The asynchronous Render entry point serves the stream. A WSGI-only server
+    # returns 204 so EventSource stops reconnecting and the client uses versions.
+    return "", 204, {"Cache-Control": "no-store"}

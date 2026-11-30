@@ -7,6 +7,7 @@ from urllib.parse import urljoin
 from urllib.robotparser import RobotFileParser
 from zoneinfo import ZoneInfo
 
+import requests
 from bs4 import BeautifulSoup
 
 from utils.feed_common import AGENT, end_of_day, fetch_response, public_url
@@ -113,11 +114,28 @@ def parse_notices(html, now):
         raise ValueError("No recognized NPA vacancy tables")
 
 
+# Reparse unchanged pages for Japanese application windows that open between editions.
+_page_cache = None
+
+
 def fetch_jinji():
+    global _page_cache
     robots = RobotFileParser()
     with fetch_response("https://www.jinji.go.jp/robots.txt") as response:
         robots.parse(response.text.splitlines())
     if not robots.can_fetch(AGENT, URL):
         raise ValueError("NPA robots policy disallows this listing page")
-    with fetch_response(URL) as response:
-        yield from parse_notices(response.content, datetime.now(ZONE))
+    headers = {"User-Agent": AGENT}
+    cached = _page_cache
+    if cached and cached[0]:
+        headers["If-None-Match"] = cached[0]
+    with requests.get(URL, headers=headers, timeout=(12, 60), allow_redirects=False) as response:
+        if response.status_code == 304 and cached:
+            html = cached[1]
+        elif response.status_code == 200:
+            html = response.content
+        else:
+            raise ValueError(f"The Japan vacancy page returned HTTP {response.status_code}")
+        yield from parse_notices(html, datetime.now(ZONE))
+        if response.status_code == 200:
+            _page_cache = response.headers.get("ETag"), html
