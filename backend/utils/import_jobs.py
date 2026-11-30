@@ -40,6 +40,11 @@ def _claim_refresh(source, started_ns):
 
 def publish_snapshot(source, rows, started_ns):
     """Publish a complete fetch atomically. Preserve IDs, including for jobs that reopen."""
+    # SQLite's default rollback journal blocks browsers during a national import.
+    if db.engine.dialect.name == "sqlite":
+        with db.engine.connect() as connection:
+            if connection.exec_driver_sql("PRAGMA journal_mode").scalar_one() == "delete":
+                connection.exec_driver_sql("PRAGMA journal_mode=WAL").close()
     with db.session.begin():
         if not _claim_refresh(source, started_ns):
             return False

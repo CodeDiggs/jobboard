@@ -5,8 +5,9 @@ Browse listings by country, filter Sweden by county or Japan by prefecture, and 
 ## Local development
 
 1. From the repository root, install the backend dependencies in a Python 3.12 virtual environment with `python -m pip install -r requirements.txt`.
-2. From `backend/`, run `python app.py`. The default database is `backend/instance/jobboard.db`. The first startup adds tables for imported jobs alongside existing local jobs and accounts.
-3. From `jobboard-frontend/`, run `npm ci` and `npm run dev`. Vite forwards `/api` and `/health` to Flask on port 5000.
+2. On a fresh checkout, set `DATABASE_URL=sqlite:///listings.db` in the environment for both the web server and the refresh command. This stores live data in the ignored `backend/instance/listings.db`. Existing installations can keep their current database and accounts. The historical default is `backend/instance/jobboard.db`.
+3. From `backend/`, run `python app.py`. The first startup adds the tables for imported jobs.
+4. From `jobboard-frontend/`, run `npm ci` and `npm run dev`. Vite forwards `/api` and `/health` to Flask on port 5000.
 
 For a production build, run `npm run build` in the frontend directory. Serve the API on the same origin or set `VITE_API_URL` to the Flask origin at build time and include the frontend origin in Flask’s comma-separated `CORS_ORIGINS`. Set a stable `JWT_SECRET_KEY` for sessions across server restarts and workers. To use another SQLite file, set `DATABASE_URL`.
 

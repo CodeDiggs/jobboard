@@ -1,11 +1,15 @@
 import json
+import sqlite3
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from requests import Response
 from requests.exceptions import ChunkedEncodingError
 
 from app import create_app
+from extensions import db
 from utils.import_jobs import publish_snapshot
 from utils.platsbanken import AD_URL, SNAPSHOT_URL, normalize_ad
 
@@ -77,6 +81,33 @@ class PlatsbankenTests(unittest.TestCase):
             result = self.refresh(response)
             self.assertNotEqual(result.exit_code, 0)
             self.assertEqual(self.client.get("/api/jobs?country=Sweden").json, previous)
+
+    def test_sqlite_readers_see_last_snapshot_during_large_publication(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "jobs.db"
+            app = create_app({"SQLALCHEMY_DATABASE_URI": "sqlite:///" + str(path)})
+            row = normalize_ad(ad(1))
+            observed = []
+
+            def incoming():
+                for i in range(751):
+                    if i == 750:
+                        # Three flushed batches exceed SQLite's default page cache.
+                        reader = sqlite3.connect(path, timeout=0.5)
+                        try:
+                            observed.append(reader.execute("SELECT count(*) FROM job_origin WHERE active").fetchone()[0])
+                        finally:
+                            reader.close()
+                    yield dict(row, id=str(i + 1), description="x" * 16000)
+
+            with app.app_context():
+                try:
+                    publish_snapshot("platsbanken", [row], 1)
+                    publish_snapshot("platsbanken", incoming(), 2)
+                    self.assertEqual(observed, [1])
+                finally:
+                    db.session.remove()
+                    db.engine.dispose()
 
     def test_batched_refresh_and_page_navigation(self):
         ads = [ad(i, county="Stockholms län" if i % 2 else "Skåne län") for i in range(1, 266)]
