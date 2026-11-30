@@ -11,7 +11,7 @@ export interface Job {
   company?: string | null;
   source?: string | null;
   placement_plan?: string;
-  application_method?: "direct";
+  application_method?: "direct" | "publisher" | "paused";
   source_date?: string;
   source_name?: string;
   source_url?: string;

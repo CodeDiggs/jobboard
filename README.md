@@ -15,6 +15,10 @@ For a production build, run `npm run build` in the frontend directory. Serve the
 
 Open `/?view=employer` for pricing and placements, or `/?view=account` to manage an account. Active paid banners take priority in their market. The CodeDiggs sites rotate in available space. Applicants can share a private PDF when applying to a directly posted job. [Payments, advertising, and applicant accounts](docs/marketplace.md)
 
+## Render hosting
+
+Deploy the root `render.yaml` from `main`. It serves the React app and Flask API at one HTTPS URL, stores the database on a persistent disk, and runs approved feed imports on that same disk. Render generates the two private app keys. The service can take employer drafts before Stripe is connected. [Hosting and Stripe setup](docs/marketplace.md#render-deployment)
+
 ## Listing refresh
 
 Run the refresh from `backend/`, with the same `DATABASE_URL` as the web service.

@@ -1,5 +1,6 @@
 from extensions import db
 from utils.countries import location_country
+from utils.application_policy import publisher_only
 from utils.source_policy import attribution
 
 
@@ -42,13 +43,16 @@ class Job(db.Model):
         }
         if self.placement:
             data.update(company=self.placement.company, salary_text=self.placement.salary_text,
-                        application_method="direct", placement_plan=self.placement.plan)
+                        application_method="paused" if publisher_only(self.country) else "direct",
+                        placement_plan=self.placement.plan)
         if self.origin:
             data.update(attribution(self.origin.source))
             if editions and self.origin.source in editions:
                 data["source_date"] = editions[self.origin.source]
         if not summary:
             data.update(description=self.description, apply_url=self.apply_url)
+            if not self.placement and any(publisher_only(c) for c, _ in locations):
+                data["application_method"] = "publisher"
             if len(locations) > 1:
                 data["locations"] = [{"country": c, "region": r} for c, r in locations]
             if self.deadline:

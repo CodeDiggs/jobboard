@@ -12,9 +12,10 @@ class Config:
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY") or SECRET_KEY
     STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY")
     STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET")
-    PUBLIC_APP_URL = os.environ.get("PUBLIC_APP_URL", "")
+    PUBLIC_APP_URL = os.environ.get("PUBLIC_APP_URL") or os.environ.get("RENDER_EXTERNAL_URL", "")
     RESUME_ENCRYPTION_KEY = os.environ.get("RESUME_ENCRYPTION_KEY")
     JOBBOARD_ENV = os.environ.get("JOBBOARD_ENV", "development")
+    JAPAN_PUBLISHER_APPLICATIONS_ONLY = os.environ.get("JOBBOARD_JAPAN_PUBLISHER_APPLICATIONS_ONLY", "").lower() == "true"
     PLACEMENT_PRICES = {key: int(os.environ.get(f"JOBBOARD_{key.upper()}_CENTS", default))
                         for key, default in (("standard", 2900), ("featured", 5900),
                                              ("spotlight", 9900), ("sponsor", 4900))}

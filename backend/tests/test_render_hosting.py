@@ -1,0 +1,83 @@
+import os
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from cryptography.fernet import Fernet
+from sqlalchemy.exc import OperationalError
+
+from app import create_app
+from extensions import db
+from models import Job, SourceRefresh
+from render_app import create_web_app
+from utils.source_policy import CATALOG
+
+
+class RenderTests(unittest.TestCase):
+    def setUp(self):
+        directory = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.database = "sqlite:///" + str(directory / "jobboard.db")
+        self.env = {"DATABASE_URL": self.database, "JOBBOARD_ENV": "production",
+                    "JWT_SECRET_KEY": Fernet.generate_key().decode(), "RESUME_ENCRYPTION_KEY": Fernet.generate_key().decode(),
+                    "PUBLIC_APP_URL": "", "RENDER_EXTERNAL_URL": "https://assigned.example"}
+        self.enterContext(patch.dict(os.environ, self.env))
+        self.frontend = directory / "dist"
+        (self.frontend / "assets").mkdir(parents=True)
+        (self.frontend / "index.html").write_text('<main>Job Board</main>')
+        (self.frontend / "assets/app-test.js").write_text("export {}")
+        self.enterContext(patch("render_app.FRONTEND", self.frontend))
+
+    def test_web_api_and_storage_share_one_origin_and_survive_restart(self):
+        app = create_web_app()
+        client = app.test_client()
+        self.assertEqual(app.config["PUBLIC_APP_URL"], self.env["RENDER_EXTERNAL_URL"])
+        self.assertEqual(app.config["JWT_SECRET_KEY"], self.env["JWT_SECRET_KEY"])
+        with client.get("/") as home:
+            self.assertEqual(home.status_code, 200)
+            self.assertTrue(home.cache_control.no_cache)
+        with client.get("/assets/app-test.js") as bundle:
+            self.assertEqual(bundle.status_code, 200)
+            self.assertTrue(bundle.cache_control.immutable)
+        self.assertEqual(client.get("/health").json["status"], "ok")
+        self.assertEqual(len(client.get("/api/plans").json["plans"]), 4)
+        self.assertEqual(client.get("/jobboard.db").status_code, 404)
+        with app.app_context():
+            db.session.add(Job(title="Persistent position", country="USA", region="New Jersey"))
+            db.session.commit()
+            db.engine.dispose()
+        again = create_web_app().test_client()
+        self.assertEqual(again.get("/api/jobs?country=US&page=1").json["total"], 1)
+
+    def test_dependent_health_and_required_host_secrets(self):
+        client = create_web_app().test_client()
+        with patch.object(db.session, "execute", side_effect=OperationalError(None, None, Exception())):
+            self.assertEqual(client.get("/health").status_code, 503)
+        with patch.object(db.session, "scalars", side_effect=OperationalError(None, None, Exception())):
+            busy = client.get("/api/banners")
+            self.assertEqual(busy.status_code, 503)
+            self.assertEqual(busy.headers["Retry-After"], "10")
+        for key, value in (("JWT_SECRET_KEY", ""), ("RESUME_ENCRYPTION_KEY", "invalid"),
+                           ("DATABASE_URL", "sqlite:///relative.db")):
+            with self.subTest(key=key), patch.dict(os.environ, {key: value}), self.assertRaises(RuntimeError):
+                create_web_app()
+
+    @unittest.skipUnless(os.name == "posix", "Render uses POSIX file locking")
+    def test_refresher_only_runs_due_open_sources_and_excludes_overlaps(self):
+        import fcntl
+        from utils.hosted_refresh import refresh_due
+        app = create_app({"SQLALCHEMY_DATABASE_URI": self.database})
+        with app.app_context():
+            for key, source in CATALOG.items():
+                if source["access"] == "open" and key not in {"jinji", "usajobs"}:
+                    db.session.add(SourceRefresh(source=key, started_ns=time.time_ns()))
+            db.session.commit()
+            path = Path(db.engine.url.database).with_suffix(".refresh.lock")
+        with patch("utils.hosted_refresh.refresh_source") as run:
+            with path.open("a") as held:
+                fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                refresh_due(app)
+                run.assert_not_called()
+            refresh_due(app)
+            self.assertEqual([c.args[0] for c in run.call_args_list], ["jinji", "usajobs"])

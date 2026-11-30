@@ -14,6 +14,7 @@ from models import ApplicantResume, JobApplication, Placement, User
 from utils import placement_billing as billing
 from utils import resumes
 from utils.countries import find_country
+from utils.application_policy import checkout_hold, publisher_only
 
 market = Blueprint("market", __name__)
 
@@ -139,7 +140,7 @@ def order_data(order):
     return dict(id=order.id, title=order.title, company=order.company, plan=order.plan, amount=order.amount,
                 days=order.days, country=order.country, status=billing.remaining_status(order), job_id=order.job_id,
                 starts_at=order.starts_at, ends_at=order.ends_at, description=order.description, region=order.region,
-                salary_text=order.salary_text, url=order.url)
+                salary_text=order.salary_text, url=order.url, checkout_hold=checkout_hold(order))
 
 
 @market.get("/placements")
@@ -244,6 +245,8 @@ def apply_job(user, job_id):
     if not db.session.execute(db.update(Placement).where(*eligible).values(status=Placement.status)).rowcount:
         abort(404, "This job is no longer accepting direct applications.")
     order = db.session.scalar(db.select(Placement).where(*eligible))
+    if publisher_only(order.country):
+        abort(409, "Direct applications for this job are paused during the Japan launch review.")
     resume = db.session.get(ApplicantResume, user.id)
     if not resume:
         abort(409, "Upload a résumé before applying.")

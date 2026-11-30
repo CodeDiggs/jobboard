@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from extensions import db
 from models import Job, JobDeadline, Placement, PlacementPayment
 from utils.countries import COUNTRIES
+from utils.application_policy import checkout_hold
 
 PLANS = {
     "standard": ("Standard", 30, "A job listing with applications and résumé downloads."),
@@ -38,6 +39,9 @@ def remaining_status(order):
 
 
 def checkout_session(order):
+    hold = checkout_hold(order)
+    if hold:
+        abort(409, hold)
     if not checkout_ready():
         abort(503, "Checkout is awaiting merchant setup. Your draft is saved.")
     if order.status not in ("draft", "pending"):

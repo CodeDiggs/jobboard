@@ -36,3 +36,19 @@ Use a durable database and set `JOBBOARD_ENV=production`, `JWT_SECRET_KEY`, and 
 Where the historical default SQLite database exists, the first unconfigured local start uses SQLite backup to copy it into the ignored `instance/jobboard-private.db`. Explicit database URLs keep the original data and add tables in place. If the deployment uses SQLite, mount its instance directory on persistent storage and use the same database for the web and refresh processes.
 
 Japan’s existing launch review now also covers direct applications, résumé storage, and sharing with employers. The applicability of its recruitment-information notification to CodeDiggs is still open. [Japan launch review](source-coverage.md#japan-launch-review) · [Ministry guidance](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/boshuujouhouteikyou.html)
+
+## Render deployment
+
+The root `render.yaml` defines one Oregon web service with 512 MB RAM and a 5 GB persistent disk. The service builds the React frontend and serves it alongside Flask via Gunicorn. The browser and API share one HTTPS origin. `/health` checks that the listings database can be read. The production database, including accounts and encrypted résumés, lives at `/var/data/jobboard.db`. Render generates separate persistent signing and résumé encryption keys on the first sync. Keep these stable for the lifetime of the data.
+
+After the service starts, it refreshes the eight open feeds on that same instance. It starts with Japan and the US, keeps each successful snapshot for 24 hours, and checks hourly for feeds due for another attempt. Collection errors preserve the previous inventory. A restart uses the timestamps on disk. The publisher permission register still governs all other sources.
+
+The production Blueprint enables `JOBBOARD_JAPAN_PUBLISHER_APPLICATIONS_ONLY`. Applicants can open original Japanese listings without signing in. Japan employer listing drafts are available while direct listing checkout and direct applications for those jobs are paused. Standalone sponsor banners can still link to external sites. Revisit this setting when the filing review is resolved. [Publisher permission contacts](permission-contacts.md) · [Japan launch review](source-coverage.md#japan-launch-review)
+
+### Activate Stripe on the hosted service
+
+1. Open the live Render service's HTTPS URL. In Stripe Workbench, add an event destination on that origin at `/api/billing/webhook`. Select the five events listed under **Configure payments** above. Choose events from your own account.
+2. In Render, enter `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` on the service's **Environment** page and deploy the saved changes. Both values must belong to the same Stripe account and mode. Use the Render-generated `RENDER_EXTERNAL_URL` for checkout returns or set `PUBLIC_APP_URL` to the verified custom HTTPS origin. The Blueprint leaves the merchant keys in Render.
+3. Check that `/api/plans` reports `checkout_ready` and that **For employers** offers checkout for an eligible draft. Complete the Stripe test-mode purchase, verify delivery and refund in the dashboard, then switch both secrets to the live configuration when ready. The board accepts drafts and runs its house banners while the merchant connection is pending.
+
+[Stripe event destinations](https://docs.stripe.com/webhooks) · [Render persistent disks](https://render.com/docs/disks)
