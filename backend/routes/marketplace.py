@@ -72,6 +72,7 @@ def owner_order(user, order_id):
 def plans():
     ready = billing.checkout_ready()
     return {"plans": [billing.public_plan(k) for k in billing.PLANS], "checkout_ready": ready,
+            "public_preview": current_app.config.get("PUBLIC_PREVIEW", False),
             "checkout_mode": billing.stripe_mode() if ready else None,
             "billing_portal_ready": bool(ready and current_app.config["STRIPE_BILLING_PORTAL_CONFIGURATION"])}
 

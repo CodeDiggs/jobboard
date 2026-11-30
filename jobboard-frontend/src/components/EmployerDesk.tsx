@@ -140,9 +140,9 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
         <button key={p.id} className="tier" aria-pressed={p.id === plan?.id} onClick={() => choosePlan(p.id)}>
           <span className="tier-name">{p.name}</span><strong>{money(p.amount)}</strong><span className="tier-duration">{p.days} days</span><p>{p.description}</p>
         </button>)}</div>
-      {!offers.data.checkout_ready && <p className="merchant-note">Checkout is awaiting merchant setup. Employers can save drafts now.</p>}
+      {!offers.data.public_preview && !offers.data.checkout_ready && <p className="merchant-note">Checkout is awaiting merchant setup. Employers can save drafts now.</p>}
       {offers.data.checkout_mode === "test" && <p className="merchant-note">Stripe test mode is active. Use a test payment method. No money is collected.</p>}
-      {user?.role === "employer" && plan ? <>
+      {offers.data.public_preview ? <p className="merchant-note">Employer accounts and paid placements will open after the public preview.</p> : user?.role === "employer" && plan ? <>
         <ListingForm key={draft?.id ?? plan.id} plan={plan} draft={draft} onCancel={() => setDraft(undefined)} countries={countries} onSave={() => {
           setVersion(v => v + 1); setDraft(undefined); setMessage("Draft saved to My placements.");
           document.getElementById("my-placements")?.scrollIntoView({ block: "start" });

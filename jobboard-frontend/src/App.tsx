@@ -13,6 +13,7 @@ import TopNav from "./components/TopNav";
 import Modal from "./components/Modal";
 import { browseHref, countryName, readBrowseLocation } from "./data/locations";
 import { useResource } from "./hooks/useResource";
+import { useBackendStatus } from "./hooks/useBackendStatus";
 
 function Retry({ message, onRetry }: { message: string; onRetry: () => void }) {
   return <div className="notice" role="alert"><p>{message}</p><button className="secondary-button" onClick={onRetry}>Try again</button></div>;
@@ -20,6 +21,7 @@ function Retry({ message, onRetry }: { message: string; onRetry: () => void }) {
 
 export default function App() {
   const { user } = useAuth();
+  const { online, publicPreview } = useBackendStatus();
   const [auth, setAuth] = useState<AuthMode | null>(null);
   const main = useRef<HTMLElement>(null);
   const [route, setRoute] = useState(readBrowseLocation);
@@ -67,7 +69,7 @@ export default function App() {
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
   return <div className="workspace-shell">
     <a className="skip-link" href="#main">Skip to jobs</a>
-    <TopNav onHome={() => navigate(null)} onEmployers={() => desk("employer")} onAccount={() => desk("account")} />
+    <TopNav online={online} publicPreview={publicPreview} onHome={() => navigate(null)} onEmployers={() => desk("employer")} onAccount={() => desk("account")} />
     <aside className="workspace-sidebar">{menu}</aside>
     {menuOpen && <Modal label="Browse locations" onClose={() => setMenuOpen(false)}>
       <div className="mobile-close"><button className="close-button" aria-label="Close locations" onClick={() => setMenuOpen(false)}>×</button></div>{menu}
@@ -83,7 +85,10 @@ export default function App() {
           </nav>
           <button className="secondary-button mobile-locations" onClick={() => setMenuOpen(true)}>Locations <span aria-hidden="true">☰</span></button>
         </div>
-        {route.view === "employer" || (route.view === "account" && user?.role === "employer")
+        {route.view === "account" && publicPreview !== false ?
+          <section className="market-panel"><h1>My account</h1>{publicPreview ? <><p>During the public preview, apply on the publisher’s website.</p>
+            <button className="secondary-button" onClick={() => navigate(null)}>Browse countries</button></> : <p>Connecting to the board…</p>}</section> :
+          route.view === "employer" || (route.view === "account" && user?.role === "employer")
           ? <><EmployerDesk key={user?.id ?? "guest"} countries={directory.data ?? []} />
               {user?.role === "employer" && <AccountAccess key={user.id} />}</>
           : route.view === "account" ? (user?.role === "seeker"
