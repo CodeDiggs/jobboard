@@ -18,6 +18,7 @@ def create_app(config=None):
     from routes.health_routes import health_bp
     from routes.job_routes import job_bp
     from utils.import_jobs import refresh_jobs
+    from utils.coverage import source_coverage
 
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(job_bp, url_prefix="/api")
@@ -27,6 +28,7 @@ def create_app(config=None):
     app.register_blueprint(aggregate_bp, url_prefix="/api/aggregate")
     app.register_blueprint(health_bp)
     app.cli.add_command(refresh_jobs)
+    app.cli.add_command(source_coverage)
     with app.app_context():
         db.create_all()
     return app

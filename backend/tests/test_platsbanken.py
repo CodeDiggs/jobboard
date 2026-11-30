@@ -124,7 +124,7 @@ class PlatsbankenTests(unittest.TestCase):
         self.assertIn("description", legacy.json[-1])
         keep_id = last["jobs"][-1]["id"]
         with self.app.app_context():
-            publish_snapshot("other", [{"id": "1", "title": "Another job", "country": "Germany", "region": ""}], 1)
+            publish_snapshot("nva", [{"id": "1", "title": "Another job", "country": "Germany", "region": ""}], 1)
         self.assertEqual(self.refresh(snapshot(ad(1, headline="Återpublicerad"))).exit_code, 0)
         self.assertEqual(self.client.get(f"/api/jobs/{keep_id}").json["title"], "Återpublicerad")
         self.assertEqual(self.client.get(f"/api/jobs/{first['jobs'][0]['id']}").status_code, 404)

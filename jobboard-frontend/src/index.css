@@ -175,3 +175,8 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
   .product-name { font-size: .8rem; }
   .workspace-footer { padding-block: 3px; }
 }
+
+.source-credit { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+.source-credit a, .job-facts a { text-decoration: underline; text-underline-offset: .16em; }
+.job-places { margin: 12px 0; }
+.job-places ul { padding-left: 1.4rem; }

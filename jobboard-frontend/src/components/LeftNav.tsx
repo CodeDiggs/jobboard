@@ -32,7 +32,7 @@ export default function LeftNav({ countries, regions, country, region, onCountry
         </details> : <div className="nav-flat" key="regions">{group.regions.map(regionButton)}</div>)}
     </> : countries?.map(item =>
       <button key={item.name} className="nav-item" onClick={() => onCountry(item.name)}>
-        <span className="nav-flag" aria-hidden="true">{countryFlag(item.name)}</span>{countryName(item.name)}
+        <span className="nav-flag" aria-hidden="true">{countryFlag(item.name, item.code)}</span>{countryName(item.name)}
       </button>)}
   </nav>;
 }
