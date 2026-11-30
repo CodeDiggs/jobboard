@@ -1,3 +1,4 @@
+import io
 import json
 import os
 import time
@@ -15,6 +16,7 @@ from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
 from utils.import_jobs import publish_snapshot
 from utils.jinji_feed import application_window, parse_notices
 from utils.partner_feed import fetch_partner
+from utils.public_datasets import fetch_czechia
 from utils.source_policy import BASE_FIELDS, PUBLIC_SCOPES, authorized
 from utils.usajobs_feed import fetch_usajobs
 
@@ -152,6 +154,20 @@ class OpenFeedTests(unittest.TestCase):
             publish_snapshot("usajobs", [dict(row, locations=[], expires_at=None)], 2)
         self.assertEqual(client.get("/api/jobs?country=Japan&page=1").json["total"], 0)
         self.assertEqual(client.get("/api/jobs?country=USA&page=1").json["jobs"][0]["id"], job_id)
+
+    def test_czech_publication_codes_anonymity_and_hourly_pay(self):
+        template = {"portalId": 1, "referencniCislo": "X", "expirace": None,
+                    "pozadovanaProfese": {"cs": "Mechanik"}, "mesicniMzdaOd": 180,
+                    "zamestnavatel": {"nazev": "Private employer"}, "mistoVykonuPrace": {"adresaText": "Private address"}}
+        cases = [("ano", "mesic"), ("anoeu", "hod"), ("anosp", "hod"), ("ne", "mesic"), ("other", "hod")]
+        rows = [dict(template, portalId=i, zverejnovat={"id": "ZverejnovatVpm/" + mode},
+                     typMzdy={"id": "TypMzdy/" + unit}) for i, (mode, unit) in enumerate(cases, 1)]
+        with patch("utils.public_datasets.fetch_response") as net:
+            net.return_value.__enter__.return_value.raw = io.BytesIO(json.dumps({"polozky": rows}).encode())
+            jobs = list(fetch_czechia())
+        self.assertEqual([j["id"] for j in jobs], ["1", "2", "3"])
+        self.assertEqual([j["salary_text"] for j in jobs], ["CZK 180 monthly", "CZK 180 hourly", "CZK 180 hourly"])
+        self.assertNotIn("Private", json.dumps(jobs))
 
     def test_usajobs_terminal_page_and_incomplete_inventory(self):
         records = [{"usajobsControlNumber": n, "positionOpeningStatus": "Accepting applications", "positionTitle": "Teacher",
