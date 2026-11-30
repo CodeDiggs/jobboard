@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { getCountryJobs, getDirectory, getRegionGroups, type Region } from "./api";
+import { getJobPage, getDirectory, getRegionGroups, type Region } from "./api";
 import JobList from "./components/JobList";
 import LeftNav from "./components/LeftNav";
 import TopNav from "./components/TopNav";
 import Modal from "./components/Modal";
 import { countryFlag, countryName } from "./data/locations";
 import { useResource } from "./hooks/useResource";
-
-const PAGE_SIZE = 100;
 
 function Retry({ message, onRetry }: { message: string; onRetry: () => void }) {
   return <div className="notice" role="alert"><p>{message}</p><button className="secondary-button" onClick={onRetry}>Try again</button></div>;
@@ -20,7 +18,9 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [page, setPage] = useState(1);
   const directory = useResource(getDirectory, "all");
-  const listings = useResource(getCountryJobs, country);
+  const query = new URLSearchParams({ country: country ?? "", page: String(page) });
+  if (region) query.set("region", region.code);
+  const listings = useResource(getJobPage, country ? query.toString() : null);
   const groups = useResource(getRegionGroups, country);
 
   useEffect(() => { main.current?.scrollTo(0, 0); }, [country, region, page]);
@@ -38,11 +38,7 @@ export default function App() {
   }
   const menu = <LeftNav countries={directory.data} regions={groups.data} country={country} region={region}
     onCountry={chooseCountry} onRegion={chooseRegion} regionsFailed={groups.failed} retryRegions={groups.retry} />;
-  const terms = region ? [region.name.toLowerCase(), region.code.toLowerCase()] : [];
-  const jobs = listings.data?.filter(job => !region || terms.some(term => job.region?.toLowerCase().includes(term))) ?? [];
-  const pages = Math.max(1, Math.ceil(jobs.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pages);
-  const start = (currentPage - 1) * PAGE_SIZE;
+  const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
   return <div className="workspace-shell">
     <a className="skip-link" href="#main">Skip to jobs</a>
     <TopNav onHome={() => chooseCountry(null)} />
@@ -78,11 +74,11 @@ export default function App() {
           </section>
         </> : <>
           <header className="page-heading"><h1>Jobs in {region?.name ?? countryName(country)}</h1>
-            {listings.data && <p aria-live="polite">{jobs.length.toLocaleString()} {jobs.length === 1 ? "listing" : "listings"}</p>}
+            {listings.data && <p aria-live="polite">{total.toLocaleString()} {total === 1 ? "listing" : "listings"}</p>}
           </header>
           {listings.failed ? <Retry message="Job listings could not be loaded." onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">Loading listings…</p> :
-            jobs.length ? <JobList key={(region?.code ?? "") + currentPage} jobs={jobs.slice(start, start + PAGE_SIZE)} /> :
+            jobs.length ? <JobList key={query.toString()} jobs={jobs} /> :
             <div className="notice"><h2>No current listings</h2><p>{region ? "Try browsing the whole country." : "Listings will appear here when openings are available."}</p>
               <button className="secondary-button" onClick={() => region ? chooseRegion(null) : chooseCountry(null)}>
                 {region ? "Browse all jobs in " + countryName(country) : "Browse other countries"}
