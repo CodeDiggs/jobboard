@@ -13,6 +13,7 @@ from extensions import db
 from models import Job, SourceRefresh
 from render_app import create_web_app
 from utils.source_policy import CATALOG
+from utils.preview_catalog import build_catalog
 
 
 class RenderTests(unittest.TestCase):
@@ -62,6 +63,31 @@ class RenderTests(unittest.TestCase):
                            ("DATABASE_URL", "sqlite:///relative.db")):
             with self.subTest(key=key), patch.dict(os.environ, {key: value}), self.assertRaises(RuntimeError):
                 create_web_app()
+
+    def test_free_build_packages_only_public_jobs_and_refuses_private_requests(self):
+        catalog = self.frontend.parent / "public-build" / "catalog.db"
+        def rows(source):
+            self.assertEqual(CATALOG[source]["access"], "open")
+            return [{"id": "public-1", "title": "Open position", "country": "Japan", "region": "Tokyo"}]
+        with patch("utils.import_jobs.source_rows", side_effect=rows):
+            build_catalog(catalog)
+        with patch("utils.preview_catalog.refresh_due"), self.assertRaises(RuntimeError):
+            build_catalog(catalog)
+        with patch("render_app.CATALOG_FILE", catalog), patch.dict(os.environ, {
+                "JOBBOARD_PUBLIC_PREVIEW": "true", "JWT_SECRET_KEY": "", "RESUME_ENCRYPTION_KEY": "",
+                "DATABASE_URL": "sqlite:////unused/private.db"}):
+            client = create_web_app().test_client()
+            self.assertTrue(client.get("/health").json["public_preview"])
+            self.assertTrue(client.get("/api/plans").json["public_preview"])
+            self.assertFalse(client.get("/api/plans").json["checkout_ready"])
+            self.assertEqual(client.get("/api/jobs?country=JP&page=1").json["total"],
+                             sum(s["access"] == "open" for s in CATALOG.values()))
+            self.assertEqual(client.get("/api/banners").json, [])
+            for path in ("/api/profile", "/api/me/resume", "/api/placements"):
+                self.assertEqual(client.get(path).status_code, 503)
+            for path in ("/api/register", "/api/placements", "/api/billing/webhook", "/api/jobs/1/applications"):
+                self.assertEqual(client.post(path).status_code, 503)
+            self.assertEqual(client.put("/api/me/resume").status_code, 503)
 
     @unittest.skipUnless(os.name == "posix", "Render uses POSIX file locking")
     def test_refresher_only_runs_due_open_sources_and_excludes_overlaps(self):

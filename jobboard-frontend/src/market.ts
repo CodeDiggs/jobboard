@@ -3,7 +3,7 @@ import { apiRequest, apiResponse, ApiError } from "./api";
 export const tokenKey = "codediggs.jobboard.token";
 export const expiredEvent = "jobboard-session-expired";
 export type Plan = { id: string; name: string; days: number; amount: number; currency: string; description: string };
-export type Offer = { plans: Plan[]; checkout_ready: boolean; checkout_mode: "test" | "live" | null; billing_portal_ready: boolean };
+export type Offer = { plans: Plan[]; public_preview?: boolean; checkout_ready: boolean; checkout_mode: "test" | "live" | null; billing_portal_ready: boolean };
 export type Placement = { id: string; plan: string; title: string; company: string; amount: number; days: number;
   description: string; region: string; salary_text: string; url: string | null;
   checkout_hold?: string | null; has_payment_document: boolean; status: string; job_id: number | null; country: string | null; ends_at: number | null };

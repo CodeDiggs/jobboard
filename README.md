@@ -17,7 +17,7 @@ Open `/?view=employer` for pricing and placements, or `/?view=account` to manage
 
 ## Render hosting
 
-Deploy the root `render.yaml` from `main`. It serves the React app and Flask API at one HTTPS URL, stores the database on a persistent disk, and runs approved feed imports on that same disk. Render generates the two private app keys. The service can take employer drafts before Stripe is connected. [Hosting and Stripe setup](docs/marketplace.md#render-deployment)
+The root `render.yaml` deploys the public directory to one free Render web service. The build packages current listings from approved sources. Visitors browse by country or region and apply through the publisher. Accounts, résumé storage and paid placements require a durable database. [Hosting and Stripe setup](docs/marketplace.md#render-deployment)
 
 ## Listing refresh
 

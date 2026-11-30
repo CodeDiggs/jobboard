@@ -1,6 +1,6 @@
 import time
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, current_app, jsonify
 from sqlalchemy.exc import SQLAlchemyError
 
 from extensions import db
@@ -17,4 +17,5 @@ def health_check():
     except SQLAlchemyError:
         db.session.rollback()
         return jsonify(status="unavailable"), 503
-    return jsonify(status="ok", uptime_seconds=round(time.monotonic() - started, 2))
+    return jsonify(status="ok", uptime_seconds=round(time.monotonic() - started, 2),
+                   public_preview=current_app.config.get("PUBLIC_PREVIEW", False))
