@@ -17,6 +17,9 @@ from utils.feed_common import country_code
 from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
 from utils.jinji_feed import fetch_jinji
 from utils.jersey import fetch_jersey
+from utils.edmonton import fetch_edmonton
+from utils.helsinki import fetch_helsinki
+from utils.icmr import fetch_icmr
 from utils.partner_feed import fetch_partner
 from utils.public_datasets import fetch_czechia, fetch_france, fetch_latvia, fetch_nyc, fetch_taiwan
 from utils.euskadi import fetch_euskadi
@@ -150,7 +153,8 @@ def source_rows(source):
     require_permission(source)
     feeds = {"platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
-             "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france}
+             "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "edmonton": fetch_edmonton,
+             "helsinkicity": fetch_helsinki, "icmr": fetch_icmr}
     if source in feeds:
         return feeds[source]()
     method = grants()[source].get("method")
@@ -194,7 +198,7 @@ def refresh_source(source):
                 ids.add(str(row["id"]))
                 if count % 10000 == 0:
                     click.echo(f"Downloaded {count:,} listings from {source}…")
-            if CATALOG[source]["access"] == "open" and not ids:
+            if CATALOG[source]["access"] == "open" and not ids and not CATALOG[source].get("allow_empty"):
                 raise ValueError("No current identifiable vacancies in the national or municipal export")
         except (ValueError, OSError, JSONError, requests.RequestException, KeyError) as error:
             raise click.ClickException(f"Refresh failed. Previous listings are intact. {error}") from error
