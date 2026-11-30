@@ -1,3 +1,5 @@
+from flask import current_app
+
 from extensions import db
 from utils.countries import location_country
 from utils.application_policy import publisher_only
@@ -51,7 +53,7 @@ class Job(db.Model):
                 data["source_date"] = editions[self.origin.source]
         if not summary:
             data.update(description=self.description, apply_url=self.apply_url)
-            if not self.placement and any(publisher_only(c) for c, _ in locations):
+            if not self.placement and (current_app.config.get("PUBLIC_PREVIEW") or any(publisher_only(c) for c, _ in locations)):
                 data["application_method"] = "publisher"
             if len(locations) > 1:
                 data["locations"] = [{"country": c, "region": r} for c, r in locations]

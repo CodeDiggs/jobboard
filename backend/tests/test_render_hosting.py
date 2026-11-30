@@ -68,6 +68,9 @@ class RenderTests(unittest.TestCase):
         catalog = self.frontend.parent / "public-build" / "catalog.db"
         def rows(source):
             self.assertEqual(CATALOG[source]["access"], "open")
+            if source == "usajobs":
+                return [{"id": "public-us", "title": "Open US position", "country": "USA", "region": "New York",
+                         "apply_url": "https://www.usajobs.gov/job/123456789"}]
             return [{"id": "public-1", "title": "Open position", "country": "Japan", "region": "Tokyo"}]
         with patch("utils.import_jobs.source_rows", side_effect=rows):
             build_catalog(catalog)
@@ -81,7 +84,11 @@ class RenderTests(unittest.TestCase):
             self.assertTrue(client.get("/api/plans").json["public_preview"])
             self.assertFalse(client.get("/api/plans").json["checkout_ready"])
             self.assertEqual(client.get("/api/jobs?country=JP&page=1").json["total"],
-                             sum(s["access"] == "open" for s in CATALOG.values()))
+                             sum(s["access"] == "open" for k, s in CATALOG.items() if k != "usajobs"))
+            us = client.get("/api/jobs?country=US&page=1").json["jobs"][0]
+            detail = client.get(f"/api/jobs/{us['id']}").json
+            self.assertEqual(detail["application_method"], "publisher")
+            self.assertEqual(detail["apply_url"], "https://www.usajobs.gov/job/123456789")
             self.assertEqual(client.get("/api/banners").json, [])
             for path in ("/api/profile", "/api/me/resume", "/api/placements"):
                 self.assertEqual(client.get(path).status_code, 503)
