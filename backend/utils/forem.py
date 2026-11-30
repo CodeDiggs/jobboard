@@ -1,5 +1,6 @@
 """The separately licensed Belgian collection from Le Forem."""
 import fcntl
+import hashlib
 import os
 import sqlite3
 import time
@@ -7,7 +8,7 @@ from contextlib import closing, contextmanager
 from datetime import date, datetime
 from itertools import chain
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryFile
 from zoneinfo import ZoneInfo
 
 import ijson
@@ -61,7 +62,7 @@ def version():
     return None
 
 
-def store_collection(path, data, published):
+def store_collection(path, data, published, digest=None):
     # A completed, immutable file lets existing readers finish their own edition.
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=path.parent, prefix=".forem-", delete=False) as tmp:
@@ -69,7 +70,7 @@ def store_collection(path, data, published):
     try:
         with closing(sqlite3.connect(staged)) as conn:
             conn.executescript("""
-                CREATE TABLE publication (edition TEXT NOT NULL);
+                CREATE TABLE publication (edition TEXT NOT NULL, digest TEXT);
                 CREATE TABLE ads (id INTEGER PRIMARY KEY, title TEXT NOT NULL, company TEXT,
                     starts TEXT NOT NULL, ends TEXT NOT NULL, regions TEXT NOT NULL);
                 CREATE INDEX ad_dates ON ads(ends, starts);
@@ -96,7 +97,7 @@ def store_collection(path, data, published):
                 count += 1
             if not count:
                 raise ValueError("The export had no identifiable Belgian vacancies")
-            conn.execute("INSERT INTO publication VALUES (?)", (published,))
+            conn.execute("INSERT INTO publication VALUES (?, ?)", (published, digest))
             conn.commit()
         os.replace(staged, path)
         return count
@@ -115,12 +116,24 @@ def refresh_forem():
     published = datetime.fromisoformat(metadata["data_processed"])
     if published.tzinfo is None:
         raise ValueError("Missing time zone on the Belgian edition")
-    previous = edition()
-    if previous and published <= datetime.fromisoformat(previous):
+    with open_collection() as conn:
+        previous = conn.execute("SELECT * FROM publication").fetchone() if conn else None
+    if previous and published < datetime.fromisoformat(previous["edition"]):
         return
-    with fetch_response(DATASET + "/exports/json", params={"select": FIELDS}, stream=True) as response:
-        response.raw.decode_content = True
-        count = store_collection(path, response.raw, published.isoformat())
+    # The publisher can add, edit or withdraw ads while data_processed still
+    # names the same edition. Compare the actual export in stable record order.
+    query = {"select": FIELDS, "where": "lieuxtravailregionnuts='BE'", "order_by": "numerooffreforem"}
+    with fetch_response(DATASET + "/exports/json", params=query, stream=True) as response, TemporaryFile() as data:
+        checksum = hashlib.sha256()
+        for chunk in response.iter_content(chunk_size=65536):
+            checksum.update(chunk)
+            data.write(chunk)
+        digest = checksum.hexdigest()
+        if (previous and previous["edition"] == published.isoformat()
+                and "digest" in previous.keys() and previous["digest"] == digest):
+            return
+        data.seek(0)
+        count = store_collection(path, data, published.isoformat(), digest)
     current_app.logger.info("Published %s Belgian vacancies from Le Forem", count)
 
 

@@ -122,6 +122,16 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(len(self.client.get("/api/banners").json), 1)
         self.assertEqual(self.client.post(f'/api/jobs/{ad["job_id"]}/applications', json={"name":"Buyer","consent": True}, headers=self.seeker).status_code, 404)
 
+    def test_closing_sponsor_banner_changes_the_public_revision(self):
+        sponsor = self.draft("sponsor", "")
+        self.event("checkout.session.completed", self.checkout(sponsor))
+        before = self.client.get("/api/listing-version").json["revision"]
+        self.assertTrue(self.client.get("/api/banners?country=US").json)
+        ended = self.client.post("/api/placements/" + sponsor["id"] + "/close", headers=self.employer)
+        self.assertEqual(ended.status_code, 200)
+        self.assertNotEqual(before, self.client.get("/api/listing-version").json["revision"])
+        self.assertEqual(self.client.get("/api/banners?country=US").json, [])
+
     def test_payment_evidence_and_reversal_delivery_order(self):
         order = self.draft()
         paid = self.checkout(order)
