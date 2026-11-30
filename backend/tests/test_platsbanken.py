@@ -87,6 +87,10 @@ class PlatsbankenTests(unittest.TestCase):
         self.assertEqual((len(first["jobs"]), first["total"], first["pages"]), (100, 265, 3))
         self.assertEqual((len(last["jobs"]), last["page"]), (65, 3))
         self.assertTrue({j["id"] for j in first["jobs"]}.isdisjoint(j["id"] for j in last["jobs"]))
+        legacy = self.client.get("/api/aggregate/all?country=Sweden")
+        self.assertTrue(legacy.is_streamed)
+        self.assertEqual(len(legacy.json), 265)
+        self.assertIn("description", legacy.json[-1])
         keep_id = last["jobs"][-1]["id"]
         with self.app.app_context():
             publish_snapshot("other", [{"id": "1", "title": "Another job", "country": "Germany", "region": ""}], 1)

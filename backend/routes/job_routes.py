@@ -1,4 +1,4 @@
-from flask import Blueprint, abort, jsonify, request
+from flask import Blueprint, Response, abort, current_app, jsonify, request, stream_with_context
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
@@ -44,8 +44,19 @@ def listing_response(source=None):
         summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(Job.id.desc())
         jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
         return jsonify(jobs=[job.to_dict(summary=True) for job in jobs], total=total, page=page, pages=pages)
-    jobs = db.session.scalars(query.order_by(Job.id.desc())).all()
-    return jsonify([job.to_dict() for job in jobs])
+    # Keep the original full-array API usable for feeds larger than worker memory.
+    @stream_with_context
+    def all_listings():
+        statement = query.order_by(Job.id.desc()).execution_options(yield_per=250)
+        with db.session.scalars(statement) as jobs:
+            yield "["
+            separator = ""
+            for batch in jobs.partitions(250):
+                yield separator + ",".join(current_app.json.dumps(job.to_dict()) for job in batch)
+                separator = ","
+            yield "]\n"
+
+    return Response(all_listings(), mimetype="application/json")
 
 
 @job_bp.get("/jobs/<int:job_id>")
