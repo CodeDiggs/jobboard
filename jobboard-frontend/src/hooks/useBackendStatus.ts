@@ -1,23 +1,21 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { apiRequest } from "../api";
 
-export function useBackendStatus(apiUrl: string) {
+export function useBackendStatus() {
   const [online, setOnline] = useState<boolean | null>(null);
-
-  async function checkStatus() {
-    try {
-      const res = await fetch(`${apiUrl}/health`);
-      if (res.ok) setOnline(true);
-      else setOnline(false);
-    } catch {
-      setOnline(false);
-    }
-  }
-
   useEffect(() => {
-    checkStatus(); // initial check
-    const interval = setInterval(checkStatus, 30000); // every 30s
-    return () => clearInterval(interval);
+    const controller = new AbortController();
+    async function check() {
+      try {
+        const health = await apiRequest<{ status: string }>("/health", { signal: controller.signal });
+        if (!controller.signal.aborted) setOnline(health.status === "ok");
+      } catch {
+        if (!controller.signal.aborted) setOnline(false);
+      }
+    }
+    void check();
+    const timer = window.setInterval(check, 30000);
+    return () => { controller.abort(); window.clearInterval(timer); };
   }, []);
-
   return online;
 }
