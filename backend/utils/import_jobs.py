@@ -15,8 +15,10 @@ from utils.source_policy import CATALOG, grant_digest, grants, require_permissio
 from utils.feed_common import country_code
 from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
 from utils.jinji_feed import fetch_jinji
+from utils.jersey import fetch_jersey
 from utils.partner_feed import fetch_partner
 from utils.public_datasets import fetch_czechia, fetch_france, fetch_latvia, fetch_nyc, fetch_taiwan
+from utils.euskadi import fetch_euskadi
 from utils.usajobs_feed import fetch_usajobs
 from utils.platsbanken import fetch_platsbanken_jobs
 from utils.scrape_gaijinpot import fetch_gaijinpot_jobs
@@ -135,7 +137,7 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
 def source_rows(source):
     require_permission(source)
     feeds = {"platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
-             "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
+             "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
              "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france}
     if source in feeds:
         return feeds[source]()

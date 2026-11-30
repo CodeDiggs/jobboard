@@ -31,6 +31,8 @@ class CountryDirectoryTests(unittest.TestCase):
             profile = {c["code"]: c for c in directory}
             self.assertTrue(profile["JP"]["has_domestic_source"])
             self.assertFalse(profile["VN"]["has_domestic_source"])
+            self.assertTrue(profile["JE"]["has_domestic_source"])
+            self.assertFalse(any(board["name"] == "Publicjobs Ireland" for board in profile["IE"]["boards"]))
             self.assertIn({"name": "TopCV", "url": "https://www.topcv.vn/"}, profile["VN"]["boards"])
             self.assertEqual(self.client.get("/api/jobs?country=XK&page=1").json["jobs"], [])
             self.assertEqual(len(self.client.get("/api/regions?country=JPN").json), 47)

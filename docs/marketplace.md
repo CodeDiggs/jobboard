@@ -50,7 +50,7 @@ Japan’s existing launch review now also covers direct applications, résumé s
 
 ## Render deployment
 
-The root `render.yaml` configures the existing `codediggs-jobboard` Oregon web service with 0.5 CPU, 512 MB of memory and one 5 GB persistent disk. The web instance costs $7 per month and the disk costs $1.25 per month at current rates. React and Flask share one HTTPS origin. `/health` checks the database. Approved job feeds populate the disk on the first start and are checked hourly for their daily refresh. [Render pricing](https://render.com/pricing) · [Persistent disks](https://render.com/docs/disks)
+The root `render.yaml` configures the existing `codediggs-jobboard` Oregon web service with 0.5 CPU, 512 MB of memory and one 5 GB persistent disk. The web instance costs $7 per month and the disk costs $1.25 per month at current rates. React and Flask share one HTTPS origin. `/health` checks the database. Approved job feeds populate the disk on the first start and are checked hourly. The Jersey feed is due hourly, Platsbanken every six hours and the other feeds daily. [Render pricing](https://render.com/pricing) · [Persistent disks](https://render.com/docs/disks)
 
 The service keeps SQLite at `/var/data/jobboard.db` and uses two independent Render-generated secrets for sessions and résumé encryption. Back up these keys separately from the database. Keep the existing disk and secret values when redeploying. The optional free preview uses `JOBBOARD_PUBLIC_PREVIEW=true` and requires running `python -m utils.preview_catalog` from `backend/` in the build with that flag set. It accepts public searches only.
 
