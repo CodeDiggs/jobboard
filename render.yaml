@@ -6,16 +6,12 @@ services:
     region: oregon
     plan: 0.5c-512mb
     numInstances: 1
-    buildCommand: python -m pip install -r requirements.txt && npm --prefix jobboard-frontend ci --include=dev && npm --prefix jobboard-frontend run build
+    buildCommand: python -m pip install -r requirements.txt && npm --prefix jobboard-frontend ci --include=dev && npm --prefix jobboard-frontend run build && cd backend && python -m utils.preview_catalog
     startCommand: cd backend && gunicorn -c render_gunicorn.py 'render_app:create_web_app()'
     healthCheckPath: /health
     autoDeployTrigger: commit
     domains:
       - ijoboard.com
-    disk:
-      name: jobboard-data
-      mountPath: /var/data
-      sizeGB: 5
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.14"
@@ -24,15 +20,7 @@ services:
       - key: JOBBOARD_ENV
         value: production
       - key: JOBBOARD_PUBLIC_PREVIEW
-        value: "false"
-      - key: DATABASE_URL
-        value: sqlite:////var/data/jobboard.db
-      - key: JWT_SECRET_KEY
-        generateValue: true
-      - key: RESUME_ENCRYPTION_KEY
-        generateValue: true
-      - key: PUBLIC_APP_URL
-        value: https://ijoboard.com
+        value: "true"
       - key: JOBBOARD_REFRESH_OPEN
         value: "true"
       - key: JOBBOARD_JAPAN_PUBLISHER_APPLICATIONS_ONLY
