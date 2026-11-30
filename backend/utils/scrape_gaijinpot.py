@@ -1,111 +1,84 @@
-# backend/utils/scrape_gaijinpot.py
+import re
+from decimal import Decimal
+from itertools import islice
+from urllib.parse import urljoin, urlsplit
 
-from typing import List, Dict, Optional
 import requests
 from bs4 import BeautifulSoup
 
-Job = Dict[str, object]
+from utils.locations import region_terms
+
+BASE = "https://jobs.gaijinpot.com"
+START = BASE + "/en/job"
 
 
-def fetch_gaijinpot_jobs(
-    limit: Optional[int] = None,
-    region: Optional[str] = None
-) -> List[Job]:
-    """
-    Scrape GaijinPot job listings across multiple pages.
+def _board_url(base, href):
+    url = urlsplit(urljoin(base, href))
+    if url.scheme != "https" or url.netloc != urlsplit(BASE).netloc:
+        raise ValueError("Unexpected GaijinPot link destination")
+    return url._replace(fragment="").geturl()
 
-    - Follows pagination: /en/job, /en/job?page=2, ...
-    - Selects all <div class="card gpjs-open-link"> job cards.
-    - Extracts title, company, salary, location, and apply_url.
-    - Optionally filters by region (substring in Location/title).
-    - If limit is None → no numeric cap (scrape all pages).
-    """
 
-    BASE = "https://jobs.gaijinpot.com"
-    next_path = "/en/job"
+def _single_salary(text):
+    # Keep the source wording for ranges, units and negotiable amounts.
+    match = re.fullmatch(r"(?:¥|JPY\s*)([\d,]+(?:\.\d+)?)([KM]?)(?:\s*/\s*(?:Hour|Day|Week|Month|Year))?", text, re.I)
+    if not match:
+        return None
+    factor = {"": 1, "K": 1000, "M": 1000000}[match[2].upper()]
+    return int(Decimal(match[1].replace(",", "")) * factor)
 
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/118.0 Safari/537.36"
-        )
-    }
 
-    jobs: List[Job] = []
-    region_filter = (region or "").strip().lower() or None
+def parse_page(html, page_url=START):
+    soup = BeautifulSoup(html, "html.parser")
+    cards = soup.select("div.card.gpjs-open-link")
+    if not cards and not soup.find(string=re.compile(r"^\s*No jobs found[.!]?\s*$", re.I)):
+        raise ValueError("Unrecognized GaijinPot results page")
+    jobs = []
+    for card in cards:
+        link = card.select_one("h3.card-heading a[href]")
+        if not link or not link.get_text(strip=True):
+            raise ValueError("A GaijinPot listing is missing its title or link")
+        url = _board_url(page_url, link["href"])
+        match = re.search(r"/job/(\d+)(?:/|$)", urlsplit(url).path)
+        if not match:
+            raise ValueError("A GaijinPot listing has an unrecognized job URL")
+        details = {}
+        for label in card.select("dl dt"):
+            value = label.find_next_sibling()
+            if value and value.name == "dd":
+                details[label.get_text(strip=True)] = value.get_text(" ", strip=True)
+        salary = details.get("Salary", "")
+        jobs.append({
+            "id": match[1], "source": "gaijinpot", "title": link.get_text(" ", strip=True),
+            "apply_url": url, "country": "Japan", "region": details.get("Location", ""),
+            "company": details.get("Company"), "salary_text": salary or None,
+            "salary": _single_salary(salary), "currency": "JPY" if "¥" in salary or "JPY" in salary else None,
+            "visa_type": details.get("Visa"), "description": None,
+        })
+    next_link = soup.select_one("ul.pagination a.pagination_next[href]")
+    if not next_link:
+        for item in soup.select("ul.pagination li"):
+            page_range = re.fullmatch(r"[\d,]+\s*[-–]\s*([\d,]+)\s+of\s+([\d,]+)", item.get_text(strip=True), re.I)
+            if page_range and int(page_range[1].replace(",", "")) < int(page_range[2].replace(",", "")):
+                raise ValueError("Incomplete GaijinPot pagination")
+    return jobs, _board_url(page_url, next_link["href"]) if next_link else None
 
-    while next_path and (limit is None or len(jobs) < limit):
-        url = BASE + next_path
-        print(f"[GaijinPot] Fetching HTML → {url}")
-        res = requests.get(url, headers=headers, timeout=15)
-        res.raise_for_status()
 
-        soup = BeautifulSoup(res.text, "html.parser")
-
-        # ✅ ALL job cards, not just spotlight
-        cards = soup.select("div.card.gpjs-open-link")
-        print(f"[GaijinPot] Found {len(cards)} cards on this page")
-
-        for card in cards:
-            if limit is not None and len(jobs) >= limit:
-                break
-
-            # Title + link
-            title_a = card.select_one("h3.card-heading a")
-            title = title_a.get_text(strip=True) if title_a else ""
-            href = title_a["href"] if (title_a and title_a.has_attr("href")) else ""
-            full_url = f"{BASE}{href}" if href.startswith("/") else href
-
-            # Map dt/dd pairs from <dl> into a dict
-            details: Dict[str, str] = {}
-            dts = card.select("dl dt")
-            dds = card.select("dl dd")
-            for dt_tag, dd_tag in zip(dts, dds):
-                key = dt_tag.get_text(strip=True)
-                value = dd_tag.get_text(strip=True)
-                details[key] = value
-
-            company = details.get("Company", "")
-            salary_text = details.get("Salary", "")
-            location_text = details.get("Location", "")
-
-            # Optional: numeric salary
-            salary_num = (
-                int("".join(ch for ch in salary_text if ch.isdigit()))
-                if any(ch.isdigit() for ch in salary_text)
-                else None
-            )
-
-            # ✅ Region filtering
-            if region_filter:
-                loc_low = location_text.lower()
-                title_low = title.lower()
-                if region_filter not in loc_low and region_filter not in title_low:
-                    continue
-
-            jobs.append(
-                {
-                    "id": len(jobs),  # global index
-                    "title": title,
-                    "company": company,
-                    "description": "",
-                    "apply_url": full_url,
-                    "country": "Japan",
-                    "region": location_text,  # raw text e.g. "Tokyo, Japan"
-                    "visa_type": "Work Visa",  # placeholder
-                    "salary": salary_num,
-                    "currency": "JPY",
-                    "source": "gaijinpot",
-                }
-            )
-
-        # 🔁 Follow pagination: look for "Next" link
-        next_link = soup.select_one("ul.pagination a.pagination_next[href]")
-        if next_link:
-            next_path = next_link["href"]
-        else:
-            next_path = None  # no more pages
-
-    print(f"[GaijinPot] Scraped {len(jobs)} job(s) total after filtering")
-    return jobs
+def fetch_gaijinpot_jobs(limit=None, region=None):
+    url = START
+    seen_pages = set()
+    jobs = {}
+    terms = [term.casefold() for term in region_terms(region)] if region else []
+    with requests.Session() as session:
+        session.headers["User-Agent"] = "CodeDiggsJobBoard/1.0 (+https://codediggs.com/)"
+        while url and (limit is None or len(jobs) < limit):
+            if url in seen_pages:
+                raise ValueError("GaijinPot pagination repeated a page")
+            seen_pages.add(url)
+            response = session.get(url, timeout=15)
+            response.raise_for_status()
+            rows, url = parse_page(response.text, url)
+            for row in rows:
+                if not terms or any(term in row["region"].casefold() for term in terms):
+                    jobs.setdefault(row["id"], row)
+    return list(islice(jobs.values(), limit))

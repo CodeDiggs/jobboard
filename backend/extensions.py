@@ -14,7 +14,7 @@ def init_extensions(app):
     # CORS: we did this earlier—keep credentials + exact origin for Vite
     cors.init_app(
         app,
-        resources={r"/api/*": {"origins": ["http://localhost:5173"]}},
+        resources={r"/(?:api/.*|health)$": {"origins": app.config["CORS_ORIGINS"]}},
         supports_credentials=True
     )
 

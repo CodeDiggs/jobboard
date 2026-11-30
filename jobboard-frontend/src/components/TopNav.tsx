@@ -1,61 +1,29 @@
 import { useState } from "react";
-import { useAuth } from "../context/AuthContext";
-import LoginModal from "./LoginModal";
-import RegisterModal from "./RegisterModal";
+import { useAuth } from "../context/auth";
 import { useBackendStatus } from "../hooks/useBackendStatus";
+import AuthDialog, { type AuthMode } from "./AuthDialog";
 
-export default function TopNav({
-  onMenuToggle,
-  className = "",
-}: {
-  onMenuToggle: () => void;
-  className?: string;
-}) {
+export default function TopNav({ onHome }: { onHome: () => void }) {
   const { user, logout } = useAuth();
-  const apiUrl = import.meta.env.VITE_API_URL;
-  const online = useBackendStatus(apiUrl);
-  const [showLogin, setShowLogin] = useState(false);
-  const [showRegister, setShowRegister] = useState(false);
-
-  return (
-    <header
-      className={`flex items-center justify-between bg-gray-800 px-4 py-2 text-white shadow-md dark:bg-gray-900 ${className}`}
-    >
-      <div className="flex items-center space-x-2">
-        <button onClick={onMenuToggle} className="sm:hidden text-2xl">☰</button>
-        <h1 className="text-lg font-semibold">🌐 International Job Board</h1>
-      </div>
-
-      <div className="flex items-center space-x-3">
-        {!user ? (
-          <>
-            <button onClick={() => setShowLogin(true)} className="rounded bg-blue-600 px-3 py-1 text-sm hover:bg-blue-700">
-              Log In
-            </button>
-            <button onClick={() => setShowRegister(true)} className="rounded bg-green-600 px-3 py-1 text-sm hover:bg-green-700">
-              Register
-            </button>
-          </>
-        ) : (
-          <>
-            <span className="text-sm">{user.email} ({user.role})</span>
-            <button onClick={logout} className="rounded bg-gray-700 px-2 py-1 text-sm hover:bg-gray-600">
-              Log Out
-            </button>
-          </>
-        )}
-      </div>
-      {/* ✅ backend status indicator */}
-      {online === null ? (
-        <div className="w-3 h-3 rounded-full bg-gray-500 animate-pulse ml-3" />
-      ) : online ? (
-        <div className="w-3 h-3 rounded-full bg-green-500 ml-3" />
-      ) : (
-        <div className="w-3 h-3 rounded-full bg-red-500 ml-3" />
-      )}
-      {showLogin && <LoginModal onClose={() => setShowLogin(false)} />}
-      {showRegister && <RegisterModal onClose={() => setShowRegister(false)} />}
-    </header>
-  );
+  const online = useBackendStatus();
+  const [auth, setAuth] = useState<AuthMode | null>(null);
+  const status = online === null ? "Connecting" : online ? "Service online" : "Service offline";
+  return <header className="workspace-header">
+    <div className="brand">
+      <a className="wordmark" href="https://codediggs.com/">CodeDiggs</a>
+      <span className="brand-divider" aria-hidden="true" />
+      <button className="product-name" onClick={onHome}>Job Board</button>
+    </div>
+    <div className="header-actions">
+      <span className="connection" title={status}><i data-online={online} />{status}</span>
+      {user ? <>
+        <span className="account-name" title={user.email}>{user.email}</span>
+        <button className="secondary-button" onClick={logout}>Log out</button>
+      </> : <>
+        <button className="text-button" onClick={() => setAuth("login")}>Log in</button>
+        <button className="primary-button" onClick={() => setAuth("register")}>Register</button>
+      </>}
+    </div>
+    {auth && <AuthDialog mode={auth} onClose={() => setAuth(null)} />}
+  </header>;
 }
-

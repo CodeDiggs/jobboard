@@ -1,40 +1,38 @@
+import { useState } from "react";
 import type { Job } from "../api";
+import { useAuth } from "../context/auth";
+import { jobLocation, jobPay } from "../data/jobs";
+import AuthDialog from "./AuthDialog";
+import Modal from "./Modal";
 
-type Props = {
-  job: Job | null;
-  onClose: () => void;
-};
+function applicationUrl(value?: string | null) {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    if (["https:", "http:"].includes(url.protocol)) return url.href;
+  } catch { /* Some older local rows have no valid application URL. */ }
+}
 
-export default function JobModal({ job, onClose }: Props) {
+export default function JobModal({ job, onClose }: { job: Job | null; onClose: () => void }) {
+  const [signingIn, setSigningIn] = useState(false);
+  const { user } = useAuth();
   if (!job) return null;
-
-  const openApply = () => {
-    if (job.apply_url) {
-      window.open(job.apply_url, "_blank", "noopener,noreferrer");
-    }
-  };
-
-  return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center px-4">
-      <div className="bg-white dark:bg-gray-900 p-6 rounded-xl w-full max-w-md shadow-xl">
-        <h2 className="text-2xl font-bold">{job.title}</h2>
-        <p className="text-gray-600 dark:text-gray-300">
-          {job.region}, {job.country}{job.visa_type ? ` — ${job.visa_type}` : ""}
-        </p>
-        {job.salary !== undefined && job.currency && (
-          <p className="mt-2">💰 {job.salary.toLocaleString()} {job.currency}</p>
-        )}
-        {job.description && <p className="mt-3">{job.description}</p>}
-
-        <div className="mt-5 flex gap-2">
-          <button className="px-3 py-1.5 rounded bg-blue-600 text-white" onClick={openApply}>
-            Apply
-          </button>
-          <button className="px-3 py-1.5 rounded bg-gray-200 dark:bg-gray-700" onClick={onClose}>
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+  if (signingIn) return <AuthDialog mode="login" onClose={() => setSigningIn(false)} />;
+  const url = applicationUrl(job.apply_url);
+  const pay = jobPay(job);
+  return <Modal label={job.title} onClose={onClose}>
+    <div className="modal-heading"><div>
+      {job.company && <p className="company">{job.company}</p>}<h2>{job.title}</h2>
+    </div><button className="close-button" aria-label="Close" onClick={onClose}>×</button></div>
+    <dl className="job-facts">
+      {jobLocation(job) && <><dt>Location</dt><dd>{jobLocation(job)}</dd></>}
+      {pay && <><dt>Salary</dt><dd>{pay}</dd></>}
+      {job.visa_type && <><dt>Visa</dt><dd>{job.visa_type}</dd></>}
+      {job.source && job.source !== "local" && <><dt>Source</dt><dd>{job.source === "gaijinpot" ? "GaijinPot" : job.source}</dd></>}
+    </dl>
+    {job.description && <p className="description">{job.description}</p>}
+    {url && user?.role === "seeker" && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">Apply on original site <span aria-hidden="true">↗</span></a>}
+    {url && !user && <button className="primary-button" onClick={() => setSigningIn(true)}>Log in to apply</button>}
+    {!url && <p className="muted">An application link is unavailable for this listing.</p>}
+  </Modal>;
 }

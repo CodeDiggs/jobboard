@@ -1,0 +1,32 @@
+from flask import Flask
+
+from extensions import db, init_extensions
+
+
+def create_app(config=None):
+    app = Flask(__name__, instance_relative_config=True)
+    app.config.from_object("config.Config")
+    if config:
+        app.config.update(config)
+    init_extensions(app)
+
+    from routes.aggregate_routes import aggregate_bp
+    from routes.auth_routes import auth_bp
+    from routes.external.gaijinpot_routes import gaijinpot_bp
+    from routes.external.indeed_routes import indeed_bp
+    from routes.external.japanjobs_routes import japanjobs_bp
+    from routes.health_routes import health_bp
+    from routes.job_routes import job_bp
+    from utils.import_jobs import refresh_jobs
+
+    app.register_blueprint(auth_bp, url_prefix="/api")
+    app.register_blueprint(job_bp, url_prefix="/api")
+    app.register_blueprint(indeed_bp, url_prefix="/api/indeed")
+    app.register_blueprint(japanjobs_bp, url_prefix="/api/japanjobs")
+    app.register_blueprint(gaijinpot_bp, url_prefix="/api/gaijinpot")
+    app.register_blueprint(aggregate_bp, url_prefix="/api/aggregate")
+    app.register_blueprint(health_bp)
+    app.cli.add_command(refresh_jobs)
+    with app.app_context():
+        db.create_all()
+    return app
