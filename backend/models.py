@@ -1,4 +1,5 @@
 from extensions import db
+from utils.countries import location_country
 from utils.source_policy import attribution
 
 
@@ -26,7 +27,8 @@ class Job(db.Model):
     deadline = db.relationship("JobDeadline", uselist=False, cascade="all, delete-orphan")
 
     def to_dict(self, *, summary=False, country="", terms=(), editions=None):
-        locations = [(self.country, self.region), *((p.country, p.region) for p in self.places)]
+        locations = list(dict.fromkeys([(location_country(self.country), self.region),
+                                        *((location_country(p.country), p.region) for p in self.places)]))
         selected = next(((c, r) for c, r in locations if (not country or c.casefold() == country.casefold())
                          and (not terms or any(term.casefold() in r.casefold() for term in terms))), locations[0])
         data = {

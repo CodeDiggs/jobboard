@@ -22,13 +22,17 @@ python -m flask --app app:create_app refresh-jobs all-open
 python -m flask --app app:create_app source-coverage
 ```
 
-The coverage report lists every ISO country and territory, plus Kosovo when represented in the database. It distinguishes a domestic source, jobs stationed there by other sources, sources awaiting authorization, and countries where a domestic source still needs verification. It never infers work location from an employer's headquarters. The public directory shows the markets it has postings for and the original country navigation.
+The public directory and the coverage report include all 249 ISO countries and territories, plus Kosovo under the user-assigned code XK. Each market has a page even when it has zero listings. Readers can search by name, common aliases or code, or filter to markets with jobs. Local board links on an empty country page open the publisher's own site. Regions come from known workplaces and the board’s existing regional navigation. Country counts include a posting once per market even when the primary and secondary workplaces use different spellings. [Country code conventions](https://op.europa.eu/en/web/eu-vocabularies/countries-and-territories)
+
+The report identifies configured domestic sources, overseas workplace listings, candidate publishers and missing sources. Use `source-coverage --country US` or substitute another code or name. Multi-country candidates include markets in Indeed's country selector, named Careerjet recruiting markets and the EURES network. The Careerjet list omits its ambiguous “Virgin Islands” label. Employer posting markets and the availability of a partner feed can differ. Country setup and source discovery do not activate collection. [Indeed markets](https://www.indeed.com/countries) · [Careerjet markets](https://www.careerjet.com/recruiter/hire-abroad) · [EURES network](https://eures.europa.eu/employers/advertise-job_en)
 
 ### Japan launch review
 
 Japan’s Ministry of Health, Labour and Welfare describes a separate advance notification for certain recruitment-information services that collect and use information about job seekers. Its examples include member registration and email addresses. CodeDiggs currently asks seekers to log in before following an application link. Before a public Japan rollout, confirm whether the rule applies to this U.S.-operated service and its account flow. The National Personnel Authority licence covers reuse of its vacancy notices. [Ministry guidance](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/boshuujouhouteikyou.html) · [Ministry examples](https://www.mhlw.go.jp/content/001250176.pdf)
 
 ## Boards awaiting agreements
+
+The contact register lists the responsible entity, contact route, market scope, decision needed and outreach status for every source awaiting authorization or review. [Publisher permission contacts](permission-contacts.md)
 
 | Board | Route |
 | --- | --- |

@@ -60,6 +60,21 @@ def grant_digest(source, approvals):
     return hashlib.sha256(json.dumps(approvals[source], sort_keys=True).encode()).hexdigest()
 
 
+def market_sources(code, approvals):
+    opened, held, review = [], [], []
+    for source, policy in CATALOG.items():
+        if code not in policy["markets"]:
+            continue
+        if authorized(source, approvals) and (policy["access"] == "open" or
+                any(market in approvals[source]["markets"] for market in (code, "*"))):
+            opened.append(source)
+        elif policy["access"] == "review":
+            review.append(source)
+        else:
+            held.append(source)
+    return opened, held, review
+
+
 def require_permission(source, approvals=None):
     if not authorized(source, approvals):
         raise ValueError(f"{source} is disabled. See docs/source-coverage.md for the provider's access conditions.")
