@@ -1,8 +1,12 @@
+import time
+
 from flask import Blueprint, Response, abort, current_app, jsonify, request, stream_with_context
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
-from models import Job, JobOrigin
+from models import Job, JobDeadline, JobOrigin, JobPlace, SourcePublication
+from utils.feed_common import country_code
+from utils.source_policy import CATALOG, authorized, grant_digest, grants
 from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
 
 job_bp = Blueprint("job", __name__)
@@ -14,20 +18,44 @@ def visible_jobs():
         Job.title == "Software Engineer", Job.country == "Japan", Job.region == "Tokyo",
         Job.apply_url.is_not_distinct_from("https://example.com/apply"), JobOrigin.job_id.is_(None),
     )
-    return db.select(Job).outerjoin(Job.origin).options(contains_eager(Job.origin)).where(
-        db.or_(JobOrigin.job_id.is_(None), JobOrigin.active.is_(True)), db.not_(demo),
+    approvals = grants()
+    open_sources = [key for key, value in CATALOG.items() if value["access"] == "open"]
+    allowed = [JobOrigin.source.in_(open_sources)]
+    for key in approvals:
+        if key not in open_sources and authorized(key, approvals):
+            imported = db.select(SourcePublication.source).where(
+                SourcePublication.source == key, SourcePublication.digest == grant_digest(key, approvals))
+            allowed.append(JobOrigin.source.in_(imported))
+    return db.select(Job).outerjoin(Job.origin).options(
+        contains_eager(Job.origin), db.selectinload(Job.places), db.joinedload(Job.deadline),
+    ).where(
+        db.or_(JobOrigin.job_id.is_(None), db.and_(JobOrigin.active.is_(True), db.or_(*allowed))),
+        ~Job.deadline.has(JobDeadline.expires_at <= int(time.time())), db.not_(demo),
     )
+
+
+def source_editions():
+    return dict(db.session.execute(db.select(SourcePublication.source, SourcePublication.source_date)
+                                    .where(SourcePublication.source_date.is_not(None))).all())
 
 
 def listing_response(source=None):
     query = visible_jobs()
+    editions = source_editions()
     country = request.args.get("country", "").strip()
     region = request.args.get("region", "").strip()
-    if country:
-        query = query.where(db.func.lower(Job.country) == country.lower())
+    terms = ()
     if region:
         terms = region_terms(region) if not country or country.casefold() == "japan" else (region,)
-        query = query.where(db.or_(*(Job.region.icontains(term, autoescape=True) for term in terms)))
+    if country or terms:
+        def place_match(model):
+            filters = []
+            if country:
+                filters.append(db.func.lower(model.country) == country.lower())
+            if terms:
+                filters.append(db.or_(*(model.region.icontains(t, autoescape=True) for t in terms)))
+            return db.and_(*filters)
+        query = query.where(db.or_(place_match(Job), Job.places.any(place_match(JobPlace))))
     if source:
         query = query.where(JobOrigin.source == source)
     if "page" in request.args or "page_size" in request.args:
@@ -43,7 +71,7 @@ def listing_response(source=None):
         page = min(page, pages)
         summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(Job.id.desc())
         jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
-        return jsonify(jobs=[job.to_dict(summary=True) for job in jobs], total=total, page=page, pages=pages)
+        return jsonify(jobs=[job.to_dict(summary=True, country=country, terms=terms, editions=editions) for job in jobs], total=total, page=page, pages=pages)
     # Keep the original full-array API usable for feeds larger than worker memory.
     @stream_with_context
     def all_listings():
@@ -52,7 +80,7 @@ def listing_response(source=None):
             yield "["
             separator = ""
             for batch in jobs.partitions(250):
-                yield separator + ",".join(current_app.json.dumps(job.to_dict()) for job in batch)
+                yield separator + ",".join(current_app.json.dumps(job.to_dict(country=country, terms=terms, editions=editions)) for job in batch)
                 separator = ","
             yield "]\n"
 
@@ -64,16 +92,33 @@ def get_job_detail(job_id):
     job = db.session.scalar(visible_jobs().where(Job.id == job_id))
     if job is None:
         abort(404)
-    return jsonify(job.to_dict())
+    return jsonify(job.to_dict(editions=source_editions()))
+
+
+def visible_places():
+    visible = visible_jobs().with_only_columns(Job.id, Job.country, Job.region).cte("visible")
+    return db.union_all(
+        db.select(visible.c.id, visible.c.country, visible.c.region),
+        db.select(JobPlace.job_id, JobPlace.country, JobPlace.region).join(visible, visible.c.id == JobPlace.job_id),
+    ).subquery()
+
+
+def country_counts():
+    places = visible_places()
+    query = db.select(places.c.country, db.func.count(db.distinct(places.c.id))).group_by(places.c.country).order_by(places.c.country)
+    return dict(db.session.execute(query).all())
 
 
 @job_bp.get("/countries")
 def get_countries():
-    counts_query = visible_jobs().with_only_columns(Job.country, db.func.count(Job.id)).group_by(Job.country).order_by(Job.country)
-    counts = dict(db.session.execute(counts_query).all())
+    counts = country_counts()
     countries = list(dict.fromkeys([*COUNTRY_REGIONS, *counts]))
     if request.args.get("counts") == "1":
-        return jsonify([{"name": country, "count": counts.get(country, 0)} for country in countries])
+        entries = [{"name": country, "count": counts.get(country, 0)} for country in countries]
+        if request.args.get("iso") == "1":
+            for entry in entries:
+                entry["code"] = country_code(entry["name"])
+        return jsonify(entries)
     return jsonify(countries)
 
 
@@ -84,7 +129,8 @@ def get_regions():
         return jsonify(JAPAN_GROUPS)
     regions = set(COUNTRY_REGIONS.get(country, ()))
     if country != "Japan":
-        active = visible_jobs().with_only_columns(Job.region).where(Job.country == country).distinct()
+        places = visible_places()
+        active = db.select(places.c.region).where(places.c.country == country).distinct()
         regions.update(filter(None, db.session.scalars(active)))
     ordered = sorted(regions)
     if request.args.get("grouped") == "1":

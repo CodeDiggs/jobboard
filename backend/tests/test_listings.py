@@ -1,5 +1,8 @@
+import json
+import os
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from requests import HTTPError, Response
@@ -23,7 +26,18 @@ def response(body):
     return result
 
 
-class ParserTests(unittest.TestCase):
+class GrantedGaijinPotTests(unittest.TestCase):
+    def setUp(self):
+        super().setUp()
+        grant = {"gaijinpot": {"reference": "fixture only", "method": "html", "markets": ["JP"], "scopes": [
+            "automated_collection", "local_storage", "commercial_public_display", "public_api_distribution"]}}
+        self.enterContext(patch("utils.scrape_gaijinpot.time.sleep"))
+        path = Path(self.enterContext(TemporaryDirectory())) / "grants.json"
+        path.write_text(json.dumps(grant))
+        self.enterContext(patch.dict(os.environ, {"JOBBOARD_SOURCE_GRANTS": str(path)}))
+
+
+class ParserTests(GrantedGaijinPotTests):
     def test_saved_page_ids_pay_and_pagination(self):
         rows, next_url = parse_page(SNAPSHOT)
         self.assertEqual(next_url, START + "?page=2")
@@ -38,25 +52,26 @@ class ParserTests(unittest.TestCase):
     def test_crawl_follows_next_and_keeps_source_ids(self):
         last = SNAPSHOT.replace('href="/en/job/157277"', 'href="/en/job/999999"')
         last = last.replace("pagination_next", "finished").replace("1 - 80 of 232", "81 - 160 of 160")
-        with patch("requests.Session.get", side_effect=[response(SNAPSHOT), response(last)]) as get:
+        with patch("requests.Session.get", side_effect=[response("User-agent: *\nAllow: /"), response(SNAPSHOT), response(last)]) as get:
             rows = fetch_gaijinpot_jobs()
         self.assertEqual(len(rows), 81)
         self.assertIn("999999", {row["id"] for row in rows})
-        self.assertEqual(get.call_args_list[1].args[0], START + "?page=2")
+        self.assertEqual(get.call_args_list[2].args[0], START + "?page=2")
 
     def test_suspicious_or_incomplete_results_fail(self):
         with self.assertRaises(ValueError):
             parse_page("<html>Service temporarily unavailable</html>")
         with self.assertRaises(ValueError):
             parse_page(SNAPSHOT.replace("pagination_next", "missing"))
-        with patch("requests.Session.get", side_effect=[response(SNAPSHOT), response(SNAPSHOT)]):
+        with patch("requests.Session.get", side_effect=[response("User-agent: *\nAllow: /"), response(SNAPSHOT), response(SNAPSHOT)]):
             with self.assertRaisesRegex(ValueError, "repeated"):
                 fetch_gaijinpot_jobs()
         self.assertEqual(parse_page(EMPTY), ([], None))
 
 
-class BoardTests(unittest.TestCase):
+class BoardTests(GrantedGaijinPotTests):
     def setUp(self):
+        super().setUp()
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
         self.client = self.app.test_client()
         self.rows, _ = parse_page(SNAPSHOT)

@@ -1,6 +1,8 @@
 """Current Platsbanken ads from the Swedish Public Employment Service's JobStream."""
 
 import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -34,8 +36,15 @@ def normalize_ad(ad):
     title = (ad.get("headline") or "").strip()
     if not ad_id.isascii() or not ad_id.isdecimal() or not title:
         raise ValueError("A Swedish ad is missing a valid Platsbanken ID or headline")
+    deadlines = []
+    for key in ("application_deadline", "last_publication_date"):
+        if ad.get(key):
+            deadline = datetime.fromisoformat(ad[key].replace("Z", "+00:00"))
+            if deadline.tzinfo is None:
+                deadline = deadline.replace(tzinfo=ZoneInfo("Europe/Stockholm"))
+            deadlines.append(int(deadline.timestamp()))
     return {
-        "id": ad_id,
+        "id": ad_id, "expires_at": min(deadlines) if deadlines else None,
         "title": title,
         "country": "Sweden",
         "region": address.get("region") or "",

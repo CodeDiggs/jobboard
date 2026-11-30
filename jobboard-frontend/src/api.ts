@@ -10,10 +10,16 @@ export interface Job {
   description?: string | null;
   company?: string | null;
   source?: string | null;
+  source_date?: string;
+  source_name?: string;
+  source_url?: string;
+  terms_url?: string;
+  credit?: string;
+  locations?: { country: string; region: string }[];
   apply_url?: string | null;
 }
 
-export type Country = { name: string; count: number };
+export type Country = { name: string; count: number; code?: string | null };
 export type Region = { name: string; code: string };
 export type RegionGroup = { name: string | null; regions: Region[] };
 
@@ -38,7 +44,7 @@ export async function apiRequest<T>(path: string, options?: RequestInit): Promis
 
 export const getCountries = () => apiRequest<string[]>("/api/countries");
 export const getDirectory = (_key: string, signal: AbortSignal) =>
-  apiRequest<Country[]>("/api/countries?counts=1", { signal });
+  apiRequest<Country[]>("/api/countries?counts=1&iso=1", { signal });
 
 export const getRegions = (country: string) =>
   apiRequest<string[]>("/api/regions?" + new URLSearchParams({ country }));

@@ -14,8 +14,6 @@ function applicationUrl(value?: string | null) {
   } catch { /* Some older local rows have no valid application URL. */ }
 }
 
-const sourceNames: Record<string, string> = { gaijinpot: "GaijinPot", platsbanken: "Platsbanken" };
-
 export default function JobModal({ job, onClose }: { job: Job | null; onClose: () => void }) {
   const [signingIn, setSigningIn] = useState(false);
   const { user } = useAuth();
@@ -34,8 +32,10 @@ export default function JobModal({ job, onClose }: { job: Job | null; onClose: (
       {jobLocation(job) && <><dt>Location</dt><dd>{jobLocation(job)}</dd></>}
       {pay && <><dt>Salary</dt><dd>{pay}</dd></>}
       {job.visa_type && <><dt>Visa</dt><dd>{job.visa_type}</dd></>}
-      {job.source && job.source !== "local" && <><dt>Source</dt><dd>{sourceNames[job.source] ?? job.source}</dd></>}
+      {job.source && job.source !== "local" && <><dt>Source</dt><dd><a href={job.source_url} target="_blank" rel="noopener noreferrer">{job.credit ?? job.source_name ?? job.source}{job.source_date && " · " + job.source_date}</a>{job.terms_url && <> · <a href={job.terms_url} target="_blank" rel="noopener noreferrer">Usage terms</a></>}</dd></>}
     </dl>
+    {full?.locations && <details className="job-places"><summary>All {full.locations.length} locations</summary>
+      <ul>{full.locations.map(p => <li key={p.country + "/" + p.region}>{jobLocation({ ...job, ...p })}</li>)}</ul></details>}
     {detail.failed ? <div role="alert"><p>Job details could not be loaded.</p>
       <button className="secondary-button" onClick={detail.retry}>Try again</button></div> :
       full === undefined ? <p role="status">Loading job details…</p> :
@@ -43,6 +43,8 @@ export default function JobModal({ job, onClose }: { job: Job | null; onClose: (
       full.description && <p className="description">{full.description}</p>}
     {url && user?.role === "seeker" && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">Apply on original site <span aria-hidden="true">↗</span></a>}
     {url && !user && <button className="primary-button" onClick={() => setSigningIn(true)}>Log in to apply</button>}
-    {full && !url && <p className="muted">An application link is unavailable for this listing.</p>}
+    {full && !url && (job.source_url
+      ? <a className="secondary-button" href={job.source_url} target="_blank" rel="noopener noreferrer">Find this listing on {job.source_name} ↗</a>
+      : <p className="muted">An application link is unavailable for this listing.</p>)}
   </Modal>;
 }

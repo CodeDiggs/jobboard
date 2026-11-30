@@ -6,4 +6,4 @@ japanjobs_bp = Blueprint("japanjobs", __name__)
 
 @japanjobs_bp.get("/jobs")
 def get_japanjobs_jobs():
-    return listing_response("japanjobs")
+    return listing_response("jobsinjapan")

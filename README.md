@@ -15,10 +15,11 @@ For a production build, run `npm run build` in the frontend directory. Serve the
 
 Run the refresh from `backend/`, with the same `DATABASE_URL` as the web service.
 
-- **Sweden · Platsbanken.** Run `python -m flask --app app:create_app refresh-jobs platsbanken`. It downloads Arbetsförmedlingen’s complete JobStream snapshot, selects active ads whose primary workplace is in Sweden, and links to the original Swedish ad. Ads without a named county appear in the national results. The feed is available under CC0 and requires no API key. [Official data and terms](https://data.arbetsformedlingen.se/dataservice/jobstream/) · [JobStream API](https://jobstream.api.jobtechdev.se/)
-- **Japan · GaijinPot.** With publication rights for this source, run `python -m flask --app app:create_app refresh-jobs gaijinpot`. The original HTML capture is an offline test fixture.
+Run `python -m flask --app app:create_app refresh-jobs all-open` to update every reviewed open source. Supply a source name such as `jinji`, `usajobs` or `platsbanken` to refresh a single inventory. Run `python -m flask --app app:create_app source-coverage` for country-by-country source status and current counts.
 
-Refreshes finish downloading before updating the database. A successful refresh preserves listing IDs, reopens returning ads, and retires ads missing from that source. A failed transfer leaves the previous publication available. The website reads stored results in pages of 100 and loads full descriptions when opened. Indeed and JapanJobs have no live importer.
+Imports stage the full inventory before they update the database. A successful publication preserves listing IDs and retires missing ads. Jobs with multiple workplaces are searchable in each applicable country. The website reads stored results in pages of 100 and loads full descriptions on demand. The grant checks apply to collection, country counts, job details and JSON exports.
+
+The source guide records the published terms, exact inventory, pending publisher programs and an unsent request for Indeed’s U.S. partnership team. [Source coverage and permissions](docs/source-coverage.md)
 
 ## Verification
 

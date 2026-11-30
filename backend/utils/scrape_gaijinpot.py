@@ -1,12 +1,16 @@
 import re
+import time
 from decimal import Decimal
 from itertools import islice
 from urllib.parse import urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 
 import requests
 from bs4 import BeautifulSoup
 
 from utils.locations import region_terms
+from utils.feed_common import AGENT
+from utils.source_policy import grants, require_html_permission
 
 BASE = "https://jobs.gaijinpot.com"
 START = BASE + "/en/job"
@@ -65,18 +69,36 @@ def parse_page(html, page_url=START):
 
 
 def fetch_gaijinpot_jobs(limit=None, region=None):
+    require_html_permission("gaijinpot")
     url = START
     seen_pages = set()
     jobs = {}
     terms = [term.casefold() for term in region_terms(region)] if region else []
     with requests.Session() as session:
-        session.headers["User-Agent"] = "CodeDiggsJobBoard/1.0 (+https://codediggs.com/)"
+        session.headers["User-Agent"] = AGENT
+        robots = RobotFileParser()
+        policy = session.get(BASE + "/robots.txt", timeout=15, allow_redirects=False)
+        if policy.status_code == 200:
+            robots.parse(policy.text.splitlines())
+        elif policy.status_code == 404:
+            robots.parse([])
+        else:
+            raise ValueError("Could not verify the publisher's robots policy")
+        rate = robots.request_rate(AGENT)
+        pause = max(float(grants()["gaijinpot"].get("request_interval_seconds", 2)), robots.crawl_delay(AGENT) or 0,
+                    rate.seconds / rate.requests if rate else 0)
         while url and (limit is None or len(jobs) < limit):
             if url in seen_pages:
                 raise ValueError("GaijinPot pagination repeated a page")
             seen_pages.add(url)
-            response = session.get(url, timeout=15)
+            if not robots.can_fetch(AGENT, url):
+                raise ValueError("The publisher's robots policy disallows this listing page")
+            time.sleep(pause)
+            require_html_permission("gaijinpot")
+            response = session.get(url, timeout=15, allow_redirects=False)
             response.raise_for_status()
+            if response.status_code != 200:
+                raise ValueError("Expected an approved GaijinPot listing page")
             rows, url = parse_page(response.text, url)
             for row in rows:
                 if not terms or any(term in row["region"].casefold() for term in terms):

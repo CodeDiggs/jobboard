@@ -5,11 +5,19 @@ from tempfile import TemporaryFile
 
 import click
 import requests
+from ijson import JSONError
 from flask.cli import with_appcontext
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from extensions import db
-from models import Job, JobOrigin, SourceRefresh
+from models import Job, JobOrigin, JobPlace, JobDeadline, SourceRefresh, SourcePublication
+from utils.source_policy import CATALOG, grant_digest, grants, require_permission
+from utils.feed_common import country_code
+from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
+from utils.jinji_feed import fetch_jinji
+from utils.partner_feed import fetch_partner
+from utils.public_datasets import fetch_czechia, fetch_france, fetch_latvia, fetch_nyc, fetch_taiwan
+from utils.usajobs_feed import fetch_usajobs
 from utils.platsbanken import fetch_platsbanken_jobs
 from utils.scrape_gaijinpot import fetch_gaijinpot_jobs
 
@@ -38,8 +46,29 @@ def _claim_refresh(source, started_ns):
     return True
 
 
-def publish_snapshot(source, rows, started_ns):
+def current_digest(source):
+    approvals = grants()
+    require_permission(source, approvals)
+    return None if CATALOG[source]["access"] == "open" else grant_digest(source, approvals)
+
+
+def permitted_rows(source, rows):
+    if CATALOG[source]["access"] == "open":
+        yield from rows
+        return
+    markets = grants()[source]["markets"]
+    for row in rows:
+        places = [(row["country"], row["region"]), *row.get("locations", [])]
+        allowed = [(c, r) for c, r in places if "*" in markets or country_code(c) in markets]
+        if allowed:
+            yield {**row, "country": allowed[0][0], "region": allowed[0][1], "locations": allowed[1:]}
+
+
+def publish_snapshot(source, rows, started_ns, *, collected_under=None):
     """Publish a complete fetch atomically. Preserve IDs, including for jobs that reopen."""
+    digest = current_digest(source)
+    if collected_under is not None and collected_under != digest:
+        raise ValueError("The source agreement changed during collection")
     # SQLite's default rollback journal blocks browsers during a national import.
     if db.engine.dialect.name == "sqlite":
         with db.engine.connect() as connection:
@@ -48,15 +77,24 @@ def publish_snapshot(source, rows, started_ns):
     with db.session.begin():
         if not _claim_refresh(source, started_ns):
             return False
+        source_date = None
         active_ids = db.select(JobOrigin.external_id).where(JobOrigin.source == source, JobOrigin.active.is_(True))
         missing = set(db.session.scalars(active_ids))
-        for batch in _batches(rows):
+        for batch in _batches(permitted_rows(source, rows)):
             current = {str(row["id"]): row for row in batch}
-            query = db.select(JobOrigin).options(db.joinedload(JobOrigin.job)).where(
+            query = db.select(JobOrigin).options(
+                db.joinedload(JobOrigin.job).selectinload(Job.places),
+                db.joinedload(JobOrigin.job).joinedload(Job.deadline),
+            ).where(
                 JobOrigin.source == source, JobOrigin.external_id.in_(current),
             )
             existing = {origin.external_id: origin for origin in db.session.scalars(query)}
             for external_id, row in current.items():
+                edition = row.get("source_date")
+                if edition:
+                    if source_date and source_date != edition:
+                        raise ValueError("Inconsistent publication dates within the inventory")
+                    source_date = edition
                 origin = existing.get(external_id)
                 if origin is None:
                     origin = JobOrigin(source=source, external_id=external_id, job=Job())
@@ -66,36 +104,91 @@ def publish_snapshot(source, rows, started_ns):
                 origin.salary_text = row.get("salary_text")
                 for field in ("title", "country", "region", "salary", "currency", "description", "visa_type", "apply_url"):
                     setattr(origin.job, field, row.get(field))
+                job = origin.job
+                places = {tuple(p) for p in row.get("locations", ())} - {(job.country, job.region)}
+                by_place = {(p.country, p.region): p for p in job.places}
+                for place in by_place.keys() - places:
+                    job.places.remove(by_place[place])
+                for country, region in sorted(places - by_place.keys()):
+                    job.places.append(JobPlace(country=country, region=region))
+                expires_at = row.get("expires_at")
+                if expires_at is None:
+                    job.deadline = None
+                elif job.deadline:
+                    job.deadline.expires_at = expires_at
+                else:
+                    job.deadline = JobDeadline(expires_at=expires_at)
             db.session.flush()
             missing.difference_update(current)
         for batch in _batches(missing):
             db.session.execute(db.update(JobOrigin).where(
                 JobOrigin.source == source, JobOrigin.external_id.in_(batch),
             ).values(active=False))
+        if current_digest(source) != digest:
+            raise ValueError("The source agreement changed during publication")
+        db.session.merge(SourcePublication(source=source, digest=digest, source_date=source_date))
     return True
 
 
+def source_rows(source):
+    require_permission(source)
+    feeds = {"platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
+             "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
+             "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france}
+    if source in feeds:
+        return feeds[source]()
+    method = grants()[source].get("method")
+    partner_apis = {"hkcivil": fetch_hkcivil, "reliefweb": fetch_reliefweb}
+    if method == "api" and source in partner_apis:
+        return partner_apis[source]()
+    if source == "gaijinpot" and method == "html":
+        return fetch_gaijinpot_jobs()
+    return fetch_partner(source)
+
+
 @click.command("refresh-jobs")
-@click.argument("source", type=click.Choice(["gaijinpot", "platsbanken"]))
+@click.argument("source", type=click.Choice([*CATALOG, "all-open"]))
 @with_appcontext
 def refresh_jobs(source):
     """Fetch a complete listing snapshot for a source you have permission to publish."""
+    if source == "all-open":
+        failed = []
+        for key, item in CATALOG.items():
+            if item["access"] == "open":
+                try:
+                    refresh_source(key)
+                except click.ClickException as error:
+                    click.echo(f"{key}: {error}", err=True)
+                    failed.append(key)
+        if failed:
+            raise click.ClickException("Failed sources: " + ", ".join(failed))
+    else:
+        refresh_source(source)
+
+
+def refresh_source(source):
     started_ns = time.time_ns()
-    fetch = fetch_platsbanken_jobs if source == "platsbanken" else fetch_gaijinpot_jobs
     # Finish the network transfer before taking a database write lock.
     with TemporaryFile(mode="w+", encoding="utf-8") as staged:
         ids = set()
         try:
-            for count, row in enumerate(fetch(), 1):
+            collected_under = current_digest(source)
+            for count, row in enumerate(permitted_rows(source, source_rows(source)), 1):
                 staged.write(json.dumps(row, ensure_ascii=False) + "\n")
                 ids.add(str(row["id"]))
                 if count % 10000 == 0:
                     click.echo(f"Downloaded {count:,} listings from {source}…")
-        except (ValueError, requests.RequestException) as error:
+            if CATALOG[source]["access"] == "open" and not ids:
+                raise ValueError("No current identifiable vacancies in the national or municipal export")
+        except (ValueError, OSError, JSONError, requests.RequestException, KeyError) as error:
             raise click.ClickException(f"Refresh failed. Previous listings are intact. {error}") from error
         staged.seek(0)
         click.echo(f"Updating the database from {source}…")
-        if publish_snapshot(source, map(json.loads, staged), started_ns):
+        try:
+            published = publish_snapshot(source, map(json.loads, staged), started_ns, collected_under=collected_under)
+        except (ValueError, SQLAlchemyError) as error:
+            raise click.ClickException(f"Could not publish {source}. Database changes were rolled back ({type(error).__name__}).") from error
+        if published:
             click.echo(f"Published {len(ids)} listings from {source}.")
         else:
             click.echo("A newer refresh was already published.")

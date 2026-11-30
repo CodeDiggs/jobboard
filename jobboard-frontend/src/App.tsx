@@ -66,7 +66,7 @@ export default function App() {
             {directory.failed ? <Retry message="The country directory could not be loaded." onRetry={directory.retry} /> :
               !directory.data ? <p className="muted" role="status">Loading countries…</p> :
               <div className="country-grid">{directory.data.map(item => <button className="country-card" key={item.name} onClick={() => chooseCountry(item.name)}>
-                <span className="country-flag" aria-hidden="true">{countryFlag(item.name)}</span>
+                <span className="country-flag" aria-hidden="true">{countryFlag(item.name, item.code)}</span>
                 <span className="country-title">{countryName(item.name)}</span>
                 <span className="country-count">{item.count.toLocaleString()} {item.count === 1 ? "listing" : "listings"}</span>
                 <span className="card-arrow" aria-hidden="true">→</span>
