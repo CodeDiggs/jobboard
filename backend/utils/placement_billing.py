@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 
 from extensions import db
 from models import EmployerBillingCustomer, Job, JobDeadline, Placement, PlacementPayment
+from utils.listing_version import mark_listings_changed
 from utils.countries import COUNTRIES
 from utils.application_policy import checkout_hold
 
@@ -220,6 +221,8 @@ def fulfill(session):
     updated = db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "pending",
         Placement.attempt == order.attempt).values(status=status,
         session_id=session["id"], payment_intent=intent, starts_at=now, ends_at=now if payment.reversed else ends))
+    if updated.rowcount and status == "active":
+        mark_listings_changed()
     if updated.rowcount and status == "active" and order.plan != "sponsor":
         job = Job(title=order.title, country=COUNTRIES[order.country].name, region=order.region or "",
                   description=order.description, deadline=JobDeadline(expires_at=ends))
@@ -228,6 +231,8 @@ def fulfill(session):
 
 def end_placement(order, status):
     now = int(time.time())
+    if order.status == "active":
+        mark_listings_changed()
     order.status = status
     order.ends_at = min(order.ends_at or now, now)
     if order.job_id:

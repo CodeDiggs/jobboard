@@ -28,16 +28,18 @@ export function filterCountries(countries: Country[], input: string, withListing
 export function readBrowseLocation() {
   const params = new URLSearchParams(window.location.search);
   const page = Number(params.get("page"));
-  return { view: params.get("view"), country: params.get("country"), region: params.get("region"),
+  const collectionPage = Number(params.get("collection_page"));
+  return { collectionPage: Number.isSafeInteger(collectionPage) && collectionPage > 0 ? collectionPage : 1, view: params.get("view"), country: params.get("country"), region: params.get("region"),
     page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
 }
 
-export function browseHref(country: string | null, region: string | null = null, page = 1) {
+export function browseHref(country: string | null, region: string | null = null, page = 1, collectionPage = 1) {
   const url = new URL(window.location.href);
-  for (const key of ["country", "region", "page", "view", "checkout", "plan"]) url.searchParams.delete(key);
+  for (const key of ["country", "region", "page", "collection_page", "view", "checkout", "plan"]) url.searchParams.delete(key);
   if (country) {
     url.searchParams.set("country", country);
     if (region) url.searchParams.set("region", region);
+    if (collectionPage > 1) url.searchParams.set("collection_page", String(collectionPage));
     if (page > 1) url.searchParams.set("page", String(page));
   }
   return url.pathname + url.search;

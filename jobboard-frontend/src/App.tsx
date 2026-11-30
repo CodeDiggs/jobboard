@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { getJobPage, getDirectory, getRegionGroups, type Region } from "./api";
+import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, type Region } from "./api";
 import { useAuth } from "./context/auth";
 import AuthDialog, { type AuthMode } from "./components/AuthDialog";
 import AccountAccess from "./components/AccountAccess";
 import ApplicantAccount from "./components/ApplicantAccount";
 import EmployerDesk from "./components/EmployerDesk";
+import BelgianListings from "./components/BelgianListings";
 import BannerSlot from "./components/BannerSlot";
 import JobList from "./components/JobList";
 import CountryDirectory from "./components/CountryDirectory";
@@ -12,6 +13,7 @@ import LeftNav from "./components/LeftNav";
 import TopNav from "./components/TopNav";
 import Modal from "./components/Modal";
 import { browseHref, countryName, readBrowseLocation } from "./data/locations";
+import { ListingUpdates, useListingUpdates } from "./hooks/useListingUpdates";
 import { useResource } from "./hooks/useResource";
 import { useBackendStatus } from "./hooks/useBackendStatus";
 
@@ -28,16 +30,20 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [withListings, setWithListings] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const directory = useResource(getDirectory, "all");
+  const { revision, streaming } = useListingUpdates();
+  const directory = useResource(getDirectory, "all", revision);
   const requested = route.country?.trim().toLowerCase();
   const country = directory.data?.find(item => item.aliases.some(alias => alias.toLowerCase() === requested));
   const label = country && countryName(country.name, country.code);
-  const groups = useResource(getRegionGroups, country?.code ?? null);
+  const groups = useResource(getRegionGroups, country?.code ?? null, revision);
   const region = route.region ? (groups.data?.flatMap(group => group.regions).find(r => r.code === route.region)
     ?? { code: route.region, name: route.region }) : null;
   const query = new URLSearchParams({ country: country?.code ?? "", page: String(route.page) });
   if (route.region) query.set("region", route.region);
-  const listings = useResource(getJobPage, country ? query.toString() : null);
+  const listings = useResource(getJobPage, country ? query.toString() : null, revision);
+
+  const belgianQuery = new URLSearchParams({ page: String(route.collectionPage), region: route.region ?? "" });
+  const belgian = useResource(getBelgianPage, country?.code === "BE" ? belgianQuery.toString() : null, revision);
 
   useEffect(() => {
     function readHistory() {
@@ -47,10 +53,10 @@ export default function App() {
     window.addEventListener("popstate", readHistory);
     return () => window.removeEventListener("popstate", readHistory);
   }, []);
-  useEffect(() => { main.current?.scrollTo(0, 0); }, [route.country, route.region, route.page, route.view]);
+  useEffect(() => { main.current?.scrollTo(0, 0); }, [route.country, route.region, route.page, route.collectionPage, route.view]);
 
-  function navigate(code: string | null, regionCode: string | null = null, page = 1) {
-    const href = browseHref(code, regionCode, page);
+  function navigate(code: string | null, regionCode: string | null = null, page = 1, collectionPage = 1) {
+    const href = browseHref(code, regionCode, page, collectionPage);
     if (href !== window.location.pathname + window.location.search) window.history.pushState(null, "", href);
     setRoute(readBrowseLocation());
     setMenuOpen(false);
@@ -67,9 +73,12 @@ export default function App() {
   const menu = <LeftNav countries={directory.data} regions={groups.data} country={country} region={region}
     onCountry={navigate} onRegion={chooseRegion} regionsFailed={groups.failed} retryRegions={groups.retry} />;
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
-  return <div className="workspace-shell">
+  const priority = country?.code === "BE" ? jobs.filter(job => ["featured", "spotlight"].includes(job.placement_plan ?? "")) : [];
+  const regular = priority.length ? jobs.filter(job => !priority.includes(job)) : jobs;
+  const displayedTotal = total + (belgian.data?.total ?? 0);
+  return <ListingUpdates.Provider value={revision}><div className="workspace-shell">
     <a className="skip-link" href="#main">Skip to jobs</a>
-    <TopNav online={online} publicPreview={publicPreview} onHome={() => navigate(null)} onEmployers={() => desk("employer")} onAccount={() => desk("account")} />
+    <TopNav online={online} streaming={streaming} publicPreview={publicPreview} onHome={() => navigate(null)} onEmployers={() => desk("employer")} onAccount={() => desk("account")} />
     <aside className="workspace-sidebar">{menu}</aside>
     {menuOpen && <Modal label="Browse locations" onClose={() => setMenuOpen(false)}>
       <div className="mobile-close"><button className="close-button" aria-label="Close locations" onClick={() => setMenuOpen(false)}>×</button></div>{menu}
@@ -113,12 +122,16 @@ export default function App() {
           !country ? <div className="notice"><h1>Country or territory not found</h1>
             <button className="secondary-button" onClick={() => navigate(null)}>Browse all countries</button></div> : <>
           <header className="page-heading"><h1>Jobs in {region?.name ?? label}</h1>
-            {listings.data && <p aria-live="polite">{total.toLocaleString()} {total === 1 ? "listing" : "listings"}</p>}
+            {listings.data && (country.code !== "BE" || belgian.data) && <p aria-live="polite">{displayedTotal.toLocaleString()} {displayedTotal === 1 ? "listing" : "listings"}</p>}
           </header>
           <BannerSlot country={country.code} />
+          {priority.length > 0 && <><h2 className="section-heading">Featured jobs</h2><JobList jobs={priority} /></>}
+          {country.code === "BE" && <><BelgianListings {...belgian}
+            selectPage={page => navigate(country.code, route.region, route.page, page)} />
+            {regular.length > 0 && <h2 className="section-heading">Other listings in {region?.name ?? label}</h2>}</>}
           {listings.failed ? <Retry message="Job listings could not be loaded." onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">Loading listings…</p> :
-            jobs.length ? <JobList key={query.toString()} jobs={jobs} /> :
+            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && country.code !== "BE" &&
             <div className="notice"><h2>No current listings</h2><p>{region ? "Try browsing the whole country." :
               country.has_domestic_source ? "Our connected sources have no current listings here." :
               "We haven’t connected a domestic job board for " + label + " yet."}</p>
@@ -129,11 +142,11 @@ export default function App() {
               </nav>}
               <button className="secondary-button" onClick={() => region ? chooseRegion(null) : navigate(null)}>
                 {region ? "Browse all jobs in " + label : "Browse other countries"}
-              </button></div>}
+              </button></div>}</>}
           {pages > 1 && <nav aria-label="Listing pages" className="pagination">
-            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage - 1)} disabled={currentPage === 1}>Previous</button>
+            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage - 1, route.collectionPage)} disabled={currentPage === 1}>Previous</button>
             <span>Page {currentPage} of {pages}</span>
-            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage + 1)} disabled={currentPage === pages}>Next</button>
+            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage + 1, route.collectionPage)} disabled={currentPage === pages}>Next</button>
           </nav>}
         </>}
       </div>
@@ -142,5 +155,5 @@ export default function App() {
     <footer className="workspace-footer"><span>© {new Date().getFullYear()} CodeDiggs</span>
       <nav aria-label="CodeDiggs links"><a href="https://codediggs.com/">Made by CodeDiggs</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:codediggs@gmail.com">Support</a></nav>
     </footer>
-  </div>;
+  </div></ListingUpdates.Provider>;
 }

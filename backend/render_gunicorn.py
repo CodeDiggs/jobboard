@@ -4,14 +4,22 @@ from threading import Thread
 
 bind = "0.0.0.0:" + os.environ.get("PORT", "10000")
 workers = 1
-worker_class = "gthread"
-threads = 4
+worker_class = "asgi"
+asgi_lifespan = "on"
 timeout = 90
 graceful_timeout = 25
 control_socket_disable = True
 
 
 def post_worker_init(worker):
+    from utils.live_board import LiveBoard
+    app = worker.asgi
+    worker.asgi = LiveBoard(app)
     if os.environ.get("JOBBOARD_REFRESH_OPEN", "").lower() == "true":
         from utils.hosted_refresh import run_refresh_loop
-        Thread(target=run_refresh_loop, args=(worker.wsgi,), daemon=True, name="open-job-feeds").start()
+        from utils.platsbanken_stream import run_stream_loop
+        from utils.forem import run_forem_loop
+        Thread(target=run_forem_loop, args=(app,), daemon=True, name="belgian-job-editions").start()
+        Thread(target=run_stream_loop, args=(app,), daemon=True, name="swedish-job-changes").start()
+        for group in ("frequent", "bulk"):
+            Thread(target=run_refresh_loop, args=(app, group), daemon=True, name=f"{group}-job-feeds").start()

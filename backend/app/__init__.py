@@ -19,6 +19,7 @@ def create_app(config=None):
     from routes.external.indeed_routes import indeed_bp
     from routes.external.japanjobs_routes import japanjobs_bp
     from routes.health_routes import health_bp
+    from routes.forem_routes import forem
     from routes.job_routes import job_bp
     from routes.marketplace import market
     from utils.import_jobs import refresh_jobs
@@ -33,9 +34,13 @@ def create_app(config=None):
     app.register_blueprint(gaijinpot_bp, url_prefix="/api/gaijinpot")
     app.register_blueprint(aggregate_bp, url_prefix="/api/aggregate")
     app.register_blueprint(health_bp)
+    app.register_blueprint(forem, url_prefix="/api/collections/leforem")
     app.cli.add_command(refresh_jobs)
     app.cli.add_command(source_coverage)
     app.cli.add_command(setup_billing_portal)
     with app.app_context():
+        from models import deadline_index
         db.create_all()
+        # create_all skips indexes on tables created by older releases.
+        deadline_index.create(db.engine, checkfirst=True)
     return app

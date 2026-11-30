@@ -27,6 +27,8 @@ Run `python -m flask --app app:create_app refresh-jobs all-open` to update every
 
 Imports stage the full inventory before they update the database. A successful publication preserves listing IDs and retires missing ads. Jobs with multiple workplaces are searchable in each applicable country. The website reads stored results in pages of 100 and loads full descriptions on demand. The grant checks apply to collection, country counts, job details and JSON exports.
 
+On Render the async web worker broadcasts catalogue versions at `/api/listing-events`. Open pages reload public data after a change and check `/api/listing-version` every 15 seconds if streaming is unavailable. Source collection runs independently of browser connections. Sweden’s JobStream cursor advances only after a complete window is committed. Its full inventory still reconciles every six hours. Belgium's separate Le Forem collection is available at `/api/collections/leforem` and `/api/collections/leforem/download`.
+
 The source guide records published terms and the inventory each feed supplies. The permission register tracks publisher contacts, the rights to request and outreach status. [Source coverage](docs/source-coverage.md) · [Publisher permission contacts](docs/permission-contacts.md)
 
 ## Verification

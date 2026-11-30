@@ -87,6 +87,20 @@ class JobDeadline(db.Model):
     expires_at = db.Column(db.BigInteger, nullable=False)
 
 
+deadline_index = db.Index("ix_job_deadline_expires_at", JobDeadline.expires_at)
+
+
+class ListingRevision(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    version = db.Column(db.BigInteger, nullable=False)
+
+
+class StreamCursor(db.Model):
+    source = db.Column(db.String(40), primary_key=True)
+    snapshot_ns = db.Column(db.BigInteger, nullable=False)
+    through = db.Column(db.BigInteger, nullable=False)
+
+
 class SourceRefresh(db.Model):
     source = db.Column(db.String(40), primary_key=True)
     started_ns = db.Column(db.BigInteger, nullable=False)

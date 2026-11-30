@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { getJobById, type Job } from "../api";
 import { useAuth } from "../context/auth";
+import { ListingUpdates } from "../hooks/useListingUpdates";
 import { useResource } from "../hooks/useResource";
 import { jobLocation, jobPay } from "../data/jobs";
 import { DirectApplication } from "./ApplicantAccount";
@@ -19,7 +20,8 @@ export default function JobModal({ job, onClose }: { job: Job | null; onClose: (
   const [signingIn, setSigningIn] = useState(false);
   const { user } = useAuth();
   const needsDetail = job != null && job.description === undefined;
-  const detail = useResource(getJobById, needsDetail ? String(job.id) : null);
+  const revision = useContext(ListingUpdates);
+  const detail = useResource(getJobById, needsDetail ? String(job.id) : null, revision);
   if (!job) return null;
   if (signingIn) return <AuthDialog mode="login" onClose={() => setSigningIn(false)} />;
   const full = needsDetail ? detail.data : job;
@@ -27,14 +29,14 @@ export default function JobModal({ job, onClose }: { job: Job | null; onClose: (
   const publisherOnly = full?.application_method === "publisher";
   const shown = full ?? job;
   const pay = jobPay(shown);
-  return <Modal label={job.title} onClose={onClose}>
+  return <Modal label={shown.title} onClose={onClose}>
     <div className="modal-heading"><div>
-      {shown.company && <p className="company">{shown.company}</p>}<h2>{job.title}</h2>
+      {shown.company && <p className="company">{shown.company}</p>}<h2>{shown.title}</h2>
     </div><button className="close-button" aria-label="Close" onClick={onClose}>×</button></div>
     <dl className="job-facts">
       {jobLocation(shown) && <><dt>Location</dt><dd>{jobLocation(shown)}</dd></>}
       {pay && <><dt>Salary</dt><dd>{pay}</dd></>}
-      {job.visa_type && <><dt>Visa</dt><dd>{job.visa_type}</dd></>}
+      {shown.visa_type && <><dt>Visa</dt><dd>{shown.visa_type}</dd></>}
       {job.source && job.source !== "local" && <><dt>Source</dt><dd><a href={job.source_url} target="_blank" rel="noopener noreferrer">{job.credit ?? job.source_name ?? job.source}{job.source_date && " · " + job.source_date}</a>{job.terms_url && <> · <a href={job.terms_url} target="_blank" rel="noopener noreferrer">Usage terms</a></>}</dd></>}
     </dl>
     {full?.locations && <details className="job-places"><summary>All {full.locations.length} locations</summary>

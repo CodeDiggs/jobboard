@@ -28,6 +28,8 @@ export type RegionGroup = { name: string | null; regions: Region[] };
 
 const apiBase = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 
+export const listingEventsUrl = apiBase + "/api/listing-events";
+
 export class ApiError extends Error {
   readonly status: number;
   constructor(message: string, status: number) {
@@ -76,9 +78,16 @@ type JobPage = { jobs: Job[]; total: number; page: number; pages: number };
 export const getJobPage = (query: string, signal: AbortSignal) =>
   apiRequest<JobPage>("/api/jobs?" + query, { signal });
 
+export type BelgianPage = JobPage & { edition: string; credit: string; license: string; source_url: string };
+export const getBelgianPage = (query: string, signal: AbortSignal) =>
+  apiRequest<BelgianPage>("/api/collections/leforem?" + query, { signal });
+export const belgianDownload = apiBase + "/api/collections/leforem/download";
+
 export async function getJobById(id: number | string, signal?: AbortSignal): Promise<Job | null> {
   try {
-    return await apiRequest<Job>("/api/jobs/" + encodeURIComponent(id), { signal });
+    const path = typeof id === "string" && /^forem-\d+$/.test(id)
+      ? "/api/collections/leforem/" + id.slice(6) : "/api/jobs/" + encodeURIComponent(id);
+    return await apiRequest<Job>(path, { signal });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;

@@ -2,12 +2,12 @@ import { useState } from "react";
 import { useAuth } from "../context/auth";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
 
-export default function TopNav({ onHome, onEmployers, onAccount, online, publicPreview }: {
-  onHome: () => void; onEmployers: () => void; onAccount: () => void; online: boolean | null; publicPreview: boolean | null;
+export default function TopNav({ onHome, onEmployers, onAccount, online, streaming, publicPreview }: {
+  onHome: () => void; onEmployers: () => void; onAccount: () => void; online: boolean | null; streaming: boolean; publicPreview: boolean | null;
 }) {
   const { user, logout } = useAuth();
   const [auth, setAuth] = useState<AuthMode | null>(null);
-  const status = online === null ? "Connecting" : online ? "Service online" : "Service offline";
+  const status = online === false ? "Service offline" : streaming ? "Live updates" : online ? "Service online" : "Connecting";
   return <header className="workspace-header">
     <div className="brand">
       <a className="wordmark" href="https://codediggs.com/">CodeDiggs</a>
