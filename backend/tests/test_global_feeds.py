@@ -15,13 +15,13 @@ from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
 from utils.import_jobs import publish_snapshot
 from utils.jinji_feed import application_window, parse_notices
 from utils.partner_feed import fetch_partner
-from utils.source_policy import PUBLIC_SCOPES, authorized
+from utils.source_policy import BASE_FIELDS, PUBLIC_SCOPES, authorized
 from utils.usajobs_feed import fetch_usajobs
 
 
 def partner_job(ref, *places):
     return {"@type": "JobPosting", "identifier": str(ref), "title": "Instructor",
-            "url": "https://example.invalid/job/" + str(ref),
+            "url": "https://example.invalid/job/" + str(ref), "description": "Publisher restricted full text",
             "jobLocation": [{"address": {"addressCountry": c, "addressRegion": r}} for c, r in places]}
 
 
@@ -37,7 +37,7 @@ class PartnerTests(unittest.TestCase):
         folder = Path(self.enterContext(TemporaryDirectory()))
         self.grants, self.feed = folder / "grants.json", folder / "jobs.json"
         self.enterContext(patch.dict(os.environ, {"JOBBOARD_SOURCE_GRANTS": str(self.grants)}))
-        self.approval = {"reference": "test-only", "method": "snapshot", "scopes": sorted(PUBLIC_SCOPES),
+        self.approval = {"reference": "test-only", "method": "snapshot", "scopes": sorted(PUBLIC_SCOPES), "fields": sorted(BASE_FIELDS),
                          "markets": ["US"], "snapshot_file": str(self.feed)}
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
         self.client = self.app.test_client()
@@ -73,6 +73,7 @@ class PartnerTests(unittest.TestCase):
         row, = self.client.get("/api/indeed/jobs").json
         self.assertEqual((row["country"], row["region"]), ("USA", "New Jersey"))
         self.assertNotIn("locations", row)
+        self.assertIsNone(row["description"])
         self.feed.write_text(json.dumps({"@type": "ItemList", "numberOfItems": 2, "itemListElement": items[:1]}))
         self.assertNotEqual(self.app.test_cli_runner().invoke(args=["refresh-jobs", "indeed"]).exit_code, 0)
         self.assertEqual(self.client.get("/api/jobs").json, [row])

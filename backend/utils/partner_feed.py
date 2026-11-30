@@ -80,7 +80,10 @@ def sitemap_items(source, grant):
         if not robots.can_fetch(AGENT, url):
             raise ValueError("The publisher's robots policy disallows this URL")
         time.sleep(pause)
-        require_permission(source)
+        current = grants()
+        require_permission(source, current)
+        if current[source] != grant:
+            raise ValueError("The source agreement changed during collection")
         with fetch_response(url) as response:
             return response.content
 

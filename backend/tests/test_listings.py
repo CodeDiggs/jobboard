@@ -12,6 +12,7 @@ from app import create_app
 from extensions import db
 from models import Job
 from utils.import_jobs import publish_snapshot
+from utils.source_policy import BASE_FIELDS, OPTIONAL_FIELDS
 from utils.scrape_gaijinpot import START, fetch_gaijinpot_jobs, parse_page
 
 SNAPSHOT = (Path(__file__).resolve().parents[1] / "gaijinpot_dump.html").read_text(encoding="utf-8")
@@ -29,7 +30,7 @@ def response(body):
 class GrantedGaijinPotTests(unittest.TestCase):
     def setUp(self):
         super().setUp()
-        grant = {"gaijinpot": {"reference": "fixture only", "method": "html", "markets": ["JP"], "scopes": [
+        grant = {"gaijinpot": {"reference": "fixture only", "method": "html", "markets": ["JP"], "fields": sorted(BASE_FIELDS | OPTIONAL_FIELDS), "scopes": [
             "automated_collection", "local_storage", "commercial_public_display", "public_api_distribution"]}}
         self.enterContext(patch("utils.scrape_gaijinpot.time.sleep"))
         path = Path(self.enterContext(TemporaryDirectory())) / "grants.json"

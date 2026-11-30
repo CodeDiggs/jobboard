@@ -6,6 +6,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 CATALOG = json.loads((Path(__file__).resolve().parents[1] / "data/listing_sources.json").read_text())
+BASE_FIELDS = {"id", "title", "country", "region", "locations", "apply_url", "expires_at"}
+OPTIONAL_FIELDS = {"company", "salary_text", "salary", "currency", "description", "visa_type"}
 PUBLIC_SCOPES = {"automated_collection", "local_storage", "commercial_public_display", "public_api_distribution"}
 
 
@@ -32,6 +34,11 @@ def authorized(source, approvals=None):
     if not isinstance(grant, dict) or not isinstance(grant.get("reference"), str) or not grant["reference"].strip():
         return False
     if not isinstance(grant.get("scopes"), list) or not all(s in grant["scopes"] for s in PUBLIC_SCOPES):
+        return False
+    fields = grant.get("fields")
+    if not isinstance(fields, list) or not all(isinstance(f, str) for f in fields):
+        return False
+    if not BASE_FIELDS.issubset(fields) or not set(fields).issubset(BASE_FIELDS | OPTIONAL_FIELDS):
         return False
     markets = grant.get("markets")
     if not isinstance(markets, list) or not markets or not all(

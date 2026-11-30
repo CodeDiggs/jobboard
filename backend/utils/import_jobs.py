@@ -56,12 +56,14 @@ def permitted_rows(source, rows):
     if CATALOG[source]["access"] == "open":
         yield from rows
         return
-    markets = grants()[source]["markets"]
+    approval = grants()[source]
+    markets, fields = approval["markets"], set(approval["fields"])
     for row in rows:
         places = [(row["country"], row["region"]), *row.get("locations", [])]
         allowed = [(c, r) for c, r in places if "*" in markets or country_code(c) in markets]
         if allowed:
-            yield {**row, "country": allowed[0][0], "region": allowed[0][1], "locations": allowed[1:]}
+            permitted = {k: v for k, v in row.items() if k in fields}
+            yield {**permitted, "country": allowed[0][0], "region": allowed[0][1], "locations": allowed[1:]}
 
 
 def publish_snapshot(source, rows, started_ns, *, collected_under=None):
