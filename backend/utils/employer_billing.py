@@ -75,7 +75,7 @@ def setup_billing_portal():
     tag = "codediggs_jobboard_invoice_history_v1"
     try:
         existing = next((c for c in configs.list({"active": True}).auto_paging_iter()
-                         if c.metadata.get("integration") == tag), None)
+                         if c.metadata.to_dict().get("integration") == tag), None)
         if not existing:
             existing = configs.create({
                 "name": "CodeDiggs Job Board billing history",

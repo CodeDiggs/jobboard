@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 import pikepdf
 from cryptography.fernet import Fernet
+from stripe.billing_portal import Configuration
 
 from app import create_app
 from extensions import db
@@ -233,6 +234,20 @@ class MarketplaceTests(unittest.TestCase):
             self.assertEqual(self.client.get(path, headers=self.employer).status_code, 404)
         with self.app.app_context():
             self.assertEqual(db.session.scalar(db.select(EmployerBillingCustomer)).customer_id, "cus_purchaser")
+
+    def test_setup_reuses_only_the_job_board_portal(self):
+        def configuration(identifier, metadata):
+            return Configuration.construct_from({"id": identifier, "metadata": metadata}, None)
+        with patch("utils.employer_billing.stripe_client") as client:
+            configs = client.return_value.v1.billing_portal.configurations
+            configs.list.return_value.auto_paging_iter.return_value = [
+                configuration("bpc_other", {}),
+                configuration("bpc_board", {"integration": "codediggs_jobboard_invoice_history_v1"}),
+            ]
+            result = self.app.test_cli_runner().invoke(args=["setup-billing-portal"])
+            self.assertEqual(result.exit_code, 0, result.exception)
+            self.assertIn("STRIPE_BILLING_PORTAL_CONFIGURATION=bpc_board", result.output)
+            configs.create.assert_not_called()
 
     def test_private_immutable_application_and_withdrawal(self):
         other_employer = self.register("other-buyer", "employer")
