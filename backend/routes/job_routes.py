@@ -4,7 +4,7 @@ from flask import Blueprint, Response, abort, current_app, jsonify, request, str
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
-from models import Job, JobDeadline, JobOrigin, JobPlace, SourcePublication
+from models import Job, JobDeadline, JobOrigin, JobPlace, Placement, SourcePublication
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
 from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
@@ -27,7 +27,7 @@ def visible_jobs():
                 SourcePublication.source == key, SourcePublication.digest == grant_digest(key, approvals))
             allowed.append(JobOrigin.source.in_(imported))
     return db.select(Job).outerjoin(Job.origin).options(
-        contains_eager(Job.origin), db.selectinload(Job.places), db.joinedload(Job.deadline),
+        contains_eager(Job.origin), db.joinedload(Job.placement).load_only(Placement.plan, Placement.company, Placement.salary_text), db.selectinload(Job.places), db.joinedload(Job.deadline),
     ).where(
         db.or_(JobOrigin.job_id.is_(None), db.and_(JobOrigin.active.is_(True), db.or_(*allowed))),
         ~Job.deadline.has(JobDeadline.expires_at <= int(time.time())), db.not_(demo),
@@ -70,6 +70,8 @@ def listing_response(source=None):
         query = query.where(db.or_(place_match(Job), Job.places.any(place_match(JobPlace))))
     if source:
         query = query.where(JobOrigin.source == source)
+    featured = Job.placement.has(Placement.plan.in_(("featured", "spotlight")))
+    ordering = (db.case((featured, 1), else_=0).desc(), Job.id.desc())
     if "page" in request.args or "page_size" in request.args:
         try:
             page = int(request.args.get("page", "1"))
@@ -81,13 +83,13 @@ def listing_response(source=None):
         total = db.session.scalar(query.with_only_columns(db.func.count(Job.id)))
         pages = max(1, (total + page_size - 1) // page_size)
         page = min(page, pages)
-        summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(Job.id.desc())
+        summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(*ordering)
         jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
         return jsonify(jobs=[job.to_dict(summary=True, country=country, terms=terms, editions=editions) for job in jobs], total=total, page=page, pages=pages)
     # Keep the original full-array API usable for feeds larger than worker memory.
     @stream_with_context
     def all_listings():
-        statement = query.order_by(Job.id.desc()).execution_options(yield_per=250)
+        statement = query.order_by(*ordering).execution_options(yield_per=250)
         with db.session.scalars(statement) as jobs:
             yield "["
             separator = ""

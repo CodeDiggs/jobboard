@@ -3,16 +3,21 @@ import { apiRequest, ApiError } from "../api";
 import { useAuth, type Session } from "../context/auth";
 import Modal from "./Modal";
 
-export type AuthMode = "login" | "register";
+export type AuthMode = "login" | "register" | "reset";
 
-export default function AuthDialog({ mode, onClose }: { mode: AuthMode; onClose: () => void }) {
+export default function AuthDialog({ mode: initialMode, onClose, role = "seeker" }: {
+  mode: AuthMode; onClose: () => void; role?: "seeker" | "employer";
+}) {
+  const [mode, setMode] = useState(initialMode);
   const { signIn } = useAuth();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
   const registering = mode === "register";
-  const title = registering ? "Create an account" : "Log in";
+  const resetting = mode === "reset";
+  const [notice, setNotice] = useState("");
+  const title = registering ? "Create an account" : resetting ? "Reset password" : "Log in";
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -22,6 +27,12 @@ export default function AuthDialog({ mode, onClose }: { mode: AuthMode; onClose:
     setError("");
     setBusy(true);
     try {
+      if (resetting) {
+        await apiRequest("/api/account/reset-password", { method: "POST", signal: controller.signal,
+          headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(form)) });
+        if (!controller.signal.aborted) { setMode("login"); setNotice("Password reset. Log in with your new password."); }
+        return;
+      }
       const session = await apiRequest<Session>("/api/" + mode, {
         method: "POST", signal: controller.signal, headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(form)),
@@ -38,12 +49,20 @@ export default function AuthDialog({ mode, onClose }: { mode: AuthMode; onClose:
   }
   return <Modal label={title} onClose={onClose}>
     <div className="modal-heading"><h2>{title}</h2><button className="close-button" aria-label="Close" onClick={onClose}>×</button></div>
-    <form className="auth-form" onSubmit={submit}>
-      <label>Email<input name="email" type="email" autoComplete="email" required /></label>
-      <label>Password<input name="password" type="password" autoComplete={registering ? "new-password" : "current-password"} required /></label>
-      {registering && <label>Account type<select name="role"><option value="seeker">Job seeker</option><option value="employer">Employer</option></select></label>}
+    <form key={mode} className="auth-form" onSubmit={submit}>
+      {notice && <p className="feedback" role="status">{notice}</p>}
+      <label>Email<input name="email" type="email" maxLength={120} autoComplete="email" required /></label>
+      {resetting && <label>Recovery code<input name="code" autoComplete="off" required /></label>}
+      <label>{resetting ? "New password" : "Password"}<input name="password" type="password" minLength={registering || resetting ? 12 : undefined} placeholder={registering || resetting ? "At least 12 characters" : undefined} autoComplete={registering || resetting ? "new-password" : "current-password"} required /></label>
+      {registering && <label>Account type<select name="role" defaultValue={role}><option value="seeker">Job seeker</option><option value="employer">Employer or advertiser</option></select></label>}
       {error && <p className="error-text" role="alert">{error}</p>}
       <button className="primary-button" disabled={busy}>{busy ? "Please wait…" : title}</button>
     </form>
+    {mode === "login" && <button className="text-button switch-auth" disabled={busy} onClick={() => {
+      setMode("reset"); setError(""); setNotice("");
+    }}>Use a recovery code</button>}
+    <button className="text-button switch-auth" disabled={busy} onClick={() => {
+      setMode(registering || resetting ? "login" : "register"); setError(""); setNotice("");
+    }}>{registering || resetting ? "Back to log in" : "New here? Create an account"}</button>
   </Modal>;
 }

@@ -23,6 +23,7 @@ class Job(db.Model):
     apply_url = db.Column(db.String(255))
     origin = db.relationship("JobOrigin", back_populates="job", uselist=False, cascade="all, delete-orphan")
 
+    placement = db.relationship("Placement", back_populates="job", uselist=False)
     places = db.relationship("JobPlace", cascade="all, delete-orphan", order_by="(JobPlace.country, JobPlace.region)")
     deadline = db.relationship("JobDeadline", uselist=False, cascade="all, delete-orphan")
 
@@ -39,6 +40,9 @@ class Job(db.Model):
             "company": self.origin.company if self.origin else None,
             "salary_text": self.origin.salary_text if self.origin else None,
         }
+        if self.placement:
+            data.update(company=self.placement.company, salary_text=self.placement.salary_text,
+                        application_method="direct", placement_plan=self.placement.plan)
         if self.origin:
             data.update(attribution(self.origin.source))
             if editions and self.origin.source in editions:
@@ -87,3 +91,64 @@ class SourcePublication(db.Model):
     source = db.Column(db.String(40), primary_key=True)
     digest = db.Column(db.String(64))
     source_date = db.Column(db.String(10))
+
+
+class RevokedSession(db.Model):
+    jti = db.Column(db.String(64), primary_key=True)
+    expires_at = db.Column(db.BigInteger, nullable=False, index=True)
+
+
+class Placement(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    owner_id = db.Column(db.ForeignKey("user.id"), nullable=False, index=True)
+    plan = db.Column(db.String(16), nullable=False)
+    amount = db.Column(db.Integer, nullable=False)
+    days = db.Column(db.Integer, nullable=False)
+    status = db.Column(db.String(16), nullable=False, default="draft")
+    title = db.Column(db.String(120), nullable=False)
+    company = db.Column(db.String(120), nullable=False)
+    description = db.Column(db.Text, nullable=False)
+    country = db.Column(db.String(2))
+    region = db.Column(db.String(120))
+    salary_text = db.Column(db.String(120))
+    url = db.Column(db.String(2048))
+    created_at = db.Column(db.BigInteger, nullable=False)
+    starts_at = db.Column(db.BigInteger)
+    ends_at = db.Column(db.BigInteger, index=True)
+    attempt = db.Column(db.Integer, nullable=False, default=1)
+    session_id = db.Column(db.String(255), unique=True)
+    payment_intent = db.Column(db.String(255), unique=True)
+    job_id = db.Column(db.ForeignKey("job.id"), unique=True)
+    job = db.relationship(Job, back_populates="placement")
+
+
+class PlacementPayment(db.Model):
+    payment_intent = db.Column(db.String(255), primary_key=True)
+    reversed = db.Column(db.Boolean, nullable=False, default=False)
+
+
+class ApplicantResume(db.Model):
+    version = db.Column(db.String(36), nullable=False)
+    owner_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    filename = db.Column(db.String(120), nullable=False)
+    updated_at = db.Column(db.BigInteger, nullable=False)
+    document = db.deferred(db.Column(db.LargeBinary, nullable=False))
+
+
+class JobApplication(db.Model):
+    id = db.Column(db.String(36), primary_key=True)
+    placement_id = db.Column(db.ForeignKey("placement.id"), nullable=False, index=True)
+    applicant_id = db.Column(db.ForeignKey("user.id"), nullable=False, index=True)
+    name = db.Column(db.String(120), nullable=False)
+    email = db.Column(db.String(120), nullable=False)
+    created_at = db.Column(db.BigInteger, nullable=False)
+    filename = db.Column(db.String(120), nullable=False)
+    document = db.deferred(db.Column(db.LargeBinary, nullable=False))
+    placement = db.relationship(Placement)
+    __table_args__ = (db.UniqueConstraint("placement_id", "applicant_id"),)
+
+
+class AccountAccess(db.Model):
+    user_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    generation = db.Column(db.Integer, nullable=False, default=0)
+    recovery_hash = db.Column(db.String(64), unique=True)

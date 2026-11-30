@@ -3,7 +3,7 @@ import { useAuth } from "../context/auth";
 import { useBackendStatus } from "../hooks/useBackendStatus";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
 
-export default function TopNav({ onHome }: { onHome: () => void }) {
+export default function TopNav({ onHome, onEmployers, onAccount }: { onHome: () => void; onEmployers: () => void; onAccount: () => void }) {
   const { user, logout } = useAuth();
   const online = useBackendStatus();
   const [auth, setAuth] = useState<AuthMode | null>(null);
@@ -16,8 +16,9 @@ export default function TopNav({ onHome }: { onHome: () => void }) {
     </div>
     <div className="header-actions">
       <span className="connection" title={status}><i data-online={online} />{status}</span>
+      <button className="text-button employer-link" onClick={onEmployers}>For employers</button>
       {user ? <>
-        <span className="account-name" title={user.email}>{user.email}</span>
+        <button className="text-button" onClick={onAccount}>My account</button>
         <button className="secondary-button" onClick={logout}>Log out</button>
       </> : <>
         <button className="text-button" onClick={() => setAuth("login")}>Log in</button>

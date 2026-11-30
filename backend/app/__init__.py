@@ -8,6 +8,9 @@ def create_app(config=None):
     app.config.from_object("config.Config")
     if config:
         app.config.update(config)
+    if not app.config["SQLALCHEMY_DATABASE_URI"]:
+        from utils.local_database import private_database
+        app.config["SQLALCHEMY_DATABASE_URI"] = private_database(app.instance_path)
     init_extensions(app)
 
     from routes.aggregate_routes import aggregate_bp
@@ -17,10 +20,12 @@ def create_app(config=None):
     from routes.external.japanjobs_routes import japanjobs_bp
     from routes.health_routes import health_bp
     from routes.job_routes import job_bp
+    from routes.marketplace import market
     from utils.import_jobs import refresh_jobs
     from utils.coverage import source_coverage
 
     app.register_blueprint(auth_bp, url_prefix="/api")
+    app.register_blueprint(market, url_prefix="/api")
     app.register_blueprint(job_bp, url_prefix="/api")
     app.register_blueprint(indeed_bp, url_prefix="/api/indeed")
     app.register_blueprint(japanjobs_bp, url_prefix="/api/japanjobs")

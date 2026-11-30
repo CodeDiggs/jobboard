@@ -3,10 +3,18 @@ import secrets
 
 
 class Config:
-    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", "sqlite:///jobboard.db")
+    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     CORS_ORIGINS = [origin.strip() for origin in os.environ.get(
         "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173",
     ).split(",") if origin.strip()]
     SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_urlsafe(48)
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY") or SECRET_KEY
+    STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY")
+    STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET")
+    PUBLIC_APP_URL = os.environ.get("PUBLIC_APP_URL", "")
+    RESUME_ENCRYPTION_KEY = os.environ.get("RESUME_ENCRYPTION_KEY")
+    JOBBOARD_ENV = os.environ.get("JOBBOARD_ENV", "development")
+    PLACEMENT_PRICES = {key: int(os.environ.get(f"JOBBOARD_{key.upper()}_CENTS", default))
+                        for key, default in (("standard", 2900), ("featured", 5900),
+                                             ("spotlight", 9900), ("sponsor", 4900))}

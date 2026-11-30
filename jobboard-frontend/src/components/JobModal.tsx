@@ -3,6 +3,7 @@ import { getJobById, type Job } from "../api";
 import { useAuth } from "../context/auth";
 import { useResource } from "../hooks/useResource";
 import { jobLocation, jobPay } from "../data/jobs";
+import { DirectApplication } from "./ApplicantAccount";
 import AuthDialog from "./AuthDialog";
 import Modal from "./Modal";
 
@@ -23,13 +24,14 @@ export default function JobModal({ job, onClose }: { job: Job | null; onClose: (
   if (signingIn) return <AuthDialog mode="login" onClose={() => setSigningIn(false)} />;
   const full = needsDetail ? detail.data : job;
   const url = applicationUrl(full?.apply_url);
-  const pay = jobPay(job);
+  const shown = full ?? job;
+  const pay = jobPay(shown);
   return <Modal label={job.title} onClose={onClose}>
     <div className="modal-heading"><div>
-      {job.company && <p className="company">{job.company}</p>}<h2>{job.title}</h2>
+      {shown.company && <p className="company">{shown.company}</p>}<h2>{job.title}</h2>
     </div><button className="close-button" aria-label="Close" onClick={onClose}>×</button></div>
     <dl className="job-facts">
-      {jobLocation(job) && <><dt>Location</dt><dd>{jobLocation(job)}</dd></>}
+      {jobLocation(shown) && <><dt>Location</dt><dd>{jobLocation(shown)}</dd></>}
       {pay && <><dt>Salary</dt><dd>{pay}</dd></>}
       {job.visa_type && <><dt>Visa</dt><dd>{job.visa_type}</dd></>}
       {job.source && job.source !== "local" && <><dt>Source</dt><dd><a href={job.source_url} target="_blank" rel="noopener noreferrer">{job.credit ?? job.source_name ?? job.source}{job.source_date && " · " + job.source_date}</a>{job.terms_url && <> · <a href={job.terms_url} target="_blank" rel="noopener noreferrer">Usage terms</a></>}</dd></>}
@@ -42,8 +44,11 @@ export default function JobModal({ job, onClose }: { job: Job | null; onClose: (
       full === null ? <p role="status">This listing is no longer available.</p> :
       full.description && <p className="description">{full.description}</p>}
     {url && user?.role === "seeker" && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">Apply on original site <span aria-hidden="true">↗</span></a>}
-    {url && !user && <button className="primary-button" onClick={() => setSigningIn(true)}>Log in to apply</button>}
-    {full && !url && (job.source_url
+    {full?.application_method === "direct" && (user?.role === "seeker"
+      ? <DirectApplication id={full.id} company={full.company ?? "this employer"} />
+      : user && <p className="muted">Applicants can apply with a job seeker account.</p>)}
+    {(url || full?.application_method === "direct") && !user && <button className="primary-button" onClick={() => setSigningIn(true)}>Log in to apply</button>}
+    {full && !url && !full.application_method && (job.source_url
       ? <a className="secondary-button" href={job.source_url} target="_blank" rel="noopener noreferrer">Find this listing on {job.source_name} ↗</a>
       : <p className="muted">An application link is unavailable for this listing.</p>)}
   </Modal>;
