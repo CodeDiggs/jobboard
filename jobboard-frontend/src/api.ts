@@ -19,7 +19,8 @@ export interface Job {
   apply_url?: string | null;
 }
 
-export type Country = { name: string; count: number; code?: string | null };
+export type Country = { name: string; code: string; count: number; aliases: string[];
+  has_domestic_source: boolean; boards: { name: string; url: string }[] };
 export type Region = { name: string; code: string };
 export type RegionGroup = { name: string | null; regions: Region[] };
 
@@ -44,7 +45,7 @@ export async function apiRequest<T>(path: string, options?: RequestInit): Promis
 
 export const getCountries = () => apiRequest<string[]>("/api/countries");
 export const getDirectory = (_key: string, signal: AbortSignal) =>
-  apiRequest<Country[]>("/api/countries?counts=1&iso=1", { signal });
+  apiRequest<Country[]>("/api/countries?view=directory", { signal });
 
 export const getRegions = (country: string) =>
   apiRequest<string[]>("/api/regions?" + new URLSearchParams({ country }));

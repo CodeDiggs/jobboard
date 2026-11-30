@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { getJobPage, getDirectory, getRegionGroups, type Region } from "./api";
 import JobList from "./components/JobList";
+import CountryDirectory from "./components/CountryDirectory";
 import LeftNav from "./components/LeftNav";
 import TopNav from "./components/TopNav";
 import Modal from "./components/Modal";
-import { countryFlag, countryName } from "./data/locations";
+import { browseHref, countryName, readBrowseLocation } from "./data/locations";
 import { useResource } from "./hooks/useResource";
 
 function Retry({ message, onRetry }: { message: string; onRetry: () => void }) {
@@ -13,35 +14,46 @@ function Retry({ message, onRetry }: { message: string; onRetry: () => void }) {
 
 export default function App() {
   const main = useRef<HTMLElement>(null);
-  const [country, setCountry] = useState<string | null>(null);
-  const [region, setRegion] = useState<Region | null>(null);
+  const [route, setRoute] = useState(readBrowseLocation);
+  const [search, setSearch] = useState("");
+  const [withListings, setWithListings] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [page, setPage] = useState(1);
   const directory = useResource(getDirectory, "all");
-  const query = new URLSearchParams({ country: country ?? "", page: String(page) });
-  if (region) query.set("region", region.code);
+  const requested = route.country?.trim().toLowerCase();
+  const country = directory.data?.find(item => item.aliases.some(alias => alias.toLowerCase() === requested));
+  const label = country && countryName(country.name, country.code);
+  const groups = useResource(getRegionGroups, country?.code ?? null);
+  const region = route.region ? (groups.data?.flatMap(group => group.regions).find(r => r.code === route.region)
+    ?? { code: route.region, name: route.region }) : null;
+  const query = new URLSearchParams({ country: country?.code ?? "", page: String(route.page) });
+  if (route.region) query.set("region", route.region);
   const listings = useResource(getJobPage, country ? query.toString() : null);
-  const groups = useResource(getRegionGroups, country);
 
-  useEffect(() => { main.current?.scrollTo(0, 0); }, [country, region, page]);
+  useEffect(() => {
+    function readHistory() {
+      setRoute(readBrowseLocation());
+      setMenuOpen(false);
+    }
+    window.addEventListener("popstate", readHistory);
+    return () => window.removeEventListener("popstate", readHistory);
+  }, []);
+  useEffect(() => { main.current?.scrollTo(0, 0); }, [route.country, route.region, route.page]);
 
-  function chooseCountry(value: string | null) {
-    setCountry(value);
-    setRegion(null);
-    setPage(1);
+  function navigate(code: string | null, regionCode: string | null = null, page = 1) {
+    const href = browseHref(code, regionCode, page);
+    if (href !== window.location.pathname + window.location.search) window.history.pushState(null, "", href);
+    setRoute(readBrowseLocation());
     setMenuOpen(false);
   }
   function chooseRegion(value: Region | null) {
-    setRegion(value);
-    setPage(1);
-    setMenuOpen(false);
+    navigate(country?.code ?? null, value?.code);
   }
   const menu = <LeftNav countries={directory.data} regions={groups.data} country={country} region={region}
-    onCountry={chooseCountry} onRegion={chooseRegion} regionsFailed={groups.failed} retryRegions={groups.retry} />;
+    onCountry={navigate} onRegion={chooseRegion} regionsFailed={groups.failed} retryRegions={groups.retry} />;
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
   return <div className="workspace-shell">
     <a className="skip-link" href="#main">Skip to jobs</a>
-    <TopNav onHome={() => chooseCountry(null)} />
+    <TopNav onHome={() => navigate(null)} />
     <aside className="workspace-sidebar">{menu}</aside>
     {menuOpen && <Modal label="Browse locations" onClose={() => setMenuOpen(false)}>
       <div className="mobile-close"><button className="close-button" aria-label="Close locations" onClick={() => setMenuOpen(false)}>×</button></div>{menu}
@@ -50,43 +62,49 @@ export default function App() {
       <div className="workspace-view">
         <div className="browse-controls">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            {country ? <><button onClick={() => chooseCountry(null)}>Countries</button><span aria-hidden="true">/</span>
-              {region ? <><button onClick={() => chooseRegion(null)}>{countryName(country)}</button><span aria-hidden="true">/</span><span>{region.name}</span></> : <span>{countryName(country)}</span>}
+            {country ? <><button onClick={() => navigate(null)}>Countries</button><span aria-hidden="true">/</span>
+              {region ? <><button onClick={() => chooseRegion(null)}>{label}</button><span aria-hidden="true">/</span><span>{region.name}</span></> : <span>{label}</span>}
             </> : <span>Countries</span>}
           </nav>
           <button className="secondary-button mobile-locations" onClick={() => setMenuOpen(true)}>Locations <span aria-hidden="true">☰</span></button>
         </div>
-        {!country ? <>
+        {!route.country ? <>
           <section className="directory-hero">
-            <div><h1>International Job Board</h1><p>Choose a country to explore job openings by state, region, or prefecture.</p></div>
+            <div><h1>International Job Board</h1><p>Find job openings by country, territory, or region.</p></div>
             <div className="globe" aria-hidden="true"><i /><b /></div>
           </section>
           <section aria-labelledby="countries-heading">
             <h2 id="countries-heading" className="section-heading">Browse by country</h2>
             {directory.failed ? <Retry message="The country directory could not be loaded." onRetry={directory.retry} /> :
               !directory.data ? <p className="muted" role="status">Loading countries…</p> :
-              <div className="country-grid">{directory.data.map(item => <button className="country-card" key={item.name} onClick={() => chooseCountry(item.name)}>
-                <span className="country-flag" aria-hidden="true">{countryFlag(item.name, item.code)}</span>
-                <span className="country-title">{countryName(item.name)}</span>
-                <span className="country-count">{item.count.toLocaleString()} {item.count === 1 ? "listing" : "listings"}</span>
-                <span className="card-arrow" aria-hidden="true">→</span>
-              </button>)}</div>}
+              <CountryDirectory countries={directory.data} onCountry={navigate}
+                search={search} onSearch={setSearch} withListings={withListings} onWithListings={setWithListings} />}
           </section>
-        </> : <>
-          <header className="page-heading"><h1>Jobs in {region?.name ?? countryName(country)}</h1>
+        </> : directory.failed ? <Retry message="The country directory could not be loaded." onRetry={directory.retry} /> :
+          !directory.data ? <p className="notice" role="status">Loading country…</p> :
+          !country ? <div className="notice"><h1>Country or territory not found</h1>
+            <button className="secondary-button" onClick={() => navigate(null)}>Browse all countries</button></div> : <>
+          <header className="page-heading"><h1>Jobs in {region?.name ?? label}</h1>
             {listings.data && <p aria-live="polite">{total.toLocaleString()} {total === 1 ? "listing" : "listings"}</p>}
           </header>
           {listings.failed ? <Retry message="Job listings could not be loaded." onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">Loading listings…</p> :
             jobs.length ? <JobList key={query.toString()} jobs={jobs} /> :
-            <div className="notice"><h2>No current listings</h2><p>{region ? "Try browsing the whole country." : "Listings will appear here when openings are available."}</p>
-              <button className="secondary-button" onClick={() => region ? chooseRegion(null) : chooseCountry(null)}>
-                {region ? "Browse all jobs in " + countryName(country) : "Browse other countries"}
+            <div className="notice"><h2>No current listings</h2><p>{region ? "Try browsing the whole country." :
+              country.has_domestic_source ? "Our connected sources have no current listings here." :
+              "We haven’t connected a domestic job board for " + label + " yet."}</p>
+              {!region && country.boards.length > 0 && <nav className="external-boards" aria-label="External job boards">
+                <h3>Search directly</h3>
+                {country.boards.map(board => <a key={board.url} href={board.url} target="_blank" rel="noopener noreferrer">
+                  {board.name} <span aria-hidden="true">↗</span></a>)}
+              </nav>}
+              <button className="secondary-button" onClick={() => region ? chooseRegion(null) : navigate(null)}>
+                {region ? "Browse all jobs in " + label : "Browse other countries"}
               </button></div>}
           {pages > 1 && <nav aria-label="Listing pages" className="pagination">
-            <button className="secondary-button" onClick={() => setPage(currentPage - 1)} disabled={currentPage === 1}>Previous</button>
+            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage - 1)} disabled={currentPage === 1}>Previous</button>
             <span>Page {currentPage} of {pages}</span>
-            <button className="secondary-button" onClick={() => setPage(currentPage + 1)} disabled={currentPage === pages}>Next</button>
+            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage + 1)} disabled={currentPage === pages}>Next</button>
           </nav>}
         </>}
       </div>

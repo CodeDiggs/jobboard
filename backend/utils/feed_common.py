@@ -1,45 +1,13 @@
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
-from functools import lru_cache
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
-import pycountry
 import requests
 
+from utils.countries import country_code, location_country
+
 AGENT = "CodeDiggsJobBoard/1.0 (+https://codediggs.com/)"
-COUNTRY_ALIASES = {
-    "United States": "USA", "United States of America": "USA", "United Kingdom": "United Kingdom",
-    "Korea, South": "South Korea", "Korea, Republic of": "South Korea", "Republic of Korea": "South Korea",
-    "Czech Republic": "Czechia", "Viet Nam": "Vietnam", "Türkiye": "Turkey",
-    "Taiwan, Province of China": "Taiwan", "British Indian Ocean Territory": "British Indian Ocean Territory",
-}
-
-
-@lru_cache(maxsize=1024)
-def location_country(name):
-    name = (name or "").strip()
-    if not name:
-        return ""
-    if name in COUNTRY_ALIASES:
-        return COUNTRY_ALIASES[name]
-    try:
-        value = pycountry.countries.lookup(name)
-        full = getattr(value, "common_name", value.name)
-        return COUNTRY_ALIASES.get(full, full)
-    except LookupError:
-        return name
-
-
-@lru_cache(maxsize=1024)
-def country_code(name):
-    aliases = {"Kosovo": "XK", "South Korea": "KR", "Taiwan": "TW", "Turkey": "TR", "Vietnam": "VN"}
-    if name in aliases:
-        return aliases[name]
-    try:
-        return pycountry.countries.lookup(name).alpha_2
-    except LookupError:
-        return None
 
 
 def end_of_day(day, zone):

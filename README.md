@@ -1,6 +1,6 @@
 # CodeDiggs International Job Board
 
-Browse listings by country, filter Sweden by county or Japan by prefecture, and open the original listing from a job seeker account. Flask serves stored listings from SQLite. React and Vite render the country directory and job details.
+Browse all 249 ISO countries and territories plus Kosovo, search by country name or code, or show only locations with current listings. Country, region and page selections have shareable URLs such as `/?country=VN` and `/?country=JP&region=JP-13`. Regional filters use stored workplaces and Japan's prefecture directory. Flask serves stored listings from SQLite. React and Vite render the directory and job details.
 
 ## Local development
 
@@ -19,7 +19,7 @@ Run `python -m flask --app app:create_app refresh-jobs all-open` to update every
 
 Imports stage the full inventory before they update the database. A successful publication preserves listing IDs and retires missing ads. Jobs with multiple workplaces are searchable in each applicable country. The website reads stored results in pages of 100 and loads full descriptions on demand. The grant checks apply to collection, country counts, job details and JSON exports.
 
-The source guide records the published terms, exact inventory, pending publisher programs and an unsent request for Indeed’s U.S. partnership team. [Source coverage and permissions](docs/source-coverage.md)
+The source guide records published terms and the inventory each feed supplies. The permission register tracks publisher contacts, the rights to request and outreach status. [Source coverage](docs/source-coverage.md) · [Publisher permission contacts](docs/permission-contacts.md)
 
 ## Verification
 

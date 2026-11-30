@@ -5,8 +5,8 @@ from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
 from models import Job, JobDeadline, JobOrigin, JobPlace, SourcePublication
-from utils.feed_common import country_code
-from utils.source_policy import CATALOG, authorized, grant_digest, grants
+from utils.countries import COUNTRIES, country_code, location_country
+from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
 from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
 
 job_bp = Blueprint("job", __name__)
@@ -39,10 +39,22 @@ def source_editions():
                                     .where(SourcePublication.source_date.is_not(None))).all())
 
 
+def stored_country_names():
+    # Resolve the spellings actually used in existing databases, including ISO codes
+    # and Unicode names that SQLite's built-in lower() cannot case-fold.
+    return db.session.scalars(db.union(db.select(Job.country), db.select(JobPlace.country))).all()
+
+
+def matching_country_names(country):
+    key = location_country(country).casefold()
+    return [name for name in stored_country_names() if location_country(name).casefold() == key]
+
+
 def listing_response(source=None):
     query = visible_jobs()
     editions = source_editions()
-    country = request.args.get("country", "").strip()
+    country = location_country(request.args.get("country"))
+    country_names = matching_country_names(country) if country else ()
     region = request.args.get("region", "").strip()
     terms = ()
     if region:
@@ -51,7 +63,7 @@ def listing_response(source=None):
         def place_match(model):
             filters = []
             if country:
-                filters.append(db.func.lower(model.country) == country.lower())
+                filters.append(model.country.in_(country_names))
             if terms:
                 filters.append(db.or_(*(model.region.icontains(t, autoescape=True) for t in terms)))
             return db.and_(*filters)
@@ -105,14 +117,27 @@ def visible_places():
 
 def country_counts():
     places = visible_places()
-    query = db.select(places.c.country, db.func.count(db.distinct(places.c.id))).group_by(places.c.country).order_by(places.c.country)
+    aliases = {raw: location_country(raw) for raw in stored_country_names() if raw != location_country(raw)}
+    name = db.case(aliases, value=places.c.country, else_=places.c.country) if aliases else places.c.country
+    query = db.select(name, db.func.count(db.distinct(places.c.id))).group_by(name).order_by(name)
     return dict(db.session.execute(query).all())
 
 
 @job_bp.get("/countries")
 def get_countries():
+    if request.args.get("view") == "directory":
+        counts = country_counts()
+        approvals = grants()
+        local_boards = {}
+        for policy in CATALOG.values():
+            if len(policy["markets"]) == 1:
+                local_boards.setdefault(policy["markets"][0], []).append({"name": policy["name"], "url": policy["site"]})
+        return jsonify([{"name": c.name, "code": c.code, "aliases": c.aliases, "count": counts.get(c.name, 0),
+                         "boards": local_boards.get(c.code, []),
+                         "has_domestic_source": bool(market_sources(c.code, approvals)[0])}
+                        for c in sorted(COUNTRIES.values(), key=lambda c: c.name)])
     counts = country_counts()
-    countries = list(dict.fromkeys([*COUNTRY_REGIONS, *counts]))
+    countries = list(dict.fromkeys([*COUNTRY_REGIONS, *sorted(c.name for c in COUNTRIES.values()), *counts]))
     if request.args.get("counts") == "1":
         entries = [{"name": country, "count": counts.get(country, 0)} for country in countries]
         if request.args.get("iso") == "1":
@@ -124,13 +149,13 @@ def get_countries():
 
 @job_bp.get("/regions")
 def get_regions():
-    country = request.args.get("country", "").strip()
+    country = location_country(request.args.get("country"))
     if country == "Japan" and request.args.get("grouped") == "1":
         return jsonify(JAPAN_GROUPS)
     regions = set(COUNTRY_REGIONS.get(country, ()))
     if country != "Japan":
         places = visible_places()
-        active = db.select(places.c.region).where(places.c.country == country).distinct()
+        active = db.select(places.c.region).where(places.c.country.in_(matching_country_names(country))).distinct()
         regions.update(filter(None, db.session.scalars(active)))
     ordered = sorted(regions)
     if request.args.get("grouped") == "1":
