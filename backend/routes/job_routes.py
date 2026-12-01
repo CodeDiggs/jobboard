@@ -9,7 +9,8 @@ from models import Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer,
 from utils import forem, solid_jobs
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
-from utils.listing_version import listing_version
+from utils.listing_version import fresh_mission_sources, listing_version
+from utils.mission_editions import MISSION_SOURCES
 from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
 
 job_bp = Blueprint("job", __name__)
@@ -36,6 +37,8 @@ def visible_jobs():
         contains_eager(Job.origin), db.joinedload(Job.placement).load_only(Placement.plan, Placement.company, Placement.salary_text), db.selectinload(Job.places), db.joinedload(Job.deadline),
     ).where(
         db.or_(JobOrigin.job_id.is_(None), db.and_(JobOrigin.active.is_(True), db.or_(*allowed))),
+        db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(MISSION_SOURCES),
+               JobOrigin.source.in_(fresh_mission_sources())),
         ~Job.deadline.has(JobDeadline.expires_at <= int(time.time())), db.not_(demo),
     )
 

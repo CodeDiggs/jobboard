@@ -18,6 +18,7 @@
   "itviec": {"name":"ITviec","markets":["VN"],"access":"review","site":"https://itviec.com/it-jobs","terms":"https://itviec.com/blog/terms-and-conditions/"},
   "vnexchange": {"name":"Sàn giao dịch việc làm quốc gia","markets":["VN"],"access":"review","site":"https://www.vieclam.gov.vn/","terms":"https://dichvucong.moha.gov.vn/"},
   "headcountvn": {"name":"Headcount Labs · Vietnam","markets":["VN"],"access":"review","site":"https://headcountlabs.com/countries/vietnam/","terms":"https://headcountlabs.com/license/"},
+  "expertinivn": {"name":"Expertini · Vietnam","markets":["VN"],"access":"review","site":"https://vn.expertini.com/","terms":"https://vn.expertini.com/terms-center/","directory_link":false},
   "mupsc": {"name":"Mauritius Public Service Commission","markets":["MU"],"access":"review","site":"https://psc.govmu.org/psc/wp-content/themes/colibri-wp-child/yr2026.php","terms":"https://psc.govmu.org/psc/?page_id=262"},
   "bbprc": {"name":"Barbados Ministry of the Public Service","markets":["BB"],"access":"review","site":"https://mps.gov.bb/People_Resourcing/jobs.php","terms":"https://www.gov.bb/government-directory/state-bodies/General/State-Bodies/directorate-people-resourcing-and-compliance"},
   "petalento": {"name":"SERVIR · Talento Perú","markets":["PE"],"access":"review","site":"https://talentoperu.servir.gob.pe/","terms":"https://www.gob.pe/talento-peru"},
