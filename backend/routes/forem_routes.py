@@ -3,6 +3,7 @@ import json
 
 from flask import Blueprint, Response, abort, jsonify, request, stream_with_context
 
+from utils.listing_translation import translate_listings
 from utils.forem import CREDIT, LICENSE, SOURCE, filters, open_collection, public_job
 
 forem = Blueprint("forem", __name__)
@@ -23,9 +24,10 @@ def jobs():
         page = min(pages, page)
         rows = conn.execute("SELECT * FROM ads WHERE " + where + " ORDER BY id DESC LIMIT ? OFFSET ?",
                             [*params, PAGE_SIZE, (page - 1) * PAGE_SIZE])
-        return jsonify(jobs=[public_job(row, summary=True) for row in rows], total=total, page=page, pages=pages,
-                       edition=conn.execute("SELECT edition FROM publication").fetchone()[0],
-                       credit=CREDIT, license=LICENSE, source_url=SOURCE, download="/api/collections/leforem/download")
+        items = [public_job(row, summary=True) for row in rows]
+        edition = conn.execute("SELECT edition FROM publication").fetchone()[0]
+    return jsonify(jobs=translate_listings(items, request.args.get("lang"), summary=True), total=total, page=page, pages=pages,
+                   edition=edition, credit=CREDIT, license=LICENSE, source_url=SOURCE, download="/api/collections/leforem/download")
 
 
 @forem.get("/<int:ref>")
@@ -35,7 +37,9 @@ def detail(ref):
         row = conn.execute("SELECT * FROM ads WHERE id = ? AND " + where, [str(ref), *params]).fetchone() if conn else None
         if row is None:
             abort(404)
-        return jsonify(public_job(row))
+        item = public_job(row)
+    translate_listings([item], request.args.get("lang"))
+    return jsonify(item)
 
 
 @forem.get("/download")

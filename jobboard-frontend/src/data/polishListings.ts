@@ -1,3 +1,5 @@
+import type { Translation } from "../api";
+
 export async function getPolishPage(query: string, signal: AbortSignal) {
   // Read our rendered website page. SOLID.Jobs has not licensed a JSON export.
   const response = await fetch("/boards/poland/solid-jobs?" + query, { signal, cache: "no-store" });
@@ -11,10 +13,15 @@ export async function getPolishPage(query: string, signal: AbortSignal) {
     const link = article.querySelector("h2 a");
     const href = link?.getAttribute("href") ?? "";
     if (!href.startsWith("https://solid.jobs/")) throw new Error("Invalid publisher link.");
-    return { href, title: link?.textContent ?? "", company: article.querySelector(".company")?.textContent,
+    const translated = article.getAttribute("data-translated-title");
+    const title = article.getAttribute("data-original-title") ?? link?.textContent ?? "";
+    const complete = article.getAttribute("data-complete") === "true";
+    const translation: Translation = { language: document.documentElement.lang,
+      complete, missing: complete ? [] : ["title"], fields: translated ? { title: translated } : {} };
+    return { href, title, translation, company: article.querySelector(".company")?.textContent,
       location: article.querySelector(".location")?.textContent };
   });
-  const verificationStatus = main.querySelector(".verification-status")?.textContent;
-  return { offers, verificationStatus, total: Number(main.getAttribute("data-total")), page: Number(main.getAttribute("data-page")),
+  const pending = Number(main.getAttribute("data-pending"));
+  return { offers, pending, total: Number(main.getAttribute("data-total")), page: Number(main.getAttribute("data-page")),
     pages: Number(main.getAttribute("data-pages")) };
 }

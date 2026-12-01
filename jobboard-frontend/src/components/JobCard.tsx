@@ -1,16 +1,26 @@
+import { useListingTranslation } from "../hooks/useListingTranslation";
+import { useState } from "react";
+import ListingLanguage from "./ListingLanguage";
+import { useLocale } from "../i18n/locale";
 import type { Job } from "../api";
 import { jobPay, jobLocation } from "../data/jobs";
 
-export default function JobCard({ job, onOpen }: { job: Job; onOpen?: (job: Job) => void }) {
-  const pay = jobPay(job);
-  return <article className={"job-card" + (job.placement_plan && job.placement_plan !== "standard" ? " featured-card" : "")}>
-    {job.placement_plan && <p className="featured-label">{job.placement_plan === "standard" ? "Employer listing" : "Sponsored · Featured job"}</p>}
+export default function JobCard({ job, onOpen, original, toggleOriginal }: { job: Job; onOpen?: (job: Job) => void; original?: boolean; toggleOriginal?: () => void }) {
+  const { t, language } = useLocale();
+  const [localOriginal, setLocalOriginal] = useState(false);
+  const showOriginal = original ?? localOriginal;
+  const { element, translation } = useListingTranslation(job, language);
+  const fields = showOriginal ? {} : translation?.fields ?? {};
+  const pay = fields.salary_text ?? jobPay(job, language);
+  return <article ref={element} className={"job-card" + (job.placement_plan && job.placement_plan !== "standard" ? " featured-card" : "")}>
+    {job.placement_plan && <p className="featured-label">{t(job.placement_plan === "standard" ? "Employer listing" : "Sponsored · Featured job")}</p>}
     {job.company && <p className="company">{job.company}</p>}
-    <h3><button className="job-title" onClick={() => onOpen?.(job)}>{job.title}</button></h3>
-    <p className="location">{jobLocation(job)}</p>
+    <h3><button className="job-title" onClick={() => onOpen?.(job)}>{fields.title ?? job.title}</button></h3>
+    <p className="location">{jobLocation(job, language)}</p>
     {pay && <p className="pay">{pay}</p>}
     {job.credit && <p className="source-credit"><a href={job.source_url} target="_blank" rel="noopener noreferrer">{job.credit}{job.source_date && " · " + job.source_date}</a>
-      {job.terms_url && <> · <a href={job.terms_url} target="_blank" rel="noopener noreferrer">Usage terms</a></>}</p>}
-    <button className="detail-link" onClick={() => onOpen?.(job)}>View details <span aria-hidden="true">→</span></button>
+      {job.terms_url && <> · <a href={job.terms_url} target="_blank" rel="noopener noreferrer">{t("Usage terms")}</a></>}</p>}
+    <ListingLanguage translation={translation} original={showOriginal} onToggle={toggleOriginal ?? (() => setLocalOriginal(v => !v))} />
+    <button className="detail-link" onClick={() => onOpen?.(job)}>{t("View details")} <span aria-hidden="true">→</span></button>
   </article>;
 }

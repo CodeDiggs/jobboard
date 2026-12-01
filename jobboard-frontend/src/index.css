@@ -260,3 +260,8 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 .ajiraplex-widget { display: block; border: 0; border-radius: 12px; }
 .collection-credit { margin: .4rem 0 1rem; font-size: .9rem; }
 .collection-credit a { text-decoration: underline; }
+
+.language-choice { max-width: 9rem; }
+.header-actions { flex-wrap: wrap; }
+.listing-language { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .75rem; margin-block: .6rem; color: var(--muted); }
+.listing-language .detail-link { margin: 0; font-size: .85rem; }

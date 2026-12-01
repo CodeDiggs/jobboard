@@ -34,3 +34,15 @@ The source guide records published terms and the inventory each feed supplies. T
 ## Verification
 
 From `backend/`, run `python -m unittest discover -s tests -v`. From `jobboard-frontend/`, run `npm run lint` and `npm run build`.
+
+## Reading languages and job translations
+
+The language menu uses the reader’s browser language initially and saves an explicit choice in a first-party cookie shared with the standalone Polish collection. The interface includes English, Czech, German, Spanish, French, Malay, Vietnamese, Japanese, Simplified Chinese and Traditional Chinese. Interface messages are bundled with the site. Country search accepts localized names, existing aliases and ISO codes.
+
+For automatic listing translation across browsers, set `AZURE_TRANSLATOR_KEY` on the Flask service. For a regional or multi-service Azure Translator resource, also set `AZURE_TRANSLATOR_REGION`. These are server secrets. An Azure [Translator resource](https://learn.microsoft.com/azure/ai-services/translator/text-translation/reference/authentication) supplies the key. Choose the resource tier and quota before enabling it.
+
+The board translates the visible page in batches and fetches the translated description when the reader opens a job. It detects language from the text, keeps a bounded one-hour cache by source content and target language, and offers the original separately on each card. The translator receives published title, description, pay wording and visa wording only. Numbers, permit codes, and contact details are marked for preservation. An incomplete response or a changed protected value leaves the original field in view. Employer, location, attribution, licence and application links come from the source record. The Polish collection stays HTML-only. The third-party AjiraPlex widget supplies its own listings.
+
+When the server translator is unavailable, the React app can use supported language detection and translation models already installed in the reader’s browser. When neither engine can translate a field, the reader sees its original. The language menu and interface translations work independently of both engines.
+
+After building the frontend, run `python -m playwright install chromium` with the backend dependencies installed, then `python jobboard-frontend/tests/reading_language.py` from the repo root. The browser regression uses local fixtures and makes no paid translation requests.

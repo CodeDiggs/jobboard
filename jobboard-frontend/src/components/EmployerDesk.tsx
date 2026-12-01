@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/locale";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Country } from "../api";
 import { useAuth } from "../context/auth";
@@ -9,6 +10,7 @@ import AuthDialog, { type AuthMode } from "./AuthDialog";
 function ListingForm({ plan, countries, draft, onCancel, onSave }: {
   plan: Plan; countries: Country[]; draft?: Placement; onCancel: () => void; onSave: () => void;
 }) {
+  const { t, known, language, feedback } = useLocale();
   const banner = plan.id === "sponsor";
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -22,40 +24,42 @@ function ListingForm({ plan, countries, draft, onCancel, onSave }: {
       form.reset(); onSave();
     } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
   }
-  return <section className="market-panel" id="placement-editor"><h2>{draft ? "Edit draft" : banner ? "Create a banner" : "Create a job listing"}</h2>
+  return <section className="market-panel" id="placement-editor"><h2>{t(draft ? "Edit draft" : banner ? "Create a banner" : "Create a job listing")}</h2>
     <form className="auth-form employer-form" onSubmit={submit}>
-      <label>{banner ? "Banner headline" : "Job title"}<input name="title" defaultValue={draft?.title} required maxLength={120} /></label>
-      <label>{banner ? "Advertiser" : "Company"}<input name="company" defaultValue={draft?.company} autoComplete="organization" required maxLength={120} /></label>
-      <label>{banner ? "Audience" : "Country or territory"}<select name="country" required={!banner} defaultValue={draft?.country ?? ""}>
-        <option value="">{banner ? "Worldwide" : "Choose location"}</option>
-        {countries.map(c => <option key={c.code} value={c.code}>{countryName(c.name, c.code)}</option>)}</select></label>
-      {banner ? <label>Destination URL<input name="url" defaultValue={draft?.url ?? ""} type="url" placeholder="https://" required maxLength={2048} /></label>
-        : <><label>Region or city<input name="region" defaultValue={draft?.region} required maxLength={120} /></label>
-          <label>Pay range (optional)<input name="salary_text" defaultValue={draft?.salary_text} placeholder="e.g. USD 65,000–80,000 per year" maxLength={120} /></label></>}
-      <label className="full-span">{banner ? "Banner message" : "Job description"}<textarea rows={banner ? 2 : 5} name="description" defaultValue={draft?.description} required maxLength={banner ? 180 : 12000} /></label>
-      <div className="form-footer full-span"><span>{plan.name} · {money(draft?.amount ?? plan.amount)} USD · {draft?.days ?? plan.days} days</span>
-        {draft && <button type="button" className="text-button" onClick={onCancel}>Cancel edit</button>}
-        <button className="primary-button" disabled={busy}>{busy ? "Saving…" : draft ? "Save changes" : "Save draft"}</button></div>
-      {error && <p className="error-text full-span" role="alert">{error}</p>}
+      <label>{t(banner ? "Banner headline" : "Job title")}<input name="title" defaultValue={draft?.title} required maxLength={120} /></label>
+      <label>{t(banner ? "Advertiser" : "Company")}<input name="company" defaultValue={draft?.company} autoComplete="organization" required maxLength={120} /></label>
+      <label>{t(banner ? "Audience" : "Country or territory")}<select name="country" required={!banner} defaultValue={draft?.country ?? ""}>
+        <option value="">{t(banner ? "Worldwide" : "Choose location")}</option>
+        {countries.map(c => <option key={c.code} value={c.code}>{countryName(c.name, c.code, language)}</option>)}</select></label>
+      {banner ? <label>{t("Destination URL")}<input name="url" defaultValue={draft?.url ?? ""} type="url" placeholder="https://" required maxLength={2048} /></label>
+        : <><label>{t("Region or city")}<input name="region" defaultValue={draft?.region} required maxLength={120} /></label>
+          <label>{t("Pay range (optional)")}<input name="salary_text" defaultValue={draft?.salary_text} placeholder={t("e.g. USD 65,000–80,000 per year")} maxLength={120} /></label></>}
+      <label className="full-span">{t(banner ? "Banner message" : "Job description")}<textarea rows={banner ? 2 : 5} name="description" defaultValue={draft?.description} required maxLength={banner ? 180 : 12000} /></label>
+      <div className="form-footer full-span"><span>{known(plan.name)} · {money(draft?.amount ?? plan.amount, language)} · {t("{count} days", { count: draft?.days ?? plan.days })}</span>
+        {draft && <button type="button" className="text-button" onClick={onCancel}>{t("Cancel edit")}</button>}
+        <button className="primary-button" disabled={busy}>{t(busy ? "Saving…" : draft ? "Save changes" : "Save draft")}</button></div>
+      {error && <p className="error-text full-span" role="alert">{feedback(error)}</p>}
     </form></section>;
 }
 
 function Candidates({ order }: { order: Placement }) {
+  const { t, language, feedback } = useLocale();
   const records = useResource(getCandidates, order.id);
   const [error, setError] = useState("");
-  return <section className="candidates"><h3>Applicants for {order.title}</h3>
-    {records.failed ? <button className="text-button" onClick={records.retry}>Retry</button> : !records.data ? <p>Loading applicants…</p>
-      : !records.data.length ? <p className="muted">No applications yet.</p> : <ul>{records.data.map(a => <li key={a.id}>
-        <strong>{a.name}</strong> · <a href={"mailto:" + a.email}>{a.email}</a> · {date(a.created_at)}
+  return <section className="candidates"><h3>{t("Applicants for {title}", { title: order.title })}</h3>
+    {records.failed ? <button className="text-button" onClick={records.retry}>{t("Retry")}</button> : !records.data ? <p>{t("Loading applicants…")}</p>
+      : !records.data.length ? <p className="muted">{t("No applications yet.")}</p> : <ul>{records.data.map(a => <li key={a.id}>
+        <strong>{a.name}</strong> · <a href={"mailto:" + a.email}>{a.email}</a> · {date(a.created_at, language)}
         <button className="detail-link" onClick={() => {
           setError(""); void downloadPdf("/placements/" + order.id + "/applications/" + a.id + "/resume", a.filename).catch(e => setError(errorText(e)));
-        }}>Download {a.filename}</button>
+        }}>{t("Download {filename}", { filename: a.filename })}</button>
       </li>)}</ul>}
-    {error && <p className="error-text" role="alert">{error}</p>}
+    {error && <p className="error-text" role="alert">{feedback(error)}</p>}
   </section>;
 }
 
 function MyPlacements({ identity, ready, portalReady, version, onEdit }: { identity: string; ready: boolean; portalReady: boolean; version: number; onEdit: (order: Placement) => void }) {
+  const { t, language, known, feedback } = useLocale();
   const orders = useResource(getPlacements, identity + "/" + version);
   const [selected, setSelected] = useState("");
   const [busy, setBusy] = useState("");
@@ -82,7 +86,7 @@ function MyPlacements({ identity, ready, portalReady, version, onEdit }: { ident
     } catch (e) { setError(errorText(e)); } finally { setBusy(""); }
   }
   async function action(o: Placement, name: "checkout" | "close") {
-    if (name === "close" && !window.confirm("End this paid placement now? It will disappear from the board and unused time will be lost.")) return;
+    if (name === "close" && !window.confirm(t("End this paid placement now? It will disappear from the board and unused time will be lost."))) return;
     setBusy(o.id); setError(""); setMessage("");
     try {
       const result = await privateRequest<{ url?: string; message?: string }>("/placements/" + o.id + "/" + name, "POST");
@@ -93,32 +97,33 @@ function MyPlacements({ identity, ready, portalReady, version, onEdit }: { ident
       } else { setMessage(result.message ?? "Placement closed."); }
     } catch (e) { setError(errorText(e)); } finally { orders.retry(); setBusy(""); }
   }
-  return <section className="market-panel" id="my-placements"><div className="panel-title"><h2>My placements</h2>
+  return <section className="market-panel" id="my-placements"><div className="panel-title"><h2>{t("My placements")}</h2>
     <div className="record-actions">{portalReady && orders.data?.some(o => o.has_payment_document) &&
-      <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling()}>Billing history</button>}
-      <button className="text-button" onClick={orders.retry}>Refresh</button></div></div>
-    {returned === "return" && <p className="muted">Payment status updates here after Stripe confirms the order.</p>}
-    {returned === "cancel" && <p className="muted">You left checkout. You can resume from your placement below.</p>}
-    {error && <p className="error-text" role="alert">{error}</p>}
-    {message && <p className="feedback" role="status">{message}</p>}
-    {orders.failed ? <p role="alert">Placements could not be loaded.</p> : !orders.data ? <p>Loading placements…</p> : !orders.data.length
-      ? <p className="muted">Your drafts, purchases, and applicants will appear here.</p> :
+      <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling()}>{t("Billing history")}</button>}
+      <button className="text-button" onClick={orders.retry}>{t("Refresh")}</button></div></div>
+    {returned === "return" && <p className="muted">{t("Payment status updates here after Stripe confirms the order.")}</p>}
+    {returned === "cancel" && <p className="muted">{t("You left checkout. You can resume from your placement below.")}</p>}
+    {error && <p className="error-text" role="alert">{feedback(error)}</p>}
+    {message && <p className="feedback" role="status">{feedback(message)}</p>}
+    {orders.failed ? <p role="alert">{t("Placements could not be loaded.")}</p> : !orders.data ? <p>{t("Loading placements…")}</p> : !orders.data.length
+      ? <p className="muted">{t("Your drafts, purchases, and applicants will appear here.")}</p> :
       <ul className="records">{orders.data.map(o => <li key={o.id}>
-        <div className="panel-title"><strong>{o.title}</strong><span className="order-status">{o.status === "test_paid" ? "Test payment" : o.status}</span></div>
-        <p>{o.company} · {o.plan} · {money(o.amount)} USD · {o.days} days{o.ends_at ? " · Ends " + date(o.ends_at) : ""}</p>
-        {o.checkout_hold && ["draft", "pending"].includes(o.status) && <p>{o.checkout_hold}</p>}
+        <div className="panel-title"><strong>{o.title}</strong><span className="order-status">{known(o.status === "test_paid" ? "Test payment" : o.status)}</span></div>
+        <p>{o.company} · {known(o.plan)} · {money(o.amount, language)} · {t("{count} days", { count: o.days })}{o.ends_at ? " · " + t("Ends {date}", { date: date(o.ends_at, language) }) : ""}</p>
+        {o.checkout_hold && ["draft", "pending"].includes(o.status) && <p>{feedback(o.checkout_hold)}</p>}
         <div className="record-actions">{o.status === "draft" &&
-          <button className="secondary-button" onClick={() => onEdit(o)}>Edit draft</button>}{["draft", "pending"].includes(o.status) &&
-          <button className="secondary-button" disabled={!ready || !!o.checkout_hold || !!busy} onClick={() => void action(o, "checkout")}>Open checkout</button>}
-          {o.has_payment_document && <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling(o)}>Invoice or receipt</button>}
-          {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>Applicants</button>}
-          {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>End placement</button>}</div>
+          <button className="secondary-button" onClick={() => onEdit(o)}>{t("Edit draft")}</button>}{["draft", "pending"].includes(o.status) &&
+          <button className="secondary-button" disabled={!ready || !!o.checkout_hold || !!busy} onClick={() => void action(o, "checkout")}>{t("Open checkout")}</button>}
+          {o.has_payment_document && <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling(o)}>{t("Invoice or receipt")}</button>}
+          {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>{t("Applicants")}</button>}
+          {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>{t("End placement")}</button>}</div>
         {selected === o.id && <Candidates order={o} />}
       </li>)}</ul>}
   </section>;
 }
 
 export default function EmployerDesk({ countries }: { countries: Country[] }) {
+  const { t, language, known, feedback } = useLocale();
   const { user } = useAuth();
   const offers = useResource(getOffers, "all");
   const [selected, setSelected] = useState(() => new URLSearchParams(window.location.search).get("plan") ?? "standard");
@@ -134,28 +139,28 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
     setSelected(id); setDraft(undefined); setMessage("");
   }
   return <div className="employer-desk">
-    <header className="page-heading"><h1>For employers &amp; advertisers</h1><p>Post a job, feature an opening, or sponsor the board. Each placement is a one-time purchase in USD.</p></header>
-    {offers.failed ? <button className="secondary-button" onClick={offers.retry}>Retry pricing</button> : !offers.data ? <p>Loading plans…</p> : <>
-      <div className="tier-grid" role="group" aria-label="Choose a placement">{offers.data.plans.map(p =>
+    <header className="page-heading"><h1>{t("For employers & advertisers")}</h1><p>{t("Post a job, feature an opening, or sponsor the board. Each placement is a one-time purchase in USD.")}</p></header>
+    {offers.failed ? <button className="secondary-button" onClick={offers.retry}>{t("Retry pricing")}</button> : !offers.data ? <p>{t("Loading plans…")}</p> : <>
+      <div className="tier-grid" role="group" aria-label={t("Choose a placement")}>{offers.data.plans.map(p =>
         <button key={p.id} className="tier" aria-pressed={p.id === plan?.id} onClick={() => choosePlan(p.id)}>
-          <span className="tier-name">{p.name}</span><strong>{money(p.amount)}</strong><span className="tier-duration">{p.days} days</span><p>{p.description}</p>
+          <span className="tier-name">{known(p.name)}</span><strong>{money(p.amount, language)}</strong><span className="tier-duration">{t("{count} days", { count: p.days })}</span><p>{known(p.description)}</p>
         </button>)}</div>
-      {!offers.data.public_preview && !offers.data.checkout_ready && <p className="merchant-note">Checkout is awaiting merchant setup. Employers can save drafts now.</p>}
-      {offers.data.checkout_mode === "test" && <p className="merchant-note">Stripe test mode is active. Use a test payment method. No money is collected.</p>}
-      {offers.data.public_preview ? <p className="merchant-note">Employer accounts and paid placements will open after the public preview.</p> : user?.role === "employer" && plan ? <>
+      {!offers.data.public_preview && !offers.data.checkout_ready && <p className="merchant-note">{t("Checkout is awaiting merchant setup. Employers can save drafts now.")}</p>}
+      {offers.data.checkout_mode === "test" && <p className="merchant-note">{t("Stripe test mode is active. Use a test payment method. No money is collected.")}</p>}
+      {offers.data.public_preview ? <p className="merchant-note">{t("Employer accounts and paid placements will open after the public preview.")}</p> : user?.role === "employer" && plan ? <>
         <ListingForm key={draft?.id ?? plan.id} plan={plan} draft={draft} onCancel={() => setDraft(undefined)} countries={countries} onSave={() => {
           setVersion(v => v + 1); setDraft(undefined); setMessage("Draft saved to My placements.");
           document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
         }} />
-        {message && <p className="feedback" role="status">{message}</p>}
+        {message && <p className="feedback" role="status">{feedback(message)}</p>}
         <MyPlacements identity={String(user.id)} ready={offers.data.checkout_ready} portalReady={offers.data.billing_portal_ready} version={version} onEdit={order => {
           setSelected(order.plan); setDraft(order); setMessage("");
           document.getElementById("placement-editor")?.scrollIntoView({ block: "start" });
         }} />
-      </> : user ? <p className="market-panel">You’re signed in as a job seeker. Use an employer account to post a listing or sponsor a banner.</p> :
-        <div className="market-panel employer-signin"><div><h2>Start a placement</h2><p>Save a draft in your employer account, then check out when you’re ready.</p></div>
-          <div className="record-actions"><button className="primary-button" onClick={() => setAuth("register")}>Create employer account</button>
-            <button className="secondary-button" onClick={() => setAuth("login")}>Log in</button></div></div>}
+      </> : user ? <p className="market-panel">{t("You’re signed in as a job seeker. Use an employer account to post a listing or sponsor a banner.")}</p> :
+        <div className="market-panel employer-signin"><div><h2>{t("Start a placement")}</h2><p>{t("Save a draft in your employer account, then check out when you’re ready.")}</p></div>
+          <div className="record-actions"><button className="primary-button" onClick={() => setAuth("register")}>{t("Create employer account")}</button>
+            <button className="secondary-button" onClick={() => setAuth("login")}>{t("Log in")}</button></div></div>}
     </>}
     {auth && <AuthDialog role="employer" mode={auth} onClose={() => setAuth(null)} />}
   </div>;

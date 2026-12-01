@@ -1,9 +1,11 @@
+import { useLocale } from "../i18n/locale";
 import { useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "../context/auth";
 import { useResource } from "../hooks/useResource";
 import { date, downloadPdf, errorText, getApplications, getResume, privateRequest } from "../market";
 
 export function ResumeEditor({ identity, applying = false, onReady }: { identity: string; applying?: boolean; onReady?: (version: string | null) => void }) {
+  const { t, feedback } = useLocale();
   const record = useResource(getResume, identity);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -28,27 +30,28 @@ export function ResumeEditor({ identity, applying = false, onReady }: { identity
     });
   }
   return <section className="resume-panel">
-    <h2>{applying ? "Résumé to share" : "My résumé"}</h2>
-    {!applying && <p className="muted">Only you can access this file. Applying to a direct listing shares a copy with that employer.</p>}
-    {record.failed ? <button className="text-button" onClick={record.retry}>Retry loading résumé</button> :
-      !record.data ? <p className="muted">Loading résumé…</p> : resume
+    <h2>{t(applying ? "Résumé to share" : "My résumé")}</h2>
+    {!applying && <p className="muted">{t("Only you can access this file. Applying to a direct listing shares a copy with that employer.")}</p>}
+    {record.failed ? <button className="text-button" onClick={record.retry}>{t("Retry loading résumé")}</button> :
+      !record.data ? <p className="muted">{t("Loading résumé…")}</p> : resume
         ? <div className="file-row"><strong>{resume.filename}</strong>
-          <button className="detail-link" disabled={busy} onClick={() => void action(() => downloadPdf("/me/resume/download", resume.filename))}>Download</button>
+          <button className="detail-link" disabled={busy} onClick={() => void action(() => downloadPdf("/me/resume/download", resume.filename))}>{t("Download")}</button>
           {!applying && <button className="text-button" disabled={busy} onClick={() => {
-            if (window.confirm("Delete the résumé from your profile? Previously submitted copies stay with those applications."))
+            if (window.confirm(t("Delete the résumé from your profile? Previously submitted copies stay with those applications.")))
               void action(async () => { await privateRequest("/me/resume", "DELETE"); record.retry(); setMessage("Profile résumé deleted."); });
-          }}>Delete</button>}</div> : <p className="muted">You haven’t uploaded a résumé yet.</p>}
+          }}>{t("Delete")}</button>}</div> : <p className="muted">{t("You haven’t uploaded a résumé yet.")}</p>}
     <form className="upload-form" onSubmit={upload}>
-      <label>{resume ? "Replace PDF" : "Choose PDF"}<input name="resume" type="file" accept=".pdf,application/pdf" required /></label>
-      <small>PDF · up to 5 MiB and 30 pages</small>
-      <button className="secondary-button" disabled={busy}>{busy ? "Please wait…" : "Save résumé"}</button>
+      <label>{t(resume ? "Replace PDF" : "Choose PDF")}<input name="resume" type="file" accept=".pdf,application/pdf" required /></label>
+      <small>{t("PDF · up to 5 MiB and 30 pages")}</small>
+      <button className="secondary-button" disabled={busy}>{t(busy ? "Please wait…" : "Save résumé")}</button>
     </form>
-    {message && <p className="feedback" role="status">{message}</p>}
-    {error && <p className="error-text" role="alert">{error}</p>}
+    {message && <p className="feedback" role="status">{feedback(message)}</p>}
+    {error && <p className="error-text" role="alert">{feedback(error)}</p>}
   </section>;
 }
 
 export function DirectApplication({ id, company }: { id: string | number; company: string }) {
+  const { t, feedback } = useLocale();
   const { user } = useAuth();
   const [resumeVersion, setResumeVersion] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
@@ -56,8 +59,8 @@ export function DirectApplication({ id, company }: { id: string | number; compan
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   if (!user || user.role !== "seeker") return null;
-  if (sent) return <p className="feedback" role="status">Application submitted. You can manage it in My account.</p>;
-  if (!open) return <button className="primary-button" onClick={() => setOpen(true)}>Apply with my résumé</button>;
+  if (sent) return <p className="feedback" role="status">{t("Application submitted. You can manage it in My account.")}</p>;
+  if (!open) return <button className="primary-button" onClick={() => setOpen(true)}>{t("Apply with my résumé")}</button>;
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -70,32 +73,33 @@ export function DirectApplication({ id, company }: { id: string | number; compan
   return <div className="direct-apply">
     <ResumeEditor identity={String(user.id)} applying onReady={setResumeVersion} />
     <form className="auth-form" onSubmit={submit}>
-      <label>Your name<input name="name" autoComplete="name" maxLength={120} required /></label>
+      <label>{t("Your name")}<input name="name" autoComplete="name" maxLength={120} required /></label>
       <label className="consent"><input name="consent" type="checkbox" required />
-        <span>Share my name, {user.email}, and a copy of my résumé with {company} for this job.</span></label>
-      {error && <p className="error-text" role="alert">{error}</p>}
-      <button className="primary-button" disabled={busy || !resumeVersion}>{busy ? "Submitting…" : "Submit application"}</button>
+        <span>{t("Share my name, {email}, and a copy of my résumé with {company} for this job.", { email: user.email, company })}</span></label>
+      {error && <p className="error-text" role="alert">{feedback(error)}</p>}
+      <button className="primary-button" disabled={busy || !resumeVersion}>{t(busy ? "Submitting…" : "Submit application")}</button>
     </form>
   </div>;
 }
 
 export default function ApplicantAccount({ identity, email }: { identity: string; email: string }) {
+  const { t, language, feedback } = useLocale();
   const list = useResource(getApplications, identity);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
   async function withdraw(id: string) {
-    if (!window.confirm("Withdraw this application? The employer will lose access here. Copies already downloaded remain with the employer.")) return;
+    if (!window.confirm(t("Withdraw this application? The employer will lose access here. Copies already downloaded remain with the employer."))) return;
     setBusy(id); setError("");
     try { await privateRequest("/me/applications/" + id, "DELETE"); list.retry(); }
     catch (e) { setError(errorText(e)); } finally { setBusy(""); }
   }
-  return <><header className="page-heading"><h1>Applicant account</h1><p>{email}</p></header>
+  return <><header className="page-heading"><h1>{t("Applicant account")}</h1><p>{email}</p></header>
     <div className="account-grid"><div className="market-panel"><ResumeEditor identity={identity} /></div>
-    <section className="market-panel"><h2>My applications</h2>
-      {list.failed ? <button className="secondary-button" onClick={list.retry}>Retry applications</button> :
-        !list.data ? <p>Loading applications…</p> : !list.data.length ? <p className="muted">Direct applications appear here after you submit them.</p> :
-        <ul className="records">{list.data.map(a => <li key={a.id}><strong>{a.title}</strong><p>{a.company} · {date(a.created_at)}</p>
-          <small>{a.filename}</small><button className="detail-link" disabled={!!busy} onClick={() => void withdraw(a.id)}>Withdraw application</button></li>)}</ul>}
-      {error && <p className="error-text" role="alert">{error}</p>}
+    <section className="market-panel"><h2>{t("My applications")}</h2>
+      {list.failed ? <button className="secondary-button" onClick={list.retry}>{t("Retry applications")}</button> :
+        !list.data ? <p>{t("Loading applications…")}</p> : !list.data.length ? <p className="muted">{t("Direct applications appear here after you submit them.")}</p> :
+        <ul className="records">{list.data.map(a => <li key={a.id}><strong>{a.title}</strong><p>{a.company} · {date(a.created_at, language)}</p>
+          <small>{a.filename}</small><button className="detail-link" disabled={!!busy} onClick={() => void withdraw(a.id)}>{t("Withdraw application")}</button></li>)}</ul>}
+      {error && <p className="error-text" role="alert">{feedback(error)}</p>}
     </section></div></>;
 }

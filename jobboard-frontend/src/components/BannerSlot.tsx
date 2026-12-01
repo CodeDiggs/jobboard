@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/locale";
 import { ListingUpdates } from "../hooks/useListingUpdates";
 import { useContext, useEffect, useState } from "react";
 import { apiRequest, type Job } from "../api";
@@ -19,6 +20,7 @@ function BannerArt({ theme }: { theme: string }) {
 }
 
 export default function BannerSlot({ country }: { country?: string }) {
+  const { t, known } = useLocale();
   const revision = useContext(ListingUpdates);
   const [inventory, setInventory] = useState<{ country?: string; ads: Banner[] }>();
   const [now, setNow] = useState(Date.now);
@@ -42,7 +44,7 @@ export default function BannerSlot({ country }: { country?: string }) {
   }, [country, revision]);
   const ads = inventory?.ads.filter(a => a.ends_at * 1000 > now) ?? [];
   const creatives: Creative[] = ads.length ? ads.map(a => ({
-    id: a.id, title: a.title, label: "Sponsored · " + a.company, details: a.text,
+    id: a.id, title: a.title, label: t("Sponsored · {company}", { company: a.company }), details: a.text,
     action: a.job_id ? "View the job" : "Visit sponsor", url: a.url ?? undefined, job: a.job_id ?? undefined, theme: "sponsor",
   })) : house;
   const nextExpiry = ads.reduce((soonest, ad) => Math.min(soonest, ad.ends_at * 1000), Infinity);
@@ -59,18 +61,18 @@ export default function BannerSlot({ country }: { country?: string }) {
   }, [paused, focused, hovered, job, creatives.length]);
   if (!inventory || inventory.country !== country) return null;
   const item = creatives[index % creatives.length];
-  return <><aside className={"banner-slot banner-" + item.theme} aria-label="Advertising"
+  return <><aside className={"banner-slot banner-" + item.theme} aria-label={t("Advertising")}
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     onFocus={() => setFocused(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}>
     <BannerArt theme={item.theme} />
-    <div className="banner-copy"><span className="banner-label">{item.label}</span>
-      <h2>{item.title}</h2><p>{item.details}</p>
-      {item.job ? <button className="banner-action" onClick={() => setJob({ id: item.job!, title: item.title, company: ads.find(a => a.id === item.id)?.company })}>{item.action} →</button>
-        : <a className="banner-action" href={item.url} target="_blank" rel={(ads.length ? "sponsored " : "") + "noopener noreferrer"}>{item.action} ↗</a>}</div>
+    <div className="banner-copy"><span className="banner-label">{ads.length ? item.label : known(item.label)}</span>
+      <h2>{item.title}</h2><p>{ads.length ? item.details : known(item.details)}</p>
+      {item.job ? <button className="banner-action" onClick={() => setJob({ id: item.job!, title: item.title, company: ads.find(a => a.id === item.id)?.company })}>{known(item.action)} →</button>
+        : <a className="banner-action" href={item.url} target="_blank" rel={(ads.length ? "sponsored " : "") + "noopener noreferrer"}>{known(item.action)} ↗</a>}</div>
     {creatives.length > 1 && <div className="banner-buttons">
-      <button aria-label="Previous banner" onClick={() => setIndex(i => (i % creatives.length + creatives.length - 1) % creatives.length)}>‹</button>
-      <button aria-label={paused ? "Play banner rotation" : "Pause banner rotation"} onClick={() => setPaused(!paused)}>{paused ? "▷" : "Ⅱ"}</button>
-      <button aria-label="Next banner" onClick={() => setIndex(i => i + 1)}>›</button>
+      <button aria-label={t("Previous banner")} onClick={() => setIndex(i => (i % creatives.length + creatives.length - 1) % creatives.length)}>‹</button>
+      <button aria-label={t(paused ? "Play banner rotation" : "Pause banner rotation")} onClick={() => setPaused(!paused)}>{paused ? "▷" : "Ⅱ"}</button>
+      <button aria-label={t("Next banner")} onClick={() => setIndex(i => i + 1)}>›</button>
     </div>}
   </aside>{job && <JobModal job={job} onClose={() => setJob(null)} />}</>;
 }

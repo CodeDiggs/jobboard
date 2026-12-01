@@ -7,6 +7,7 @@ from sqlalchemy.orm import contains_eager, defer
 from extensions import db
 from models import Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
 from utils import forem, solid_jobs
+from utils.listing_translation import translate_listings
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
 from utils.listing_version import fresh_mission_sources, listing_version
@@ -96,6 +97,7 @@ def listing_response(source=None):
         jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
         result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in jobs],
                   "total": total, "page": page, "pages": pages}
+        translate_listings(result["jobs"], request.args.get("lang"), summary=True)
         if country == "Belgium" and source is None:
             domestic = forem.country_count(region)
             result.update(total_with_collections=total + domestic, collections=[
@@ -121,7 +123,9 @@ def get_job_detail(job_id):
     job = db.session.scalar(visible_jobs().where(Job.id == job_id))
     if job is None:
         abort(404)
-    return jsonify(job.to_dict(editions=source_editions()))
+    result = job.to_dict(editions=source_editions())
+    translate_listings([result], request.args.get("lang"))
+    return jsonify(result)
 
 
 def visible_places():

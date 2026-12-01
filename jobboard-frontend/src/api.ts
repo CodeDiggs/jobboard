@@ -1,4 +1,9 @@
+export type ListingText = "title" | "description" | "salary_text" | "visa_type";
+export type Translation = { language: string; fields: Partial<Record<ListingText, string>>; missing?: ListingText[]; complete: boolean };
+
 export interface Job {
+  translation?: Translation;
+  country_code?: string | null;
   id: number | string;
   title: string;
   country?: string | null;
@@ -17,7 +22,7 @@ export interface Job {
   source_url?: string;
   terms_url?: string;
   credit?: string;
-  locations?: { country: string; region: string }[];
+  locations?: { country: string; country_code?: string | null; region: string }[];
   apply_url?: string | null;
 }
 
@@ -83,13 +88,18 @@ export const getBelgianPage = (query: string, signal: AbortSignal) =>
   apiRequest<BelgianPage>("/api/collections/leforem?" + query, { signal, cache: "no-store" });
 export const belgianDownload = apiBase + "/api/collections/leforem/download";
 
-export async function getJobById(id: number | string, signal?: AbortSignal): Promise<Job | null> {
+export async function getJobById(id: number | string, signal?: AbortSignal, language?: string): Promise<Job | null> {
   try {
     const path = typeof id === "string" && /^forem-\d+$/.test(id)
       ? "/api/collections/leforem/" + id.slice(6) : "/api/jobs/" + encodeURIComponent(id);
-    return await apiRequest<Job>(path, { signal, cache: "no-store" });
+    return await apiRequest<Job>(path + (language ? "?" + new URLSearchParams({ lang: language }) : ""), { signal, cache: "no-store" });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;
   }
+}
+
+export function getLocalizedJob(query: string, signal: AbortSignal) {
+  const params = new URLSearchParams(query);
+  return getJobById(params.get("id") ?? "", signal, params.get("lang") ?? undefined);
 }

@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/locale";
 import type { Country } from "../api";
 import { countryFlag, countryName, filterCountries } from "../data/locations";
 import CountryLink from "./CountryLink";
@@ -9,26 +10,27 @@ type Props = {
 };
 
 export default function CountryDirectory({ countries, onCountry, search, onSearch, withListings, onWithListings }: Props) {
-  const visible = filterCountries(countries, search, withListings);
+  const { t, language, listings } = useLocale();
+  const visible = filterCountries(countries, search, withListings, language);
   return <>
     <div className="directory-filters">
-      <label className="country-search">Find a country or territory
-        <input type="search" value={search} placeholder="Enter a name or country code"
+      <label className="country-search">{t("Find a country or territory")}
+        <input type="search" value={search} placeholder={t("Enter a name or country code")}
           onChange={event => onSearch(event.target.value)} />
       </label>
       <label className="availability-filter"><input type="checkbox" checked={withListings}
-        onChange={event => onWithListings(event.target.checked)} /> With listings only</label>
+        onChange={event => onWithListings(event.target.checked)} /> {t("With listings only")}</label>
     </div>
-    <p className="filter-count" role="status">{visible.length} of {countries.length} locations</p>
+    <p className="filter-count" role="status">{t("{visible} of {total} locations", { visible: visible.length, total: countries.length })}</p>
     {visible.length ? <div className="country-grid">{visible.map(item =>
       <CountryLink key={item.code} code={item.code} className="country-card" onChoose={onCountry}>
         <span className="country-flag" aria-hidden="true">{countryFlag(item.code)}</span>
-        <span className="country-title">{countryName(item.name, item.code)}</span>
-        <span className="country-count">{item.count.toLocaleString()} {item.count === 1 ? "listing" : "listings"}</span>
+        <span className="country-title">{countryName(item.name, item.code, language)}</span>
+        <span className="country-count">{listings(item.count)}</span>
         <span className="card-arrow" aria-hidden="true">→</span>
       </CountryLink>)}</div> :
-      <div className="notice"><h2>No matching locations</h2><p>Try another country name or change the listings filter.</p>
-        <button className="secondary-button" onClick={() => { onSearch(""); onWithListings(false); }}>Clear filters</button>
+      <div className="notice"><h2>{t("No matching locations")}</h2><p>{t("Try another country name or change the listings filter.")}</p>
+        <button className="secondary-button" onClick={() => { onSearch(""); onWithListings(false); }}>{t("Clear filters")}</button>
       </div>}
   </>;
 }
