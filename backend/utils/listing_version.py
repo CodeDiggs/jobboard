@@ -6,7 +6,7 @@ import time
 from sqlalchemy.exc import IntegrityError
 
 from extensions import db
-from models import JobDeadline, ListingRevision, SolidOffer, SourceRefresh
+from models import GetOnBoardOffer, JobDeadline, ListingRevision, SolidOffer, SourceRefresh
 from utils.forem import version as forem_version
 from utils.mission_editions import DAY, MISSION_SOURCES
 from utils.source_policy import authorized, grant_digest, grants
@@ -24,10 +24,10 @@ def mark_listings_changed():
             db.session.execute(bump)
 
 
-def fresh_mission_sources():
+def fresh_sources(sources):
     cutoff = int((time.time() - DAY) * 1_000_000_000)
     return db.select(SourceRefresh.source).where(
-        SourceRefresh.source.in_(MISSION_SOURCES), SourceRefresh.started_ns > cutoff)
+        SourceRefresh.source.in_(sources), SourceRefresh.started_ns > cutoff)
 
 
 def listing_version():
@@ -35,8 +35,10 @@ def listing_version():
         JobDeadline.expires_at <= int(time.time())).scalar_subquery()
     revision = db.select(ListingRevision.version).where(ListingRevision.id == 1).scalar_subquery()
     website_deadline = db.select(db.func.max(SolidOffer.ends)).where(SolidOffer.ends <= int(time.time())).scalar_subquery()
-    version, deadline, polish_deadline = db.session.execute(db.select(revision, latest_deadline, website_deadline)).one()
+    technology_deadline = db.select(db.func.max(GetOnBoardOffer.expires)).where(
+        GetOnBoardOffer.expires <= int(time.time())).scalar_subquery()
+    revisions = db.session.execute(db.select(revision, latest_deadline, website_deadline, technology_deadline)).one()
     approvals = grants()
     active = sorted((key, grant_digest(key, approvals)) for key in approvals if authorized(key, approvals))
-    fresh = sorted(db.session.scalars(fresh_mission_sources()))
-    return hashlib.sha256(json.dumps([version, deadline, polish_deadline, active, forem_version(), fresh]).encode()).hexdigest()[:24]
+    fresh = sorted(db.session.scalars(fresh_sources(MISSION_SOURCES | {"getonboard"})))
+    return hashlib.sha256(json.dumps([*revisions, active, forem_version(), fresh]).encode()).hexdigest()[:24]

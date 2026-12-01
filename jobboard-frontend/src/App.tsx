@@ -85,7 +85,8 @@ export default function App() {
   const priority = hasCollection ? jobs.filter(job => ["featured", "spotlight"].includes(job.placement_plan ?? "")) : [];
   const regular = priority.length ? jobs.filter(job => !priority.includes(job)) : jobs;
   const collection = country?.code === "BE" ? belgian : polish;
-  const displayedTotal = total + (hasCollection ? collection.data?.total ?? 0 : 0);
+  const websiteCollection = listings.data?.website_collection;
+  const displayedTotal = total + (websiteCollection?.total ?? 0) + (hasCollection ? collection.data?.total ?? 0 : 0);
   return <ListingUpdates.Provider value={revision}><div className="workspace-shell">
     <a className="skip-link" href="#main">{t("Skip to jobs")}</a>
     <TopNav online={online} streaming={streaming} publicPreview={publicPreview} onHome={() => navigate(null)} onEmployers={() => desk("employer")} onAccount={() => desk("account")} />
@@ -143,13 +144,15 @@ export default function App() {
               </nav>
             </details>}
           <BannerSlot country={country.code} />
+          {websiteCollection && <p className="collection-credit"><a className="secondary-button" href={websiteCollection.url}>
+            {websiteCollection.name} · {listingCount(websiteCollection.total)} <span aria-hidden="true">→</span></a></p>}
           {priority.length > 0 && <><h2 className="section-heading">{t("Featured jobs")}</h2><JobList jobs={priority} /></>}
           {country.code === "BE" && <BelgianListings {...belgian} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
           {country.code === "PL" && <PolishListings {...polish} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
           {hasCollection && regular.length > 0 && <h2 className="section-heading">{t("Other listings in {place}", { place: region?.name ?? label ?? "" })}</h2>}
           {listings.failed ? <Retry message={t("Job listings could not be loaded.")} onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">{t("Loading listings…")}</p> :
-            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && !showAjiraPlex && (!hasCollection || collection.data?.total === 0) && !polish.data?.pending &&
+            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && !websiteCollection && !showAjiraPlex && (!hasCollection || collection.data?.total === 0) && !polish.data?.pending &&
             <div className="notice"><h2>{t("No current listings")}</h2><p>{region ? t("Try browsing the whole country.") : country.has_domestic_source
               ? t("Our connected sources have no current listings here.") : t("We haven’t connected a domestic job board for {place} yet.", { place: label ?? "" })}</p>
               <button className="secondary-button" onClick={() => region ? chooseRegion(null) : navigate(null)}>

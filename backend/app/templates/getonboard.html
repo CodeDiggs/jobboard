@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/theme/palette.css">
+  <script src="/theme/appearance.js"></script>
+  <link rel="stylesheet" href="/theme/publisher.css">
+  <title>{{ t("Jobs in {place}", place=city or country) }} | {{ t("International Job Board") }}</title>
+</head>
+<body>
+<header><div><a href="/?country={{ market }}">{{ t("International Job Board") }} · {{ country }}</a></div></header>
+<main>
+  <h1>{{ t("Jobs in {place}", place=city or country) }}</h1>
+  {% if total %}
+  <p>{{ t("{count} listing" if total == 1 else "{count} listings (few)" if language == "cs" and total in (2, 3, 4) else "{count} listings", count=total) }} · <a href="https://www.getonbrd.com/">Get on Board</a></p>
+  {% else %}
+  <p>{{ t("No current listings") }}</p>
+  {% endif %}
+  {% for row in rows %}
+    {% set job = row.fields %}
+    <article>
+      <p class="company">{{ job.company }}</p>
+      <h2><a href="{{ job.url }}" rel="external">{{ job.title }}</a></h2>
+      <p>{{ job.city }} · {{ job.country }}{% if job.region and job.region != job.country %} · {{ job.region }}{% endif %}</p>
+      {% if job.salary %}<p>{{ job.salary }}</p>{% endif %}
+      <p>{{ [job.jobtype, job.working_hours, job.experience] | reject("equalto", "") | unique | join(" · ") }}</p>
+      <p><time datetime="{{ job.expire[6:] }}-{{ job.expire[3:5] }}-{{ job.expire[:2] }}">{{ t("Ends {date}", date=job.expire) }}</time></p>
+      {% if job.sections %}
+      <details><summary>{{ t("View details") }}</summary>
+        {% for section in job.sections %}
+          {% if section.heading %}<h3>{{ section.heading }}</h3>{% endif %}
+          {% for line in section.lines %}<p>{{ line }}</p>{% endfor %}
+        {% endfor %}
+      </details>
+      {% endif %}
+      <p><a href="{{ job.url }}" rel="external">Get on Board · {{ t("Apply on original site") }}</a></p>
+    </article>
+  {% endfor %}
+  {% if pages > 1 %}
+  <nav aria-label="{{ t('Listing pages') }}">
+    {% if page > 1 %}<a href="{{ url_for('.vacancies', market=market, page=page-1, region=city or none, lang=language) }}">{{ t("Previous") }}</a>{% endif %}
+    {{ t("Page {page} of {pages}", page=page, pages=pages) }}
+    {% if page < pages %}<a href="{{ url_for('.vacancies', market=market, page=page+1, region=city or none, lang=language) }}">{{ t("Next") }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</main>
+</body>
+</html>
