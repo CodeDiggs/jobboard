@@ -1,6 +1,7 @@
 """On-demand translations of the display fields of already-visible listings."""
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -17,14 +18,62 @@ from bs4 import BeautifulSoup
 from flask import current_app
 
 from utils.countries import country_code
-from utils.published_fields import reviewed_description_parts
+from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_description_parts
 from utils.site_language import LANGUAGES, match_language
-from utils.translation_text import FACT, fixed_translation, listing_field, plausible_output
+from utils.translation_text import FACT, fixed_translation, listing_field, plausible_output, same_wording
 
 TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
 FIELDS = ("title", "description", "salary_text", "visa_type")
 MAX_CHARS = 45000  # Includes the markup, below the 50,000-character provider limit.
 CACHE_TTL = 3600
+# Split long paragraphs at complete sentences. Leave punctuation, paragraph breaks,
+# qualifications and untranslatable sentences in the original text.
+SENTENCE_END = re.compile(r"(?:[.!?](?=\s|$)|[。！？])")
+
+
+def description_units(field):
+    blocks = reviewed_description_parts(field.text, field.source) or [field.text]
+    pieces = []
+    for block in blocks:
+        for line in block.splitlines(keepends=True):
+            if (len(line.strip()) <= 480 or line.strip() in VISA_SENTENCES
+                    or employer_passage(line, 'en', field.source, field.employer) is not None):
+                pieces.append(line)
+                continue
+            start = 0
+            for stop in SENTENCE_END.finditer(line):
+                # Keep abbreviations and short clauses with their context.
+                if stop.end() - start >= 150:
+                    pieces.append(line[start:stop.end()])
+                    start = stop.end()
+            if start < len(line):
+                pieces.append(line[start:])
+    if sum(bool(piece.strip()) for piece in pieces) < 2:
+        return []
+    context = next((p.strip()[:400] for p in pieces if len(p.strip()) >= 100), "")
+    result = []
+    for piece in pieces:
+        text = piece.strip()
+        nearby = context if len(text) < 100 else ""
+        result.append((piece, field._replace(text=text, context=nearby) if text else None))
+        if len(text) >= 100:
+            context = text[:400]
+    return result
+
+
+def assemble_description(units, translated):
+    output, remaining = [], []
+    position = 0
+    for piece, unit in units:
+        if unit is not None:
+            if unit in translated:
+                piece = piece.replace(unit.text, translated[unit], 1)
+            else:
+                start = position + len(piece) - len(piece.lstrip())
+                remaining.append((start, start + len(unit.text)))
+        output.append(piece)
+        position += len(piece)
+    return "".join(output), remaining
 
 
 def protected_html(text):
@@ -96,9 +145,10 @@ def fetch_batch(batch, target):
                 br.replace_with("\n")
             value = html.get_text().strip()
             detected = detection.get("language") if isinstance(detection, dict) else None
-            if (isinstance(detected, str) and match_language(detected) != target
-                    and value.casefold() == source.strip().casefold()):
-                continue
+            if same_wording(source, value):
+                if not isinstance(detected, str) or match_language(detected) != target:
+                    continue
+                value = source
             if value and plausible_output(source, value, target):
                 result[source] = value
                 break
@@ -258,31 +308,30 @@ def translate_listings(listings, target, *, summary=False):
     all_fields = dict.fromkeys(field for row in originals for field in row.values())
     parts, work = {}, {}
     for field in all_fields:
-        pieces = reviewed_description_parts(field.text, field.source) if field.kind == "description" else None
-        if pieces:
-            parts[field] = pieces
-            work.update(dict.fromkeys(field._replace(text=piece.strip()) for piece in pieces if piece.strip()))
-        else:
-            work[field] = None
+        # Official multi-line announcements have a single exact rendering.
+        if field.kind == "description" and fixed_translation(field, target) is None:
+            units = description_units(field)
+            if units:
+                parts[field] = units
+                work.update(dict.fromkeys(unit for _, unit in units if unit is not None))
+                continue
+        work[field] = None
     translated = {field: value for field in work if (value := fixed_translation(field, target)) is not None}
     reviewed = set(translated)
     pending = [field for field in work if field not in translated]
     cloud = translations_for(dict.fromkeys(field.text for field in pending), target)
     translated.update({field: cloud[field.text] for field in pending if field.text in cloud})
     translated.update(local_translations([field for field in pending if field not in translated], target))
-    partial = {}
-    for field, pieces in parts.items():
-        output, complete = [], True
-        for piece in pieces:
-            text = piece.strip()
-            value = translated.get(field._replace(text=text))
-            if text and value is None:
-                complete = False
-            output.append(piece.replace(text, value, 1) if text and value is not None else piece)
-        if complete:
-            translated[field] = "".join(output)
+    partial, original_ranges = {}, {}
+    for field, units in parts.items():
+        output, remaining = assemble_description(units, translated)
+        if remaining:
+            partial[field] = output
+            original_ranges[field] = remaining
         else:
-            partial[field] = "".join(output)
+            translated[field] = output
+            if all(unit is None or unit in reviewed for _, unit in units):
+                reviewed.add(field)
     for row, source in zip(listings, originals):
         fields = {key: translated[field] for key, field in source.items()
                   if field in translated and translated[field] != field.text}
@@ -291,6 +340,9 @@ def translate_listings(listings, target, *, summary=False):
                        if source[key] in partial and partial[source[key]] != source[key].text})
         row["translation"] = {"language": target, "fields": fields, "complete": not missing, "missing": missing,
                               "reviewed": bool(source) and all(field in reviewed for field in source.values())}
+        if source.get("description") in original_ranges:
+            # Unicode code-point offsets into the displayed description (or its original).
+            row["translation"]["original_description_ranges"] = original_ranges[source["description"]]
         for place in [row, *row.get("locations", [])]:
             if place.get("country"):
                 place["country_code"] = country_code(place["country"])

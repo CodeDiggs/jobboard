@@ -1,5 +1,5 @@
 import { useListingTranslation } from "../hooks/useListingTranslation";
-import { useContext, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import { useLocale } from "../i18n/locale";
 import ListingLanguage from "./ListingLanguage";
 import { getLocalizedJob, type Job } from "../api";
@@ -20,7 +20,24 @@ function applicationUrl(value?: string | null) {
   } catch { /* Some older local rows have no valid application URL. */ }
 }
 
-export default function JobModal({ job, onClose, original, toggleOriginal }: { job: Job | null; onClose: () => void; original?: boolean; toggleOriginal?: () => void }) {
+function carryCardTranslation(current: Job | null, card: Job | undefined, language: string) {
+  const base = current?.translation, previous = card?.translation;
+  if (!current || !card || current.id !== card.id || current.source !== card.source || current.company !== card.company || base?.language !== language ||
+      previous?.language !== language || !base.missing?.length) return current;
+  const fields = { ...base.fields };
+  const missing = base.missing.filter(key => {
+    if ((key !== "title" && key !== "salary_text") || !card[key] || card[key] !== current[key] ||
+        previous.missing?.includes(key) || (!previous.complete && !previous.fields[key])) return true;
+    if (previous.fields[key] !== undefined) fields[key] = previous.fields[key];
+    return false;
+  });
+  if (missing.length === base.missing.length) return current;
+  return { ...current, translation: { ...base, fields, missing, complete: !missing.length } };
+}
+
+export default function JobModal({ job, openedCard, onClose, original, toggleOriginal }: {
+  job: Job | null; openedCard?: Job; onClose: () => void; original?: boolean; toggleOriginal?: () => void;
+}) {
   const { t, language } = useLocale();
   const [localOriginal, setLocalOriginal] = useState(false);
   const showOriginal = original ?? localOriginal;
@@ -30,7 +47,7 @@ export default function JobModal({ job, onClose, original, toggleOriginal }: { j
   const revision = useContext(ListingUpdates);
   const detail = useResource(getLocalizedJob, needsDetail ? new URLSearchParams({ id: String(job.id), lang: language }).toString() : null, revision);
   const full = needsDetail ? detail.data : job;
-  const shown = full ?? job;
+  const shown = useMemo(() => carryCardTranslation(full ?? job, openedCard, language), [full, job, openedCard, language]);
   const { translation } = useListingTranslation(shown, language);
   if (!job || !shown) return null;
   if (signingIn) return <AuthDialog mode="login" onClose={() => setSigningIn(false)} />;
@@ -57,7 +74,8 @@ export default function JobModal({ job, onClose, original, toggleOriginal }: { j
       <button className="secondary-button" onClick={detail.retry}>{t("Try again")}</button></div> :
       full === undefined ? <p role="status">{t("Loading job details…")}</p> :
       full === null ? <p role="status">{t("This listing is no longer available.")}</p> :
-      full.description && <p className="description">{fields.description ?? full.description}</p>}
+      full.description ? <p className="description">{fields.description ?? full.description}</p> :
+      publisherOnly && url && <p className="muted">{t("See the publisher’s notice for the job description.")}</p>}
     {url && (publisherOnly || user?.role === "seeker") && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">{t("Apply on original site")} <span aria-hidden="true">↗</span></a>}
     {full?.application_method === "direct" && (user?.role === "seeker"
       ? <DirectApplication id={full.id} company={full.company ?? t("this employer")} />

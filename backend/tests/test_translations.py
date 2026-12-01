@@ -16,6 +16,7 @@ from utils.solid_jobs import WORKPLACE_REVIEW
 from utils.site_language import LANGUAGES, messages
 
 CHINESE = {
+    "Read the full description.": "请阅读完整的职位描述。",
     "Mechanik motorových vozidel a autobusů": "汽车和客车维修技师",
     "Juruteknik penyelenggaraan kilang": "工厂维修技术员",
     "Signed contract required": "须签订合同",
@@ -128,7 +129,7 @@ class ReadingLanguageTests(unittest.TestCase):
         with self.app.app_context(), patch.object(translation.requests, "post", side_effect=translator_response) as post:
             result = translation.translate_listings([{"description": text}], "zh-Hans")[0]["translation"]
             self.assertTrue(result["complete"])
-            self.assertEqual(result["fields"], {})
+            self.assertEqual(result["fields"]["description"], "请阅读完整的职位描述。\n" * 2200)
             for call in post.call_args_list:
                 self.assertLessEqual(sum(len(row["Text"]) for row in call.kwargs["json"]), translation.MAX_CHARS)
         bad = MagicMock()
@@ -138,6 +139,18 @@ class ReadingLanguageTests(unittest.TestCase):
             self.assertFalse(self.page("CZ", "de")[0]["translation"]["complete"])
             bad.json.return_value = []
             self.assertFalse(self.page("CZ", "fr")[0]["translation"]["complete"])
+
+    def test_cloud_echo_requires_a_matching_source_language(self):
+        batch = next(translation.batches(('Delivery Planner', 'Tagesplanung')))
+        response = MagicMock()
+        with self.app.app_context(), patch.object(translation.requests, 'post', return_value=response):
+            for detection in (None, {'language': 'en', 'score': 0.95}):
+                response.json.return_value = [
+                    {'detectedLanguage': detection, 'translations': [{'to': 'de', 'text': '<div>Delivery Planner!</div>'}]},
+                    {'detectedLanguage': {'language': 'de', 'score': 0.99},
+                     'translations': [{'to': 'de', 'text': '<div>Tagesplanung!</div>'}]},
+                ]
+                self.assertEqual(translation.fetch_batch(batch, 'de'), {'Tagesplanung': 'Tagesplanung'})
 
     def test_polish_html_keeps_publisher_links_and_negotiates_script_and_saved_language(self):
         with self.app.app_context():

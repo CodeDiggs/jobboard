@@ -24,7 +24,7 @@ function sameLanguage(source: string, target: string) {
 }
 
 // Conservatively keep originals if the device rewrites numbers, links or permit codes.
-const facts = /https?:\/\/[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|\b(?:[Zz][Aa][Mm][Kk]|[Mm][Oo][Dd][Kk]|[A-Z]+[-/]?\d+[A-Z\d/-]*|ADR|CE|HVAC|CNC|ABAP|CTAP|ICTAP|RPL|ICMR|ITSM|GRC|SVPO|HRF|MES|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|TWD|SEK|HKD|CAD|AUD|NZD|CHF|PLN|NOK|DKK)\b|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]/gu;
+const facts = /https?:\/\/[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|\b(?:[Zz][Aa][Mm][Kk]|[Mm][Oo][Dd][Kk]|[A-Z]+[-/]?\d+[A-Z\d/-]*|ADR|CE|HVAC|CNC|ABAP|CTAP|ICTAP|RPL|ICMR|ITSM|GRC|SVPO|HRF|MES|SQL|dbt|ETL|ELT|AWS|CI\/CD|DevOps|Kubernetes|Dagster|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|TWD|SEK|HKD|CAD|AUD|NZD|CHF|PLN|NOK|DKK)\b|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]/gu;
 
 export async function deviceText(text: string, target: string): Promise<string | undefined> {
   if (!device.LanguageDetector || !device.Translator || text.length > 12000) return;
@@ -44,7 +44,8 @@ export async function deviceText(text: string, target: string): Promise<string |
       if (await device.Translator.availability(pair) !== "available") return;
       const translator = await device.Translator.create(pair);
       try { value = await translator.translate(text); } finally { translator.destroy(); }
-      if (value.trim().toLowerCase() === text.trim().toLowerCase()) return;
+      const words = (input: string) => input.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+      if (words(value) === words(text)) return;
       const sameFacts = JSON.stringify((text.match(facts) ?? []).sort()) === JSON.stringify((value.match(facts) ?? []).sort());
       const sameNumbers = JSON.stringify(text.match(/\p{Nd}+/gu)) === JSON.stringify(value.match(/\p{Nd}+/gu));
       const deniesSponsorship = [...sponsorshipPatterns.values()].some(pattern => pattern.test(text));

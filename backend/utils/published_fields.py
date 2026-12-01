@@ -2,6 +2,7 @@
 import json
 import re
 from pathlib import Path
+from unicodedata import normalize
 
 from utils.site_language import ui_text
 
@@ -77,11 +78,20 @@ SWEDISH_PAY = {
         "We set pay individually and use a six-month probationary period.",
 }
 SWEDISH_GROSS = re.compile(r"Lön: fr\.o\.m\. (?P<amount>[0-9][0-9., ]* SEK) brutto, beroende på yrkeserfarenhet och kvalifikation")
+SWEDISH_HEADINGS = {"Kvalifikationer": "Qualifications", "Meriterande": "Preferred qualifications"}
 
 # Exact employer sentences, including the wording and punctuation of the source.
 # Never infer sponsorship or work authorisation from a country or occupation.
 VISA_SENTENCES = json.loads(
     (Path(__file__).resolve().parents[1] / "data" / "reviewed_visa_sentences.json").read_text(encoding="utf-8"))
+EMPLOYER_PASSAGES = json.loads(
+    (Path(__file__).resolve().parents[1] / "data" / "reviewed_employer_passages.json").read_text(encoding="utf-8"))
+PASSAGE_VALUES = (
+    (re.compile(rf"Annual wellness allowance of (?P<amount>{AMOUNT} SEK)\."),
+     "Annual wellness allowance of {amount}."),
+    (re.compile(r"Har du frågor om livet som veteran, vänligen kontakta (?P<email>[\w.%+\-]+@[\w.\-]+\.\w+)\."),
+     "Har du frågor om livet som veteran, vänligen kontakta {email}."),
+)
 VISA_SENTENCE_PATTERN = re.compile(
     r"(?:^|(?<=[\r\n])|(?<=[.!?] ))(" + "|".join(
         re.escape(text) + (r"(?=\s|$)" if text.endswith(".") else r"(?=[ \t]*(?:[\r\n]|$))")
@@ -118,9 +128,31 @@ def published_pay(text, target, source):
     return ui_text(target, template, amount=match["amount"])
 
 
-def published_description(text, target, source):
-    if source == "platsbanken" and text in VISA_SENTENCES:
-        return text if target == "en" else VISA_SENTENCES[text][target]
+def employer_passage(text, target, source, employer):
+    catalog = EMPLOYER_PASSAGES.get(source, {}).get(employer)
+    if not catalog:
+        return None
+    key = normalize("NFC", text.strip())
+    messages = catalog["passages"].get(key) if "{" not in key else None
+    values = {}
+    if messages is None:
+        for pattern, template in PASSAGE_VALUES:
+            if template in catalog["passages"] and (match := pattern.fullmatch(key)):
+                messages, values = catalog["passages"][template], match.groupdict()
+                break
+    if messages is not None:
+        return text if target == catalog["language"] else messages[target].format(**values)
+    return None
+
+
+def published_description(text, target, source, employer=""):
+    if value := employer_passage(text, target, source, employer):
+        return value
+    if source == "platsbanken":
+        if text in VISA_SENTENCES:
+            return text if target == "en" else VISA_SENTENCES[text][target]
+        if heading := SWEDISH_HEADINGS.get(text.removesuffix(":")):
+            return ui_text(target, heading) + (":" if text.endswith(":") else "")
     for pattern, template in REFERENCES:
         if match := pattern.fullmatch(text):
             return ui_text(target, template, **match.groupdict())
