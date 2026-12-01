@@ -24,6 +24,7 @@
   "bbprc": {"name":"Barbados Ministry of the Public Service","markets":["BB"],"access":"review","site":"https://mps.gov.bb/People_Resourcing/jobs.php","terms":"https://www.gov.bb/government-directory/state-bodies/General/State-Bodies/directorate-people-resourcing-and-compliance"},
   "petalento": {"name":"SERVIR · Talento Perú","markets":["PE"],"access":"review","site":"https://talentoperu.servir.gob.pe/","terms":"https://www.gob.pe/talento-peru"},
   "brifmg": {"name":"Instituto Federal de Minas Gerais","markets":["BR"],"access":"review","site":"https://portal.concursos.ifmg.edu.br/edital/index/abertos","terms":"https://concursos.ifmg.edu.br/termos.pdf"},
+  "rdtrabaja": {"name":"RD Trabaja · Ministerio de Trabajo","markets":["DO"],"access":"review","site":"https://rdtrabaja.mt.gob.do/","terms":"https://map.gob.do/COEDOM/Home/Details/269?Ruta=2"},
   "tuempleogt": {"name":"Tu Empleo · Ministerio de Trabajo y Previsión Social","markets":["GT"],"access":"review","site":"https://mintrabajo.gob.gt/servicio-nacional-de-empleo/","terms":"https://mintrabajo.gob.gt/directorio-de-sistemas-externos/"},
   "empleospanama": {"name":"Empleos Panamá · MITRADEL","markets":["PA"],"access":"review","site":"https://empleospanama.gob.pa/","terms":"https://empleospanama.gob.pa/wpcontacto"},
   "getonboard": {"name":"Get on Board","markets":["AR","BR","CL","CO","CR","EC","MX","PE","SV","UY","VE"],"access":"website","refresh_minutes":60,"site":"https://www.getonbrd.com/","terms":"https://www.getonbrd.com/about/tos#public-api-use"},

@@ -1,0 +1,15 @@
+{% macro reader_controls(action, page, region) %}
+  <form method="post" action="{{ action }}">
+    <input type="hidden" name="page" value="{{ page }}">
+    <input type="hidden" name="region" value="{{ region }}">
+    <select class="theme-choice" name="lang" aria-label="{{ t('Reading language') }}" onchange="this.form.requestSubmit()">
+      {% for code, name in languages.items() %}<option value="{{ code }}" lang="{{ code }}"{% if code == language %} selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+    <noscript><button>{{ t("Change language") }}</button></noscript>
+  </form>
+  <select class="theme-choice" aria-label="{{ t('Color theme') }}" title="{{ t('Color theme') }}" data-appearance-choice>
+    <option value="system">{{ t("System") }}</option>
+    <option value="light">{{ t("Light") }}</option>
+    <option value="dark">{{ t("Dark") }}</option>
+  </select>
+{% endmacro %}

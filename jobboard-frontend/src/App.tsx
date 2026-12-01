@@ -144,7 +144,7 @@ export default function App() {
               </nav>
             </details>}
           <BannerSlot country={country.code} />
-          {websiteCollection && <p className="collection-credit"><a className="secondary-button" href={websiteCollection.url}>
+          {websiteCollection && <p className="collection-credit">{t("Source")}{" "}<a className="secondary-button" href={websiteCollection.url}>
             {websiteCollection.name} · {listingCount(websiteCollection.total)} <span aria-hidden="true">→</span></a></p>}
           {priority.length > 0 && <><h2 className="section-heading">{t("Featured jobs")}</h2><JobList jobs={priority} /></>}
           {country.code === "BE" && <BelgianListings {...belgian} selectPage={page => navigate(country.code, route.region, route.page, page)} />}

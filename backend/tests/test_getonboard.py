@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
+from urllib.parse import parse_qs, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -13,6 +14,7 @@ from extensions import db
 from models import GetOnBoardOffer, SourceRefresh
 from utils import getonboard, hosted_refresh
 from utils.feed_common import PublisherRateLimit
+from utils.site_language import LANGUAGES
 from utils.source_policy import authorized
 
 
@@ -66,7 +68,34 @@ class WebsiteCollectionTests(unittest.TestCase):
         self.assertNotIn("bad()", page.article.get_text())
         self.assertEqual({link["href"] for link in page.article.select("a")}, {notice("sample")["url"]})
         self.assertIn("Get on Board", page.article.get_text())
-        self.assertFalse(page.select("iframe, form, [class*=banner], [class*=featured]"))
+        self.assertFalse(page.select("iframe, main form, [class*=banner], [class*=featured]"))
+        self.assertEqual([form["action"] for form in page.select("form")], ["/boards/technology/CL/language"])
+
+    def test_reading_language_persists_across_markets_and_keeps_the_original_notice(self):
+        path = "/boards/technology/CL"
+        feed = {str(i): notice(str(i)) for i in range(13)}
+        self.refresh(feed, [(key, attributes()) for key in feed])
+        before = BeautifulSoup(self.client.get(path + "?region=Santiago&page=2").data, "html.parser")
+        form = before.select_one("header form")
+        self.assertEqual([option["value"] for option in form.select("select option")], list(LANGUAGES))
+        self.assertEqual(form.select_one("input[name=page]")["value"], "2")
+        response = self.client.post(form["action"], data={"lang": "zh-Hans", "page": 2, "region": "Santiago"})
+        self.assertEqual(response.status_code, 303)
+        self.assertEqual(parse_qs(urlsplit(response.location).query),
+                         {"lang": ["zh-Hans"], "page": ["2"], "region": ["Santiago"]})
+        after = BeautifulSoup(self.client.get(response.location).data, "html.parser")
+        self.assertEqual(after.select_one("header a")["href"], "/?country=CL&region=Santiago")
+        self.assertEqual(after.select_one("select[name=lang] option[selected]")["value"], "zh-Hans")
+        self.assertEqual(after.article.h2.get_text(strip=True), before.article.h2.get_text(strip=True))
+        self.assertEqual(after.article.h2.a["href"], before.article.h2.a["href"])
+        self.assertEqual(len(after.select("article")), 1)
+        for market, name in (("CL", "智利"), ("PE", "秘鲁")):
+            page = BeautifulSoup(self.client.get("/boards/technology/" + market,
+                                                  headers={"Accept-Language": "en"}).data, "html.parser")
+            self.assertEqual(page.html["lang"], "zh-Hans")
+            self.assertIn(name, page.h1.get_text())
+        self.assertEqual(self.client.post(path + "/language", data={"lang": "invalid"}).status_code, 400)
+        self.assertEqual(self.client.post("/boards/technology/ZZ/language", data={"lang": "en"}).status_code, 404)
 
     def test_edits_withdrawals_and_last_complete_check(self):
         self.refresh({"one": notice("one")}, [("one", attributes())])
