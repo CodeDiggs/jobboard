@@ -74,6 +74,29 @@ class OfflineListingTests(unittest.TestCase):
         self.assertEqual(observed, ['cs-en', 'en-zh'])
         self.assertEqual(results, {0: '卡车司机'})
 
+    def test_repeated_role_is_removed_only_for_matching_job_title_alternatives(self):
+        field = ListingField('title', 'Řidič / řidička nákladního vozu', 'cs')
+        for language, translated, expected in (
+            ('vi', 'Tài xế / tài xế xe tải', 'Tài xế xe tải'),
+            ('zh-Hans', '卡车司机/卡车司机', '卡车司机'),
+            ('fr', 'Conducteur / conductrice de camion', 'Conducteur / conductrice de camion'),
+        ):
+            steps = []
+            def model(pair, _store):
+                def convert(text):
+                    steps.append(text)
+                    return 'Truck driver / truck driver' if pair == 'cs-en' else translated
+                engine = MagicMock()
+                engine.translate_long.side_effect = convert
+                return engine
+            out = {}
+            with self.subTest(language=language), patch.object(offline_translation, 'load_model', side_effect=model):
+                offline_translation.translate([field], language, Path('.'), out.__setitem__)
+                self.assertEqual(out, {0: expected})
+                self.assertEqual(steps[1], 'Truck driver / truck driver' if language == 'fr' else 'Truck driver')
+        for title in ('Nurse / nursing assistant', '24/24', 'C/C++', 'Front-end / back-end engineer'):
+            self.assertEqual(offline_translation.REPEATED_ROLE.sub(r'\g<role>', title), title)
+
     def test_traditional_chinese_and_absent_models(self):
         with patch.object(offline_translation, 'load_model') as model, \
                 patch.object(offline_translation, 'source_language', side_effect=lambda text, hint: hint):
