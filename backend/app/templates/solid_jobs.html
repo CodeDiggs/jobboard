@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polish vacancies on SOLID.Jobs | International Job Board</title>
+<header><a href="/?country=PL">International Job Board · Poland</a></header>
+<main data-total="{{ total }}" data-page="{{ page }}" data-pages="{{ pages }}">
+  <h1>Jobs in {{ region or "Poland" }} on SOLID.Jobs</h1>
+  <p>{{ total }} listings</p>
+  {% for job in offers %}
+  <article>
+    <p class="company">{{ job.company }}</p>
+    <h2><a href="{{ job.link }}" rel="external noopener noreferrer">{{ job.title }}</a></h2>
+    <p class="location">{{ job.places | map(attribute='city') | join(', ') }}</p>
+  </article>
+  {% endfor %}
+  {% if pages > 1 %}
+  <nav aria-label="Listing pages">
+    {% if page > 1 %}<a href="{{ url_for('solid_website.listings', page=page-1, region=region) }}">Previous</a>{% endif %}
+    Page {{ page }} of {{ pages }}
+    {% if page < pages %}<a href="{{ url_for('solid_website.listings', page=page+1, region=region) }}">Next</a>{% endif %}
+  </nav>
+  {% endif %}
+</main>
+</html>

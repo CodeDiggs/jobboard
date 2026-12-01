@@ -5,7 +5,7 @@ JAPAN_GROUPS = json.loads((Path(__file__).resolve().parents[1] / "data" / "japan
 PREFECTURES = {p["code"]: p["name"] for group in JAPAN_GROUPS for p in group["regions"]}
 COUNTRY_REGIONS = {
     "Japan": list(PREFECTURES.values()), "USA": ["California", "New Jersey"],
-    "Germany": ["Berlin", "Hamburg"], "Sweden": [],
+    "Germany": ["Berlin", "Hamburg", "North Rhine-Westphalia"], "Sweden": [],
 }
 
 

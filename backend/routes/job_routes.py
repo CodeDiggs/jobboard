@@ -5,8 +5,8 @@ from flask import Blueprint, Response, abort, current_app, jsonify, request, str
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
-from models import Job, JobDeadline, JobOrigin, JobPlace, Placement, SourcePublication
-from utils import forem
+from models import Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
+from utils import forem, solid_jobs
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
 from utils.listing_version import listing_version
@@ -135,6 +135,9 @@ def country_counts():
     domestic = forem.country_count()
     if domestic:
         counts["Belgium"] = counts.get("Belgium", 0) + domestic
+    polish = solid_jobs.country_count()
+    if polish:
+        counts["Poland"] = counts.get("Poland", 0) + polish
     return counts
 
 
@@ -188,6 +191,10 @@ def get_regions():
     regions = set(COUNTRY_REGIONS.get(country, ()))
     if country == "Belgium" and forem.edition():
         regions.update(forem.REGIONS.values())
+    if country == "Poland":
+        active = solid_jobs.visible_offers().with_only_columns(SolidOffer.key)
+        cities = db.select(SolidPlace.city).where(SolidPlace.offer_key.in_(active)).distinct()
+        regions.update(db.session.scalars(cities))
     if country != "Japan":
         places = visible_places()
         active = db.select(places.c.region).where(places.c.country.in_(matching_country_names(country))).distinct()

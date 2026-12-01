@@ -6,7 +6,7 @@ import time
 from sqlalchemy.exc import IntegrityError
 
 from extensions import db
-from models import JobDeadline, ListingRevision
+from models import JobDeadline, ListingRevision, SolidOffer
 from utils.forem import version as forem_version
 from utils.source_policy import authorized, grant_digest, grants
 
@@ -27,7 +27,8 @@ def listing_version():
     latest_deadline = db.select(db.func.max(JobDeadline.expires_at)).where(
         JobDeadline.expires_at <= int(time.time())).scalar_subquery()
     revision = db.select(ListingRevision.version).where(ListingRevision.id == 1).scalar_subquery()
-    version, deadline = db.session.execute(db.select(revision, latest_deadline)).one()
+    website_deadline = db.select(db.func.max(SolidOffer.ends)).where(SolidOffer.ends <= int(time.time())).scalar_subquery()
+    version, deadline, polish_deadline = db.session.execute(db.select(revision, latest_deadline, website_deadline)).one()
     approvals = grants()
     active = sorted((key, grant_digest(key, approvals)) for key in approvals if authorized(key, approvals))
-    return hashlib.sha256(json.dumps([version, deadline, active, forem_version()]).encode()).hexdigest()[:24]
+    return hashlib.sha256(json.dumps([version, deadline, polish_deadline, active, forem_version()]).encode()).hexdigest()[:24]

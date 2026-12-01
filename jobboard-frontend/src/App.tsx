@@ -6,6 +6,8 @@ import AccountAccess from "./components/AccountAccess";
 import ApplicantAccount from "./components/ApplicantAccount";
 import EmployerDesk from "./components/EmployerDesk";
 import BelgianListings from "./components/BelgianListings";
+import PolishListings from "./components/PolishListings";
+import { getPolishPage } from "./data/polishListings";
 import BannerSlot from "./components/BannerSlot";
 import JobList from "./components/JobList";
 import CountryDirectory from "./components/CountryDirectory";
@@ -42,8 +44,9 @@ export default function App() {
   if (route.region) query.set("region", route.region);
   const listings = useResource(getJobPage, country ? query.toString() : null, revision);
 
-  const belgianQuery = new URLSearchParams({ page: String(route.collectionPage), region: route.region ?? "" });
-  const belgian = useResource(getBelgianPage, country?.code === "BE" ? belgianQuery.toString() : null, revision);
+  const collectionQuery = new URLSearchParams({ page: String(route.collectionPage), region: route.region ?? "" }).toString();
+  const belgian = useResource(getBelgianPage, country?.code === "BE" ? collectionQuery : null, revision);
+  const polish = useResource(getPolishPage, country?.code === "PL" ? collectionQuery : null, revision);
 
   useEffect(() => {
     function readHistory() {
@@ -73,9 +76,11 @@ export default function App() {
   const menu = <LeftNav countries={directory.data} regions={groups.data} country={country} region={region}
     onCountry={navigate} onRegion={chooseRegion} regionsFailed={groups.failed} retryRegions={groups.retry} />;
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
-  const priority = country?.code === "BE" ? jobs.filter(job => ["featured", "spotlight"].includes(job.placement_plan ?? "")) : [];
+  const hasCollection = country?.code === "BE" || country?.code === "PL";
+  const priority = hasCollection ? jobs.filter(job => ["featured", "spotlight"].includes(job.placement_plan ?? "")) : [];
   const regular = priority.length ? jobs.filter(job => !priority.includes(job)) : jobs;
-  const displayedTotal = total + (belgian.data?.total ?? 0);
+  const collection = country?.code === "BE" ? belgian : polish;
+  const displayedTotal = total + (hasCollection ? collection.data?.total ?? 0 : 0);
   return <ListingUpdates.Provider value={revision}><div className="workspace-shell">
     <a className="skip-link" href="#main">Skip to jobs</a>
     <TopNav online={online} streaming={streaming} publicPreview={publicPreview} onHome={() => navigate(null)} onEmployers={() => desk("employer")} onAccount={() => desk("account")} />
@@ -122,7 +127,7 @@ export default function App() {
           !country ? <div className="notice"><h1>Country or territory not found</h1>
             <button className="secondary-button" onClick={() => navigate(null)}>Browse all countries</button></div> : <>
           <header className="page-heading"><h1>Jobs in {region?.name ?? label}</h1>
-            {listings.data && (country.code !== "BE" || belgian.data) && <p aria-live="polite">{displayedTotal.toLocaleString()} {displayedTotal === 1 ? "listing" : "listings"}</p>}
+            {listings.data && (!hasCollection || collection.data) && <p aria-live="polite">{displayedTotal.toLocaleString()} {displayedTotal === 1 ? "listing" : "listings"}</p>}
           </header>
           {!region && country.boards.length > 0 &&
             <details className="board-directory" key={country.code} open={!country.has_domestic_source || country.count === 0}>
@@ -134,12 +139,12 @@ export default function App() {
             </details>}
           <BannerSlot country={country.code} />
           {priority.length > 0 && <><h2 className="section-heading">Featured jobs</h2><JobList jobs={priority} /></>}
-          {country.code === "BE" && <><BelgianListings {...belgian}
-            selectPage={page => navigate(country.code, route.region, route.page, page)} />
-            {regular.length > 0 && <h2 className="section-heading">Other listings in {region?.name ?? label}</h2>}</>}
+          {country.code === "BE" && <BelgianListings {...belgian} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
+          {country.code === "PL" && <PolishListings {...polish} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
+          {hasCollection && regular.length > 0 && <h2 className="section-heading">Other listings in {region?.name ?? label}</h2>}
           {listings.failed ? <Retry message="Job listings could not be loaded." onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">Loading listings…</p> :
-            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && country.code !== "BE" &&
+            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && (!hasCollection || collection.data?.total === 0) &&
             <div className="notice"><h2>No current listings</h2><p>{region ? "Try browsing the whole country." :
               country.has_domestic_source ? "Our connected sources have no current listings here." :
               "We haven’t connected a domestic job board for " + label + " yet."}</p>

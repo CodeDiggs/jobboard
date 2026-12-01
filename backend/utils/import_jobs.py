@@ -23,6 +23,7 @@ from utils.icmr import fetch_icmr
 from utils.teaching_vacancies import fetch_teaching_vacancies
 from utils.eu_careers import fetch_eu_careers
 from utils.cariere import fetch_cariere
+from utils.karriere_nrw import fetch_karriere_nrw
 from utils.chile import fetch_chile
 from utils.partner_feed import fetch_partner
 from utils.public_datasets import fetch_czechia, fetch_france, fetch_latvia, fetch_nyc, fetch_taiwan
@@ -159,7 +160,7 @@ def source_rows(source):
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
              "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "edmonton": fetch_edmonton,
              "helsinkicity": fetch_helsinki, "icmr": fetch_icmr, "dfevacancies": fetch_teaching_vacancies,
-             "eucareers": fetch_eu_careers, "carieremd": fetch_cariere}
+             "eucareers": fetch_eu_careers, "carieremd": fetch_cariere, "karrierenrw": fetch_karriere_nrw}
     if source in feeds:
         return feeds[source]()
     method = grants()[source].get("method")

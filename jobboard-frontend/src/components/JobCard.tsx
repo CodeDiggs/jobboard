@@ -9,7 +9,8 @@ export default function JobCard({ job, onOpen }: { job: Job; onOpen?: (job: Job)
     <h3><button className="job-title" onClick={() => onOpen?.(job)}>{job.title}</button></h3>
     <p className="location">{jobLocation(job)}</p>
     {pay && <p className="pay">{pay}</p>}
-    {job.credit && <p className="source-credit"><a href={job.source_url} target="_blank" rel="noopener noreferrer">{job.credit}{job.source_date && " · " + job.source_date}</a></p>}
+    {job.credit && <p className="source-credit"><a href={job.source_url} target="_blank" rel="noopener noreferrer">{job.credit}{job.source_date && " · " + job.source_date}</a>
+      {job.terms_url && <> · <a href={job.terms_url} target="_blank" rel="noopener noreferrer">Usage terms</a></>}</p>}
     <button className="detail-link" onClick={() => onOpen?.(job)}>View details <span aria-hidden="true">→</span></button>
   </article>;
 }

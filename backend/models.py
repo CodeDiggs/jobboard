@@ -3,7 +3,7 @@ from flask import current_app
 from extensions import db
 from utils.countries import location_country
 from utils.application_policy import publisher_only
-from utils.source_policy import attribution
+from utils.source_policy import CATALOG, attribution
 
 
 class User(db.Model):
@@ -53,13 +53,33 @@ class Job(db.Model):
                 data["source_date"] = editions[self.origin.source]
         if not summary:
             data.update(description=self.description, apply_url=self.apply_url)
-            if not self.placement and (current_app.config.get("PUBLIC_PREVIEW") or any(publisher_only(c) for c, _ in locations)):
+            publisher_link = self.origin and CATALOG.get(self.origin.source, {}).get("publisher_apply")
+            if not self.placement and (publisher_link or current_app.config.get("PUBLIC_PREVIEW") or any(publisher_only(c) for c, _ in locations)):
                 data["application_method"] = "publisher"
             if len(locations) > 1:
                 data["locations"] = [{"country": c, "region": r} for c, r in locations]
             if self.deadline:
                 data["expires_at"] = self.deadline.expires_at
         return data
+
+
+class SolidOffer(db.Model):
+    """Website-only SOLID.Jobs inventory, independent from the public Job/JobOrigin tables."""
+    key = db.Column(db.String(36), primary_key=True)
+    title = db.Column(db.Text, nullable=False)
+    company = db.Column(db.Text, nullable=False)
+    link = db.Column(db.Text, nullable=False)
+    starts = db.Column(db.BigInteger, nullable=False)
+    ends = db.Column(db.BigInteger, nullable=False, index=True)
+    signature = db.Column(db.String(64), nullable=False)
+    checked = db.Column(db.BigInteger, nullable=False, default=0)
+    retry_after = db.Column(db.BigInteger, nullable=False, default=0)
+    places = db.relationship("SolidPlace", cascade="all, delete-orphan", order_by="SolidPlace.city", lazy="selectin")
+
+
+class SolidPlace(db.Model):
+    offer_key = db.Column(db.ForeignKey("solid_offer.key"), primary_key=True)
+    city = db.Column(db.String(150), primary_key=True, index=True)
 
 
 class JobOrigin(db.Model):
