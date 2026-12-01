@@ -7,6 +7,7 @@ from sqlalchemy.orm import contains_eager, defer
 from extensions import db
 from models import GetOnBoardOffer, GetOnBoardPlace, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
 from utils import forem, getonboard, solid_jobs
+from utils.browse_filters import country_geography, matching_facts, requested_facts
 from utils.listing_translation import translate_listings
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
@@ -36,6 +37,7 @@ def visible_jobs():
         allowed.append(JobOrigin.source.in_(imported))
     return db.select(Job).outerjoin(Job.origin).options(
         contains_eager(Job.origin), db.joinedload(Job.placement).load_only(Placement.plan, Placement.company, Placement.salary_text), db.selectinload(Job.places), db.joinedload(Job.deadline),
+        db.selectinload(Job.support_facts),
     ).where(
         db.or_(JobOrigin.job_id.is_(None), db.and_(JobOrigin.active.is_(True), db.or_(*allowed))),
         db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(MISSION_SOURCES),
@@ -61,7 +63,8 @@ def matching_country_names(country):
 
 
 def listing_response(source=None):
-    query = visible_jobs()
+    facts = requested_facts(request.args)
+    query = matching_facts(visible_jobs(), facts)
     editions = source_editions()
     country = location_country(request.args.get("country"))
     country_names = matching_country_names(country) if country else ()
@@ -99,7 +102,7 @@ def listing_response(source=None):
                   "total": total, "page": page, "pages": pages}
         translate_listings(result["jobs"], request.args.get("lang"), summary=True)
         market = country_code(country)
-        if source is None and market in getonboard.MARKETS:
+        if not facts and source is None and market in getonboard.MARKETS:
             eligible = getonboard.offers_for(market, region)
             number = db.session.scalar(eligible.with_only_columns(db.func.count(GetOnBoardOffer.key)))
             if number:
@@ -107,7 +110,7 @@ def listing_response(source=None):
                     "name": "Get on Board", "total": number,
                     "url": url_for("getonboard_website.vacancies", market=market, region=region or None),
                 }
-        if country == "Belgium" and source is None:
+        if not facts and country == "Belgium" and source is None:
             domestic = forem.country_count(region)
             result.update(total_with_collections=total + domestic, collections=[
                 {"id": "leforem", "total": domestic, "url": "/api/collections/leforem", "license": forem.LICENSE}])
@@ -137,20 +140,22 @@ def get_job_detail(job_id):
     return jsonify(result)
 
 
-def visible_places():
-    visible = visible_jobs().with_only_columns(Job.id, Job.country, Job.region).cte("visible")
+def visible_places(facts=()):
+    visible = matching_facts(visible_jobs(), facts).with_only_columns(Job.id, Job.country, Job.region).cte("visible")
     return db.union_all(
         db.select(visible.c.id, visible.c.country, visible.c.region),
         db.select(JobPlace.job_id, JobPlace.country, JobPlace.region).join(visible, visible.c.id == JobPlace.job_id),
     ).subquery()
 
 
-def country_counts():
-    places = visible_places()
+def country_counts(facts=()):
+    places = visible_places(facts)
     aliases = {raw: location_country(raw) for raw in stored_country_names() if raw != location_country(raw)}
     name = db.case(aliases, value=places.c.country, else_=places.c.country) if aliases else places.c.country
     query = db.select(name, db.func.count(db.distinct(places.c.id))).group_by(name).order_by(name)
     counts = dict(db.session.execute(query).all())
+    if facts:
+        return counts
     domestic = forem.country_count()
     if domestic:
         counts["Belgium"] = counts.get("Belgium", 0) + domestic
@@ -163,8 +168,8 @@ def country_counts():
     return counts
 
 
-def directory_rows():
-    counts = country_counts()
+def directory_rows(facts=()):
+    counts = country_counts(facts)
     approvals = grants()
     local_boards = {}
     for policy in CATALOG.values():
@@ -172,7 +177,7 @@ def directory_rows():
             local_boards.setdefault(policy["markets"][0], []).append({"name": policy["name"], "url": policy["site"]})
     local_boards.setdefault("BE", []).append({"name": "Le Forem", "url": forem.SOURCE})
     return [{"name": c.name, "code": c.code, "aliases": c.aliases, "count": counts.get(c.name, 0),
-                     "boards": local_boards.get(c.code, []),
+                     **country_geography(c.code), "boards": local_boards.get(c.code, []),
                      "has_domestic_source": bool(market_sources(c.code, approvals)[0])}
                     for c in sorted(COUNTRIES.values(), key=lambda c: c.name)]
 
@@ -182,19 +187,23 @@ _directory_lock = Lock()
 
 @job_bp.get("/countries")
 def get_countries():
+    facts = requested_facts(request.args)
     if request.args.get("view") == "directory":
         if current_app.config["JOBBOARD_ENV"] != "production":
-            return jsonify(directory_rows())
+            return jsonify(directory_rows(facts))
         # All open tabs receive the same signal. Count the national inventory
         # once per public revision when those tabs revalidate concurrently.
         with _directory_lock:
             version = listing_version()
             cached = current_app.extensions.get("country_directory")
             if cached is None or cached[0] != version:
-                cached = version, directory_rows()
+                cached = version, {}
                 current_app.extensions["country_directory"] = cached
-        return jsonify(cached[1])
-    counts = country_counts()
+            if facts not in cached[1]:
+                cached[1][facts] = directory_rows(facts)
+            rows = cached[1][facts]
+        return jsonify(rows)
+    counts = country_counts(facts)
     countries = list(dict.fromkeys([*COUNTRY_REGIONS, *sorted(c.name for c in COUNTRIES.values()), *counts]))
     if request.args.get("counts") == "1":
         entries = [{"name": country, "count": counts.get(country, 0)} for country in countries]

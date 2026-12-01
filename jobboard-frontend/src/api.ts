@@ -1,8 +1,11 @@
+import type { SupportFact } from "./data/browseFilters";
+
 export type ListingText = "title" | "description" | "salary_text" | "visa_type";
 export type Translation = { language: string; fields: Partial<Record<ListingText, string>>; missing?: ListingText[]; complete: boolean; reviewed?: boolean };
 
 export interface Job {
   translation?: Translation;
+  support_facts?: SupportFact[];
   country_code?: string | null;
   id: number | string;
   title: string;
@@ -27,6 +30,7 @@ export interface Job {
 }
 
 export type Country = { name: string; code: string; count: number; aliases: string[];
+  continents?: string[]; hemispheres?: string[];
   has_domestic_source: boolean; boards: { name: string; url: string }[] };
 export type Region = { name: string; code: string };
 export type RegionGroup = { name: string | null; regions: Region[] };
@@ -57,8 +61,8 @@ export async function apiRequest<T>(path: string, options?: RequestInit): Promis
 }
 
 export const getCountries = () => apiRequest<string[]>("/api/countries");
-export const getDirectory = (_key: string, signal: AbortSignal) =>
-  apiRequest<Country[]>("/api/countries?view=directory", { signal, cache: "no-store" });
+export const getDirectory = (query: string, signal: AbortSignal) =>
+  apiRequest<Country[]>("/api/countries?view=directory" + (query ? "&" + query : ""), { signal, cache: "no-store" });
 
 export const getRegions = (country: string) =>
   apiRequest<string[]>("/api/regions?" + new URLSearchParams({ country }));

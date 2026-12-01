@@ -162,11 +162,14 @@ class OpenFeedTests(unittest.TestCase):
         cases = [("ano", "mesic"), ("anoeu", "hod"), ("anosp", "hod"), ("ne", "mesic"), ("other", "hod")]
         rows = [dict(template, portalId=i, zverejnovat={"id": "ZverejnovatVpm/" + mode},
                      typMzdy={"id": "TypMzdy/" + unit}) for i, (mode, unit) in enumerate(cases, 1)]
+        rows[0].update(zamestnaneckaKarta=True, modraKarta=True, vyhodyVolnehoMista=[{"vyhoda": {"id": "VyhodyVolnehoMista/ubyt"}}])
+        rows[1].update(zamestnaneckaKarta="false", modraKarta=False, vyhodyVolnehoMista=[{"vyhoda": {"id": "VyhodyVolnehoMista/jine"}}])
         with patch("utils.public_datasets.fetch_response") as net:
             net.return_value.__enter__.return_value.raw = io.BytesIO(json.dumps({"polozky": rows}).encode())
             jobs = list(fetch_czechia())
         self.assertEqual([j["id"] for j in jobs], ["1", "2", "3"])
         self.assertEqual([j["salary_text"] for j in jobs], ["CZK 180 monthly", "CZK 180 hourly", "CZK 180 hourly"])
+        self.assertEqual([job["support_facts"] for job in jobs], [["employee-card", "blue-card", "housing-offered"], [], []])
         self.assertNotIn("Private", json.dumps(jobs))
 
     def test_usajobs_terminal_page_and_incomplete_inventory(self):

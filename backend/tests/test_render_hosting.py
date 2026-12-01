@@ -107,6 +107,8 @@ class RenderTests(unittest.TestCase):
             for key, source in CATALOG.items():
                 if source["access"] == "open" and key not in {"jinji", "usajobs"}:
                     db.session.add(SourceRefresh(source=key, started_ns=time.time_ns()))
+                    if source.get("import_version"):
+                        db.session.add(SourcePublication(source=key, digest=source["import_version"]))
             db.session.commit()
             path = Path(db.engine.url.database).with_suffix(".refresh.lock")
         with patch("utils.hosted_refresh.refresh_source") as run:

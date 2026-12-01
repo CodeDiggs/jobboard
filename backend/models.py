@@ -28,6 +28,7 @@ class Job(db.Model):
 
     placement = db.relationship("Placement", back_populates="job", uselist=False)
     places = db.relationship("JobPlace", cascade="all, delete-orphan", order_by="(JobPlace.country, JobPlace.region)")
+    support_facts = db.relationship("JobSupportFact", cascade="all, delete-orphan", order_by="JobSupportFact.kind")
     deadline = db.relationship("JobDeadline", uselist=False, cascade="all, delete-orphan")
 
     def to_dict(self, *, summary=False, country="", terms=(), editions=None):
@@ -43,6 +44,8 @@ class Job(db.Model):
             "company": self.origin.company if self.origin else None,
             "salary_text": self.origin.salary_text if self.origin else None,
         }
+        if self.support_facts:
+            data["support_facts"] = [fact.kind for fact in self.support_facts]
         if self.placement:
             data.update(company=self.placement.company, salary_text=self.placement.salary_text,
                         application_method="paused" if publisher_only(self.country) else "direct",
@@ -115,6 +118,13 @@ class JobPlace(db.Model):
     country = db.Column(db.String(120), primary_key=True)
     region = db.Column(db.String(120), primary_key=True)
     __table_args__ = (db.Index("ix_job_place_country_region", "country", "region"),)
+
+
+class JobSupportFact(db.Model):
+    """A benefit or work-permit category explicitly confirmed for this vacancy."""
+    job_id = db.Column(db.ForeignKey("job.id"), primary_key=True)
+    kind = db.Column(db.String(32), primary_key=True)
+    __table_args__ = (db.Index("ix_job_support_kind_job", "kind", "job_id"),)
 
 
 class JobDeadline(db.Model):

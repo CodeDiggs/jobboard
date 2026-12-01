@@ -3,6 +3,7 @@ import { useState } from "react";
 import ListingLanguage from "./ListingLanguage";
 import { useLocale } from "../i18n/locale";
 import type { Job } from "../api";
+import { supportLabels } from "../data/browseFilters";
 import { jobPay, jobLocation } from "../data/jobs";
 
 export default function JobCard({ job, onOpen, original, toggleOriginal }: { job: Job; onOpen?: (job: Job) => void; original?: boolean; toggleOriginal?: () => void }) {
@@ -18,6 +19,7 @@ export default function JobCard({ job, onOpen, original, toggleOriginal }: { job
     <h3><button className="job-title" onClick={() => onOpen?.(job)}>{fields.title ?? job.title}</button></h3>
     <p className="location">{jobLocation(job, language)}</p>
     {pay && <p className="pay">{pay}</p>}
+    {!!job.support_facts?.length && <ul className="support-facts">{job.support_facts.map(fact => <li key={fact}>{t(supportLabels[fact])}</li>)}</ul>}
     {job.credit && <p className="source-credit"><a href={job.source_url} target="_blank" rel="noopener noreferrer">{job.credit}{job.source_date && " · " + job.source_date}</a>
       {job.terms_url && <> · <a href={job.terms_url} target="_blank" rel="noopener noreferrer">{t("Usage terms")}</a></>}</p>}
     <ListingLanguage translation={translation} original={showOriginal} onToggle={toggleOriginal ?? (() => setLocalOriginal(v => !v))} />

@@ -12,6 +12,8 @@ import AjiraPlexListings from "./components/AjiraPlexListings";
 import { getPolishPage } from "./data/polishListings";
 import BannerSlot from "./components/BannerSlot";
 import JobList from "./components/JobList";
+import BrowseFilters from "./components/BrowseFilters";
+import { benefitQuery, emptyFilters, inGeography, type BrowseFilters as Filters } from "./data/browseFilters";
 import CountryDirectory from "./components/CountryDirectory";
 import LeftNav from "./components/LeftNav";
 import TopNav from "./components/TopNav";
@@ -37,7 +39,10 @@ export default function App() {
   const [withListings, setWithListings] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { revision, streaming } = useListingUpdates();
-  const directory = useResource(getDirectory, "all", revision);
+  const { filters } = route;
+  const benefitParams = benefitQuery(filters);
+  const hasBenefits = Boolean(filters.visa || filters.housing);
+  const directory = useResource(getDirectory, route.country || route.view ? "" : benefitParams.toString(), revision);
   const requested = route.country?.trim().toLowerCase();
   const country = directory.data?.find(item => item.aliases.some(alias => alias.toLowerCase() === requested));
   const label = country && countryName(country.name, country.code, language);
@@ -45,12 +50,13 @@ export default function App() {
   const region = route.region ? (groups.data?.flatMap(group => group.regions).find(r => r.code === route.region)
     ?? { code: route.region, name: route.region }) : null;
   const query = new URLSearchParams({ country: country?.code ?? "", lang: language, page: String(route.page) });
+  benefitParams.forEach((value, key) => query.set(key, value));
   if (route.region) query.set("region", route.region);
   const listings = useResource(getJobPage, country ? query.toString() : null, revision);
 
   const collectionQuery = new URLSearchParams({ page: String(route.collectionPage), lang: language, region: route.region ?? "" }).toString();
-  const belgian = useResource(getBelgianPage, country?.code === "BE" ? collectionQuery : null, revision);
-  const polish = useResource(getPolishPage, country?.code === "PL" ? collectionQuery : null, revision);
+  const belgian = useResource(getBelgianPage, country?.code === "BE" && !hasBenefits ? collectionQuery : null, revision);
+  const polish = useResource(getPolishPage, country?.code === "PL" && !hasBenefits ? collectionQuery : null, revision);
 
   useEffect(() => {
     function readHistory() {
@@ -62,11 +68,19 @@ export default function App() {
   }, []);
   useEffect(() => { main.current?.scrollTo(0, 0); }, [route.country, route.region, route.page, route.collectionPage, route.view]);
 
-  function navigate(code: string | null, regionCode: string | null = null, page = 1, collectionPage = 1) {
-    const href = browseHref(code, regionCode, page, collectionPage);
+  function navigate(code: string | null, regionCode: string | null = null, page = 1, collectionPage = 1, nextFilters = filters) {
+    const href = browseHref(code, regionCode, page, collectionPage, nextFilters);
     if (href !== window.location.pathname + window.location.search) window.history.pushState(null, "", href);
     setRoute(readBrowseLocation());
     setMenuOpen(false);
+  }
+  function changeFilters(next: Filters) {
+    navigate(route.country, route.region, 1, 1, next);
+  }
+  function clearFilters() {
+    setSearch("");
+    setWithListings(false);
+    changeFilters(emptyFilters);
   }
   function desk(view: "employer" | "account") {
     const href = window.location.pathname + "?view=" + view;
@@ -77,11 +91,11 @@ export default function App() {
   function chooseRegion(value: Region | null) {
     navigate(country?.code ?? null, value?.code);
   }
-  const menu = <LeftNav countries={directory.data} regions={groups.data} country={country} region={region}
+  const menu = <LeftNav countries={directory.data?.filter(item => inGeography(item, filters))} regions={groups.data} country={country} region={region}
     onCountry={navigate} onRegion={chooseRegion} regionsFailed={groups.failed} retryRegions={groups.retry} />;
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
-  const hasCollection = country?.code === "BE" || country?.code === "PL";
-  const showAjiraPlex = country?.code === "KE" && !region;
+  const hasCollection = !hasBenefits && (country?.code === "BE" || country?.code === "PL");
+  const showAjiraPlex = country?.code === "KE" && !region && !hasBenefits;
   const priority = hasCollection ? jobs.filter(job => ["featured", "spotlight"].includes(job.placement_plan ?? "")) : [];
   const regular = priority.length ? jobs.filter(job => !priority.includes(job)) : jobs;
   const collection = country?.code === "BE" ? belgian : polish;
@@ -123,9 +137,10 @@ export default function App() {
           <BannerSlot />
           <section aria-labelledby="countries-heading">
             <h2 id="countries-heading" className="section-heading">{t("Browse by country")}</h2>
+            <BrowseFilters filters={filters} geography change={changeFilters} clear={clearFilters} />
             {directory.failed ? <Retry message={t("The country directory could not be loaded.")} onRetry={directory.retry} /> :
               !directory.data ? <p className="muted" role="status">{t("Loading countries…")}</p> :
-              <CountryDirectory countries={directory.data} onCountry={navigate}
+              <CountryDirectory filters={filters} clear={clearFilters} countries={directory.data} onCountry={navigate}
                 search={search} onSearch={setSearch} withListings={withListings} onWithListings={setWithListings} />}
           </section>
         </> : directory.failed ? <Retry message={t("The country directory could not be loaded.")} onRetry={directory.retry} /> :
@@ -135,6 +150,7 @@ export default function App() {
           <header className="page-heading"><h1>{t("Jobs in {place}", { place: region?.name ?? label ?? "" })}</h1>
             {listings.data && (!hasCollection || collection.data) && <p aria-live="polite">{showAjiraPlex && "iJobBoard · "}{listingCount(displayedTotal)}</p>}
           </header>
+          <BrowseFilters filters={filters} change={changeFilters} clear={clearFilters} />
           {!region && country.boards.length > 0 &&
             <details className="board-directory" key={country.code} open={!country.has_domestic_source || country.count === 0}>
               <summary>{t("Search local job boards")}</summary>
@@ -147,16 +163,16 @@ export default function App() {
           {websiteCollection && <p className="collection-credit">{t("Source")}{" "}<a className="secondary-button" href={websiteCollection.url}>
             {websiteCollection.name} · {listingCount(websiteCollection.total)} <span aria-hidden="true">→</span></a></p>}
           {priority.length > 0 && <><h2 className="section-heading">{t("Featured jobs")}</h2><JobList jobs={priority} /></>}
-          {country.code === "BE" && <BelgianListings {...belgian} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
-          {country.code === "PL" && <PolishListings {...polish} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
+          {hasCollection && country.code === "BE" && <BelgianListings {...belgian} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
+          {hasCollection && country.code === "PL" && <PolishListings {...polish} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
           {hasCollection && regular.length > 0 && <h2 className="section-heading">{t("Other listings in {place}", { place: region?.name ?? label ?? "" })}</h2>}
           {listings.failed ? <Retry message={t("Job listings could not be loaded.")} onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">{t("Loading listings…")}</p> :
             <><JobList key={query.toString()} jobs={regular} />{!jobs.length && !websiteCollection && !showAjiraPlex && (!hasCollection || collection.data?.total === 0) && !polish.data?.pending &&
-            <div className="notice"><h2>{t("No current listings")}</h2><p>{region ? t("Try browsing the whole country.") : country.has_domestic_source
-              ? t("Our connected sources have no current listings here.") : t("We haven’t connected a domestic job board for {place} yet.", { place: label ?? "" })}</p>
-              <button className="secondary-button" onClick={() => region ? chooseRegion(null) : navigate(null)}>
-                {region ? t("Browse all jobs in {place}", { place: label ?? "" }) : t("Browse other countries")}
+            <div className="notice"><h2>{t(hasBenefits ? "No listings match these filters" : "No current listings")}</h2>{!hasBenefits && <p>{region ? t("Try browsing the whole country.") : country.has_domestic_source
+              ? t("Our connected sources have no current listings here.") : t("We haven’t connected a domestic job board for {place} yet.", { place: label ?? "" })}</p>}
+              <button className="secondary-button" onClick={() => hasBenefits ? clearFilters() : region ? chooseRegion(null) : navigate(null)}>
+                {hasBenefits ? t("Clear filters") : region ? t("Browse all jobs in {place}", { place: label ?? "" }) : t("Browse other countries")}
               </button></div>}</>}
           {pages > 1 && <nav aria-label={t("Listing pages")} className="pagination">
             <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage - 1, route.collectionPage)} disabled={currentPage === 1}>{t("Previous")}</button>
