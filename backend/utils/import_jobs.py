@@ -1,6 +1,6 @@
 import json
 import time
-from itertools import islice
+from itertools import count as sequence, islice
 from tempfile import TemporaryFile
 
 import click
@@ -19,6 +19,9 @@ from utils.jinji_feed import fetch_jinji
 from utils.jersey import fetch_jersey
 from utils.edmonton import fetch_edmonton
 from utils.helsinki import fetch_helsinki
+from utils.irish_hea import fetch_irish_hea
+from utils.queensland import fetch_queensland
+from utils.werken_nederland import fetch_werken_nederland
 from utils.icmr import fetch_icmr
 from utils.teaching_vacancies import fetch_teaching_vacancies
 from utils.eu_careers import fetch_eu_careers
@@ -154,9 +157,12 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
     return True
 
 
-def source_rows(source):
+def source_rows(source, publish_progress=None):
     require_permission(source)
-    feeds = {"platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
+    if source == "werkennl":
+        return fetch_werken_nederland(publish_progress)
+    feeds = {"irishhea": fetch_irish_hea, "qldeducation": fetch_queensland,
+             "platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
              "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "edmonton": fetch_edmonton,
              "helsinkicity": fetch_helsinki, "icmr": fetch_icmr, "dfevacancies": fetch_teaching_vacancies,
@@ -193,13 +199,22 @@ def refresh_jobs(source):
 
 
 def refresh_source(source):
-    started_ns = time.time_ns()
+    # Reserve consecutive version numbers at the start, so a newer concurrent run always wins.
+    versions = sequence(time.time_ns())
     # Finish the network transfer before taking a database write lock.
     with TemporaryFile(mode="w+", encoding="utf-8") as staged:
         ids = set()
         try:
             collected_under = current_digest(source)
-            for count, row in enumerate(permitted_rows(source, source_rows(source)), 1):
+            if source == "werkennl":
+                # A first pass through the government sitemap can take several minutes.
+                # Each checkpoint contains only records matching the current complete sitemap.
+                def publish_progress(verified):
+                    publish_snapshot(source, verified, next(versions), collected_under=collected_under)
+                rows = source_rows(source, publish_progress)
+            else:
+                rows = source_rows(source)
+            for count, row in enumerate(permitted_rows(source, rows), 1):
                 staged.write(json.dumps(row, ensure_ascii=False) + "\n")
                 ids.add(str(row["id"]))
                 if count % 10000 == 0:
@@ -211,7 +226,7 @@ def refresh_source(source):
         staged.seek(0)
         click.echo(f"Updating the database from {source}…")
         try:
-            published = publish_snapshot(source, map(json.loads, staged), started_ns, collected_under=collected_under)
+            published = publish_snapshot(source, map(json.loads, staged), next(versions), collected_under=collected_under)
         except (ValueError, SQLAlchemyError) as error:
             raise click.ClickException(f"Could not publish {source}. Database changes were rolled back ({type(error).__name__}).") from error
         if published:

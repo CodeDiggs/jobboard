@@ -5,15 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fffbf3" />
-    <script>
-      // Select the palette before the stylesheet paints, including on a return visit.
-      let savedTheme;
-      try { savedTheme = localStorage.getItem("ijoboard.theme"); } catch { /* Storage can be disabled. */ }
-      const theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme
-        : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#020617" : "#fffbf3";
-    </script>
+    <link rel="stylesheet" href="/theme/palette.css" />
+    <script src="/theme/appearance.js"></script>
     <meta name="description" content="Browse international job openings by country and region on the CodeDiggs Job Board." />
     <link rel="icon" type="image/png" href="/codediggs.png" />
     <title>International Job Board | CodeDiggs</title>

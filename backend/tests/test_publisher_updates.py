@@ -1,0 +1,91 @@
+import json
+import unittest
+from datetime import datetime
+from unittest.mock import MagicMock, patch
+from zoneinfo import ZoneInfo
+
+from bs4 import BeautifulSoup
+
+from app import create_app
+from utils import irish_hea, queensland, werken_nederland
+from utils.import_jobs import source_rows
+from utils.source_policy import BASE_FIELDS, PUBLIC_SCOPES, authorized
+
+
+class PublisherUpdatesTests(unittest.TestCase):
+    def test_decline_blocks_even_a_formerly_valid_grant(self):
+        old = {"topcv": {"reference": "former approval", "scopes": sorted(PUBLIC_SCOPES),
+                         "fields": sorted(BASE_FIELDS), "method": "snapshot", "markets": ["VN"]}}
+        self.assertFalse(authorized("topcv", old))
+        with patch("utils.source_policy.grants", return_value=old), self.assertRaises(ValueError):
+            source_rows("topcv")
+
+    def test_dutch_cache_cannot_show_changed_or_withdrawn_notices(self):
+        url = werken_nederland.SITE + "/vacatures/example"
+        head = f'<link rel="canonical" href="{url}"><script type="application/ld+json">'
+        item = {"@type": "JobPosting", "title": "Advisor", "identifier": {"value": "12"},
+                "hiringOrganization": {"name": "Government"}, "datePosted": "2000-01-01", "validThrough": "2099-07-15",
+                "jobLocation": [{"address": {"addressCountry": "BE", "addressLocality": "Brussels"}},
+                                {"address": {"addressCountry": "NL", "addressLocality": "Den Haag"}}]}
+        html = head + json.dumps(item) + "</script>"
+        job = werken_nederland.listing(html, url)
+        self.assertEqual(job["region"], "Den Haag")
+        self.assertEqual(job["expires_at"], int(datetime(2099, 7, 15, tzinfo=ZoneInfo("Europe/Amsterdam")).timestamp()))
+        self.assertIsNone(werken_nederland.listing(html + "Alle rechten voorbehouden", url))
+        self.assertIsNone(werken_nederland.listing(html, url + "-redirected"))
+        cached = {url: ("edition", json.dumps(job)), "withdrawn": ("edition", json.dumps(job))}
+        self.assertEqual([j["id"] for j in werken_nederland.verified_jobs({url: "edition"}, cached)], ["12"])
+        self.assertEqual(list(werken_nederland.verified_jobs({url: "edited"}, cached)), [])
+
+    def test_queensland_workplace_agency_and_portal_links(self):
+        def card(org, location, link):
+            return BeautifulSoup(f'<li><h3><a href="{link}"><span class="result-title"><strong>Teacher</strong>, {org}</span></a></h3>'
+                                 f'<ul class="location"><li class="locality">{location}</li></ul>'
+                                 '<time class="date-closes" datetime="2099-02-26T23:59:59+10:00"></time></li>', "html.parser")
+        href = "jncustomsearch.viewFullSingle?in_organid=14904&amp;in_jnCounter=123"
+        _, row = queensland.parse_card(card("Education", "Flexible,Townsville region", href), "Education", 0)
+        self.assertEqual(row["id"], "123")
+        self.assertIn("in_jnCounter=123", row["apply_url"])
+        self.assertEqual(row["locations"], [("Australia", "Townsville region")])
+        for org, loc in [("Other employer", "Wide Bay"), ("Education", "Other - Outside Qld")]:
+            self.assertIsNone(queensland.parse_card(card(org, loc, "/jobs/QLD-123"), "Education", 0)[1])
+        with self.assertRaises(ValueError):
+            queensland.parse_card(card("Education", "Wide Bay", "https://example.org/jobs/QLD-123"), "Education", 0)
+
+    def test_queensland_recovers_cards_after_a_broken_closing_list_tag(self):
+        def tile(key):
+            return (f'<li><h3><a href="/jobs/QLD-{key}"><span class="result-title">'
+                    '<strong>Teacher</strong>, Education</span></a></h3><ul class="location">'
+                    '<li class="locality">Wide Bay</li></ul><time class="date-closes" '
+                    'datetime="2099-02-26T23:59:59+10:00"></time></li>')
+        body = ('<a rel="license" href="http://creativecommons.org/licenses/by/3.0/au/"></a>'
+                '<h2 class="resultset-title">Displaying search results 1–2 of 2 matching jobs</h2>'
+                + '<ol class="jobs">' + tile(1) + '</ol>' + tile(2))
+        with patch.object(queensland, "fetch_response") as fetch:
+            fetch.return_value.__enter__.return_value.content = body.encode()
+            self.assertEqual([row["id"] for row in queensland.agency_rows("15067", "Education", 0)],
+                             ["QLD-1", "QLD-2"])
+            fetch.return_value.__enter__.return_value.content = body.replace("1–2 of 2", "1–3 of 3").encode()
+            with self.assertRaisesRegex(ValueError, "pagination"):
+                list(queensland.agency_rows("15067", "Education", 0))
+
+    def test_hea_requires_an_explicit_workplace_on_the_candidate_booklet(self):
+        with patch.object(irish_hea, "fetch_response") as fetch, patch.object(irish_hea, "PdfReader") as reader:
+            fetch.return_value.__enter__.return_value.iter_content.return_value = [b"booklet"]
+            page = MagicMock()
+            reader.return_value.pages = [page]
+            page.extract_text.return_value = "Contact us in Dublin 4\nLocation: Dublin 4"
+            self.assertEqual(irish_hea.booklet_workplace("https://hea.ie/opening.pdf"), "Dublin")
+            page.extract_text.return_value = "Contact us in Dublin 4"
+            self.assertIsNone(irish_hea.booklet_workplace("https://hea.ie/opening.pdf"))
+
+    def test_standalone_publisher_page_uses_the_shared_theme(self):
+        app = create_app({"SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        client = app.test_client()
+        page = BeautifulSoup(client.get("/boards/poland/solid-jobs").data, "html.parser")
+        self.assertEqual([item["value"] for item in page.select("[data-appearance-choice] option")],
+                         ["system", "light", "dark"])
+        for tag, attr in [("script[src]", "src"), ('link[rel="stylesheet"]', "href")]:
+            for asset in page.select(tag):
+                with client.get(asset[attr]) as response:
+                    self.assertEqual(response.status_code, 200)

@@ -1,9 +1,23 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffbf3">
+<link rel="stylesheet" href="/theme/palette.css">
+<script src="/theme/appearance.js"></script>
+<link rel="stylesheet" href="/theme/publisher.css">
 <title>Polish vacancies on SOLID.Jobs | International Job Board</title>
-<header><a href="/?country=PL">International Job Board · Poland</a></header>
+</head>
+<body>
+<header><div><a href="/?country=PL">International Job Board · Poland</a>
+  <select class="theme-choice" aria-label="Color theme" title="Color theme" data-appearance-choice>
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</div></header>
 <main data-total="{{ total }}" data-page="{{ page }}" data-pages="{{ pages }}">
   <h1>Jobs in {{ region or "Poland" }} on SOLID.Jobs</h1>
   <p>{{ total }} listings</p>
@@ -26,4 +40,5 @@
   </nav>
   {% endif %}
 </main>
+</body>
 </html>

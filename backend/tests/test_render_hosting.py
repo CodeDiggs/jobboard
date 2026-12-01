@@ -66,7 +66,7 @@ class RenderTests(unittest.TestCase):
 
     def test_free_build_packages_only_public_jobs_and_refuses_private_requests(self):
         catalog = self.frontend.parent / "public-build" / "catalog.db"
-        def rows(source):
+        def rows(source, publish_progress=None):
             self.assertEqual(CATALOG[source]["access"], "open")
             if source == "usajobs":
                 return [{"id": "public-us", "title": "Open US position", "country": "USA", "region": "New York",
