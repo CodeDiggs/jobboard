@@ -22,6 +22,9 @@ from utils.helsinki import fetch_helsinki
 from utils.irish_hea import fetch_irish_hea
 from utils.queensland import fetch_queensland
 from utils.werken_nederland import fetch_werken_nederland
+from utils.dfat_vacancies import fetch_dfat
+from utils.eeas_delegations import fetch_delegation
+from utils.peace_corps_jobs import fetch_peace_corps
 from utils.icmr import fetch_icmr
 from utils.teaching_vacancies import fetch_teaching_vacancies
 from utils.eu_careers import fetch_eu_careers
@@ -161,6 +164,10 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
 
 def source_rows(source, publish_progress=None):
     require_permission(source)
+    collectors = {"dfat": fetch_dfat, "peacecorps": fetch_peace_corps, "eeas": fetch_delegation}
+    collector = CATALOG[source].get("collector")
+    if collector in collectors:
+        return collectors[collector](source)
     if source == "werkennl":
         return fetch_werken_nederland(publish_progress)
     feeds = {"irishhea": fetch_irish_hea, "qldeducation": fetch_queensland,
