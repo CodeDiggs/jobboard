@@ -97,9 +97,10 @@ def reconcile(rows):
         job = existing.pop(key, None)
         if job is None:
             db.session.add(SolidOffer(**row, checked=0, retry_after=0))
+            changed = True
             continue
         if job.signature != row["signature"]:
-            changed |= bool(job.places)
+            changed |= bool(job.checked or job.places)
             job.places.clear()
             job.checked = 0
             job.retry_after = 0
@@ -108,7 +109,7 @@ def reconcile(rows):
                 changed |= bool(job.places)
                 setattr(job, field, value)
     for job in existing.values():
-        changed |= bool(job.places)
+        changed |= not job.checked or bool(job.places)
         db.session.delete(job)
     if changed:
         mark_listings_changed()
@@ -209,7 +210,7 @@ def verify_batch(session, limit=20):
                 if p.city not in cities:
                     job.places.remove(p)
             job.places.extend(SolidPlace(city=city) for city in cities if city not in old)
-            changed |= old != set(cities)
+            changed |= not job.checked or old != set(cities)
             job.checked = now
     if changed:
         mark_listings_changed()

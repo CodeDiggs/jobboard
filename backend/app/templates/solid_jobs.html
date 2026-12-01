@@ -7,6 +7,9 @@
 <main data-total="{{ total }}" data-page="{{ page }}" data-pages="{{ pages }}">
   <h1>Jobs in {{ region or "Poland" }} on SOLID.Jobs</h1>
   <p>{{ total }} listings</p>
+  {% if pending %}
+  <p class="verification-status">Checking workplace locations for {{ "{:,}".format(pending) }} more {{ "offer" if pending == 1 else "offers" }}.</p>
+  {% endif %}
   {% for job in offers %}
   <article>
     <p class="company">{{ job.company }}</p>

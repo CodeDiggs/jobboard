@@ -9,6 +9,7 @@ from extensions import db
 from models import SolidOffer, SolidPlace
 from utils import karriere_nrw as nrw, solid_jobs as solid
 from utils.import_jobs import publish_snapshot
+from utils.listing_version import listing_version
 from utils.source_policy import authorized
 
 
@@ -78,6 +79,7 @@ class RegionalListingsTests(unittest.TestCase):
             solid.reconcile({self.key:self.row})
             job = db.session.get(SolidOffer, self.key)
             job.places.extend([SolidPlace(city="Warszawa"), SolidPlace(city="Poznań")])
+            job.checked = int(time.time())
             db.session.commit()
         html = self.client.get("/boards/poland/solid-jobs", query_string={"region":"Poznań"})
         self.assertEqual(html.mimetype, "text/html")
@@ -95,3 +97,17 @@ class RegionalListingsTests(unittest.TestCase):
             self.assertEqual(solid.country_count(), 0)
             solid.reconcile({})
             self.assertIsNone(db.session.get(SolidOffer, self.key))
+
+    def test_pending_workplaces_are_distinct_from_published_and_signal_completion(self):
+        url = "/boards/poland/solid-jobs"
+        with self.app.app_context():
+            solid.reconcile({self.key: self.row})
+            version = listing_version()
+            self.assertIn(b"Checking workplace locations for 1 more offer.", self.client.get(url).data)
+            self.assertNotIn(b"Checking workplace", self.client.get(url + "?region=Warszawa").data)
+            self.assertEqual(solid.country_count(), 0)
+            with patch.object(solid, "verify_offer", return_value=[]), patch.object(solid.time, "sleep"):
+                self.assertTrue(solid.verify_batch(MagicMock()))
+            self.assertNotEqual(listing_version(), version)
+            self.assertNotIn(b"Checking workplace", self.client.get(url).data)
+            self.assertEqual(solid.country_count(), 0)

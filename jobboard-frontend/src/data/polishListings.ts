@@ -14,6 +14,7 @@ export async function getPolishPage(query: string, signal: AbortSignal) {
     return { href, title: link?.textContent ?? "", company: article.querySelector(".company")?.textContent,
       location: article.querySelector(".location")?.textContent };
   });
-  return { offers, total: Number(main.getAttribute("data-total")), page: Number(main.getAttribute("data-page")),
+  const verificationStatus = main.querySelector(".verification-status")?.textContent;
+  return { offers, verificationStatus, total: Number(main.getAttribute("data-total")), page: Number(main.getAttribute("data-page")),
     pages: Number(main.getAttribute("data-pages")) };
 }
