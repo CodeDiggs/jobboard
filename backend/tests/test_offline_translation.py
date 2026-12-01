@@ -9,8 +9,9 @@ from unittest.mock import MagicMock, patch
 from flask import Flask
 
 from utils import listing_translation, offline_translation, translation_models
-from utils.site_language import LANGUAGES
-from utils.translation_text import ListingField, fixed_translation, listing_field, occupation_terms, title_parts
+from utils.published_fields import VISA_SENTENCES, reviewed_description_parts
+from utils.site_language import LANGUAGES, listing_count
+from utils.translation_text import ListingField, facts_preserved, fixed_translation, listing_field, occupation_terms, plausible_output, reviewed_titles, title_parts
 
 
 class OfflineListingTests(unittest.TestCase):
@@ -22,8 +23,9 @@ class OfflineListingTests(unittest.TestCase):
         self.addCleanup(context.pop)
 
     def test_glossary_and_publisher_templates_cover_every_reading_language(self):
-        for terms, _ in occupation_terms().values():
-            self.assertEqual(set(terms), set(LANGUAGES))
+        for candidates in occupation_terms().values():
+            for terms in candidates.values():
+                self.assertEqual(set(terms), set(LANGUAGES))
         with patch.object(listing_translation, 'run_local_fields') as worker:
             items = listing_translation.translate_listings([
                 {'title': 'Vacancy Notice: Driver', 'salary_text': 'CZK 40,000 – 55,000 monthly',
@@ -34,6 +36,7 @@ class OfflineListingTests(unittest.TestCase):
                 'salary_text': '每月 CZK 40,000 – 55,000', 'description': '请在捷克劳动局网站上搜索职位编号 17422140707。'})
             self.assertEqual(items[1]['translation']['fields']['title'], '维修工程师')
             self.assertEqual(items[0]['title'], 'Vacancy Notice: Driver')
+            self.assertTrue(items[0]['translation']['reviewed'])
             worker.assert_not_called()
         self.assertIsNone(fixed_translation(ListingField('title', 'Truck driver with an ADR certificate', ''), 'de'))
         self.assertIsNone(fixed_translation(ListingField('title', 'Vacancy notice: Conductor', ''), 'zh-Hans'))
@@ -59,6 +62,118 @@ class OfflineListingTests(unittest.TestCase):
         self.assertEqual(listing_field({"source": "werkencw", "description": "Example"}, "description").language, "")
         self.assertEqual(title_parts(ListingField("title", "Adviseur waterbeheer Curacao", "nl"), "en"),
                          ("Adviseur waterbeheer", " · Curaçao"))
+
+    def test_published_salary_units_and_unreported_period(self):
+        for text, expected in (
+            ('TWD 196 時薪', 'TWD 196 hourly'), ('TWD 32,000 – 35,000 部分工時(月薪)', 'TWD 32,000 – 35,000 monthly (part-time)'),
+            ('TWD 500 論件計酬', 'TWD 500 per piece'), ('EUR 780', 'EUR 780'),
+            ('USD 62,868 – 72,298 Annual', 'USD 62,868 – 72,298 Annual'),
+            ('Enligt överenskommelse', 'Pay as agreed.'), ('Lön enligt kollektivavtal.', 'Pay under the collective agreement.'),
+        ):
+            field = ListingField('salary_text', text, '', 'platsbanken' if text.startswith(('Enligt', 'Lön')) else '')
+            with self.subTest(text=text):
+                self.assertEqual(fixed_translation(field, 'en'), expected)
+                for language in LANGUAGES:
+                    self.assertTrue(facts_preserved(text, fixed_translation(field, language)))
+        self.assertEqual(fixed_translation(ListingField('salary_text', 'USD 17.5 – 21.9 Hourly', ''), 'fr'),
+                         'USD 17.5 – 21.9 par heure')
+        self.assertIsNone(fixed_translation(ListingField('salary_text', 'USD 120 on call plus bonus', ''), 'ja'))
+        self.assertFalse(facts_preserved('TWD 120 – 240', 'TWD 240 – 120'))
+        self.assertFalse(facts_preserved('TWD 196', '196'))
+        self.assertFalse(facts_preserved('CE ADR (H/F/X)', 'CE (H/F/X)'))
+
+    def test_protected_roles_references_and_licence_qualifiers(self):
+        self.assertEqual(fixed_translation(listing_field({'source':'leforem','title':'Chauffeur CE ADR (H/F/X)'}, 'title'), 'zh-Hans'),
+                         '持 CE 类驾照及 ADR 资格证的司机 (H/F/X)')
+        self.assertEqual(fixed_translation(ListingField('title', 'Chauffeur C (H/F/X)', ''), 'en'),
+                         'Driver with a category C licence (H/F/X)')
+        self.assertEqual(fixed_translation(ListingField('title', 'Kock', '', 'platsbanken'), 'en'), 'Cook')
+        self.assertIsNone(fixed_translation(ListingField('title', 'Conductor', '', 'platsbanken'), 'en'))
+        self.assertIsNone(fixed_translation(ListingField('title', 'Chauffeur CE ADR de nuit', ''), 'en'))
+        for lang in LANGUAGES:
+            cook = fixed_translation(ListingField('title','Pomocní kuchaři','cs'),lang)
+            helper = fixed_translation(ListingField('title','Pomocníci v kuchyni','cs'),lang)
+            self.assertNotEqual(cook, helper)
+            original = 'Search Choisir le service public for reference DEF_12-A.5. Source snapshot dated 2026-12-01.'
+            translated = fixed_translation(ListingField('description', original, ''), lang)
+            for token in ('Choisir le service public', 'DEF_12-A.5','2026-12-01'):
+                self.assertIn(token, translated)
+            self.assertIn('Düsseldorf', fixed_translation(ListingField('description','Workplace: Düsseldorf',''),lang))
+
+    def test_official_eligibility_programmes_keep_acronyms_and_distinct_schedules(self):
+        text = ('Hiring paths: Veterans, Career transition (CTAP, ICTAP, RPL), Internal to an agency\n'
+                'Appointment: Detail\nSchedule: Part-time\n'
+                'Applications close 2026-12-01. See the official announcement for eligibility and duties.')
+        for lang in LANGUAGES:
+            translated = fixed_translation(ListingField('description',text,'','usajobs'),lang)
+            self.assertEqual(len(translated.splitlines()), 4)
+            for token in ('CTAP', 'ICTAP', 'RPL', '2026-12-01'):
+                self.assertIn(token, translated)
+        self.assertIn('Biệt phái',fixed_translation(ListingField('description',text,'','usajobs'),'vi'))
+        self.assertIn('Bán thời gian',fixed_translation(ListingField('description',text,'','usajobs'),'vi'))
+        self.assertIsNone(fixed_translation(ListingField('description',text.replace('Part-time','Unlisted schedule'),'','usajobs'),'vi'))
+
+    def test_source_scoped_corrections_and_locale_counts(self):
+        for source, titles in reviewed_titles().items():
+            for text, entry in titles.items():
+                self.assertEqual(set(entry["translations"]), set(LANGUAGES) - {entry["language"]})
+                for lang in LANGUAGES:
+                    value = fixed_translation(ListingField("title", text, "", source), lang)
+                    self.assertTrue(value and facts_preserved(text, value), (source, lang, text))
+        title = "Mitarbeiterin / Mitarbeiter (m/w/d) für die Kanalunterhaltung"
+        self.assertEqual(fixed_translation(ListingField("title", title, "", "karrierenrw"), "en"),
+                         "Sewer maintenance worker (m/w/d)")
+        for other in (ListingField("title", title + " in Teilzeit", "", "karrierenrw"),
+                      ListingField("title", title, "", "other")):
+            self.assertIsNone(fixed_translation(other, "en"))
+        self.assertEqual(listing_count("cs", 2), "2 nabídky")
+        self.assertEqual(listing_count("fr", 0), "0 offre")
+        self.assertIn("1,234", listing_count("en", 1234))
+
+    def test_new_repetitions_and_reversed_sponsorship_are_rejected(self):
+        self.assertFalse(plausible_output("Senior Resident (Pathology)", "资深住院医师医师医师医师医师", "zh-Hans"))
+        self.assertFalse(plausible_output("Senior Resident (Pathology)", "doctor doctor doctor doctor doctor", "en"))
+        self.assertTrue(plausible_output("one two three", "un deux trois", "fr"))
+        source = "We cannot assist with relocation or visa sponsorship."
+        for lang, accurate, opposite in (
+            ("zh-Hans", "我们不提供搬迁或签证担保。", "我们提供签证担保。"),
+            ("zh-Hant", "我們不提供搬遷或簽證擔保。", "我們提供簽證擔保。"),
+            ("fr", "Nous ne proposons pas de parrainage de visa.", "Un parrainage de visa est proposé."),
+            ("vi", "Không hỗ trợ bảo lãnh thị thực.", "Có hỗ trợ bảo lãnh thị thực."),
+        ):
+            with self.subTest(lang=lang):
+                self.assertTrue(plausible_output(source, accurate, lang))
+                self.assertFalse(plausible_output(source, opposite, lang))
+        self.assertTrue(plausible_output("No visa sponsorship required.", "无需签证担保。", "zh-Hans"))
+        self.assertTrue(plausible_output("No prior experience required. We offer visa sponsorship.", "可提供签证担保。", "zh-Hans"))
+
+    def test_reviewed_visa_sentences_preserve_conditions_even_on_partial_descriptions(self):
+        original = 'Unfortunately, we cannot assist with relocation or visa sponsorship.'
+        for language in LANGUAGES:
+            for sentence in VISA_SENTENCES:
+                rendered = fixed_translation(ListingField('description', sentence, '', 'platsbanken'), language)
+                self.assertTrue(plausible_output(sentence, rendered, language), (language, sentence))
+                if language != 'en':
+                    self.assertNotEqual(rendered, sentence)
+        self.assertIsNone(reviewed_description_parts(original, 'another-feed'))
+        self.assertIsNone(reviewed_description_parts(
+            'Unfortunately, we cannot offer visa sponsorship for this role unless an exception applies.', 'platsbanken'))
+        row = {'source': 'platsbanken', 'description': 'Intro. ' + original + '\n\nOther conditions.'}
+        with patch.object(listing_translation, 'local_translations', return_value={}):
+            listing_translation.translate_listings([row], 'zh-Hans')
+        translated = row['translation']
+        self.assertFalse(translated['complete'])
+        self.assertFalse(translated['reviewed'])
+        self.assertEqual(translated['missing'], ['description'])
+        self.assertEqual(translated['fields']['description'], 'Intro. 很遗憾，我们无法提供搬迁协助或签证担保。\n\nOther conditions.')
+        self.assertIn(original, row['description'])
+        def translate_rest(fields, _target):
+            return {field: {'Intro.': '岗位介绍。', 'Other conditions.': '其他条件。'}[field.text] for field in fields}
+        with patch.object(listing_translation, 'local_translations', side_effect=translate_rest):
+            listing_translation.translate_listings([row], 'zh-Hans')
+        self.assertTrue(row['translation']['complete'])
+        self.assertFalse(row['translation']['reviewed'])
+        self.assertEqual(row['translation']['fields']['description'], '岗位介绍。 很遗憾，我们无法提供搬迁协助或签证担保。\n\n其他条件。')
 
     def test_native_batch_uses_publisher_language_per_field_and_caches_by_text(self):
         def run(fields, target):

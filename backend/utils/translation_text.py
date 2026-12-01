@@ -1,4 +1,4 @@
-"""Published facts and board-authored phrases that can be rendered exactly."""
+"""Published facts and exact occupational terms kept separate from free-text translation."""
 import json
 import re
 from collections import Counter
@@ -8,19 +8,23 @@ from typing import NamedTuple
 
 from babel import Locale
 
-from utils.site_language import ui_text
+from utils.published_fields import published_description, published_pay
+from utils.site_language import CATALOGS, ui_text
 
 FACT = re.compile(
     r"https?://[^\s<>]+|[\w.%+\-]+@[\w.\-]+\.\w+"
-    r"|(?<![A-Za-z0-9])(?:(?i:zamk|modk)|[A-Z]+[-/]?\d+[A-Z0-9/-]*|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|Kč)(?![A-Za-z0-9])"
+    r"|(?<![A-Za-z0-9])(?:(?i:zamk|modk)|[A-Z]+[-/]?\d+[A-Z0-9/-]*|ADR|CE|HVAC|CNC|ABAP|CTAP|ICTAP|RPL|ICMR|ITSM|GRC|SVPO|HRF|MES"
+    r"|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|TWD|SEK|HKD|CAD|AUD|NZD|CHF|PLN|NOK|DKK|Kč)(?![A-Za-z0-9])"
     r"|\d+(?:(?:[,.\-–/:]|[ \u00a0\u202f](?=\d{3}(?!\d)))\d+)*(?:\s?[%‰])?|[$€£¥₹₩₫]"
 )
-PAY = re.compile(r"(?P<amount>[A-Z]{3} [\d,.]+(?: – [\d,.]+)?) (?P<period>monthly|hourly|yearly|weekly|daily)")
-REFERENCE = re.compile(r"Search the Czech Labour Office for vacancy (\d+)\.")
 NOTICE = re.compile(r"(?:vacancy (?:notice|announcement)|job (?:opening|vacancy))\s*[:：]\s*(\S.*)", re.I)
+TITLE_TAGS = re.compile(r'(?:\s*\(\s*(?:zamk|modk|dpp|dpč|hpp|ičo|osvč|[mfwžhdx](?:\s*[/+]\s*[mfwžhdx]){1,2})\s*\))+\s*$', re.I)
+DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
+# Used only to disambiguate exact glossary entries. Employers can write the rest of a
+# listing in any language, including within the same publisher's feed.
+TITLE_VOCABULARIES = {"leforem": "fr", "choisirpublic": "fr", "platsbanken": "sv", "werkennl": "nl"}
 
-# Copy short publisher tags verbatim. The other contents of parentheses are prose.
-TITLE_TAGS = re.compile(r'(?:\s*\(\s*(?:zamk|modk|dpp|dpč|hpp|ičo|osvč|[mfwžhdx](?:\s*/\s*[mfwžhdx]){1,2})\s*\))+$', re.I)
+
 PUBLISHER_TITLE_LANGUAGES = {'uradprace': 'cs', 'werkencw': 'nl'}
 
 
@@ -28,6 +32,7 @@ class ListingField(NamedTuple):
     kind: str
     text: str
     language: str
+    source: str = ''
 
 
 def title_parts(field, target):
@@ -42,9 +47,9 @@ def title_parts(field, target):
 
 
 def listing_field(row, kind):
-    # Hints describe the original publisher's title field. Pay and other fields can use another language.
-    hint = PUBLISHER_TITLE_LANGUAGES.get(row.get('source'), '') if kind == 'title' else ''
-    return ListingField(kind, row[kind], hint)
+    source = row.get('source') or ''
+    hint = PUBLISHER_TITLE_LANGUAGES.get(source, '') if kind == 'title' else ''
+    return ListingField(kind, row[kind], hint, source)
 
 
 @lru_cache(maxsize=1)
@@ -52,42 +57,101 @@ def occupation_terms():
     entries = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'occupation_terms.json').read_text(encoding='utf-8'))
     index = {}
     for english, translations in entries.items():
+        aliases = translations.get('aliases', {})
         terms = {'en': english, **{lang: word for lang, word in translations.items() if lang != 'aliases'}}
-        spellings = {language: [term] for language, term in terms.items()}
-        for language, aliases in translations.get('aliases', {}).items():
-            spellings.setdefault(language, []).extend(aliases)
-        for language, forms in spellings.items():
-            for spelling in forms:
-                key = spelling.casefold()
-                index.setdefault(key, (terms, set()))[1].add(language)
+        for language in terms.keys() | aliases.keys():
+            spellings = aliases.get(language, [])
+            if language in terms:
+                spellings = [terms[language], *spellings]
+            for spelling in spellings:
+                candidates = index.setdefault(' '.join(spelling.split()).casefold(), {})
+                if language in candidates and candidates[language] is not terms:
+                    raise ValueError(f'Ambiguous glossary entry for {language}: {spelling}')
+                candidates[language] = terms
     return index
+
+
+@lru_cache(maxsize=1)
+def reviewed_titles():
+    path = Path(__file__).resolve().parents[1] / 'data' / 'reviewed_titles.json'
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def occupation_title(field, target):
+    # A changed employer title is a different text and must never reuse this correction.
+    correction = reviewed_titles().get(field.source, {}).get(field.text)
+    if correction:
+        return field.text if target == correction['language'] else correction['translations'][target]
+    body, suffix = title_parts(field, target)
+    notice = NOTICE.fullmatch(body)
+    role = ' '.join((notice[1] if notice else body).split())
+    if licence := DRIVING_LICENCE.fullmatch(role):
+        if not notice and target == 'fr':
+            return field.text
+        template = ('Driver with a category {category} licence and ADR qualification' if licence['adr']
+                    else 'Driver with a category {category} licence')
+        value = ui_text(target, template, category=licence['category'])
+    else:
+        candidates = occupation_terms().get(role.casefold())
+        if not candidates:
+            return None
+        source = 'en' if notice else field.language
+        if not source:
+            vocabulary = TITLE_VOCABULARIES.get(field.source)
+            if vocabulary in candidates:
+                source = vocabulary
+            elif ' ' not in role and re.search('[A-Za-zÀ-ž]', role):
+                # E.g. the English "Conductor" differs from the Spanish driving occupation.
+                source = 'en'
+        if source:
+            terms = candidates.get(source)
+        else:
+            first = next(iter(candidates.values()))
+            terms = first if all(entry is first for entry in candidates.values()) else None
+        if terms is None:
+            return None
+        if (notice and target == 'en') or (not notice and candidates.get(target) is terms):
+            return field.text
+        value = terms[target]
+    if notice:
+        value = ui_text(target, 'Vacancy notice: {role}', role=value)
+        if target == 'en' and value.casefold() == body.casefold():
+            return field.text
+    return value + suffix
 
 
 def fixed_translation(field, target):
     if field.kind == 'title':
-        body, suffix = title_parts(field, target)
-        notice = NOTICE.fullmatch(body)
-        role = notice[1] if notice else body
-        normalized = ' '.join(role.split()).casefold()
-        entry = occupation_terms().get(normalized)
-        if entry:
-            terms, languages = entry
-            source = 'en' if notice else field.language
-            if not source and ' ' not in normalized and re.search('[A-Za-zÀ-ž]', normalized):
-                # A single word can name unrelated occupations in different languages, e.g. Conductor.
-                source = 'en'
-            if source and source not in languages:
-                return None
-            if notice:
-                return field.text if target == 'en' else ui_text(target, 'Vacancy notice: {role}', role=terms[target]) + suffix
-            return field.text if target in languages else terms[target] + suffix
-    if field.kind == 'salary_text' and (match := PAY.fullmatch(field.text)):
-        return ui_text(target, '{amount} ' + match['period'], amount=match['amount'])
-    if field.kind == 'description' and (match := REFERENCE.fullmatch(field.text)):
-        return ui_text(target, 'Search the Czech Labour Office for vacancy {number}.', number=match[1])
+        return occupation_title(field, target)
+    if field.kind == 'salary_text':
+        return published_pay(field.text, target, field.source)
+    if field.kind == 'description':
+        return published_description(field.text, target, field.source)
     return None
 
 
 def facts_preserved(source, value):
     return (Counter(FACT.findall(source)) == Counter(FACT.findall(value))
-            and Counter(re.findall(r'\d+', source)) == Counter(re.findall(r'\d+', value)))
+            and re.findall(r'\d+', source) == re.findall(r'\d+', value))
+
+
+# Neural decoders occasionally repeat the same word dozens of times (including in
+# languages without spaces). Reject new repetition and leave the original available.
+REPETITION = re.compile(r"([^\W\d_]{2,12})(?:[ \t]*\1){3,}", re.I)
+
+
+@lru_cache(maxsize=1)
+def sponsorship_patterns():
+    expressions = json.loads((CATALOGS / "visaSponsorship.json").read_text(encoding="utf-8"))
+    return {language: re.compile(pattern, re.I) for language, pattern in expressions.items()}
+
+
+def plausible_output(source, value, target):
+    if not facts_preserved(source, value):
+        return False
+    # An explicit refusal of visa sponsorship must survive both legs of a pivot.
+    patterns = sponsorship_patterns()
+    if any(p.search(source) for p in patterns.values()) and not patterns[target].search(value):
+        return False
+    return all(
+        match[0].casefold() in source.casefold() for match in REPETITION.finditer(value))

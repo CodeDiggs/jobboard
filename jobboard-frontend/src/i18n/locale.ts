@@ -17,6 +17,11 @@ type Values = Record<string, string | number>;
 const catalogs: Record<Exclude<Language, "en">, Record<Message, string>> = {
   cs, de, es, fr, ja, ms, vi, "zh-Hans": hans, "zh-Hant": hant,
 };
+const validationFields: Record<string, Message> = {
+  title: "Title", company: "Company", description: "Description", country: "Country or territory",
+  url: "Destination URL", region: "Region or city", "salary text": "Pay range (optional)",
+  plan: "Placement plan", name: "Your name",
+};
 export const languageCookie = "ijoboard.language";
 
 export function matchLanguage(tag: string): Language | undefined {
@@ -52,7 +57,16 @@ export function useLocale() {
   const { language, chooseLanguage } = useContext(LocaleContext);
   const t = (message: Message, values?: Values) => translate(language, message, values);
   const known = (text: string) => Object.hasOwn(cs, text) ? t(text as Message) : text;
-  const feedback = (text: string) => Object.hasOwn(cs, text) || language === "en" ? known(text) : t("The request could not be completed. Please try again.");
+  function feedback(text: string) {
+    if (Object.hasOwn(cs, text) || language === "en") return known(text);
+    const match = /^Enter a valid ([a-z ]+) of up to (\d+) characters\.$/.exec(text);
+    if (match && Object.hasOwn(validationFields, match[1])) {
+      return t("{field}: enter a valid value of up to {count} characters.", {
+        field: t(validationFields[match[1]]), count: Number(match[2]),
+      });
+    }
+    return t("The request could not be completed. Please try again.");
+  }
   function listings(count: number) {
     const plural = new Intl.PluralRules(language).select(count);
     const key = plural === "one" ? "{count} listing" : plural === "few" ? "{count} listings (few)" : "{count} listings";

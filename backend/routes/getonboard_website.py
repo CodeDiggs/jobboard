@@ -4,7 +4,7 @@ from flask import Blueprint, abort, current_app, request
 from extensions import db
 from models import GetOnBoardOffer
 from utils.getonboard import MARKETS, offers_for
-from utils.site_language import LANGUAGES, save_reading_language, site_language, ui_text
+from utils.site_language import LANGUAGES, listing_count, save_reading_language, site_language, ui_text
 
 getonboard_website = Blueprint("getonboard_website", __name__)
 PAGE_SIZE = 12
@@ -32,6 +32,7 @@ def vacancies(market):
     template = current_app.jinja_env.get_template("getonboard.html")
     return template.render(market=market, country=country, city=city, languages=LANGUAGES,
                            rows=rows, total=total, page=page, pages=pages, language=language,
+                           listing_count=lambda n: listing_count(language, n),
                            t=lambda key, **values: ui_text(language, key, **values)), {
         "Cache-Control": "no-store", "Vary": "Cookie, Accept-Language", "Content-Security-Policy": "frame-ancestors 'none'",
     }

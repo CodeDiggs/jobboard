@@ -1,0 +1,145 @@
+"""Render pay and board-authored reference text without interpreting publisher values."""
+import json
+import re
+from pathlib import Path
+
+from utils.site_language import ui_text
+
+AMOUNT = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
+PAY = re.compile(rf"(?P<amount>[A-Z]{{3}} {AMOUNT}(?: – {AMOUNT})?)(?: (?P<period>.+))?")
+PERIODS = {alias.casefold(): message for message, aliases in {
+    "{amount} hourly": ("hourly", "Per Hour", "時薪"),
+    "{amount} daily": ("daily", "Per Day", "日薪"),
+    "{amount} weekly": ("weekly", "Per Week", "週薪"),
+    "{amount} monthly": ("monthly", "Per Month", "月薪"),
+    "{amount} yearly": ("yearly", "annual", "Per Year", "年薪"),
+    "{amount} per piece": ("論件計酬",),
+    "{amount} monthly (part-time)": ("部分工時(月薪)",),
+    "{amount} on a fee basis": ("Fee Basis",),
+    "{amount} per school year": ("School Year",),
+    "{amount} (student stipend)": ("Student Stipend Paid",),
+}.items() for alias in aliases}
+
+DATE = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
+REFERENCES = (
+    (re.compile(r"Search the Czech Labour Office for vacancy (?P<number>[0-9]+)\."),
+     "Search the Czech Labour Office for vacancy {number}."),
+    (re.compile(r"Search Jobs NYC for job ID (?P<reference>[0-9]+)\."),
+     "Search Jobs NYC for job ID {reference}."),
+    (re.compile(r"Search the NVA vacancies portal for reference (?P<reference>[^\r\n]+)\."),
+     "Search the NVA vacancies portal for reference {reference}."),
+    (re.compile(rf"Search Choisir le service public for reference (?P<reference>[^\r\n]+)\. Source snapshot dated (?P<date>{DATE})\."),
+     "Search Choisir le service public for reference {reference}. Source snapshot dated {date}."),
+    (re.compile(r"Search Government Vacancies for job number (?P<reference>[0-9]+)\."),
+     "Search Government Vacancies for job number {reference}."),
+    (re.compile(r"Workplace: (?P<place>[^\r\n]+)"), "Workplace: {place}"),
+)
+
+CLOSING = "Applications close {date}. See the official announcement for eligibility and duties."
+CLOSING_PATTERN = re.compile(re.escape(CLOSING).replace(re.escape("{date}"), f"(?P<date>{DATE})"))
+# Commas inside formal programme names are part of the name.
+ITEM_SEPARATOR = re.compile(r", (?![^()]*\))")
+GROUPS = {
+    "The public", "Internal to an agency", "Career transition (CTAP, ICTAP, RPL)", "Veterans",
+    "Federal employees - Competitive service", "Military spouses", "Federal employees - Excepted service",
+    "Land and base management", "Individuals with disabilities", "National Guard and reserves",
+    "Special authorities", "Peace Corps & AmeriCorps Vista", "Family of overseas employees",
+    "Native Americans", "Students", "Recent graduates", "Senior executives",
+}
+OFFICIAL_VALUES = {
+    "Hiring paths": GROUPS, "Who may apply": GROUPS,
+    "Appointment": {"Permanent", "Multiple", "Temporary", "Intermittent", "Term", "Internships",
+                    "Temporary promotion", "Detail", "Seasonal", "Recent graduates", "Agency Employees Only",
+                    "ICTAP Only", "Summer"},
+    "Schedule": {"Full-time", "Intermittent", "Part-time", "Multiple Schedules", "Shift work"},
+}
+
+
+SWEDISH_PAY = {
+    "Enlig ö.k": "Pay as agreed.",
+    "Enligt avtal": "Pay as agreed.",
+    "Enligt överenskommelse": "Pay as agreed.",
+    "Enligt överenskommelse, med lönevillkor som överstiger kollektivavtalets nivåer":
+        "Pay as agreed, on terms above the levels in the collective agreement.",
+    "Fast timlön enligt överenskommelse och övriga ersättningar sker enligt riktlinjer för branchstandard.":
+        "Fixed hourly pay as agreed. Other compensation follows industry guidelines.",
+    "Individuell lönesättning baserat på utbildning och erfarenhet.": "Pay is set individually based on education and experience.",
+    "Individuell lönesättning.": "Pay is set individually.",
+    "Konkurrenskraftig lön med OB och semesterersättning":
+        "Competitive pay with a supplement for unsocial hours and compensation for annual leave.",
+    "Lön Timlön": "Hourly pay.", "Timlön": "Hourly pay.",
+    "Lön enligt avtal HRF.": "Pay under the HRF agreement.",
+    "Lön enligt kollektivavtal.": "Pay under the collective agreement.",
+    "Lön, OB-ersättning och övriga anställningsvillkor följer kollektivavtalet.":
+        "Pay, supplements for unsocial hours and other employment terms follow the collective agreement.",
+    "See free text": "See the job description for pay details.",
+    "Vi tillämpar individuell lönesättning och sex månaders provanställning.":
+        "We set pay individually and use a six-month probationary period.",
+}
+SWEDISH_GROSS = re.compile(r"Lön: fr\.o\.m\. (?P<amount>[0-9][0-9., ]* SEK) brutto, beroende på yrkeserfarenhet och kvalifikation")
+
+# Exact employer sentences, including the wording and punctuation of the source.
+# Never infer sponsorship or work authorisation from a country or occupation.
+VISA_SENTENCES = json.loads(
+    (Path(__file__).resolve().parents[1] / "data" / "reviewed_visa_sentences.json").read_text(encoding="utf-8"))
+VISA_SENTENCE_PATTERN = re.compile(
+    r"(?:^|(?<=[\r\n])|(?<=[.!?] ))(" + "|".join(
+        re.escape(text) + (r"(?=\s|$)" if text.endswith(".") else r"(?=[ \t]*(?:[\r\n]|$))")
+        for text in VISA_SENTENCES) + r")"
+)
+
+
+def reviewed_description_parts(text, source):
+    if source == "platsbanken" and "visa sponsorship" in text and text not in VISA_SENTENCES:
+        parts = VISA_SENTENCE_PATTERN.split(text)
+        if len(parts) > 1:
+            return parts
+    return None
+
+
+def published_pay(text, target, source):
+    if source == "platsbanken":
+        if text in SWEDISH_PAY:
+            return ui_text(target, SWEDISH_PAY[text])
+        if match := SWEDISH_GROSS.fullmatch(text):
+            return ui_text(target, "Gross pay from {amount}, depending on professional experience and qualifications.",
+                           amount=match["amount"])
+    match = PAY.fullmatch(text)
+    if not match:
+        return None
+    period = match["period"]
+    if period is None:
+        return text  # A monetary figure alone does not establish a pay period.
+    template = PERIODS.get(period.casefold())
+    if not template:
+        return None
+    if target == "en" and period.isascii():
+        return text
+    return ui_text(target, template, amount=match["amount"])
+
+
+def published_description(text, target, source):
+    if source == "platsbanken" and text in VISA_SENTENCES:
+        return text if target == "en" else VISA_SENTENCES[text][target]
+    for pattern, template in REFERENCES:
+        if match := pattern.fullmatch(text):
+            return ui_text(target, template, **match.groupdict())
+    if source != "usajobs":
+        return None
+    *lines, last = text.split("\n")
+    closing = CLOSING_PATTERN.fullmatch(last)
+    if not closing:
+        return None
+    result = []
+    for line in lines:
+        label, _, raw = line.partition(": ")
+        allowed = OFFICIAL_VALUES.get(label)
+        if not allowed:
+            return None
+        values = ITEM_SEPARATOR.split(raw)
+        if not all(value in allowed for value in values):
+            return None
+        translated = [ui_text(target, value) for value in values]
+        result.append(ui_text(target, label + ": {value}", value=" · ".join(translated)))
+    result.append(ui_text(target, CLOSING, date=closing["date"]))
+    return text if target == "en" else "\n".join(result)

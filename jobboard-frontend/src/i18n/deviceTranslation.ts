@@ -1,3 +1,5 @@
+import visaSponsorship from "./visaSponsorship.json";
+
 /* Use installed browser models only. Downloadable packs require a separate user gesture. */
 type Pair = { sourceLanguage: string; targetLanguage: string };
 type Detector = { detect: (text: string) => Promise<{ detectedLanguage: string; confidence: number }[]> };
@@ -7,6 +9,7 @@ type Device = {
   Translator?: { availability: (pair: Pair) => Promise<string>; create: (pair: Pair) => Promise<Translator> };
 };
 
+const sponsorshipPatterns = new Map(Object.entries(visaSponsorship).map(([language, pattern]) => [language, new RegExp(pattern, "iu")]));
 const device = globalThis as Device;
 let detector: Promise<Detector> | undefined;
 const cache = new Map<string, string>();
@@ -21,7 +24,7 @@ function sameLanguage(source: string, target: string) {
 }
 
 // Conservatively keep originals if the device rewrites numbers, links or permit codes.
-const facts = /https?:\/\/[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|\b(?:[Zz][Aa][Mm][Kk]|[Mm][Oo][Dd][Kk]|[A-Z]+[-/]?\d+[A-Z\d/-]*|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND)\b|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]/gu;
+const facts = /https?:\/\/[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|\b(?:[Zz][Aa][Mm][Kk]|[Mm][Oo][Dd][Kk]|[A-Z]+[-/]?\d+[A-Z\d/-]*|ADR|CE|HVAC|CNC|ABAP|CTAP|ICTAP|RPL|ICMR|ITSM|GRC|SVPO|HRF|MES|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|TWD|SEK|HKD|CAD|AUD|NZD|CHF|PLN|NOK|DKK)\b|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]/gu;
 
 export async function deviceText(text: string, target: string): Promise<string | undefined> {
   if (!device.LanguageDetector || !device.Translator || text.length > 12000) return;
@@ -41,7 +44,13 @@ export async function deviceText(text: string, target: string): Promise<string |
       if (await device.Translator.availability(pair) !== "available") return;
       const translator = await device.Translator.create(pair);
       try { value = await translator.translate(text); } finally { translator.destroy(); }
-      if (!value.trim() || JSON.stringify((text.match(facts) ?? []).sort()) !== JSON.stringify((value.match(facts) ?? []).sort())) return;
+      if (value.trim().toLowerCase() === text.trim().toLowerCase()) return;
+      const sameFacts = JSON.stringify((text.match(facts) ?? []).sort()) === JSON.stringify((value.match(facts) ?? []).sort());
+      const sameNumbers = JSON.stringify(text.match(/\p{Nd}+/gu)) === JSON.stringify(value.match(/\p{Nd}+/gu));
+      const deniesSponsorship = [...sponsorshipPatterns.values()].some(pattern => pattern.test(text));
+      if (deniesSponsorship && !sponsorshipPatterns.get(target)?.test(value)) return;
+      const repetitions = value.match(/([\p{L}\p{M}]{2,12})(?:[ \t]*\1){3,}/giu) ?? [];
+      if (!value.trim() || !sameFacts || !sameNumbers || repetitions.some(part => !text.toLowerCase().includes(part.toLowerCase()))) return;
     }
     if (cache.size >= 160) cache.delete(cache.keys().next().value!);
     cache.set(key, value);

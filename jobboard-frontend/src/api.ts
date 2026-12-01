@@ -1,5 +1,5 @@
 export type ListingText = "title" | "description" | "salary_text" | "visa_type";
-export type Translation = { language: string; fields: Partial<Record<ListingText, string>>; missing?: ListingText[]; complete: boolean };
+export type Translation = { language: string; fields: Partial<Record<ListingText, string>>; missing?: ListingText[]; complete: boolean; reviewed?: boolean };
 
 export interface Job {
   translation?: Translation;
