@@ -125,8 +125,9 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 .detail-link { display: flex; gap: 8px; align-items: center; color: var(--cyan); font-size: .925rem; margin-top: auto; padding-top: 16px; min-height: 44px; }
 .notice { padding: 26px; }
 .notice p { margin: 8px 0 16px; }
-.external-boards { display: flex; flex-wrap: wrap; gap: 0 16px; margin-bottom: 16px; }
-.external-boards h3 { flex-basis: 100%; font-size: 1rem; font-weight: 600; }
+.board-directory { margin-bottom: 16px; }
+.board-directory summary { width: fit-content; padding: 10px 0; font-weight: 600; cursor: pointer; }
+.external-boards { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .external-boards a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
 .pagination { display: flex; align-items: center; justify-content: space-between; margin-top: 25px; gap: 12px; }
 .workspace-footer { grid-area: footer; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 24px; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
