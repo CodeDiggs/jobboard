@@ -19,6 +19,7 @@
   <h1>{{ t("Jobs in {place}", place=city or country) }}</h1>
   {% if total %}
   <p>{{ t("{count} listing" if total == 1 else "{count} listings (few)" if language == "cs" and total in (2, 3, 4) else "{count} listings", count=total) }} · <a href="https://www.getonbrd.com/">Get on Board</a> · {{ t("Original text") }}</p>
+  <p>{{ t("Get on Board listings are shown in the language supplied by the publisher.") }}</p>
   {% else %}
   <p>{{ t("No current listings") }}</p>
   {% endif %}

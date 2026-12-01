@@ -22,8 +22,8 @@ from utils import listing_translation
 TERMS = {
     "Mechanik motorových vozidel": "汽车维修技师",
     "Servisní technik": "服务技术员",
-    "Juruteknik penyelenggaraan": "维修技术员",
-    "Vacancy Notice: Driver": "招聘启事：驾驶员",
+    "Juruteknik penyelenggaraan kilang": "工厂维修技术员",
+    "Vacancy Notice: Fleet Coordinator": "招聘启事：车队协调员",
     "Praxe alespoň 3 roky.": "至少需要3年工作经验。",
 }
 
@@ -61,11 +61,11 @@ def exercise(browser, origin, width):
         page.get_by_role("button", name="国家", exact=True).click()
         search.fill("马来西亚")
         page.locator('a.country-card[href*="country=MY"]').click()
-        expect(page.get_by_role("button", name="维修技术员")).to_be_visible()
-        expect(page.get_by_role("button", name="招聘启事：驾驶员")).to_be_visible()
+        expect(page.get_by_role("button", name="工厂维修技术员")).to_be_visible()
+        expect(page.get_by_role("button", name="招聘启事：车队协调员")).to_be_visible()
         page.reload()
         expect(page.get_by_role("combobox", name="阅读语言")).to_have_value("zh-Hans")
-        expect(page.get_by_role("button", name="维修技术员")).to_be_visible()
+        expect(page.get_by_role("button", name="工厂维修技术员")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "horizontal overflow"
         page.goto(origin + "/?view=employer")
         expect(page.get_by_role("heading", name="雇主和广告主专区")).to_be_visible()
@@ -94,11 +94,11 @@ def exercise_device_fallback(browser, origin):
         """
         page.add_init_script("(() => { const terms = " + json.dumps(TERMS) + ";" + models + " })();")
         page.goto(origin + "/?country=MY")
-        expect(page.get_by_role("button", name="维修技术员")).to_be_visible()
-        expect(page.get_by_role("button", name="招聘启事：驾驶员")).to_be_visible()
-        card = page.locator("article.job-card").filter(has=page.get_by_role("button", name="维修技术员"))
+        expect(page.get_by_role("button", name="工厂维修技术员")).to_be_visible()
+        expect(page.get_by_role("button", name="招聘启事：车队协调员")).to_be_visible()
+        card = page.locator("article.job-card").filter(has=page.get_by_role("button", name="工厂维修技术员"))
         card.get_by_role("button", name="查看原文").click()
-        expect(page.get_by_role("button", name="Juruteknik penyelenggaraan")).to_be_visible()
+        expect(page.get_by_role("button", name="Juruteknik penyelenggaraan kilang")).to_be_visible()
         print("Passed installed-model fallback with simulated browser APIs", flush=True)
     finally:
         context.close()
@@ -108,7 +108,7 @@ def exercise_device_fallback(browser, origin):
         page.add_init_script("Object.defineProperty(window, 'Translator', { value: undefined });")
         page.goto(origin + "/?country=MY")
         expect(page.locator("html")).to_have_attribute("lang", "zh-Hant")
-        expect(page.get_by_role("button", name="Juruteknik penyelenggaraan")).to_be_visible()
+        expect(page.get_by_role("button", name="Juruteknik penyelenggaraan kilang")).to_be_visible()
         expect(page.locator(".listing-language small").first).to_contain_text("原文")
         expect(page.get_by_role("heading", level=1)).to_contain_text("馬來西亞")
         print("Passed original-text fallback and Traditional Chinese device default", flush=True)
@@ -123,14 +123,14 @@ def run():
         "RESUME_ENCRYPTION_KEY": Fernet.generate_key().decode(),
     }):
         app = create_web_app()
-        app.config.update(TRANSLATOR_KEY="fixture", PUBLIC_PREVIEW=True)
+        app.config.update(TRANSLATOR_KEY="fixture", LOCAL_TRANSLATION_ENABLED=False, PUBLIC_PREVIEW=True)
         with app.app_context():
             db.session.add_all([
                 Job(id=1, title="Mechanik motorových vozidel", country="Czechia", region="Praha",
                     description="Praxe alespoň 3 roky.", apply_url="https://example.org/apply"),
                 Job(id=2, title="Servisní technik", country="Czechia", region="Brno"),
-                Job(id=3, title="Juruteknik penyelenggaraan", country="Malaysia", region="Kuala Lumpur"),
-                Job(id=4, title="Vacancy Notice: Driver", country="Malaysia", region="Kuala Lumpur"),
+                Job(id=3, title="Juruteknik penyelenggaraan kilang", country="Malaysia", region="Kuala Lumpur"),
+                Job(id=4, title="Vacancy Notice: Fleet Coordinator", country="Malaysia", region="Kuala Lumpur"),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:

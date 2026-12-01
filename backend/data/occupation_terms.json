@@ -1,0 +1,135 @@
+{
+  "Motor vehicle mechanic": {
+    "cs": "Mechanik motorových vozidel",
+    "de": "Kraftfahrzeugmechaniker",
+    "es": "Mecánico de vehículos de motor",
+    "fr": "Mécanicien automobile",
+    "ms": "Mekanik kenderaan bermotor",
+    "vi": "Thợ sửa chữa ô tô",
+    "ja": "自動車整備士",
+    "zh-Hans": "汽车维修技师",
+    "zh-Hant": "汽車維修技師"
+  },
+  "Maintenance technician": {
+    "cs": "Technik údržby",
+    "de": "Wartungstechniker",
+    "es": "Técnico de mantenimiento",
+    "fr": "Technicien de maintenance",
+    "ms": "Juruteknik penyelenggaraan",
+    "vi": "Kỹ thuật viên bảo trì",
+    "ja": "保守技術員",
+    "zh-Hans": "维修技术员",
+    "zh-Hant": "維修技術員"
+  },
+  "Maintenance engineer": {
+    "cs": "Inženýr údržby",
+    "de": "Instandhaltungsingenieur",
+    "es": "Ingeniero de mantenimiento",
+    "fr": "Ingénieur de maintenance",
+    "ms": "Jurutera penyelenggaraan",
+    "vi": "Kỹ sư bảo trì",
+    "ja": "保全エンジニア",
+    "zh-Hans": "维修工程师",
+    "zh-Hant": "維修工程師"
+  },
+  "Driver": {
+    "cs": "Řidič",
+    "de": "Fahrer",
+    "es": "Conductor",
+    "fr": "Chauffeur",
+    "ms": "Pemandu",
+    "vi": "Tài xế",
+    "ja": "運転手",
+    "zh-Hans": "司机",
+    "zh-Hant": "司機"
+  },
+  "Truck driver": {
+    "cs": "Řidič nákladního vozidla",
+    "de": "Lkw-Fahrer",
+    "es": "Conductor de camión",
+    "fr": "Conducteur de poids lourd",
+    "ms": "Pemandu lori",
+    "vi": "Tài xế xe tải",
+    "ja": "トラック運転手",
+    "zh-Hans": "卡车司机",
+    "zh-Hant": "貨車司機"
+  },
+  "Software engineer": {
+    "cs": "Softwarový inženýr",
+    "de": "Softwareingenieur",
+    "es": "Ingeniero de software",
+    "fr": "Ingénieur logiciel",
+    "ms": "Jurutera perisian",
+    "vi": "Kỹ sư phần mềm",
+    "ja": "ソフトウェアエンジニア",
+    "zh-Hans": "软件工程师",
+    "zh-Hant": "軟體工程師"
+  },
+  "Electrician": {
+    "cs": "Elektrikář",
+    "de": "Elektriker",
+    "es": "Electricista",
+    "fr": "Électricien",
+    "ms": "Juruelektrik",
+    "vi": "Thợ điện",
+    "ja": "電気技術者",
+    "zh-Hans": "电工",
+    "zh-Hant": "電工"
+  },
+  "Welder": {
+    "cs": "Svářeč",
+    "de": "Schweißer",
+    "es": "Soldador",
+    "fr": "Soudeur",
+    "ms": "Jurukimpal",
+    "vi": "Thợ hàn",
+    "ja": "溶接工",
+    "zh-Hans": "焊工",
+    "zh-Hant": "焊工"
+  },
+  "Internal medicine physician": {
+    "cs": "Lékař interního oddělení",
+    "de": "Arzt für Innere Medizin",
+    "es": "Médico de medicina interna",
+    "fr": "Médecin en médecine interne",
+    "ms": "Doktor perubatan dalaman",
+    "vi": "Bác sĩ nội khoa",
+    "ja": "内科医",
+    "zh-Hans": "内科医生",
+    "zh-Hant": "內科醫師",
+    "aliases": {
+      "cs": [
+        "Lékař/ka interního oddělení",
+        "Lékařka interního oddělení"
+      ]
+    }
+  },
+  "General care nurse": {
+    "cs": "Všeobecná sestra",
+    "de": "Pflegefachkraft für allgemeine Pflege",
+    "es": "Profesional de enfermería de cuidados generales",
+    "fr": "Infirmier en soins généraux",
+    "ms": "Jururawat penjagaan am",
+    "vi": "Điều dưỡng đa khoa",
+    "ja": "一般看護師",
+    "zh-Hans": "普通护理护士",
+    "zh-Hant": "一般護理人員"
+  },
+  "Dentist": {
+    "cs": "Zubní lékař",
+    "de": "Zahnarzt",
+    "es": "Dentista",
+    "fr": "Dentiste",
+    "ms": "Doktor gigi",
+    "vi": "Nha sĩ",
+    "ja": "歯科医師",
+    "zh-Hans": "牙医",
+    "zh-Hant": "牙醫師",
+    "aliases": {
+      "cs": [
+        "Zubní lékař / lékařka",
+        "Zubní lékařka"
+      ]
+    }
+  }
+}

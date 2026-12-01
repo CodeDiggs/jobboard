@@ -1,0 +1,98 @@
+import gzip
+import hashlib
+import io
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import MagicMock, patch
+
+from flask import Flask
+
+from utils import listing_translation, offline_translation, translation_models
+from utils.site_language import LANGUAGES
+from utils.translation_text import ListingField, fixed_translation, occupation_terms
+
+
+class OfflineListingTests(unittest.TestCase):
+    def setUp(self):
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=True)
+        context = app.app_context()
+        context.push()
+        self.addCleanup(context.pop)
+
+    def test_glossary_and_publisher_templates_cover_every_reading_language(self):
+        for terms, _ in occupation_terms().values():
+            self.assertEqual(set(terms), set(LANGUAGES))
+        with patch.object(listing_translation, 'run_local_fields') as worker:
+            items = listing_translation.translate_listings([
+                {'title': 'Vacancy Notice: Driver', 'salary_text': 'CZK 40,000 – 55,000 monthly',
+                 'description': 'Search the Czech Labour Office for vacancy 17422140707.'},
+                {'title': 'Jurutera penyelenggaraan', 'country': 'Germany'},
+            ], 'zh-Hans')
+            self.assertEqual(items[0]['translation']['fields'], {'title': '招聘启事：司机',
+                'salary_text': '每月 CZK 40,000 – 55,000', 'description': '请在捷克劳动局网站上搜索职位编号 17422140707。'})
+            self.assertEqual(items[1]['translation']['fields']['title'], '维修工程师')
+            self.assertEqual(items[0]['title'], 'Vacancy Notice: Driver')
+            worker.assert_not_called()
+        self.assertIsNone(fixed_translation(ListingField('title', 'Truck driver with an ADR certificate', ''), 'de'))
+        self.assertIsNone(fixed_translation(ListingField('title', 'Vacancy notice: Conductor', ''), 'zh-Hans'))
+        self.assertEqual(fixed_translation(ListingField('title', 'LÉKAŘ/KA INTERNÍHO ODDĚLENÍ  (ZamK)', 'cs'),
+                                           'zh-Hans'), '内科医生  (ZamK)')
+
+    def test_native_batch_uses_publisher_language_per_field_and_caches_by_text(self):
+        def run(fields, target):
+            self.assertEqual(target, 'zh-Hans')
+            return {field: '译文' for field in fields if field.language == 'cs'}
+        with patch.object(listing_translation, 'run_local_fields', side_effect=run) as native, \
+                patch.object(listing_translation, 'memory_available', return_value=True):
+            first = {'source': 'uradprace', 'title': 'Nová profese', 'country': 'Czechia'}
+            second = {'source': 'other', 'title': 'Nová profese', 'country': 'Czechia'}
+            listing_translation.translate_listings([first, second], 'zh-Hans')
+            self.assertTrue(first['translation']['complete'])
+            self.assertFalse(second['translation']['complete'])
+            self.assertEqual([f.language for f in native.call_args.args[0]], ['cs', ''])
+            listing_translation.translate_listings([first], 'zh-Hans')
+            self.assertEqual(native.call_count, 1)
+            first['title'] = 'Novější profese'
+            listing_translation.translate_listings([first], 'zh-Hans')
+            self.assertEqual(native.call_count, 2)
+
+    def test_pivot_normalizes_headlines_preserves_facts_and_keeps_partial_results(self):
+        observed = []
+        def model(pair, _store):
+            observed.append(pair)
+            engine = MagicMock()
+            answers = {'Řidič kamionu': 'Truck driver', 'Truck driver': '卡车司机',
+                       'Requires B2 and 4 years.': '需要B2和3年经验。'}
+            engine.translate_long.side_effect = answers.__getitem__
+            return engine
+        results = {}
+        with patch.object(offline_translation, 'load_model', side_effect=model):
+            offline_translation.translate([ListingField('title', 'ŘIDIČ KAMIONU', 'cs'),
+                ListingField('description', 'Requires B2 and 4 years.', 'en')], 'zh-Hans', Path('.'), results.__setitem__)
+        self.assertEqual(observed, ['cs-en', 'en-zh'])
+        self.assertEqual(results, {0: '卡车司机'})
+
+    def test_traditional_chinese_and_absent_models(self):
+        with patch.object(offline_translation, 'load_model') as model, \
+                patch.object(offline_translation, 'source_language', side_effect=lambda text, hint: hint):
+            result = {}
+            offline_translation.translate([ListingField('description', '国际运输', 'zh'),
+                ListingField('title', 'An unsupported example', 'und')], 'zh-Hant', Path('.'), result.__setitem__)
+            self.assertEqual(result, {0: '國際運輸'})
+            model.assert_not_called()
+
+    def test_download_verifies_before_atomic_install_and_recovers(self):
+        with TemporaryDirectory() as directory:
+            store = Path(directory)
+            digest = hashlib.sha256(b'correct').hexdigest()
+            with patch.object(translation_models, 'urlopen', return_value=io.BytesIO(gzip.compress(b'bad'))):
+                with self.assertRaises(ValueError):
+                    translation_models.model_file(store, 'example', 'weights', digest)
+            self.assertEqual(list(store.iterdir()), [])
+            with patch.object(translation_models, 'urlopen', return_value=io.BytesIO(gzip.compress(b'correct'))) as read:
+                path = translation_models.model_file(store, 'example', 'weights', digest)
+                self.assertEqual(path.read_bytes(), b'correct')
+                self.assertEqual(translation_models.model_file(store, 'example', 'weights', digest), path)
+                read.assert_called_once()

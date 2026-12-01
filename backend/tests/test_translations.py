@@ -16,8 +16,8 @@ from utils.solid_jobs import WORKPLACE_REVIEW
 from utils.site_language import LANGUAGES, messages
 
 CHINESE = {
-    "Mechanik motorových vozidel": "汽车维修技师",
-    "Juruteknik penyelenggaraan": "维修技术员",
+    "Mechanik motorových vozidel a autobusů": "汽车和客车维修技师",
+    "Juruteknik penyelenggaraan kilang": "工厂维修技术员",
     "Signed contract required": "须签订合同",
     "Technicien de maintenance": "维修技术员",
     "Inżynier": "工程师",
@@ -52,9 +52,9 @@ class ReadingLanguageTests(unittest.TestCase):
         self.client = self.app.test_client()
         with self.app.app_context():
             db.session.add_all([
-                Job(id=1, title="Mechanik motorových vozidel", country="Czechia", region="Praha",
+                Job(id=1, title="Mechanik motorových vozidel a autobusů", country="Czechia", region="Praha",
                     description="German B2 required; CZK 40,000 monthly.", apply_url="https://example.org/jobs/1"),
-                Job(id=2, title="Juruteknik penyelenggaraan", country="Malaysia", region="Kuala Lumpur"),
+                Job(id=2, title="Juruteknik penyelenggaraan kilang", country="Malaysia", region="Kuala Lumpur"),
                 Job(id=3, title="Signed contract required", country="Malaysia", region="Kuala Lumpur"),
             ])
             db.session.commit()
@@ -65,12 +65,12 @@ class ReadingLanguageTests(unittest.TestCase):
     def test_two_markets_mixed_languages_originals_cache_and_detail(self):
         with patch.object(translation.requests, "post", side_effect=translator_response) as post:
             czech, = self.page("CZ")
-            self.assertEqual(czech["title"], "Mechanik motorových vozidel")
-            self.assertEqual(czech["translation"]["fields"], {"title": "汽车维修技师"})
+            self.assertEqual(czech["title"], "Mechanik motorových vozidel a autobusů")
+            self.assertEqual(czech["translation"]["fields"], {"title": "汽车和客车维修技师"})
             self.assertEqual(czech["country_code"], "CZ")
             self.assertNotIn("description", czech)
             self.assertEqual({r["translation"]["fields"]["title"] for r in self.page("MY")},
-                             {"维修技术员", "须签订合同"})
+                             {"工厂维修技术员", "须签订合同"})
             self.assertEqual(post.call_count, 2)
             self.page("CZ")
             self.assertEqual(post.call_count, 2)
@@ -102,7 +102,7 @@ class ReadingLanguageTests(unittest.TestCase):
             item = self.client.get("/api/jobs/1?lang=zh-Hans").json
         result = item["translation"]
         self.assertFalse(result["complete"])
-        self.assertEqual(result["fields"], {"title": "汽车维修技师"})
+        self.assertEqual(result["fields"], {"title": "汽车和客车维修技师"})
         self.assertEqual(result["missing"], ["description"])
         self.assertIn("40,000", item["description"])
 

@@ -10,6 +10,9 @@ class Config:
     ).split(",") if origin.strip()]
     SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_urlsafe(48)
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY") or SECRET_KEY
+    TRANSLATION_MODEL_DIR = os.environ.get("JOBBOARD_TRANSLATION_MODEL_DIR")
+    if "JOBBOARD_LOCAL_TRANSLATIONS" in os.environ:
+        LOCAL_TRANSLATION_ENABLED = os.environ["JOBBOARD_LOCAL_TRANSLATIONS"].lower() in {"1", "true", "yes"}
     TRANSLATOR_KEY = os.environ.get("AZURE_TRANSLATOR_KEY")
     TRANSLATOR_REGION = os.environ.get("AZURE_TRANSLATOR_REGION")
     STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY")
