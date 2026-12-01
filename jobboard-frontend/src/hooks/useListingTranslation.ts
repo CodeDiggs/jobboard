@@ -18,6 +18,8 @@ export function useListingTranslation(listing: Listing | null, language: string)
       const missing: ListingText[] = [];
       for (const key of base.missing ?? []) {
         if (!active) return;
+        // A partial field already contains a reviewed employer condition alongside original prose.
+        if (base.fields[key] !== undefined) { missing.push(key); continue; }
         const text = source[key];
         if (!text) continue;
         const value = await deviceText(text, language);

@@ -8,9 +8,14 @@ export default function ListingLanguage({ translation, original, onToggle }: {
   if (!translation || translation.language !== language) return null;
   const changed = Object.keys(translation.fields).length > 0;
   if (!changed && translation.complete) return null;
+  let label = t("Translation unavailable · original text");
+  if (changed) {
+    if (original) label = t("Original text");
+    else if (!translation.complete) label = t("Partially translated");
+    else label = translation.reviewed ? t("Reviewed wording") : t("Machine translation");
+  }
   return <div className="listing-language">
-    <small>{original && changed ? t("Original text") : !translation.complete && changed
-      ? t("Partially translated") : changed ? t("Machine translation") : t("Translation unavailable · original text")}</small>
+    <small>{label}</small>
     {changed && <button type="button" className="detail-link" aria-pressed={original} onClick={onToggle}>
       {original ? t("Show translation") : t("Show original")}
     </button>}

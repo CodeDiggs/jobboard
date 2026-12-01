@@ -1,7 +1,6 @@
 """On-demand translations of the display fields of already-visible listings."""
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -18,8 +17,9 @@ from bs4 import BeautifulSoup
 from flask import current_app
 
 from utils.countries import country_code
-from utils.site_language import LANGUAGES
-from utils.translation_text import FACT, fixed_translation, listing_field
+from utils.published_fields import reviewed_description_parts
+from utils.site_language import LANGUAGES, match_language
+from utils.translation_text import FACT, fixed_translation, listing_field, plausible_output
 
 TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
 FIELDS = ("title", "description", "salary_text", "visa_type")
@@ -95,7 +95,11 @@ def fetch_batch(batch, target):
             for br in html.find_all("br"):
                 br.replace_with("\n")
             value = html.get_text().strip()
-            if value and Counter(re.findall(r"\d+", value)) == Counter(re.findall(r"\d+", source)):
+            detected = detection.get("language") if isinstance(detection, dict) else None
+            if (isinstance(detected, str) and match_language(detected) != target
+                    and value.casefold() == source.strip().casefold()):
+                continue
+            if value and plausible_output(source, value, target):
                 result[source] = value
                 break
     return result
@@ -252,16 +256,41 @@ def translate_listings(listings, target, *, summary=False):
     originals = [{key: listing_field(row, key) for key in display_fields
                   if isinstance(row.get(key), str) and row[key].strip()} for row in listings]
     all_fields = dict.fromkeys(field for row in originals for field in row.values())
-    translated = {field: value for field in all_fields if (value := fixed_translation(field, target)) is not None}
-    pending = [field for field in all_fields if field not in translated]
+    parts, work = {}, {}
+    for field in all_fields:
+        pieces = reviewed_description_parts(field.text, field.source) if field.kind == "description" else None
+        if pieces:
+            parts[field] = pieces
+            work.update(dict.fromkeys(field._replace(text=piece.strip()) for piece in pieces if piece.strip()))
+        else:
+            work[field] = None
+    translated = {field: value for field in work if (value := fixed_translation(field, target)) is not None}
+    reviewed = set(translated)
+    pending = [field for field in work if field not in translated]
     cloud = translations_for(dict.fromkeys(field.text for field in pending), target)
     translated.update({field: cloud[field.text] for field in pending if field.text in cloud})
     translated.update(local_translations([field for field in pending if field not in translated], target))
+    partial = {}
+    for field, pieces in parts.items():
+        output, complete = [], True
+        for piece in pieces:
+            text = piece.strip()
+            value = translated.get(field._replace(text=text))
+            if text and value is None:
+                complete = False
+            output.append(piece.replace(text, value, 1) if text and value is not None else piece)
+        if complete:
+            translated[field] = "".join(output)
+        else:
+            partial[field] = "".join(output)
     for row, source in zip(listings, originals):
         fields = {key: translated[field] for key, field in source.items()
                   if field in translated and translated[field] != field.text}
         missing = [key for key, field in source.items() if field not in translated]
-        row["translation"] = {"language": target, "fields": fields, "complete": not missing, "missing": missing}
+        fields.update({key: partial[source[key]] for key in missing
+                       if source[key] in partial and partial[source[key]] != source[key].text})
+        row["translation"] = {"language": target, "fields": fields, "complete": not missing, "missing": missing,
+                              "reviewed": bool(source) and all(field in reviewed for field in source.values())}
         for place in [row, *row.get("locations", [])]:
             if place.get("country"):
                 place["country_code"] = country_code(place["country"])

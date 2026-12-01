@@ -14,7 +14,7 @@ from werkzeug.serving import make_server
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 from extensions import db
-from models import Job
+from models import Job, JobOrigin
 from render_app import create_web_app
 from utils import listing_translation
 
@@ -26,6 +26,7 @@ TERMS = {
     "Vacancy Notice: Fleet Coordinator": "招聘启事：车队协调员",
     "Praxe alespoň 3 roky.": "至少需要3年工作经验。",
 }
+SWEDISH_DESCRIPTION = "Intro. Unfortunately, we cannot assist with relocation or visa sponsorship.\n\nOther conditions."
 
 
 def provider(batch, target):
@@ -77,6 +78,38 @@ def exercise(browser, origin, width):
         context.close()
 
 
+def exercise_all_reading_languages(browser, origin):
+    expected = {
+        "en": ("Vacancy Notice: Driver", "TWD 196 hourly"),
+        "cs": ("Volné místo: Řidič", "TWD 196 za hodinu"),
+        "de": ("Stellenausschreibung: Fahrer", "TWD 196 pro Stunde"),
+        "es": ("Oferta de empleo: Conductor", "TWD 196 por hora"),
+        "fr": ("Offre d’emploi : Chauffeur", "TWD 196 par heure"),
+        "ms": ("Jawatan kosong: Pemandu", "TWD 196 sejam"),
+        "vi": ("Thông báo tuyển dụng: Tài xế", "TWD 196 mỗi giờ"),
+        "ja": ("募集職種：運転手", "時給 TWD 196"),
+        "zh-Hans": ("招聘启事：司机", "每小时 TWD 196"),
+        "zh-Hant": ("徵才公告：司機", "每小時 TWD 196"),
+    }
+    context = browser.new_context(locale="en-US")
+    try:
+        page = context.new_page()
+        page.goto(origin + "/?country=TW")
+        picker = page.locator("select.language-choice")
+        assert set(picker.locator("option").evaluate_all("options => options.map(option => option.value)")) == set(expected)
+        for lang, (title, salary) in expected.items():
+            picker.select_option(lang)
+            expect(page.locator("html")).to_have_attribute("lang", lang)
+            card = page.locator("article.job-card")
+            expect(card.get_by_role("button", name=title)).to_be_visible()
+            expect(card.locator(".pay")).to_have_text(salary)
+            if lang == "zh-Hans":
+                expect(card.get_by_text("已核对的译文")).to_be_visible()
+        print("Passed card title and hourly pay in all ten reading languages", flush=True)
+    finally:
+        context.close()
+
+
 def exercise_device_fallback(browser, origin):
     context = browser.new_context(locale="zh-CN")
     try:
@@ -92,7 +125,8 @@ def exercise_device_fallback(browser, origin):
             create: async () => ({ translate: async text => terms[text] ?? text, destroy() {} })
           }});
         """
-        page.add_init_script("(() => { const terms = " + json.dumps(TERMS) + ";" + models + " })();")
+        device_terms = {**TERMS, SWEDISH_DESCRIPTION: "我们无法提供签证担保。"}
+        page.add_init_script("(() => { const terms = " + json.dumps(device_terms) + ";" + models + " })();")
         page.goto(origin + "/?country=MY")
         expect(page.get_by_role("button", name="工厂维修技术员")).to_be_visible()
         expect(page.get_by_role("button", name="招聘启事：车队协调员")).to_be_visible()
@@ -100,6 +134,14 @@ def exercise_device_fallback(browser, origin):
         card.get_by_role("button", name="查看原文").click()
         expect(page.get_by_role("button", name="Juruteknik penyelenggaraan kilang")).to_be_visible()
         print("Passed installed-model fallback with simulated browser APIs", flush=True)
+        page.goto(origin + "/?country=SE")
+        page.locator("article.job-card").get_by_role("button", name="查看详情").click()
+        dialog = page.get_by_role("dialog")
+        expect(dialog.get_by_text("部分内容已翻译")).to_be_visible()
+        expect(dialog.locator(".description")).to_contain_text("我们无法提供搬迁协助或签证担保")
+        dialog.get_by_role("button", name="查看原文").click()
+        expect(dialog.locator(".description")).to_have_text(SWEDISH_DESCRIPTION)
+        print("Passed partial sponsorship translation and original with an installed browser model", flush=True)
     finally:
         context.close()
     context = browser.new_context(locale="zh-TW")
@@ -131,6 +173,10 @@ def run():
                 Job(id=2, title="Servisní technik", country="Czechia", region="Brno"),
                 Job(id=3, title="Juruteknik penyelenggaraan kilang", country="Malaysia", region="Kuala Lumpur"),
                 Job(id=4, title="Vacancy Notice: Fleet Coordinator", country="Malaysia", region="Kuala Lumpur"),
+                Job(id=5, title="Vacancy Notice: Driver", country="Taiwan", region="Taipei",
+                    origin=JobOrigin(source="taiwanjobs", external_id="5", salary_text="TWD 196 時薪", active=True)),
+                Job(id=6, title="Kock", country="Sweden", region="Stockholm", description=SWEDISH_DESCRIPTION,
+                    origin=JobOrigin(source="platsbanken", external_id="6", active=True)),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -144,6 +190,7 @@ def run():
                     for width in (1366, 360):
                         exercise(browser, origin, width)
                         print(f"Passed reading-language journey at {width}px", flush=True)
+                    exercise_all_reading_languages(browser, origin)
                     app.config["TRANSLATOR_KEY"] = ""
                     exercise_device_fallback(browser, origin)
                 finally:

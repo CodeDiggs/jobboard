@@ -9,7 +9,7 @@ from pathlib import Path
 
 from utils.site_language import ui_text
 from utils.translation_models import load_model, manifest
-from utils.translation_text import ListingField, NOTICE, facts_preserved, title_parts
+from utils.translation_text import ListingField, NOTICE, facts_preserved, plausible_output, title_parts
 
 MODEL_LANG = {'zh-Hans': 'zh', 'zh-Hant': 'zh_hant'}
 GENDER_NEUTRAL_TITLES = {'en', 'ja', 'ms', 'vi', 'zh', 'zh_hant'}
@@ -19,7 +19,7 @@ REPEATED_ROLE = re.compile(
 )
 MAX_FIELD = 12000
 # Keep qualification and technology abbreviations intact in all-caps publisher headlines.
-ACRONYMS = {'ACCA', 'CCNA', 'CCNP', 'CIMA', 'CNC', 'CPA', 'CSCS', 'GCSE', 'HACCP', 'HVAC', 'IEC', 'ISO', 'ISTQB', 'ITIL', 'NEBOSH', 'TEFL', 'TESOL'}
+ACRONYMS = {'ABAP', 'ACCA', 'CCNA', 'CCNP', 'CIMA', 'CNC', 'CPA', 'CSCS', 'GCSE', 'HACCP', 'HVAC', 'IEC', 'ISO', 'ISTQB', 'ITIL', 'NEBOSH', 'TEFL', 'TESOL'}
 
 
 @lru_cache(maxsize=2)
@@ -61,6 +61,8 @@ def leg(pair, fields, store):
         print(f'Listing translation model {pair} unavailable ({type(error).__name__})', file=sys.stderr)
         return {}
     translated = {}
+    destination = pair.split("-", 1)[1]
+    target = {"zh": "zh-Hans", "zh_hant": "zh-Hant"}.get(destination, destination)
     for index, source in fields.items():
         try:
             paragraphs = []
@@ -71,7 +73,7 @@ def leg(pair, fields, store):
                 paragraphs.append(engine.translate_long(line) if line.strip() else line)
             else:
                 value = '\n'.join(paragraphs).strip()
-                if value and '<0x' not in value and facts_preserved(source, value):
+                if value and '<0x' not in value and plausible_output(source, value, target):
                     translated[index] = value
         except (ValueError, RuntimeError):
             continue
@@ -125,7 +127,7 @@ def translate(fields, target, store, emit):
         if index in notices:
             value = ui_text(target, 'Vacancy notice: {role}', role=value)
         value += suffixes[index]
-        if facts_preserved(fields[index].text, value):
+        if value.casefold() != fields[index].text.strip().casefold() and facts_preserved(fields[index].text, value):
             emit(index, value)
 
 

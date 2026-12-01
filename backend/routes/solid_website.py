@@ -5,7 +5,7 @@ from flask import Blueprint, abort, current_app, request
 from extensions import db
 from models import SolidOffer
 from utils.listing_translation import translate_listings
-from utils.site_language import LANGUAGES, save_reading_language, site_language, ui_text
+from utils.site_language import LANGUAGES, listing_count, save_reading_language, site_language, ui_text
 from utils.solid_jobs import country_count, visible_offers
 
 solid_website = Blueprint("solid_website", __name__)
@@ -38,7 +38,8 @@ def listings():
     translate_listings(cards, language)
     template = current_app.jinja_env.get_template("solid_jobs.html")
     return template.render(offers=cards, total=total, pending=pending, pages=pages, page=page, region=region,
-                           language=language, languages=LANGUAGES, t=lambda key, **v: ui_text(language, key, **v)), {
+                           language=language, languages=LANGUAGES, listing_count=lambda n: listing_count(language, n),
+                           t=lambda key, **v: ui_text(language, key, **v)), {
         "Cache-Control": "no-store", "Vary": "Cookie, Accept-Language", "X-Content-Type-Options": "nosniff",
     }
 

@@ -17,18 +17,18 @@
 </div></header>
 <main data-total="{{ total }}" data-page="{{ page }}" data-pages="{{ pages }}" data-pending="{{ pending }}">
   <h1>{{ t("Jobs in {place}", place=region or t("Poland")) }} · SOLID.Jobs</h1>
-  <p>{{ t("{count} listing" if total == 1 else "{count} listings (few)" if language == "cs" and total in (2, 3, 4) else "{count} listings", count=total) }}</p>
+  <p>{{ listing_count(total) }}</p>
   <p><a href="https://github.com/CodeDiggs/jobboard/blob/main/docs/source-coverage.md#polish-workplace-verification">{{ t("Workplaces verified using Statistics Poland’s locality register.") }}</a></p>
   {% if pending %}
   <p class="verification-status">{{ t("Checking workplace locations for {count} more offer." if pending == 1 else "Checking workplace locations for {count} more offers.", count=pending) }}</p>
   {% endif %}
   {% for job in offers %}
   {% set title = job.translation.fields.get('title') %}
-  <article data-complete="{{ 'true' if job.translation.complete else 'false' }}"{% if title %} data-original-title="{{ job.title }}" data-translated-title="{{ title }}"{% endif %}>
+  <article data-complete="{{ 'true' if job.translation.complete else 'false' }}"{% if job.translation.reviewed %} data-reviewed="true"{% endif %}{% if title %} data-original-title="{{ job.title }}" data-translated-title="{{ title }}"{% endif %}>
     <p class="company">{{ job.company }}</p>
     <h2><a href="{{ job.link }}" rel="external noopener noreferrer">{{ title or job.title }}</a></h2>
     <p class="location">{{ job.location }}</p>
-    {% if title %}<small>{{ t("Machine translation") }}</small><details><summary>{{ t("Show original") }}</summary>{{ job.title }}</details>
+    {% if title %}<small>{{ t("Reviewed wording") if job.translation.reviewed else t("Machine translation") }}</small><details><summary>{{ t("Show original") }}</summary>{{ job.title }}</details>
     {% elif not job.translation.complete %}<small>{{ t("Translation unavailable · original text") }}</small>{% endif %}
   </article>
   {% endfor %}

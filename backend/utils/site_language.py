@@ -2,6 +2,9 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from babel import Locale
+from babel.numbers import format_decimal
+
 CATALOGS = Path(__file__).resolve().parents[2] / "jobboard-frontend" / "src" / "i18n"
 LANGUAGES = json.loads((CATALOGS / "languages.json").read_text(encoding="utf-8"))
 COOKIE = "ijoboard.language"
@@ -49,5 +52,20 @@ def messages(language):
     return json.loads((CATALOGS / "messages" / (language + ".json")).read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=len(LANGUAGES))
+def formatting_locale(language):
+    return Locale.parse(language, sep="-")
+
+
+def listing_count(language, count):
+    form = formatting_locale(language).plural_form(count)
+    key = {"one": "{count} listing", "few": "{count} listings (few)"}.get(form, "{count} listings")
+    return ui_text(language, key, count=count)
+
+
 def ui_text(language, message, **values):
-    return messages(language).get(message, message).format(**values)
+    template = messages(language).get(message, message)
+    for key in ("count", "page", "pages", "visible", "total"):
+        if isinstance(values.get(key), int):
+            values[key] = format_decimal(values[key], locale=formatting_locale(language))
+    return template.format(**values)

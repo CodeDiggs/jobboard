@@ -1,0 +1,88 @@
+"""Audit every native/Le Forem export record locally; write IDs and coverage, never job text."""
+import argparse
+import csv
+import gzip
+import hashlib
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+import ijson
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from utils.listing_translation import FIELDS
+from utils.site_language import LANGUAGES
+from utils.translation_text import facts_preserved, fixed_translation, listing_field
+
+
+def open_export(path):
+    return gzip.open(path, "rb") if path.suffix == ".gz" else path.open("rb")
+
+
+def records(native, belgian):
+    with open_export(native) as stream:
+        yield from ijson.items(stream, "item")
+    with open_export(belgian) as stream:
+        yield from (json.loads(line) for line in stream if line.strip())
+
+
+def audit(rows, writer):
+    languages = list(LANGUAGES)
+    writer.writerow(["source", "listing_id", "content_sha256", "present_fields", *languages])
+    seen = set()
+    present = Counter()
+    covered = Counter()
+    pairs = Counter()
+    errors = Counter()
+    for row in rows:
+        source, identifier = row.get("source") or "local", str(row["id"])
+        identity = source, identifier
+        if identity in seen:
+            raise ValueError(f"Duplicate listing in snapshot: {identity}")
+        seen.add(identity)
+        fields = [listing_field(row, key) for key in FIELDS if isinstance(row.get(key), str) and row[key].strip()]
+        present.update(f.kind for f in fields)
+        original_text = {field.kind: field.text for field in fields}
+        fingerprint = hashlib.sha256(json.dumps(original_text, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+        statuses = []
+        for language in languages:
+            pending, failed = [], []
+            for field in fields:
+                value = fixed_translation(field, language)
+                if value is None:
+                    pending.append(field.kind)
+                elif value != field.text and not facts_preserved(field.text, value):
+                    failed.append(field.kind)
+                    errors[field.kind] += 1
+                else:
+                    covered[field.kind] += 1
+            if failed:
+                status = "FACT CHECK FAILED " + " ".join(failed)
+            else:
+                status = " ".join(pending) if pending else "reviewed"
+            statuses.append(status)
+            pairs[language, status] += 1
+        writer.writerow([source, identifier, fingerprint, " ".join(f.kind for f in fields), *statuses])
+    return {
+        "listings": len(seen), "languages": languages, "populated_fields": dict(present),
+        "reviewed_field_translations": dict(covered), "failed_fact_checks": dict(errors),
+        "fully_reviewed_listings_by_language": {lang: pairs[lang, "reviewed"] for lang in languages},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("native", type=Path, help="Canonical JSON array from /api/jobs, optionally gzip-compressed")
+    parser.add_argument("belgian", type=Path, help="NDJSON from /api/collections/leforem/download, optionally gzip-compressed")
+    parser.add_argument("csv", type=Path, help="Output .csv or .csv.gz; cells list fields still needing linguistic review")
+    args = parser.parse_args()
+    opener = gzip.open if args.csv.suffix == ".gz" else open
+    with opener(args.csv, "wt", encoding="utf-8", newline="") as output:
+        result = audit(records(args.native, args.belgian), csv.writer(output))
+    print(json.dumps(result, indent=2))
+    return int(bool(result["failed_fact_checks"]))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,776 @@
+{
+  "platsbanken": {
+    "Vi söker en engagerad butiksmedarbetare Royal sweets.": {
+      "language": "sv",
+      "translations": {
+        "en": "Royal sweets is looking for a committed shop assistant",
+        "cs": "Royal sweets hledá motivovaného pracovníka prodejny",
+        "de": "Royal sweets sucht eine engagierte Verkaufskraft",
+        "es": "Royal sweets busca una persona comprometida para trabajar en tienda",
+        "fr": "Royal sweets recherche une personne motivée pour travailler en magasin",
+        "ms": "Royal sweets mencari kakitangan kedai yang berdedikasi",
+        "vi": "Royal sweets đang tuyển nhân viên cửa hàng tận tâm",
+        "ja": "Royal sweetsでは意欲のある店舗スタッフを募集しています",
+        "zh-Hans": "Royal sweets 招聘敬业的门店员工",
+        "zh-Hant": "Royal sweets 徵求認真投入的門市人員"
+      }
+    },
+    "Testingenjör Elkraft & Stationsautomation - Test Engineer - Electrical": {
+      "language": "sv",
+      "translations": {
+        "en": "Test engineer – electric power and substation automation (electrical)",
+        "cs": "Zkušební inženýr pro elektroenergetiku a automatizaci rozvoden",
+        "de": "Prüfingenieur für elektrische Energietechnik und Umspannwerksautomatisierung",
+        "es": "Ingeniero de pruebas de sistemas eléctricos de potencia y automatización de subestaciones",
+        "fr": "Ingénieur d’essais en énergie électrique et en automatisation de postes électriques",
+        "ms": "Jurutera ujian kuasa elektrik dan automasi pencawang",
+        "vi": "Kỹ sư kiểm thử hệ thống điện và tự động hóa trạm biến áp",
+        "ja": "電力・変電所自動化の試験エンジニア",
+        "zh-Hans": "电力及变电站自动化测试工程师",
+        "zh-Hant": "電力及變電站自動化測試工程師"
+      }
+    }
+  },
+  "edmonton": {
+    "IT Analyst - Cyber Risk & Security GRC Analyst": {
+      "language": "en",
+      "translations": {
+        "cs": "IT analytik – analytik kybernetických rizik a bezpečnostního GRC",
+        "de": "IT-Analyst für Cyberrisiken und Sicherheits-GRC",
+        "es": "Analista de TI especializado en riesgos cibernéticos y GRC de seguridad",
+        "fr": "Analyste informatique en cyberrisques et GRC de la sécurité",
+        "ms": "Penganalisis IT bagi risiko siber dan GRC keselamatan",
+        "vi": "Chuyên viên phân tích CNTT về rủi ro mạng và GRC trong an ninh thông tin",
+        "ja": "ITアナリスト（サイバーリスクおよびセキュリティGRC）",
+        "zh-Hans": "IT 分析师（网络风险与安全 GRC）",
+        "zh-Hant": "IT 分析師（資安風險與安全 GRC）"
+      }
+    },
+    "Garage Foreperson": {
+      "language": "en",
+      "translations": {
+        "cs": "Vedoucí autodílny",
+        "de": "Werkstattleitung im Kfz-Bereich",
+        "es": "Encargado de taller de vehículos",
+        "fr": "Chef d’atelier automobile",
+        "ms": "Penyelia bengkel kenderaan",
+        "vi": "Quản đốc xưởng sửa chữa xe",
+        "ja": "自動車整備工場の現場責任者",
+        "zh-Hans": "汽车维修车间主管",
+        "zh-Hant": "車輛維修廠領班"
+      }
+    }
+  },
+  "karrierenrw": {
+    "DevOps Engineer für Lernsysteme / Moodle": {
+      "language": "de",
+      "translations": {
+        "en": "DevOps engineer for learning systems / Moodle",
+        "cs": "DevOps inženýr pro výukové systémy / Moodle",
+        "es": "Ingeniero DevOps para sistemas de aprendizaje / Moodle",
+        "fr": "Ingénieur DevOps pour systèmes d’apprentissage / Moodle",
+        "ms": "Jurutera DevOps untuk sistem pembelajaran / Moodle",
+        "vi": "Kỹ sư DevOps cho hệ thống học tập / Moodle",
+        "ja": "学習システム／MoodleのDevOpsエンジニア",
+        "zh-Hans": "学习系统／Moodle DevOps 工程师",
+        "zh-Hant": "學習系統／Moodle DevOps 工程師"
+      }
+    },
+    "Mitarbeiterin / Mitarbeiter (m/w/d) für die Kanalunterhaltung": {
+      "language": "de",
+      "translations": {
+        "en": "Sewer maintenance worker (m/w/d)",
+        "cs": "Pracovník údržby kanalizace (m/w/d)",
+        "es": "Personal de mantenimiento del alcantarillado (m/w/d)",
+        "fr": "Agent d’entretien du réseau d’assainissement (m/w/d)",
+        "ms": "Pekerja penyelenggaraan pembetungan (m/w/d)",
+        "vi": "Nhân viên bảo trì hệ thống cống thoát nước thải (m/w/d)",
+        "ja": "下水道の維持管理作業員（m/w/d）",
+        "zh-Hans": "下水道维护人员（m/w/d）",
+        "zh-Hant": "污水下水道維護人員（m/w/d）"
+      }
+    }
+  },
+  "werkennl": {
+    "Senior Medewerker Techniek - Artificial Intelligence (AI)": {
+      "language": "nl",
+      "translations": {
+        "en": "Senior technical staff member – artificial intelligence (AI)",
+        "cs": "Seniorní technický pracovník – umělá inteligence (AI)",
+        "de": "Erfahrene technische Fachkraft – künstliche Intelligenz (AI)",
+        "es": "Especialista técnico sénior en inteligencia artificial (AI)",
+        "fr": "Spécialiste technique senior en intelligence artificielle (AI)",
+        "ms": "Pegawai teknikal kanan – kecerdasan buatan (AI)",
+        "vi": "Chuyên viên kỹ thuật cao cấp – trí tuệ nhân tạo (AI)",
+        "ja": "上級技術職員（人工知能・AI）",
+        "zh-Hans": "高级技术人员（人工智能 AI）",
+        "zh-Hant": "資深技術人員（人工智慧 AI）"
+      }
+    },
+    "Functioneel Beheerder IT Service management-tooling (ITSM)": {
+      "language": "nl",
+      "translations": {
+        "en": "Functional administrator for IT service management tools (ITSM)",
+        "cs": "Funkční správce nástrojů pro řízení IT služeb (ITSM)",
+        "de": "Fachadministrator für IT-Service-Management-Werkzeuge (ITSM)",
+        "es": "Administrador funcional de herramientas de gestión de servicios de TI (ITSM)",
+        "fr": "Administrateur fonctionnel des outils de gestion des services informatiques (ITSM)",
+        "ms": "Pentadbir fungsi alat pengurusan perkhidmatan IT (ITSM)",
+        "vi": "Chuyên viên quản trị chức năng các công cụ quản lý dịch vụ CNTT (ITSM)",
+        "ja": "ITサービス管理ツールの業務運用管理担当（ITSM）",
+        "zh-Hans": "IT 服务管理工具功能管理员（ITSM）",
+        "zh-Hant": "IT 服務管理工具功能管理人員（ITSM）"
+      }
+    }
+  },
+  "dfatke": {
+    "Senior Visa Processing Officer (SVPO) – LE4": {
+      "language": "en",
+      "translations": {
+        "cs": "Seniorní pracovník pro zpracování víz (SVPO) – LE4",
+        "de": "Leitender Sachbearbeiter für Visabearbeitung (SVPO) – LE4",
+        "es": "Oficial sénior de tramitación de visados (SVPO) – LE4",
+        "fr": "Agent principal chargé du traitement des visas (SVPO) – LE4",
+        "ms": "Pegawai kanan pemprosesan visa (SVPO) – LE4",
+        "vi": "Chuyên viên cao cấp xử lý thị thực (SVPO) – LE4",
+        "ja": "上級査証審査担当官（SVPO）– LE4",
+        "zh-Hans": "高级签证办理专员（SVPO）– LE4",
+        "zh-Hant": "資深簽證承辦專員（SVPO）– LE4"
+      }
+    }
+  },
+  "carieremd": {
+    "Consultant principal/consultantă principală, Secția planificare bugetară și achiziții, Direcția financiar administrativă": {
+      "language": "ro",
+      "translations": {
+        "en": "Principal consultant, Budget Planning and Procurement Section, Finance and Administration Directorate",
+        "cs": "Hlavní konzultant oddělení rozpočtového plánování a nákupu, finanční a správní ředitelství",
+        "de": "Hauptreferent im Referat Haushaltsplanung und Beschaffung der Finanz- und Verwaltungsdirektion",
+        "es": "Consultor principal de la Sección de Planificación Presupuestaria y Adquisiciones, Dirección Financiera y Administrativa",
+        "fr": "Conseiller principal de la section planification budgétaire et achats, direction financière et administrative",
+        "ms": "Perunding utama, Seksyen Perancangan Belanjawan dan Perolehan, Direktorat Kewangan dan Pentadbiran",
+        "vi": "Chuyên viên tư vấn chính, bộ phận kế hoạch ngân sách và mua sắm, ban tài chính và hành chính",
+        "ja": "財務・総務局予算計画・調達課の主席コンサルタント",
+        "zh-Hans": "财务行政司预算规划与采购科首席顾问",
+        "zh-Hant": "財務行政部門預算規劃及採購組首席顧問"
+      }
+    },
+    "Specialist superior/specialistă superioară": {
+      "language": "ro",
+      "translations": {
+        "en": "Senior specialist",
+        "cs": "Seniorní specialista",
+        "de": "Seniorfachkraft",
+        "es": "Especialista sénior",
+        "fr": "Spécialiste senior",
+        "ms": "Pakar kanan",
+        "vi": "Chuyên viên cao cấp",
+        "ja": "上級専門職",
+        "zh-Hans": "高级专员",
+        "zh-Hant": "資深專員"
+      }
+    }
+  },
+  "eeasnz": {
+    "Secretary - Local Agent Group 3": {
+      "language": "en",
+      "translations": {
+        "cs": "Sekretář/sekretářka – místní zaměstnanec, skupina 3",
+        "de": "Sekretariatskraft – Ortskraft, Gruppe 3",
+        "es": "Personal de secretaría – agente local del grupo 3",
+        "fr": "Secrétaire – agent local de groupe 3",
+        "ms": "Setiausaha – kakitangan tempatan kumpulan 3",
+        "vi": "Thư ký – nhân viên hợp đồng địa phương nhóm 3",
+        "ja": "秘書（現地採用職員・グループ3）",
+        "zh-Hans": "秘书（当地雇员第3组）",
+        "zh-Hant": "秘書（當地聘用人員第3組）"
+      }
+    }
+  },
+  "eeaslk": {
+    "Funded traineeship for young graduates at the EU Delegation to Sri Lanka and the Maldives": {
+      "language": "en",
+      "translations": {
+        "cs": "Financovaná stáž pro čerstvé absolventy na delegaci EU pro Srí Lanku a Maledivy",
+        "de": "Gefördertes Praktikum für junge Hochschulabsolventen bei der EU-Delegation für Sri Lanka und die Malediven",
+        "es": "Prácticas financiadas para jóvenes graduados en la Delegación de la UE para Sri Lanka y Maldivas",
+        "fr": "Stage financé pour jeunes diplômés à la délégation de l’UE pour le Sri Lanka et les Maldives",
+        "ms": "Latihan berbiaya untuk graduan muda di Delegasi EU bagi Sri Lanka dan Maldives",
+        "vi": "Chương trình thực tập có tài trợ cho người mới tốt nghiệp tại Phái đoàn EU phụ trách Sri Lanka và Maldives",
+        "ja": "スリランカ・モルディブ担当EU代表部での若手卒業者向け助成付き研修",
+        "zh-Hans": "欧盟驻斯里兰卡和马尔代夫代表团面向年轻毕业生的资助实习岗位",
+        "zh-Hant": "歐盟駐斯里蘭卡及馬爾地夫代表團提供年輕畢業生的資助實習職缺"
+      }
+    }
+  },
+  "qldeducation": {
+    "Schools Officer (Grounds and Facilities) - Miles State School": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník údržby školního areálu a zařízení – Miles State School",
+        "de": "Mitarbeiter für Schulgelände und Gebäudeeinrichtungen – Miles State School",
+        "es": "Encargado de terrenos e instalaciones escolares – Miles State School",
+        "fr": "Agent chargé des espaces extérieurs et des installations scolaires – Miles State School",
+        "ms": "Pegawai sekolah bagi kawasan dan kemudahan – Miles State School",
+        "vi": "Nhân viên phụ trách khuôn viên và cơ sở vật chất trường học – Miles State School",
+        "ja": "学校の敷地・施設担当職員 – Miles State School",
+        "zh-Hans": "校园场地及设施管理员 – Miles State School",
+        "zh-Hant": "校園場地及設施管理人員 – Miles State School"
+      }
+    },
+    "Cleaner - Maroon State School": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník úklidu – Maroon State School",
+        "de": "Reinigungskraft – Maroon State School",
+        "es": "Personal de limpieza – Maroon State School",
+        "fr": "Agent de nettoyage – Maroon State School",
+        "ms": "Pekerja pembersihan – Maroon State School",
+        "vi": "Nhân viên vệ sinh – Maroon State School",
+        "ja": "清掃員 – Maroon State School",
+        "zh-Hans": "清洁员 – Maroon State School",
+        "zh-Hant": "清潔人員 – Maroon State School"
+      }
+    }
+  },
+  "eeasis": {
+    "Funded traineeships for young graduates at the EU Delegation to Iceland": {
+      "language": "en",
+      "translations": {
+        "cs": "Financované stáže pro čerstvé absolventy na delegaci EU na Islandu",
+        "de": "Geförderte Praktika für junge Hochschulabsolventen bei der EU-Delegation in Island",
+        "es": "Prácticas financiadas para jóvenes graduados en la Delegación de la UE en Islandia",
+        "fr": "Stages financés pour jeunes diplômés à la délégation de l’UE en Islande",
+        "ms": "Latihan berbiaya untuk graduan muda di Delegasi EU di Iceland",
+        "vi": "Các vị trí thực tập có tài trợ cho người mới tốt nghiệp tại Phái đoàn EU ở Iceland",
+        "ja": "アイスランドのEU代表部での若手卒業者向け助成付き研修",
+        "zh-Hans": "欧盟驻冰岛代表团面向年轻毕业生的资助实习岗位",
+        "zh-Hant": "歐盟駐冰島代表團提供年輕畢業生的資助實習職缺"
+      }
+    }
+  },
+  "helsinkicity": {
+    "Varhaiskasvatuksen sosionomi, Päiväkoti Itämeri, Ruoholahti": {
+      "language": "fi",
+      "translations": {
+        "en": "Early childhood social pedagogue, Itämeri daycare centre, Ruoholahti",
+        "cs": "Sociální pedagog v předškolním vzdělávání, školka Itämeri, Ruoholahti",
+        "de": "Sozialpädagogische Fachkraft für frühkindliche Bildung, Kita Itämeri, Ruoholahti",
+        "es": "Profesional de educación social en primera infancia, centro infantil Itämeri, Ruoholahti",
+        "fr": "Éducateur social de la petite enfance, crèche Itämeri, Ruoholahti",
+        "ms": "Pendidik sosial awal kanak-kanak, pusat jagaan Itämeri, Ruoholahti",
+        "vi": "Chuyên viên giáo dục xã hội mầm non, nhà trẻ Itämeri, Ruoholahti",
+        "ja": "幼児教育の社会教育専門職（RuoholahtiのItämeri保育園）",
+        "zh-Hans": "幼儿社会教育专员，Ruoholahti 的 Itämeri 托幼中心",
+        "zh-Hant": "幼兒社會教育專員，Ruoholahti 的 Itämeri 托育中心"
+      }
+    },
+    "Monikielinen ohjaaja, vy Liinakko-Loimi-Varhela, vy Longinoja ja vy Kolkka-Taneli": {
+      "language": "fi",
+      "translations": {
+        "en": "Multilingual guidance worker – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli",
+        "cs": "Vícejazyčný pracovník podpory a poradenství – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli",
+        "de": "Mehrsprachige Beratungs- und Betreuungskraft – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli",
+        "es": "Orientador multilingüe – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli",
+        "fr": "Accompagnateur multilingue – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli",
+        "ms": "Petugas bimbingan berbilang bahasa – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli",
+        "vi": "Nhân viên hướng dẫn đa ngôn ngữ – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli",
+        "ja": "多言語支援員 – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli",
+        "zh-Hans": "多语种指导员 – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli",
+        "zh-Hant": "多語輔導人員 – vy Liinakko-Loimi-Varhela, vy Longinoja, vy Kolkka-Taneli"
+      }
+    }
+  },
+  "dfatza": {
+    "Head Of Mission Executive Assistant - LE4": {
+      "language": "en",
+      "translations": {
+        "cs": "Výkonný asistent vedoucího diplomatické mise – LE4",
+        "de": "Assistenz der diplomatischen Missionsleitung – LE4",
+        "es": "Asistente ejecutivo de la jefatura de misión – LE4",
+        "fr": "Assistant de direction du chef de mission – LE4",
+        "ms": "Pembantu eksekutif kepada ketua perwakilan diplomatik – LE4",
+        "vi": "Trợ lý điều hành cho trưởng cơ quan đại diện ngoại giao – LE4",
+        "ja": "在外公館長のエグゼクティブアシスタント – LE4",
+        "zh-Hans": "外交使团团长行政助理 – LE4",
+        "zh-Hant": "外交使團團長行政助理 – LE4"
+      }
+    }
+  },
+  "eeasjo": {
+    "BUDGET/ACCOUNTING/AUDIT ASSISTANT JOB POSITION NUMBER 519451– FINANCE AND CONTRACTS AND AUDIT SECTION": {
+      "language": "en",
+      "translations": {
+        "cs": "Asistent pro rozpočet, účetnictví a audit, číslo místa 519451 – oddělení financí, smluv a auditu",
+        "de": "Assistenz für Haushalt, Rechnungswesen und Prüfung, Stellennummer 519451 – Referat Finanzen, Verträge und Prüfung",
+        "es": "Asistente de presupuesto, contabilidad y auditoría, puesto 519451 – Sección de Finanzas, Contratos y Auditoría",
+        "fr": "Assistant budget, comptabilité et audit, poste nº 519451 – section finances, contrats et audit",
+        "ms": "Pembantu belanjawan, perakaunan dan audit, jawatan 519451 – Seksyen Kewangan, Kontrak dan Audit",
+        "vi": "Trợ lý ngân sách, kế toán và kiểm toán, mã vị trí 519451 – bộ phận tài chính, hợp đồng và kiểm toán",
+        "ja": "予算・会計・監査アシスタント（職番号519451）– 財務・契約・監査部門",
+        "zh-Hans": "预算、会计与审计助理，职位编号 519451 – 财务、合同与审计科",
+        "zh-Hant": "預算、會計及稽核助理，職缺編號 519451 – 財務、合約及稽核組"
+      }
+    }
+  },
+  "eeasch": {
+    "Funded traineeships for young graduates at the EU Delegation to Switzerland and Liechtenstein": {
+      "language": "en",
+      "translations": {
+        "cs": "Financované stáže pro čerstvé absolventy na delegaci EU pro Švýcarsko a Lichtenštejnsko",
+        "de": "Geförderte Praktika für junge Hochschulabsolventen bei der EU-Delegation für die Schweiz und Liechtenstein",
+        "es": "Prácticas financiadas para jóvenes graduados en la Delegación de la UE para Suiza y Liechtenstein",
+        "fr": "Stages financés pour jeunes diplômés à la délégation de l’UE pour la Suisse et le Liechtenstein",
+        "ms": "Latihan berbiaya untuk graduan muda di Delegasi EU bagi Switzerland dan Liechtenstein",
+        "vi": "Các vị trí thực tập có tài trợ cho người mới tốt nghiệp tại Phái đoàn EU phụ trách Thụy Sĩ và Liechtenstein",
+        "ja": "スイス・リヒテンシュタイン担当EU代表部での若手卒業者向け助成付き研修",
+        "zh-Hans": "欧盟驻瑞士和列支敦士登代表团面向年轻毕业生的资助实习岗位",
+        "zh-Hant": "歐盟駐瑞士及列支敦斯登代表團提供年輕畢業生的資助實習職缺"
+      }
+    }
+  },
+  "eeasbb": {
+    "Administrative Assistant Vacancy": {
+      "language": "en",
+      "translations": {
+        "cs": "Volné místo administrativního asistenta",
+        "de": "Freie Stelle als Verwaltungsassistenz",
+        "es": "Vacante de asistente administrativo",
+        "fr": "Poste d’assistant administratif à pourvoir",
+        "ms": "Jawatan kosong pembantu pentadbiran",
+        "vi": "Tuyển trợ lý hành chính",
+        "ja": "事務アシスタント募集",
+        "zh-Hans": "招聘行政助理",
+        "zh-Hant": "徵行政助理"
+      }
+    }
+  },
+  "dfatvn": {
+    "Consular and Passport Officer": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník konzulární a pasové agendy",
+        "de": "Sachbearbeitung für Konsular- und Passangelegenheiten",
+        "es": "Oficial de asuntos consulares y pasaportes",
+        "fr": "Agent chargé des affaires consulaires et des passeports",
+        "ms": "Pegawai konsular dan pasport",
+        "vi": "Chuyên viên lãnh sự và hộ chiếu",
+        "ja": "領事・旅券業務担当官",
+        "zh-Hans": "领事及护照事务专员",
+        "zh-Hant": "領務及護照業務專員"
+      }
+    }
+  },
+  "dfatto": {
+    "Public Diplomacy and Communications Officer": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník pro veřejnou diplomacii a komunikaci",
+        "de": "Referent für öffentliche Diplomatie und Kommunikation",
+        "es": "Oficial de diplomacia pública y comunicación",
+        "fr": "Chargé de diplomatie publique et de communication",
+        "ms": "Pegawai diplomasi awam dan komunikasi",
+        "vi": "Chuyên viên ngoại giao công chúng và truyền thông",
+        "ja": "広報外交・コミュニケーション担当官",
+        "zh-Hans": "公共外交与传播事务专员",
+        "zh-Hant": "公共外交及傳播事務專員"
+      }
+    }
+  },
+  "dfatsg": {
+    "Visits and Events Officer": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník pro návštěvy a akce",
+        "de": "Referent für Besuche und Veranstaltungen",
+        "es": "Oficial de visitas y eventos",
+        "fr": "Chargé des visites et des événements",
+        "ms": "Pegawai lawatan dan acara",
+        "vi": "Chuyên viên phụ trách các chuyến thăm và sự kiện",
+        "ja": "訪問・行事担当官",
+        "zh-Hans": "访问与活动事务专员",
+        "zh-Hant": "訪問及活動專員"
+      }
+    }
+  },
+  "dfatbn": {
+    "Public Diplomacy and Political Engagement Officer (Temporary Fixed-Term)": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník pro veřejnou diplomacii a politické vztahy (dočasné místo na dobu určitou)",
+        "de": "Referent für öffentliche Diplomatie und politische Kontakte (vorübergehend, befristet)",
+        "es": "Oficial de diplomacia pública y relaciones políticas (contrato temporal de duración determinada)",
+        "fr": "Chargé de diplomatie publique et de relations politiques (contrat temporaire à durée déterminée)",
+        "ms": "Pegawai diplomasi awam dan hubungan politik (kontrak sementara bertempoh tetap)",
+        "vi": "Chuyên viên ngoại giao công chúng và quan hệ chính trị (hợp đồng tạm thời có thời hạn)",
+        "ja": "広報外交・政治関係担当官（臨時・有期）",
+        "zh-Hans": "公共外交与政治联络事务专员（临时定期合同）",
+        "zh-Hant": "公共外交及政治聯繫專員（臨時定期契約）"
+      }
+    }
+  },
+  "irishhea": {
+    "Learning and Development Manager (Senior Executive Officer)": {
+      "language": "en",
+      "translations": {
+        "cs": "Manažer vzdělávání a rozvoje (Senior Executive Officer)",
+        "de": "Leitung für Weiterbildung und Personalentwicklung (Senior Executive Officer)",
+        "es": "Responsable de formación y desarrollo (Senior Executive Officer)",
+        "fr": "Responsable de la formation et du développement (Senior Executive Officer)",
+        "ms": "Pengurus pembelajaran dan pembangunan (Senior Executive Officer)",
+        "vi": "Quản lý đào tạo và phát triển (ngạch Senior Executive Officer)",
+        "ja": "研修・人材開発マネージャー（Senior Executive Officer）",
+        "zh-Hans": "学习与发展经理（Senior Executive Officer 职级）",
+        "zh-Hant": "學習與發展經理（Senior Executive Officer 職級）"
+      }
+    }
+  },
+  "eucareers": {
+    "Security Officer": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník pro bezpečnost",
+        "de": "Sicherheitsbeauftragter",
+        "es": "Responsable de seguridad",
+        "fr": "Chargé de la sécurité",
+        "ms": "Pegawai keselamatan",
+        "vi": "Chuyên viên an ninh",
+        "ja": "セキュリティ担当官",
+        "zh-Hans": "安全事务专员",
+        "zh-Hant": "安全事務專員"
+      }
+    },
+    "Policy Officer": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník pro tvorbu veřejných politik",
+        "de": "Referent für Politikgestaltung",
+        "es": "Técnico de políticas públicas",
+        "fr": "Chargé de politiques publiques",
+        "ms": "Pegawai dasar",
+        "vi": "Chuyên viên chính sách",
+        "ja": "政策担当官",
+        "zh-Hans": "政策专员",
+        "zh-Hant": "政策專員"
+      }
+    }
+  },
+  "usajobs": {
+    "TELECOMMUNICATIONS MANAGER": {
+      "language": "en",
+      "translations": {
+        "cs": "Vedoucí telekomunikací",
+        "de": "Leiter Telekommunikation",
+        "es": "Responsable de telecomunicaciones",
+        "fr": "Responsable des télécommunications",
+        "ms": "Pengurus telekomunikasi",
+        "vi": "Quản lý viễn thông",
+        "ja": "通信部門マネージャー",
+        "zh-Hans": "电信业务经理",
+        "zh-Hant": "電信業務經理"
+      }
+    },
+    "Supervisory Project Finance Specialist (Managing Director)": {
+      "language": "en",
+      "translations": {
+        "cs": "Vedoucí specialista na projektové financování (výkonný ředitel)",
+        "de": "Leitender Spezialist für Projektfinanzierung (Managing Director)",
+        "es": "Especialista en financiación de proyectos con funciones de supervisión (director gerente)",
+        "fr": "Spécialiste en financement de projets chargé d’encadrement (directeur général)",
+        "ms": "Pakar pembiayaan projek dengan tanggungjawab penyeliaan (pengarah urusan)",
+        "vi": "Chuyên gia tài chính dự án phụ trách quản lý nhân sự (giám đốc điều hành)",
+        "ja": "部下を監督するプロジェクトファイナンス専門官（マネージングディレクター）",
+        "zh-Hans": "主管项目融资专员（董事总经理）",
+        "zh-Hant": "專案融資主管（董事總經理）"
+      }
+    }
+  },
+  "icmr": {
+    "Young Professional-l (Admin) & II (F&A) at ICMR Hqrs, New Delhi": {
+      "language": "en",
+      "translations": {
+        "cs": "Young Professional I (administrativa) a II (finance a účetnictví, F&A) – centrála ICMR v Novém Dillí",
+        "de": "Young Professional I (Verwaltung) und II (Finanzen und Rechnungswesen, F&A) – ICMR-Zentrale in Neu-Delhi",
+        "es": "Young Professional I (Administración) y II (Finanzas y Contabilidad, F&A) en la sede del ICMR en Nueva Delhi",
+        "fr": "Young Professional I (administration) et II (finances et comptabilité, F&A) au siège de l’ICMR à New Delhi",
+        "ms": "Young Professional I (pentadbiran) dan II (kewangan dan perakaunan, F&A) di ibu pejabat ICMR, New Delhi",
+        "vi": "Vị trí Young Professional bậc I (hành chính) và bậc II (tài chính và kế toán, F&A) tại trụ sở ICMR ở New Delhi",
+        "ja": "ニューデリーのICMR本部でのYoung Professional職：I（総務）およびII（財務・会計、F&A）",
+        "zh-Hans": "ICMR 新德里总部青年专业人员岗位：I 级（行政）及 II 级（财务与会计，F&A）",
+        "zh-Hant": "ICMR 新德里總部青年專業人員職缺：I 級（行政）及 II 級（財務與會計，F&A）"
+      }
+    },
+    "Senior Resident (Pathology) at the ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…": {
+      "language": "en",
+      "translations": {
+        "cs": "Lékař na pozici Senior Resident (patologie) v ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
+        "de": "Arzt in der Position Senior Resident (Pathologie) am ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
+        "es": "Médico residente sénior de anatomía patológica en ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
+        "fr": "Médecin résident senior en anatomopathologie au ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
+        "ms": "Pegawai perubatan residen kanan (patologi) di ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
+        "vi": "Bác sĩ nội trú cao cấp ngành bệnh học tại ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
+        "ja": "病理部門の上級レジデント、ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology)、…",
+        "zh-Hans": "ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology) 的病理科高年资住院医师，…",
+        "zh-Hant": "ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology) 病理科資深住院醫師，…"
+      }
+    }
+  },
+  "jerseyjobs": {
+    "SECOND CHEF/ SOUS CHEF": {
+      "language": "en",
+      "translations": {
+        "cs": "Zástupce šéfkuchaře",
+        "de": "Stellvertretender Küchenchef",
+        "es": "Segundo de cocina",
+        "fr": "Second de cuisine",
+        "ms": "Penolong ketua cef",
+        "vi": "Bếp phó",
+        "ja": "副料理長",
+        "zh-Hans": "副厨师长",
+        "zh-Hant": "副主廚"
+      }
+    },
+    "CHEF(INDIAN,ITALIAN,TURKISH/GRILL,CONTINENTAL": {
+      "language": "en",
+      "translations": {
+        "cs": "Kuchař (indická, italská, turecká kuchyně / gril a kontinentální kuchyně)",
+        "de": "Koch (indische, italienische, türkische Küche/Grill sowie kontinentale Küche)",
+        "es": "Cocinero de cocina india, italiana, turca/parrilla y continental",
+        "fr": "Cuisinier (cuisines indienne, italienne, turque/grillades et continentale)",
+        "ms": "Tukang masak bagi masakan India, Itali, Turki/gril dan kontinental",
+        "vi": "Đầu bếp món Ấn Độ, Ý, Thổ Nhĩ Kỳ/món nướng và món Âu lục địa",
+        "ja": "インド・イタリア・トルコ／グリル・コンチネンタル料理の調理スタッフ",
+        "zh-Hans": "厨师（印度菜、意大利菜、土耳其菜／烧烤及欧陆菜）",
+        "zh-Hant": "廚師（印度菜、義大利菜、土耳其菜／燒烤及歐陸料理）"
+      }
+    }
+  },
+  "euskadiope": {
+    "Técnico/a en Trabajo Social": {
+      "language": "es",
+      "translations": {
+        "en": "Social work technical officer",
+        "cs": "Odborný pracovník v sociální práci",
+        "de": "Fachkraft für Sozialarbeit",
+        "fr": "Technicien en travail social",
+        "ms": "Pegawai teknikal kerja sosial",
+        "vi": "Chuyên viên kỹ thuật về công tác xã hội",
+        "ja": "ソーシャルワーク分野の専門職",
+        "zh-Hans": "社会工作技术专员",
+        "zh-Hant": "社會工作技術專員"
+      }
+    },
+    "técnico/a evaluación ambiental": {
+      "language": "es",
+      "translations": {
+        "en": "Environmental assessment technician",
+        "cs": "Technik pro posuzování vlivů na životní prostředí",
+        "de": "Fachkraft für Umweltprüfung",
+        "fr": "Technicien en évaluation environnementale",
+        "ms": "Juruteknik penilaian alam sekitar",
+        "vi": "Kỹ thuật viên đánh giá môi trường",
+        "ja": "環境評価技術者",
+        "zh-Hans": "环境评估技术员",
+        "zh-Hant": "環境評估技術人員"
+      }
+    }
+  },
+  "uradprace": {
+    "MES PROGRAMÁTOR/PROGRAMÁTORKA - DEVELOPER/DEVELOPERKA (ZamK)": {
+      "language": "cs",
+      "translations": {
+        "en": "MES programmer / developer (ZamK)",
+        "de": "MES-Programmierer / -Entwickler (ZamK)",
+        "es": "Programador / desarrollador de MES (ZamK)",
+        "fr": "Programmeur / développeur MES (ZamK)",
+        "ms": "Pengatur cara / pembangun MES (ZamK)",
+        "vi": "Lập trình viên / nhà phát triển MES (ZamK)",
+        "ja": "MESプログラマー／開発者 (ZamK)",
+        "zh-Hans": "MES 程序员／开发人员 (ZamK)",
+        "zh-Hant": "MES 程式設計師／開發人員 (ZamK)"
+      }
+    }
+  },
+  "taiwanjobs": {
+    "粗工": {
+      "language": "zh-Hant",
+      "translations": {
+        "en": "General labourer",
+        "cs": "Pomocný dělník",
+        "de": "Hilfsarbeiter",
+        "es": "Peón general",
+        "fr": "Manœuvre",
+        "ms": "Buruh am",
+        "vi": "Lao động phổ thông",
+        "ja": "一般作業員",
+        "zh-Hans": "普工"
+      }
+    },
+    "(台北市) 兼職 服務人員": {
+      "language": "zh-Hant",
+      "translations": {
+        "en": "Part-time service staff (Taipei City)",
+        "cs": "Pracovník obsluhy na částečný úvazek (Tchaj-pej)",
+        "de": "Servicekraft in Teilzeit (Taipeh)",
+        "es": "Personal de atención a tiempo parcial (ciudad de Taipéi)",
+        "fr": "Personnel de service à temps partiel (ville de Taipei)",
+        "ms": "Kakitangan perkhidmatan separuh masa (Bandar Taipei)",
+        "vi": "Nhân viên phục vụ bán thời gian (thành phố Đài Bắc)",
+        "ja": "パートタイムのサービススタッフ（台北市）",
+        "zh-Hans": "（台北市）兼职服务人员"
+      }
+    }
+  },
+  "nycjobs": {
+    "Unit Head  TRANSPORTATION": {
+      "language": "en",
+      "translations": {
+        "cs": "Vedoucí oddělení dopravy",
+        "de": "Leitung der Einheit Verkehr",
+        "es": "Jefatura de la unidad de transporte",
+        "fr": "Responsable de l’unité des transports",
+        "ms": "Ketua unit pengangkutan",
+        "vi": "Trưởng đơn vị phụ trách giao thông vận tải",
+        "ja": "運輸部門責任者",
+        "zh-Hans": "交通运输部门负责人",
+        "zh-Hant": "交通運輸單位主管"
+      }
+    },
+    "Associate General Counsel": {
+      "language": "en",
+      "translations": {
+        "cs": "Přidružený hlavní právní poradce",
+        "de": "Stellvertretender leitender Rechtsberater",
+        "es": "Asesor jurídico general adjunto",
+        "fr": "Conseiller juridique général adjoint",
+        "ms": "Penasihat undang-undang am bersekutu",
+        "vi": "Phó cố vấn pháp lý trưởng",
+        "ja": "法務統括顧問補佐",
+        "zh-Hans": "总法律顾问助理",
+        "zh-Hant": "總法律顧問助理"
+      }
+    }
+  },
+  "nva": {
+    "MĀSAS PALĪGS": {
+      "language": "lv",
+      "translations": {
+        "en": "Nursing assistant",
+        "cs": "Ošetřovatelský asistent",
+        "de": "Pflegeassistenzkraft",
+        "es": "Auxiliar de enfermería",
+        "fr": "Aide-soignant",
+        "ms": "Pembantu jururawat",
+        "vi": "Nhân viên hỗ trợ điều dưỡng",
+        "ja": "看護助手",
+        "zh-Hans": "护理助理",
+        "zh-Hant": "護理助理"
+      }
+    },
+    "MĀSA/ vispārējās aprūpes MĀSA": {
+      "language": "lv",
+      "translations": {
+        "en": "Nurse / general care nurse",
+        "cs": "Zdravotní sestra / všeobecná sestra",
+        "de": "Pflegefachkraft / Pflegefachkraft für allgemeine Pflege",
+        "es": "Profesional de enfermería / de enfermería de cuidados generales",
+        "fr": "Infirmier / infirmier en soins généraux",
+        "ms": "Jururawat / jururawat penjagaan am",
+        "vi": "Điều dưỡng / điều dưỡng đa khoa",
+        "ja": "看護師／一般看護師",
+        "zh-Hans": "护士／普通护理岗位的护士",
+        "zh-Hant": "護理師／一般護理人員"
+      }
+    }
+  },
+  "choisirpublic": {
+    "Ingénieur d'étude en biologie des télomères (H/F)": {
+      "language": "fr",
+      "translations": {
+        "en": "Research engineer in telomere biology (H/F)",
+        "cs": "Výzkumný inženýr v biologii telomer (H/F)",
+        "de": "Forschungsingenieur für Telomerbiologie (H/F)",
+        "es": "Ingeniero de investigación en biología de los telómeros (H/F)",
+        "ms": "Jurutera penyelidikan biologi telomer (H/F)",
+        "vi": "Kỹ sư nghiên cứu sinh học telomere (H/F)",
+        "ja": "テロメア生物学の研究技術者 (H/F)",
+        "zh-Hans": "端粒生物学研究工程师 (H/F)",
+        "zh-Hant": "端粒生物學研究工程師 (H/F)"
+      }
+    },
+    "IDIV CN / AP - chef(fe) de la division des collectivités locales H/F": {
+      "language": "fr",
+      "translations": {
+        "en": "IDIV CN / AP – Head of the Local Authorities Division H/F",
+        "cs": "IDIV CN / AP – vedoucí oddělení územních samospráv H/F",
+        "de": "IDIV CN / AP – Leitung der Abteilung für Gebietskörperschaften H/F",
+        "es": "IDIV CN / AP – jefatura de la división de entidades locales H/F",
+        "ms": "IDIV CN / AP – ketua bahagian pihak berkuasa tempatan H/F",
+        "vi": "IDIV CN / AP – trưởng bộ phận phụ trách chính quyền địa phương H/F",
+        "ja": "IDIV CN / AP – 地方自治体担当部門長 H/F",
+        "zh-Hans": "IDIV CN / AP – 地方政府事务部门负责人 H/F",
+        "zh-Hant": "IDIV CN / AP – 地方政府事務部門主管 H/F"
+      }
+    }
+  },
+  "jinji": {
+    "入所者の衣服の着脱、食事、入浴、排泄などの介助や住居の清掃業務等 (看護助手)": {
+      "language": "ja",
+      "translations": {
+        "en": "Nursing assistant – help residents dress and undress, eat, bathe and use the toilet, and clean their living areas, among other duties",
+        "cs": "Ošetřovatelský asistent – mimo jiné pomoc klientům s oblékáním, svlékáním, jídlem, koupáním a toaletou a úklid jejich obytných prostor",
+        "de": "Pflegeassistenz – unter anderem Bewohner beim An- und Auskleiden, Essen, Baden und Toilettengang unterstützen und ihre Wohnräume reinigen",
+        "es": "Auxiliar de enfermería: asistencia a residentes para vestirse y desvestirse, comer, bañarse y usar el baño, y limpieza de sus espacios, entre otras tareas",
+        "fr": "Aide-soignant : aider les résidents à s’habiller et se déshabiller, manger, se laver et aller aux toilettes, et nettoyer leurs lieux de vie, entre autres tâches",
+        "ms": "Pembantu jururawat – membantu penghuni memakai dan menanggalkan pakaian, makan, mandi dan menggunakan tandas serta membersihkan tempat tinggal mereka, antara tugas lain",
+        "vi": "Phụ tá điều dưỡng – hỗ trợ người nội trú mặc và cởi quần áo, ăn uống, tắm, đi vệ sinh và dọn dẹp nơi ở cùng các công việc khác",
+        "zh-Hans": "护理助理：协助入住者穿脱衣物、进食、洗澡和如厕，并清洁其居住空间等",
+        "zh-Hant": "護理助理：協助住民穿脫衣物、用餐、沐浴及如廁，並清潔其居住空間等"
+      }
+    },
+    "事務助手": {
+      "language": "ja",
+      "translations": {
+        "en": "Administrative assistant",
+        "cs": "Administrativní asistent",
+        "de": "Verwaltungsassistenz",
+        "es": "Auxiliar administrativo",
+        "fr": "Assistant administratif",
+        "ms": "Pembantu pentadbiran",
+        "vi": "Trợ lý hành chính",
+        "zh-Hans": "行政助理",
+        "zh-Hant": "行政助理"
+      }
+    }
+  },
+  "leforem": {
+    "Technicien/Technicienne de surface et Commis/Commise de cuisine (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "en": "Cleaner and kitchen assistant (H/F/X)",
+        "cs": "Pracovník úklidu a pomocník v kuchyni (H/F/X)",
+        "de": "Reinigungs- und Küchenhilfskraft (H/F/X)",
+        "es": "Personal de limpieza y auxiliar de cocina (H/F/X)",
+        "ms": "Pekerja pembersihan dan pembantu dapur (H/F/X)",
+        "vi": "Nhân viên vệ sinh kiêm phụ bếp (H/F/X)",
+        "ja": "清掃・調理補助スタッフ (H/F/X)",
+        "zh-Hans": "清洁兼厨房助理 (H/F/X)",
+        "zh-Hant": "清潔兼廚房助理 (H/F/X)"
+      }
+    },
+    "Garagiste mécanicien / mécanicienne (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "en": "Garage mechanic (H/F/X)",
+        "cs": "Automechanik (H/F/X)",
+        "de": "Kfz-Werkstattmechaniker (H/F/X)",
+        "es": "Mecánico de taller de vehículos (H/F/X)",
+        "ms": "Mekanik bengkel kenderaan (H/F/X)",
+        "vi": "Thợ sửa xe tại xưởng (H/F/X)",
+        "ja": "自動車整備工場の整備士 (H/F/X)",
+        "zh-Hans": "汽车修理厂技师 (H/F/X)",
+        "zh-Hant": "汽車維修廠技師 (H/F/X)"
+      }
+    }
+  }
+}

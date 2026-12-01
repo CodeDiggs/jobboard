@@ -16,7 +16,7 @@ export async function getPolishPage(query: string, signal: AbortSignal) {
     const translated = article.getAttribute("data-translated-title");
     const title = article.getAttribute("data-original-title") ?? link?.textContent ?? "";
     const complete = article.getAttribute("data-complete") === "true";
-    const translation: Translation = { language: document.documentElement.lang,
+    const translation: Translation = { language: document.documentElement.lang, reviewed: article.getAttribute("data-reviewed") === "true",
       complete, missing: complete ? [] : ["title"], fields: translated ? { title: translated } : {} };
     return { href, title, translation, company: article.querySelector(".company")?.textContent,
       location: article.querySelector(".location")?.textContent };
