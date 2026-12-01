@@ -8,6 +8,7 @@ import click
 from extensions import db
 from models import SourcePublication, SourceRefresh
 from utils.import_jobs import refresh_source
+from utils.mission_editions import EDITION_SOURCES
 from utils.source_policy import CATALOG
 
 MINUTE_NS = 60 * 1_000_000_000
@@ -42,6 +43,9 @@ def refresh_due(app, *, group=None, retry_after=None):
             try:
                 with app.app_context():
                     refresh_source(source)
+                if retry_after is not None and source in EDITION_SOURCES:
+                    # The hour's edition may still be collecting at the publisher.
+                    retry_after[source] = time.monotonic() + 15 * 60
                 continue
             except click.ClickException as error:
                 app.logger.warning("Could not refresh %s: %s", source, error.format_message())

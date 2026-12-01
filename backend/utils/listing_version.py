@@ -6,8 +6,9 @@ import time
 from sqlalchemy.exc import IntegrityError
 
 from extensions import db
-from models import JobDeadline, ListingRevision, SolidOffer
+from models import JobDeadline, ListingRevision, SolidOffer, SourceRefresh
 from utils.forem import version as forem_version
+from utils.mission_editions import DAY, MISSION_SOURCES
 from utils.source_policy import authorized, grant_digest, grants
 
 
@@ -23,6 +24,12 @@ def mark_listings_changed():
             db.session.execute(bump)
 
 
+def fresh_mission_sources():
+    cutoff = int((time.time() - DAY) * 1_000_000_000)
+    return db.select(SourceRefresh.source).where(
+        SourceRefresh.source.in_(MISSION_SOURCES), SourceRefresh.started_ns > cutoff)
+
+
 def listing_version():
     latest_deadline = db.select(db.func.max(JobDeadline.expires_at)).where(
         JobDeadline.expires_at <= int(time.time())).scalar_subquery()
@@ -31,4 +38,5 @@ def listing_version():
     version, deadline, polish_deadline = db.session.execute(db.select(revision, latest_deadline, website_deadline)).one()
     approvals = grants()
     active = sorted((key, grant_digest(key, approvals)) for key in approvals if authorized(key, approvals))
-    return hashlib.sha256(json.dumps([version, deadline, polish_deadline, active, forem_version()]).encode()).hexdigest()[:24]
+    fresh = sorted(db.session.scalars(fresh_mission_sources()))
+    return hashlib.sha256(json.dumps([version, deadline, polish_deadline, active, forem_version(), fresh]).encode()).hexdigest()[:24]

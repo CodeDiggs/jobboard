@@ -72,7 +72,8 @@ class RenderTests(unittest.TestCase):
                 return [{"id": "public-us", "title": "Open US position", "country": "USA", "region": "New York",
                          "apply_url": "https://www.usajobs.gov/job/123456789"}]
             return [{"id": "public-1", "title": "Open position", "country": "Japan", "region": "Tokyo"}]
-        with patch("utils.import_jobs.source_rows", side_effect=rows):
+        with patch("utils.import_jobs.source_rows", side_effect=rows), \
+                patch("utils.import_jobs.read_edition", side_effect=lambda source: (int(time.time()), rows(source))):
             build_catalog(catalog)
         with patch("utils.preview_catalog.refresh_due"), self.assertRaises(RuntimeError):
             build_catalog(catalog)

@@ -14,6 +14,7 @@ from models import Job, JobOrigin, JobPlace, JobDeadline, SourceRefresh, SourceP
 from utils.source_policy import CATALOG, grant_digest, grants, require_permission
 from utils.listing_version import mark_listings_changed
 from utils.feed_common import country_code
+from utils.mission_editions import EDITION_SOURCES, read_edition
 from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
 from utils.jinji_feed import fetch_jinji
 from utils.jersey import fetch_jersey
@@ -215,7 +216,11 @@ def refresh_source(source):
         ids = set()
         try:
             collected_under = current_digest(source)
-            if source == "werkennl":
+            if source in EDITION_SOURCES:
+                checked_at, rows = read_edition(source)
+                # Use the original publisher check for ordering, withdrawals and expiry.
+                versions = sequence(checked_at * 1_000_000_000)
+            elif source == "werkennl":
                 # A first pass through the government sitemap can take several minutes.
                 # Each checkpoint contains only records matching the current complete sitemap.
                 def publish_progress(verified):
