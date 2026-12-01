@@ -30,7 +30,7 @@ class CountryDirectoryTests(unittest.TestCase):
             self.assertEqual(codes, {c["code"] for c in self.client.get("/api/countries?counts=1&iso=1").json})
             profile = {c["code"]: c for c in directory}
             self.assertTrue(profile["JP"]["has_domestic_source"])
-            self.assertFalse(profile["VN"]["has_domestic_source"])
+            self.assertTrue(profile["VN"]["has_domestic_source"])
             self.assertTrue(profile["JE"]["has_domestic_source"])
             self.assertFalse(any(board["name"] == "Publicjobs Ireland" for board in profile["IE"]["boards"]))
             self.assertIn({"name": "TopCV", "url": "https://www.topcv.vn/"}, profile["VN"]["boards"])
@@ -71,7 +71,7 @@ class CountryDirectoryTests(unittest.TestCase):
         self.assertEqual([r["code"] for r in rows], ["VN"])
         self.assertIn("topcv", rows[0]["disabled sources"].split())
         self.assertIn("careerjet", rows[0]["disabled sources"].split())
-        self.assertEqual(rows[0]["authorized domestic sources"], "")
+        self.assertIn("dfatvn", rows[0]["authorized domestic sources"].split())
         self.assertNotEqual(runner.invoke(args=["source-coverage", "--country", "ZZ"]).exit_code, 0)
 
     def test_every_pending_source_has_one_contact_register_entry_and_valid_markets(self):
