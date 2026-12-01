@@ -29,6 +29,54 @@
         "zh-Hans": "电力及变电站自动化测试工程师",
         "zh-Hant": "電力及變電站自動化測試工程師"
       }
+    },
+    "Veteraner till städuppdrag!": {
+      "language": "sv",
+      "translations": {
+        "en": "Retirees wanted for cleaning assignments!",
+        "cs": "Hledáme důchodce na úklidové práce!",
+        "de": "Rentnerinnen und Rentner für Reinigungsaufträge gesucht!",
+        "es": "¡Buscamos personas jubiladas para trabajos de limpieza!",
+        "fr": "Recherche de retraités pour des missions de nettoyage !",
+        "ms": "Pesara diperlukan untuk tugasan pembersihan!",
+        "vi": "Tuyển người đã nghỉ hưu làm công việc vệ sinh!",
+        "ja": "清掃の仕事を希望する退職者を募集！",
+        "zh-Hans": "招聘退休人士从事清洁工作！",
+        "zh-Hant": "徵求退休人士承接清潔工作！"
+      },
+      "employer": "Veterankraft AB"
+    },
+    "Veteraner till trädgårdsuppdrag!": {
+      "language": "sv",
+      "translations": {
+        "en": "Retirees wanted for gardening assignments!",
+        "cs": "Hledáme důchodce na zahradnické práce!",
+        "de": "Rentnerinnen und Rentner für Gartenarbeiten gesucht!",
+        "es": "¡Buscamos personas jubiladas para trabajos de jardinería!",
+        "fr": "Recherche de retraités pour des missions de jardinage !",
+        "ms": "Pesara diperlukan untuk tugasan berkebun!",
+        "vi": "Tuyển người đã nghỉ hưu làm công việc chăm sóc vườn!",
+        "ja": "庭の手入れの仕事を希望する退職者を募集！",
+        "zh-Hans": "招聘退休人士从事园艺工作！",
+        "zh-Hant": "徵求退休人士承接園藝工作！"
+      },
+      "employer": "Veterankraft AB"
+    },
+    "Jobba som lärare på Sveriges bästa och mest personliga bemanningsföretag!": {
+      "language": "sv",
+      "translations": {
+        "en": "Work as a teacher with Sweden’s best, most people-focused staffing agency!",
+        "cs": "Pracujte jako učitel u nejlepší švédské personální agentury s tím nejosobnějším přístupem!",
+        "de": "Arbeiten Sie als Lehrkraft beim besten Personaldienstleister Schwedens mit der persönlichsten Betreuung!",
+        "es": "¡Trabaja como docente en la mejor agencia de personal de Suecia y la que ofrece el trato más personalizado!",
+        "fr": "Devenez enseignant auprès de la meilleure agence d’intérim de Suède, celle qui offre l’accompagnement le plus personnalisé !",
+        "ms": "Bekerjalah sebagai guru dengan agensi tenaga kerja terbaik di Sweden yang menawarkan layanan paling peribadi!",
+        "vi": "Hãy làm giáo viên cùng công ty cung ứng nhân sự tốt nhất Thụy Điển, với cách hỗ trợ từng người sát sao nhất!",
+        "ja": "スウェーデンで最も優れ、一人ひとりに最も寄り添う人材派遣会社で、教員として働きませんか！",
+        "zh-Hans": "来瑞典最出色、服务最贴心的人力派遣公司当老师吧！",
+        "zh-Hant": "加入瑞典最出色、服務最貼心的人力派遣公司，擔任教師！"
+      },
+      "employer": "PersonalExpressen AB"
     }
   },
   "edmonton": {
@@ -483,6 +531,48 @@
         "zh-Hans": "主管项目融资专员（董事总经理）",
         "zh-Hant": "專案融資主管（董事總經理）"
       }
+    },
+    "Transportation Security Officer": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník bezpečnostní kontroly v dopravě",
+        "de": "Mitarbeiter der Sicherheitskontrolle im Verkehrswesen",
+        "es": "Agente de control de seguridad del transporte",
+        "fr": "Agent de contrôle de la sûreté des transports",
+        "ms": "Pegawai pemeriksaan keselamatan pengangkutan",
+        "vi": "Nhân viên kiểm tra an ninh vận tải",
+        "ja": "交通機関の保安検査官",
+        "zh-Hans": "交通运输安检员",
+        "zh-Hant": "運輸安全檢查人員"
+      }
+    },
+    "Heavy Mobile Equipment Repairer": {
+      "language": "en",
+      "translations": {
+        "cs": "Opravář těžké mobilní techniky",
+        "de": "Reparaturfachkraft für schweres mobiles Gerät",
+        "es": "Técnico de reparación de maquinaria pesada móvil",
+        "fr": "Réparateur d’engins lourds mobiles",
+        "ms": "Juruteknik pembaikan jentera berat bergerak",
+        "vi": "Thợ sửa chữa thiết bị hạng nặng di động",
+        "ja": "大型移動式機械の修理担当者",
+        "zh-Hans": "重型移动设备修理工",
+        "zh-Hant": "重型移動式設備維修人員"
+      }
+    },
+    "Child and Youth Program Assistant CY-01/02": {
+      "language": "en",
+      "translations": {
+        "cs": "Asistent programů pro děti a mládež CY-01/02",
+        "de": "Assistenzkraft für Kinder- und Jugendprogramme CY-01/02",
+        "es": "Asistente de programas para la infancia y la juventud CY-01/02",
+        "fr": "Assistant de programmes pour enfants et adolescents CY-01/02",
+        "ms": "Pembantu program kanak-kanak dan belia CY-01/02",
+        "vi": "Trợ lý chương trình dành cho trẻ em và thanh thiếu niên CY-01/02",
+        "ja": "児童・青少年向けプログラムのアシスタント CY-01/02",
+        "zh-Hans": "儿童和青少年项目助理 CY-01/02",
+        "zh-Hant": "兒童及青少年計畫助理 CY-01/02"
+      }
     }
   },
   "icmr": {
@@ -588,6 +678,230 @@
         "ja": "MESプログラマー／開発者 (ZamK)",
         "zh-Hans": "MES 程序员／开发人员 (ZamK)",
         "zh-Hant": "MES 程式設計師／開發人員 (ZamK)"
+      }
+    },
+    "Betonáři, železobetonáři a příbuzní pracovníci": {
+      "language": "cs",
+      "translations": {
+        "en": "Concrete and reinforced-concrete workers and related trades",
+        "de": "Beton- und Stahlbetonbauer sowie verwandte Berufe",
+        "es": "Trabajadores del hormigón y del hormigón armado y oficios afines",
+        "fr": "Ouvriers du béton et du béton armé et métiers assimilés",
+        "ms": "Pekerja konkrit, konkrit bertetulang dan pekerjaan berkaitan",
+        "vi": "Thợ bê tông, thợ bê tông cốt thép và các nghề liên quan",
+        "ja": "コンクリート工・鉄筋コンクリート工および関連職",
+        "zh-Hans": "混凝土工、钢筋混凝土工及相关工种",
+        "zh-Hant": "混凝土工、鋼筋混凝土工及相關工種"
+      }
+    },
+    "Kuchaři": {
+      "language": "cs",
+      "translations": {
+        "en": "Cooks",
+        "de": "Köche",
+        "es": "Cocineros",
+        "fr": "Cuisiniers",
+        "ms": "Tukang masak",
+        "vi": "Đầu bếp",
+        "ja": "調理スタッフ",
+        "zh-Hans": "厨师",
+        "zh-Hant": "廚師"
+      }
+    },
+    "Zedníci (kromě zedníků ohnivzdorného zdiva)": {
+      "language": "cs",
+      "translations": {
+        "en": "Bricklayers (excluding refractory bricklayers)",
+        "de": "Maurer (ausgenommen Maurer für feuerfestes Mauerwerk)",
+        "es": "Albañiles, excepto los especializados en mampostería refractaria",
+        "fr": "Maçons, à l’exclusion des maçons en matériaux réfractaires",
+        "ms": "Tukang batu bata (kecuali tukang bata tahan api)",
+        "vi": "Thợ xây gạch (trừ thợ xây gạch chịu lửa)",
+        "ja": "れんが積み工（耐火れんが工を除く）",
+        "zh-Hans": "砌砖工（耐火砖砌筑工除外）",
+        "zh-Hant": "砌磚工（耐火磚砌築工除外）"
+      }
+    },
+    "Montážní dělníci mechanických zařízení": {
+      "language": "cs",
+      "translations": {
+        "en": "Mechanical equipment assemblers",
+        "de": "Montagekräfte für mechanische Anlagen",
+        "es": "Montadores de equipos mecánicos",
+        "fr": "Monteurs d’équipements mécaniques",
+        "ms": "Pekerja pemasangan peralatan mekanikal",
+        "vi": "Công nhân lắp ráp thiết bị cơ khí",
+        "ja": "機械設備組立工",
+        "zh-Hans": "机械设备装配工",
+        "zh-Hant": "機械設備組裝人員"
+      }
+    },
+    "Masér/ka": {
+      "language": "cs",
+      "translations": {
+        "en": "Massage therapist",
+        "de": "Masseur / Masseurin",
+        "es": "Masajista",
+        "fr": "Masseur / masseuse",
+        "ms": "Tukang urut",
+        "vi": "Nhân viên xoa bóp",
+        "ja": "マッサージ施術者",
+        "zh-Hans": "按摩师",
+        "zh-Hant": "按摩師"
+      }
+    },
+    "Prodavači smíšeného zboží": {
+      "language": "cs",
+      "translations": {
+        "en": "General merchandise sales assistants",
+        "de": "Verkaufskräfte für gemischte Waren",
+        "es": "Dependientes de comercios de productos variados",
+        "fr": "Vendeurs en magasin de marchandises diverses",
+        "ms": "Pembantu jualan barangan am",
+        "vi": "Nhân viên bán hàng tổng hợp",
+        "ja": "各種商品を扱う小売店の販売員",
+        "zh-Hans": "综合商品售货员",
+        "zh-Hant": "綜合商品門市人員"
+      }
+    },
+    "Řidiči tahačů": {
+      "language": "cs",
+      "translations": {
+        "en": "Road tractor-unit drivers",
+        "de": "Fahrer von Sattelzugmaschinen",
+        "es": "Conductores de cabezas tractoras de carretera",
+        "fr": "Conducteurs de tracteurs routiers",
+        "ms": "Pemandu kepala lori treler",
+        "vi": "Tài xế xe đầu kéo đường bộ",
+        "ja": "道路輸送用トラクターヘッドの運転手",
+        "zh-Hans": "公路牵引车司机",
+        "zh-Hant": "道路曳引車駕駛"
+      }
+    },
+    "Zedníci": {
+      "language": "cs",
+      "translations": {
+        "en": "Bricklayers",
+        "de": "Maurer",
+        "es": "Albañiles",
+        "fr": "Maçons",
+        "ms": "Tukang batu bata",
+        "vi": "Thợ xây gạch",
+        "ja": "れんが積み工",
+        "zh-Hans": "砌砖工",
+        "zh-Hant": "砌磚工"
+      }
+    },
+    "Maséři": {
+      "language": "cs",
+      "translations": {
+        "en": "Massage therapists",
+        "de": "Masseure",
+        "es": "Masajistas",
+        "fr": "Masseurs",
+        "ms": "Tukang urut",
+        "vi": "Nhân viên xoa bóp",
+        "ja": "マッサージ施術者",
+        "zh-Hans": "按摩师",
+        "zh-Hant": "按摩師"
+      }
+    },
+    "Maséři (kromě odborných masérů ve zdravotnictví)": {
+      "language": "cs",
+      "translations": {
+        "en": "Massage therapists (excluding specialist healthcare massage practitioners)",
+        "de": "Masseure (ausgenommen medizinische Fachmasseure im Gesundheitswesen)",
+        "es": "Masajistas, excepto especialistas en masaje sanitario",
+        "fr": "Masseurs, à l’exception des spécialistes du massage dans les services de santé",
+        "ms": "Tukang urut (kecuali pakar urut dalam perkhidmatan kesihatan)",
+        "vi": "Nhân viên xoa bóp (trừ chuyên viên xoa bóp trong ngành y tế)",
+        "ja": "マッサージ施術者（医療分野の専門施術者を除く）",
+        "zh-Hans": "按摩师（医疗卫生领域的专业按摩人员除外）",
+        "zh-Hant": "按摩師（醫療領域的專業按摩人員除外）"
+      }
+    },
+    "Pomocní dělníci ve výrobě": {
+      "language": "cs",
+      "translations": {
+        "en": "Production labourers",
+        "de": "Hilfsarbeiter in der Produktion",
+        "es": "Peones de producción",
+        "fr": "Manœuvres de production",
+        "ms": "Pekerja am pengeluaran",
+        "vi": "Lao động phụ trong sản xuất",
+        "ja": "製造補助作業員",
+        "zh-Hans": "生产辅助工",
+        "zh-Hant": "生產輔助人員"
+      }
+    },
+    "Pomocný kuchař/ka": {
+      "language": "cs",
+      "translations": {
+        "en": "Assistant cook",
+        "de": "Hilfskoch / Hilfsköchin",
+        "es": "Ayudante de cocina en la preparación de comidas",
+        "fr": "Aide-cuisinier / aide-cuisinière",
+        "ms": "Pembantu tukang masak",
+        "vi": "Phụ bếp",
+        "ja": "調理補助者",
+        "zh-Hans": "助理厨师",
+        "zh-Hant": "助理廚師"
+      }
+    },
+    "Stavební dělník": {
+      "language": "cs",
+      "translations": {
+        "en": "Construction labourer",
+        "de": "Bauarbeiter",
+        "es": "Peón de la construcción",
+        "fr": "Ouvrier du bâtiment",
+        "ms": "Pekerja binaan",
+        "vi": "Công nhân xây dựng",
+        "ja": "建設作業員",
+        "zh-Hans": "建筑工人",
+        "zh-Hant": "營建工人"
+      }
+    },
+    "Kuchaři (kromě šéfkuchařů), pomocní kuchaři": {
+      "language": "cs",
+      "translations": {
+        "en": "Cooks (excluding head chefs) and assistant cooks",
+        "de": "Köche (ausgenommen Küchenchefs) und Hilfsköche",
+        "es": "Cocineros (excepto jefes de cocina) y ayudantes de cocina",
+        "fr": "Cuisiniers (à l’exclusion des chefs de cuisine) et aides-cuisiniers",
+        "ms": "Tukang masak (kecuali ketua cef) dan pembantu tukang masak",
+        "vi": "Đầu bếp (trừ bếp trưởng) và phụ bếp",
+        "ja": "調理担当者（料理長を除く）および調理補助者",
+        "zh-Hans": "厨师（不含厨师长）和助理厨师",
+        "zh-Hant": "廚師（不含主廚）及助理廚師"
+      }
+    },
+    "Manikéři a pedikéři": {
+      "language": "cs",
+      "translations": {
+        "en": "Manicurists and pedicurists",
+        "de": "Fachkräfte für Maniküre und Pediküre",
+        "es": "Manicuristas y pedicuristas",
+        "fr": "Professionnels de la manucure et de la pédicure",
+        "ms": "Pakar rawatan kuku tangan dan kaki",
+        "vi": "Thợ chăm sóc móng tay và móng chân",
+        "ja": "マニキュア・ペディキュア施術者",
+        "zh-Hans": "手足美甲师",
+        "zh-Hant": "手足美甲師"
+      }
+    },
+    "Prodavači v prodejnách": {
+      "language": "cs",
+      "translations": {
+        "en": "Shop sales assistants",
+        "de": "Verkaufskräfte im Einzelhandel",
+        "es": "Dependientes de tienda",
+        "fr": "Vendeurs en magasin",
+        "ms": "Pembantu jualan kedai",
+        "vi": "Nhân viên bán hàng tại cửa hàng",
+        "ja": "店舗販売員",
+        "zh-Hans": "商店售货员",
+        "zh-Hant": "門市銷售人員"
       }
     }
   },
@@ -770,6 +1084,120 @@
         "ja": "自動車整備工場の整備士 (H/F/X)",
         "zh-Hans": "汽车修理厂技师 (H/F/X)",
         "zh-Hant": "汽車維修廠技師 (H/F/X)"
+      }
+    },
+    "Menuisier (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "en": "Joiner (H/F/X)",
+        "cs": "Truhlář (H/F/X)",
+        "de": "Tischler (H/F/X)",
+        "es": "Carpintero (H/F/X)",
+        "ms": "Tukang kayu binaan halus (H/F/X)",
+        "vi": "Thợ mộc làm đồ gỗ (H/F/X)",
+        "ja": "建具・造作木工職人 (H/F/X)",
+        "zh-Hans": "细木工 (H/F/X)",
+        "zh-Hant": "細木工 (H/F/X)"
+      }
+    },
+    "Ouvrier de voirie (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "en": "Roadworks operative (H/F/X)",
+        "cs": "Dělník pro práce na pozemních komunikacích (H/F/X)",
+        "de": "Straßenbau- und Straßenunterhaltungsarbeiter (H/F/X)",
+        "es": "Operario de obras en la vía pública (H/F/X)",
+        "ms": "Pekerja pembinaan dan penyelenggaraan jalan (H/F/X)",
+        "vi": "Công nhân xây dựng và bảo trì đường bộ (H/F/X)",
+        "ja": "道路工事・維持管理作業員 (H/F/X)",
+        "zh-Hans": "道路施工与养护工 (H/F/X)",
+        "zh-Hant": "道路施工與養護人員 (H/F/X)"
+      }
+    },
+    "Infirmier (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "en": "Nurse (H/F/X)",
+        "cs": "Zdravotní sestra / zdravotní bratr (H/F/X)",
+        "de": "Pflegefachkraft (H/F/X)",
+        "es": "Profesional de enfermería (H/F/X)",
+        "ms": "Jururawat (H/F/X)",
+        "vi": "Điều dưỡng viên (H/F/X)",
+        "ja": "看護師 (H/F/X)",
+        "zh-Hans": "护士 (H/F/X)",
+        "zh-Hant": "護理師 (H/F/X)"
+      }
+    }
+  },
+  "dfevacancies": {
+    "Class Teacher": {
+      "language": "en",
+      "translations": {
+        "cs": "Učitel odpovědný za výuku ve třídě",
+        "de": "Lehrkraft für eine eigene Klasse",
+        "es": "Docente a cargo de una clase",
+        "fr": "Enseignant chargé d’une classe",
+        "ms": "Guru yang bertanggungjawab mengajar sesebuah kelas",
+        "vi": "Giáo viên phụ trách giảng dạy một lớp",
+        "ja": "クラスを担当する教員",
+        "zh-Hans": "班级任课教师",
+        "zh-Hant": "班級授課教師"
+      }
+    },
+    "Cover Supervisor": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník dohledu nad třídou při nepřítomnosti učitele",
+        "de": "Aufsichtskraft für Klassen bei Abwesenheit der Lehrkraft",
+        "es": "Responsable de supervisar la clase en ausencia del docente",
+        "fr": "Surveillant de classe en l’absence de l’enseignant",
+        "ms": "Penyelia kelas semasa guru tidak hadir",
+        "vi": "Nhân viên giám sát lớp khi giáo viên vắng mặt",
+        "ja": "教員不在時の授業監督担当者",
+        "zh-Hans": "教师缺席时的课堂督导员",
+        "zh-Hant": "教師缺席時的課堂督導人員"
+      }
+    },
+    "Midday Supervisor": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník dohledu nad žáky během polední přestávky",
+        "de": "Aufsichtskraft für die schulische Mittagspause",
+        "es": "Responsable de supervisar al alumnado durante la pausa del almuerzo",
+        "fr": "Surveillant des élèves pendant la pause de midi",
+        "ms": "Penyelia murid semasa rehat tengah hari",
+        "vi": "Nhân viên giám sát học sinh trong giờ nghỉ trưa",
+        "ja": "昼休みの児童・生徒の見守り担当者",
+        "zh-Hans": "学生午休值班人员",
+        "zh-Hant": "學生午休照護人員"
+      }
+    },
+    "Lunchtime Supervisor": {
+      "language": "en",
+      "translations": {
+        "cs": "Pracovník dohledu nad žáky během polední přestávky",
+        "de": "Aufsichtskraft für die schulische Mittagspause",
+        "es": "Responsable de supervisar al alumnado durante la pausa del almuerzo",
+        "fr": "Surveillant des élèves pendant la pause de midi",
+        "ms": "Penyelia murid semasa rehat tengah hari",
+        "vi": "Nhân viên giám sát học sinh trong giờ nghỉ trưa",
+        "ja": "昼休みの児童・生徒の見守り担当者",
+        "zh-Hans": "学生午休值班人员",
+        "zh-Hant": "學生午休照護人員"
+      }
+    },
+    "Higher Level Teaching Assistant": {
+      "language": "en",
+      "translations": {
+        "cs": "Asistent pedagoga s rozšířenými kompetencemi",
+        "de": "Unterrichtsassistenz mit erweiterten Aufgaben",
+        "es": "Asistente de enseñanza de nivel superior",
+        "fr": "Assistant pédagogique de niveau supérieur",
+        "ms": "Pembantu pengajaran peringkat lanjutan",
+        "vi": "Trợ giảng có trách nhiệm chuyên môn cao hơn",
+        "ja": "上級教育補助員",
+        "zh-Hans": "高级教学助理",
+        "zh-Hant": "高階教學助理"
       }
     }
   }

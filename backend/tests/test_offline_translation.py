@@ -118,7 +118,8 @@ class OfflineListingTests(unittest.TestCase):
             for text, entry in titles.items():
                 self.assertEqual(set(entry["translations"]), set(LANGUAGES) - {entry["language"]})
                 for lang in LANGUAGES:
-                    value = fixed_translation(ListingField("title", text, "", source), lang)
+                    field = listing_field({"title": text, "source": source, "company": entry.get("employer")}, "title")
+                    value = fixed_translation(field, lang)
                     self.assertTrue(value and facts_preserved(text, value), (source, lang, text))
         title = "Mitarbeiterin / Mitarbeiter (m/w/d) für die Kanalunterhaltung"
         self.assertEqual(fixed_translation(ListingField("title", title, "", "karrierenrw"), "en"),
@@ -129,6 +130,16 @@ class OfflineListingTests(unittest.TestCase):
         self.assertEqual(listing_count("cs", 2), "2 nabídky")
         self.assertEqual(listing_count("fr", 0), "0 offre")
         self.assertIn("1,234", listing_count("en", 1234))
+
+    def test_recurring_occupations_keep_workplace_meaning_and_employer_scope(self):
+        cover = listing_field({"title": "Cover Supervisor", "source": "dfevacancies"}, "title")
+        driver = listing_field({"title": "Řidiči tahačů", "source": "uradprace"}, "title")
+        self.assertEqual(fixed_translation(cover, "zh-Hans"), "教师缺席时的课堂督导员")
+        self.assertEqual(fixed_translation(driver, "en"), "Road tractor-unit drivers")
+        notice = {"title": "Veteraner till städuppdrag!", "source": "platsbanken", "company": "Veterankraft AB"}
+        self.assertEqual(fixed_translation(listing_field(notice, 'title'), 'en'), "Retirees wanted for cleaning assignments!")
+        for company in ('A military charity', None):
+            self.assertIsNone(fixed_translation(listing_field({**notice, 'company': company}, 'title'), 'en'))
 
     def test_new_repetitions_and_reversed_sponsorship_are_rejected(self):
         self.assertFalse(plausible_output("Senior Resident (Pathology)", "资深住院医师医师医师医师医师", "zh-Hans"))

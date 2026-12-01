@@ -33,6 +33,7 @@ class ListingField(NamedTuple):
     text: str
     language: str
     source: str = ''
+    employer: str = ''
 
 
 def title_parts(field, target):
@@ -49,7 +50,10 @@ def title_parts(field, target):
 def listing_field(row, kind):
     source = row.get('source') or ''
     hint = PUBLISHER_TITLE_LANGUAGES.get(source, '') if kind == 'title' else ''
-    return ListingField(kind, row[kind], hint, source)
+    correction = reviewed_titles().get(source, {}).get(row[kind]) if kind == 'title' else None
+    # Only employer-specific wording needs the company in its translation/cache key.
+    employer = (row.get('company') or '') if correction and 'employer' in correction else ''
+    return ListingField(kind, row[kind], hint, source, employer)
 
 
 @lru_cache(maxsize=1)
@@ -80,7 +84,7 @@ def reviewed_titles():
 def occupation_title(field, target):
     # A changed employer title is a different text and must never reuse this correction.
     correction = reviewed_titles().get(field.source, {}).get(field.text)
-    if correction:
+    if correction and ('employer' not in correction or correction['employer'] == field.employer):
         return field.text if target == correction['language'] else correction['translations'][target]
     body, suffix = title_parts(field, target)
     notice = NOTICE.fullmatch(body)

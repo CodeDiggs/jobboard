@@ -44,6 +44,8 @@ def audit(rows, writer):
         fields = [listing_field(row, key) for key in FIELDS if isinstance(row.get(key), str) and row[key].strip()]
         present.update(f.kind for f in fields)
         original_text = {field.kind: field.text for field in fields}
+        if any(field.employer for field in fields):
+            original_text['company'] = row['company']
         fingerprint = hashlib.sha256(json.dumps(original_text, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
         statuses = []
         for language in languages:
