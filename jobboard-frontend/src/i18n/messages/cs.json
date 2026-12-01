@@ -412,5 +412,8 @@
   "Europe": "Evropa",
   "North America": "Severní Amerika",
   "South America": "Jižní Amerika",
-  "Oceania": "Oceánie"
+  "Oceania": "Oceánie",
+  "Application deadline: {date}": "Termín pro podání přihlášky: {date}",
+  "Assignment period: {start} – {end}": "Doba trvání zakázky: {start} – {end}",
+  "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "Uchazeči musí být k dispozici pro výběrové řízení ihned nebo do dvou týdnů. Plánovaný nástup: {date}."
 }

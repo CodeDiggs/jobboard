@@ -260,6 +260,43 @@ class OfflineListingTests(unittest.TestCase):
             self.assertIsNone(offline_translation.source_language('heading', '', 'French surrounding prose'))
             self.assertEqual(offline_translation.source_language('independent English sentence', '', 'Swedish surrounding prose'), 'en')
 
+    def test_swedish_deadlines_and_ranges_use_published_calendar_dates(self):
+        from scripts.audit_listing_languages import reviewed_facts_match
+        deadline = ListingField('description', 'Sista ansökningsdag: 8 januari 2027', '', 'platsbanken')
+        period = deadline._replace(text='Uppdragsperiod: 1 februari 2027 – 31 januari 2028')
+        for lang in LANGUAGES:
+            for field in (deadline, period):
+                rendered = fixed_translation(field, lang)
+                self.assertTrue(rendered and reviewed_facts_match(field, lang, rendered))
+                self.assertIn('2027', rendered)
+            self.assertIn('2028', fixed_translation(period, lang))
+        self.assertEqual(fixed_translation(deadline, 'en'), 'Application deadline: January 8, 2027')
+        self.assertEqual(fixed_translation(period, 'zh-Hans'), '项目期限：2027年2月1日至2028年1月31日')
+        self.assertFalse(reviewed_facts_match(deadline, 'en', 'Application deadline: February 8, 2027'))
+        self.assertIsNone(fixed_translation(deadline._replace(source='another-feed'), 'zh-Hans'))
+        for text in ('Sista ansökningsdag: 29 februari 2027', 'Sista ansökningsdag: 8 januari',
+                     'Uppdragsperiod: 1 februari 2028 – 31 januari 2028',
+                     'Sista ansökningsdag: 8 januari 2027 om plats finns'):
+            self.assertIsNone(fixed_translation(deadline._replace(text=text), 'en'))
+        leap = deadline._replace(text='Sista ansökningsdag: 29 februari 2028')
+        self.assertEqual(fixed_translation(leap, 'en'), 'Application deadline: February 29, 2028')
+
+    def test_assignment_start_distinguishes_recruitment_availability(self):
+        form = ('Kandidater ska vara tillgängliga för rekryteringsprocessen omgående eller inom två veckor. '
+                'Planerad start är 1 februari 2027.')
+        field = ListingField('description', form, '', 'platsbanken')
+        self.assertEqual(fixed_translation(field, 'zh-Hans'),
+                         '应聘者须能立即或在两周内参加招聘流程。预计入职日期为2027年2月1日。')
+        self.assertIsNone(fixed_translation(field._replace(text=form.replace('två veckor', 'tre veckor')), 'zh-Hans'))
+        for sources in EMPLOYER_PASSAGES.values():
+            for employer, data in sources.items():
+                for text in data['passages']:
+                    if text.startswith('#'):
+                        for lang in LANGUAGES:
+                            value = employer_passage(text, lang, 'platsbanken', employer)
+                            self.assertIn(text, value)
+                            self.assertNotEqual(value, text)
+
     def test_english_pivot_echo_is_rejected_and_accepted_fields_are_emitted_immediately(self):
         events = []
         def model(pair, _store):

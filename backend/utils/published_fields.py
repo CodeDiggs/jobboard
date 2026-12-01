@@ -1,10 +1,13 @@
 """Render pay and board-authored reference text without interpreting publisher values."""
 import json
 import re
+from datetime import date
 from pathlib import Path
 from unicodedata import normalize
 
-from utils.site_language import ui_text
+from babel.dates import format_date
+
+from utils.site_language import formatting_locale, ui_text
 
 AMOUNT = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
 PAY = re.compile(rf"(?P<amount>[A-Z]{{3}} {AMOUNT}(?: – {AMOUNT})?)(?: (?P<period>.+))?")
@@ -79,6 +82,16 @@ SWEDISH_PAY = {
 }
 SWEDISH_GROSS = re.compile(r"Lön: fr\.o\.m\. (?P<amount>[0-9][0-9., ]* SEK) brutto, beroende på yrkeserfarenhet och kvalifikation")
 SWEDISH_HEADINGS = {"Kvalifikationer": "Qualifications", "Meriterande": "Preferred qualifications"}
+SWEDISH_MONTHS = {month: n for n, month in enumerate(
+    "januari februari mars april maj juni juli augusti september oktober november december".split(), 1)}
+SWEDISH_DATE = r"[0-9]{1,2} (?:" + "|".join(SWEDISH_MONTHS) + r") [0-9]{4}"
+SWEDISH_DATE_NOTICES = (
+    (re.compile(rf"Uppdragsperiod: (?P<start>{SWEDISH_DATE}) [–-] (?P<end>{SWEDISH_DATE})"),
+     "Assignment period: {start} – {end}"),
+    (re.compile(rf"Sista ansökningsdag: (?P<date>{SWEDISH_DATE})"), "Application deadline: {date}"),
+    (re.compile(rf"Kandidater ska vara tillgängliga för rekryteringsprocessen omgående eller inom två veckor\. Planerad start är (?P<date>{SWEDISH_DATE})\."),
+     "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}."),
+)
 
 # Exact employer sentences, including the wording and punctuation of the source.
 # Never infer sponsorship or work authorisation from a country or occupation.
@@ -141,7 +154,26 @@ def employer_passage(text, target, source, employer):
                 messages, values = catalog["passages"][template], match.groupdict()
                 break
     if messages is not None:
-        return text if target == catalog["language"] else messages[target].format(**values)
+        return text if target == catalog["language"] else messages[target].format(original=text, **values)
+    return None
+
+
+def swedish_date_notice(text, target):
+    for pattern, message in SWEDISH_DATE_NOTICES:
+        match = pattern.fullmatch(text)
+        if not match:
+            continue
+        dates = {}
+        try:
+            for name, value in match.groupdict().items():
+                day, month, year = value.split()
+                dates[name] = date(int(year), SWEDISH_MONTHS[month], int(day))
+        except ValueError:
+            return None
+        if "end" in dates and dates["end"] < dates["start"]:
+            return None
+        return ui_text(target, message, **{k: format_date(v, format="long", locale=formatting_locale(target))
+                                          for k, v in dates.items()})
     return None
 
 
@@ -153,6 +185,8 @@ def published_description(text, target, source, employer=""):
             return text if target == "en" else VISA_SENTENCES[text][target]
         if heading := SWEDISH_HEADINGS.get(text.removesuffix(":")):
             return ui_text(target, heading) + (":" if text.endswith(":") else "")
+        if rendered := swedish_date_notice(text, target):
+            return rendered
     for pattern, template in REFERENCES:
         if match := pattern.fullmatch(text):
             return ui_text(target, template, **match.groupdict())
