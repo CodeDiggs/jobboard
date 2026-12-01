@@ -7,6 +7,7 @@ import ApplicantAccount from "./components/ApplicantAccount";
 import EmployerDesk from "./components/EmployerDesk";
 import BelgianListings from "./components/BelgianListings";
 import PolishListings from "./components/PolishListings";
+import AjiraPlexListings from "./components/AjiraPlexListings";
 import { getPolishPage } from "./data/polishListings";
 import BannerSlot from "./components/BannerSlot";
 import JobList from "./components/JobList";
@@ -77,6 +78,7 @@ export default function App() {
     onCountry={navigate} onRegion={chooseRegion} regionsFailed={groups.failed} retryRegions={groups.retry} />;
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
   const hasCollection = country?.code === "BE" || country?.code === "PL";
+  const showAjiraPlex = country?.code === "KE" && !region;
   const priority = hasCollection ? jobs.filter(job => ["featured", "spotlight"].includes(job.placement_plan ?? "")) : [];
   const regular = priority.length ? jobs.filter(job => !priority.includes(job)) : jobs;
   const collection = country?.code === "BE" ? belgian : polish;
@@ -127,7 +129,7 @@ export default function App() {
           !country ? <div className="notice"><h1>Country or territory not found</h1>
             <button className="secondary-button" onClick={() => navigate(null)}>Browse all countries</button></div> : <>
           <header className="page-heading"><h1>Jobs in {region?.name ?? label}</h1>
-            {listings.data && (!hasCollection || collection.data) && <p aria-live="polite">{displayedTotal.toLocaleString()} {displayedTotal === 1 ? "listing" : "listings"}</p>}
+            {listings.data && (!hasCollection || collection.data) && <p aria-live="polite">{displayedTotal.toLocaleString()} {showAjiraPlex && "iJobBoard "}{displayedTotal === 1 ? "listing" : "listings"}</p>}
           </header>
           {!region && country.boards.length > 0 &&
             <details className="board-directory" key={country.code} open={!country.has_domestic_source || country.count === 0}>
@@ -144,7 +146,7 @@ export default function App() {
           {hasCollection && regular.length > 0 && <h2 className="section-heading">Other listings in {region?.name ?? label}</h2>}
           {listings.failed ? <Retry message="Job listings could not be loaded." onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">Loading listings…</p> :
-            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && (!hasCollection || collection.data?.total === 0) && !polish.data?.verificationStatus &&
+            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && !showAjiraPlex && (!hasCollection || collection.data?.total === 0) && !polish.data?.verificationStatus &&
             <div className="notice"><h2>No current listings</h2><p>{region ? "Try browsing the whole country." :
               country.has_domestic_source ? "Our connected sources have no current listings here." :
               "We haven’t connected a domestic job board for " + label + " yet."}</p>
@@ -156,6 +158,7 @@ export default function App() {
             <span>Page {currentPage} of {pages}</span>
             <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage + 1, route.collectionPage)} disabled={currentPage === pages}>Next</button>
           </nav>}
+          {showAjiraPlex && <AjiraPlexListings />}
         </>}
       </div>
     </main>

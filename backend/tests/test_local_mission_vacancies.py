@@ -1,5 +1,6 @@
 import unittest
 from datetime import datetime, timezone
+from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
@@ -13,6 +14,34 @@ def soup(markup):
 
 
 class LocalMissionTests(unittest.TestCase):
+    def test_nairobi_uses_one_notice_and_the_local_closing_time(self):
+        markup = ('<div id="main"><p>Roles available: Visa officers</p><p>Expected vacancies: Multiple</p>'
+                  '<p>Positions at the Department of Home Affairs in Nairobi.</p><p>How to apply:</p>'
+                  '<p>The closing date for applications is Wednesday 9 December 2026, 4.30pm (Nairobi Time).</p>'
+                  '<table><tr><td>Position:</td><td>Senior Visa Processing Officer</td></tr>'
+                  '<tr><td>Place of Work:</td><td>Australian High Commission, Nairobi, Kenya</td></tr></table></div>'
+                  f'<a href="{dfat.TERMS}">Copyright</a>')
+        deadline = int(datetime(2026, 12, 9, 13, 30, tzinfo=timezone.utc).timestamp())
+
+        def jobs(html, now=deadline - 1):
+            with patch.object(dfat, "page", return_value=soup(html)), patch.object(dfat.time, "time", return_value=now):
+                return list(dfat.fetch_dfat("dfatke"))
+
+        job, = jobs(markup)
+        self.assertEqual((job["title"], job["region"], job["country"], job["expires_at"]),
+                         ("Senior Visa Processing Officer", "Nairobi", "Kenya", deadline))
+        self.assertEqual(job["company"], "Australian Government Department of Home Affairs")
+        self.assertEqual(job["apply_url"], dfat.CATALOG["dfatke"]["site"])
+        self.assertEqual(jobs(markup, deadline), [])
+        self.assertEqual(jobs(markup.replace("Nairobi, Kenya", "Kampala, Uganda")), [])
+        self.assertEqual(jobs(markup.replace("at the Department of Home Affairs", "for a private employer")), [])
+        self.assertEqual(jobs(markup.replace("How to apply:", "How to apply: All rights reserved")), [])
+        self.assertEqual(list(dfat.nairobi(soup('<main id="main">Currently no vacancies.</main>'), "")), [])
+        for incomplete in (markup.replace("4.30pm", "TBC"), markup.replace("Roles available:", "Careers"),
+                           markup.replace("Place of Work:", "Contact:"), markup.replace(dfat.TERMS, "/other")):
+            with self.assertRaises(ValueError):
+                jobs(incomplete)
+
     def test_embassy_tables_only_advertised_dfat_roles_in_the_named_city(self):
         key = "d5a7bda2-0282-4717-811f-ed7c8938e044"
         heading = "<h3>Status of current selection exercises</h3><p>Current selection exercises in Hanoi</p>"
