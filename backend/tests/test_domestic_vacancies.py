@@ -2,6 +2,7 @@ import json
 import unittest
 from datetime import datetime, timezone
 from email.utils import format_datetime
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
@@ -10,10 +11,15 @@ import click
 from bs4 import BeautifulSoup
 
 from app import create_app
+from utils.cariere import fetch_cariere
+from utils.chile import fetch_chile
 from utils.edmonton import fetch_edmonton
+from utils.eu_careers import fetch_eu_careers
 from utils.helsinki import _workplace, fetch_helsinki
 from utils.icmr import ZONE, _notice
 from utils.import_jobs import publish_snapshot, refresh_source
+from utils.teaching_vacancies import JOBS, collect
+from utils.source_policy import BASE_FIELDS, PUBLIC_SCOPES
 
 
 def response(*, data=None, body="", headers=None):
@@ -24,6 +30,78 @@ def response(*, data=None, body="", headers=None):
 
 
 class DomesticVacancyTests(unittest.TestCase):
+    def test_teaching_recovers_missing_tied_dates_and_drops_withdrawn_urls(self):
+        def job(slug):
+            return {"@type": "JobPosting", "url": JOBS + slug, "title": slug,
+                    "validThrough": "2099-01-01T09:00:00+00:00", "jobLocation": {"address": {"addressCountry": "GB"}}}
+
+        ids = [f"school-{n}" for n in range(102)]
+        manifest = dict.fromkeys(ids, "edition")
+        bulk = [job(slug) for slug in ids[:100]]
+        pages = [{"meta": {"totalPages": 2, "count": 102}, "data": batch} for batch in (bulk, bulk[-2:])]
+        with patch("utils.teaching_vacancies.fetch_json", side_effect=[*pages, job(ids[100]), None]) as fetch:
+            rows = collect(None, manifest, {"withdrawn": ["edition", job("withdrawn")]})
+            self.assertEqual(set(rows), set(ids[:-1]))
+            self.assertEqual(rows[ids[100]][1]["apply_url"], JOBS + ids[100])
+            self.assertEqual(fetch.call_count, 4)
+        with patch("utils.teaching_vacancies.fetch_json") as fetch:
+            self.assertEqual(collect(None, dict.fromkeys(rows, "edition"), rows), rows)
+            fetch.assert_not_called()
+
+    def test_moldovan_feed_reconciles_offsets_extensions_and_repetitions(self):
+        def vacancy(n, end, extension=None):
+            return {"id": n, "vacancy_link": f"https://cariere.gov.md/job/*/{n}", "post_vacant": "Inspector",
+                    "authority": "Authority", "locality_id": 1, "localitatea": "MUN. CHISINAU",
+                    "publication_date": "2000-01-01 12:00:00", "expiration_date": end, "extended_date": extension}
+
+        expired, future = "2001-01-01 12:00:00", "2099-01-01 12:00:00"
+        first = {"total": 3, "filters": {"offset": 0}, "data": [vacancy(1, expired, future), vacancy(2, expired)]}
+        second = {"total": 0, "filters": {"offset": 2}, "data": [vacancy(3, future)]}
+        with patch("utils.cariere.fetch_response") as fetch:
+            fetch.side_effect = [response(data=first), response(data=second)]
+            self.assertEqual([r["id"] for r in fetch_cariere()], ["1", "3"])
+            self.assertEqual(fetch.call_args.kwargs["params"]["offset"], 2)
+            second["data"] = [vacancy(1, future)]
+            fetch.side_effect = [response(data=first), response(data=second)]
+            with self.assertRaises(ValueError):
+                list(fetch_cariere())
+
+    def test_eu_careers_reads_all_pages_and_only_reviewed_employers(self):
+        def card(slug, company, town):
+            return f'''<div class="eujmp-vacancy-result"><a class="eujmp-vacancy-result__title" href="/jobs/{slug}_en">Job</a>
+                <ul class="eujmp-vacancy-result__top-meta"><li>{company}</li><li><time datetime="2099-01-01T09:00:00Z"></time></li></ul>
+                <ul><li><span class="eujmp-vacancy-result__location-icon"></span>{town}</li></ul></div>'''
+
+        first = card("one", "European Commission", "Luxembourg, Luxembourg") + '<div>Showing results 1 to 1</div>'
+        next_page = '<nav class="ecl-pagination"><a href="?page=1" aria-label="Go to next page">Next</a></nav>'
+        second = card("two", "Unreviewed publisher", "Tallinn, Estonia") + '<div>Showing results 1 to 2</div>'
+        with patch("utils.eu_careers.fetch_response") as fetch:
+            fetch.side_effect = [response(body=first + next_page), response(body=second)]
+            job, = fetch_eu_careers()
+            self.assertEqual((job["country"], job["region"]), ("Luxembourg", "Luxembourg"))
+            self.assertEqual(fetch.call_count, 2)
+            fetch.side_effect = [response(body=first + next_page), response(body=second.replace("to 2", "to 4"))]
+            with self.assertRaises(ValueError):
+                list(fetch_eu_careers())
+
+    def test_chile_requires_permission_before_requesting_the_export(self):
+        with patch("utils.chile.grants", return_value={}), patch("utils.chile.fetch_response") as fetch:
+            with self.assertRaisesRegex(ValueError, "disabled"):
+                list(fetch_chile())
+            fetch.assert_not_called()
+
+    def test_chile_filters_cancelled_calls_and_uses_the_original_application(self):
+        grant = {"reference": "unit-test", "markets": ["CL"], "method": "api", "fields": list(BASE_FIELDS),
+                 "scopes": list(PUBLIC_SCOPES), "deadline_timezone": "America/Santiago"}
+        header = "ID Convocatoria,Estado,Fecha Inicio Convocatoria,Fecha Cierre Convocatoria,Región del Cargo,URL Base,Cargo,Servicio,Fecha_Actualizacion\n"
+        url = "https://www.empleospublicos.cl/pub/convocatorias/convFicha.aspx?i=123"
+        row = f"123,Aprobado,2000-01-01,2099-01-01 17:00:00,Región de Coquimbo,{url},Analista,Servicio,2026-11-30\n"
+        feed = response()
+        feed.raw = BytesIO((header + row + row.replace("Aprobado", "Empleo sin Efecto")).encode())
+        with patch("utils.chile.grants", return_value={"clserviciocivil": grant}), patch("utils.chile.fetch_response", return_value=feed):
+            job, = fetch_chile()
+            self.assertEqual((job["id"], job["region"], job["apply_url"]), ("123", "Región de Coquimbo", url))
+
     def test_edmonton_checks_count_original_id_and_edition_freshness(self):
         now = datetime.now(timezone.utc).replace(microsecond=0)
         header = "Job Title,Job Number,Posted Date,Closing Date,URL\n"

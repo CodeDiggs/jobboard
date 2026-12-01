@@ -20,6 +20,10 @@ from utils.jersey import fetch_jersey
 from utils.edmonton import fetch_edmonton
 from utils.helsinki import fetch_helsinki
 from utils.icmr import fetch_icmr
+from utils.teaching_vacancies import fetch_teaching_vacancies
+from utils.eu_careers import fetch_eu_careers
+from utils.cariere import fetch_cariere
+from utils.chile import fetch_chile
 from utils.partner_feed import fetch_partner
 from utils.public_datasets import fetch_czechia, fetch_france, fetch_latvia, fetch_nyc, fetch_taiwan
 from utils.euskadi import fetch_euskadi
@@ -154,11 +158,12 @@ def source_rows(source):
     feeds = {"platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
              "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "edmonton": fetch_edmonton,
-             "helsinkicity": fetch_helsinki, "icmr": fetch_icmr}
+             "helsinkicity": fetch_helsinki, "icmr": fetch_icmr, "dfevacancies": fetch_teaching_vacancies,
+             "eucareers": fetch_eu_careers, "carieremd": fetch_cariere}
     if source in feeds:
         return feeds[source]()
     method = grants()[source].get("method")
-    partner_apis = {"hkcivil": fetch_hkcivil, "reliefweb": fetch_reliefweb}
+    partner_apis = {"hkcivil": fetch_hkcivil, "reliefweb": fetch_reliefweb, "clserviciocivil": fetch_chile}
     if method == "api" and source in partner_apis:
         return partner_apis[source]()
     if source == "gaijinpot" and method == "html":

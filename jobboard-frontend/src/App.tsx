@@ -124,6 +124,14 @@ export default function App() {
           <header className="page-heading"><h1>Jobs in {region?.name ?? label}</h1>
             {listings.data && (country.code !== "BE" || belgian.data) && <p aria-live="polite">{displayedTotal.toLocaleString()} {displayedTotal === 1 ? "listing" : "listings"}</p>}
           </header>
+          {!region && country.boards.length > 0 &&
+            <details className="board-directory" key={country.code} open={!country.has_domestic_source || country.count === 0}>
+              <summary>Search local job boards</summary>
+              <nav className="external-boards" aria-label="Local job boards">
+                {country.boards.map(board => <a key={board.url} href={board.url} target="_blank" rel="noopener noreferrer">
+                  {board.name} <span aria-hidden="true">↗</span></a>)}
+              </nav>
+            </details>}
           <BannerSlot country={country.code} />
           {priority.length > 0 && <><h2 className="section-heading">Featured jobs</h2><JobList jobs={priority} /></>}
           {country.code === "BE" && <><BelgianListings {...belgian}
@@ -135,11 +143,6 @@ export default function App() {
             <div className="notice"><h2>No current listings</h2><p>{region ? "Try browsing the whole country." :
               country.has_domestic_source ? "Our connected sources have no current listings here." :
               "We haven’t connected a domestic job board for " + label + " yet."}</p>
-              {!region && country.boards.length > 0 && <nav className="external-boards" aria-label="External job boards">
-                <h3>Search directly</h3>
-                {country.boards.map(board => <a key={board.url} href={board.url} target="_blank" rel="noopener noreferrer">
-                  {board.name} <span aria-hidden="true">↗</span></a>)}
-              </nav>}
               <button className="secondary-button" onClick={() => region ? chooseRegion(null) : navigate(null)}>
                 {region ? "Browse all jobs in " + label : "Browse other countries"}
               </button></div>}</>}
