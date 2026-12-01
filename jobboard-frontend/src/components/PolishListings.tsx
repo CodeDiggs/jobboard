@@ -12,6 +12,9 @@ export default function PolishListings({ data, failed, retry, selectPage }: Prop
     : <>
       <p className="collection-credit">{data.total.toLocaleString()} {data.total === 1 ? "listing" : "listings"} ·{" "}
         <a href="https://solid.jobs/" target="_blank" rel="noopener noreferrer">SOLID.Jobs</a></p>
+      <p className="collection-credit">Workplaces checked against{" "}
+        <a href="https://github.com/CodeDiggs/jobboard/blob/main/docs/source-coverage.md#polish-workplace-verification"
+          target="_blank" rel="noopener noreferrer">Statistics Poland’s locality register</a>.</p>
       {data.verificationStatus && <p className="collection-credit">{data.verificationStatus}</p>}
       <div className="job-grid">{data.offers.map(offer => <article className="job-card" key={offer.href}>
         <p className="company">{offer.company}</p>

@@ -18,10 +18,12 @@ from extensions import db
 from models import SolidOffer, SolidPlace, SourceRefresh
 from utils.feed_common import AGENT
 from utils.listing_version import mark_listings_changed
+from utils.polish_workplaces import confirms_local_assignment, employer_text, foreign_assignment, registered_workplace
 
 SITE = "https://solid.jobs"
 DIVISIONS = ("IT", "Engineering", "Marketing", "Sales", "HR", "Logistics", "Finances", "Other")
 SOURCE = "solidjobs"
+WORKPLACE_REVIEW = "solidjobs-pl-workplaces-v2"
 CAMPAIGN = "ijoboard"
 PAGE_SIZE = 200
 HOUR = 3600
@@ -45,6 +47,10 @@ def timestamp(value):
 
 def inventory(session):
     current = {}
+    # Both firms have advertised overseas assignments using Polish recruiting offices.
+    require_employer_location = {"contrain", "h2b group"}
+    uncorroborated = set()
+    excluded = set()
     now = time.time()
     for division in DIVISIONS:
         page, received = 0, 0
@@ -69,13 +75,21 @@ def inventory(session):
             received += len(data["jobs"])
             for job in data["jobs"]:
                 key = str(UUID(job["jobOfferKey"]))
-                if job["isRemote"] is not False or not job["locations"]:
+                if job["isRemote"] is not False or not any(map(registered_workplace, job["locations"] or [])):
                     continue
                 starts, ends = timestamp(job["validFrom"]), timestamp(job["validTo"])
                 if not starts <= now < ends:
                     continue
                 if not offer_link(job["url"]) or not job["title"] or not job["company"]:
                     raise ValueError("Invalid original SOLID.Jobs offer")
+                text = employer_text(job.get("description"))
+                employer = job["company"].strip().casefold()
+                if foreign_assignment(job["title"], text):
+                    require_employer_location.add(employer)
+                    excluded.add(key)
+                    continue
+                if not confirms_local_assignment(text, job["locations"]):
+                    uncorroborated.add(key)
                 stamp = json.dumps([job["updatedAt"], job["locations"], job["url"]], ensure_ascii=False)
                 row = dict(key=key, title=job["title"], company=job["company"], link=job["url"],
                            starts=starts, ends=ends, signature=hashlib.sha256(stamp.encode()).hexdigest())
@@ -87,11 +101,13 @@ def inventory(session):
                 break
         if received != expected:
             raise ValueError("SOLID.Jobs division count changed during pagination")
-    return current
+    return {key: row for key, row in current.items() if key not in excluded and
+            (key not in uncorroborated or row["company"].strip().casefold() not in require_employer_location)}
 
 
 def reconcile(rows):
     existing = {job.key: job for job in db.session.scalars(db.select(SolidOffer))}
+    first_review = db.session.get(SourceRefresh, WORKPLACE_REVIEW) is None
     changed = False
     for key, row in rows.items():
         job = existing.pop(key, None)
@@ -104,6 +120,11 @@ def reconcile(rows):
             job.places.clear()
             job.checked = 0
             job.retry_after = 0
+        elif first_review:
+            for place in list(job.places):
+                if not registered_workplace(place.city):
+                    job.places.remove(place)
+                    changed = True
         for field, value in row.items():
             if getattr(job, field) != value:
                 changed |= bool(job.places)
@@ -113,7 +134,7 @@ def reconcile(rows):
         db.session.delete(job)
     if changed:
         mark_listings_changed()
-    db.session.merge(SourceRefresh(source=SOURCE, started_ns=time.time_ns()))
+    db.session.merge(SourceRefresh(source=WORKPLACE_REVIEW, started_ns=time.time_ns()))
     db.session.commit()
 
 
@@ -137,7 +158,7 @@ def polish_places(html, notice_url):
                 if isinstance(country, dict):
                     country = country.get("name")
                 city = (address.get("addressLocality") or "").strip()
-                if country == "PL" and 0 < len(city) <= 150:
+                if country == "PL" and registered_workplace(city):
                     cities.add(city)
             return sorted(cities)
     return []
@@ -169,7 +190,8 @@ def verify_offer(session, link):
 def visible_offers(region=""):
     now = int(time.time())
     where = SolidOffer.places.any(SolidPlace.city == region) if region else SolidOffer.places.any()
-    return db.select(SolidOffer).where(SolidOffer.starts <= now, SolidOffer.ends > now, where)
+    reviewed = db.select(SourceRefresh.source).where(SourceRefresh.source == WORKPLACE_REVIEW).exists()
+    return db.select(SolidOffer).where(reviewed, SolidOffer.starts <= now, SolidOffer.ends > now, where)
 
 
 def country_count(region=""):
@@ -233,7 +255,7 @@ def run_solid_loop(app):
             try:
                 with path.open("a") as lock, app.app_context():
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                    stamp = db.session.scalar(db.select(SourceRefresh.started_ns).where(SourceRefresh.source == SOURCE))
+                    stamp = db.session.scalar(db.select(SourceRefresh.started_ns).where(SourceRefresh.source == WORKPLACE_REVIEW))
                     db.session.remove()
                     if not stamp or time.time_ns() - stamp >= HOUR * 1_000_000_000:
                         reconcile(inventory(session))

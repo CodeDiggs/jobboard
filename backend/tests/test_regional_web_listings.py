@@ -6,10 +6,11 @@ from uuid import uuid4
 
 from app import create_app
 from extensions import db
-from models import SolidOffer, SolidPlace
+from models import SolidOffer, SolidPlace, SourceRefresh
 from utils import karriere_nrw as nrw, solid_jobs as solid
 from utils.import_jobs import publish_snapshot
 from utils.listing_version import listing_version
+from utils.polish_workplaces import registered_workplace
 from utils.source_policy import authorized
 
 
@@ -65,7 +66,7 @@ class RegionalListingsTests(unittest.TestCase):
     def test_workplaces_require_original_country_and_notice_id(self):
         url = "https://solid.jobs/offer/12/engineer"
         places = [{"address": {"addressCountry": c, "addressLocality": p}} for c,p in
-                  [("DE", "Berlin"), ("PL", "Kraków"), ("PL", "Kraków"), ("CZ", "Praga")]]
+                  [("DE", "Berlin"), ("PL", "Kraków"), ("PL", "Kraków"), ("CZ", "Praga"), ("PL", "Rotterdam")]]
         job = {"@type":"JobPosting", "identifier":{"value":"12"}, "jobLocation":places}
         def markup(data):
             return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
@@ -73,6 +74,38 @@ class RegionalListingsTests(unittest.TestCase):
         self.assertEqual(solid.polish_places(markup(dict(job, jobLocationType="TELECOMMUTE")), url), [])
         self.assertEqual(solid.polish_places(markup(job), url.replace("/12/", "/13/")), [])
         self.assertFalse(solid.offer_link("https://solid.jobs.example.org/offer/12/engineer"))
+
+    def test_city_labels_and_recruiter_offices_need_workplace_evidence(self):
+        for label in ("Pass", "Sosnowiec 41-200", "okolice Poznania", "Przylep, Zielona Góra"):
+            self.assertTrue(registered_workplace(label), label)
+        for label in ("Rotterdam", "Kraków, Rotterdam", "War", "Polska"):
+            self.assertFalse(registered_workplace(label), label)
+        def offer(company, description):
+            return dict(jobOfferKey=str(uuid4()), title="Technician", company=company, description=description,
+                        isRemote=False, locations=["Kraków"], validFrom="2001-01-01T00:00:00+01:00",
+                        validTo="2099-12-01T00:00:00+01:00", updatedAt="2026-11-30T01:00:00+01:00", url=self.link)
+        abroad = offer("Recruitment office", "Praca w Holandii w miejscowości Rotterdam.")
+        unclear = offer("Recruitment office", "Zakres obowiązków: obsługa maszyn.")
+        local = offer("Recruitment office", "Miejsce pracy: Kraków. Kontakt z klientami w Niemczech.")
+        foreign_client = offer("Software company", "Współpraca z klientem z Belgii.")
+        fixed_term = offer("H2B Group", "Lokalizacja: Niemcy, okolice Hamburga.")
+        accommodation = offer("Agency", "Praca zmianowa oraz ubezpieczenie na terenie Holandii.")
+        jobs = [unclear, local, foreign_client, abroad, fixed_term, accommodation]
+        session = MagicMock()
+        session.get.return_value = response(dict(pageIndex=0,totalPages=1,totalCount=len(jobs),jobs=jobs))
+        self.assertEqual(set(solid.inventory(session)), {local["jobOfferKey"], foreign_client["jobOfferKey"]})
+
+    def test_old_workplaces_are_hidden_until_an_independent_location_review(self):
+        with self.app.app_context():
+            job = SolidOffer(**self.row, checked=int(time.time()))
+            job.places.extend([SolidPlace(city="Rotterdam"), SolidPlace(city="Poznań")])
+            db.session.add_all([job, SourceRefresh(source=solid.SOURCE, started_ns=time.time_ns())])
+            db.session.commit()
+            self.assertEqual(solid.country_count(), 0)
+            solid.reconcile({self.key:self.row})
+            self.assertEqual(solid.country_count(), 1)
+            self.assertEqual(solid.country_count("Rotterdam"), 0)
+            self.assertEqual(solid.country_count("Poznań"), 1)
 
     def test_website_offers_visible_only_in_html_and_withdrawals_survive_refresh(self):
         with self.app.app_context():

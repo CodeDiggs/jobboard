@@ -7,6 +7,7 @@
 <main data-total="{{ total }}" data-page="{{ page }}" data-pages="{{ pages }}">
   <h1>Jobs in {{ region or "Poland" }} on SOLID.Jobs</h1>
   <p>{{ total }} listings</p>
+  <p>Workplaces checked against <a href="https://github.com/CodeDiggs/jobboard/blob/main/docs/source-coverage.md#polish-workplace-verification">Statistics Poland’s locality register</a>.</p>
   {% if pending %}
   <p class="verification-status">Checking workplace locations for {{ "{:,}".format(pending) }} more {{ "offer" if pending == 1 else "offers" }}.</p>
   {% endif %}
