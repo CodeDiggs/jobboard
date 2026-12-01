@@ -66,7 +66,9 @@ def market_sources(code, approvals):
     for source, policy in CATALOG.items():
         if code not in policy["markets"]:
             continue
-        if authorized(source, approvals) and (policy["access"] == "open" or
+        if policy["access"] == "website":
+            opened.append(source)
+        elif authorized(source, approvals) and (policy["access"] == "open" or
                 any(market in approvals[source]["markets"] for market in (code, "*"))):
             opened.append(source)
         elif policy["access"] == "review":

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../context/auth";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
+import ThemeToggle from "./ThemeToggle";
 
 export default function TopNav({ onHome, onEmployers, onAccount, online, streaming, publicPreview }: {
   onHome: () => void; onEmployers: () => void; onAccount: () => void; online: boolean | null; streaming: boolean; publicPreview: boolean | null;
@@ -16,6 +17,7 @@ export default function TopNav({ onHome, onEmployers, onAccount, online, streami
     </div>
     <div className="header-actions">
       <span className="connection" title={status}><i data-online={online} />{status}</span>
+      <ThemeToggle />
       <button className="text-button employer-link" onClick={onEmployers}>For employers</button>
       {publicPreview === false && (user ? <>
         <button className="text-button" onClick={onAccount}>My account</button>

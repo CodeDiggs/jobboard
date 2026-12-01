@@ -19,6 +19,8 @@ def post_worker_init(worker):
         from utils.hosted_refresh import run_refresh_loop
         from utils.platsbanken_stream import run_stream_loop
         from utils.forem import run_forem_loop
+        from utils.solid_jobs import run_solid_loop
+        Thread(target=run_solid_loop, args=(app,), daemon=True, name="polish-website-jobs").start()
         Thread(target=run_forem_loop, args=(app,), daemon=True, name="belgian-job-editions").start()
         Thread(target=run_stream_loop, args=(app,), daemon=True, name="swedish-job-changes").start()
         for group in ("frequent", "bulk"):

@@ -1,4 +1,9 @@
 {
+  "karrierenrw": {"name":"Karriere.NRW · North Rhine-Westphalia","markets":["DE"],"access":"open","site":"https://open.nrw/dataset/stellenangebote_des_stellenmarkt_nrw_1568013545","terms":"https://www.govdata.de/dl-de/by-2-0","credit":"Karriere.NRW · Ministerium der Finanzen des Landes NRW / Open.NRW · dl-de/by-2-0 · Selected fields and standardized region.","refresh_minutes":60,"allow_empty":true,"publisher_apply":true},
+  "solidjobs": {"name":"SOLID.Jobs","markets":["PL"],"access":"website","site":"https://solid.jobs/","terms":"https://solid.jobs/api-ofert-pracy","credit":"SOLID.Jobs","refresh_minutes":60},
+  "inpa": {"name":"inPA · Italian public recruitment","markets":["IT"],"access":"review","site":"https://www.inpa.gov.it/","terms":"https://www.inpa.gov.it/note-legali-app/"},
+  "uzt": {"name":"Lithuanian Employment Service","markets":["LT"],"access":"review","site":"https://uzt.lt/","terms":"https://data.gov.lt/datasets/2894/"},
+  "dczua": {"name":"State Employment Service of Ukraine","markets":["UA"],"access":"review","site":"https://www.dcz.gov.ua/","terms":"https://data.gov.ua/dataset/0000000"},
   "clserviciocivil": {"name":"Empleos Públicos · Servicio Civil","markets":["CL"],"access":"agreement","site":"https://www.empleospublicos.cl/","terms":"https://reporte.serviciocivil.cl/datos/convocatorias-empleos-publicos/"},
   "epraca": {"name":"ePraca · public employment services","markets":["PL"],"access":"restricted","site":"https://oferty.praca.gov.pl/","terms":"https://oferty.praca.gov.pl/portal/assets/for-integrators/warunki-udostepniania-ofert-pracy-z-systemu-ePraca.pdf"},
   "zadpsa": {"name":"South Africa · Department of Public Service and Administration","markets":["ZA"],"access":"agreement","site":"https://www.dpsa.gov.za/","terms":"https://www.dpsa.gov.za/terms-of-use/"},
