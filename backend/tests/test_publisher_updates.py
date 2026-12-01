@@ -68,6 +68,51 @@ class PublisherUpdatesTests(unittest.TestCase):
         self.assertEqual(client.get("/api/jobs?country=NL&region=Utrecht&page=1").json["total"], 1)
         self.assertEqual(client.get("/api/jobs?country=NL&region=Ankara&page=1").json["total"], 0)
 
+    def test_curacao_requires_a_verified_base_in_the_original_job(self):
+        url = werken_nederland.SITE + "/vacatures/adviseur-curacao-123"
+        item = {"@type": "JobPosting", "title": "Adviseur", "identifier": {"value": "123"},
+                "hiringOrganization": {"name": "Public employer"}, "datePosted": "2000-01-01",
+                "validThrough": "2099-06-30", "jobLocation": {"address": {"addressCountry": "NL", "addressLocality": "Curacao"}}}
+        base = "Je werkt vanuit onze locatie op Curaçao."
+        def notice(text=base, data=None):
+            return (f'<link rel="canonical" href="{url}"><script type="application/ld+json">'
+                    + json.dumps(item if data is None else data) + '</script>'
+                    + f'<section id="bijzonderheden_anchor"><p>{text}</p></section>'
+                    + f'<aside><p>{base}</p></aside>')
+        row = werken_nederland.listing(notice(), url, curacao=True)
+        self.assertEqual((row["country"], row["region"], row["locations"]), ("Curaçao", "", []))
+        with patch.object(werken_nederland, "inventory", return_value={url: "1", url.replace("curacao", "utrecht"): "2"}), \
+             patch.object(werken_nederland, "download", return_value=(True, row.copy())) as download:
+            published, = source_rows("werkencw")
+            download.assert_called_once_with(url, curacao=True)
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        with app.app_context():
+            publish_snapshot("werkencw", [published], 1)
+        client = app.test_client()
+        self.assertEqual(client.get("/api/jobs?country=CW&page=1").json["total"], 1)
+        self.assertEqual(client.get("/api/jobs?country=NL&page=1").json["total"], 0)
+        with app.app_context():
+            publish_snapshot("werkencw", [], 2)
+        self.assertEqual(client.get("/api/jobs?country=CW&page=1").json["total"], 0)
+        for html in (notice("Je werkt in Den Haag en reist soms naar Curaçao."),
+                     notice().replace('"addressLocality": "Curacao"', '"addressLocality": "Willemstad"'),
+                     notice(data=dict(item, jobLocationType="TELECOMMUTE")), notice() + "Alle rechten voorbehouden"):
+            self.assertIsNone(werken_nederland.listing(html, url, curacao=True))
+        with self.assertRaisesRegex(ValueError, "employer text"):
+            werken_nederland.listing(notice().replace("bijzonderheden_anchor", "related"), url, curacao=True)
+
+    def test_curacao_excludes_closed_and_future_notices_and_rejects_incomplete_checks(self):
+        first = werken_nederland.SITE + "/vacatures/example-curacao-1"
+        second = werken_nederland.SITE + "/vacatures/example-cura%C3%A7ao-2"
+        with patch.object(werken_nederland, "inventory", return_value={first: "1", second: "2"}), \
+             patch.object(werken_nederland, "download") as download:
+            download.side_effect = [(True, {"opens": "2000-01-01", "expires_at": 1}),
+                                    (True, {"opens": "2099-01-01", "expires_at": 4102444800})]
+            self.assertEqual(list(source_rows("werkencw")), [])
+            download.side_effect = [(True, None), (False, None)]
+            with self.assertRaisesRegex(ValueError, "Incomplete Curaçao"):
+                list(source_rows("werkencw"))
+
     def test_queensland_workplace_agency_and_portal_links(self):
         def card(org, location, link):
             return BeautifulSoup(f'<li><h3><a href="{link}"><span class="result-title"><strong>Teacher</strong>, {org}</span></a></h3>'

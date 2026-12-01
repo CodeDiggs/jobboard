@@ -14,7 +14,7 @@ from utils.mission_editions import EDITION_SOURCES
 from utils.source_policy import CATALOG
 
 MINUTE_NS = 60 * 1_000_000_000
-FREQUENT = {"jerseyjobs", "jinji", "helsinkicity", "irishhea", "eucareers", "carieremd", getonboard.SOURCE}
+FREQUENT = {"jerseyjobs", "jinji", "helsinkicity", "irishhea", "eucareers", "carieremd", "werkencw", getonboard.SOURCE}
 
 
 def refresh_due(app, *, group=None, retry_after=None):

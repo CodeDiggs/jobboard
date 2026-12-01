@@ -10,6 +10,7 @@ from datetime import date, datetime, time as midnight
 from itertools import islice
 from pathlib import Path
 from threading import local
+from urllib.parse import unquote
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 
@@ -27,6 +28,12 @@ ZONE = ZoneInfo("Europe/Amsterdam")
 HTTP = local()
 LOGGER = logging.getLogger(__name__)
 NOTICE = re.compile(re.escape(SITE) + r"/vacatures/[^/?#]+$")
+CURACAO = r"cura[cç]ao"
+ISLAND_NOTICE = re.compile(r"(?:^|-)" + CURACAO + r"(?:-|$)", re.I)
+ISLAND_BASE = re.compile(
+    r"(?:^|[.!?]\s+)(?:je werkt vanuit (?:onze |de )?(?:locatie|vestiging|kantoor) op "
+    r"|(?:je |jouw |de )?standplaats\s*(?:is\s+|:\s*)|je werkt (?:op locatie )?op )"
+    + CURACAO + r"\b", re.I)
 REGISTER = Path(__file__).resolve().parents[1] / "data/dutch-localities.txt"
 LOCALITIES = {name.casefold(): name for name in REGISTER.read_text(encoding="utf-8").splitlines()
               if name and not name.startswith("#")}
@@ -73,12 +80,25 @@ def inventory():
     return entries
 
 
-def listing(html, url):
+def has_curacao_base(html, towns):
+    if not any(re.fullmatch(CURACAO, town, re.I) for town in towns):
+        return False
+    body = BeautifulSoup(html, "html.parser")
+    sections = body.select("#bijzonderheden_anchor, #dit_ga_je_doen_anchor, #hier_kom_je_te_werken_anchor")
+    if not sections:
+        raise ValueError("Missing employer text on Curaçao vacancy")
+    return any(ISLAND_BASE.search(" ".join(part.stripped_strings))
+               for section in sections for part in section.select("p, li"))
+
+
+def listing(html, url, *, curacao=False):
     if re.search(r"alle rechten voorbehouden|all rights reserved|(?:deze vacature|deze tekst) mag niet worden overgenomen", html, re.I):
         return None
     head = BeautifulSoup(html, "html.parser", parse_only=SoupStrainer(["script", "link"]))
     canonical = head.select_one('link[rel="canonical"][href]')
     if not canonical or canonical["href"] != url:
+        if curacao:
+            raise ValueError("Missing canonical Curaçao vacancy")
         return None
     for script in head.select('script[type="application/ld+json"]'):
         data = json.loads(script.get_text(), strict=False)
@@ -94,20 +114,28 @@ def listing(html, url):
         closes = datetime.combine(date.fromisoformat(data["validThrough"][:10]), midnight.min, ZONE)
         places = data.get("jobLocation") or []
         towns = []
+        address_countries = ("NL", "CW") if curacao else ("NL",)
         for place in places if isinstance(places, list) else [places]:
             address = place.get("address") or {}
             city = (address.get("addressLocality") or "").strip()
-            if address.get("addressCountry") == "NL" and city and city not in towns:
+            if address.get("addressCountry") in address_countries and city and city not in towns:
                 towns.append(city)
         if not towns or data.get("jobLocationType") == "TELECOMMUTE":
             return None
-        return {"id": ref, "title": title, "company": company, "country": "Netherlands", "region": towns[0],
-                "locations": [("Netherlands", town) for town in towns[1:]], "apply_url": url,
+        country = "Netherlands"
+        if curacao:
+            if not has_curacao_base(html, towns):
+                return None
+            country, towns = "Curaçao", [""]  # The publisher identifies the island, without naming a city.
+        return {"id": ref, "title": title, "company": company, "country": country, "region": towns[0],
+                "locations": [(country, town) for town in towns[1:]], "apply_url": url,
                 "opens": opens.isoformat(), "expires_at": int(closes.timestamp())}
+    if curacao:
+        raise ValueError("Missing job posting on Curaçao vacancy")
     return None
 
 
-def download(url):
+def download(url, *, curacao=False):
     # Four readers, each paused before every request, stay below the published 10 requests/second.
     if not hasattr(HTTP, "session"):
         HTTP.session = requests.Session()
@@ -122,10 +150,26 @@ def download(url):
             response.raise_for_status()
             if response.status_code != 200 or "text/html" not in response.headers.get("Content-Type", ""):
                 return False, None
-            return True, listing(response.content.decode("utf-8-sig"), url)
+            return True, listing(response.content.decode("utf-8-sig"), url, curacao=curacao)
     except (requests.RequestException, UnicodeError, json.JSONDecodeError):
         # Retry just this notice on the next inventory pass. Never cache an error as a withdrawal.
         return False, None
+
+
+def fetch_curacao():
+    now = datetime.now(ZONE)
+    seen = set()
+    for url in inventory():
+        if not ISLAND_NOTICE.search(unquote(url.rsplit("/", 1)[-1])):
+            continue
+        verified, job = download(url, curacao=True)
+        if not verified:
+            raise ValueError("Incomplete Curaçao vacancy check")
+        if job and job.pop("opens") <= now.date().isoformat() and now.timestamp() < job["expires_at"]:
+            if job["id"] in seen:
+                raise ValueError("Repeated Curaçao vacancy identifier")
+            seen.add(job["id"])
+            yield job
 
 
 def verified_jobs(manifest, stored):

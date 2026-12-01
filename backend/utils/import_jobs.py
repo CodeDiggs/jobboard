@@ -22,7 +22,7 @@ from utils.edmonton import fetch_edmonton
 from utils.helsinki import fetch_helsinki
 from utils.irish_hea import fetch_irish_hea
 from utils.queensland import fetch_queensland
-from utils.werken_nederland import fetch_werken_nederland
+from utils.werken_nederland import fetch_curacao, fetch_werken_nederland
 from utils.dfat_vacancies import fetch_dfat
 from utils.eeas_delegations import fetch_delegation
 from utils.peace_corps_jobs import fetch_peace_corps
@@ -173,7 +173,7 @@ def source_rows(source, publish_progress=None):
         return collectors[collector](source)
     if source == "werkennl":
         return fetch_werken_nederland(publish_progress)
-    feeds = {"irishhea": fetch_irish_hea, "qldeducation": fetch_queensland,
+    feeds = {"irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "werkencw": fetch_curacao,
              "platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
              "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "edmonton": fetch_edmonton,
