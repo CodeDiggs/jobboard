@@ -412,5 +412,8 @@
   "Europe": "欧洲",
   "North America": "北美洲",
   "South America": "南美洲",
-  "Oceania": "大洋洲"
+  "Oceania": "大洋洲",
+  "Application deadline: {date}": "申请截止日期：{date}",
+  "Assignment period: {start} – {end}": "项目期限：{start}至{end}",
+  "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "应聘者须能立即或在两周内参加招聘流程。预计入职日期为{date}。"
 }

@@ -12,6 +12,7 @@ import ijson
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from utils.listing_translation import FIELDS
+from utils.published_fields import swedish_date_notice
 from utils.site_language import LANGUAGES
 from utils.translation_text import facts_preserved, fixed_translation, listing_field
 
@@ -25,6 +26,14 @@ def records(native, belgian):
         yield from ijson.items(stream, "item")
     with open_export(belgian) as stream:
         yield from (json.loads(line) for line in stream if line.strip())
+
+
+def reviewed_facts_match(field, language, value):
+    if field.kind == "description" and field.source == "platsbanken":
+        calendar_text = swedish_date_notice(field.text, language)
+        if calendar_text is not None:
+            return value == calendar_text
+    return facts_preserved(field.text, value)
 
 
 def audit(rows, writer):
@@ -54,7 +63,7 @@ def audit(rows, writer):
                 value = fixed_translation(field, language)
                 if value is None:
                     pending.append(field.kind)
-                elif value != field.text and not facts_preserved(field.text, value):
+                elif value != field.text and not reviewed_facts_match(field, language, value):
                     failed.append(field.kind)
                     errors[field.kind] += 1
                 else:

@@ -412,5 +412,8 @@
   "Europe": "Châu Âu",
   "North America": "Bắc Mỹ",
   "South America": "Nam Mỹ",
-  "Oceania": "Châu Đại Dương"
+  "Oceania": "Châu Đại Dương",
+  "Application deadline: {date}": "Hạn nộp hồ sơ: {date}",
+  "Assignment period: {start} – {end}": "Thời gian thực hiện công việc: từ {start} đến {end}",
+  "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "Ứng viên phải có thể tham gia quy trình tuyển dụng ngay hoặc trong vòng hai tuần. Ngày bắt đầu làm việc dự kiến là {date}."
 }
