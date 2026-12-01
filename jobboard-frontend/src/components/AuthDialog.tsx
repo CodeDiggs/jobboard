@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/locale";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { apiRequest, ApiError } from "../api";
 import { useAuth, type Session } from "../context/auth";
@@ -8,6 +9,7 @@ export type AuthMode = "login" | "register" | "reset";
 export default function AuthDialog({ mode: initialMode, onClose, role = "seeker" }: {
   mode: AuthMode; onClose: () => void; role?: "seeker" | "employer";
 }) {
+  const { t, feedback } = useLocale();
   const [mode, setMode] = useState(initialMode);
   const { signIn } = useAuth();
   const [error, setError] = useState("");
@@ -17,7 +19,7 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
   const registering = mode === "register";
   const resetting = mode === "reset";
   const [notice, setNotice] = useState("");
-  const title = registering ? "Create an account" : resetting ? "Reset password" : "Log in";
+  const title = t(registering ? "Create an account" : resetting ? "Reset password" : "Log in");
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -48,21 +50,21 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
     }
   }
   return <Modal label={title} onClose={onClose}>
-    <div className="modal-heading"><h2>{title}</h2><button className="close-button" aria-label="Close" onClick={onClose}>×</button></div>
+    <div className="modal-heading"><h2>{title}</h2><button className="close-button" aria-label={t("Close")} onClick={onClose}>×</button></div>
     <form key={mode} className="auth-form" onSubmit={submit}>
-      {notice && <p className="feedback" role="status">{notice}</p>}
-      <label>Email<input name="email" type="email" maxLength={120} autoComplete="email" required /></label>
-      {resetting && <label>Recovery code<input name="code" autoComplete="off" required /></label>}
-      <label>{resetting ? "New password" : "Password"}<input name="password" type="password" minLength={registering || resetting ? 12 : undefined} placeholder={registering || resetting ? "At least 12 characters" : undefined} autoComplete={registering || resetting ? "new-password" : "current-password"} required /></label>
-      {registering && <label>Account type<select name="role" defaultValue={role}><option value="seeker">Job seeker</option><option value="employer">Employer or advertiser</option></select></label>}
-      {error && <p className="error-text" role="alert">{error}</p>}
-      <button className="primary-button" disabled={busy}>{busy ? "Please wait…" : title}</button>
+      {notice && <p className="feedback" role="status">{feedback(notice)}</p>}
+      <label>{t("Email")}<input name="email" type="email" maxLength={120} autoComplete="email" required /></label>
+      {resetting && <label>{t("Recovery code")}<input name="code" autoComplete="off" required /></label>}
+      <label>{t(resetting ? "New password" : "Password")}<input name="password" type="password" minLength={registering || resetting ? 12 : undefined} placeholder={registering || resetting ? t("At least 12 characters") : undefined} autoComplete={registering || resetting ? "new-password" : "current-password"} required /></label>
+      {registering && <label>{t("Account type")}<select name="role" defaultValue={role}><option value="seeker">{t("Job seeker")}</option><option value="employer">{t("Employer or advertiser")}</option></select></label>}
+      {error && <p className="error-text" role="alert">{feedback(error)}</p>}
+      <button className="primary-button" disabled={busy}>{busy ? t("Please wait…") : title}</button>
     </form>
     {mode === "login" && <button className="text-button switch-auth" disabled={busy} onClick={() => {
       setMode("reset"); setError(""); setNotice("");
-    }}>Use a recovery code</button>}
+    }}>{t("Use a recovery code")}</button>}
     <button className="text-button switch-auth" disabled={busy} onClick={() => {
       setMode(registering || resetting ? "login" : "register"); setError(""); setNotice("");
-    }}>{registering || resetting ? "Back to log in" : "New here? Create an account"}</button>
+    }}>{t(registering || resetting ? "Back to log in" : "New here? Create an account")}</button>
   </Modal>;
 }

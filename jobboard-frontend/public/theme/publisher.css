@@ -13,3 +13,5 @@ article { margin: .85rem 0; padding: 1rem 1.25rem; border: 1px solid var(--line)
 article h2 { margin: .15rem 0; font-size: 1.15rem; line-height: 1.4; }
 article .company { font-weight: 600; color: var(--ink); }
 nav { justify-content: center; flex-wrap: wrap; padding: 1rem 0; }
+header > div { flex-wrap:wrap; }
+header form { margin-inline-start:auto; }

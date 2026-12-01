@@ -1,10 +1,17 @@
 import type { Country } from "../api";
 
-const regionNames = new Intl.DisplayNames(["en"], { type: "region", fallback: "none" });
-const collator = new Intl.Collator("en", { sensitivity: "base" });
-
-export function countryName(name: string, code?: string) {
-  return (code && regionNames.of(code)) || (name === "USA" ? "United States" : name);
+const names = new Map<string, Intl.DisplayNames>();
+export function countryName(name: string, code?: string | null, language = "en") {
+  const iso = code || (/^[A-Z]{2}$/.test(name) ? name : undefined);
+  if (iso) {
+    let regions = names.get(language);
+    if (!regions) {
+      regions = new Intl.DisplayNames(language, { type: "region", fallback: "none" });
+      names.set(language, regions);
+    }
+    return regions.of(iso) || name;
+  }
+  return name === "USA" ? "United States" : name;
 }
 
 export function countryFlag(code: string) {
@@ -15,14 +22,15 @@ function searchKey(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]/gu, "");
 }
 
-export function filterCountries(countries: Country[], input: string, withListings = false) {
+export function filterCountries(countries: Country[], input: string, withListings = false, language = "en") {
   const query = searchKey(input);
   const candidates = withListings ? countries.filter(c => c.count > 0) : countries;
-  const sorted = [...candidates].sort((a, b) => collator.compare(countryName(a.name, a.code), countryName(b.name, b.code)));
+  const collator = new Intl.Collator(language, { sensitivity: "base" });
+  const sorted = [...candidates].sort((a, b) => collator.compare(countryName(a.name, a.code, language), countryName(b.name, b.code, language)));
   if (!query) return sorted;
   const exact = sorted.find(c => c.aliases.some(alias => searchKey(alias) === query));
   if (query.length <= 3 && exact) return [exact];
-  return sorted.filter(c => [countryName(c.name, c.code), ...c.aliases].some(alias => searchKey(alias).includes(query)));
+  return sorted.filter(c => [countryName(c.name, c.code, language), c.code, c.name, ...c.aliases].some(alias => searchKey(alias).includes(query)));
 }
 
 export function readBrowseLocation() {

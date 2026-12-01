@@ -1,0 +1,158 @@
+"""Browser regression for one language choice across markets. Build the frontend before running."""
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+from threading import Thread
+from unittest.mock import patch
+
+from cryptography.fernet import Fernet
+from playwright.sync_api import expect, sync_playwright
+from werkzeug.serving import make_server
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "backend"))
+from extensions import db
+from models import Job
+from render_app import create_web_app
+from utils import listing_translation
+
+# Deterministic provider responses exercise real navigation, original controls, and database/HTTP paths.
+TERMS = {
+    "Mechanik motorových vozidel": "汽车维修技师",
+    "Servisní technik": "服务技术员",
+    "Juruteknik penyelenggaraan": "维修技术员",
+    "Vacancy Notice: Driver": "招聘启事：驾驶员",
+    "Praxe alespoň 3 roky.": "至少需要3年工作经验。",
+}
+
+
+def provider(batch, target):
+    if target != "zh-Hans":
+        return {text: text for text in batch}
+    return {text: TERMS[text] for text in batch if text in TERMS}
+
+
+def exercise(browser, origin, width):
+    context = browser.new_context(viewport={"width": width, "height": 850}, locale="en-US")
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        page.goto(origin)
+        page.get_by_role("combobox", name="Reading language").select_option("zh-Hans")
+        expect(page.get_by_role("heading", name="国际招聘网站")).to_be_visible()
+        search = page.get_by_role("searchbox")
+        search.fill("捷克")
+        page.locator('a.country-card[href*="country=CZ"]').click()
+        first = page.locator("article.job-card").filter(has=page.get_by_role("button", name="汽车维修技师"))
+        first.get_by_role("button", name="查看原文").click()
+        first = page.locator("article.job-card").filter(has=page.get_by_role("button", name="Mechanik motorových vozidel"))
+        expect(page.get_by_role("button", name="服务技术员")).to_be_visible()
+        first.get_by_role("button", name="查看详情").click()
+        dialog = page.get_by_role("dialog")
+        expect(dialog.get_by_text("Praxe alespoň 3 roky.")).to_be_visible()
+        dialog.get_by_role("button", name="查看译文").click()
+        expect(dialog.get_by_text("至少需要3年工作经验。")).to_be_visible()
+        expect(dialog.get_by_role("link", name="前往原网站申请")).to_have_attribute("href", "https://example.org/apply")
+        dialog.get_by_role("button", name="关闭").click()
+        expect(page.get_by_role("button", name="汽车维修技师")).to_be_visible()
+        page.get_by_role("button", name="国家", exact=True).click()
+        search.fill("马来西亚")
+        page.locator('a.country-card[href*="country=MY"]').click()
+        expect(page.get_by_role("button", name="维修技术员")).to_be_visible()
+        expect(page.get_by_role("button", name="招聘启事：驾驶员")).to_be_visible()
+        page.reload()
+        expect(page.get_by_role("combobox", name="阅读语言")).to_have_value("zh-Hans")
+        expect(page.get_by_role("button", name="维修技术员")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "horizontal overflow"
+        page.goto(origin + "/?view=employer")
+        expect(page.get_by_role("heading", name="雇主和广告主专区")).to_be_visible()
+        expect(page.get_by_text("可接收求职申请并下载简历的职位广告。")).to_be_visible()
+        page.goto(origin + "/boards/poland/solid-jobs")
+        expect(page.locator("html")).to_have_attribute("lang", "zh-Hans")
+        assert not errors, errors
+    finally:
+        context.close()
+
+
+def exercise_device_fallback(browser, origin):
+    context = browser.new_context(locale="zh-CN")
+    try:
+        page = context.new_page()
+        # Test the installed-model branch on hosts without downloaded browser language packs.
+        models = """
+          Object.defineProperty(window, 'LanguageDetector', { configurable: true, value: {
+            availability: async () => 'available',
+            create: async () => ({ detect: async text => [{ detectedLanguage: text.startsWith('Vacancy') ? 'en' : 'ms', confidence: 0.99 }] })
+          }});
+          Object.defineProperty(window, 'Translator', { configurable: true, value: {
+            availability: async () => 'available',
+            create: async () => ({ translate: async text => terms[text] ?? text, destroy() {} })
+          }});
+        """
+        page.add_init_script("(() => { const terms = " + json.dumps(TERMS) + ";" + models + " })();")
+        page.goto(origin + "/?country=MY")
+        expect(page.get_by_role("button", name="维修技术员")).to_be_visible()
+        expect(page.get_by_role("button", name="招聘启事：驾驶员")).to_be_visible()
+        card = page.locator("article.job-card").filter(has=page.get_by_role("button", name="维修技术员"))
+        card.get_by_role("button", name="查看原文").click()
+        expect(page.get_by_role("button", name="Juruteknik penyelenggaraan")).to_be_visible()
+        print("Passed installed-model fallback with simulated browser APIs", flush=True)
+    finally:
+        context.close()
+    context = browser.new_context(locale="zh-TW")
+    try:
+        page = context.new_page()
+        page.add_init_script("Object.defineProperty(window, 'Translator', { value: undefined });")
+        page.goto(origin + "/?country=MY")
+        expect(page.locator("html")).to_have_attribute("lang", "zh-Hant")
+        expect(page.get_by_role("button", name="Juruteknik penyelenggaraan")).to_be_visible()
+        expect(page.locator(".listing-language small").first).to_contain_text("原文")
+        expect(page.get_by_role("heading", level=1)).to_contain_text("馬來西亞")
+        print("Passed original-text fallback and Traditional Chinese device default", flush=True)
+    finally:
+        context.close()
+
+
+def run():
+    with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
+        "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
+        "JOBBOARD_PUBLIC_PREVIEW": "false", "JWT_SECRET_KEY": Fernet.generate_key().decode(),
+        "RESUME_ENCRYPTION_KEY": Fernet.generate_key().decode(),
+    }):
+        app = create_web_app()
+        app.config.update(TRANSLATOR_KEY="fixture", PUBLIC_PREVIEW=True)
+        with app.app_context():
+            db.session.add_all([
+                Job(id=1, title="Mechanik motorových vozidel", country="Czechia", region="Praha",
+                    description="Praxe alespoň 3 roky.", apply_url="https://example.org/apply"),
+                Job(id=2, title="Servisní technik", country="Czechia", region="Brno"),
+                Job(id=3, title="Juruteknik penyelenggaraan", country="Malaysia", region="Kuala Lumpur"),
+                Job(id=4, title="Vacancy Notice: Driver", country="Malaysia", region="Kuala Lumpur"),
+            ])
+            db.session.commit()
+        with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
+            server = make_server("127.0.0.1", 0, app, threaded=True)
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                origin = f"http://127.0.0.1:{server.server_port}"
+                browser = playwright.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
+                try:
+                    for width in (1366, 360):
+                        exercise(browser, origin, width)
+                        print(f"Passed reading-language journey at {width}px", flush=True)
+                    app.config["TRANSLATOR_KEY"] = ""
+                    exercise_device_fallback(browser, origin)
+                finally:
+                    browser.close()
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
+
+
+if __name__ == "__main__":
+    run()

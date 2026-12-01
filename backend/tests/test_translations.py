@@ -1,0 +1,194 @@
+from collections import Counter
+import re
+import sqlite3
+import time
+import unittest
+from unittest.mock import MagicMock, patch
+
+import requests
+from bs4 import BeautifulSoup
+
+from app import create_app
+from extensions import db
+from models import Job, JobDeadline, SolidOffer, SolidPlace, SourceRefresh
+from utils import listing_translation as translation
+from utils.solid_jobs import WORKPLACE_REVIEW
+from utils.site_language import LANGUAGES, messages
+
+CHINESE = {
+    "Mechanik motorových vozidel": "汽车维修技师",
+    "Juruteknik penyelenggaraan": "维修技术员",
+    "Signed contract required": "须签订合同",
+    "Technicien de maintenance": "维修技术员",
+    "Inżynier": "工程师",
+    "New title": "新职位名称",
+    "German B2 required; CZK 40,000 monthly.": "须达到德语B2水平；月薪CZK 40,000。",
+}
+
+
+def translator_response(url, *, params, headers, json, **options):
+    assert url == translation.TRANSLATE_URL and "from" not in params
+    assert params["textType"] == "html" and "Ocp-Apim-Subscription-Key" in headers
+    assert options["allow_redirects"] is False
+    rows = []
+    for item in json:
+        parsed = BeautifulSoup(item["Text"], "html.parser")
+        for br in parsed.find_all("br"):
+            br.replace_with("\n")
+        source = parsed.get_text()
+        translated = CHINESE.get(source, source) if params["to"] == "zh-Hans" else source
+        # Represent the provider's documented echo of protected HTML spans.
+        rows.append({"detectedLanguage": {"score": 0.97},
+                     "translations": [{"text": translation.protected_html(translated), "to": params["to"]}]})
+    response = MagicMock()
+    response.json.return_value = rows
+    return response
+
+
+class ReadingLanguageTests(unittest.TestCase):
+    def setUp(self):
+        self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+                               "TRANSLATOR_KEY": "fixture", "PUBLIC_PREVIEW": True})
+        self.client = self.app.test_client()
+        with self.app.app_context():
+            db.session.add_all([
+                Job(id=1, title="Mechanik motorových vozidel", country="Czechia", region="Praha",
+                    description="German B2 required; CZK 40,000 monthly.", apply_url="https://example.org/jobs/1"),
+                Job(id=2, title="Juruteknik penyelenggaraan", country="Malaysia", region="Kuala Lumpur"),
+                Job(id=3, title="Signed contract required", country="Malaysia", region="Kuala Lumpur"),
+            ])
+            db.session.commit()
+
+    def page(self, country, target="zh-Hans"):
+        return self.client.get("/api/jobs", query_string={"country": country, "page": 1, "lang": target}).json["jobs"]
+
+    def test_two_markets_mixed_languages_originals_cache_and_detail(self):
+        with patch.object(translation.requests, "post", side_effect=translator_response) as post:
+            czech, = self.page("CZ")
+            self.assertEqual(czech["title"], "Mechanik motorových vozidel")
+            self.assertEqual(czech["translation"]["fields"], {"title": "汽车维修技师"})
+            self.assertEqual(czech["country_code"], "CZ")
+            self.assertNotIn("description", czech)
+            self.assertEqual({r["translation"]["fields"]["title"] for r in self.page("MY")},
+                             {"维修技术员", "须签订合同"})
+            self.assertEqual(post.call_count, 2)
+            self.page("CZ")
+            self.assertEqual(post.call_count, 2)
+            item = self.client.get("/api/jobs/1?lang=zh-Hans").json
+            self.assertEqual(item["translation"]["fields"]["description"], CHINESE[item["description"]])
+            self.assertEqual(item["apply_url"], "https://example.org/jobs/1")
+            self.assertEqual(item["application_method"], "publisher")
+            self.assertEqual(len(post.call_args.kwargs["json"]), 1)
+            self.page("CZ", target="en")
+            self.assertEqual(post.call_count, 4)
+            with self.app.app_context():
+                db.session.get(Job, 1).title = "New title"
+                db.session.commit()
+            self.assertEqual(self.page("CZ")[0]["translation"]["fields"]["title"], "新职位名称")
+            with self.app.app_context():
+                db.session.add(JobDeadline(job_id=1, expires_at=1))
+                db.session.commit()
+            self.assertEqual(self.page("CZ"), [])
+            self.assertEqual(self.client.get("/api/jobs/1?lang=zh-Hans").status_code, 404)
+            self.assertEqual(post.call_count, 5)
+
+    def test_fallback_is_per_field_and_numbers_are_not_rewritten(self):
+        def altered(*args, **kwargs):
+            response = translator_response(*args, **kwargs)
+            for row in response.json.return_value:
+                row["translations"][0]["text"] = row["translations"][0]["text"].replace("40,000", "4,000")
+            return response
+        with patch.object(translation.requests, "post", side_effect=altered):
+            item = self.client.get("/api/jobs/1?lang=zh-Hans").json
+        result = item["translation"]
+        self.assertFalse(result["complete"])
+        self.assertEqual(result["fields"], {"title": "汽车维修技师"})
+        self.assertEqual(result["missing"], ["description"])
+        self.assertIn("40,000", item["description"])
+
+    def test_fallback_on_outage_and_unlocalized_exports(self):
+        with patch.object(translation.requests, "post", side_effect=requests.Timeout) as post:
+            original = self.page("CZ")[0]
+            self.assertFalse(original["translation"]["complete"])
+            self.assertEqual(original["translation"]["fields"], {})
+            self.assertEqual(self.page("MY")[0]["translation"]["missing"], ["title"])
+            for url in ("/api/jobs?country=CZ&lang=zh-Hans", "/api/jobs?country=CZ&page=1",
+                        "/api/jobs/1", "/api/jobs/1?lang=invalid"):
+                payload = self.client.get(url).json
+                item = payload[0] if isinstance(payload, list) else payload.get("jobs", [payload])[0]
+                self.assertNotIn("translation", item)
+            self.assertEqual(post.call_count, 1)
+        self.app.config["TRANSLATOR_KEY"] = ""
+        with patch.object(translation.requests, "post") as post:
+            self.assertFalse(self.page("CZ", "vi")[0]["translation"]["complete"])
+            post.assert_not_called()
+
+    def test_oversized_descriptions_and_incomplete_or_uncertain_replies(self):
+        text = "Read the full description.\n" * 2200
+        with self.app.app_context(), patch.object(translation.requests, "post", side_effect=translator_response) as post:
+            result = translation.translate_listings([{"description": text}], "zh-Hans")[0]["translation"]
+            self.assertTrue(result["complete"])
+            self.assertEqual(result["fields"], {})
+            for call in post.call_args_list:
+                self.assertLessEqual(sum(len(row["Text"]) for row in call.kwargs["json"]), translation.MAX_CHARS)
+        bad = MagicMock()
+        bad.json.return_value = [{"detectedLanguage": {"score": 0.15},
+                                  "translations": [{"to": "de", "text": "<div>Ambiguous</div>"}]}]
+        with patch.object(translation.requests, "post", return_value=bad):
+            self.assertFalse(self.page("CZ", "de")[0]["translation"]["complete"])
+            bad.json.return_value = []
+            self.assertFalse(self.page("CZ", "fr")[0]["translation"]["complete"])
+
+    def test_polish_html_keeps_publisher_links_and_negotiates_script_and_saved_language(self):
+        with self.app.app_context():
+            now = int(time.time())
+            offer = SolidOffer(key="k", title="Inżynier", company="Example", link="https://solid.jobs/o/example",
+                               starts=now-60, ends=now+3600, checked=now, signature="x")
+            offer.places.append(SolidPlace(city="Warszawa"))
+            db.session.add_all([offer, SourceRefresh(source=WORKPLACE_REVIEW, started_ns=time.time_ns())])
+            db.session.commit()
+        with patch.object(translation.requests, "post", side_effect=translator_response):
+            path = "/boards/poland/solid-jobs"
+            html = BeautifulSoup(self.client.get(path, headers={"Accept-Language": "zh-TW"}).data, "html.parser")
+            self.assertEqual(html.html["lang"], "zh-Hant")
+            response = self.client.post(path + "/language", data={"lang": "zh-Hans", "page": 1})
+            self.assertEqual(response.status_code, 303)
+            page = BeautifulSoup(self.client.get(response.location, headers={"Accept-Language": "en"}).data, "html.parser")
+            self.assertEqual(page.html["lang"], "zh-Hans")
+            self.assertEqual(page.article.h2.a.get_text(), "工程师")
+            self.assertEqual(page.article["data-original-title"], "Inżynier")
+            self.assertEqual(page.article.h2.a["href"], "https://solid.jobs/o/example")
+            self.assertEqual(self.page("PL"), [])
+            self.assertEqual(self.client.post(path + "/language", data={"lang": "unknown"}).status_code, 400)
+
+    def test_belgian_collection_localizes_on_website_and_keeps_export_canonical(self):
+        conn = sqlite3.connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.row_factory = sqlite3.Row
+        conn.executescript("""
+            CREATE TABLE publication (edition TEXT);
+            INSERT INTO publication VALUES ('edition');
+            CREATE TABLE ads (id INTEGER, title TEXT, company TEXT, starts TEXT, ends TEXT, regions TEXT);
+            INSERT INTO ads VALUES (21, 'Technicien de maintenance','Entreprise', '2000-01-01', '2099-01-01', 'BE1');
+        """)
+        with patch("routes.forem_routes.open_collection", return_value=conn), patch.object(
+                translation.requests, "post", side_effect=translator_response):
+            url = "/api/collections/leforem"
+            item = self.client.get(url + "?lang=zh-Hans").json["jobs"][0]
+            self.assertEqual(item["translation"]["fields"]["title"], "维修技术员")
+            details = self.client.get(url + "/21?lang=zh-Hans").json
+            self.assertEqual(item["credit"], details["credit"])
+            self.assertIn("by-sa", details["terms_url"])
+            download = self.client.get(url + "/download?lang=zh-Hans").get_data(as_text=True)
+            self.assertNotIn('"translation"', download)
+            self.assertIn("Technicien de maintenance", download)
+
+    def test_complete_catalogs_and_named_placeholders(self):
+        reference = messages("cs")
+        for language in LANGUAGES.keys() - {"en"}:
+            catalog = messages(language)
+            self.assertEqual(catalog.keys(), reference.keys(), language)
+            for key, value in catalog.items():
+                self.assertTrue(value.strip(), (language, key))
+                self.assertEqual(Counter(re.findall(r"{\w+}", key)), Counter(re.findall(r"{\w+}", value)), (language, key))
+        self.assertNotEqual(messages("zh-Hans")["Reading language"], messages("zh-Hant")["Reading language"])

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ language }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,35 +8,45 @@
 <link rel="stylesheet" href="/theme/palette.css">
 <script src="/theme/appearance.js"></script>
 <link rel="stylesheet" href="/theme/publisher.css">
-<title>Polish vacancies on SOLID.Jobs | International Job Board</title>
+<title>{{ t("Polish workplaces on SOLID.Jobs") }} | {{ t("International Job Board") }}</title>
 </head>
 <body>
-<header><div><a href="/?country=PL">International Job Board · Poland</a>
-  <select class="theme-choice" aria-label="Color theme" title="Color theme" data-appearance-choice>
-    <option value="system">System</option>
-    <option value="light">Light</option>
-    <option value="dark">Dark</option>
+<header><div><a href="/?country=PL">{{ t("International Job Board") }} · {{ t("Poland") }}</a>
+  <form method="post" action="{{ url_for('solid_website.choose_language') }}">
+    <input type="hidden" name="page" value="{{ page }}"><input type="hidden" name="region" value="{{ region }}">
+    <select class="theme-choice" name="lang" aria-label="{{ t('Reading language') }}" onchange="this.form.requestSubmit()">
+      {% for code, name in languages.items() %}<option value="{{ code }}" lang="{{ code }}"{% if code == language %} selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+    <noscript><button>{{ t("Change language") }}</button></noscript>
+  </form>
+  <select class="theme-choice" aria-label="{{ t('Color theme') }}" title="{{ t('Color theme') }}" data-appearance-choice>
+    <option value="system">{{ t("System") }}</option>
+    <option value="light">{{ t("Light") }}</option>
+    <option value="dark">{{ t("Dark") }}</option>
   </select>
 </div></header>
-<main data-total="{{ total }}" data-page="{{ page }}" data-pages="{{ pages }}">
-  <h1>Jobs in {{ region or "Poland" }} on SOLID.Jobs</h1>
-  <p>{{ total }} listings</p>
-  <p>Workplaces checked against <a href="https://github.com/CodeDiggs/jobboard/blob/main/docs/source-coverage.md#polish-workplace-verification">Statistics Poland’s locality register</a>.</p>
+<main data-total="{{ total }}" data-page="{{ page }}" data-pages="{{ pages }}" data-pending="{{ pending }}">
+  <h1>{{ t("Jobs in {place}", place=region or t("Poland")) }} · SOLID.Jobs</h1>
+  <p>{{ t("{count} listing" if total == 1 else "{count} listings (few)" if language == "cs" and total in (2, 3, 4) else "{count} listings", count=total) }}</p>
+  <p><a href="https://github.com/CodeDiggs/jobboard/blob/main/docs/source-coverage.md#polish-workplace-verification">{{ t("Workplaces verified using Statistics Poland’s locality register.") }}</a></p>
   {% if pending %}
-  <p class="verification-status">Checking workplace locations for {{ "{:,}".format(pending) }} more {{ "offer" if pending == 1 else "offers" }}.</p>
+  <p class="verification-status">{{ t("Checking workplace locations for {count} more offer." if pending == 1 else "Checking workplace locations for {count} more offers.", count=pending) }}</p>
   {% endif %}
   {% for job in offers %}
-  <article>
+  {% set title = job.translation.fields.get('title') %}
+  <article data-complete="{{ 'true' if job.translation.complete else 'false' }}"{% if title %} data-original-title="{{ job.title }}" data-translated-title="{{ title }}"{% endif %}>
     <p class="company">{{ job.company }}</p>
-    <h2><a href="{{ job.link }}" rel="external noopener noreferrer">{{ job.title }}</a></h2>
-    <p class="location">{{ job.places | map(attribute='city') | join(', ') }}</p>
+    <h2><a href="{{ job.link }}" rel="external noopener noreferrer">{{ title or job.title }}</a></h2>
+    <p class="location">{{ job.location }}</p>
+    {% if title %}<small>{{ t("Machine translation") }}</small><details><summary>{{ t("Show original") }}</summary>{{ job.title }}</details>
+    {% elif not job.translation.complete %}<small>{{ t("Translation unavailable · original text") }}</small>{% endif %}
   </article>
   {% endfor %}
   {% if pages > 1 %}
-  <nav aria-label="Listing pages">
-    {% if page > 1 %}<a href="{{ url_for('solid_website.listings', page=page-1, region=region) }}">Previous</a>{% endif %}
-    Page {{ page }} of {{ pages }}
-    {% if page < pages %}<a href="{{ url_for('solid_website.listings', page=page+1, region=region) }}">Next</a>{% endif %}
+  <nav aria-label="{{ t('Listing pages') }}">
+    {% if page > 1 %}<a href="{{ url_for('solid_website.listings', page=page-1, region=region, lang=language) }}">{{ t("Previous") }}</a>{% endif %}
+    {{ t("Page {page} of {pages}", page=page, pages=pages) }}
+    {% if page < pages %}<a href="{{ url_for('solid_website.listings', page=page+1, region=region, lang=language) }}">{{ t("Next") }}</a>{% endif %}
   </nav>
   {% endif %}
 </main>

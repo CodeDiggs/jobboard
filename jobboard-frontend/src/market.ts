@@ -13,9 +13,9 @@ export type Application = { id: string; job_id: number; title: string; company: 
 export type Candidate = { id: string; name: string; email: string; filename: string; created_at: number };
 
 export const getOffers = (_key: string, signal: AbortSignal) => apiRequest<Offer>("/api/plans", { signal });
-export const money = (cents: number) => new Intl.NumberFormat("en-US",
-  { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
-export const date = (seconds: number) => new Date(seconds * 1000).toLocaleDateString();
+export const money = (cents: number, language = "en") => new Intl.NumberFormat(language,
+  { style: "currency", currency: "USD", currencyDisplay: "code", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
+export const date = (seconds: number, language = "en") => new Date(seconds * 1000).toLocaleDateString(language);
 export const errorText = (value: unknown) => value instanceof Error ? value.message : "Please try again.";
 
 async function authorized(path: string, method: string, data?: unknown, signal?: AbortSignal) {

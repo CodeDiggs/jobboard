@@ -1,3 +1,4 @@
+import { useLocale } from "./i18n/locale";
 import { useEffect, useRef, useState } from "react";
 import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, type Region } from "./api";
 import { useAuth } from "./context/auth";
@@ -21,10 +22,12 @@ import { useResource } from "./hooks/useResource";
 import { useBackendStatus } from "./hooks/useBackendStatus";
 
 function Retry({ message, onRetry }: { message: string; onRetry: () => void }) {
-  return <div className="notice" role="alert"><p>{message}</p><button className="secondary-button" onClick={onRetry}>Try again</button></div>;
+  const { t } = useLocale();
+  return <div className="notice" role="alert"><p>{message}</p><button className="secondary-button" onClick={onRetry}>{t("Try again")}</button></div>;
 }
 
 export default function App() {
+  const { t, language, listings: listingCount } = useLocale();
   const { user } = useAuth();
   const { online, publicPreview } = useBackendStatus();
   const [auth, setAuth] = useState<AuthMode | null>(null);
@@ -37,15 +40,15 @@ export default function App() {
   const directory = useResource(getDirectory, "all", revision);
   const requested = route.country?.trim().toLowerCase();
   const country = directory.data?.find(item => item.aliases.some(alias => alias.toLowerCase() === requested));
-  const label = country && countryName(country.name, country.code);
+  const label = country && countryName(country.name, country.code, language);
   const groups = useResource(getRegionGroups, country?.code ?? null, revision);
   const region = route.region ? (groups.data?.flatMap(group => group.regions).find(r => r.code === route.region)
     ?? { code: route.region, name: route.region }) : null;
-  const query = new URLSearchParams({ country: country?.code ?? "", page: String(route.page) });
+  const query = new URLSearchParams({ country: country?.code ?? "", lang: language, page: String(route.page) });
   if (route.region) query.set("region", route.region);
   const listings = useResource(getJobPage, country ? query.toString() : null, revision);
 
-  const collectionQuery = new URLSearchParams({ page: String(route.collectionPage), region: route.region ?? "" }).toString();
+  const collectionQuery = new URLSearchParams({ page: String(route.collectionPage), lang: language, region: route.region ?? "" }).toString();
   const belgian = useResource(getBelgianPage, country?.code === "BE" ? collectionQuery : null, revision);
   const polish = useResource(getPolishPage, country?.code === "PL" ? collectionQuery : null, revision);
 
@@ -84,79 +87,78 @@ export default function App() {
   const collection = country?.code === "BE" ? belgian : polish;
   const displayedTotal = total + (hasCollection ? collection.data?.total ?? 0 : 0);
   return <ListingUpdates.Provider value={revision}><div className="workspace-shell">
-    <a className="skip-link" href="#main">Skip to jobs</a>
+    <a className="skip-link" href="#main">{t("Skip to jobs")}</a>
     <TopNav online={online} streaming={streaming} publicPreview={publicPreview} onHome={() => navigate(null)} onEmployers={() => desk("employer")} onAccount={() => desk("account")} />
     <aside className="workspace-sidebar">{menu}</aside>
-    {menuOpen && <Modal label="Browse locations" onClose={() => setMenuOpen(false)}>
-      <div className="mobile-close"><button className="close-button" aria-label="Close locations" onClick={() => setMenuOpen(false)}>×</button></div>{menu}
+    {menuOpen && <Modal label={t("Browse locations")} onClose={() => setMenuOpen(false)}>
+      <div className="mobile-close"><button className="close-button" aria-label={t("Close locations")} onClick={() => setMenuOpen(false)}>×</button></div>{menu}
     </Modal>}
     <main ref={main} id="main" className="workspace-main" tabIndex={-1}>
       <div className="workspace-view">
         <div className="browse-controls">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            {route.view === "account" || route.view === "employer" ? <><button onClick={() => navigate(null)}>Countries</button>
-              <span aria-hidden="true">/</span><span>{route.view === "employer" ? "For employers" : "My account"}</span></> : country ? <><button onClick={() => navigate(null)}>Countries</button><span aria-hidden="true">/</span>
+          <nav className="breadcrumb" aria-label={t("Breadcrumb")}>
+            {route.view === "account" || route.view === "employer" ? <><button onClick={() => navigate(null)}>{t("Countries")}</button>
+              <span aria-hidden="true">/</span><span>{t(route.view === "employer" ? "For employers" : "My account")}</span></> : country ? <><button onClick={() => navigate(null)}>{t("Countries")}</button><span aria-hidden="true">/</span>
               {region ? <><button onClick={() => chooseRegion(null)}>{label}</button><span aria-hidden="true">/</span><span>{region.name}</span></> : <span>{label}</span>}
-            </> : <span>Countries</span>}
+            </> : <span>{t("Countries")}</span>}
           </nav>
-          <button className="secondary-button mobile-locations" onClick={() => setMenuOpen(true)}>Locations <span aria-hidden="true">☰</span></button>
+          <button className="secondary-button mobile-locations" onClick={() => setMenuOpen(true)}>{t("Locations")} <span aria-hidden="true">☰</span></button>
         </div>
         {route.view === "account" && publicPreview !== false ?
-          <section className="market-panel"><h1>My account</h1>{publicPreview ? <><p>During the public preview, apply on the publisher’s website.</p>
-            <button className="secondary-button" onClick={() => navigate(null)}>Browse countries</button></> : <p>Connecting to the board…</p>}</section> :
+          <section className="market-panel"><h1>{t("My account")}</h1>{publicPreview ? <><p>{t("During the public preview, apply on the publisher’s website.")}</p>
+            <button className="secondary-button" onClick={() => navigate(null)}>{t("Browse countries")}</button></> : <p>{t("Connecting to the board…")}</p>}</section> :
           route.view === "employer" || (route.view === "account" && user?.role === "employer")
           ? <><EmployerDesk key={user?.id ?? "guest"} countries={directory.data ?? []} />
               {user?.role === "employer" && <AccountAccess key={user.id} />}</>
           : route.view === "account" ? (user?.role === "seeker"
             ? <div key={user.id}><ApplicantAccount identity={String(user.id)} email={user.email} /><AccountAccess /></div>
-            : <section className="market-panel"><h1>My account</h1>{user ? <p>{user.email}</p> :
-              <><p>Log in to manage your account.</p><button className="primary-button" onClick={() => setAuth("login")}>Log in</button></>}</section>)
+            : <section className="market-panel"><h1>{t("My account")}</h1>{user ? <p>{user.email}</p> :
+              <><p>{t("Log in to manage your account.")}</p><button className="primary-button" onClick={() => setAuth("login")}>{t("Log in")}</button></>}</section>)
           : !route.country ? <>
           <section className="directory-hero">
-            <div><h1>International Job Board</h1><p>Find job openings by country, territory, or region.</p></div>
+            <div><h1>{t("International Job Board")}</h1><p>{t("Find job openings by country, territory, or region.")}</p></div>
             <div className="globe" aria-hidden="true"><i /><b /></div>
           </section>
           <BannerSlot />
           <section aria-labelledby="countries-heading">
-            <h2 id="countries-heading" className="section-heading">Browse by country</h2>
-            {directory.failed ? <Retry message="The country directory could not be loaded." onRetry={directory.retry} /> :
-              !directory.data ? <p className="muted" role="status">Loading countries…</p> :
+            <h2 id="countries-heading" className="section-heading">{t("Browse by country")}</h2>
+            {directory.failed ? <Retry message={t("The country directory could not be loaded.")} onRetry={directory.retry} /> :
+              !directory.data ? <p className="muted" role="status">{t("Loading countries…")}</p> :
               <CountryDirectory countries={directory.data} onCountry={navigate}
                 search={search} onSearch={setSearch} withListings={withListings} onWithListings={setWithListings} />}
           </section>
-        </> : directory.failed ? <Retry message="The country directory could not be loaded." onRetry={directory.retry} /> :
-          !directory.data ? <p className="notice" role="status">Loading country…</p> :
-          !country ? <div className="notice"><h1>Country or territory not found</h1>
-            <button className="secondary-button" onClick={() => navigate(null)}>Browse all countries</button></div> : <>
-          <header className="page-heading"><h1>Jobs in {region?.name ?? label}</h1>
-            {listings.data && (!hasCollection || collection.data) && <p aria-live="polite">{displayedTotal.toLocaleString()} {showAjiraPlex && "iJobBoard "}{displayedTotal === 1 ? "listing" : "listings"}</p>}
+        </> : directory.failed ? <Retry message={t("The country directory could not be loaded.")} onRetry={directory.retry} /> :
+          !directory.data ? <p className="notice" role="status">{t("Loading country…")}</p> :
+          !country ? <div className="notice"><h1>{t("Country or territory not found")}</h1>
+            <button className="secondary-button" onClick={() => navigate(null)}>{t("Browse all countries")}</button></div> : <>
+          <header className="page-heading"><h1>{t("Jobs in {place}", { place: region?.name ?? label ?? "" })}</h1>
+            {listings.data && (!hasCollection || collection.data) && <p aria-live="polite">{showAjiraPlex && "iJobBoard · "}{listingCount(displayedTotal)}</p>}
           </header>
           {!region && country.boards.length > 0 &&
             <details className="board-directory" key={country.code} open={!country.has_domestic_source || country.count === 0}>
-              <summary>Search local job boards</summary>
-              <nav className="external-boards" aria-label="Local job boards">
+              <summary>{t("Search local job boards")}</summary>
+              <nav className="external-boards" aria-label={t("Local job boards")}>
                 {country.boards.map(board => <a key={board.url} href={board.url} target="_blank" rel="noopener noreferrer">
                   {board.name} <span aria-hidden="true">↗</span></a>)}
               </nav>
             </details>}
           <BannerSlot country={country.code} />
-          {priority.length > 0 && <><h2 className="section-heading">Featured jobs</h2><JobList jobs={priority} /></>}
+          {priority.length > 0 && <><h2 className="section-heading">{t("Featured jobs")}</h2><JobList jobs={priority} /></>}
           {country.code === "BE" && <BelgianListings {...belgian} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
           {country.code === "PL" && <PolishListings {...polish} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
-          {hasCollection && regular.length > 0 && <h2 className="section-heading">Other listings in {region?.name ?? label}</h2>}
-          {listings.failed ? <Retry message="Job listings could not be loaded." onRetry={listings.retry} /> :
-            !listings.data ? <p className="notice" role="status">Loading listings…</p> :
-            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && !showAjiraPlex && (!hasCollection || collection.data?.total === 0) && !polish.data?.verificationStatus &&
-            <div className="notice"><h2>No current listings</h2><p>{region ? "Try browsing the whole country." :
-              country.has_domestic_source ? "Our connected sources have no current listings here." :
-              "We haven’t connected a domestic job board for " + label + " yet."}</p>
+          {hasCollection && regular.length > 0 && <h2 className="section-heading">{t("Other listings in {place}", { place: region?.name ?? label ?? "" })}</h2>}
+          {listings.failed ? <Retry message={t("Job listings could not be loaded.")} onRetry={listings.retry} /> :
+            !listings.data ? <p className="notice" role="status">{t("Loading listings…")}</p> :
+            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && !showAjiraPlex && (!hasCollection || collection.data?.total === 0) && !polish.data?.pending &&
+            <div className="notice"><h2>{t("No current listings")}</h2><p>{region ? t("Try browsing the whole country.") : country.has_domestic_source
+              ? t("Our connected sources have no current listings here.") : t("We haven’t connected a domestic job board for {place} yet.", { place: label ?? "" })}</p>
               <button className="secondary-button" onClick={() => region ? chooseRegion(null) : navigate(null)}>
-                {region ? "Browse all jobs in " + label : "Browse other countries"}
+                {region ? t("Browse all jobs in {place}", { place: label ?? "" }) : t("Browse other countries")}
               </button></div>}</>}
-          {pages > 1 && <nav aria-label="Listing pages" className="pagination">
-            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage - 1, route.collectionPage)} disabled={currentPage === 1}>Previous</button>
-            <span>Page {currentPage} of {pages}</span>
-            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage + 1, route.collectionPage)} disabled={currentPage === pages}>Next</button>
+          {pages > 1 && <nav aria-label={t("Listing pages")} className="pagination">
+            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage - 1, route.collectionPage)} disabled={currentPage === 1}>{t("Previous")}</button>
+            <span>{t("Page {page} of {pages}", { page: currentPage, pages })}</span>
+            <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage + 1, route.collectionPage)} disabled={currentPage === pages}>{t("Next")}</button>
           </nav>}
           {showAjiraPlex && <AjiraPlexListings />}
         </>}
@@ -164,7 +166,7 @@ export default function App() {
     </main>
     {auth && <AuthDialog mode={auth} onClose={() => setAuth(null)} />}
     <footer className="workspace-footer"><span>© {new Date().getFullYear()} CodeDiggs</span>
-      <nav aria-label="CodeDiggs links"><a href="https://codediggs.com/">Made by CodeDiggs</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:support@ijoboard.com">Support</a></nav>
+      <nav aria-label={t("CodeDiggs links")}><a href="https://codediggs.com/">{t("Made by CodeDiggs")}</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:support@ijoboard.com">{t("Support")}</a></nav>
     </footer>
   </div></ListingUpdates.Provider>;
 }
