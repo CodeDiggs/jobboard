@@ -6,7 +6,7 @@ from pathlib import Path
 import click
 
 from extensions import db
-from models import SourceRefresh
+from models import SourcePublication, SourceRefresh
 from utils.import_jobs import refresh_source
 from utils.source_policy import CATALOG
 
@@ -25,7 +25,10 @@ def refresh_due(app, *, group=None, retry_after=None):
         except BlockingIOError:
             return
         with app.app_context():
-            published = dict(db.session.execute(db.select(SourceRefresh.source, SourceRefresh.started_ns)).all())
+            editions = db.select(SourceRefresh.source, SourceRefresh.started_ns, SourcePublication.digest).outerjoin(
+                SourcePublication, SourcePublication.source == SourceRefresh.source)
+            published = {source: started for source, started, digest in db.session.execute(editions)
+                         if CATALOG.get(source, {}).get("publication_version") in (None, digest)}
         sources = [s for s, entry in CATALOG.items() if entry["access"] == "open"]
         for source in sorted(sources, key=lambda s: (s not in {"jinji", "usajobs"}, s)):
             if group and (group == "frequent") != (source in FREQUENT):

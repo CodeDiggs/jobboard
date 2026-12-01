@@ -22,13 +22,16 @@ def visible_jobs():
         Job.apply_url.is_not_distinct_from("https://example.com/apply"), JobOrigin.job_id.is_(None),
     )
     approvals = grants()
-    open_sources = [key for key, value in CATALOG.items() if value["access"] == "open"]
-    allowed = [JobOrigin.source.in_(open_sources)]
+    open_sources = {key: item.get("publication_version") for key, item in CATALOG.items() if item["access"] == "open"}
+    allowed = [JobOrigin.source.in_([key for key, version in open_sources.items() if not version])]
+    editions = {key: version for key, version in open_sources.items() if version}
     for key in approvals:
         if key not in open_sources and authorized(key, approvals):
-            imported = db.select(SourcePublication.source).where(
-                SourcePublication.source == key, SourcePublication.digest == grant_digest(key, approvals))
-            allowed.append(JobOrigin.source.in_(imported))
+            editions[key] = grant_digest(key, approvals)
+    for key, version in editions.items():
+        imported = db.select(SourcePublication.source).where(
+            SourcePublication.source == key, SourcePublication.digest == version)
+        allowed.append(JobOrigin.source.in_(imported))
     return db.select(Job).outerjoin(Job.origin).options(
         contains_eager(Job.origin), db.joinedload(Job.placement).load_only(Placement.plan, Placement.company, Placement.salary_text), db.selectinload(Job.places), db.joinedload(Job.deadline),
     ).where(

@@ -31,6 +31,12 @@ Reviewed December 1, 2026 for the CodeDiggs International Job Board. An entry in
 
 The Japan agency page is checked every 15 minutes with an HTTP validator when available. USAJOBS is checked hourly. Snapshot feeds without a frequency listed above are checked daily. A publisher's own release schedule governs when a change becomes available. Live browser updates include withdrawals and elapsed deadlines. An interrupted transfer leaves the last complete edition available while its deadlines continue to apply.
 
+### Dutch workplace verification
+
+The board checks the workplace on the original government notice against the 2026 locality register. The publisher sometimes labels overseas diplomatic and Caribbean postings with the Netherlands country code. Only recognized domestic places appear in the region filter. Generic or ambiguous locations such as “Woonplaats” and “Sint Maarten” are withheld. A notice with several verified workplaces counts once. Den Haag and Den Bosch each include their formal names.
+
+The place-name index uses the distinct, sorted names from the 2,502 register entries. Source attribution belongs to Statistics Netherlands (CBS), *Woonplaatsen in Nederland 2026*. [Official register](https://www.cbs.nl/nl-nl/cijfers/detail/86312NED) · [Download the source names](https://datasets.cbs.nl/odata/v1/CBS/86312NED/WoonplaatsenCodes) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ### Polish workplace verification
 
 The board checks the city in the SOLID.Jobs feed and the original notice against Statistics Poland’s TERYT SIMC locality register. The original notice must identify the same offer and give a Polish country code. The board withholds fully remote offers, country-only labels and unrecognized localities. It checks the employer’s text for explicit overseas assignments. When that text contradicts a Polish location label, other offers from the same recruiter need a Polish workplace stated in the employer’s text. Examples reviewed on November 30 included an assignment near Hamburg labelled Gdańsk and warehouse work in the Netherlands labelled Zgierz.

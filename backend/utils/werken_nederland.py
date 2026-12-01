@@ -27,6 +27,31 @@ ZONE = ZoneInfo("Europe/Amsterdam")
 HTTP = local()
 LOGGER = logging.getLogger(__name__)
 NOTICE = re.compile(re.escape(SITE) + r"/vacatures/[^/?#]+$")
+REGISTER = Path(__file__).resolve().parents[1] / "data/dutch-localities.txt"
+LOCALITIES = {name.casefold(): name for name in REGISTER.read_text(encoding="utf-8").splitlines()
+              if name and not name.startswith("#")}
+# Use the familiar names consistently in the board's region filter.
+LOCALITIES.update({"den haag": "Den Haag", "'s-gravenhage": "Den Haag",
+                   "den bosch": "Den Bosch", "'s-hertogenbosch": "Den Bosch"})
+# These names also identify Caribbean workplaces in the Dutch public service.
+for ambiguous in ("sint maarten", "willemstad"):
+    LOCALITIES.pop(ambiguous, None)
+SEPARATOR = re.compile(r"\s*[,/|;&]\s*|\s+(?:of|en)\s+", re.I)
+OFFICE_NOTE = re.compile(r"\s+\((?:ut|ilt|pbl|kim|ndw|rijnstraat(?: \d+)?|turfmarkt \d+|"
+                         r"papendorpseweg|zuiderzeelaan [\d-]+|leeghwaterlaan \d+ paleis van justitie)\)$", re.I)
+
+
+def workplace_towns(label):
+    label = " ".join(label.replace("’", "'").split()).casefold()
+    if label in LOCALITIES:
+        return [LOCALITIES[label]]
+    towns = []
+    for part in SEPARATOR.split(label):
+        # The portal also publishes street addresses followed by "te" and the town.
+        town = re.sub(r"^.+\s+\d+[a-z]?\s+te\s+", "", OFFICE_NOTE.sub("", part))
+        if town in LOCALITIES:
+            towns.append(LOCALITIES[town])
+    return towns
 
 
 def inventory():
@@ -103,7 +128,6 @@ def download(url):
         return False, None
 
 
-
 def verified_jobs(manifest, stored):
     now = datetime.now(ZONE)
     seen = set()
@@ -111,10 +135,17 @@ def verified_jobs(manifest, stored):
         if url not in stored or stored[url][0] != stamp:
             continue
         job = json.loads(stored[url][1])
-        if job and job.pop("opens") <= now.date().isoformat() and job["expires_at"] > now.timestamp():
-            if job["id"] not in seen:
-                seen.add(job["id"])
-                yield job
+        if not job or job.pop("opens") > now.date().isoformat() or job["expires_at"] <= now.timestamp() or job["id"] in seen:
+            continue
+        # Check cached records as well. The publisher labels some overseas vacancies as NL.
+        labels = [job["region"], *(town for _, town in job.get("locations", []))]
+        towns = list(dict.fromkeys(town for label in labels for town in workplace_towns(label)))
+        if not towns:
+            continue
+        job["region"] = towns[0]
+        job["locations"] = [("Netherlands", town) for town in towns[1:]]
+        seen.add(job["id"])
+        yield job
 
 
 def fetch_werken_nederland(publish_progress=None):
@@ -129,7 +160,7 @@ def fetch_werken_nederland(publish_progress=None):
         checked = failed = 0
         with ThreadPoolExecutor(max_workers=4) as readers:
             while batch := list(islice(missing, 20)):
-                # Save completed detail reads between attempts, without publishing a partial snapshot.
+                # Keep verified details for unchanged notices, including across interrupted runs.
                 batch_failures = 0
                 for url, (verified, job) in zip(batch, readers.map(download, batch)):
                     if not verified:

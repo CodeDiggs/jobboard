@@ -63,7 +63,9 @@ def _claim_refresh(source, started_ns):
 def current_digest(source):
     approvals = grants()
     require_permission(source, approvals)
-    return None if CATALOG[source]["access"] == "open" else grant_digest(source, approvals)
+    if CATALOG[source]["access"] == "open":
+        return CATALOG[source].get("publication_version")
+    return grant_digest(source, approvals)
 
 
 def permitted_rows(source, rows):

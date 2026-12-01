@@ -10,7 +10,7 @@ from sqlalchemy.exc import OperationalError
 
 from app import create_app
 from extensions import db
-from models import Job, SourceRefresh
+from models import Job, SourcePublication, SourceRefresh
 from render_app import create_web_app
 from utils.source_policy import CATALOG
 from utils.preview_catalog import build_catalog
@@ -113,8 +113,9 @@ class RenderTests(unittest.TestCase):
                 refresh_due(app)
                 run.assert_not_called()
             refresh_due(app)
-            self.assertEqual([c.args[0] for c in run.call_args_list], ["jinji", "usajobs"])
+            self.assertEqual([c.args[0] for c in run.call_args_list], ["jinji", "usajobs", "werkennl"])
             with app.app_context():
+                db.session.add(SourcePublication(source="werkennl", digest=CATALOG["werkennl"]["publication_version"]))
                 two_hours_ago = time.time_ns() - 2 * 3600 * 1_000_000_000
                 for key in ("jerseyjobs", "platsbanken", "euskadiope"):
                     db.session.get(SourceRefresh, key).started_ns = two_hours_ago
