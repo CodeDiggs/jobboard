@@ -24,7 +24,7 @@
         "es": "Ingeniero de pruebas de sistemas eléctricos de potencia y automatización de subestaciones",
         "fr": "Ingénieur d’essais en énergie électrique et en automatisation de postes électriques",
         "ms": "Jurutera ujian kuasa elektrik dan automasi pencawang",
-        "vi": "Kỹ sư kiểm thử hệ thống điện và tự động hóa trạm biến áp",
+        "vi": "Kỹ sư thí nghiệm hệ thống điện và tự động hóa trạm biến áp",
         "ja": "電力・変電所自動化の試験エンジニア",
         "zh-Hans": "电力及变电站自动化测试工程师",
         "zh-Hant": "電力及變電站自動化測試工程師"
@@ -88,11 +88,61 @@
         "es": "Trabajo social sanitario en el centro de salud Freya de Frövi, sustitución de 1 año",
         "fr": "Travailleur social au centre de santé Freya à Frövi, remplacement de 1 an",
         "ms": "Pekerja sosial perubatan di Pusat Kesihatan Freya di Frövi, jawatan pengganti selama 1 tahun",
-        "vi": "Nhân viên công tác xã hội y tế tại Trung tâm Y tế Freya ở Frövi, làm thay trong 1 năm",
+        "vi": "Nhân viên công tác xã hội y tế tại Trung tâm Y tế Freya ở Frövi, thay thế tạm thời trong 1 năm",
         "ja": "Frövi の Freya 診療所の医療ソーシャルワーカー（1年間の代替勤務）",
         "zh-Hans": "Frövi 的 Freya 基层医疗中心医务社工（替岗 1 年）",
         "zh-Hant": "Frövi 的 Freya 基層醫療中心醫務社工（代職 1 年）"
       }
+    },
+    "Senior Data Engineer": {
+      "language": "en",
+      "translations": {
+        "vi": "Kỹ sư dữ liệu cao cấp"
+      }
+    },
+    "Restaurangbiträde": {
+      "language": "sv",
+      "translations": {
+        "vi": "Nhân viên phụ việc nhà hàng"
+      }
+    },
+    "Servicetekniker": {
+      "language": "sv",
+      "translations": {
+        "vi": "Kỹ thuật viên bảo trì và sửa chữa"
+      }
+    },
+    "Sjuksköterska": {
+      "language": "sv",
+      "translations": {
+        "vi": "Điều dưỡng viên"
+      }
+    },
+    "Säljare": {
+      "language": "sv",
+      "translations": {
+        "vi": "Nhân viên bán hàng"
+      }
+    },
+    "Pizzabagare": {
+      "language": "sv",
+      "translations": {
+        "vi": "Thợ làm bánh pizza"
+      }
+    },
+    "Veteraner till hantverksuppdrag - snickare, målare och elektriker!": {
+      "language": "sv",
+      "translations": {
+        "vi": "Tuyển người đã nghỉ hưu làm nghề mộc, sơn hoặc điện!"
+      },
+      "employer": "Veterankraft AB"
+    },
+    "Veteraner till måleriuppdrag!": {
+      "language": "sv",
+      "translations": {
+        "vi": "Tuyển người đã nghỉ hưu làm công việc sơn!"
+      },
+      "employer": "Veterankraft AB"
     }
   },
   "edmonton": {
@@ -153,6 +203,30 @@
         "zh-Hans": "下水道维护人员（m/w/d）",
         "zh-Hant": "污水下水道維護人員（m/w/d）"
       }
+    },
+    "Ausbildung als Straßenwärter*in (m/w/d)": {
+      "language": "de",
+      "translations": {
+        "vi": "Học nghề bảo trì đường bộ (m/w/d)"
+      }
+    },
+    "Bauingenieur*in im Brückenbau (m/w/d)": {
+      "language": "de",
+      "translations": {
+        "vi": "Kỹ sư xây dựng cầu (m/w/d)"
+      }
+    },
+    "Schulverwaltungsassistenz (m/w/d)": {
+      "language": "de",
+      "translations": {
+        "vi": "Trợ lý hành chính trường học (m/w/d)"
+      }
+    },
+    "Informatiker / Informatikerin im Bereich der Informationssicherheit (m/w/d)": {
+      "language": "de",
+      "translations": {
+        "vi": "Chuyên viên công nghệ thông tin trong lĩnh vực an toàn thông tin (m/w/d)"
+      }
     }
   },
   "werkennl": {
@@ -180,7 +254,7 @@
         "es": "Administrador funcional de herramientas de gestión de servicios de TI (ITSM)",
         "fr": "Administrateur fonctionnel des outils de gestion des services informatiques (ITSM)",
         "ms": "Pentadbir fungsi alat pengurusan perkhidmatan IT (ITSM)",
-        "vi": "Chuyên viên quản trị chức năng các công cụ quản lý dịch vụ CNTT (ITSM)",
+        "vi": "Chuyên viên quản trị chức năng của bộ công cụ quản lý dịch vụ CNTT (ITSM)",
         "ja": "ITサービス管理ツールの業務運用管理担当（ITSM）",
         "zh-Hans": "IT 服务管理工具功能管理员（ITSM）",
         "zh-Hant": "IT 服務管理工具功能管理人員（ITSM）"
@@ -542,7 +616,7 @@
         "es": "Especialista en financiación de proyectos con funciones de supervisión (director gerente)",
         "fr": "Spécialiste en financement de projets chargé d’encadrement (directeur général)",
         "ms": "Pakar pembiayaan projek dengan tanggungjawab penyeliaan (pengarah urusan)",
-        "vi": "Chuyên gia tài chính dự án phụ trách quản lý nhân sự (giám đốc điều hành)",
+        "vi": "Chuyên gia tài chính dự án phụ trách một nhóm chuyên viên (giám đốc điều hành)",
         "ja": "部下を監督するプロジェクトファイナンス専門官（マネージングディレクター）",
         "zh-Hans": "主管项目融资专员（董事总经理）",
         "zh-Hant": "專案融資主管（董事總經理）"
@@ -589,6 +663,78 @@
         "zh-Hans": "儿童和青少年项目助理 CY-01/02",
         "zh-Hant": "兒童及青少年計畫助理 CY-01/02"
       }
+    },
+    "Medical Support Assistant (Advanced)": {
+      "language": "en",
+      "translations": {
+        "vi": "Trợ lý hành chính y tế (bậc nâng cao)"
+      }
+    },
+    "Social Insurance Specialist (Claims Specialist)": {
+      "language": "en",
+      "translations": {
+        "vi": "Chuyên viên bảo hiểm xã hội (phụ trách giải quyết hồ sơ hưởng chế độ)"
+      }
+    },
+    "Store Associate": {
+      "language": "en",
+      "translations": {
+        "vi": "Nhân viên cửa hàng"
+      }
+    },
+    "Store Worker": {
+      "language": "en",
+      "translations": {
+        "vi": "Nhân viên phụ việc tại cửa hàng"
+      }
+    },
+    "Meatcutting Worker": {
+      "language": "en",
+      "translations": {
+        "vi": "Thợ pha lóc thịt"
+      }
+    },
+    "SURFACE MAINTENANCE MECHANIC": {
+      "language": "en",
+      "translations": {
+        "vi": "Thợ bảo trì phương tiện và thiết bị mặt đất"
+      }
+    },
+    "Food Service Worker": {
+      "language": "en",
+      "translations": {
+        "vi": "Nhân viên phục vụ ăn uống"
+      }
+    },
+    "Sales Store Checker": {
+      "language": "en",
+      "translations": {
+        "vi": "Nhân viên thu ngân cửa hàng"
+      }
+    },
+    "AIRCRAFT MECHANIC": {
+      "language": "en",
+      "translations": {
+        "vi": "Thợ bảo dưỡng và sửa chữa máy bay"
+      }
+    },
+    "Dietitian (Clinical)": {
+      "language": "en",
+      "translations": {
+        "vi": "Chuyên viên dinh dưỡng lâm sàng"
+      }
+    },
+    "Program Analyst": {
+      "language": "en",
+      "translations": {
+        "vi": "Chuyên viên phân tích chương trình"
+      }
+    },
+    "Logistics Management Specialist": {
+      "language": "en",
+      "translations": {
+        "vi": "Chuyên viên quản lý hậu cần"
+      }
     }
   },
   "icmr": {
@@ -614,7 +760,7 @@
         "es": "Médico residente sénior de anatomía patológica en ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
         "fr": "Médecin résident senior en anatomopathologie au ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
         "ms": "Pegawai perubatan residen kanan (patologi) di ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
-        "vi": "Bác sĩ nội trú cao cấp ngành bệnh học tại ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology),…",
+        "vi": "Bác sĩ nội trú cao cấp chuyên ngành giải phẫu bệnh tại Trung tâm Giải phẫu bệnh Ung thư ICMR (trước đây là Viện Giải phẫu bệnh Quốc gia ICMR),…",
         "ja": "病理部門の上級レジデント、ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology)、…",
         "zh-Hans": "ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology) 的病理科高年资住院医师，…",
         "zh-Hant": "ICMR-Center for Cancer Pathology (formerly ICMR-National Institute of Pathology) 病理科資深住院醫師，…"
@@ -919,6 +1065,78 @@
         "zh-Hans": "商店售货员",
         "zh-Hant": "門市銷售人員"
       }
+    },
+    "Pomocný/á kuchař/ka": {
+      "language": "cs",
+      "translations": {
+        "vi": "Phụ bếp"
+      }
+    },
+    "Stavební dělníci": {
+      "language": "cs",
+      "translations": {
+        "vi": "Công nhân xây dựng"
+      }
+    },
+    "Skladník/skladnice": {
+      "language": "cs",
+      "translations": {
+        "vi": "Nhân viên kho"
+      }
+    },
+    "Operátor výroby": {
+      "language": "cs",
+      "translations": {
+        "vi": "Công nhân vận hành sản xuất"
+      }
+    },
+    "Recepční": {
+      "language": "cs",
+      "translations": {
+        "vi": "Nhân viên lễ tân"
+      }
+    },
+    "Uklízeči a pomocníci v hotelích, administrativních, průmyslových a jiných objektech": {
+      "language": "cs",
+      "translations": {
+        "vi": "Nhân viên vệ sinh và phụ việc tại khách sạn, văn phòng, cơ sở công nghiệp và các cơ sở khác"
+      }
+    },
+    "Pomocní montážní dělníci": {
+      "language": "cs",
+      "translations": {
+        "vi": "Công nhân phụ lắp ráp"
+      }
+    },
+    "Operátor/ka výroby": {
+      "language": "cs",
+      "translations": {
+        "vi": "Công nhân vận hành sản xuất"
+      }
+    },
+    "Ostatní pomocní pracovníci ve výrobě": {
+      "language": "cs",
+      "translations": {
+        "vi": "Lao động phụ trợ khác trong sản xuất"
+      }
+    },
+    "Skladníci": {
+      "language": "cs",
+      "translations": {
+        "vi": "Nhân viên kho"
+      }
+    },
+    "Montážní dělníci výrobků z kombinovaných materiálů": {
+      "language": "cs",
+      "translations": {
+        "vi": "Công nhân lắp ráp sản phẩm từ nhiều loại vật liệu"
+      }
+    },
+    "Obsluha strojů na balení, plnění a etiketování": {
+      "language": "cs",
+      "translations": {
+        "vi": "Công nhân vận hành máy đóng gói, chiết rót và dán nhãn"
+      }
     }
   },
   "taiwanjobs": {
@@ -948,6 +1166,78 @@
         "vi": "Nhân viên phục vụ bán thời gian (thành phố Đài Bắc)",
         "ja": "パートタイムのサービススタッフ（台北市）",
         "zh-Hans": "（台北市）兼职服务人员"
+      }
+    },
+    "家庭照顧服務員": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Nhân viên chăm sóc tại nhà"
+      }
+    },
+    "照顧服務員": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Nhân viên chăm sóc"
+      }
+    },
+    "家庭幫傭": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Người giúp việc gia đình"
+      }
+    },
+    "美髮設計師": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Thợ tạo mẫu tóc"
+      }
+    },
+    "房務員": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Nhân viên buồng phòng"
+      }
+    },
+    "美髮培訓生": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Học viên nghề tóc"
+      }
+    },
+    "業務助理": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Trợ lý kinh doanh"
+      }
+    },
+    "居家照顧服務員": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Nhân viên chăm sóc tại nhà"
+      }
+    },
+    "會計人員": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Nhân viên kế toán"
+      }
+    },
+    "電子商務出貨人員": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Nhân viên xuất hàng cho đơn thương mại điện tử"
+      }
+    },
+    "採購助理": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Trợ lý thu mua"
+      }
+    },
+    "托育人員": {
+      "language": "zh-Hant",
+      "translations": {
+        "vi": "Nhân viên chăm sóc trẻ"
       }
     }
   },
@@ -979,6 +1269,60 @@
         "zh-Hans": "总法律顾问助理",
         "zh-Hant": "總法律顧問助理"
       }
+    },
+    "Senior Project Manager": {
+      "language": "en",
+      "translations": {
+        "vi": "Quản lý dự án cao cấp"
+      }
+    },
+    "Project Manager": {
+      "language": "en",
+      "translations": {
+        "vi": "Quản lý dự án"
+      }
+    },
+    "Inspector": {
+      "language": "en",
+      "translations": {
+        "vi": "Thanh tra viên"
+      }
+    },
+    "Deputy Director": {
+      "language": "en",
+      "translations": {
+        "vi": "Phó giám đốc"
+      }
+    },
+    "CASE MANAGEMENT SUPERVISOR": {
+      "language": "en",
+      "translations": {
+        "vi": "Giám sát viên phụ trách quản lý hồ sơ"
+      }
+    },
+    "BUDGET ANALYST": {
+      "language": "en",
+      "translations": {
+        "vi": "Chuyên viên phân tích ngân sách"
+      }
+    },
+    "Engineer-In-Charge": {
+      "language": "en",
+      "translations": {
+        "vi": "Kỹ sư phụ trách"
+      }
+    },
+    "ASSISTANT PROJECT MANAGER": {
+      "language": "en",
+      "translations": {
+        "vi": "Trợ lý quản lý dự án"
+      }
+    },
+    "Safety Auditor": {
+      "language": "en",
+      "translations": {
+        "vi": "Chuyên viên đánh giá an toàn"
+      }
     }
   },
   "nva": {
@@ -991,7 +1335,7 @@
         "es": "Auxiliar de enfermería",
         "fr": "Aide-soignant",
         "ms": "Pembantu jururawat",
-        "vi": "Nhân viên hỗ trợ điều dưỡng",
+        "vi": "Phụ tá điều dưỡng",
         "ja": "看護助手",
         "zh-Hans": "护理助理",
         "zh-Hant": "護理助理"
@@ -1010,6 +1354,48 @@
         "ja": "看護師／一般看護師",
         "zh-Hans": "护士／普通护理岗位的护士",
         "zh-Hant": "護理師／一般護理人員"
+      }
+    },
+    "APRŪPĒTĀJS": {
+      "language": "lv",
+      "translations": {
+        "vi": "Nhân viên chăm sóc"
+      }
+    },
+    "PIRMSSKOLAS IZGLĪTĪBAS SKOLOTĀJS": {
+      "language": "lv",
+      "translations": {
+        "vi": "Giáo viên mầm non"
+      }
+    },
+    "SOCIĀLAIS DARBINIEKS": {
+      "language": "lv",
+      "translations": {
+        "vi": "Nhân viên công tác xã hội"
+      }
+    },
+    "PROJEKTA VADĪTĀJS": {
+      "language": "lv",
+      "translations": {
+        "vi": "Quản lý dự án"
+      }
+    },
+    "VECĀKAIS EKSPERTS": {
+      "language": "lv",
+      "translations": {
+        "vi": "Chuyên gia cao cấp"
+      }
+    },
+    "JURISTS": {
+      "language": "lv",
+      "translations": {
+        "vi": "Chuyên viên pháp lý"
+      }
+    },
+    "TEHNISKAIS STRĀDNIEKS": {
+      "language": "lv",
+      "translations": {
+        "vi": "Công nhân kỹ thuật"
       }
     }
   },
@@ -1053,7 +1439,7 @@
         "es": "Auxiliar de enfermería: asistencia a residentes para vestirse y desvestirse, comer, bañarse y usar el baño, y limpieza de sus espacios, entre otras tareas",
         "fr": "Aide-soignant : aider les résidents à s’habiller et se déshabiller, manger, se laver et aller aux toilettes, et nettoyer leurs lieux de vie, entre autres tâches",
         "ms": "Pembantu jururawat – membantu penghuni memakai dan menanggalkan pakaian, makan, mandi dan menggunakan tandas serta membersihkan tempat tinggal mereka, antara tugas lain",
-        "vi": "Phụ tá điều dưỡng – hỗ trợ người nội trú mặc và cởi quần áo, ăn uống, tắm, đi vệ sinh và dọn dẹp nơi ở cùng các công việc khác",
+        "vi": "Phụ tá điều dưỡng – hỗ trợ người sống tại cơ sở thay quần áo, ăn uống, tắm và đi vệ sinh, dọn dẹp nơi ở cùng các công việc khác",
         "zh-Hans": "护理助理：协助入住者穿脱衣物、进食、洗澡和如厕，并清洁其居住空间等",
         "zh-Hant": "護理助理：協助住民穿脫衣物、用餐、沐浴及如廁，並清潔其居住空間等"
       }
@@ -1143,6 +1529,78 @@
         "zh-Hans": "护士 (H/F/X)",
         "zh-Hant": "護理師 (H/F/X)"
       }
+    },
+    "Boucher (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Thợ pha lóc thịt (H/F/X)"
+      }
+    },
+    "Mécanicien industriel (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Thợ cơ khí công nghiệp (H/F/X)"
+      }
+    },
+    "Mécanicien (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Thợ cơ khí (H/F/X)"
+      }
+    },
+    "Electricien industriel (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Thợ điện công nghiệp (H/F/X)"
+      }
+    },
+    "Monteur de pneus (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Thợ lắp lốp xe (H/F/X)"
+      }
+    },
+    "Chauffagiste (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Thợ lắp đặt và bảo trì hệ thống sưởi (H/F/X)"
+      }
+    },
+    "Coffreur (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Thợ cốp pha (H/F/X)"
+      }
+    },
+    "Électricien industriel (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Thợ điện công nghiệp (H/F/X)"
+      }
+    },
+    "Vendeur boulangerie (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Nhân viên bán hàng tại tiệm bánh (H/F/X)"
+      }
+    },
+    "Technicien chauffagiste (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Kỹ thuật viên hệ thống sưởi (H/F/X)"
+      }
+    },
+    "Machiniste de voirie (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Thợ vận hành máy thi công đường bộ (H/F/X)"
+      }
+    },
+    "Technicien (H/F/X)": {
+      "language": "fr",
+      "translations": {
+        "vi": "Kỹ thuật viên (H/F/X)"
+      }
     }
   },
   "dfevacancies": {
@@ -1210,10 +1668,82 @@
         "es": "Asistente de enseñanza de nivel superior",
         "fr": "Assistant pédagogique de niveau supérieur",
         "ms": "Pembantu pengajaran peringkat lanjutan",
-        "vi": "Trợ giảng có trách nhiệm chuyên môn cao hơn",
+        "vi": "Trợ giảng bậc cao",
         "ja": "上級教育補助員",
         "zh-Hans": "高级教学助理",
         "zh-Hant": "高階教學助理"
+      }
+    },
+    "Teacher of English": {
+      "language": "en",
+      "translations": {
+        "vi": "Giáo viên môn tiếng Anh"
+      }
+    },
+    "Teacher of Science": {
+      "language": "en",
+      "translations": {
+        "vi": "Giáo viên môn khoa học"
+      }
+    },
+    "Teacher": {
+      "language": "en",
+      "translations": {
+        "vi": "Giáo viên"
+      }
+    },
+    "Catering Assistant": {
+      "language": "en",
+      "translations": {
+        "vi": "Nhân viên phụ việc bếp ăn trường học"
+      }
+    },
+    "Teacher of Maths": {
+      "language": "en",
+      "translations": {
+        "vi": "Giáo viên môn toán"
+      }
+    },
+    "Teaching Assistant Level 2": {
+      "language": "en",
+      "translations": {
+        "vi": "Trợ giảng cấp 2"
+      }
+    },
+    "Headteacher": {
+      "language": "en",
+      "translations": {
+        "vi": "Hiệu trưởng"
+      }
+    },
+    "Teacher of Mathematics": {
+      "language": "en",
+      "translations": {
+        "vi": "Giáo viên môn toán"
+      }
+    },
+    "SEND Teaching Assistant": {
+      "language": "en",
+      "translations": {
+        "vi": "Trợ giảng hỗ trợ học sinh có nhu cầu giáo dục đặc biệt hoặc khuyết tật (SEND)"
+      }
+    },
+    "Midday Supervisory Assistant": {
+      "language": "en",
+      "translations": {
+        "vi": "Nhân viên hỗ trợ giám sát học sinh trong giờ nghỉ trưa"
+      }
+    },
+    "HLTA": {
+      "language": "en",
+      "translations": {
+        "vi": "Trợ giảng bậc cao (HLTA)"
+      }
+    },
+    "Exam Invigilators": {
+      "language": "en",
+      "translations": {
+        "vi": "Giám thị phòng thi"
       }
     }
   }

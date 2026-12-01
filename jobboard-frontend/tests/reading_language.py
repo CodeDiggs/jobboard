@@ -90,7 +90,7 @@ def exercise_all_reading_languages(browser, origin):
         "es": ("Oferta de empleo: Conductor", "TWD 196 por hora"),
         "fr": ("Offre d’emploi : Chauffeur", "TWD 196 par heure"),
         "ms": ("Jawatan kosong: Pemandu", "TWD 196 sejam"),
-        "vi": ("Thông báo tuyển dụng: Tài xế", "TWD 196 mỗi giờ"),
+        "vi": ("Thông báo tuyển dụng: Tài xế", "196 TWD mỗi giờ"),
         "ja": ("募集職種：運転手", "時給 TWD 196"),
         "zh-Hans": ("招聘启事：司机", "每小时 TWD 196"),
         "zh-Hant": ("徵才公告：司機", "每小時 TWD 196"),
@@ -110,6 +110,42 @@ def exercise_all_reading_languages(browser, origin):
             if lang == "zh-Hans":
                 expect(card.get_by_text("已核对的译文")).to_be_visible()
         print("Passed card title and hourly pay in all ten reading languages", flush=True)
+    finally:
+        context.close()
+
+
+def exercise_vietnamese(browser, origin):
+    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        page.goto(origin)
+        expect(page.locator("html")).to_have_attribute("lang", "vi")
+        search = page.get_by_role("searchbox")
+        for query, expected in (("duc", "DE"), ("an do", "IN"), ("dai loan", "TW"), ("Mỹ", "US"),
+                                ("MY", "MY"), ("Áo", "AT"), ("AO", "AO"), ("thuỵ điển", "SE")):
+            search.fill(query)
+            expect(page.locator('a.country-card[href*="country=' + expected + '"]')).to_be_visible()
+            if query in ("Mỹ", "MY", "Áo", "AO"):
+                expect(page.locator("a.country-card")).to_have_count(1)
+        search.fill("Séc")
+        page.locator('a.country-card[href*="country=CZ"]').click()
+        card = page.locator("article.job-card").filter(has=page.get_by_role("button", name="Nhân viên kho"))
+        expect(card.locator(".pay")).to_have_text("40.000 – 55.000 CZK mỗi tháng")
+        card.get_by_role("button", name="Xem bản gốc").click()
+        original = page.locator("article.job-card").filter(has=page.get_by_role("button", name="Skladník/skladnice"))
+        expect(original.locator(".pay")).to_have_text("CZK 40,000 – 55,000 monthly")
+        expect(page.locator('select[name="visa"] option[value="sponsored"]')).to_have_text("Nhà tuyển dụng có bảo lãnh thị thực")
+        page.goto(origin + "/?country=SE")
+        page.get_by_role("button", name="Kỹ sư thí nghiệm hệ thống điện và tự động hóa trạm biến áp").click()
+        description = page.get_by_role("dialog").locator(".description")
+        expect(description).to_contain_text("Ngôn ngữ: tiếng Thụy Điển và tiếng Anh")
+        expect(description).to_contain_text("làm trực tiếp tại cơ sở, không có chế độ làm việc từ xa")
+        expect(description).to_contain_text("ít nhất 4 năm")
+        page.get_by_role("dialog").get_by_role("button", name="Xem bản gốc").click()
+        expect(description).to_contain_text("Språk: Svenska och engelska")
+        expect(page.locator("select.language-choice")).to_have_value("vi")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        print("Passed Vietnamese country searches, currency, visa filters, job requirements and originals at 390px", flush=True)
     finally:
         context.close()
 
@@ -166,7 +202,7 @@ def exercise_device_fallback(browser, origin):
         expect(page.get_by_role("button", name="Juruteknik penyelenggaraan kilang")).to_be_visible()
         print("Passed installed-model fallback with simulated browser APIs", flush=True)
         page.goto(origin + "/?country=SE")
-        page.locator("article.job-card").get_by_role("button", name="查看详情").click()
+        page.locator("article.job-card").filter(has=page.get_by_role("button", name="厨师", exact=True)).get_by_role("button", name="查看详情").click()
         dialog = page.get_by_role("dialog")
         expect(dialog.locator(".listing-language small")).to_contain_text("以下内容仍含原文：职位描述")
         expect(dialog.locator(".description")).to_contain_text("🙂 岗位介绍。")
@@ -180,7 +216,7 @@ def exercise_device_fallback(browser, origin):
         device_terms["Other conditions."] = "其他条件。"
         page.add_init_script("(() => { const terms = " + json.dumps(device_terms) + ";" + models + " })();")
         page.goto(origin + "/?country=SE")
-        page.locator("article.job-card").get_by_role("button", name="查看详情").click()
+        page.locator("article.job-card").filter(has=page.get_by_role("button", name="厨师", exact=True)).get_by_role("button", name="查看详情").click()
         dialog = page.get_by_role("dialog")
         expect(dialog.locator(".description")).to_have_text("🙂 岗位介绍。 很遗憾，我们无法提供搬迁协助或签证担保。\n\n其他条件。")
         expect(dialog.locator(".listing-language small")).to_have_text("机器翻译")
@@ -221,6 +257,11 @@ def run():
                     origin=JobOrigin(source="taiwanjobs", external_id="5", salary_text="TWD 196 時薪", active=True)),
                 Job(id=6, title="Kock", country="Sweden", region="Stockholm", description=SWEDISH_DESCRIPTION,
                     origin=JobOrigin(source="platsbanken", external_id="6", active=True)),
+                Job(id=7, title="Skladník/skladnice", country="Czechia", region="Praha",
+                    origin=JobOrigin(source="uradprace", external_id="7", salary_text="CZK 40,000 – 55,000 monthly", active=True)),
+                Job(id=8, title="Testingenjör Elkraft & Stationsautomation - Test Engineer - Electrical", country="Sweden",
+                    region="Västerås", description="Språk: Svenska och engelska\nArbetsmodell: På plats – inget distansarbete\nMinst 4 års erfarenhet av transmissions- och distributionsprojekt.",
+                    origin=JobOrigin(source="platsbanken", company="Hykmann Global Business Solutions AB", external_id="8", active=True)),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -236,6 +277,7 @@ def run():
                         print(f"Passed reading-language journey at {width}px", flush=True)
                     exercise_all_reading_languages(browser, origin)
                     exercise_detail_carry(browser, origin)
+                    exercise_vietnamese(browser, origin)
                     app.config["TRANSLATOR_KEY"] = ""
                     exercise_device_fallback(browser, origin)
                 finally:

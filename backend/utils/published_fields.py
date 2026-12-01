@@ -11,6 +11,9 @@ from utils.site_language import formatting_locale, ui_text
 
 AMOUNT = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
 PAY = re.compile(rf"(?P<amount>[A-Z]{{3}} {AMOUNT}(?: – {AMOUNT})?)(?: (?P<period>.+))?")
+# These feeds build their pay strings from numeric columns using feed_common.pay_range.
+FEED_CURRENCIES = {"uradprace": "CZK", "usajobs": "USD", "nycjobs": "USD", "nva": "EUR", "taiwanjobs": "TWD"}
+NUMBER_SEPARATORS = str.maketrans(",.", ".,")
 PERIODS = {alias.casefold(): message for message, aliases in {
     "{amount} hourly": ("hourly", "Per Hour", "時薪"),
     "{amount} daily": ("daily", "Per Day", "日薪"),
@@ -82,6 +85,9 @@ SWEDISH_PAY = {
 }
 SWEDISH_GROSS = re.compile(r"Lön: fr\.o\.m\. (?P<amount>[0-9][0-9., ]* SEK) brutto, beroende på yrkeserfarenhet och kvalifikation")
 SWEDISH_HEADINGS = {"Kvalifikationer": "Qualifications", "Meriterande": "Preferred qualifications"}
+SWEDISH_LANGUAGES = {"svenska": "sv", "engelska": "en", "tyska": "de", "franska": "fr", "finska": "fi",
+                     "danska": "da", "norska": "no", "spanska": "es", "vietnamesiska": "vi", "arabiska": "ar"}
+LANGUAGE_LINE = re.compile(r"Språk: (\w+)(?: (och|eller) (\w+))?\.?", re.IGNORECASE)
 SWEDISH_MONTHS = {month: n for n, month in enumerate(
     "januari februari mars april maj juni juli augusti september oktober november december".split(), 1)}
 SWEDISH_DATE = r"[0-9]{1,2} (?:" + "|".join(SWEDISH_MONTHS) + r") [0-9]{4}"
@@ -99,11 +105,18 @@ VISA_SENTENCES = json.loads(
     (Path(__file__).resolve().parents[1] / "data" / "reviewed_visa_sentences.json").read_text(encoding="utf-8"))
 EMPLOYER_PASSAGES = json.loads(
     (Path(__file__).resolve().parents[1] / "data" / "reviewed_employer_passages.json").read_text(encoding="utf-8"))
+CONTACT_NAME = r"(?P<contact>[^\W\d_]+(?:[ '\-][^\W\d_]+){1,6})"
+CONTACT_EMAIL = r"(?P<email>[\w.%+\-]+@[\w.\-]+\.\w+)"
 PASSAGE_VALUES = (
     (re.compile(rf"Annual wellness allowance of (?P<amount>{AMOUNT} SEK)\."),
      "Annual wellness allowance of {amount}."),
-    (re.compile(r"Har du frågor om livet som veteran, vänligen kontakta (?P<email>[\w.%+\-]+@[\w.\-]+\.\w+)\."),
+    (re.compile(rf"Har du frågor om livet som veteran, vänligen kontakta {CONTACT_EMAIL}\."),
      "Har du frågor om livet som veteran, vänligen kontakta {email}."),
+    (re.compile(rf"Skicka din ansökan till rekryteringsansvarig: Leg\. Hälso- och sjukvårdskurator {CONTACT_NAME}, "
+                rf"telefon: (?P<phone>\+?[0-9][0-9 ()\-]{{3,28}}[0-9]) mejl: {CONTACT_EMAIL}"),
+     "Skicka din ansökan till rekryteringsansvarig: Leg. Hälso- och sjukvårdskurator {contact}, telefon: {phone} mejl: {email}"),
+    (re.compile(rf"Vid frågor om arbetsplatsen, tjänsten och arbetsuppgifter, kontakta {CONTACT_NAME}\."),
+     "Vid frågor om arbetsplatsen, tjänsten och arbetsuppgifter, kontakta {contact}."),
 )
 VISA_SENTENCE_PATTERN = re.compile(
     r"(?:^|(?<=[\r\n])|(?<=[.!?] ))(" + "|".join(
@@ -130,15 +143,18 @@ def published_pay(text, target, source):
     match = PAY.fullmatch(text)
     if not match:
         return None
+    currency, figures = match["amount"].split(" ", 1)
+    amount = (f"{figures.translate(NUMBER_SEPARATORS)} {currency}"
+              if target == "vi" and FEED_CURRENCIES.get(source) == currency else match["amount"])
     period = match["period"]
     if period is None:
-        return text  # A monetary figure alone does not establish a pay period.
+        return amount  # A monetary figure alone does not establish a pay period.
     template = PERIODS.get(period.casefold())
     if not template:
         return None
     if target == "en" and period.isascii():
         return text
-    return ui_text(target, template, amount=match["amount"])
+    return ui_text(target, template, amount=amount)
 
 
 def employer_passage(text, target, source, employer):
@@ -154,7 +170,35 @@ def employer_passage(text, target, source, employer):
                 messages, values = catalog["passages"][template], match.groupdict()
                 break
     if messages is not None:
-        return text if target == catalog["language"] else messages[target].format(original=text, **values)
+        if target == catalog["language"]:
+            return text
+        if target in messages:
+            if target == "vi" and "amount" in values:
+                values["amount"] = values["amount"].translate(NUMBER_SEPARATORS)
+            return messages[target].format(original=text, **values)
+    return None
+
+
+def swedish_language_notice(text, target):
+    match = LANGUAGE_LINE.fullmatch(text)
+    if not match:
+        return None
+    first, conjunction, second = match.groups()
+    locale = formatting_locale(target)
+    def name(word):
+        code = SWEDISH_LANGUAGES.get(word.casefold())
+        if code:
+            value = locale.languages[code]
+            return value.replace("Tiếng ", "tiếng ", 1) if target == "vi" else value
+    first_name = name(first)
+    if not first_name:
+        return None
+    if second is None:
+        return ui_text(target, "Language: {first}", first=first_name)
+    second_name = name(second)
+    if second_name:
+        template = "Languages: {first} and {second}" if conjunction.lower() == "och" else "Languages: {first} or {second}"
+        return ui_text(target, template, first=first_name, second=second_name)
     return None
 
 
@@ -172,7 +216,8 @@ def swedish_date_notice(text, target):
             return None
         if "end" in dates and dates["end"] < dates["start"]:
             return None
-        return ui_text(target, message, **{k: format_date(v, format="long", locale=formatting_locale(target))
+        date_format = "d 'tháng' M 'năm' y" if target == "vi" else "long"
+        return ui_text(target, message, **{k: format_date(v, format=date_format, locale=formatting_locale(target))
                                           for k, v in dates.items()})
     return None
 
@@ -185,6 +230,8 @@ def published_description(text, target, source, employer=""):
             return text if target == "en" else VISA_SENTENCES[text][target]
         if heading := SWEDISH_HEADINGS.get(text.removesuffix(":")):
             return ui_text(target, heading) + (":" if text.endswith(":") else "")
+        if text.casefold().startswith("språk:") and (rendered := swedish_language_notice(text, target)):
+            return rendered
         if rendered := swedish_date_notice(text, target):
             return rendered
     for pattern, template in REFERENCES:

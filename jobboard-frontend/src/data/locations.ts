@@ -20,8 +20,13 @@ export function countryFlag(code: string) {
 }
 
 function searchKey(value: string) {
-  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]/gu, "");
+  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/[^\p{L}\p{N}]/gu, "");
 }
+
+const vietnameseCountryNames: Record<string, string[]> = {
+  US: ["Mỹ", "Hoa Kì", "Hoa Kỳ"], GB: ["Anh", "Anh Quốc"], AU: ["Úc", "Ô-xtrây-li-a"],
+  NZ: ["Tân Tây Lan"], CZ: ["Cộng hòa Séc"], KR: ["Hàn Quốc", "Đại Hàn Dân Quốc"],
+};
 
 export function filterCountries(countries: Country[], input: string, withListings = false, language = "en") {
   const query = searchKey(input);
@@ -29,9 +34,18 @@ export function filterCountries(countries: Country[], input: string, withListing
   const collator = new Intl.Collator(language, { sensitivity: "base" });
   const sorted = [...candidates].sort((a, b) => collator.compare(countryName(a.name, a.code, language), countryName(b.name, b.code, language)));
   if (!query) return sorted;
-  const exact = sorted.find(c => c.aliases.some(alias => searchKey(alias) === query));
-  if (query.length <= 3 && exact) return [exact];
-  return sorted.filter(c => [countryName(c.name, c.code, language), c.code, c.name, ...c.aliases].some(alias => searchKey(alias).includes(query)));
+  const localNames = (c: Country) => [countryName(c.name, c.code, language), ...(language === "vi" ? vietnameseCountryNames[c.code] ?? [] : [])];
+  const allNames = (c: Country) => [...localNames(c), c.code, c.name, ...c.aliases];
+  if (query.length <= 3) {
+    const typed = input.trim().normalize("NFC");
+    const iso = sorted.find(c => c.code === typed);
+    if (iso) return [iso];
+    const named = sorted.filter(c => localNames(c).some(name => name.toLowerCase() === typed.toLowerCase()));
+    if (named.length) return named;
+    const exact = sorted.filter(c => allNames(c).some(name => searchKey(name) === query));
+    if (exact.length) return exact;
+  }
+  return sorted.filter(c => allNames(c).some(name => searchKey(name).includes(query)));
 }
 
 export function readBrowseLocation() {

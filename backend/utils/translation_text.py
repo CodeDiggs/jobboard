@@ -89,7 +89,10 @@ def occupation_title(field, target):
     # A changed employer title is a different text and must never reuse this correction.
     correction = reviewed_titles().get(field.source, {}).get(field.text)
     if correction and ('employer' not in correction or correction['employer'] == field.employer):
-        return field.text if target == correction['language'] else correction['translations'][target]
+        if target == correction['language']:
+            return field.text
+        if target in correction['translations']:
+            return correction['translations'][target]
     body, suffix = title_parts(field, target)
     notice = NOTICE.fullmatch(body)
     role = ' '.join((notice[1] if notice else body).split())
