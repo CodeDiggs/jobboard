@@ -7,8 +7,10 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
 from app import create_app
+from extensions import db
+from models import SourcePublication
 from utils import irish_hea, queensland, werken_nederland
-from utils.import_jobs import source_rows
+from utils.import_jobs import publish_snapshot, source_rows
 from utils.source_policy import BASE_FIELDS, PUBLIC_SCOPES, authorized
 
 
@@ -36,6 +38,35 @@ class PublisherUpdatesTests(unittest.TestCase):
         cached = {url: ("edition", json.dumps(job)), "withdrawn": ("edition", json.dumps(job))}
         self.assertEqual([j["id"] for j in werken_nederland.verified_jobs({url: "edition"}, cached)], ["12"])
         self.assertEqual(list(werken_nederland.verified_jobs({url: "edited"}, cached)), [])
+
+    def test_dutch_cached_workplaces_require_domestic_localities(self):
+        workplaces = ["Ankara", "Tokio", "Curaçao", "Sint Maarten", "Willemstad", "Woonplaats",
+                      "Amsterdam (United States)", "Utrecht (ILT)", "Rijnstraat 8 te Den Haag", "Bergen (NH)"]
+        manifest, cached = {}, {}
+        for key, place in enumerate(workplaces):
+            row = {"id": str(key), "region": place, "opens": "2000-01-01", "expires_at": 4102444800}
+            if place == "Ankara":
+                row["locations"] = [("Netherlands", "Breda / Den Haag"), ("Netherlands", "'s-Gravenhage")]
+            manifest[str(key)] = "edition"
+            cached[str(key)] = ("edition", json.dumps(row))
+        verified = [(row["region"], row["locations"]) for row in werken_nederland.verified_jobs(manifest, cached)]
+        self.assertEqual(verified, [("Breda", [("Netherlands", "Den Haag")]), ("Utrecht", []),
+                                    ("Den Haag", []), ("Bergen (NH)", [])])
+
+    def test_public_board_requires_rechecked_dutch_edition(self):
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        client = app.test_client()
+        current = {"id": "NL-12", "title": "Planner", "company": "Public service", "country": "Netherlands",
+                   "region": "Utrecht", "apply_url": werken_nederland.SITE + "/vacatures/test"}
+        with app.app_context():
+            publish_snapshot("werkennl", [{**current, "region": "Ankara"}], 1)
+            db.session.get(SourcePublication, "werkennl").digest = None
+            db.session.commit()
+        self.assertEqual(client.get("/api/jobs?country=NL&page=1").json["total"], 0)
+        with app.app_context():
+            publish_snapshot("werkennl", [current], 2)
+        self.assertEqual(client.get("/api/jobs?country=NL&region=Utrecht&page=1").json["total"], 1)
+        self.assertEqual(client.get("/api/jobs?country=NL&region=Ankara&page=1").json["total"], 0)
 
     def test_queensland_workplace_agency_and_portal_links(self):
         def card(org, location, link):
