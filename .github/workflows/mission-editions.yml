@@ -11,6 +11,8 @@ on:
       - 'backend/utils/eeas_delegations.py'
       - 'backend/utils/peace_corps_jobs.py'
       - 'backend/utils/mission_editions.py'
+      - 'backend/utils/feed_common.py'
+      - 'backend/data/listing_sources.json'
 
 concurrency:
   group: publish-mission-editions

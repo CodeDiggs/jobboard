@@ -30,7 +30,8 @@ def refresh_due(app, *, group=None, retry_after=None):
                 SourcePublication, SourcePublication.source == SourceRefresh.source)
             published = {source: started for source, started, digest in db.session.execute(editions)
                          if CATALOG.get(source, {}).get("publication_version") in (None, digest)}
-        sources = [s for s, entry in CATALOG.items() if entry["access"] == "open"]
+        sources = [s for s, entry in CATALOG.items() if entry["access"] == "open"
+                   and not entry.get("publisher_check_paused")]
         for source in sorted(sources, key=lambda s: (s not in {"jinji", "usajobs"}, s)):
             if group and (group == "frequent") != (source in FREQUENT):
                 continue

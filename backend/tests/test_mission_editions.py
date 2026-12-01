@@ -1,11 +1,38 @@
+import json
 import time
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
 from app import create_app
+from scripts.publish_mission_editions import collect
+from utils.feed_common import PublisherRateLimit
 from utils.import_jobs import refresh_source
 from utils.mission_editions import DAY, read_edition
 from utils.source_policy import CATALOG
+
+
+class PublisherChecksTests(unittest.TestCase):
+    def test_backoff_survives_restart_and_keeps_previous_editions(self):
+        with TemporaryDirectory() as storage, patch("scripts.publish_mission_editions.fetch_delegation") as eeas, \
+                patch("scripts.publish_mission_editions.fetch_peace_corps") as corps:
+            directory = Path(storage)
+            prior = {"eeaslk": 5, "eeasmy": 2, "eeasnz": 3}
+            for source, stamp in prior.items():
+                (directory / f"{source}.json").write_text(json.dumps({"checked_at": stamp}))
+            eeas.side_effect = PublisherRateLimit("www.eeas.europa.eu", "7200")
+            self.assertTrue(collect(directory))
+            self.assertTrue(collect(directory))
+            eeas.assert_called_once_with("eeasmy")
+            corps.assert_not_called()
+            for source, stamp in prior.items():
+                self.assertEqual(json.loads((directory / f"{source}.json").read_text())["checked_at"], stamp)
+            eeas.side_effect = None
+            eeas.return_value = []
+            with patch("scripts.publish_mission_editions.time.time", return_value=time.time() + 7201):
+                self.assertFalse(collect(directory))
+            self.assertEqual([args.args[0] for args in eeas.call_args_list[1:]], ["eeasmy", "eeasnz", "eeaslk"])
 
 
 class MissionEditionTests(unittest.TestCase):

@@ -85,7 +85,8 @@ class RenderTests(unittest.TestCase):
             self.assertTrue(client.get("/api/plans").json["public_preview"])
             self.assertFalse(client.get("/api/plans").json["checkout_ready"])
             self.assertEqual(client.get("/api/jobs?country=JP&page=1").json["total"],
-                             sum(s["access"] == "open" for k, s in CATALOG.items() if k != "usajobs"))
+                             sum(s["access"] == "open" and not s.get("publisher_check_paused")
+                                 for k, s in CATALOG.items() if k != "usajobs"))
             us = client.get("/api/jobs?country=US&page=1").json["jobs"][0]
             detail = client.get(f"/api/jobs/{us['id']}").json
             self.assertEqual(detail["application_method"], "publisher")

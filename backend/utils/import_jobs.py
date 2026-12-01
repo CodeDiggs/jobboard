@@ -165,6 +165,8 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
 
 def source_rows(source, publish_progress=None):
     require_permission(source)
+    if CATALOG[source].get("publisher_check_paused"):
+        raise ValueError(f"{source}: awaiting a supported publisher feed")
     collectors = {"dfat": fetch_dfat, "peacecorps": fetch_peace_corps, "eeas": fetch_delegation}
     collector = CATALOG[source].get("collector")
     if collector in collectors:
