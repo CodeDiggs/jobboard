@@ -1,10 +1,14 @@
-from flask import Flask
+from pathlib import Path
+
+from flask import Blueprint, Flask
 
 from extensions import db, init_extensions
 
 
 def create_app(config=None):
     app = Flask(__name__, instance_relative_config=True)
+    theme_files = Path(__file__).resolve().parents[2] / "jobboard-frontend/public/theme"
+    app.register_blueprint(Blueprint("theme", __name__, static_folder=str(theme_files), static_url_path="/theme"))
     app.config.from_object("config.Config")
     if config:
         app.config.update(config)
