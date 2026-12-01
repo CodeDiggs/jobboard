@@ -2,7 +2,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from flask import request
+from flask import abort, redirect, request, url_for
 
 CATALOGS = Path(__file__).resolve().parents[2] / "jobboard-frontend" / "src" / "i18n"
 LANGUAGES = json.loads((CATALOGS / "languages.json").read_text(encoding="utf-8"))
@@ -29,6 +29,17 @@ def site_language():
         if quality and language:
             return language
     return "en"
+
+
+def save_reading_language(listings_endpoint, **route_values):
+    language = request.form.get("lang")
+    if language not in LANGUAGES:
+        abort(400)
+    page = max(1, request.form.get("page", 1, type=int))
+    region = request.form.get("region", "").strip() or None
+    response = redirect(url_for(listings_endpoint, **route_values, page=page, region=region, lang=language), 303)
+    response.set_cookie(COOKIE, language, max_age=31536000, samesite="Lax", secure=request.is_secure)
+    return response
 
 
 @lru_cache(maxsize=len(LANGUAGES))

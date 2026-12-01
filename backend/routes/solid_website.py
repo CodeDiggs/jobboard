@@ -1,11 +1,11 @@
 from time import time
 
-from flask import Blueprint, abort, current_app, redirect, request, url_for
+from flask import Blueprint, abort, current_app, request
 
 from extensions import db
 from models import SolidOffer
 from utils.listing_translation import translate_listings
-from utils.site_language import COOKIE, LANGUAGES, site_language, ui_text
+from utils.site_language import LANGUAGES, save_reading_language, site_language, ui_text
 from utils.solid_jobs import country_count, visible_offers
 
 solid_website = Blueprint("solid_website", __name__)
@@ -45,10 +45,4 @@ def listings():
 
 @solid_website.post("/boards/poland/solid-jobs/language")
 def choose_language():
-    lang = request.form.get("lang", "")
-    if lang not in LANGUAGES:
-        abort(400)
-    response = redirect(url_for("solid_website.listings", page=request.form.get("page", 1, type=int),
-                                region=request.form.get("region", "")), 303)
-    response.set_cookie(COOKIE, lang, max_age=31536000, samesite="Lax", secure=request.is_secure)
-    return response
+    return save_reading_language(".listings")

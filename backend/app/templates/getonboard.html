@@ -10,11 +10,15 @@
   <title>{{ t("Jobs in {place}", place=city or country) }} | {{ t("International Job Board") }}</title>
 </head>
 <body>
-<header><div><a href="/?country={{ market }}">{{ t("International Job Board") }} · {{ country }}</a></div></header>
+{% from "publisher_controls.html" import reader_controls with context %}
+<header><div>
+  <a href="/?country={{ market }}{% if city %}&amp;region={{ city|urlencode }}{% endif %}">{{ t("International Job Board") }} · {{ country }}</a>
+  {{ reader_controls(url_for(".choose_language", market=market), page, city) }}
+</div></header>
 <main>
   <h1>{{ t("Jobs in {place}", place=city or country) }}</h1>
   {% if total %}
-  <p>{{ t("{count} listing" if total == 1 else "{count} listings (few)" if language == "cs" and total in (2, 3, 4) else "{count} listings", count=total) }} · <a href="https://www.getonbrd.com/">Get on Board</a></p>
+  <p>{{ t("{count} listing" if total == 1 else "{count} listings (few)" if language == "cs" and total in (2, 3, 4) else "{count} listings", count=total) }} · <a href="https://www.getonbrd.com/">Get on Board</a> · {{ t("Original text") }}</p>
   {% else %}
   <p>{{ t("No current listings") }}</p>
   {% endif %}
