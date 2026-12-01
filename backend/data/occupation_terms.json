@@ -238,7 +238,7 @@
     "es": "Ayudantes de cocina que colaboran en la preparación de platos",
     "fr": "Aides-cuisiniers",
     "ms": "Pembantu tukang masak",
-    "vi": "Phụ bếp hỗ trợ nấu ăn",
+    "vi": "Phụ bếp",
     "ja": "調理補助スタッフ",
     "zh-Hans": "助理厨师",
     "zh-Hant": "助理廚師"
@@ -249,7 +249,7 @@
     "es": "Auxiliares de cocina",
     "fr": "Aides de cuisine",
     "ms": "Pembantu dapur",
-    "vi": "Nhân viên phụ việc trong bếp",
+    "vi": "Nhân viên phụ việc nhà bếp",
     "ja": "厨房補助スタッフ",
     "zh-Hans": "厨房帮工",
     "zh-Hant": "廚房助手"
@@ -359,7 +359,7 @@
     "es": "Conductores de automóviles, furgonetas ligeras y taxis",
     "fr": "Conducteurs de voitures, de fourgonnettes et de taxis",
     "ms": "Pemandu kereta, van ringan dan teksi",
-    "vi": "Tài xế xe con, xe tải van nhỏ và taxi",
+    "vi": "Tài xế xe con, xe tải van hạng nhẹ và taxi",
     "ja": "乗用車・小型バン・タクシーの運転手",
     "zh-Hans": "小客车、轻型厢式车及出租车司机",
     "zh-Hant": "小客車、輕型廂型車及計程車司機"
@@ -409,7 +409,7 @@
     "es": "Desarrolladores de software",
     "fr": "Développeurs de logiciels",
     "ms": "Pembangun perisian",
-    "vi": "Lập trình viên phát triển phần mềm",
+    "vi": "Nhà phát triển phần mềm",
     "ja": "ソフトウェア開発者",
     "zh-Hans": "软件开发人员",
     "zh-Hant": "軟體開發人員"
@@ -458,7 +458,7 @@
     "es": "Chapista de vehículos",
     "fr": "Carrossier",
     "ms": "Tukang baiki badan kenderaan",
-    "vi": "Thợ sửa thân vỏ xe",
+    "vi": "Thợ sửa chữa thân vỏ ô tô",
     "ja": "自動車板金工",
     "zh-Hans": "汽车钣金工",
     "zh-Hant": "汽車鈑金技師"
@@ -518,7 +518,7 @@
     "es": "Vigilante de exámenes",
     "fr": "Surveillant d’examen",
     "ms": "Pengawas peperiksaan",
-    "vi": "Giám thị coi thi",
+    "vi": "Giám thị phòng thi",
     "ja": "試験監督者",
     "zh-Hans": "监考员",
     "zh-Hant": "監試人員",
@@ -589,7 +589,7 @@
     "es": "Fisioterapeuta",
     "fr": "Kinésithérapeute",
     "ms": "Ahli fisioterapi",
-    "vi": "Kỹ thuật viên vật lý trị liệu",
+    "vi": "Chuyên viên vật lý trị liệu",
     "ja": "理学療法士",
     "zh-Hans": "物理治疗师",
     "zh-Hant": "物理治療師",

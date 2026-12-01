@@ -415,5 +415,8 @@
   "Oceania": "大洋洲",
   "Application deadline: {date}": "應徵截止日期：{date}",
   "Assignment period: {start} – {end}": "專案期間：{start}至{end}",
-  "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "應徵者須能立即或在兩週內參加甄選。預計到職日為{date}。"
+  "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "應徵者須能立即或在兩週內參加甄選。預計到職日為{date}。",
+  "Language: {first}": "語言：{first}",
+  "Languages: {first} and {second}": "語言：{first}和{second}",
+  "Languages: {first} or {second}": "語言：{first}或{second}"
 }

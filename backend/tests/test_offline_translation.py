@@ -8,6 +8,7 @@ from unittest.mock import MagicMock, patch
 
 from flask import Flask
 
+from scripts.audit_listing_languages import review_status, reviewed_facts_match
 from utils import listing_translation, offline_translation, translation_models
 from utils.published_fields import EMPLOYER_PASSAGES, VISA_SENTENCES, employer_passage, reviewed_description_parts
 from utils.site_language import LANGUAGES, listing_count
@@ -116,8 +117,9 @@ class OfflineListingTests(unittest.TestCase):
     def test_source_scoped_corrections_and_locale_counts(self):
         for source, titles in reviewed_titles().items():
             for text, entry in titles.items():
-                self.assertEqual(set(entry["translations"]), set(LANGUAGES) - {entry["language"]})
-                for lang in LANGUAGES:
+                translated = set(entry["translations"])
+                self.assertIn(translated, ({"vi"}, set(LANGUAGES) - {entry["language"]}))
+                for lang in translated | ({entry["language"]} & set(LANGUAGES)):
                     field = listing_field({"title": text, "source": source, "company": entry.get("employer")}, "title")
                     value = fixed_translation(field, lang)
                     self.assertTrue(value and facts_preserved(text, value), (source, lang, text))
@@ -157,6 +159,10 @@ class OfflineListingTests(unittest.TestCase):
                 self.assertFalse(plausible_output(source, opposite, lang))
         self.assertTrue(plausible_output("No visa sponsorship required.", "无需签证担保。", "zh-Hans"))
         self.assertTrue(plausible_output("No prior experience required. We offer visa sponsorship.", "可提供签证担保。", "zh-Hans"))
+        for opposite in ("Không cần kinh nghiệm, công ty có bảo lãnh thị thực.",
+                         "Ứng viên không cần bảo lãnh thị thực.", "Không chỉ hỗ trợ chuyển chỗ ở mà còn bảo lãnh thị thực."):
+            self.assertFalse(plausible_output(source, opposite, "vi"))
+        self.assertTrue(plausible_output(source, "Chúng tôi không thể hỗ trợ chuyển chỗ ở hoặc bảo lãnh thị thực.", "vi"))
 
     def test_reviewed_visa_sentences_preserve_conditions_even_on_partial_descriptions(self):
         original = 'Unfortunately, we cannot assist with relocation or visa sponsorship.'
@@ -229,12 +235,14 @@ class OfflineListingTests(unittest.TestCase):
         for source, employers in EMPLOYER_PASSAGES.items():
             for employer, catalog in employers.items():
                 for template, translations in catalog['passages'].items():
-                    self.assertEqual(set(translations), set(LANGUAGES) - {catalog['language']})
-                    text = template.format(email='info@example.org', amount='6,250 SEK')
-                    for lang in LANGUAGES:
+                    self.assertIn(set(translations), ({"vi"}, set(LANGUAGES) - {catalog['language']}))
+                    text = template.format(email='info@example.org', amount='6,250 SEK',
+                                           contact='Maja Exempel', phone='08-123 45 67')
+                    field = ListingField('description', text, '', source, employer)
+                    for lang in translations.keys() | ({catalog['language']} & set(LANGUAGES)):
                         with self.subTest(employer=employer, template=template[:35], lang=lang):
                             value = employer_passage(text, lang, source, employer)
-                            self.assertTrue(value and facts_preserved(text, value))
+                            self.assertTrue(value and reviewed_facts_match(field, lang, value))
                             self.assertIsNone(employer_passage(text, lang, source, 'Different employer'))
                             self.assertIsNone(employer_passage(text, lang, 'different-feed', employer))
                     if text != template:
@@ -261,7 +269,6 @@ class OfflineListingTests(unittest.TestCase):
             self.assertEqual(offline_translation.source_language('independent English sentence', '', 'Swedish surrounding prose'), 'en')
 
     def test_swedish_deadlines_and_ranges_use_published_calendar_dates(self):
-        from scripts.audit_listing_languages import reviewed_facts_match
         deadline = ListingField('description', 'Sista ansökningsdag: 8 januari 2027', '', 'platsbanken')
         period = deadline._replace(text='Uppdragsperiod: 1 februari 2027 – 31 januari 2028')
         for lang in LANGUAGES:
@@ -296,6 +303,57 @@ class OfflineListingTests(unittest.TestCase):
                             value = employer_passage(text, lang, 'platsbanken', employer)
                             self.assertIn(text, value)
                             self.assertNotEqual(value, text)
+
+    def test_vietnamese_pay_preserves_decimal_value_range_currency_and_period(self):
+        for source, text, expected in (
+            ('uradprace', 'CZK 40,000 monthly', '40.000 CZK mỗi tháng'),
+            ('usajobs', 'USD 17.5 – 21.95 Per Hour', '17,5 – 21,95 USD mỗi giờ'),
+            ('nycjobs', 'USD 63,080.25 – 73,999.8 Annual', '63.080,25 – 73.999,8 USD mỗi năm'),
+            ('nva', 'EUR 4.88 – 5.37', '4,88 – 5,37 EUR'),
+            ('taiwanjobs', 'TWD 35,000 部分工時(月薪)', '35.000 TWD mỗi tháng (bán thời gian)'),
+        ):
+            field = ListingField('salary_text', text, '', source)
+            with self.subTest(source=source):
+                self.assertEqual(fixed_translation(field, 'vi'), expected)
+                self.assertTrue(reviewed_facts_match(field, 'vi', expected))
+                self.assertFalse(reviewed_facts_match(field, 'vi', expected.replace(expected[0], '8', 1)))
+                self.assertEqual(review_status(field, 'vi'), 'reviewed')
+        unstructured = ListingField('salary_text', 'EUR 1,500', '', 'local')
+        self.assertEqual(fixed_translation(unstructured, 'vi'), unstructured.text)
+        original = 'Annual wellness allowance of 6,250 SEK.'
+        field = ListingField('description', original, '', 'platsbanken', 'Oneflow AB')
+        benefit = fixed_translation(field, 'vi')
+        self.assertIn('6.250 SEK', benefit)
+        self.assertFalse(reviewed_facts_match(field, 'vi', benefit.replace('6.250', '6,250')))
+
+    def test_vietnamese_reviews_and_originals_are_isolated_by_locale(self):
+        title = ListingField('title', 'Teacher of Science', '', 'dfevacancies')
+        self.assertEqual(fixed_translation(title, 'vi'), 'Giáo viên môn khoa học')
+        self.assertIsNone(fixed_translation(title, 'fr'))
+        self.assertIsNone(fixed_translation(title._replace(source='other'), 'vi'))
+        text = 'Design, build, and optimize scalable data pipelines\n\nProficiency in Python'
+        field = ListingField('description', text, '', 'platsbanken', 'Oneflow AB')
+        with patch.object(listing_translation, 'local_translations', return_value={}):
+            row = {'source': field.source, 'company': field.employer, 'description': text}
+            listing_translation.translate_listings([row], 'vi')
+            self.assertTrue(row['translation']['reviewed'])
+            self.assertIn('luồng xử lý dữ liệu', row['translation']['fields']['description'])
+            listing_translation.translate_listings([row], 'fr')
+            self.assertFalse(row['translation']['complete'])
+            self.assertEqual(row['description'], text)
+        self.assertEqual(review_status(field, 'vi'), 'reviewed')
+        self.assertEqual(review_status(field, 'fr'), 'pending')
+        self.assertEqual(review_status(field._replace(text=text + '\nNew employer condition.'), 'vi'), 'pending')
+
+    def test_swedish_language_labels_preserve_both_languages_and_the_operator(self):
+        text = 'Språk: Svenska och engelska'
+        field = ListingField('description', text, '', 'platsbanken')
+        self.assertEqual(fixed_translation(field, 'vi'), 'Ngôn ngữ: tiếng Thụy Điển và tiếng Anh')
+        self.assertEqual(fixed_translation(field._replace(text='Språk: Engelska eller finska'), 'vi'),
+                         'Ngôn ngữ: tiếng Anh hoặc tiếng Phần Lan')
+        self.assertEqual(fixed_translation(field._replace(text='Språk: engelska'), 'en'), 'Language: English')
+        self.assertIsNone(fixed_translation(field._replace(text=text + ' är meriterande.'), 'vi'))
+        self.assertIsNone(fixed_translation(field._replace(source='different-feed'), 'vi'))
 
     def test_english_pivot_echo_is_rejected_and_accepted_fields_are_emitted_immediately(self):
         events = []

@@ -58,7 +58,7 @@
           "es": "Tiene conocimientos básicos de informática (por ejemplo, para registrar sus horas) y domina el sueco hablado y escrito.",
           "fr": "Vous maîtrisez les bases de l’informatique (par exemple pour déclarer vos heures) et pouvez vous exprimer en suédois à l’oral et à l’écrit.",
           "ms": "Anda mempunyai kemahiran asas komputer (misalnya untuk merekod waktu kerja) dan menguasai bahasa Sweden secara lisan dan bertulis.",
-          "vi": "Bạn có kỹ năng máy tính cơ bản (chẳng hạn để ghi giờ làm) và có thể nói, viết tiếng Thụy Điển.",
+          "vi": "Bạn biết sử dụng máy tính ở mức cơ bản (chẳng hạn để ghi nhận giờ làm) và sử dụng được tiếng Thụy Điển cả khi nói lẫn khi viết.",
           "ja": "勤務時間の記録などに必要な基本的なパソコン操作ができ、スウェーデン語の会話と読み書きができる方。",
           "zh-Hans": "您具备基本的电脑操作能力（例如登记工时），并能用瑞典语进行口头和书面沟通。",
           "zh-Hant": "您具備基本的電腦操作能力（例如登錄工時），並能以瑞典語進行口頭及書面溝通。"
@@ -110,6 +110,42 @@
           "ja": "自分に合う仕事を自由に選べます。個人宅の簡単な掃除から、企業や住宅協同組合の規模の大きな清掃までさまざまです。自宅の定期清掃を希望するお客様は多く、頻度は毎週の場合も月に一度の場合もあります。退去時の清掃、大掃除、窓掃除などを単発で依頼する方もいます。ほとんどの仕事に特別な予備知識は必要ありません。最初に仕事の説明を行い、チェックリストや作業手順をお渡しするので、大切な工程を落とさずに段取りを組めます。退去時の清掃経験があれば歓迎します。",
           "zh-Hans": "您可以自由选择适合自己的任务，从为私人住宅做日常清洁，到为企业和住房合作社承担较大规模的清洁工作。许多客户需要定期上门服务，有的每周一次，有的每月一次。另一些客户偶尔需要搬出时的清洁、深度清洁或擦窗等单次服务。大多数任务无须事先具备专门知识。我们会提供入门指导、核对清单和工作流程，帮助您安排好工作，不遗漏重要步骤。有搬出清洁经验者优先考虑。",
           "zh-Hant": "您可自由選擇適合自己的任務，從為私人住宅做日常清潔，到為企業和住宅合作社承接規模較大的清潔工作。許多客戶需要定期到府服務，有的每週一次，有的每月一次。其他客戶偶爾需要搬出時的清潔、深度清潔或擦窗等單次服務。大多數任務無須事先具備專門知識。我們會提供入門指導、核對清單及工作流程，協助您安排工作，不遺漏重要步驟。有搬出清潔經驗是一項優勢。"
+        },
+        "Vill du jobba med städning – på dina egna villkor – och samtidigt göra skillnad i människors vardag för både äldre och yngre? Nu behöver vi förstärkning med flera nya kollegor! Vi söker främst dig som har lång arbetslivserfarenhet.": {
+          "vi": "Bạn muốn làm công việc vệ sinh theo lịch phù hợp với mình, đồng thời giúp ích cho cuộc sống hằng ngày của mọi người, từ người lớn tuổi đến người trẻ? Chúng tôi đang cần tuyển thêm một số đồng nghiệp, ưu tiên những người đã có nhiều năm kinh nghiệm làm việc."
+        },
+        "Du känner dig behövd och kan bidra till andra": {
+          "vi": "Bạn thấy công việc của mình có ích và có cơ hội giúp đỡ người khác."
+        },
+        "Du får ett socialt och roligt jobb": {
+          "vi": "Công việc vui, có nhiều dịp gặp gỡ mọi người."
+        },
+        "Vi söker dig som": {
+          "vi": "Chúng tôi mong bạn"
+        },
+        "Har lång arbetslivserfarenhet": {
+          "vi": "Đã có nhiều năm kinh nghiệm làm việc."
+        },
+        "Vill skapa trivsel och glädje i människors hem": {
+          "vi": "Muốn mang lại sự thoải mái và niềm vui cho mọi người ngay tại nhà họ."
+        },
+        "Villkor & förmåner": {
+          "vi": "Điều kiện làm việc và phúc lợi"
+        },
+        "Flexibla arbetstider – du väljer själv när och hur mycket du vill jobba": {
+          "vi": "Giờ làm linh hoạt. Bạn tự chọn khi nào làm và làm bao nhiêu."
+        },
+        "Social gemenskap – deltagande i träffar och aktiviteter för medarbetare": {
+          "vi": "Có dịp gặp gỡ đồng nghiệp và tham gia các hoạt động dành cho nhân viên."
+        },
+        "Om oss": {
+          "vi": "Về chúng tôi"
+        },
+        "Ansökan": {
+          "vi": "Cách ứng tuyển"
+        },
+        "Vill du vara med och göra vardagen enklare för andra – samtidigt som du håller igång och har roligt? Bli en del av Veterankraft du också – ansök redan idag!": {
+          "vi": "Bạn muốn giúp người khác có cuộc sống hằng ngày dễ dàng hơn, đồng thời giữ mình năng động và tìm thấy niềm vui trong công việc? Hãy gia nhập Veterankraft và ứng tuyển ngay hôm nay!"
         }
       }
     },
@@ -133,7 +169,7 @@
           "es": "Complemento económico durante el permiso parental para apoyarle mientras cuida de su familia.",
           "fr": "Complément de rémunération pendant le congé parental pour vous soutenir durant cette période familiale.",
           "ms": "Bayaran tambahan semasa cuti ibu bapa untuk menyokong anda sepanjang cuti keluarga.",
-          "vi": "Khoản trợ cấp bổ sung trong thời gian nghỉ chăm con để hỗ trợ bạn và gia đình.",
+          "vi": "Được nhận khoản bổ sung thu nhập trong thời gian nghỉ chăm con.",
           "ja": "育児休業中の生活を支援するための給付上乗せがあります。",
           "zh-Hans": "在育儿假期间提供额外补助，为您照顾家庭提供支持。",
           "zh-Hant": "在育兒假期間提供額外補助，支持您照顧家庭。"
@@ -144,7 +180,7 @@
           "es": "Colabore con compañeros altamente cualificados e inspiradores de todo el mundo.",
           "fr": "Collaborez avec des collègues très qualifiés et inspirants du monde entier.",
           "ms": "Bekerjasama dengan rakan sekerja berkemahiran tinggi yang memberi inspirasi dari seluruh dunia.",
-          "vi": "Làm việc cùng những đồng nghiệp giỏi chuyên môn và giàu cảm hứng đến từ khắp thế giới.",
+          "vi": "Làm việc cùng những đồng nghiệp giỏi chuyên môn và có thể truyền cảm hứng cho bạn, đến từ khắp nơi trên thế giới.",
           "ja": "世界各地の、高い専門性を持ち刺激を与えてくれる仲間と働けます。",
           "zh-Hans": "与来自世界各地、技能出众且富有启发性的同事合作。",
           "zh-Hant": "與來自世界各地、專業出色且能帶來啟發的同事合作。"
@@ -155,7 +191,7 @@
           "es": "El proceso de selección empieza con una entrevista con el equipo de contratación. A continuación, realizará una prueba de personalidad y lógica, resolverá un caso, participará en una entrevista sobre el caso y se entrevistará con la persona responsable de cubrir el puesto. Por último, comprobaremos las referencias y los antecedentes.",
           "fr": "Le recrutement débute par un entretien avec l’équipe de recrutement. Viennent ensuite un test de personnalité et de logique, une étude de cas, un entretien portant sur ce cas et un entretien avec le responsable qui recrute. Enfin, nous vérifions les références et les antécédents.",
           "ms": "Proses pengambilan bermula dengan temu duga bersama pasukan pengambilan pekerja. Seterusnya, anda akan menjalani ujian personaliti dan logik, menyelesaikan tugasan kajian kes, menghadiri temu duga mengenai kes itu dan ditemu duga oleh pengurus yang mengambil pekerja. Akhir sekali, kami menyemak rujukan dan latar belakang.",
-          "vi": "Quy trình tuyển dụng bắt đầu bằng buổi phỏng vấn với bộ phận tuyển dụng. Tiếp theo, bạn làm bài kiểm tra tính cách và tư duy logic, làm bài tập tình huống, phỏng vấn về tình huống đó, rồi phỏng vấn với quản lý phụ trách tuyển vị trí này. Bước cuối cùng là kiểm tra thông tin tham chiếu và lý lịch.",
+          "vi": "Quy trình bắt đầu bằng buổi phỏng vấn với bộ phận tuyển dụng. Tiếp theo, bạn làm bài kiểm tra tính cách và tư duy logic, hoàn thành bài tập tình huống, phỏng vấn về bài tập đó rồi gặp người quản lý phụ trách vị trí này. Bước cuối cùng là xác minh thông tin với người tham chiếu và kiểm tra lý lịch.",
           "ja": "選考は採用チームとの面接から始まります。その後、性格・論理思考のテスト、ケース課題、ケース面接、採用部門の責任者との面接に進みます。最後に、推薦者への照会と経歴の確認を行います。",
           "zh-Hans": "招聘流程从与招聘团队面谈开始。之后，您将参加性格与逻辑测试，完成案例题，参加案例面试，再与负责该岗位的经理面谈。最后，我们会核实推荐信息并开展背景调查。",
           "zh-Hant": "招募流程從與招募團隊面談開始。之後，您會接受性格與邏輯測驗、完成案例題、參加案例面試，再與負責招募此職位的主管面談。最後，我們會查核推薦資料並辦理背景調查。"
@@ -236,6 +272,84 @@
           "ja": "毎日の朝食、週に一度のスウェーデン式コーヒー休憩（フィーカ）、軽食や飲み物を常備した設備の整ったモダンなオフィス。",
           "zh-Hans": "每天提供早餐，每周有一次瑞典式咖啡小憩（fika）。现代化办公室设施齐全，备有零食和饮品。",
           "zh-Hant": "每天供應早餐，每週有一次瑞典式咖啡小敘（fika）。現代化辦公室設備齊全，備有點心和飲料。"
+        },
+        "Oneflow is the all-in-one contract platform that helps businesses create, negotiate, sign, and manage contracts throughout their entire lifecycle. We replace clunky PDFs and manual processes with interactive digital contracts designed to deliver a smoother customer experience. Publicly listed and continuously innovating with AI, we're shaping the future of contract automation.": {
+          "vi": "Oneflow là nền tảng quản lý hợp đồng tích hợp, giúp doanh nghiệp soạn thảo, đàm phán, ký và quản lý hợp đồng trong suốt vòng đời của từng hợp đồng. Chúng tôi thay thế các tệp PDF khó sử dụng và quy trình thủ công bằng hợp đồng điện tử có tính tương tác, giúp khách hàng làm việc thuận tiện hơn. Là công ty đã niêm yết và liên tục đổi mới với AI, Oneflow đang góp phần định hình tương lai của tự động hóa quy trình hợp đồng."
+        },
+        "As a Senior Data Engineer, you won’t just maintain the pipelines and the data platform, you will also influence data governance decisions, drive data quality initiatives and be a technical partner to the infrastructure team making sure our data platform is secure and up to date regularly. You are someone who is proactive and takes ownership and communicates technical concepts clearly to non-technical stakeholders.": {
+          "vi": "Ở vị trí kỹ sư dữ liệu cao cấp, ngoài việc duy trì các luồng xử lý và nền tảng dữ liệu, bạn còn tham gia quyết định về quản trị dữ liệu, thúc đẩy các sáng kiến nâng cao chất lượng dữ liệu và phối hợp về kỹ thuật với nhóm hạ tầng để nền tảng luôn an toàn và được cập nhật thường xuyên. Bạn cần chủ động, chịu trách nhiệm về công việc của mình và biết giải thích rõ các vấn đề kỹ thuật cho người ngoài chuyên môn."
+        },
+        "If you thrive on solving data problems and want your work to drive measurable business impact this is your stage!": {
+          "vi": "Nếu bạn thích giải quyết các bài toán dữ liệu và muốn thấy công việc của mình mang lại kết quả kinh doanh có thể đo lường được, đây là cơ hội dành cho bạn!"
+        },
+        "What you’ll do": {
+          "vi": "Công việc của bạn"
+        },
+        "Design, build, and optimize scalable data pipelines": {
+          "vi": "Thiết kế, xây dựng và tối ưu hóa các luồng xử lý dữ liệu có khả năng mở rộng."
+        },
+        "Maintain the data platform and keep all its packages up to date": {
+          "vi": "Duy trì nền tảng dữ liệu và cập nhật tất cả các gói phần mềm của nền tảng."
+        },
+        "Partner with business teams to translate business needs into data solutions": {
+          "vi": "Phối hợp với các bộ phận nghiệp vụ để xây dựng giải pháp dữ liệu đáp ứng nhu cầu kinh doanh."
+        },
+        "Ensure data quality, governance and security of our data platform": {
+          "vi": "Bảo đảm chất lượng dữ liệu, công tác quản trị và tính bảo mật của nền tảng dữ liệu."
+        },
+        "Skills and requirements": {
+          "vi": "Kỹ năng và yêu cầu"
+        },
+        "5 years of experience in data engineering": {
+          "vi": "Có 5 năm kinh nghiệm trong lĩnh vực kỹ thuật dữ liệu."
+        },
+        "Strong SQL skills and deep understanding of data modeling (dbt is a great plus)": {
+          "vi": "Thành thạo SQL và hiểu sâu về mô hình hóa dữ liệu. Có kinh nghiệm với dbt là một lợi thế lớn."
+        },
+        "Proficiency in Python": {
+          "vi": "Thành thạo Python."
+        },
+        "Experience with ETL/ELT tools and orchestration tools (Dagster is a great plus)": {
+          "vi": "Có kinh nghiệm sử dụng công cụ ETL/ELT và công cụ điều phối quy trình. Biết sử dụng Dagster là một lợi thế lớn."
+        },
+        "Hands-on experience with cloud platforms (AWS is a great plus)": {
+          "vi": "Có kinh nghiệm làm việc trực tiếp với các nền tảng đám mây. Có kinh nghiệm với AWS là một lợi thế lớn."
+        },
+        "Understanding and familiarity of CI/CD pipelines, version control, and DevOps practices": {
+          "vi": "Hiểu và quen làm việc với quy trình CI/CD, hệ thống quản lý phiên bản và các phương pháp DevOps."
+        },
+        "Familiarity with docker and Kubernetes": {
+          "vi": "Quen sử dụng Docker và Kubernetes."
+        },
+        "Strong data engineering design and architecture knowledge": {
+          "vi": "Có kiến thức vững về thiết kế và kiến trúc hệ thống dữ liệu."
+        },
+        "Why you’ll love working at Oneflow": {
+          "vi": "Điều bạn có thể yêu thích khi làm việc tại Oneflow"
+        },
+        "Be part of a growing company with an exceptional culture: our employee Net Promoter Score (eNPS) consistently exceeds the industry average.": {
+          "vi": "Bạn sẽ làm việc tại một công ty đang phát triển với văn hóa nổi bật. Chỉ số đo mức độ nhân viên sẵn lòng giới thiệu công ty làm nơi làm việc (eNPS) của chúng tôi luôn cao hơn mức trung bình của ngành."
+        },
+        "Work alongside a team with a clear vision, ambitious goals, and well-defined objectives and key results.": {
+          "vi": "Làm việc cùng đội ngũ có tầm nhìn rõ ràng, hoài bão lớn và xác định cụ thể các mục tiêu cùng kết quả then chốt."
+        },
+        "Regular team activities and social events that reflect and strengthen our company culture.": {
+          "vi": "Các hoạt động nhóm và giao lưu được tổ chức thường xuyên, thể hiện và củng cố văn hóa công ty."
+        },
+        "Comprehensive benefits package including pension, insurance, and access to OpenUp for mental health support and coaching.": {
+          "vi": "Gói phúc lợi toàn diện gồm lương hưu, bảo hiểm và quyền sử dụng OpenUp để được hỗ trợ và hướng dẫn về sức khỏe tinh thần."
+        },
+        "Come work with us": {
+          "vi": "Gia nhập Oneflow"
+        },
+        "We value gender equality and diversity in organisation, so we strive for a team that reflects the diversity in today’s society. At Oneflow we currently have 34 nationalities and are proud of an extremely diverse workplace.": {
+          "vi": "Chúng tôi coi trọng bình đẳng giới và sự đa dạng trong tổ chức, nên luôn mong muốn đội ngũ phản ánh sự đa dạng của xã hội ngày nay. Nhân viên Oneflow hiện mang 34 quốc tịch khác nhau. Chúng tôi tự hào về môi trường làm việc đa dạng này."
+        },
+        "Our recruitment is based on competence": {
+          "vi": "Chúng tôi tuyển dụng dựa trên năng lực"
+        },
+        "Visa & relocation note": {
+          "vi": "Thông tin về thị thực và hỗ trợ chuyển nơi ở"
         }
       }
     },
@@ -253,6 +367,63 @@
           "ja": "Freya 診療所は2025年二月から民間が運営し、登録患者は約6200人です。プライマリケアの役割を重視し、地域の方々のために、業務範囲を明確にした持続可能な地域密着型の診療を行っています。医療の質、専門性、患者さんを温かく迎えることを大切にしています。",
           "zh-Hans": "Freya 基层医疗中心自 2025 年二月起由私人机构运营，约有 6200 名登记患者。中心专注于基层医疗，在明确的职责范围内，以可持续的方式为当地居民提供就近服务。我们重视服务质量、专业水平和对患者的热情接待。",
           "zh-Hant": "Freya 基層醫療中心自 2025 年二月起由私人機構營運，約有 6200 名登記病人。中心專注於基層醫療，在明確的職責範圍內，以永續的方式就近服務當地居民。我們重視服務品質、專業素養及對病人的親切接待。"
+        },
+        "Var med och påverka primärvården!": {
+          "vi": "Hãy cùng góp sức cải thiện dịch vụ chăm sóc sức khỏe ban đầu!"
+        },
+        "Uppdraget inom primärvården är brett för alla professioner, så även för den viktiga psykosociala resursen som kuratorn utgör. I den här tjänsten får du användning av hela din bredd som socionom och även arbeta med djupgående samtalsbehandling.": {
+          "vi": "Trong chăm sóc sức khỏe ban đầu, mỗi chuyên môn đều đảm nhiệm nhiều công việc. Nhân viên công tác xã hội y tế cũng vậy, với vai trò quan trọng trong hỗ trợ tâm lý xã hội. Ở vị trí này, bạn có thể vận dụng đầy đủ chuyên môn công tác xã hội và thực hiện trị liệu chuyên sâu qua trò chuyện."
+        },
+        "Då vår kurator går på föräldraledighet söker vi nu dig som är intresserad av att tillfälligt bli en i vårt team. Tjänsten gäller ett års vikariat på heltid, januari-december 2027.": {
+          "vi": "Nhân viên công tác xã hội y tế của chúng tôi sắp nghỉ chăm con. Chúng tôi đang tìm người tham gia nhóm để làm thay toàn thời gian trong một năm, từ tháng Một đến hết tháng Mười Hai năm 2027."
+        },
+        "Om arbetsplatsen": {
+          "vi": "Về nơi làm việc"
+        },
+        "Om tjänsten": {
+          "vi": "Công việc của bạn"
+        },
+        "Som kurator inom Hälso- och sjukvården är det ditt ansvar att bedöma behovet av psykosociala insatser, hänvisa vidare vid behov och att genomföra stödjande insatser och samtalsbehandling vid behov. Detta ställer krav på att du har förmåga att sortera i ett brett flöde, kännedom om samhällets stödjande insatser samt kunna avgränsa din roll. Det finns många instanser i samhället som erbjuder stöd av olika slag; de delar som är kopplade till just Hälso-och sjukvård är de som är aktuella för dig.": {
+          "vi": "Ở vị trí nhân viên công tác xã hội y tế, bạn đánh giá nhu cầu hỗ trợ tâm lý xã hội, giới thiệu người bệnh đến dịch vụ phù hợp khi cần, trực tiếp hỗ trợ và thực hiện trị liệu qua trò chuyện. Bạn cần biết phân loại nhiều nhu cầu khác nhau, nắm các nguồn hỗ trợ trong cộng đồng và xác định rõ phạm vi công việc của mình. Có nhiều đơn vị cung cấp hỗ trợ, còn bạn phụ trách những vấn đề thuộc lĩnh vực chăm sóc sức khỏe."
+        },
+        "Inom det psykosociala området kommer du att vara expert inom ditt område och i komplexa patientärenden samarbeta med det övriga teamet. Vid behov utför du djupgående psykosociala utredningar. Fokus i ditt arbete kommer främst att vara direktkontakt med patienter.": {
+          "vi": "Bạn là người có chuyên môn về tâm lý xã hội trong nhóm, phối hợp với đồng nghiệp khi gặp trường hợp phức tạp và thực hiện đánh giá tâm lý xã hội chuyên sâu khi cần. Phần lớn công việc là tiếp xúc trực tiếp với người bệnh."
+        },
+        "Fokus inom primärvården är kortare insatser för att de tillgängliga resurserna ska räcka till för alla hjälpsökande. Alla ska få med sig något i kontakten; däremot kan insatsen variera mellan rådgivning, hänvisning vidare och samtalsbehandling beroende på patientens unika situation.": {
+          "vi": "Chăm sóc sức khỏe ban đầu ưu tiên các can thiệp ngắn hạn để nguồn lực hiện có phục vụ được tất cả những người cần giúp đỡ. Mỗi người bệnh đều cần nhận được hỗ trợ phù hợp. Tùy hoàn cảnh riêng, đó có thể là tư vấn, giới thiệu đến dịch vụ khác hoặc trị liệu qua trò chuyện."
+        },
+        "Som vikarie arbetar du utifrån samma arbetssätt, rutiner och struktur som vår ordinarie kurator.": {
+          "vi": "Trong thời gian làm thay, bạn sẽ áp dụng phương pháp, quy trình và cách tổ chức công việc như nhân viên công tác xã hội y tế đang phụ trách vị trí này."
+        },
+        "Socionomexamen. Erfarenhet av och kännedom om Hälso- och sjukvården. Erfarenhet av arbete som kurator.": {
+          "vi": "Có bằng chuyên ngành công tác xã hội, có kinh nghiệm và hiểu biết về lĩnh vực chăm sóc sức khỏe, đồng thời đã từng làm công việc tư vấn tâm lý xã hội."
+        },
+        "Legitimerad Hälso- och sjukvårdskurator. KBT steg 1.": {
+          "vi": "Ưu tiên ứng viên có giấy phép hành nghề công tác xã hội y tế và đã qua đào tạo liệu pháp nhận thức hành vi (KBT) bậc 1."
+        },
+        "Vad vi kan erbjuda dig": {
+          "vi": "Quyền lợi và môi trường làm việc"
+        },
+        "Handledning inom din profession. Teamarbete med övriga professioner på vårdcentralen. Kollegialt stöd av kurator på Idun vårdcentral i Storå. Möjlighet till arbete på distans när arbetet tillåter. En plats i ett litet och engagerat team med korta beslutsvägar.": {
+          "vi": "Bạn được hướng dẫn chuyên môn, làm việc trong nhóm đa chuyên ngành tại trung tâm y tế và nhận hỗ trợ từ đồng nghiệp phụ trách công tác xã hội y tế ở Trung tâm Idun tại Storå. Bạn có thể làm việc từ xa khi công việc cho phép. Nhóm nhỏ, gắn kết và có quy trình ra quyết định nhanh."
+        },
+        "Låter det som en intressant tjänst för dig? Tveka inte, skicka in din ansökan idag! Vi ser fram emot att höra från dig.": {
+          "vi": "Nếu công việc này phù hợp với bạn, hãy gửi đơn ứng tuyển ngay hôm nay. Chúng tôi mong nhận được hồ sơ của bạn!"
+        },
+        "Rekryteringsprocessen": {
+          "vi": "Quy trình tuyển dụng"
+        },
+        "Vi har valt ett snabbt rekryteringsförfarande för denna tjänst. Intervjuer sker löpande och rekryteringsprocessen kan avslutas i förtid om vi hittar rätt person. I din ansökan ska du förutom personligt brev och fullständigt CV även bifoga kopia på socionomexamen samt, om du har det, även intyg på legitimation för Hälso- och sjukvårdskurator och KBT steg 1.": {
+          "vi": "Chúng tôi áp dụng quy trình tuyển dụng nhanh. Phỏng vấn được tiến hành liên tục và đợt tuyển có thể kết thúc sớm khi tìm được người phù hợp. Ngoài thư ứng tuyển và CV đầy đủ, bạn phải nộp bản sao bằng chuyên ngành công tác xã hội. Nếu có, hãy đính kèm giấy phép hành nghề công tác xã hội y tế và chứng nhận đào tạo liệu pháp nhận thức hành vi (KBT) bậc 1."
+        },
+        "Skicka din ansökan till rekryteringsansvarig: Leg. Hälso- och sjukvårdskurator {contact}, telefon: {phone} mejl: {email}": {
+          "vi": "Gửi hồ sơ cho người phụ trách tuyển dụng: {contact}, nhân viên công tác xã hội y tế có giấy phép hành nghề. Điện thoại: {phone}. Email: {email}"
+        },
+        "Vid frågor om arbetsplatsen, tjänsten och arbetsuppgifter, kontakta {contact}.": {
+          "vi": "Nếu có thắc mắc về nơi làm việc, vị trí hoặc nhiệm vụ, vui lòng liên hệ {contact}."
+        },
+        "Vi undanber oss kontakt från rekryteringsbolag.": {
+          "vi": "Chúng tôi không tiếp nhận liên hệ từ các công ty tuyển dụng."
         }
       }
     },
@@ -270,6 +441,138 @@
           "ja": "掲載元のタグは、保護リレー、試験技術、試運転・立ち上げ、変電所自動化、電気工学、電力系統、送電・配電、FAT・SAT、Hitachi Energy、Siemens、Västerås およびスウェーデンの求人に関するものです。{original}",
           "zh-Hans": "发布方的标签涉及继电保护、测试工程、调试投运、变电站自动化、电气工程、电力系统、输电与配电、FAT 和 SAT 验收测试、Hitachi Energy、Siemens，以及 Västerås 和瑞典的工作机会。{original}",
           "zh-Hant": "發布方的標籤涵蓋保護電驛、測試工程、試車與投運、變電站自動化、電機工程、電力系統、輸配電、FAT 與 SAT 驗收測試、Hitachi Energy、Siemens，以及 Västerås 和瑞典的工作機會。{original}"
+        },
+        "🚀 Vi söker: Testingenjör / Driftsättare inom Reläskydd – Elkraft & Stationsautomation": {
+          "vi": "🚀 Chúng tôi đang tuyển kỹ sư thí nghiệm hoặc kỹ sư chạy thử hệ thống rơle bảo vệ, chuyên về hệ thống điện và tự động hóa trạm biến áp."
+        },
+        "Företag: Hykmann Global Business Solutions AB": {
+          "vi": "Công ty: Hykmann Global Business Solutions AB"
+        },
+        "Roll: Testingenjör / Driftsättare Reläskydd": {
+          "vi": "Vị trí: Kỹ sư thí nghiệm hoặc kỹ sư chạy thử hệ thống rơle bảo vệ"
+        },
+        "Placeringsort: Västerås, Sverige": {
+          "vi": "Địa điểm làm việc: Västerås, Thụy Điển"
+        },
+        "Arbetsmodell: På plats – inget distansarbete": {
+          "vi": "Hình thức làm việc: làm trực tiếp tại cơ sở, không có chế độ làm việc từ xa."
+        },
+        "Omfattning: Heltid": {
+          "vi": "Thời gian làm việc: toàn thời gian"
+        },
+        "Om rollen": {
+          "vi": "Giới thiệu về vị trí"
+        },
+        "Vi söker en erfaren testingenjör eller driftsättare inom reläskydd för arbete med stationsautomation och kontroll- och skyddssystem inom transmissions- och distributionsnät.": {
+          "vi": "Chúng tôi cần kỹ sư thí nghiệm hoặc kỹ sư chạy thử có kinh nghiệm về rơle bảo vệ, làm việc với hệ thống tự động hóa trạm biến áp và hệ thống điều khiển, bảo vệ trong lưới điện truyền tải và phân phối."
+        },
+        "Du kommer att arbeta med konfigurering, provning, felsökning och driftsättning av reläskydd från både Hitachi Energy och Siemens. Rollen omfattar även pre-FAT, FAT och SAT samt tekniskt samarbete med projektledare, konstruktörer, installationsteam och kunder.": {
+          "vi": "Bạn sẽ cấu hình, thí nghiệm, tìm lỗi và chạy thử rơle bảo vệ của cả Hitachi Energy lẫn Siemens. Công việc bao gồm các đợt thử pre-FAT, FAT và SAT, cùng việc phối hợp kỹ thuật với quản lý dự án, kỹ sư thiết kế, đội lắp đặt và khách hàng."
+        },
+        "Huvudsakliga arbetsuppgifter": {
+          "vi": "Nhiệm vụ chính"
+        },
+        "Konfigurera, testa och felsöka reläskydd från Hitachi Energy och Siemens.": {
+          "vi": "Cấu hình, thử nghiệm và tìm lỗi của rơle bảo vệ do Hitachi Energy và Siemens cung cấp."
+        },
+        "Genomföra pre-FAT, FAT och SAT samt stödja installation och driftsättning.": {
+          "vi": "Thực hiện pre-FAT, FAT và SAT, đồng thời hỗ trợ lắp đặt và chạy thử."
+        },
+        "Arbeta med relä- och kontrollanläggningar inom stationsautomation.": {
+          "vi": "Làm việc với hệ thống rơle và điều khiển phục vụ tự động hóa trạm biến áp."
+        },
+        "Granska enlinjescheman, skyddsscheman, förreglingsscheman och AC/DC-kretsscheman.": {
+          "vi": "Rà soát sơ đồ một sợi, sơ đồ bảo vệ, sơ đồ liên động và sơ đồ mạch AC/DC."
+        },
+        "Granska panelscheman, kabellistor, IED-konfigurationer och teknisk dokumentation.": {
+          "vi": "Rà soát sơ đồ tủ điện, danh mục cáp, cấu hình IED và tài liệu kỹ thuật."
+        },
+        "Säkerställa att anläggningar uppfyller tekniska krav, standarder och projektspecifikationer.": {
+          "vi": "Bảo đảm hệ thống đáp ứng các yêu cầu kỹ thuật, tiêu chuẩn và thông số của dự án."
+        },
+        "Samarbeta med projektledning, konstruktion, testledning, installationsteam och kundrepresentanter.": {
+          "vi": "Phối hợp với bộ phận quản lý dự án, nhóm thiết kế, người phụ trách thí nghiệm, đội lắp đặt và đại diện khách hàng."
+        },
+        "Bidra till säkerhet, kvalitet och leverans enligt projektets tidplan.": {
+          "vi": "Góp phần bảo đảm an toàn, chất lượng và bàn giao đúng tiến độ dự án."
+        },
+        "Obligatoriska kompetenser": {
+          "vi": "Yêu cầu bắt buộc"
+        },
+        "Högskoleingenjörsexamen inom elkraft, elektroteknik eller motsvarande teknisk utbildning.": {
+          "vi": "Có bằng kỹ sư bậc đại học về hệ thống điện, kỹ thuật điện hoặc được đào tạo kỹ thuật tương đương."
+        },
+        "Minst 4 års erfarenhet av transmissions- och distributionsprojekt.": {
+          "vi": "Có ít nhất 4 năm kinh nghiệm trong các dự án truyền tải và phân phối điện."
+        },
+        "Dokumenterad praktisk erfarenhet av testning, provning, driftsättning eller felsökning av reläskydd.": {
+          "vi": "Có kinh nghiệm thực tế và có thể chứng minh được trong việc kiểm tra, thí nghiệm, chạy thử hoặc tìm lỗi của rơle bảo vệ."
+        },
+        "Erfarenhet av både Hitachi Energy och Siemens reläskydd – obligatoriskt.": {
+          "vi": "Bắt buộc có kinh nghiệm với rơle bảo vệ của cả Hitachi Energy lẫn Siemens."
+        },
+        "Erfarenhet av konfigurering och provning av reläskydd från olika leverantörer.": {
+          "vi": "Có kinh nghiệm cấu hình và thí nghiệm rơle bảo vệ của nhiều nhà cung cấp."
+        },
+        "God förståelse för elkraftsystem, skyddsprinciper och reläskyddsfunktioner.": {
+          "vi": "Hiểu rõ hệ thống điện, nguyên lý bảo vệ và các chức năng của rơle bảo vệ."
+        },
+        "Kunskap om stationsautomation samt kontroll- och skyddssystem för hög- och mellanspänningsstationer.": {
+          "vi": "Hiểu về tự động hóa trạm biến áp và hệ thống điều khiển, bảo vệ cho trạm cao thế và trung thế."
+        },
+        "Erfarenhet av pre-FAT, FAT, SAT, installation och driftsättning.": {
+          "vi": "Có kinh nghiệm thực hiện pre-FAT, FAT, SAT, lắp đặt và chạy thử."
+        },
+        "Förmåga att läsa och granska tekniska scheman och IED-konfigurationer.": {
+          "vi": "Có khả năng đọc và rà soát sơ đồ kỹ thuật cũng như cấu hình IED."
+        },
+        "Goda kunskaper i svenska och engelska, både muntligt och skriftligt.": {
+          "vi": "Sử dụng tốt cả tiếng Thụy Điển lẫn tiếng Anh khi nói và viết."
+        },
+        "Förmåga att arbeta självständigt och strukturerat i projektmiljö.": {
+          "vi": "Có khả năng làm việc độc lập và có hệ thống trong môi trường dự án."
+        },
+        "Kunskap om Svenska kraftnäts och/eller Vattenfalls standarder, processer och tekniska krav.": {
+          "vi": "Hiểu các tiêu chuẩn, quy trình và yêu cầu kỹ thuật của Svenska kraftnät, Vattenfall hoặc cả hai đơn vị."
+        },
+        "Erfarenhet av internationella elkraftsprojekt.": {
+          "vi": "Có kinh nghiệm tham gia các dự án điện lực quốc tế."
+        },
+        "Plats & behörighet": {
+          "vi": "Địa điểm và điều kiện làm việc"
+        },
+        "Arbetsplats: Västerås, Sverige.": {
+          "vi": "Nơi làm việc: Västerås, Thụy Điển."
+        },
+        "Arbetet utförs på plats hos verksamheten – distansarbete erbjuds inte.": {
+          "vi": "Công việc được thực hiện trực tiếp tại cơ sở. Vị trí này không có chế độ làm việc từ xa."
+        },
+        "Giltigt arbetstillstånd och rätt att arbeta i Sverige är obligatoriskt.": {
+          "vi": "Ứng viên bắt buộc phải có giấy phép lao động còn hiệu lực và có quyền làm việc tại Thụy Điển."
+        },
+        "Kandidater ska vara bosatta i Sverige eller villiga att flytta till Västerås.": {
+          "vi": "Ứng viên phải đang cư trú tại Thụy Điển hoặc sẵn sàng chuyển đến Västerås."
+        },
+        "Ansök här: https://www.hykmann.com/careers": {
+          "vi": "Ứng tuyển tại: https://www.hykmann.com/careers"
+        },
+        "Hykmann Global Business Solutions AB": {
+          "vi": "{original}"
+        },
+        "Webbplats: https://hykmann.com": {
+          "vi": "Trang web: https://hykmann.com"
+        },
+        "Rekommenderade hashtags": {
+          "vi": "Thẻ tìm kiếm được đề xuất"
+        },
+        "Skills": {
+          "vi": "Kỹ năng"
+        },
+        "Electrical": {
+          "vi": "Kỹ thuật điện"
+        },
+        "Testing": {
+          "vi": "Thử nghiệm"
         }
       }
     }

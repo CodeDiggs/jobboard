@@ -4,15 +4,17 @@ import csv
 import gzip
 import hashlib
 import json
+import re
 import sys
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 import ijson
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from utils.listing_translation import FIELDS
-from utils.published_fields import swedish_date_notice
+from utils.listing_translation import FIELDS, description_units
+from utils.published_fields import FEED_CURRENCIES, NUMBER_SEPARATORS, employer_passage, published_pay, swedish_date_notice
 from utils.site_language import LANGUAGES
 from utils.translation_text import facts_preserved, fixed_translation, listing_field
 
@@ -33,7 +35,36 @@ def reviewed_facts_match(field, language, value):
         calendar_text = swedish_date_notice(field.text, language)
         if calendar_text is not None:
             return value == calendar_text
+    if language == "vi":
+        expected = None
+        if field.kind == "salary_text" and field.text.partition(" ")[0] == FEED_CURRENCIES.get(field.source):
+            expected = published_pay(field.text, language, field.source)
+        elif field.kind == "description" and field.text.startswith("Annual wellness allowance of "):
+            expected = employer_passage(field.text, language, field.source, field.employer)
+        if expected is not None:
+            in_source_notation = re.sub(r"(?<=\d)[.,](?=\d)", lambda m: m[0].translate(NUMBER_SEPARATORS), value)
+            return value == expected and facts_preserved(field.text, in_source_notation)
     return facts_preserved(field.text, value)
+
+
+@lru_cache(maxsize=4096)
+def review_status(field, language):
+    value = fixed_translation(field, language)
+    if value is not None:
+        return "reviewed" if value == field.text or reviewed_facts_match(field, language, value) else "failed"
+    if field.kind == "description" and ("\n" in field.text or len(field.text) > 480 or "visa sponsorship" in field.text):
+        units = description_units(field, language)
+        if units:
+            for _, unit in units:
+                if unit is None:
+                    continue
+                wording = fixed_translation(unit, language)
+                if wording is None:
+                    return "pending"
+                if wording != unit.text and not reviewed_facts_match(unit, language, wording):
+                    return "failed"
+            return "reviewed"
+    return "pending"
 
 
 def audit(rows, writer):
@@ -42,6 +73,7 @@ def audit(rows, writer):
     seen = set()
     present = Counter()
     covered = Counter()
+    covered_by_language = {lang: Counter() for lang in languages}
     pairs = Counter()
     errors = Counter()
     for row in rows:
@@ -60,14 +92,15 @@ def audit(rows, writer):
         for language in languages:
             pending, failed = [], []
             for field in fields:
-                value = fixed_translation(field, language)
-                if value is None:
+                status = review_status(field, language)
+                if status == "pending":
                     pending.append(field.kind)
-                elif value != field.text and not reviewed_facts_match(field, language, value):
+                elif status == "failed":
                     failed.append(field.kind)
                     errors[field.kind] += 1
                 else:
                     covered[field.kind] += 1
+                    covered_by_language[language][field.kind] += 1
             if failed:
                 status = "FACT CHECK FAILED " + " ".join(failed)
             else:
@@ -78,6 +111,7 @@ def audit(rows, writer):
     return {
         "listings": len(seen), "languages": languages, "populated_fields": dict(present),
         "reviewed_field_translations": dict(covered), "failed_fact_checks": dict(errors),
+        "reviewed_fields_by_language": covered_by_language,
         "fully_reviewed_listings_by_language": {lang: pairs[lang, "reviewed"] for lang in languages},
     }
 

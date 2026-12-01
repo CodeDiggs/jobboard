@@ -31,13 +31,13 @@ CACHE_TTL = 3600
 SENTENCE_END = re.compile(r"(?:[.!?](?=\s|$)|[。！？])")
 
 
-def description_units(field):
+def description_units(field, target):
     blocks = reviewed_description_parts(field.text, field.source) or [field.text]
     pieces = []
     for block in blocks:
         for line in block.splitlines(keepends=True):
             if (len(line.strip()) <= 480 or line.strip() in VISA_SENTENCES
-                    or employer_passage(line, 'en', field.source, field.employer) is not None):
+                    or employer_passage(line, target, field.source, field.employer) is not None):
                 pieces.append(line)
                 continue
             start = 0
@@ -310,7 +310,7 @@ def translate_listings(listings, target, *, summary=False):
     for field in all_fields:
         # Official multi-line announcements have a single exact rendering.
         if field.kind == "description" and fixed_translation(field, target) is None:
-            units = description_units(field)
+            units = description_units(field, target)
             if units:
                 parts[field] = units
                 work.update(dict.fromkeys(unit for _, unit in units if unit is not None))

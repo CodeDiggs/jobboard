@@ -415,5 +415,8 @@
   "Oceania": "オセアニア",
   "Application deadline: {date}": "応募締切：{date}",
   "Assignment period: {start} – {end}": "業務期間：{start}～{end}",
-  "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "選考には、すぐに、または二週間以内に参加できることが条件です。勤務開始予定日は{date}です。"
+  "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "選考には、すぐに、または二週間以内に参加できることが条件です。勤務開始予定日は{date}です。",
+  "Language: {first}": "言語：{first}",
+  "Languages: {first} and {second}": "言語：{first}および{second}",
+  "Languages: {first} or {second}": "言語：{first}または{second}"
 }

@@ -415,5 +415,8 @@
   "Oceania": "Ozeanien",
   "Application deadline: {date}": "Bewerbungsfrist: {date}",
   "Assignment period: {start} – {end}": "Einsatzzeitraum: {start} – {end}",
-  "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "Bewerbende müssen sofort oder innerhalb von zwei Wochen für das Auswahlverfahren zur Verfügung stehen. Der geplante Einsatzbeginn ist der {date}."
+  "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "Bewerbende müssen sofort oder innerhalb von zwei Wochen für das Auswahlverfahren zur Verfügung stehen. Der geplante Einsatzbeginn ist der {date}.",
+  "Language: {first}": "Sprache: {first}",
+  "Languages: {first} and {second}": "Sprachen: {first} und {second}",
+  "Languages: {first} or {second}": "Sprachen: {first} oder {second}"
 }
