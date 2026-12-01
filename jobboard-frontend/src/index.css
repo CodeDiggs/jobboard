@@ -257,5 +257,6 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 
 .belgian-collection, .publisher-collection { margin-bottom: 2rem; }
 .publisher-title { color: inherit; }
+.ajiraplex-widget { display: block; border: 0; border-radius: 12px; }
 .collection-credit { margin: .4rem 0 1rem; font-size: .9rem; }
 .collection-credit a { text-decoration: underline; }

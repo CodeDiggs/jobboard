@@ -119,6 +119,42 @@ def pretoria(soup, site):
             yield urlsplit(link).path, plain(anchor), "Pretoria", link, expires
 
 
+def nairobi(soup, site):
+    main = soup.select_one("#main")
+    if not main:
+        raise ValueError("Missing Nairobi recruitment section")
+    def is_notice(node):
+        return node.name == "p" and plain(node).casefold().startswith("roles available:")
+
+    notices = [p for p in main.find_all("p") if is_notice(p)]
+    if not notices and not re.search(r"\b(?:no current (?:job )?vacancies|currently no (?:job )?vacancies)\b", plain(main), re.I):
+        raise ValueError("Unrecognized Nairobi recruitment notice")
+    for notice in notices:
+        section = section_after(notice, is_notice)
+        content = " ".join(map(plain, section))
+        if restricted(content) or not re.search(r"at the Department of Home Affairs\b", content, re.I):
+            continue
+        fields = {}
+        for block in section:
+            for row in block.select("tr"):
+                cells = row.find_all(["td", "th"], recursive=False)
+                if len(cells) == 2:
+                    fields[plain(cells[0]).rstrip(":").casefold()] = plain(cells[1])
+        if not fields.get("place of work"):
+            raise ValueError("Nairobi notice is missing a workplace")
+        if fields["place of work"].casefold() != "australian high commission, nairobi, kenya":
+            continue
+        closing = re.search(r"closing date for applications is (?:\w+\s+)?(\d{1,2} \w+ \d{4}),?\s+"
+                            r"(\d{1,2}[:.]\d\d)\s*([ap]m)\s*\(Nairobi Time\)", content, re.I)
+        title = fields.get("position")
+        if not title or not closing or "how to apply" not in content.casefold():
+            raise ValueError("Incomplete Nairobi recruitment notice")
+        deadline = local_time(f"{closing[1]} {closing[2].replace('.', ':')}{closing[3]}",
+                              "%d %B %Y %I:%M%p", "Africa/Nairobi")
+        key = re.sub(r"\W+", "-", title.casefold()).strip("-")
+        yield key, title, "Nairobi", site, deadline
+
+
 def fetch_dfat(source):
     info = CATALOG[source]
     code, site = info["markets"][0], info["site"]
@@ -132,7 +168,8 @@ def fetch_dfat(source):
         elif code == "BN":
             rows = table_rows(soup, "Asia/Brunei", "")
         else:
-            rows = {"SG": singapore, "TO": tonga, "ZA": pretoria}[code](soup, site)
+            rows = {"KE": nairobi, "SG": singapore, "TO": tonga, "ZA": pretoria}[code](soup, site)
         for key, title, city, link, closes in rows:
             if title and closes > time.time():
-                yield dict(id=key, title=title, company=DEPARTMENT, country=country, region=city, apply_url=link, expires_at=closes)
+                yield dict(id=key, title=title, company=info.get("employer", DEPARTMENT),
+                           country=country, region=city, apply_url=link, expires_at=closes)
