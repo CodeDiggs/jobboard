@@ -111,7 +111,15 @@ def fetch_czechia():
                 raise ValueError("Missing Czech vacancy title")
             unit = {"TypMzdy/hod": "hourly", "TypMzdy/mesic": "monthly"}.get(row["typMzdy"]["id"])
             salary = pay_range(row.get("mesicniMzdaOd"), row.get("mesicniMzdaDo"), "CZK", unit) if unit else None
-            yield {"id": str(row["portalId"]), "title": title, "country": "Czechia", "region": "",
+            facts = []
+            if row.get("zamestnaneckaKarta") is True:
+                facts.append("employee-card")
+            if row.get("modraKarta") is True:
+                facts.append("blue-card")
+            if any((benefit.get("vyhoda") or {}).get("id") == "VyhodyVolnehoMista/ubyt"
+                   for benefit in row.get("vyhodyVolnehoMista") or []):
+                facts.append("housing-offered")
+            yield {"support_facts": facts, "id": str(row["portalId"]), "title": title, "country": "Czechia", "region": "",
                    "description": f"Search the Czech Labour Office for vacancy {ref}.",
                    "salary_text": salary,
                    "expires_at": end_of_day(close, "Europe/Prague") if close else None}

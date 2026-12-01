@@ -265,3 +265,11 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 .header-actions { flex-wrap: wrap; }
 .listing-language { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .75rem; margin-block: .6rem; color: var(--muted); }
 .listing-language .detail-link { margin: 0; font-size: .85rem; }
+
+.browse-filters { margin: 0 0 16px; }
+.filter-selects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 8px 14px; }
+.filter-selects label { display: grid; align-content: end; gap: 5px; min-width: 0; font-weight: 600; }
+.filter-selects select { min-height: 44px; width: 100%; padding: 7px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--field); color: var(--ink); font-weight: 400; }
+.filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; color: var(--muted); font-size: .9rem; }
+.filter-actions .text-button { min-height: 44px; }
+.support-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; color: var(--ink); font-size: .875rem; }

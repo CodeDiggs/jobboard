@@ -1,0 +1,31 @@
+"""Supported publisher disclosures and country-level geography for browsing."""
+import json
+from pathlib import Path
+
+from flask import abort
+
+from extensions import db
+from models import Job, JobSupportFact
+
+GEOGRAPHY = json.loads((Path(__file__).resolve().parents[1] / "data/browse_geography.json").read_text())
+VISA = {"sponsored", "employee-card", "blue-card"}
+HOUSING = {"offered"}
+
+
+def requested_facts(args):
+    visa, housing = args.get("visa", ""), args.get("housing", "")
+    if (visa and visa not in VISA) or (housing and housing not in HOUSING):
+        abort(400, description="Unknown visa or housing filter.")
+    return tuple(fact for fact in (visa, "housing-offered" if housing else "") if fact)
+
+
+def matching_facts(query, facts):
+    for kind in facts:
+        ids = db.select(JobSupportFact.job_id).where(JobSupportFact.kind == kind)
+        query = query.where(Job.id.in_(ids))
+    return query
+
+
+def country_geography(code):
+    return {dimension: [area for area, codes in groups.items() if code in codes]
+            for dimension, groups in GEOGRAPHY.items()}

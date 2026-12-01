@@ -1,13 +1,16 @@
 """Department for Education's live school vacancies in England."""
 import json
+import logging
 import re
 import time
 from datetime import datetime
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from urllib.parse import urljoin
 from xml.etree import ElementTree
 
 import requests
+from bs4 import BeautifulSoup
 from flask import has_app_context
 
 from extensions import db
@@ -102,6 +105,36 @@ def collect(session, manifest, cached):
     return current
 
 
+def sponsored_vacancies(session):
+    # The JSON API ignores this search parameter. Join only IDs explicitly
+    # returned by the department's checked sponsorship filter to the API rows.
+    sponsored = set()
+    page = 1
+    while True:
+        params = {"visa_sponsorship_availability[]": "true", "page": page}
+        with session.get(SITE + "/jobs", params=params, timeout=(12, 40), allow_redirects=False) as response:
+            if response.status_code != 200:
+                raise ValueError(f"Teaching Vacancies sponsorship index returned HTTP {response.status_code}")
+            document = BeautifulSoup(response.content, "html.parser")
+        checked = document.select_one('input[name="visa_sponsorship_availability[]"][value="true"][checked]')
+        heading = document.select_one("main h1")
+        count = re.fullmatch(r"Jobs? \(([0-9,]+)\)", heading.get_text(" ", strip=True)) if heading else None
+        if not checked or not count:
+            raise ValueError("Unrecognized Teaching Vacancies sponsorship filter")
+        total = int(count[1].replace(",", ""))
+        batch = {slug_for(urljoin(SITE, a["href"])) for a in document.select("main a.view-vacancy-link[href]")}
+        if batch & sponsored or (not batch and total):
+            raise ValueError("Incomplete Teaching Vacancies sponsorship index")
+        sponsored.update(batch)
+        if not document.select_one("a[rel~=next]"):
+            if len(sponsored) != total:
+                raise ValueError("Teaching Vacancies sponsorship count changed during collection")
+            return sponsored
+        if len(sponsored) >= total:
+            raise ValueError("Unexpected Teaching Vacancies sponsorship pagination")
+        page += 1
+
+
 def fetch_teaching_vacancies():
     cache_path = None
     if has_app_context() and db.engine.dialect.name == "sqlite" and db.engine.url.database not in (None, ":memory:"):
@@ -124,6 +157,22 @@ def fetch_teaching_vacancies():
             except ElementTree.ParseError as error:
                 raise ValueError("Incomplete Teaching Vacancies sitemap") from error
         current = collect(session, manifest, cached)
+        try:
+            sponsored = sponsored_vacancies(session)
+        except (ValueError, requests.RequestException) as error:
+            logging.getLogger(__name__).warning("Could not update the Teaching Vacancies sponsorship index: %s", error)
+        else:
+            # Keep the check with the vacancy's modification stamp. A revised
+            # vacancy starts without the former disclosure if the index is down.
+            checked_at = int(time.time())
+            for slug, (stamp, row) in current.items():
+                if row and (slug in sponsored or "sponsorship_checked_at" in row):
+                    updated = dict(row)
+                    if slug in sponsored:
+                        updated["sponsorship_checked_at"] = checked_at
+                    else:
+                        updated.pop("sponsorship_checked_at", None)
+                    current[slug] = [stamp, updated]
     if cache_path and current != cached:
         staged = NamedTemporaryFile(dir=cache_path.parent, mode="w", encoding="utf-8", delete=False)
         try:
@@ -135,4 +184,7 @@ def fetch_teaching_vacancies():
     now = time.time()
     for _, row in current.values():
         if row and row["expires_at"] > now:
-            yield row
+            record = dict(row)
+            checked = record.pop("sponsorship_checked_at", 0)
+            record["support_facts"] = ["sponsored"] if checked > now - 86400 else []
+            yield record

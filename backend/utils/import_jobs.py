@@ -10,7 +10,7 @@ from flask.cli import with_appcontext
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from extensions import db
-from models import Job, JobOrigin, JobPlace, JobDeadline, SourceRefresh, SourcePublication
+from models import Job, JobOrigin, JobPlace, JobDeadline, JobSupportFact, SourceRefresh, SourcePublication
 from utils.source_policy import CATALOG, grant_digest, grants, require_permission
 from utils.listing_version import mark_listings_changed
 from utils.feed_common import country_code
@@ -68,7 +68,7 @@ def current_digest(source):
     approvals = grants()
     require_permission(source, approvals)
     if CATALOG[source]["access"] == "open":
-        return CATALOG[source].get("publication_version")
+        return CATALOG[source].get("publication_version") or CATALOG[source].get("import_version")
     return grant_digest(source, approvals)
 
 
@@ -90,6 +90,7 @@ def write_batch(source, current):
     query = db.select(JobOrigin).options(
         db.joinedload(JobOrigin.job).selectinload(Job.places),
         db.joinedload(JobOrigin.job).joinedload(Job.deadline),
+        db.joinedload(JobOrigin.job).selectinload(Job.support_facts),
     ).where(
         JobOrigin.source == source, JobOrigin.external_id.in_(current),
     )
@@ -111,6 +112,12 @@ def write_batch(source, current):
             job.places.remove(by_place[place])
         for country, region in sorted(places - by_place.keys()):
             job.places.append(JobPlace(country=country, region=region))
+        facts = set(row.get("support_facts", ()))
+        present = {fact.kind: fact for fact in job.support_facts}
+        for kind in present.keys() - facts:
+            job.support_facts.remove(present[kind])
+        for kind in sorted(facts - present.keys()):
+            job.support_facts.append(JobSupportFact(kind=kind))
         expires_at = row.get("expires_at")
         if expires_at is None:
             job.deadline = None

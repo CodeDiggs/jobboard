@@ -30,8 +30,15 @@ def refresh_due(app, *, group=None, retry_after=None):
         with app.app_context():
             editions = db.select(SourceRefresh.source, SourceRefresh.started_ns, SourcePublication.digest).outerjoin(
                 SourcePublication, SourcePublication.source == SourceRefresh.source)
-            published = {source: started for source, started, digest in db.session.execute(editions)
-                         if CATALOG.get(source, {}).get("publication_version") in (None, digest)}
+            published = {}
+            upgrades = set()
+            for source, started, digest in db.session.execute(editions):
+                policy = CATALOG.get(source, {})
+                expected = policy.get("publication_version") or policy.get("import_version")
+                if expected is None or expected == digest:
+                    published[source] = started
+                elif policy.get("import_version"):
+                    upgrades.add(source)
         sources = [s for s, entry in CATALOG.items()
                    if entry["access"] == "open" and not entry.get("publisher_check_paused")]
         website = CATALOG.get(getonboard.SOURCE, {})
@@ -39,7 +46,7 @@ def refresh_due(app, *, group=None, retry_after=None):
                 and website.get("access") == "website" and not website.get("publisher_check_paused")):
             sources.append(getonboard.SOURCE)
         cooldown = database_file.with_suffix(".getonboard-retry-at")
-        for source in sorted(sources, key=lambda s: (s not in {"jinji", "usajobs"}, s)):
+        for source in sorted(sources, key=lambda s: (s not in upgrades, s not in {"jinji", "usajobs"}, s)):
             if group and (group == "frequent") != (source in FREQUENT):
                 continue
             entry = CATALOG[source]

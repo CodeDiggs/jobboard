@@ -6,6 +6,7 @@ import { getLocalizedJob, type Job } from "../api";
 import { useAuth } from "../context/auth";
 import { ListingUpdates } from "../hooks/useListingUpdates";
 import { useResource } from "../hooks/useResource";
+import { supportLabels } from "../data/browseFilters";
 import { jobLocation, jobPay } from "../data/jobs";
 import { DirectApplication } from "./ApplicantAccount";
 import AuthDialog from "./AuthDialog";
@@ -47,6 +48,7 @@ export default function JobModal({ job, onClose, original, toggleOriginal }: { j
       {jobLocation(shown, language) && <><dt>{t("Location")}</dt><dd>{jobLocation(shown, language)}</dd></>}
       {pay && <><dt>{t("Salary")}</dt><dd>{pay}</dd></>}
       {shown.visa_type && <><dt>{t("Visa")}</dt><dd>{fields.visa_type ?? shown.visa_type}</dd></>}
+      {!!shown.support_facts?.length && <><dt>{t("Visa and housing")}</dt><dd>{shown.support_facts.map(fact => <div key={fact}>{t(supportLabels[fact])}</div>)}</dd></>}
       {job.source && job.source !== "local" && <><dt>{t("Source")}</dt><dd><a href={job.source_url} target="_blank" rel="noopener noreferrer">{job.credit ?? job.source_name ?? job.source}{job.source_date && " · " + job.source_date}</a>{job.terms_url && <> · <a href={job.terms_url} target="_blank" rel="noopener noreferrer">{t("Usage terms")}</a></>}</dd></>}
     </dl>
     {full?.locations && <details className="job-places"><summary>{t("All locations ({count})", { count: full.locations.length })}</summary>
