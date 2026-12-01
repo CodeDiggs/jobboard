@@ -1,5 +1,7 @@
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
+from email.utils import parsedate_to_datetime
+from time import time as unix_time
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
@@ -8,6 +10,19 @@ import requests
 from utils.countries import country_code, location_country
 
 AGENT = "CodeDiggsJobBoard/1.0 (+https://codediggs.com/)"
+
+
+class PublisherRateLimit(ValueError):
+    def __init__(self, host, retry_after):
+        now = int(unix_time())
+        try:
+            self.retry_at = now + max(1, int(retry_after))
+        except (TypeError, ValueError):
+            try:
+                self.retry_at = max(now + 1, int(parsedate_to_datetime(retry_after).timestamp()))
+            except (TypeError, ValueError, OverflowError):
+                self.retry_at = now + 3600
+        super().__init__(f"{host} returned HTTP 429; next request at or after {self.retry_at}")
 
 
 def end_of_day(day, zone):
@@ -34,7 +49,10 @@ def fetch_response(url, **kwargs):
     response = requests.get(url, headers={"User-Agent": AGENT}, timeout=(12, 100), allow_redirects=False, **kwargs)
     if response.status_code != 200:
         status = response.status_code
+        retry_after = response.headers.get("Retry-After") if status == 429 else None
         response.close()
+        if status == 429:
+            raise PublisherRateLimit(urlsplit(url).hostname, retry_after)
         raise ValueError(f"{urlsplit(url).hostname} returned HTTP {status}; expected a complete response")
     return response
 

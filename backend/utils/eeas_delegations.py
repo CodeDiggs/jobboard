@@ -2,14 +2,19 @@
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from threading import Lock
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 from utils.countries import COUNTRIES
-from utils.notice_documents import page, plain, restricted
+from utils.feed_common import PublisherRateLimit
+from utils.notice_documents import page as read_page, plain, restricted
 from utils.source_policy import CATALOG
 
 HOST = "https://www.eeas.europa.eu"
+_request_lock = Lock()
+_next_request = 0.0
+_rate_limit = None
 # The city must also appear on the posting itself. Some delegations represent other countries.
 OFFICES = {
     "BB": ("barbados", "Bridgetown", "America/Barbados"),
@@ -23,6 +28,23 @@ OFFICES = {
 CATEGORY = ".field--name-field-category .field__item"
 STATUS = {"new_opportunity", "expiring_soon"}
 CLOCK = r"(?<![\d+:])(\d{1,2}):(\d\d)(?!\d)"
+
+
+def page(url):
+    global _next_request, _rate_limit
+    with _request_lock:
+        if _rate_limit and time.time() < _rate_limit.retry_at:
+            raise _rate_limit
+        wait = _next_request - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            return read_page(url)
+        except PublisherRateLimit as error:
+            _rate_limit = error
+            raise
+        finally:
+            _next_request = time.monotonic() + 6
 
 
 def closing_time(article, code):
