@@ -12,6 +12,11 @@ from utils.translation_models import load_model, manifest
 from utils.translation_text import ListingField, NOTICE, facts_preserved, title_parts
 
 MODEL_LANG = {'zh-Hans': 'zh', 'zh-Hant': 'zh_hant'}
+GENDER_NEUTRAL_TITLES = {'en', 'ja', 'ms', 'vi', 'zh', 'zh_hant'}
+REPEATED_ROLE = re.compile(
+    r'(?<!\w)(?P<role>[^\W\d_]{2,}(?:[ \t]+[^\W\d_]{2,}){0,3})[ \t]*/[ \t]*(?P=role)(?!\w)',
+    re.IGNORECASE,
+)
 MAX_FIELD = 12000
 # Keep qualification and technology abbreviations intact in all-caps publisher headlines.
 ACRONYMS = {'ACCA', 'CCNA', 'CCNP', 'CIMA', 'CNC', 'CPA', 'CSCS', 'GCSE', 'HACCP', 'HVAC', 'IEC', 'ISO', 'ISTQB', 'ITIL', 'NEBOSH', 'TEFL', 'TESOL'}
@@ -107,13 +112,16 @@ def translate(fields, target, store, emit):
     for source, items in groups.items():
         if source + '-en' in manifest():
             intermediate.update(leg(source + '-en', items, store))
-    if destination in ('zh', 'zh_hant'):
-        # Gendered job-title pairs may become the same English word on either side of a slash.
-        for index, value in intermediate.items():
-            if fields[index].kind == 'title':
-                intermediate[index] = re.sub(r'\b([^\W\d_]+)\s*/\s*\1\b', r'\1', value, flags=re.IGNORECASE)
+    # Gendered alternatives can collapse to identical words during either translation leg.
+    # Apply this only to titles that used alternatives in the original posting.
+    alternatives = {i for i in intermediate if destination in GENDER_NEUTRAL_TITLES
+                    and fields[i].kind == 'title' and '/' in fields[i].text}
+    for index in alternatives:
+        intermediate[index] = REPEATED_ROLE.sub(r'\g<role>', intermediate[index])
     results = intermediate if destination == 'en' else leg('en-' + destination, intermediate, store)
     for index, value in results.items():
+        if index in alternatives:
+            value = REPEATED_ROLE.sub(r'\g<role>', value)
         if index in notices:
             value = ui_text(target, 'Vacancy notice: {role}', role=value)
         value += suffixes[index]
