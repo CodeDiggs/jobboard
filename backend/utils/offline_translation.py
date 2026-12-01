@@ -1,0 +1,136 @@
+"""Translate public display fields in a short-lived process with one model in memory."""
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
+
+from utils.site_language import ui_text
+from utils.translation_models import load_model, manifest
+from utils.translation_text import ListingField, NOTICE, facts_preserved, title_parts
+
+MODEL_LANG = {'zh-Hans': 'zh', 'zh-Hant': 'zh_hant'}
+MAX_FIELD = 12000
+# Keep qualification and technology abbreviations intact in all-caps publisher headlines.
+ACRONYMS = {'ACCA', 'CCNA', 'CCNP', 'CIMA', 'CNC', 'CPA', 'CSCS', 'GCSE', 'HACCP', 'HVAC', 'IEC', 'ISO', 'ISTQB', 'ITIL', 'NEBOSH', 'TEFL', 'TESOL'}
+
+
+@lru_cache(maxsize=2)
+def chinese_converter(direction):
+    from opencc import OpenCC
+    return OpenCC(direction)
+
+
+def source_language(text, hint):
+    from fast_langdetect import detect
+    guesses = detect(' '.join(text[:1500].split()), model='lite', k=2)
+    if not guesses:
+        return hint or None
+    best = guesses[0]
+    second = guesses[1]['score'] if len(guesses) > 1 else 0
+    if hint and (best['score'] < 0.80 or best['score'] < 3 * second):
+        return hint
+    if best['score'] < 0.50 or best['score'] < 1.8 * second:
+        return None
+    if best['lang'] == 'zh' and chinese_converter('t2s').convert(text) != text:
+        return 'zh_hant'
+    return best['lang']
+
+
+def title_case(text):
+    # Newspaper-style capitals can turn the occupation into another word during a pivot.
+    if not text.isupper() or len(text.split()) < 2:
+        return text
+    lowered = re.sub(r'(?u)\b[^\W\d_]{4,}\b', lambda m: m[0] if m[0] in ACRONYMS else m[0].lower(), text)
+    return lowered[:1].upper() + lowered[1:]
+
+
+def leg(pair, fields, store):
+    if not fields:
+        return {}
+    try:
+        engine = load_model(pair, store)
+    except (OSError, EOFError, ValueError) as error:
+        print(f'Listing translation model {pair} unavailable ({type(error).__name__})', file=sys.stderr)
+        return {}
+    translated = {}
+    for index, source in fields.items():
+        try:
+            paragraphs = []
+            for line in source.split('\n'):
+                clauses = re.split(r'[.!?。！？]', line)
+                if any(len(clause) > 600 or sum('\u3400' <= char <= '\u9fff' for char in clause) > 160 for clause in clauses):
+                    break  # Very long sentence units may be silently truncated by the model.
+                paragraphs.append(engine.translate_long(line) if line.strip() else line)
+            else:
+                value = '\n'.join(paragraphs).strip()
+                if value and '<0x' not in value and facts_preserved(source, value):
+                    translated[index] = value
+        except (ValueError, RuntimeError):
+            continue
+    return translated
+
+
+def translate(fields, target, store, emit):
+    destination = MODEL_LANG.get(target, target)
+    groups = defaultdict(dict)
+    notices = set()
+    suffixes = {}
+    for index, field in enumerate(fields):
+        if not field.text.strip() or len(field.text) > MAX_FIELD:
+            continue
+        body, suffix = title_parts(field.text) if field.kind == 'title' else (field.text, '')
+        notice = NOTICE.fullmatch(body) if field.kind == 'title' else None
+        try:
+            language = 'en' if notice else source_language(body, field.language)
+        except (ValueError, RuntimeError):
+            continue
+        if not language:
+            continue
+        if language == destination:
+            emit(index, field.text)
+            continue
+        if language in ('zh', 'zh_hant') and destination in ('zh', 'zh_hant'):
+            value = chinese_converter('t2s' if destination == 'zh' else 's2t').convert(field.text)
+            if facts_preserved(field.text, value):
+                emit(index, value)
+            continue
+        if notice:
+            notices.add(index)
+        suffixes[index] = suffix
+        text = notice[1] if notice else body
+        groups[language][index] = title_case(text) if field.kind == 'title' else text
+
+    intermediate = groups.pop('en', {})
+    for source, items in groups.items():
+        if source + '-en' in manifest():
+            intermediate.update(leg(source + '-en', items, store))
+    if destination in ('zh', 'zh_hant'):
+        # Gendered job-title pairs may become the same English word on either side of a slash.
+        for index, value in intermediate.items():
+            if fields[index].kind == 'title':
+                intermediate[index] = re.sub(r'\b([^\W\d_]+)\s*/\s*\1\b', r'\1', value, flags=re.IGNORECASE)
+    results = intermediate if destination == 'en' else leg('en-' + destination, intermediate, store)
+    for index, value in results.items():
+        if index in notices:
+            value = ui_text(target, 'Vacancy notice: {role}', role=value)
+        value += suffixes[index]
+        if facts_preserved(fields[index].text, value):
+            emit(index, value)
+
+
+def run():
+    if sys.platform.startswith('linux'):
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (256 * 1024**2, 256 * 1024**2))
+        resource.setrlimit(resource.RLIMIT_CPU, (12, 14))
+        os.nice(4)
+    payload = json.load(sys.stdin)
+    translate([ListingField(*item) for item in payload['fields']], payload['target'], Path(sys.argv[1]),
+              lambda index, value: print(json.dumps([index, value], ensure_ascii=False), flush=True))
+
+
+if __name__ == '__main__':
+    run()

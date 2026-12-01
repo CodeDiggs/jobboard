@@ -1,9 +1,15 @@
 """On-demand translations of the display fields of already-visible listings."""
+import json
+import os
 import re
+import subprocess
+import sys
+import tempfile
 from collections import Counter, OrderedDict
 from dataclasses import dataclass, field
 from hashlib import sha256
 from html import escape
+from pathlib import Path
 from threading import Lock
 from time import monotonic
 
@@ -13,17 +19,12 @@ from flask import current_app
 
 from utils.countries import country_code
 from utils.site_language import LANGUAGES
+from utils.translation_text import FACT, fixed_translation, listing_field
 
 TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
 FIELDS = ("title", "description", "salary_text", "visa_type")
 MAX_CHARS = 45000  # Includes the markup, below the 50,000-character provider limit.
 CACHE_TTL = 3600
-# Amounts, deadlines, codes, and contact details stay verbatim when the surrounding prose changes.
-FACT = re.compile(
-    r"https?://[^\s<>]+|[\w.%+\-]+@[\w.\-]+\.\w+"
-    r"|(?<![A-Za-z0-9])(?:[A-Z]+[-/]?\d+[A-Z0-9/-]*|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|Kč)(?![A-Za-z0-9])"
-    r"|\d+(?:(?:[,.\-–/:]|[ \u00a0\u202f](?=\d{3}(?!\d)))\d+)*(?:\s?[%‰])?|[$€£¥₹₩₫]"
-)
 
 
 def protected_html(text):
@@ -108,6 +109,16 @@ class TranslationCache:
     size: int = 0
     retry_at: float = 0
 
+    def lookup(self, keys, ttl=None):
+        result = {}
+        now = monotonic()
+        for field, key in keys.items():
+            entry = self.entries.get(key)
+            if entry and (ttl is None or now - entry[0] < ttl):
+                result[field] = entry[1]
+                self.entries.move_to_end(key)
+        return result
+
     def remember(self, key, value):
         weight = len(value.encode("utf-8"))
         if key in self.entries:
@@ -129,13 +140,8 @@ def translations_for(texts, target):
         return result
     try:
         keys = {text: sha256(text.encode()).digest() for text in texts}
-        now = monotonic()
-        for text, key in keys.items():
-            cached = cache.entries.get(key)
-            if cached and now - cached[0] < CACHE_TTL:
-                result[text] = cached[1]
-                cache.entries.move_to_end(key)
-        if now < cache.retry_at:
+        result = cache.lookup(keys, CACHE_TTL)
+        if monotonic() < cache.retry_at:
             return result
         split = {text: list(fragments(text)) for text in texts if text not in result}
         pieces = {}
@@ -156,17 +162,105 @@ def translations_for(texts, target):
         cache.lock.release()
 
 
+BACKEND = Path(__file__).resolve().parents[1]
+
+
+def memory_available():
+    # Account for reclaimable file cache on a small Linux web instance.
+    for base, used, maximum, inactive in (
+        (Path('/sys/fs/cgroup'), 'memory.current', 'memory.max', 'inactive_file'),
+        (Path('/sys/fs/cgroup/memory'), 'memory.usage_in_bytes', 'memory.limit_in_bytes', 'total_inactive_file'),
+    ):
+        try:
+            limit = (base / maximum).read_text().strip()
+            if limit == 'max':
+                return True
+            usage = int((base / used).read_text())
+            stats = dict(line.split() for line in (base / 'memory.stat').read_text().splitlines())
+            return int(limit) - usage + int(stats.get(inactive, 0)) >= 160 * 1024**2
+        except (OSError, ValueError):
+            continue
+    return True
+
+
+def run_local_fields(fields, target):
+    store = current_app.config.get('TRANSLATION_MODEL_DIR') or str(Path(tempfile.gettempdir()) / 'ijoboard-translation-v1')
+    try:
+        process = subprocess.run([sys.executable, '-m', 'utils.offline_translation', store], cwd=BACKEND,
+                                 env={**os.environ, 'MALLOC_ARENA_MAX': '1', 'PYTHONDONTWRITEBYTECODE': '1'},
+                                 input=json.dumps({'fields': fields, 'target': target}).encode(),
+                                 stdout=subprocess.PIPE, timeout=30, check=False)
+        output = process.stdout
+        if process.returncode:
+            current_app.logger.warning('Local listing translation exited with status %d', process.returncode)
+    except subprocess.TimeoutExpired as error:
+        output = error.stdout or b''  # Already completed fields can still be displayed.
+        current_app.logger.warning('Local listing translation reached its time budget')
+    except OSError:
+        return {}
+    result = {}
+    for line in output.splitlines():
+        try:
+            index, value = json.loads(line)
+            if type(index) is int and 0 <= index < len(fields) and isinstance(value, str) and value:
+                result[fields[index]] = value
+        except (ValueError, TypeError, UnicodeError):
+            continue
+    return result
+
+
+def local_translations(fields, target):
+    if not fields or not current_app.config['LOCAL_TRANSLATION_ENABLED']:
+        return {}
+    # One child across all languages. Native weights are released as soon as its batch finishes.
+    lock = current_app.extensions.setdefault('local_translation_lock', Lock())
+    caches = current_app.extensions.setdefault('local_listing_translations', {})
+    cache = caches.setdefault(target, TranslationCache())
+    keys = {field: sha256(json.dumps(field, ensure_ascii=False).encode()).digest() for field in fields}
+    with cache.lock:
+        result = cache.lookup(keys)
+    if len(result) == len(keys):
+        return result
+    if not lock.acquire(timeout=5):
+        with cache.lock:
+            return cache.lookup(keys)
+    try:
+        with cache.lock:
+            result = cache.lookup(keys)
+        budget = 24000
+        pending = []
+        for field in keys:
+            if field not in result and len(field.text) <= min(budget, 12000):
+                pending.append(field)
+                budget -= len(field.text)
+        if pending and memory_available():
+            fresh = run_local_fields(pending, target)
+            with cache.lock:
+                for field, value in fresh.items():
+                    cache.remember(keys[field], value)
+            result.update(fresh)
+        return result
+    finally:
+        lock.release()
+
+
 def translate_listings(listings, target, *, summary=False):
     """The canonical fields, source credits, application URLs, and export routes stay intact."""
     if target not in LANGUAGES or not listings:
         return listings
     display_fields = ("title", "salary_text") if summary else FIELDS
-    originals = [{key: row[key] for key in display_fields if isinstance(row.get(key), str) and row[key].strip()}
-                 for row in listings]
-    translated = translations_for(dict.fromkeys(text for fields in originals for text in fields.values()), target)
+    originals = [{key: listing_field(row, key) for key in display_fields
+                  if isinstance(row.get(key), str) and row[key].strip()} for row in listings]
+    all_fields = dict.fromkeys(field for row in originals for field in row.values())
+    translated = {field: value for field in all_fields if (value := fixed_translation(field, target)) is not None}
+    pending = [field for field in all_fields if field not in translated]
+    cloud = translations_for(dict.fromkeys(field.text for field in pending), target)
+    translated.update({field: cloud[field.text] for field in pending if field.text in cloud})
+    translated.update(local_translations([field for field in pending if field not in translated], target))
     for row, source in zip(listings, originals):
-        fields = {key: translated[text] for key, text in source.items() if text in translated and translated[text] != text}
-        missing = [key for key, text in source.items() if text not in translated]
+        fields = {key: translated[field] for key, field in source.items()
+                  if field in translated and translated[field] != field.text}
+        missing = [key for key, field in source.items() if field not in translated]
         row["translation"] = {"language": target, "fields": fields, "complete": not missing, "missing": missing}
         for place in [row, *row.get("locations", [])]:
             if place.get("country"):

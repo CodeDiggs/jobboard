@@ -12,6 +12,7 @@ def create_app(config=None):
     app.config.from_object("config.Config")
     if config:
         app.config.update(config)
+    app.config.setdefault("LOCAL_TRANSLATION_ENABLED", not app.testing)
     if not app.config["SQLALCHEMY_DATABASE_URI"]:
         from utils.local_database import private_database
         app.config["SQLALCHEMY_DATABASE_URI"] = private_database(app.instance_path)

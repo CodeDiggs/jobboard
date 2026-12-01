@@ -21,7 +21,7 @@ function sameLanguage(source: string, target: string) {
 }
 
 // Conservatively keep originals if the device rewrites numbers, links or permit codes.
-const facts = /https?:\/\/[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|\b(?:[A-Z]+[-/]?\d+[A-Z\d/-]*|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND)\b|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]/gu;
+const facts = /https?:\/\/[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|\b(?:[Zz][Aa][Mm][Kk]|[Mm][Oo][Dd][Kk]|[A-Z]+[-/]?\d+[A-Z\d/-]*|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND)\b|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]/gu;
 
 export async function deviceText(text: string, target: string): Promise<string | undefined> {
   if (!device.LanguageDetector || !device.Translator || text.length > 12000) return;

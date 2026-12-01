@@ -89,6 +89,7 @@ class WebsiteCollectionTests(unittest.TestCase):
         self.assertEqual(after.article.h2.get_text(strip=True), before.article.h2.get_text(strip=True))
         self.assertEqual(after.article.h2.a["href"], before.article.h2.a["href"])
         self.assertEqual(len(after.select("article")), 1)
+        self.assertIn("发布方提供的原文", after.main.get_text())
         for market, name in (("CL", "智利"), ("PE", "秘鲁")):
             page = BeautifulSoup(self.client.get("/boards/technology/" + market,
                                                   headers={"Accept-Language": "en"}).data, "html.parser")

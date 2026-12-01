@@ -2,8 +2,6 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from flask import abort, redirect, request, url_for
-
 CATALOGS = Path(__file__).resolve().parents[2] / "jobboard-frontend" / "src" / "i18n"
 LANGUAGES = json.loads((CATALOGS / "languages.json").read_text(encoding="utf-8"))
 COOKIE = "ijoboard.language"
@@ -21,6 +19,7 @@ def match_language(tag):
 
 
 def site_language():
+    from flask import request
     for explicit in (request.args.get("lang"), request.cookies.get(COOKIE)):
         if explicit in LANGUAGES:
             return explicit
@@ -32,6 +31,7 @@ def site_language():
 
 
 def save_reading_language(listings_endpoint, **route_values):
+    from flask import abort, redirect, request, url_for
     language = request.form.get("lang")
     if language not in LANGUAGES:
         abort(400)
