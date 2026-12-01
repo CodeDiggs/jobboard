@@ -86,7 +86,7 @@ def translate(fields, target, store, emit):
     for index, field in enumerate(fields):
         if not field.text.strip() or len(field.text) > MAX_FIELD:
             continue
-        body, suffix = title_parts(field.text) if field.kind == 'title' else (field.text, '')
+        body, suffix = title_parts(field, target) if field.kind == 'title' else (field.text, '')
         notice = NOTICE.fullmatch(body) if field.kind == 'title' else None
         try:
             language = 'en' if notice else source_language(body, field.language)

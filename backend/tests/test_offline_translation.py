@@ -10,7 +10,7 @@ from flask import Flask
 
 from utils import listing_translation, offline_translation, translation_models
 from utils.site_language import LANGUAGES
-from utils.translation_text import ListingField, fixed_translation, occupation_terms
+from utils.translation_text import ListingField, fixed_translation, listing_field, occupation_terms, title_parts
 
 
 class OfflineListingTests(unittest.TestCase):
@@ -39,6 +39,26 @@ class OfflineListingTests(unittest.TestCase):
         self.assertIsNone(fixed_translation(ListingField('title', 'Vacancy notice: Conductor', ''), 'zh-Hans'))
         self.assertEqual(fixed_translation(ListingField('title', 'LÉKAŘ/KA INTERNÍHO ODDĚLENÍ  (ZamK)', 'cs'),
                                            'zh-Hans'), '内科医生  (ZamK)')
+
+    def test_curacao_publisher_titles_keep_the_workplace_and_distinct_technical_roles(self):
+        roles = ("Adviseur elektrotechniek Instandhouding", "Adviseur bouwkunde Projecten",
+                 "Adviseur bouwkunde Instandhouding")
+        originals = [role + " Curaçao" for role in roles]
+        for language in LANGUAGES:
+            rows = [{"source": "werkencw", "title": title, "country": "Curaçao"} for title in originals]
+            with self.subTest(language=language), patch.object(listing_translation, "run_local_fields") as worker:
+                result = listing_translation.translate_listings(rows, language, summary=True)
+                worker.assert_not_called()
+                self.assertEqual([row["title"] for row in result], originals)
+                self.assertTrue(all(row["translation"]["complete"] for row in result))
+                titles = [row["translation"]["fields"]["title"] for row in result]
+                self.assertEqual(len(set(titles)), len(roles))
+                if language == "zh-Hans":
+                    self.assertEqual(titles, ["电气维护技术顾问 · 库拉索", "建筑项目技术顾问 · 库拉索", "建筑维护技术顾问 · 库拉索"])
+        self.assertEqual(listing_field({"source": "local", "country": "Curaçao", "title": "Manager"}, "title").language, "")
+        self.assertEqual(listing_field({"source": "werkencw", "description": "Example"}, "description").language, "")
+        self.assertEqual(title_parts(ListingField("title", "Adviseur waterbeheer Curacao", "nl"), "en"),
+                         ("Adviseur waterbeheer", " · Curaçao"))
 
     def test_native_batch_uses_publisher_language_per_field_and_caches_by_text(self):
         def run(fields, target):

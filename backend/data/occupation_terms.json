@@ -1,4 +1,40 @@
 {
+  "Building maintenance adviser": {
+    "cs": "Technický poradce pro údržbu budov",
+    "de": "Fachberater für Gebäudeinstandhaltung",
+    "es": "Asesor técnico de mantenimiento de edificios",
+    "fr": "Conseiller technique en maintenance des bâtiments",
+    "ms": "Penasihat teknikal penyelenggaraan bangunan",
+    "vi": "Cố vấn kỹ thuật bảo trì công trình xây dựng",
+    "ja": "建築物の維持管理に関する技術アドバイザー",
+    "zh-Hans": "建筑维护技术顾问",
+    "zh-Hant": "建築維護技術顧問",
+    "aliases": {"nl": ["Adviseur bouwkunde Instandhouding"]}
+  },
+  "Building projects adviser": {
+    "cs": "Technický poradce pro stavební projekty",
+    "de": "Fachberater für Hochbauprojekte",
+    "es": "Asesor técnico de proyectos de edificación",
+    "fr": "Conseiller technique en projets de construction",
+    "ms": "Penasihat teknikal projek pembinaan",
+    "vi": "Cố vấn kỹ thuật dự án xây dựng",
+    "ja": "建築プロジェクトの技術アドバイザー",
+    "zh-Hans": "建筑项目技术顾问",
+    "zh-Hant": "建築專案技術顧問",
+    "aliases": {"nl": ["Adviseur bouwkunde Projecten"]}
+  },
+  "Electrical maintenance adviser": {
+    "cs": "Technický poradce pro údržbu elektrických zařízení",
+    "de": "Fachberater für elektrotechnische Instandhaltung",
+    "es": "Asesor técnico de mantenimiento eléctrico",
+    "fr": "Conseiller technique en maintenance électrique",
+    "ms": "Penasihat teknikal penyelenggaraan elektrik",
+    "vi": "Cố vấn kỹ thuật bảo trì hệ thống điện",
+    "ja": "電気設備の保守に関する技術アドバイザー",
+    "zh-Hans": "电气维护技术顾问",
+    "zh-Hant": "電氣維護技術顧問",
+    "aliases": {"nl": ["Adviseur elektrotechniek Instandhouding"]}
+  },
   "Motor vehicle mechanic": {
     "cs": "Mechanik motorových vozidel",
     "de": "Kraftfahrzeugmechaniker",

@@ -6,6 +6,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
 
+from babel import Locale
+
 from utils.site_language import ui_text
 
 FACT = re.compile(
@@ -19,11 +21,7 @@ NOTICE = re.compile(r"(?:vacancy (?:notice|announcement)|job (?:opening|vacancy)
 
 # Copy short publisher tags verbatim. The other contents of parentheses are prose.
 TITLE_TAGS = re.compile(r'(?:\s*\(\s*(?:zamk|modk|dpp|dpč|hpp|ičo|osvč|[mfwžhdx](?:\s*/\s*[mfwžhdx]){1,2})\s*\))+$', re.I)
-
-
-def title_parts(text):
-    suffix = TITLE_TAGS.search(text)
-    return (text[:suffix.start()], suffix[0]) if suffix else (text, '')
+PUBLISHER_TITLE_LANGUAGES = {'uradprace': 'cs', 'werkencw': 'nl'}
 
 
 class ListingField(NamedTuple):
@@ -32,10 +30,20 @@ class ListingField(NamedTuple):
     language: str
 
 
+def title_parts(field, target):
+    tag = TITLE_TAGS.search(field.text)
+    role, suffix = (field.text[:tag.start()], tag[0]) if tag else (field.text, '')
+    # This Dutch publisher appends the workplace to the occupation in its headlines.
+    island = re.search(r'\s+cura[cç]ao$', role, re.I) if field.language == 'nl' else None
+    if island:
+        place = Locale.parse(target, sep='-').territories['CW']
+        return role[:island.start()], f' · {place}{suffix}'
+    return role, suffix
+
+
 def listing_field(row, kind):
-    # The Czech publisher explicitly labels this title field 'cs'. Its pay wording and
-    # reference instructions are generated in English. Country alone is never a language hint.
-    hint = 'cs' if kind == 'title' and row.get('source') == 'uradprace' else ''
+    # Hints describe the original publisher's title field. Pay and other fields can use another language.
+    hint = PUBLISHER_TITLE_LANGUAGES.get(row.get('source'), '') if kind == 'title' else ''
     return ListingField(kind, row[kind], hint)
 
 
@@ -45,8 +53,11 @@ def occupation_terms():
     index = {}
     for english, translations in entries.items():
         terms = {'en': english, **{lang: word for lang, word in translations.items() if lang != 'aliases'}}
-        for language, term in terms.items():
-            for spelling in [term, *translations.get('aliases', {}).get(language, [])]:
+        spellings = {language: [term] for language, term in terms.items()}
+        for language, aliases in translations.get('aliases', {}).items():
+            spellings.setdefault(language, []).extend(aliases)
+        for language, forms in spellings.items():
+            for spelling in forms:
                 key = spelling.casefold()
                 index.setdefault(key, (terms, set()))[1].add(language)
     return index
@@ -54,7 +65,7 @@ def occupation_terms():
 
 def fixed_translation(field, target):
     if field.kind == 'title':
-        body, suffix = title_parts(field.text)
+        body, suffix = title_parts(field, target)
         notice = NOTICE.fullmatch(body)
         role = notice[1] if notice else body
         normalized = ' '.join(role.split()).casefold()
