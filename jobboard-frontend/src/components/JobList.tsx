@@ -6,9 +6,9 @@ import JobModal from "./JobModal";
 
 export default function JobList({ jobs }: { jobs: Job[] }) {
   const { language } = useLocale();
-  const [selectedId, setSelectedId] = useState<Job["id"] | null>(null);
+  const [openedCard, setOpenedCard] = useState<Job | null>(null);
   const [originals, setOriginals] = useState<Set<string>>(() => new Set());
-  const selected = jobs.find(job => job.id === selectedId);
+  const selected = jobs.find(job => job.id === openedCard?.id);
   function controls(job: Job) {
     const key = language + "/" + job.id;
     return { original: originals.has(key), toggleOriginal: () => setOriginals(previous => {
@@ -18,7 +18,7 @@ export default function JobList({ jobs }: { jobs: Job[] }) {
     }) };
   }
   return <>
-    <div className="job-grid">{jobs.map(job => <JobCard key={job.id} job={job} {...controls(job)} onOpen={j => setSelectedId(j.id)} />)}</div>
-    {selected && <JobModal job={selected} {...controls(selected)} onClose={() => setSelectedId(null)} />}
+    <div className="job-grid">{jobs.map(job => <JobCard key={job.id} job={job} {...controls(job)} onOpen={setOpenedCard} />)}</div>
+    {selected && openedCard && <JobModal job={selected} openedCard={openedCard} {...controls(selected)} onClose={() => setOpenedCard(null)} />}
   </>;
 }

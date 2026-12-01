@@ -9,7 +9,7 @@ from pathlib import Path
 
 from utils.site_language import ui_text
 from utils.translation_models import load_model, manifest
-from utils.translation_text import ListingField, NOTICE, facts_preserved, plausible_output, title_parts
+from utils.translation_text import ListingField, NOTICE, facts_preserved, plausible_output, same_wording, title_parts
 
 MODEL_LANG = {'zh-Hans': 'zh', 'zh-Hant': 'zh_hant'}
 GENDER_NEUTRAL_TITLES = {'en', 'ja', 'ms', 'vi', 'zh', 'zh_hant'}
@@ -28,9 +28,14 @@ def chinese_converter(direction):
     return OpenCC(direction)
 
 
-def source_language(text, hint):
+@lru_cache(maxsize=64)
+def nearby_language(text):
+    return source_language(text, '')
+
+
+def source_language(text, hint, context=''):
     from fast_langdetect import detect
-    guesses = detect(' '.join(text[:1500].split()), model='lite', k=2)
+    guesses = detect(' '.join(text[:1500].split()), model='lite', k=3 if context else 2)
     if not guesses:
         return hint or None
     best = guesses[0]
@@ -38,6 +43,13 @@ def source_language(text, hint):
     if hint and (best['score'] < 0.80 or best['score'] < 3 * second):
         return hint
     if best['score'] < 0.50 or best['score'] < 1.8 * second:
+        # Short headings are ambiguous. Use nearby prose only if the local
+        # detector already considers its language a plausible reading of the heading.
+        if context:
+            nearby = nearby_language(context)
+            base = 'zh' if nearby == 'zh_hant' else nearby
+            if any(g['lang'] == base and g['score'] >= max(0.10, best['score'] / 3) for g in guesses):
+                return nearby
         return None
     if best['lang'] == 'zh' and chinese_converter('t2s').convert(text) != text:
         return 'zh_hant'
@@ -54,13 +66,12 @@ def title_case(text):
 
 def leg(pair, fields, store):
     if not fields:
-        return {}
+        return
     try:
         engine = load_model(pair, store)
     except (OSError, EOFError, ValueError) as error:
         print(f'Listing translation model {pair} unavailable ({type(error).__name__})', file=sys.stderr)
-        return {}
-    translated = {}
+        return
     destination = pair.split("-", 1)[1]
     target = {"zh": "zh-Hans", "zh_hant": "zh-Hant"}.get(destination, destination)
     for index, source in fields.items():
@@ -73,11 +84,25 @@ def leg(pair, fields, store):
                 paragraphs.append(engine.translate_long(line) if line.strip() else line)
             else:
                 value = '\n'.join(paragraphs).strip()
-                if value and '<0x' not in value and plausible_output(source, value, target):
-                    translated[index] = value
+                if (value and not same_wording(source, value) and '<0x' not in value
+                        and plausible_output(source, value, target)):
+                    yield index, value
         except (ValueError, RuntimeError):
             continue
-    return translated
+
+
+def pivot_batches(items):
+    # Finish both legs of a batch before the process budget can cut off a long
+    # description. The second model loads after the first model has been released.
+    batch, length = {}, 0
+    for index, text in items.items():
+        if batch and length + len(text) > 3000:
+            yield batch
+            batch, length = {}, 0
+        batch[index] = text
+        length += len(text)
+    if batch:
+        yield batch
 
 
 def translate(fields, target, store, emit):
@@ -91,7 +116,7 @@ def translate(fields, target, store, emit):
         body, suffix = title_parts(field, target) if field.kind == 'title' else (field.text, '')
         notice = NOTICE.fullmatch(body) if field.kind == 'title' else None
         try:
-            language = 'en' if notice else source_language(body, field.language)
+            language = 'en' if notice else source_language(body, field.language, field.context)
         except (ValueError, RuntimeError):
             continue
         if not language:
@@ -110,18 +135,10 @@ def translate(fields, target, store, emit):
         text = notice[1] if notice else body
         groups[language][index] = title_case(text) if field.kind == 'title' else text
 
-    intermediate = groups.pop('en', {})
-    for source, items in groups.items():
-        if source + '-en' in manifest():
-            intermediate.update(leg(source + '-en', items, store))
-    # Gendered alternatives can collapse to identical words during either translation leg.
-    # Apply this only to titles that used alternatives in the original posting.
-    alternatives = {i for i in intermediate if destination in GENDER_NEUTRAL_TITLES
+    alternatives = {i for i in suffixes if destination in GENDER_NEUTRAL_TITLES
                     and fields[i].kind == 'title' and '/' in fields[i].text}
-    for index in alternatives:
-        intermediate[index] = REPEATED_ROLE.sub(r'\g<role>', intermediate[index])
-    results = intermediate if destination == 'en' else leg('en-' + destination, intermediate, store)
-    for index, value in results.items():
+
+    def finish(index, value):
         if index in alternatives:
             value = REPEATED_ROLE.sub(r'\g<role>', value)
         if index in notices:
@@ -129,6 +146,29 @@ def translate(fields, target, store, emit):
         value += suffixes[index]
         if value.casefold() != fields[index].text.strip().casefold() and facts_preserved(fields[index].text, value):
             emit(index, value)
+
+    def from_english(intermediate):
+        for index in alternatives.intersection(intermediate):
+            intermediate[index] = REPEATED_ROLE.sub(r'\g<role>', intermediate[index])
+        for index, value in leg('en-' + destination, intermediate, store):
+            finish(index, value)
+
+    english = groups.pop('en', {})
+    for source, items in groups.items():
+        if source + '-en' not in manifest():
+            continue
+        if destination == 'en':
+            for index, value in leg(source + '-en', items, store):
+                finish(index, value)
+            continue
+        for batch in pivot_batches(items):
+            intermediate = dict(leg(source + '-en', batch, store))
+            if english:
+                intermediate.update(english)
+                english = {}
+            from_english(intermediate)
+    if english:
+        from_english(english)
 
 
 def run():

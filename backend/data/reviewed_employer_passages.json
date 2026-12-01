@@ -1,0 +1,243 @@
+{
+  "platsbanken": {
+    "Veterankraft AB": {
+      "language": "sv",
+      "passages": {
+        "Tre fördelar att arbeta som veteran hos oss:": {
+          "en": "Three advantages of working with us as a retiree:",
+          "cs": "Tři výhody práce u nás v důchodu:",
+          "de": "Drei Vorteile der Arbeit bei uns im Ruhestand:",
+          "es": "Tres ventajas de trabajar con nosotros después de jubilarse:",
+          "fr": "Trois avantages à travailler avec nous à la retraite :",
+          "ms": "Tiga kelebihan bekerja bersama kami selepas bersara:",
+          "vi": "Ba lợi ích khi làm việc với chúng tôi sau khi nghỉ hưu:",
+          "ja": "退職後に私たちと働く三つのメリット：",
+          "zh-Hans": "退休后与我们共事的三个好处：",
+          "zh-Hant": "退休後與我們共事的三個好處："
+        },
+        "Du styr själv din arbetstid och låser inte upp dig": {
+          "en": "You set your own hours without committing to a fixed schedule.",
+          "cs": "Pracovní dobu si určujete sami a nejste vázáni pevným rozvrhem.",
+          "de": "Sie bestimmen Ihre Arbeitszeiten selbst und binden sich nicht an einen festen Zeitplan.",
+          "es": "Usted elige sus horas de trabajo sin comprometerse a un horario fijo.",
+          "fr": "Vous choisissez vos horaires sans vous engager à suivre un planning fixe.",
+          "ms": "Anda menentukan waktu kerja sendiri tanpa terikat dengan jadual tetap.",
+          "vi": "Bạn tự chọn giờ làm và không bị ràng buộc vào một lịch cố định.",
+          "ja": "勤務時間は自分で決められ、固定のシフトに縛られません。",
+          "zh-Hans": "您可以自行安排工作时间，无须受固定班表约束。",
+          "zh-Hant": "您可自行安排工作時間，不受固定班表約束。"
+        },
+        "Är senior och vill fortsätta bidra med ditt engagemang": {
+          "en": "Are an older worker who wants to keep contributing through your commitment",
+          "cs": "Jste starší zájemce o práci a chcete se i nadále aktivně zapojovat",
+          "de": "Sie sind im fortgeschrittenen Alter und möchten sich weiterhin engagiert einbringen",
+          "es": "Es una persona de mayor edad y quiere seguir aportando su dedicación",
+          "fr": "Vous êtes une personne senior et souhaitez continuer à vous investir",
+          "ms": "Anda dalam golongan berusia dan mahu terus menyumbang dengan penuh komitmen",
+          "vi": "Bạn là người lao động lớn tuổi và muốn tiếp tục đóng góp bằng sự tận tâm của mình",
+          "ja": "年齢を重ねた今も意欲を生かして貢献したい方",
+          "zh-Hans": "您是希望凭借热忱继续发挥作用的年长工作者",
+          "zh-Hant": "您是希望以熱忱繼續貢獻的年長工作者"
+        },
+        "Kanske har tidigare erfarenhet av städning, men det är inget krav – viktigast är din inställning och vilja att göra ett bra jobb": {
+          "en": "You may already have cleaning experience, but it is optional. Your attitude and desire to do a good job matter most.",
+          "cs": "Předchozí zkušenosti s úklidem jsou vítány, nejsou však podmínkou. Nejdůležitější je váš přístup a ochota odvést dobrou práci.",
+          "de": "Erfahrung in der Reinigung ist willkommen, aber keine Voraussetzung. Am wichtigsten sind Ihre Einstellung und der Wunsch, gute Arbeit zu leisten.",
+          "es": "Puede tener experiencia previa en limpieza, aunque es opcional. Lo más importante es su actitud y sus ganas de hacer un buen trabajo.",
+          "fr": "Vous avez peut-être de l’expérience en nettoyage, mais elle est facultative. Votre attitude et votre volonté de bien faire sont essentielles.",
+          "ms": "Pengalaman dalam kerja pembersihan ialah satu kelebihan, tetapi bukan syarat. Sikap anda dan keinginan untuk bekerja dengan baik adalah yang paling penting.",
+          "vi": "Bạn có thể đã từng làm công việc vệ sinh. Kinh nghiệm này không bắt buộc. Điều quan trọng nhất là thái độ và mong muốn làm tốt công việc.",
+          "ja": "清掃の経験があれば生かせますが、必須ではありません。大切なのは姿勢と、良い仕事をしたいという気持ちです。",
+          "zh-Hans": "有清洁工作经验更好，但不是必备条件。最重要的是您的态度和做好工作的意愿。",
+          "zh-Hant": "有清潔工作經驗更好，但不是必要條件。最重要的是您的態度和把工作做好的意願。"
+        },
+        "Du har grundläggande datavana (t.ex. för tidrapportering) och behärskar svenska i tal och skrift": {
+          "en": "You have basic computer skills (for example, for recording your hours) and can speak and write Swedish.",
+          "cs": "Máte základní počítačové dovednosti (například pro vykazování pracovní doby) a ovládáte švédštinu slovem i písmem.",
+          "de": "Sie haben grundlegende Computerkenntnisse (etwa zur Zeiterfassung) und beherrschen Schwedisch in Wort und Schrift.",
+          "es": "Tiene conocimientos básicos de informática (por ejemplo, para registrar sus horas) y domina el sueco hablado y escrito.",
+          "fr": "Vous maîtrisez les bases de l’informatique (par exemple pour déclarer vos heures) et pouvez vous exprimer en suédois à l’oral et à l’écrit.",
+          "ms": "Anda mempunyai kemahiran asas komputer (misalnya untuk merekod waktu kerja) dan menguasai bahasa Sweden secara lisan dan bertulis.",
+          "vi": "Bạn có kỹ năng máy tính cơ bản (chẳng hạn để ghi giờ làm) và có thể nói, viết tiếng Thụy Điển.",
+          "ja": "勤務時間の記録などに必要な基本的なパソコン操作ができ、スウェーデン語の会話と読み書きができる方。",
+          "zh-Hans": "您具备基本的电脑操作能力（例如登记工时），并能用瑞典语进行口头和书面沟通。",
+          "zh-Hant": "您具備基本的電腦操作能力（例如登錄工時），並能以瑞典語進行口頭及書面溝通。"
+        },
+        "Trygghet genom kollektivavtal och försäkring": {
+          "en": "Protection through a collective agreement and insurance",
+          "cs": "Ochrana díky kolektivní smlouvě a pojištění",
+          "de": "Absicherung durch Tarifvertrag und Versicherung",
+          "es": "Protección mediante un convenio colectivo y un seguro",
+          "fr": "Protection par une convention collective et une assurance",
+          "ms": "Perlindungan melalui perjanjian kolektif dan insurans",
+          "vi": "Được bảo vệ theo thỏa ước lao động tập thể và bảo hiểm",
+          "ja": "労働協約と保険による保障",
+          "zh-Hans": "集体协议和保险提供的保障",
+          "zh-Hant": "團體協約及保險提供的保障"
+        },
+        "Veterankraft gör skillnad varje dag, för både veteraner och kunder genom sitt engagemang och sina insatser. Varje år utför våra veteraner tjänster för tusentals hushåll och företag och bidrar till att göra våra kunders vardag enklare, samtidigt som våra veteraner får ett tryggare och ett rikare socialt liv. Veterankraft är ett av Sveriges ledande bemanningsföretag och största leverantör av hushållsnära- och företagstjänster. Vi finns representerade på ett 40-tal orter från Luleå̊ i norr till Trelleborg i söder. Veterankraft har under sina verksamma år utnämnts till Gasell och Mästargasell av Dagens Industri sju år i rad.": {
+          "en": "Through its work and commitment, Veterankraft makes a difference every day for retirees and customers alike. Each year our retirees serve thousands of households and businesses, making customers’ daily lives easier while enjoying a more secure and fulfilling social life themselves. Veterankraft is one of Sweden’s leading staffing companies and one of its largest providers of household and business services. We are represented in around 40 locations, from Luleå in the north to Trelleborg in the south. Dagens Industri has recognised Veterankraft with its Gasell and Mästargasell awards for seven consecutive years.",
+          "cs": "Veterankraft svou prací a nasazením každý den pomáhá důchodcům i zákazníkům. Naši pracovníci v důchodu každoročně poskytují služby tisícům domácností a firem. Usnadňují zákazníkům každodenní život a zároveň získávají větší jistotu a bohatší společenský život. Veterankraft patří k předním personálním agenturám ve Švédsku a k největším poskytovatelům služeb pro domácnosti a firmy. Působíme asi na 40 místech od Luleå na severu po Trelleborg na jihu. Deník Dagens Industri udělil společnosti Veterankraft ocenění Gasell a Mästargasell sedm let v řadě.",
+          "de": "Mit seinem Einsatz bewirkt Veterankraft täglich etwas für Menschen im Ruhestand und für seine Kundschaft. Jedes Jahr unterstützen unsere Beschäftigten im Ruhestand Tausende Haushalte und Unternehmen. Sie erleichtern der Kundschaft den Alltag und gewinnen selbst mehr Sicherheit und ein erfüllteres soziales Leben. Veterankraft zählt zu den führenden Personaldienstleistern Schwedens und zu den größten Anbietern von Dienstleistungen für Haushalte und Unternehmen. Wir sind an rund 40 Orten vertreten, von Luleå im Norden bis Trelleborg im Süden. Dagens Industri hat Veterankraft sieben Jahre in Folge mit den Auszeichnungen Gasell und Mästargasell gewürdigt.",
+          "es": "Con su trabajo y compromiso, Veterankraft marca la diferencia cada día para las personas jubiladas y sus clientes. Cada año, nuestro personal jubilado presta servicios a miles de hogares y empresas, facilitando la vida cotidiana de los clientes y disfrutando a la vez de una vida social más segura y enriquecedora. Veterankraft figura entre las principales agencias de personal de Suecia y entre sus mayores proveedores de servicios para hogares y empresas. Estamos presentes en unas 40 localidades, desde Luleå, al norte, hasta Trelleborg, al sur. Dagens Industri ha distinguido a Veterankraft con los reconocimientos Gasell y Mästargasell durante siete años consecutivos.",
+          "fr": "Par son travail et son engagement, Veterankraft améliore chaque jour le quotidien des retraités comme de ses clients. Chaque année, nos collaborateurs retraités rendent service à des milliers de ménages et d’entreprises, facilitant le quotidien de nos clients tout en bénéficiant eux-mêmes d’une vie sociale plus rassurante et plus riche. Veterankraft compte parmi les principales agences de personnel de Suède et parmi ses plus grands prestataires de services aux ménages et aux entreprises. Nous sommes présents dans environ 40 localités, de Luleå au nord à Trelleborg au sud. Dagens Industri a décerné à Veterankraft les distinctions Gasell et Mästargasell sept années de suite.",
+          "ms": "Melalui usaha dan komitmennya, Veterankraft membawa perubahan setiap hari kepada pesara dan pelanggan. Setiap tahun, pesara kami memberikan perkhidmatan kepada ribuan isi rumah dan perniagaan, memudahkan kehidupan harian pelanggan sambil menikmati kehidupan sosial yang lebih terjamin dan bermakna. Veterankraft ialah antara agensi tenaga kerja terkemuka di Sweden dan antara penyedia perkhidmatan terbesar untuk isi rumah dan perniagaan. Kami beroperasi di kira-kira 40 lokasi, dari Luleå di utara hingga Trelleborg di selatan. Dagens Industri telah menganugerahkan pengiktirafan Gasell dan Mästargasell kepada Veterankraft selama tujuh tahun berturut-turut.",
+          "vi": "Mỗi ngày, bằng công việc và sự tận tâm, Veterankraft mang lại thay đổi tích cực cho người đã nghỉ hưu và khách hàng. Mỗi năm, đội ngũ nhân viên đã nghỉ hưu của chúng tôi phục vụ hàng ngàn hộ gia đình và doanh nghiệp, giúp cuộc sống hằng ngày của khách hàng dễ dàng hơn, đồng thời có đời sống giao tiếp ổn định và phong phú hơn. Veterankraft nằm trong số các công ty cung ứng nhân sự hàng đầu Thụy Điển và là một trong những nhà cung cấp dịch vụ lớn nhất cho hộ gia đình và doanh nghiệp. Chúng tôi có mặt tại khoảng 40 địa điểm, từ Luleå ở miền bắc đến Trelleborg ở miền nam. Dagens Industri đã trao cho Veterankraft các danh hiệu Gasell và Mästargasell trong bảy năm liên tiếp.",
+          "ja": "Veterankraftは日々の取り組みを通じて、退職した方々とお客様の双方を支えています。当社で働く退職者は毎年、数千の家庭や企業にサービスを提供し、お客様の暮らしを楽にするとともに、自身もより安心して豊かな交流を楽しんでいます。Veterankraftはスウェーデン有数の人材派遣会社であり、家庭・企業向けサービスの大手でもあります。北のLuleåから南のTrelleborgまで、約40か所で事業を展開しています。Dagens IndustriからGasellおよびMästargasellの称号を七年連続で受けています。",
+          "zh-Hans": "Veterankraft 通过每天的投入和服务，给退休人士和客户的生活带来积极变化。我们的退休员工每年为数千个家庭和企业提供服务，让客户的日常生活更轻松，也让自己的社交生活更加安稳、丰富。Veterankraft 是瑞典领先的人力派遣公司之一，也是当地规模最大的家庭及企业服务供应商之一。我们在约 40 个地点开展业务，从北部的 Luleå 到南部的 Trelleborg。Dagens Industri 连续七年授予 Veterankraft “Gasell”和“Mästargasell”荣誉。",
+          "zh-Hant": "Veterankraft 每天透過投入與服務，為退休人士和客戶的生活帶來正面改變。我們的退休員工每年為數千個家庭與企業提供服務，讓客戶的日常生活更輕鬆，也讓自己的社交生活更加安穩、豐富。Veterankraft 是瑞典領先的人力派遣公司之一，也是當地規模最大的家庭及企業服務供應商之一。我們在約 40 個地點提供服務，從北部的 Luleå 到南部的 Trelleborg。Dagens Industri 連續七年授予 Veterankraft「Gasell」及「Mästargasell」的榮譽。"
+        },
+        "Har du frågor om livet som veteran, vänligen kontakta {email}.": {
+          "en": "If you have questions about working with us as a retiree, please contact {email}.",
+          "cs": "Pokud máte otázky k práci u nás v důchodu, obraťte se na {email}.",
+          "de": "Bei Fragen zur Mitarbeit bei uns im Ruhestand schreiben Sie bitte an {email}.",
+          "es": "Si tiene preguntas sobre cómo es trabajar con nosotros después de jubilarse, escriba a {email}.",
+          "fr": "Si vous avez des questions sur le travail avec nous à la retraite, écrivez à {email}.",
+          "ms": "Jika anda mempunyai pertanyaan tentang bekerja bersama kami selepas bersara, sila hubungi {email}.",
+          "vi": "Nếu có thắc mắc về công việc tại đây sau khi nghỉ hưu, vui lòng liên hệ {email}.",
+          "ja": "退職後に当社で働くことについてご質問があれば、{email} までご連絡ください。",
+          "zh-Hans": "如对退休后加入我们工作有疑问，请联系 {email}。",
+          "zh-Hant": "如對退休後加入我們工作有疑問，請聯絡 {email}。"
+        },
+        "Du kan fritt välja ut de uppdrag som passar dig bäst. Det kan vara allt från enklare städuppdrag hos privatkunder till större uppdrag för olika företag och bostadsrättsföreningar. Många kunder vill ha återkommande hjälp med städning hemma – ibland återkommande varje vecka och ibland en gång i månaden. Andra vill ha hjälp med enskilda insatser som flyttstädning, storstädning eller fönsterputsning då och då. De flesta städuppdrag kräver ingen särskild förkunskap – men vi ger dig introduktion med checklistor och rutiner så att du kan känna dig trygg med hur du bäst kan lägga upp arbetet för att inte missa viktiga moment. Det är meriterande om du tidigare jobbat med flyttstäd.": {
+          "en": "You choose the assignments that suit you. They range from basic cleaning in private homes to larger jobs for businesses and housing associations. Many customers want regular help at home, sometimes weekly and sometimes monthly. Others occasionally need a one-off service such as end-of-tenancy cleaning, deep cleaning or window cleaning. Most assignments require no special prior knowledge. We provide an introduction, checklists and routines to help you organise the work and cover every important step. Previous experience with end-of-tenancy cleaning is an advantage.",
+          "cs": "Sami si vybíráte zakázky, které vám vyhovují. Může jít o běžný úklid domácností i větší zakázky pro firmy a bytová družstva. Mnozí zákazníci chtějí pravidelný úklid doma, někdy každý týden, jindy jednou za měsíc. Jiní příležitostně potřebují jednorázovou službu, například úklid při stěhování, důkladný úklid nebo mytí oken. Většina zakázek nevyžaduje zvláštní předchozí znalosti. Zaškolíme vás a poskytneme vám kontrolní seznamy a pracovní postupy, abyste si práci mohli dobře rozvrhnout a nevynechali žádný důležitý krok. Zkušenosti s úklidem při stěhování jsou výhodou.",
+          "de": "Sie wählen die Aufträge aus, die zu Ihnen passen. Das reicht von einfachen Reinigungsarbeiten in Privathaushalten bis zu größeren Aufträgen für Unternehmen und Wohnungsgenossenschaften. Viele Kunden wünschen sich zu Hause regelmäßige Unterstützung, manche wöchentlich, andere monatlich. Andere benötigen gelegentlich eine einmalige Leistung, etwa eine Auszugsreinigung, eine Grundreinigung oder das Fensterputzen. Für die meisten Aufträge sind keine besonderen Vorkenntnisse nötig. Sie erhalten eine Einführung, Checklisten und Arbeitsabläufe, damit Sie die Arbeit gut einteilen und alle wichtigen Schritte berücksichtigen können. Erfahrung mit Auszugsreinigungen ist von Vorteil.",
+          "es": "Puede elegir los encargos que más le convengan. Van desde la limpieza básica de viviendas particulares hasta trabajos de mayor envergadura para empresas y cooperativas de vivienda. Muchos clientes desean ayuda periódica en casa, a veces cada semana y otras veces una vez al mes. Otros solicitan puntualmente servicios como la limpieza al dejar una vivienda, una limpieza a fondo o la limpieza de ventanas. La mayoría de los encargos no exige conocimientos previos específicos. Ofrecemos una introducción, listas de comprobación y procedimientos para que pueda organizar el trabajo sin pasar por alto ningún paso importante. Se valora la experiencia en limpieza al dejar una vivienda.",
+          "fr": "Vous choisissez les missions qui vous conviennent. Il peut s’agir de ménage courant chez des particuliers ou de missions plus importantes pour des entreprises et des coopératives de logement. Beaucoup de clients souhaitent une aide régulière à domicile, parfois chaque semaine, parfois une fois par mois. D’autres ont ponctuellement besoin d’un nettoyage de fin d’occupation, d’un grand ménage ou d’un lavage de vitres. La plupart des missions ne demandent pas de connaissances préalables particulières. Nous vous présentons le travail et vous fournissons des listes de contrôle et des procédures pour vous aider à vous organiser sans oublier d’étape importante. Une expérience du nettoyage de fin d’occupation est appréciée.",
+          "ms": "Anda bebas memilih tugasan yang sesuai, daripada pembersihan asas di rumah pelanggan hingga kerja yang lebih besar untuk syarikat dan koperasi perumahan. Ramai pelanggan memerlukan bantuan berkala di rumah, ada yang setiap minggu dan ada yang sebulan sekali. Yang lain sekali-sekala memerlukan perkhidmatan seperti membersihkan rumah ketika berpindah keluar, pembersihan menyeluruh atau mencuci tingkap. Kebanyakan tugasan tidak memerlukan pengetahuan khusus terlebih dahulu. Kami memberikan taklimat, senarai semak dan prosedur supaya anda dapat mengatur kerja tanpa tertinggal langkah penting. Pengalaman membersihkan rumah ketika penghuni berpindah keluar merupakan satu kelebihan.",
+          "vi": "Bạn được tự chọn công việc phù hợp, từ dọn dẹp nhà riêng đến các công việc quy mô lớn hơn cho doanh nghiệp và hợp tác xã nhà ở. Nhiều khách hàng cần người dọn nhà định kỳ, có người cần hằng tuần, có người mỗi tháng một lần. Những người khác thỉnh thoảng mới cần dọn nhà khi chuyển đi, tổng vệ sinh hoặc lau cửa sổ. Phần lớn công việc không đòi hỏi kiến thức chuyên môn từ trước. Chúng tôi sẽ hướng dẫn, cung cấp danh sách các mục cần kiểm tra và quy trình để bạn sắp xếp công việc mà không bỏ sót bước quan trọng nào. Có kinh nghiệm dọn nhà khi người ở chuyển đi là một lợi thế.",
+          "ja": "自分に合う仕事を自由に選べます。個人宅の簡単な掃除から、企業や住宅協同組合の規模の大きな清掃までさまざまです。自宅の定期清掃を希望するお客様は多く、頻度は毎週の場合も月に一度の場合もあります。退去時の清掃、大掃除、窓掃除などを単発で依頼する方もいます。ほとんどの仕事に特別な予備知識は必要ありません。最初に仕事の説明を行い、チェックリストや作業手順をお渡しするので、大切な工程を落とさずに段取りを組めます。退去時の清掃経験があれば歓迎します。",
+          "zh-Hans": "您可以自由选择适合自己的任务，从为私人住宅做日常清洁，到为企业和住房合作社承担较大规模的清洁工作。许多客户需要定期上门服务，有的每周一次，有的每月一次。另一些客户偶尔需要搬出时的清洁、深度清洁或擦窗等单次服务。大多数任务无须事先具备专门知识。我们会提供入门指导、核对清单和工作流程，帮助您安排好工作，不遗漏重要步骤。有搬出清洁经验者优先考虑。",
+          "zh-Hant": "您可自由選擇適合自己的任務，從為私人住宅做日常清潔，到為企業和住宅合作社承接規模較大的清潔工作。許多客戶需要定期到府服務，有的每週一次，有的每月一次。其他客戶偶爾需要搬出時的清潔、深度清潔或擦窗等單次服務。大多數任務無須事先具備專門知識。我們會提供入門指導、核對清單及工作流程，協助您安排工作，不遺漏重要步驟。有搬出清潔經驗是一項優勢。"
+        }
+      }
+    },
+    "Oneflow AB": {
+      "language": "en",
+      "passages": {
+        "Annual wellness allowance of {amount}.": {
+          "cs": "Roční příspěvek na zdraví a kondici ve výši {amount}.",
+          "de": "Jährlicher Zuschuss für Gesundheits- und Fitnessangebote in Höhe von {amount}.",
+          "es": "Ayuda anual de {amount} para actividades de bienestar.",
+          "fr": "Une allocation annuelle de {amount} pour les activités de bien-être.",
+          "ms": "Elaun kesejahteraan tahunan sebanyak {amount}.",
+          "vi": "Trợ cấp chăm sóc sức khỏe và thể chất hằng năm là {amount}.",
+          "ja": "健康増進のための年間手当は{amount}です。",
+          "zh-Hans": "每年提供 {amount} 的健康福利津贴。",
+          "zh-Hant": "每年提供 {amount} 的健康福利津貼。"
+        },
+        "Parental leave top-up to support you during family leave.": {
+          "cs": "Doplatek k dávkám během rodičovské dovolené, který vás podpoří při péči o rodinu.",
+          "de": "Zuschuss zu den Leistungen während der Elternzeit, um Sie in dieser Familienphase zu unterstützen.",
+          "es": "Complemento económico durante el permiso parental para apoyarle mientras cuida de su familia.",
+          "fr": "Complément de rémunération pendant le congé parental pour vous soutenir durant cette période familiale.",
+          "ms": "Bayaran tambahan semasa cuti ibu bapa untuk menyokong anda sepanjang cuti keluarga.",
+          "vi": "Khoản trợ cấp bổ sung trong thời gian nghỉ chăm con để hỗ trợ bạn và gia đình.",
+          "ja": "育児休業中の生活を支援するための給付上乗せがあります。",
+          "zh-Hans": "在育儿假期间提供额外补助，为您照顾家庭提供支持。",
+          "zh-Hant": "在育兒假期間提供額外補助，支持您照顧家庭。"
+        },
+        "Collaborate with highly skilled and inspiring colleagues from around the world.": {
+          "cs": "Spolupracujte s vysoce kvalifikovanými a inspirativními kolegy z celého světa.",
+          "de": "Arbeiten Sie mit hochqualifizierten, inspirierenden Kolleginnen und Kollegen aus aller Welt zusammen.",
+          "es": "Colabore con compañeros altamente cualificados e inspiradores de todo el mundo.",
+          "fr": "Collaborez avec des collègues très qualifiés et inspirants du monde entier.",
+          "ms": "Bekerjasama dengan rakan sekerja berkemahiran tinggi yang memberi inspirasi dari seluruh dunia.",
+          "vi": "Làm việc cùng những đồng nghiệp giỏi chuyên môn và giàu cảm hứng đến từ khắp thế giới.",
+          "ja": "世界各地の、高い専門性を持ち刺激を与えてくれる仲間と働けます。",
+          "zh-Hans": "与来自世界各地、技能出众且富有启发性的同事合作。",
+          "zh-Hant": "與來自世界各地、專業出色且能帶來啟發的同事合作。"
+        },
+        "The recruitment process begins with an interview with Talent Acquisition. Next, you will complete a personality and logic test, followed by a case, case interview and interview with the Hiring Manager. As the last step, we conduct reference and a background checks.": {
+          "cs": "Výběrové řízení začíná pohovorem s náborovým týmem. Následuje test osobnosti a logického myšlení, případová úloha, pohovor nad jejím řešením a pohovor s vedoucím, který pozici obsazuje. Nakonec ověřujeme reference a údaje o uchazeči.",
+          "de": "Das Verfahren beginnt mit einem Gespräch mit dem Recruiting-Team. Danach folgen ein Persönlichkeits- und Logiktest, eine Fallaufgabe, ein Gespräch über die Fallaufgabe und ein Gespräch mit der einstellenden Führungskraft. Zum Abschluss prüfen wir Referenzen und führen eine Hintergrundprüfung durch.",
+          "es": "El proceso de selección empieza con una entrevista con el equipo de contratación. A continuación, realizará una prueba de personalidad y lógica, resolverá un caso, participará en una entrevista sobre el caso y se entrevistará con la persona responsable de cubrir el puesto. Por último, comprobaremos las referencias y los antecedentes.",
+          "fr": "Le recrutement débute par un entretien avec l’équipe de recrutement. Viennent ensuite un test de personnalité et de logique, une étude de cas, un entretien portant sur ce cas et un entretien avec le responsable qui recrute. Enfin, nous vérifions les références et les antécédents.",
+          "ms": "Proses pengambilan bermula dengan temu duga bersama pasukan pengambilan pekerja. Seterusnya, anda akan menjalani ujian personaliti dan logik, menyelesaikan tugasan kajian kes, menghadiri temu duga mengenai kes itu dan ditemu duga oleh pengurus yang mengambil pekerja. Akhir sekali, kami menyemak rujukan dan latar belakang.",
+          "vi": "Quy trình tuyển dụng bắt đầu bằng buổi phỏng vấn với bộ phận tuyển dụng. Tiếp theo, bạn làm bài kiểm tra tính cách và tư duy logic, làm bài tập tình huống, phỏng vấn về tình huống đó, rồi phỏng vấn với quản lý phụ trách tuyển vị trí này. Bước cuối cùng là kiểm tra thông tin tham chiếu và lý lịch.",
+          "ja": "選考は採用チームとの面接から始まります。その後、性格・論理思考のテスト、ケース課題、ケース面接、採用部門の責任者との面接に進みます。最後に、推薦者への照会と経歴の確認を行います。",
+          "zh-Hans": "招聘流程从与招聘团队面谈开始。之后，您将参加性格与逻辑测试，完成案例题，参加案例面试，再与负责该岗位的经理面谈。最后，我们会核实推荐信息并开展背景调查。",
+          "zh-Hant": "招募流程從與招募團隊面談開始。之後，您會接受性格與邏輯測驗、完成案例題、參加案例面試，再與負責招募此職位的主管面談。最後，我們會查核推薦資料並辦理背景調查。"
+        },
+        "We can’t wait to meet you! 🎉": {
+          "cs": "Už se těšíme, až vás poznáme! 🎉",
+          "de": "Wir freuen uns darauf, Sie kennenzulernen! 🎉",
+          "es": "¡Tenemos muchas ganas de conocerle! 🎉",
+          "fr": "Nous avons hâte de vous rencontrer ! 🎉",
+          "ms": "Kami tidak sabar untuk bertemu dengan anda! 🎉",
+          "vi": "Chúng tôi rất mong được gặp bạn! 🎉",
+          "ja": "お会いできるのを楽しみにしています！🎉",
+          "zh-Hans": "期待与您见面！🎉",
+          "zh-Hant": "期待與您見面！🎉"
+        },
+        "Visit our website for more information about our product and Oneflow. Visit our career page for more information about our culture and future colleagues. 💜": {
+          "cs": "Více informací o našem produktu a společnosti Oneflow najdete na našem webu. Na kariérní stránce se dozvíte více o naší firemní kultuře a svých budoucích kolezích. 💜",
+          "de": "Weitere Informationen über unser Produkt und Oneflow finden Sie auf unserer Website. Auf unserer Karriereseite erfahren Sie mehr über unsere Unternehmenskultur und Ihre künftigen Kolleginnen und Kollegen. 💜",
+          "es": "Visite nuestro sitio web para conocer mejor nuestro producto y Oneflow. En la página de empleo encontrará más información sobre nuestra cultura y sus futuros compañeros. 💜",
+          "fr": "Consultez notre site pour en savoir plus sur notre produit et sur Oneflow. Notre page Carrières présente notre culture et vos futurs collègues. 💜",
+          "ms": "Layari laman web kami untuk mengetahui lebih lanjut tentang produk kami dan Oneflow. Lawati halaman kerjaya kami untuk mengenali budaya kerja dan bakal rakan sekerja anda. 💜",
+          "vi": "Hãy ghé trang web của chúng tôi để tìm hiểu về sản phẩm và Oneflow. Trang tuyển dụng giới thiệu văn hóa công ty và những đồng nghiệp tương lai của bạn. 💜",
+          "ja": "当社の製品やOneflowについては公式サイトをご覧ください。採用ページでは会社の文化や一緒に働く仲間を紹介しています。💜",
+          "zh-Hans": "请访问我们的网站，进一步了解我们的产品和 Oneflow。您还可以在招聘页面了解公司文化和未来的同事。💜",
+          "zh-Hant": "請造訪我們的網站，進一步瞭解我們的產品與 Oneflow。您也可在招募頁面瞭解公司文化與未來的同事。💜"
+        },
+        "Candidates must have the right to work in the location they are applying for.": {
+          "cs": "Uchazeči musí mít právo pracovat v místě, o které se ucházejí.",
+          "de": "Bewerber müssen berechtigt sein, am Standort der ausgeschriebenen Stelle zu arbeiten.",
+          "es": "Los candidatos deben tener derecho a trabajar en el lugar para el que presentan su candidatura.",
+          "fr": "Les candidats doivent avoir le droit de travailler dans le lieu pour lequel ils postulent.",
+          "ms": "Calon mesti mempunyai hak untuk bekerja di lokasi jawatan yang dipohon.",
+          "vi": "Ứng viên phải có quyền làm việc tại nơi mình ứng tuyển.",
+          "ja": "応募先の勤務地で働く権利が必要です。",
+          "zh-Hans": "申请人必须具备在所申请岗位所在地工作的权利。",
+          "zh-Hant": "應徵者必須具有在所應徵職位所在地工作的權利。"
+        },
+        "One more thing before you hit “Apply”": {
+          "cs": "Ještě jedna věc, než kliknete na tlačítko pro podání žádosti",
+          "de": "Noch ein Hinweis, bevor Sie auf „Bewerben“ klicken",
+          "es": "Una cosa más antes de pulsar «Solicitar el puesto»",
+          "fr": "Un dernier point avant de cliquer sur « Postuler »",
+          "ms": "Satu lagi perkara sebelum anda mengklik “Mohon”",
+          "vi": "Một điều nữa trước khi bạn nhấn “Ứng tuyển”",
+          "ja": "「応募する」を押す前に、もう一つお伝えします",
+          "zh-Hans": "点击“申请职位”前，还有一件事",
+          "zh-Hant": "點選「應徵」前，還有一件事"
+        },
+        "We really want to get to know you and not the AI version of you. No need to overthink it or try to sound a certain way. We care more about your thoughts and who you are. Speak from the heart and we’re listening! 💫": {
+          "cs": "Opravdu chceme poznat vás, takové, jací jste, a ne verzi vytvořenou umělou inteligencí. Nemusíte vše dlouze promýšlet ani se snažit působit určitým způsobem. Zajímá nás hlavně váš pohled a vaše osobnost. Mluvte od srdce, nasloucháme! 💫",
+          "de": "Wir möchten Sie als Menschen kennenlernen und keine KI-Version von Ihnen. Sie müssen nicht alles bis ins Detail durchdenken oder versuchen, auf eine bestimmte Art zu klingen. Uns interessieren Ihre Gedanken und wer Sie sind. Sprechen Sie von Herzen, wir hören Ihnen zu! 💫",
+          "es": "Queremos conocerle tal como es, y no su versión generada por IA. No hace falta darle demasiadas vueltas ni intentar expresarse de una manera determinada. Nos importan sus ideas y quién es usted. Hable con sinceridad, le escuchamos. 💫",
+          "fr": "Nous voulons vraiment vous connaître, vous, au-delà d’une version produite par l’IA. Inutile de trop réfléchir ou de chercher un ton particulier. Ce qui compte pour nous, ce sont vos idées et votre personnalité. Parlez avec sincérité, nous vous écoutons ! 💫",
+          "ms": "Kami benar-benar mahu mengenali diri anda yang sebenar, bukan versi yang dihasilkan oleh AI. Anda tidak perlu berfikir terlalu lama atau cuba menulis dengan gaya tertentu. Kami lebih berminat dengan pandangan dan diri anda. Luahkan dengan ikhlas, kami sedia mendengar! 💫",
+          "vi": "Chúng tôi muốn hiểu con người thật của bạn, thay vì phiên bản do AI tạo ra. Bạn không cần đắn đo quá nhiều hay cố diễn đạt theo một kiểu nhất định. Điều chúng tôi quan tâm là suy nghĩ và con người bạn. Hãy chia sẻ chân thành, chúng tôi luôn lắng nghe! 💫",
+          "ja": "AIが作った人物像ではなく、あなた自身のことを知りたいと思っています。考えすぎたり、決まった言い方に合わせたりする必要はありません。知りたいのはあなたの考えと人柄です。ぜひ率直な気持ちを聞かせてください！💫",
+          "zh-Hans": "我们真心想了解真实的您，而非 AI 生成的版本。无须反复斟酌，也不必刻意迎合某种表达方式。我们更在意您的想法和为人。请说出心里话，我们愿意倾听！💫",
+          "zh-Hant": "我們真心想瞭解真實的您，而非 AI 生成的版本。無須反覆斟酌，也不必刻意迎合某種表達方式。我們更在意您的想法與為人。請真誠分享，我們願意傾聽！💫"
+        },
+        "Model clean, testable data models in dbt for analytics and business stakeholders": {
+          "cs": "Vytvářet v dbt přehledné, testovatelné datové modely pro analytiky a uživatele z obchodních týmů.",
+          "de": "In dbt übersichtliche, testbare Datenmodelle für die Datenanalyse und die Fachbereiche erstellen.",
+          "es": "Crear en dbt modelos de datos claros y verificables para los equipos de análisis y las áreas de negocio.",
+          "fr": "Concevoir dans dbt des modèles de données clairs et testables pour les équipes d’analyse et les équipes métier.",
+          "ms": "Membina model data yang kemas dan boleh diuji dalam dbt untuk pasukan analitik dan pihak perniagaan yang berkepentingan.",
+          "vi": "Xây dựng các mô hình dữ liệu rõ ràng, có thể kiểm thử bằng dbt cho các nhóm phân tích và các bên nghiệp vụ liên quan.",
+          "ja": "分析担当者や事業部門の関係者向けに、dbt で整理されたテスト可能なデータモデルを構築する。",
+          "zh-Hans": "使用 dbt 为分析团队和业务相关方构建清晰、可测试的数据模型。",
+          "zh-Hant": "使用 dbt 為分析團隊及業務相關人員建立清晰、可測試的資料模型。"
+        },
+        "Daily breakfast, weekly fika, and a modern, fully equipped office stocked with snacks and beverages.": {
+          "cs": "Každý den snídaně, jednou týdně společná švédská přestávka na kávu (fika) a moderní, plně vybavená kancelář s občerstvením a nápoji.",
+          "de": "Tägliches Frühstück, eine wöchentliche gemeinsame schwedische Kaffeepause (Fika) und ein modernes, voll ausgestattetes Büro mit Snacks und Getränken.",
+          "es": "Desayuno diario, una pausa semanal para tomar café al estilo sueco (fika) y una oficina moderna totalmente equipada, con aperitivos y bebidas.",
+          "fr": "Petit-déjeuner quotidien, pause-café suédoise (fika) chaque semaine et bureau moderne entièrement équipé, avec en-cas et boissons.",
+          "ms": "Sarapan setiap hari, waktu minum kopi bersama mengikut tradisi Sweden (fika) setiap minggu, serta pejabat moden yang serba lengkap dengan snek dan minuman.",
+          "vi": "Có bữa sáng hằng ngày, giờ nghỉ uống cà phê theo phong cách Thụy Điển (fika) hằng tuần và văn phòng hiện đại, đầy đủ tiện nghi, có sẵn đồ ăn nhẹ và thức uống.",
+          "ja": "毎日の朝食、週に一度のスウェーデン式コーヒー休憩（フィーカ）、軽食や飲み物を常備した設備の整ったモダンなオフィス。",
+          "zh-Hans": "每天提供早餐，每周有一次瑞典式咖啡小憩（fika）。现代化办公室设施齐全，备有零食和饮品。",
+          "zh-Hant": "每天供應早餐，每週有一次瑞典式咖啡小敘（fika）。現代化辦公室設備齊全，備有點心和飲料。"
+        }
+      }
+    }
+  }
+}

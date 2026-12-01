@@ -11,7 +11,14 @@ export default function ListingLanguage({ translation, original, onToggle }: {
   let label = t("Translation unavailable · original text");
   if (changed) {
     if (original) label = t("Original text");
-    else if (!translation.complete) label = t("Partially translated");
+    else if (!translation.complete) {
+      label = t("Partially translated");
+      if (translation.missing?.length) {
+        const names = { title: t("Job title"), description: t("Job description"), salary_text: t("Salary"), visa_type: t("Visa") };
+        const fields = new Intl.ListFormat(language).format(translation.missing.map(key => names[key]));
+        label += " · " + t("Contains original wording ({fields})", { fields });
+      }
+    }
     else label = translation.reviewed ? t("Reviewed wording") : t("Machine translation");
   }
   return <div className="listing-language">

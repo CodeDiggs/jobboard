@@ -8,12 +8,13 @@ from typing import NamedTuple
 
 from babel import Locale
 
-from utils.published_fields import published_description, published_pay
+from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
 
 FACT = re.compile(
     r"https?://[^\s<>]+|[\w.%+\-]+@[\w.\-]+\.\w+"
     r"|(?<![A-Za-z0-9])(?:(?i:zamk|modk)|[A-Z]+[-/]?\d+[A-Z0-9/-]*|ADR|CE|HVAC|CNC|ABAP|CTAP|ICTAP|RPL|ICMR|ITSM|GRC|SVPO|HRF|MES"
+    r"|SQL|dbt|ETL|ELT|AWS|CI/CD|DevOps|Kubernetes|Dagster"
     r"|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|TWD|SEK|HKD|CAD|AUD|NZD|CHF|PLN|NOK|DKK|Kč)(?![A-Za-z0-9])"
     r"|\d+(?:(?:[,.\-–/:]|[ \u00a0\u202f](?=\d{3}(?!\d)))\d+)*(?:\s?[%‰])?|[$€£¥₹₩₫]"
 )
@@ -34,6 +35,7 @@ class ListingField(NamedTuple):
     language: str
     source: str = ''
     employer: str = ''
+    context: str = ''
 
 
 def title_parts(field, target):
@@ -51,8 +53,10 @@ def listing_field(row, kind):
     source = row.get('source') or ''
     hint = PUBLISHER_TITLE_LANGUAGES.get(source, '') if kind == 'title' else ''
     correction = reviewed_titles().get(source, {}).get(row[kind]) if kind == 'title' else None
-    # Only employer-specific wording needs the company in its translation/cache key.
-    employer = (row.get('company') or '') if correction and 'employer' in correction else ''
+    company = row.get('company') or ''
+    employer_specific = ((correction and 'employer' in correction) or
+                         (kind == 'description' and company in EMPLOYER_PASSAGES.get(source, {})))
+    employer = company if employer_specific else ''
     return ListingField(kind, row[kind], hint, source, employer)
 
 
@@ -130,13 +134,18 @@ def fixed_translation(field, target):
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
-        return published_description(field.text, target, field.source)
+        return published_description(field.text, target, field.source, field.employer)
     return None
 
 
 def facts_preserved(source, value):
     return (Counter(FACT.findall(source)) == Counter(FACT.findall(value))
             and re.findall(r'\d+', source) == re.findall(r'\d+', value))
+
+
+def same_wording(source, value):
+    # Punctuation and spacing changes alone do not translate an occupation or sentence.
+    return re.sub(r'[\W_]+', '', source.casefold()) == re.sub(r'[\W_]+', '', value.casefold())
 
 
 # Neural decoders occasionally repeat the same word dozens of times (including in

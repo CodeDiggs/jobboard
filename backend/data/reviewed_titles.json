@@ -77,6 +77,22 @@
         "zh-Hant": "加入瑞典最出色、服務最貼心的人力派遣公司，擔任教師！"
       },
       "employer": "PersonalExpressen AB"
+    },
+    "Kurator på Freya vårdcentral i Frövi, vikariat 1 år": {
+      "language": "sv",
+      "employer": "Konradsson & Bäck Primärvård AB",
+      "translations": {
+        "en": "Healthcare social worker at Freya Health Centre in Frövi, 1-year cover",
+        "cs": "Sociální pracovník ve zdravotnictví ve středisku Freya ve Frövi, zástup na 1 rok",
+        "de": "Sozialarbeit im Gesundheitszentrum Freya in Frövi, Vertretung für 1 Jahr",
+        "es": "Trabajo social sanitario en el centro de salud Freya de Frövi, sustitución de 1 año",
+        "fr": "Travailleur social au centre de santé Freya à Frövi, remplacement de 1 an",
+        "ms": "Pekerja sosial perubatan di Pusat Kesihatan Freya di Frövi, jawatan pengganti selama 1 tahun",
+        "vi": "Nhân viên công tác xã hội y tế tại Trung tâm Y tế Freya ở Frövi, làm thay trong 1 năm",
+        "ja": "Frövi の Freya 診療所の医療ソーシャルワーカー（1年間の代替勤務）",
+        "zh-Hans": "Frövi 的 Freya 基层医疗中心医务社工（替岗 1 年）",
+        "zh-Hant": "Frövi 的 Freya 基層醫療中心醫務社工（代職 1 年）"
+      }
     }
   },
   "edmonton": {

@@ -18,7 +18,27 @@ export function useListingTranslation(listing: Listing | null, language: string)
       const missing: ListingText[] = [];
       for (const key of base.missing ?? []) {
         if (!active) return;
-        // A partial field already contains a reviewed employer condition alongside original prose.
+        if (key === "description" && base.original_description_ranges?.length) {
+          const displayed = Array.from(fields.description ?? source.description ?? "");
+          let end = 0, value = "", complete = true;
+          for (const [start, stop] of base.original_description_ranges) {
+            if (!active) return;
+            if (!Number.isInteger(start) || !Number.isInteger(stop) || start < end || stop <= start || stop > displayed.length) {
+              complete = false;
+              break;
+            }
+            const passage = displayed.slice(start, stop).join("");
+            const replacement = await deviceText(passage, language);
+            value += displayed.slice(end, start).join("") + (replacement ?? passage);
+            if (replacement === undefined) complete = false;
+            end = stop;
+          }
+          value += displayed.slice(end).join("");
+          if (value !== source.description) fields.description = value;
+          if (!complete) missing.push(key);
+          continue;
+        }
+        // Older responses can contain reviewed text without spelling out the original passages.
         if (base.fields[key] !== undefined) { missing.push(key); continue; }
         const text = source[key];
         if (!text) continue;

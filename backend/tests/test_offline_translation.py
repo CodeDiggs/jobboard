@@ -9,7 +9,7 @@ from unittest.mock import MagicMock, patch
 from flask import Flask
 
 from utils import listing_translation, offline_translation, translation_models
-from utils.published_fields import VISA_SENTENCES, reviewed_description_parts
+from utils.published_fields import EMPLOYER_PASSAGES, VISA_SENTENCES, employer_passage, reviewed_description_parts
 from utils.site_language import LANGUAGES, listing_count
 from utils.translation_text import ListingField, facts_preserved, fixed_translation, listing_field, occupation_terms, plausible_output, reviewed_titles, title_parts
 
@@ -204,6 +204,81 @@ class OfflineListingTests(unittest.TestCase):
             listing_translation.translate_listings([first], 'zh-Hans')
             self.assertEqual(native.call_count, 2)
 
+    def test_unresolved_ranges_preserve_whitespace_unicode_and_published_facts(self):
+        original = '  Opening.\r\n\r\n  Pay EUR 40.00. \r\n🍀 Other tasks.\nDone.'
+        row = {'title': 'Vacancy Notice: Driver', 'description': original}
+        terms = {'Opening.': '🙂 招聘简介。', 'Done.': '完毕。'}
+        def translate(fields, _target):
+            return {field: terms[field.text] for field in fields if field.text in terms}
+        with patch.object(listing_translation, 'local_translations', side_effect=translate):
+            listing_translation.translate_listings([row], 'zh-Hans')
+            result = row['translation']
+            self.assertEqual(result['fields']['title'], '招聘启事：司机')
+            self.assertEqual(result['missing'], ['description'])
+            display = result['fields']['description']
+            self.assertEqual(display, '  🙂 招聘简介。\r\n\r\n  Pay EUR 40.00. \r\n🍀 Other tasks.\n完毕。')
+            self.assertEqual([display[a:b] for a,b in result['original_description_ranges']],
+                             ['Pay EUR 40.00.', '🍀 Other tasks.'])
+            terms.update({'Pay EUR 40.00.': '薪资 EUR 40.00。', '🍀 Other tasks.': '🍀 其他任务。'})
+            listing_translation.translate_listings([row], 'zh-Hans')
+            self.assertTrue(row['translation']['complete'])
+            self.assertNotIn('original_description_ranges', row['translation'])
+            self.assertEqual(row['description'], original)
+
+    def test_reviewed_employer_passages_in_each_language_and_only_in_context(self):
+        for source, employers in EMPLOYER_PASSAGES.items():
+            for employer, catalog in employers.items():
+                for template, translations in catalog['passages'].items():
+                    self.assertEqual(set(translations), set(LANGUAGES) - {catalog['language']})
+                    text = template.format(email='info@example.org', amount='6,250 SEK')
+                    for lang in LANGUAGES:
+                        with self.subTest(employer=employer, template=template[:35], lang=lang):
+                            value = employer_passage(text, lang, source, employer)
+                            self.assertTrue(value and facts_preserved(text, value))
+                            self.assertIsNone(employer_passage(text, lang, source, 'Different employer'))
+                            self.assertIsNone(employer_passage(text, lang, 'different-feed', employer))
+                    if text != template:
+                        self.assertIsNone(employer_passage(template, 'zh-Hans', source, employer))
+        self.assertFalse(facts_preserved('Build models with dbt.', '构建数据模型。'))
+        self.assertTrue(facts_preserved('Build models with dbt.', '使用dbt构建数据模型。'))
+        self.assertEqual(fixed_translation(ListingField('description', 'Meriterande:', '', 'platsbanken'), 'en'),
+                         'Preferred qualifications:')
+        self.assertIsNone(fixed_translation(ListingField('description', 'Meriterande men inget krav.', '', 'platsbanken'), 'en'))
+        self.assertIsNone(fixed_translation(ListingField('description', 'Meriterande', '', 'another-feed'), 'en'))
+
+    def test_short_headings_use_nearby_language_only_when_plausible(self):
+        guesses = {'heading': [('da', 0.33), ('sv', 0.24), ('no', 0.12)],
+                   'Swedish surrounding prose': [('sv', 0.99)],
+                   'French surrounding prose': [('fr', 0.99)],
+                   'independent English sentence': [('en', 0.98), ('sv', 0.01)]}
+        def detect(text, **_):
+            return [dict(lang=lang, score=score) for lang, score in guesses[text]]
+        offline_translation.nearby_language.cache_clear()
+        self.addCleanup(offline_translation.nearby_language.cache_clear)
+        with patch('fast_langdetect.detect', side_effect=detect):
+            self.assertEqual(offline_translation.source_language('heading', '', 'Swedish surrounding prose'), 'sv')
+            self.assertIsNone(offline_translation.source_language('heading', '', 'French surrounding prose'))
+            self.assertEqual(offline_translation.source_language('independent English sentence', '', 'Swedish surrounding prose'), 'en')
+
+    def test_english_pivot_echo_is_rejected_and_accepted_fields_are_emitted_immediately(self):
+        events = []
+        def model(pair, _store):
+            answers = {'cs-en': {'Nová role': 'New position'}, 'en-zh': {
+                'New position': 'NEW POSITION!', 'Work indoors.': '在室内工作。', 'Weekly shifts.': '每周轮班。'}}
+            def convert(text):
+                events.append(('input', text))
+                return answers[pair][text]
+            engine = MagicMock()
+            engine.translate_long.side_effect = convert
+            return engine
+        fields = [ListingField('description', text, lang) for text, lang in (
+            ('Nová role', 'cs'), ('Work indoors.', 'en'), ('Weekly shifts.', 'en'))]
+        with patch.object(offline_translation, 'load_model', side_effect=model), \
+                patch.object(offline_translation, 'source_language', side_effect=lambda text, hint, context: hint):
+            offline_translation.translate(fields, 'zh-Hans', Path('.'), lambda i, v: events.append((i, v)))
+        self.assertEqual([event for event in events if isinstance(event[0], int)], [(1, '在室内工作。'), (2, '每周轮班。')])
+        self.assertLess(events.index((1, '在室内工作。')), events.index(('input', 'Weekly shifts.')))
+
     def test_pivot_normalizes_headlines_preserves_facts_and_keeps_partial_results(self):
         observed = []
         def model(pair, _store):
@@ -245,7 +320,7 @@ class OfflineListingTests(unittest.TestCase):
 
     def test_traditional_chinese_and_absent_models(self):
         with patch.object(offline_translation, 'load_model') as model, \
-                patch.object(offline_translation, 'source_language', side_effect=lambda text, hint: hint):
+                patch.object(offline_translation, 'source_language', side_effect=lambda text, hint, context='': hint):
             result = {}
             offline_translation.translate([ListingField('description', '国际运输', 'zh'),
                 ListingField('title', 'An unsupported example', 'und')], 'zh-Hant', Path('.'), result.__setitem__)

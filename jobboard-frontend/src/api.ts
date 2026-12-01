@@ -1,7 +1,15 @@
 import type { SupportFact } from "./data/browseFilters";
 
 export type ListingText = "title" | "description" | "salary_text" | "visa_type";
-export type Translation = { language: string; fields: Partial<Record<ListingText, string>>; missing?: ListingText[]; complete: boolean; reviewed?: boolean };
+export type Translation = {
+  language: string;
+  fields: Partial<Record<ListingText, string>>;
+  missing?: ListingText[];
+  complete: boolean;
+  reviewed?: boolean;
+  /** Half-open Unicode code-point offsets in the displayed description. */
+  original_description_ranges?: [number, number][];
+};
 
 export interface Job {
   translation?: Translation;

@@ -26,7 +26,7 @@ TERMS = {
     "Vacancy Notice: Fleet Coordinator": "招聘启事：车队协调员",
     "Praxe alespoň 3 roky.": "至少需要3年工作经验。",
 }
-SWEDISH_DESCRIPTION = "Intro. Unfortunately, we cannot assist with relocation or visa sponsorship.\n\nOther conditions."
+SWEDISH_DESCRIPTION = "🙂 Intro. Unfortunately, we cannot assist with relocation or visa sponsorship.\n\nOther conditions."
 
 
 def provider(batch, target):
@@ -63,7 +63,11 @@ def exercise(browser, origin, width):
         search.fill("马来西亚")
         page.locator('a.country-card[href*="country=MY"]').click()
         expect(page.get_by_role("button", name="工厂维修技术员")).to_be_visible()
-        expect(page.get_by_role("button", name="招聘启事：车队协调员")).to_be_visible()
+        page.get_by_role("button", name="招聘启事：车队协调员").click()
+        notice = page.get_by_role("dialog")
+        expect(notice.get_by_text("请查看发布方的原始招聘公告，了解职位描述。")).to_be_visible()
+        expect(notice.get_by_role("link", name="前往原网站申请")).to_have_attribute("href", "https://example.org/publisher/4")
+        notice.get_by_role("button", name="关闭").click()
         page.reload()
         expect(page.get_by_role("combobox", name="阅读语言")).to_have_value("zh-Hans")
         expect(page.get_by_role("button", name="工厂维修技术员")).to_be_visible()
@@ -110,6 +114,33 @@ def exercise_all_reading_languages(browser, origin):
         context.close()
 
 
+def exercise_detail_carry(browser, origin):
+    for updated in (False, True):
+        context = browser.new_context(locale="zh-CN")
+        try:
+            page = context.new_page()
+            page.add_init_script("Object.defineProperty(window, 'Translator', { value: undefined });")
+            def partial_detail(route):
+                response = route.fetch()
+                data = response.json()
+                data['translation']['fields'].pop('title', None)
+                data['translation'].update(complete=False, reviewed=False, missing=['title'])
+                if updated:
+                    data['title'] = 'Updated job title'
+                route.fulfill(response=response, json=data)
+            page.route("**/api/jobs/1?*", partial_detail)
+            page.goto(origin + "/?country=CZ")
+            page.get_by_role("button", name="汽车维修技师").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_text("至少需要3年工作经验。")).to_be_visible()
+            expect(dialog.get_by_role("heading", name="Updated job title" if updated else "汽车维修技师")).to_be_visible()
+            if updated:
+                expect(dialog.locator(".listing-language small")).to_contain_text("职位名称")
+        finally:
+            context.close()
+    print("Passed summary-to-detail title carry and changed publisher title", flush=True)
+
+
 def exercise_device_fallback(browser, origin):
     context = browser.new_context(locale="zh-CN")
     try:
@@ -125,7 +156,7 @@ def exercise_device_fallback(browser, origin):
             create: async () => ({ translate: async text => terms[text] ?? text, destroy() {} })
           }});
         """
-        device_terms = {**TERMS, SWEDISH_DESCRIPTION: "我们无法提供签证担保。"}
+        device_terms = {**TERMS, "🙂 Intro.": "🙂 岗位介绍。", SWEDISH_DESCRIPTION: "我们无法提供签证担保。"}
         page.add_init_script("(() => { const terms = " + json.dumps(device_terms) + ";" + models + " })();")
         page.goto(origin + "/?country=MY")
         expect(page.get_by_role("button", name="工厂维修技术员")).to_be_visible()
@@ -137,11 +168,23 @@ def exercise_device_fallback(browser, origin):
         page.goto(origin + "/?country=SE")
         page.locator("article.job-card").get_by_role("button", name="查看详情").click()
         dialog = page.get_by_role("dialog")
-        expect(dialog.get_by_text("部分内容已翻译")).to_be_visible()
+        expect(dialog.locator(".listing-language small")).to_contain_text("以下内容仍含原文：职位描述")
+        expect(dialog.locator(".description")).to_contain_text("🙂 岗位介绍。")
+        expect(dialog.locator(".description")).to_contain_text("Other conditions.")
         expect(dialog.locator(".description")).to_contain_text("我们无法提供搬迁协助或签证担保")
         dialog.get_by_role("button", name="查看原文").click()
         expect(dialog.locator(".description")).to_have_text(SWEDISH_DESCRIPTION)
         print("Passed partial sponsorship translation and original with an installed browser model", flush=True)
+        page.close()
+        page = context.new_page()
+        device_terms["Other conditions."] = "其他条件。"
+        page.add_init_script("(() => { const terms = " + json.dumps(device_terms) + ";" + models + " })();")
+        page.goto(origin + "/?country=SE")
+        page.locator("article.job-card").get_by_role("button", name="查看详情").click()
+        dialog = page.get_by_role("dialog")
+        expect(dialog.locator(".description")).to_have_text("🙂 岗位介绍。 很遗憾，我们无法提供搬迁协助或签证担保。\n\n其他条件。")
+        expect(dialog.locator(".listing-language small")).to_have_text("机器翻译")
+        print("Passed completion of independent original passages without replacing the checked visa condition", flush=True)
     finally:
         context.close()
     context = browser.new_context(locale="zh-TW")
@@ -172,7 +215,8 @@ def run():
                     description="Praxe alespoň 3 roky.", apply_url="https://example.org/apply"),
                 Job(id=2, title="Servisní technik", country="Czechia", region="Brno"),
                 Job(id=3, title="Juruteknik penyelenggaraan kilang", country="Malaysia", region="Kuala Lumpur"),
-                Job(id=4, title="Vacancy Notice: Fleet Coordinator", country="Malaysia", region="Kuala Lumpur"),
+                Job(id=4, title="Vacancy Notice: Fleet Coordinator", country="Malaysia", region="Kuala Lumpur",
+                    apply_url="https://example.org/publisher/4"),
                 Job(id=5, title="Vacancy Notice: Driver", country="Taiwan", region="Taipei",
                     origin=JobOrigin(source="taiwanjobs", external_id="5", salary_text="TWD 196 時薪", active=True)),
                 Job(id=6, title="Kock", country="Sweden", region="Stockholm", description=SWEDISH_DESCRIPTION,
@@ -191,6 +235,7 @@ def run():
                         exercise(browser, origin, width)
                         print(f"Passed reading-language journey at {width}px", flush=True)
                     exercise_all_reading_languages(browser, origin)
+                    exercise_detail_carry(browser, origin)
                     app.config["TRANSLATOR_KEY"] = ""
                     exercise_device_fallback(browser, origin)
                 finally:
