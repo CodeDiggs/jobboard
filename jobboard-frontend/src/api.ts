@@ -79,7 +79,8 @@ export function getJobs(params: { source?: JobSource; country?: string; region?:
   return apiRequest<Job[]>(query.size ? path + "?" + query : path, { signal, cache: "no-store" });
 }
 
-type JobPage = { jobs: Job[]; total: number; page: number; pages: number };
+type JobPage = { jobs: Job[]; total: number; page: number; pages: number;
+  website_collection?: { name: string; total: number; url: string } };
 export const getJobPage = (query: string, signal: AbortSignal) =>
   apiRequest<JobPage>("/api/jobs?" + query, { signal, cache: "no-store" });
 

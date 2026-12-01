@@ -82,6 +82,21 @@ class SolidPlace(db.Model):
     city = db.Column(db.String(150), primary_key=True, index=True)
 
 
+class GetOnBoardOffer(db.Model):
+    """Website-only inventory, separate from the board's public Job records."""
+    key = db.Column(db.String(255), primary_key=True)
+    published = db.Column(db.BigInteger, nullable=False)
+    expires = db.Column(db.BigInteger, nullable=False, index=True)
+    fields = db.Column(db.JSON, nullable=False)
+
+
+class GetOnBoardPlace(db.Model):
+    offer_key = db.Column(db.ForeignKey("get_on_board_offer.key"), primary_key=True)
+    market = db.Column(db.String(2), primary_key=True)
+    city = db.Column(db.Text, primary_key=True)
+    __table_args__ = (db.Index("ix_get_on_board_market_city", "market", "city"),)
+
+
 class JobOrigin(db.Model):
     """Extra fields for imported jobs. Existing local jobs retain their IDs and schema."""
     job_id = db.Column(db.ForeignKey("job.id"), primary_key=True)

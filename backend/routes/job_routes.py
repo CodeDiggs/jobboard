@@ -1,16 +1,16 @@
 import time
 from threading import Lock
 
-from flask import Blueprint, Response, abort, current_app, jsonify, request, stream_with_context
+from flask import Blueprint, Response, abort, current_app, jsonify, request, stream_with_context, url_for
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
-from models import Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
-from utils import forem, solid_jobs
+from models import GetOnBoardOffer, GetOnBoardPlace, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
+from utils import forem, getonboard, solid_jobs
 from utils.listing_translation import translate_listings
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
-from utils.listing_version import fresh_mission_sources, listing_version
+from utils.listing_version import fresh_sources, listing_version
 from utils.mission_editions import MISSION_SOURCES
 from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
 
@@ -39,7 +39,7 @@ def visible_jobs():
     ).where(
         db.or_(JobOrigin.job_id.is_(None), db.and_(JobOrigin.active.is_(True), db.or_(*allowed))),
         db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(MISSION_SOURCES),
-               JobOrigin.source.in_(fresh_mission_sources())),
+               JobOrigin.source.in_(fresh_sources(MISSION_SOURCES))),
         ~Job.deadline.has(JobDeadline.expires_at <= int(time.time())), db.not_(demo),
     )
 
@@ -98,6 +98,15 @@ def listing_response(source=None):
         result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in jobs],
                   "total": total, "page": page, "pages": pages}
         translate_listings(result["jobs"], request.args.get("lang"), summary=True)
+        market = country_code(country)
+        if source is None and market in getonboard.MARKETS:
+            eligible = getonboard.offers_for(market, region)
+            number = db.session.scalar(eligible.with_only_columns(db.func.count(GetOnBoardOffer.key)))
+            if number:
+                result["website_collection"] = {
+                    "name": "Get on Board", "total": number,
+                    "url": url_for("getonboard_website.vacancies", market=market, region=region or None),
+                }
         if country == "Belgium" and source is None:
             domestic = forem.country_count(region)
             result.update(total_with_collections=total + domestic, collections=[
@@ -148,6 +157,9 @@ def country_counts():
     polish = solid_jobs.country_count()
     if polish:
         counts["Poland"] = counts.get("Poland", 0) + polish
+    for market, count in getonboard.country_counts().items():
+        name = COUNTRIES[market].name
+        counts[name] = counts.get(name, 0) + count
     return counts
 
 
@@ -204,6 +216,11 @@ def get_regions():
     if country == "Poland":
         active = solid_jobs.visible_offers().with_only_columns(SolidOffer.key)
         cities = db.select(SolidPlace.city).where(SolidPlace.offer_key.in_(active)).distinct()
+        regions.update(db.session.scalars(cities))
+    market = country_code(country)
+    if market in getonboard.MARKETS:
+        cities = getonboard.visible_places().with_only_columns(GetOnBoardPlace.city).where(
+            GetOnBoardPlace.market == market).distinct()
         regions.update(db.session.scalars(cities))
     if country != "Japan":
         places = visible_places()

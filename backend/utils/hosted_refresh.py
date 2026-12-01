@@ -7,12 +7,14 @@ import click
 
 from extensions import db
 from models import SourcePublication, SourceRefresh
+from utils import getonboard
+from utils.feed_common import PublisherRateLimit
 from utils.import_jobs import refresh_source
 from utils.mission_editions import EDITION_SOURCES
 from utils.source_policy import CATALOG
 
 MINUTE_NS = 60 * 1_000_000_000
-FREQUENT = {"jerseyjobs", "jinji", "helsinkicity", "irishhea", "eucareers", "carieremd"}
+FREQUENT = {"jerseyjobs", "jinji", "helsinkicity", "irishhea", "eucareers", "carieremd", getonboard.SOURCE}
 
 
 def refresh_due(app, *, group=None, retry_after=None):
@@ -30,8 +32,13 @@ def refresh_due(app, *, group=None, retry_after=None):
                 SourcePublication, SourcePublication.source == SourceRefresh.source)
             published = {source: started for source, started, digest in db.session.execute(editions)
                          if CATALOG.get(source, {}).get("publication_version") in (None, digest)}
-        sources = [s for s, entry in CATALOG.items() if entry["access"] == "open"
-                   and not entry.get("publisher_check_paused")]
+        sources = [s for s, entry in CATALOG.items()
+                   if entry["access"] == "open" and not entry.get("publisher_check_paused")]
+        website = CATALOG.get(getonboard.SOURCE, {})
+        if (group == "frequent" and not app.config.get("PUBLIC_PREVIEW")
+                and website.get("access") == "website" and not website.get("publisher_check_paused")):
+            sources.append(getonboard.SOURCE)
+        cooldown = database_file.with_suffix(".getonboard-retry-at")
         for source in sorted(sources, key=lambda s: (s not in {"jinji", "usajobs"}, s)):
             if group and (group == "frequent") != (source in FREQUENT):
                 continue
@@ -43,11 +50,22 @@ def refresh_due(app, *, group=None, retry_after=None):
                 continue
             try:
                 with app.app_context():
-                    refresh_source(source)
+                    if source == getonboard.SOURCE:
+                        if cooldown.is_file() and int(cooldown.read_text()) > time.time():
+                            continue
+                        getonboard.refresh()
+                    else:
+                        refresh_source(source)
                 if retry_after is not None and source in EDITION_SOURCES:
                     # The hour's edition may still be collecting at the publisher.
                     retry_after[source] = time.monotonic() + 15 * 60
                 continue
+            except PublisherRateLimit as error:
+                if source == getonboard.SOURCE:
+                    pending = cooldown.with_suffix(".getonboard-retry-at.tmp")
+                    pending.write_text(str(error.retry_at))
+                    pending.replace(cooldown)
+                app.logger.warning("Publisher delayed %s until %s", source, error.retry_at)
             except click.ClickException as error:
                 app.logger.warning("Could not refresh %s: %s", source, error.format_message())
             except Exception:

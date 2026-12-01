@@ -25,6 +25,7 @@ def create_app(config=None):
     from routes.health_routes import health_bp
     from routes.forem_routes import forem
     from routes.solid_website import solid_website
+    from routes.getonboard_website import getonboard_website
     from routes.job_routes import job_bp
     from routes.marketplace import market
     from utils.import_jobs import refresh_jobs
@@ -41,6 +42,7 @@ def create_app(config=None):
     app.register_blueprint(health_bp)
     app.register_blueprint(forem, url_prefix="/api/collections/leforem")
     app.register_blueprint(solid_website)
+    app.register_blueprint(getonboard_website)
     app.cli.add_command(refresh_jobs)
     app.cli.add_command(source_coverage)
     app.cli.add_command(setup_billing_portal)
