@@ -12,6 +12,7 @@ export default function PolishListings({ data, failed, retry, selectPage }: Prop
     : <>
       <p className="collection-credit">{data.total.toLocaleString()} {data.total === 1 ? "listing" : "listings"} ·{" "}
         <a href="https://solid.jobs/" target="_blank" rel="noopener noreferrer">SOLID.Jobs</a></p>
+      {data.verificationStatus && <p className="collection-credit">{data.verificationStatus}</p>}
       <div className="job-grid">{data.offers.map(offer => <article className="job-card" key={offer.href}>
         <p className="company">{offer.company}</p>
         <h3><a className="job-title publisher-title" href={offer.href} target="_blank" rel="noopener noreferrer">{offer.title}</a></h3>

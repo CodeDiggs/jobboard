@@ -144,7 +144,7 @@ export default function App() {
           {hasCollection && regular.length > 0 && <h2 className="section-heading">Other listings in {region?.name ?? label}</h2>}
           {listings.failed ? <Retry message="Job listings could not be loaded." onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">Loading listings…</p> :
-            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && (!hasCollection || collection.data?.total === 0) &&
+            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && (!hasCollection || collection.data?.total === 0) && !polish.data?.verificationStatus &&
             <div className="notice"><h2>No current listings</h2><p>{region ? "Try browsing the whole country." :
               country.has_domestic_source ? "Our connected sources have no current listings here." :
               "We haven’t connected a domestic job board for " + label + " yet."}</p>
@@ -161,7 +161,7 @@ export default function App() {
     </main>
     {auth && <AuthDialog mode={auth} onClose={() => setAuth(null)} />}
     <footer className="workspace-footer"><span>© {new Date().getFullYear()} CodeDiggs</span>
-      <nav aria-label="CodeDiggs links"><a href="https://codediggs.com/">Made by CodeDiggs</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:codediggs@gmail.com">Support</a></nav>
+      <nav aria-label="CodeDiggs links"><a href="https://codediggs.com/">Made by CodeDiggs</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:support@ijoboard.com">Support</a></nav>
     </footer>
   </div></ListingUpdates.Provider>;
 }
