@@ -3,9 +3,24 @@ from datetime import datetime
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
+from utils.countries import COUNTRIES
 from utils.feed_common import date_iso, end_of_day, fetch_response, location_country, pay_range
 
 URL = "https://data.usajobs.gov/api/historicjoa"
+
+
+# OPM models these duty stations as U.S. states. The directory has a
+# separate ISO entry for each inhabited U.S. territory.
+TERRITORY_STATES = {
+    "American Samoa": "AS", "Guam": "GU", "Northern Mariana Islands": "MP",
+    "Puerto Rico": "PR", "Virgin Islands": "VI", "U.S. Virgin Islands": "VI",
+}
+
+
+def territorial_duty_station(country, state):
+    if country == "USA" and state in TERRITORY_STATES:
+        return COUNTRIES[TERRITORY_STATES[state]].name, ""
+    return country, state
 
 
 def normalize(record, today):
@@ -26,8 +41,7 @@ def normalize(record, today):
         country = location_country(place.get("positionLocationCountry"))
         state = (place.get("positionLocationState") or "").strip()
         if country:
-            region = "" if state == country else state
-            places.append((country, region))
+            places.append(territorial_duty_station(country, "" if state == country else state))
     places = list(dict.fromkeys(places)) or [("Location unspecified", "")]
     ad_id = str(record["usajobsControlNumber"])
     if not ad_id.isascii() or not ad_id.isdecimal() or not record.get("positionTitle"):
