@@ -8,8 +8,8 @@ import ApplicantAccount from "./components/ApplicantAccount";
 import EmployerDesk from "./components/EmployerDesk";
 import BelgianListings from "./components/BelgianListings";
 import PolishListings from "./components/PolishListings";
-import UnvacanciesListings from "./components/UnvacanciesListings";
-import { unvacanciesBoard } from "./data/publisherWidget";
+import PublisherListings from "./components/PublisherListings";
+import { publisherCollection } from "./data/publisherWidget";
 import AjiraPlexListings from "./components/AjiraPlexListings";
 import { getPolishPage } from "./data/polishListings";
 import BannerSlot from "./components/BannerSlot";
@@ -98,7 +98,7 @@ export default function App() {
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
   const hasCollection = !hasBenefits && (country?.code === "BE" || country?.code === "PL");
   const showAjiraPlex = country?.code === "KE" && !region && !hasBenefits;
-  const partnerBoard = !region && !hasBenefits && route.page === 1 ? unvacanciesBoard(country) : undefined;
+  const partnerBoard = !region && !hasBenefits && route.page === 1 ? publisherCollection(country) : undefined;
   const priority = hasCollection ? jobs.filter(job => ["featured", "spotlight"].includes(job.placement_plan ?? "")) : [];
   const regular = priority.length ? jobs.filter(job => !priority.includes(job)) : jobs;
   const collection = country?.code === "BE" ? belgian : polish;
@@ -168,7 +168,7 @@ export default function App() {
           {priority.length > 0 && <><h2 className="section-heading">{t("Featured jobs")}</h2><JobList jobs={priority} /></>}
           {hasCollection && country.code === "BE" && <BelgianListings {...belgian} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
           {hasCollection && country.code === "PL" && <PolishListings {...polish} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
-          {partnerBoard && !displayedTotal && <UnvacanciesListings board={partnerBoard} />}
+          {partnerBoard && !displayedTotal && <PublisherListings board={partnerBoard} />}
           {hasCollection && regular.length > 0 && <h2 className="section-heading">{t("Other listings in {place}", { place: region?.name ?? label ?? "" })}</h2>}
           {listings.failed ? <Retry message={t("Job listings could not be loaded.")} onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">{t("Loading listings…")}</p> :
@@ -183,7 +183,7 @@ export default function App() {
             <span>{t("Page {page} of {pages}", { page: currentPage, pages })}</span>
             <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage + 1, route.collectionPage)} disabled={currentPage === pages}>{t("Next")}</button>
           </nav>}
-          {partnerBoard && displayedTotal > 0 && <UnvacanciesListings board={partnerBoard} />}
+          {partnerBoard && displayedTotal > 0 && <PublisherListings board={partnerBoard} />}
           {showAjiraPlex && <AjiraPlexListings />}
         </>}
       </div>
