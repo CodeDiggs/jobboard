@@ -15,10 +15,11 @@ HOST = "https://www.eeas.europa.eu"
 _request_lock = Lock()
 _next_request = 0.0
 _rate_limit = None
-# The city must also appear on the posting itself. Some delegations represent other countries.
+# Some delegations represent several countries. Match the duty station on the posting itself.
 OFFICES = {
     "BB": ("barbados", "Bridgetown", "America/Barbados"),
     "CH": ("switzerland", "Bern", "Europe/Zurich"),
+    "GY": ("guyana", "Georgetown", "America/Guyana"),
     "IS": ("iceland", "Reykjavík", "Atlantic/Reykjavik"),
     "JO": ("jordan", "Amman", "Asia/Amman"),
     "LK": ("sri-lanka", "Colombo", "Asia/Colombo"),
@@ -100,7 +101,12 @@ def detail(soup, code, url, now):
         return None
     location = plain(article.select_one(".field--name-field-location-text .field__item"))
     if city.casefold() not in location.casefold() and not re.search(r"\bLOCATION\s*:\s*" + re.escape(city) + r"\b", notice, re.I):
-        return None
+        # This office also represents Suriname and CARICOM. Its funded notices
+        # can give only GUYANA in the location field and confirm the host delegation in the body.
+        if not (code == "GY" and funded and location.casefold() == "guyana"
+                and re.search(r"\bof the EU Delegation in Guyana\b", notice, re.I)):
+            return None
+        city = ""
     until = closing_time(article, code)
     if not until or until <= now:
         return None
