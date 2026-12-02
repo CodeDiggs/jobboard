@@ -111,3 +111,53 @@ class OccupationWordingTests(unittest.TestCase):
             self.assertEqual(list(offline_translation.leg('sv-en', {0: source}, Path('.'))), [])
             model.translate_long.return_value = 'The workshop needs an experienced electrical fitter.'
             self.assertEqual(list(offline_translation.leg('sv-en', {0: source}, Path('.'))), [(0, model.translate_long.return_value)])
+
+
+class OccupationQualifierTests(unittest.TestCase):
+    def test_reviewed_interest_agrees_across_titles_and_languages(self):
+        titles = ('Elmontör med mekaniskt intresse', 'Elmontör med intresse för mekanik')
+        for lang in LANGUAGES:
+            field = listing_field({'title': titles[0]}, 'title')
+            value = fixed_translation(field, lang)
+            self.assertEqual(value, fixed_translation(field._replace(text=titles[1]), lang))
+            self.assertTrue(value and facts_preserved(titles[0], value))
+        self.assertEqual(fixed_translation(field, 'vi'), 'Thợ lắp thiết bị điện · Có hứng thú với cơ khí')
+        for original in ('Elmontör med eller utan erfarenhet', 'Ingen elmontör sökes till Nordverk',
+                         'Elmontör till enheten endast på helger', 'Kock eller elmontör till teamet'):
+            row = {'title': original}
+            with Flask(__name__).app_context(), patch.object(listing_translation, 'translations_for', return_value={}), \
+                    patch.object(listing_translation, 'local_translations', return_value={}):
+                listing_translation.translate_listings([row], 'vi')
+                self.assertEqual(row['translation']['fields'], {})
+
+    def test_qualifier_can_finish_independently_without_rewriting_the_occupation(self):
+        title, tail = 'Elmontör sökes till Nordverk (heltid)', 'till Nordverk'
+        expected = 'Tuyển dụng: Thợ lắp thiết bị điện · {} · Toàn thời gian'
+        row = {'title': title}
+        with Flask(__name__).app_context(), patch.object(listing_translation, 'translations_for', return_value={}) as cloud, \
+                patch.object(listing_translation, 'local_translations', return_value={}) as local:
+            for wrong in ({tail: 'cho Nordbank'}, {tail: 'bắt buộc đến Nordverk'}, {tail: tail},
+                          {'Elmontör sökes till Nordverk': 'Máy đo điện cho Nordverk'}):
+                cloud.return_value = wrong
+                listing_translation.translate_listings([row], 'vi')
+                state = row['translation']
+                display = state['fields']['title']
+                self.assertEqual(display, expected.format(tail))
+                start, end = state['original_title_range']
+                self.assertEqual(display[start:end], tail)
+                self.assertEqual(state['original_title_qualifier_language'], 'sv')
+                self.assertEqual(state['missing'], ['title'])
+            field = next(f for f in local.call_args.args[0] if f.kind == 'title_qualifier')
+            self.assertEqual((field.text, field.language), (tail, 'sv'))
+            cloud.return_value = {}
+            local.return_value = {field: 'cho Nordverk'}
+            listing_translation.translate_listings([row], 'vi', summary=True)
+            self.assertEqual(row['translation']['fields']['title'], expected.format('cho Nordverk'))
+            self.assertTrue(row['translation']['complete'])
+            self.assertFalse(row['translation']['reviewed'])
+            self.assertNotIn('original_title_range', row['translation'])
+            cloud.return_value = {tail: '为Nordverk'}
+            local.return_value = {}
+            listing_translation.translate_listings([row], 'zh-Hans')
+            self.assertIn('为Nordverk', row['translation']['fields']['title'])
+            self.assertEqual(row['title'], title)

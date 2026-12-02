@@ -459,5 +459,9 @@
   "{licence} and a car": "{licence} a automobil",
   "{licence} and your own car": "{licence} a vlastní automobil",
   "{licence} and access to a car": "{licence} a možnost používat automobil",
-  "Hiring: {role}": "Obsazujeme pozici: {role}"
+  "Hiring: {role}": "Obsazujeme pozici: {role}",
+  "Interest in mechanics": "Zájem o mechaniku",
+  "Interest in technology": "Zájem o techniku",
+  "Interest in electronics": "Zájem o elektroniku",
+  "Interest in electrical engineering": "Zájem o elektrotechniku"
 }

@@ -23,7 +23,8 @@ from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_de
 from utils.qualification_terms import STRENGTH, qualification, qualification_sentences
 from utils.site_language import LANGUAGES, match_language
 from utils.specialist_terms import specialist_sentences
-from utils.translation_text import fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field, plausible_output, same_wording
+from utils.translation_text import (fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field,
+                                    plausible_output, qualifier_name_preserved, same_wording, swedish_title_qualifier)
 
 TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
 FIELDS = ("title", "description", "salary_text", "visa_type")
@@ -95,11 +96,12 @@ def assemble_description(units, translated):
     return "".join(output), remaining, subject_languages
 
 
-def safe_subject_output(field, value, target):
-    if field.kind != "qualification_subject":
+def safe_fragment_output(field, value, target):
+    if field.kind not in ("qualification_subject", "title_qualifier"):
         return True
     return (bool(value.strip()) and not STRENGTH[target].search(value) and plausible_output(field.text, value, target)
-            and (field.language == target or not same_wording(field.text, value)))
+            and (field.language == target or not same_wording(field.text, value))
+            and (field.kind != "title_qualifier" or qualifier_name_preserved(field.text, value)))
 
 
 def protected_html(text):
@@ -351,13 +353,36 @@ def translate_listings(listings, target, *, summary=False):
         work[field] = None
     translated = {field: value for field in work if (value := fixed_translation(field, target)) is not None}
     reviewed = set(translated)
+    qualifiers = {}
+    for field in work:
+        if field.kind == "title" and field not in reviewed and (prefix := swedish_title_qualifier(field, target)):
+            tail = field._replace(kind="title_qualifier", text=prefix.detail, language="sv")
+            qualifiers[field] = (prefix, tail)
+    # The same batch can still supply a faithful translation of the complete title.
+    work.update(dict.fromkeys(tail for _, tail in qualifiers.values()))
     pending = [field for field in work if field not in translated]
     cloud = translations_for(dict.fromkeys(field.text for field in pending), target)
     translated.update({field: value for field in pending if (value := cloud.get(field.text)) is not None
-                       and safe_subject_output(field, value, target)})
+                       and safe_fragment_output(field, value, target)})
     local = local_translations([field for field in pending if field not in translated], target)
-    translated.update({field: value for field, value in local.items() if safe_subject_output(field, value, target)})
+    translated.update({field: value for field, value in local.items() if safe_fragment_output(field, value, target)})
     partial, original_ranges, title_ranges = {}, {}, {}
+    title_qualifier_languages = {}
+    for field, (prefix, tail) in qualifiers.items():
+        if tail in translated:
+            value = prefix.display(translated[tail])
+            if facts_preserved(field.text, value):
+                translated[field] = value
+                continue
+        whole = translated.get(field)
+        if (whole and not any(same_wording(text, whole) for text in (field.text, prefix.role, prefix.heading))
+                and plausible_output(field.text, whole, target) and qualifier_name_preserved(prefix.detail, whole)):
+            continue
+        translated.pop(field, None)
+        partial[field] = prefix.display(prefix.detail)
+        start = len(prefix.heading) + len(" · ")
+        title_ranges[field] = (start, start + len(prefix.detail))
+        title_qualifier_languages[field] = tail.language
     for field, (plan, role) in titles.items():
         if role in translated:
             value = plan.render(field.text, translated[role], target)
@@ -367,10 +392,16 @@ def translate_listings(listings, target, *, summary=False):
                     reviewed.add(field)
                 continue
         # Keep the readable conditions when the occupation needs another translation attempt.
-        display = plan.render(field.text, role.text, target)
-        start = plan.role_start if display == field.text else display.index(role.text)
+        role_display = partial.get(role, role.text)
+        display = plan.render(field.text, role_display, target)
+        start = plan.role_start if display == field.text else display.index(role_display)
         partial[field] = display
-        title_ranges[field] = (start, start + len(role.text))
+        if role in title_qualifier_languages:
+            left, right = title_ranges[role]
+            title_ranges[field] = (start + left, start + right)
+            title_qualifier_languages[field] = title_qualifier_languages[role]
+        else:
+            title_ranges[field] = (start, start + len(role.text))
     subject_languages = {}
     for field, units in parts.items():
         output, remaining, languages = assemble_description(units, translated)
@@ -398,6 +429,8 @@ def translate_listings(listings, target, *, summary=False):
             row["translation"]["qualification_subject_languages"] = subject_languages[source["description"]]
         if source.get("title") in title_ranges:
             row["translation"]["original_title_range"] = title_ranges[source["title"]]
+        if source.get("title") in title_qualifier_languages:
+            row["translation"]["original_title_qualifier_language"] = title_qualifier_languages[source["title"]]
         for place in [row, *row.get("locations", [])]:
             if place.get("country"):
                 place["country_code"] = country_code(place["country"])
