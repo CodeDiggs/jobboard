@@ -34,9 +34,9 @@
   {% endfor %}
   {% if pages > 1 %}
   <nav aria-label="{{ t('Listing pages') }}">
-    {% if page > 1 %}<a href="{{ url_for('solid_website.listings', page=page-1, region=region, lang=language) }}">{{ t("Previous") }}</a>{% endif %}
+    {% if page > 1 %}<a href="{{ url_for('solid_website.listings', page=page-1, region=region, lang=reader.choice) }}">{{ t("Previous") }}</a>{% endif %}
     {{ t("Page {page} of {pages}", page=page, pages=pages) }}
-    {% if page < pages %}<a href="{{ url_for('solid_website.listings', page=page+1, region=region, lang=language) }}">{{ t("Next") }}</a>{% endif %}
+    {% if page < pages %}<a href="{{ url_for('solid_website.listings', page=page+1, region=region, lang=reader.choice) }}">{{ t("Next") }}</a>{% endif %}
   </nav>
   {% endif %}
 </main>

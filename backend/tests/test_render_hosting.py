@@ -26,7 +26,7 @@ class RenderTests(unittest.TestCase):
         self.enterContext(patch.dict(os.environ, self.env))
         self.frontend = directory / "dist"
         (self.frontend / "assets").mkdir(parents=True)
-        (self.frontend / "index.html").write_text('<main>Job Board</main>')
+        (self.frontend / "index.html").write_text('<html lang="en" data-auto-language=""><main>Job Board</main></html>')
         (self.frontend / "assets/app-test.js").write_text("export {}")
         self.enterContext(patch("render_app.FRONTEND", self.frontend))
 
@@ -50,6 +50,28 @@ class RenderTests(unittest.TestCase):
             db.engine.dispose()
         again = create_web_app().test_client()
         self.assertEqual(again.get("/api/jobs?country=US&page=1").json["total"], 1)
+
+    def test_first_visit_uses_reader_country_and_supported_browser_languages(self):
+        client = create_web_app().test_client()
+        cases = [
+            ("VN", "en-US", "vi"), ("JP", "vi-VN", "ja"), ("CZ", "en", "cs"), ("MY", "ja", "ms"),
+            ("TW", "zh,en;q=0.8", "zh-Hant"), ("HK", "ja", "zh-Hant"), ("CN", "en", "zh-Hans"),
+            ("SG", "zh-Hant,ms;q=0.8", "zh-Hant"), ("CA", "ja,fr-CA;q=0.9,en;q=0.7", "fr"),
+            ("CH", "ja", "de"), ("BR", "pt,vi;q=0.8", "vi"), ("XX", "zh-MO", "zh-Hant"),
+            ("T1", "zz-ZZ", "en"), ("", "de", "de"), ("VN", "en,vi;q=0", "en"),
+        ]
+        for country, accepted, expected in cases:
+            with self.subTest(country=country, accepted=accepted):
+                response = client.get("/?country=MY", headers={"CF-IPCountry": country, "Accept-Language": accepted})
+                self.assertEqual(response.headers["Content-Language"], expected)
+                self.assertIn(f'lang="{expected}" data-auto-language="{expected}"', response.get_data(as_text=True))
+                self.assertTrue(response.cache_control.private and response.cache_control.no_store)
+                self.assertTrue({"Cookie", "Accept-Language", "CF-IPCountry"}.issubset(response.vary))
+                self.assertNotIn("Set-Cookie", response.headers)
+        client.set_cookie("ijoboard.language", "zh-Hant")
+        manual = client.get("/?country=MY", headers={"CF-IPCountry": "VN", "Accept-Language": "en"})
+        self.assertEqual(manual.headers["Content-Language"], "zh-Hant")
+        self.assertIn('lang="zh-Hant" data-auto-language="vi"', manual.get_data(as_text=True))
 
     def test_dependent_health_and_required_host_secrets(self):
         client = create_web_app().test_client()

@@ -3,13 +3,14 @@ import os
 from pathlib import Path
 
 from cryptography.fernet import Fernet
-from flask import jsonify, request, send_from_directory
+from flask import Response, jsonify, request, send_from_directory
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import OperationalError
 
 from app import create_app
 from extensions import db
 from utils.preview_catalog import CATALOG_FILE
+from utils.site_language import LANGUAGE_VARY, reading_language
 
 FRONTEND = Path(__file__).resolve().parents[1] / "jobboard-frontend" / "dist"
 
@@ -66,10 +67,20 @@ def create_web_app():
         app.logger.warning("Database operation unavailable (%s)", type(error.orig).__name__)
         return jsonify(message="Storage is temporarily busy or unavailable. Please retry."), 503, {"Retry-After": "10"}
 
+    index_html = (FRONTEND / "index.html").read_text(encoding="utf-8")
+
     @app.get("/")
     def home():
-        response = send_from_directory(FRONTEND, "index.html")
+        reader = reading_language()
+        # Both interpolated values come exclusively from the supported language catalog.
+        html = index_html.replace('lang="en" data-auto-language=""',
+                                  f'lang="{reader.effective}" data-auto-language="{reader.automatic}"', 1)
+        response = Response(html, mimetype="text/html")
         response.cache_control.no_cache = True
+        response.cache_control.private = True
+        response.cache_control.no_store = True
+        response.headers["Vary"] = LANGUAGE_VARY
+        response.headers["Content-Language"] = reader.effective
         return response
 
     @app.get("/assets/<path:filename>")

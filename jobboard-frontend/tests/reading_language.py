@@ -100,7 +100,7 @@ def exercise_all_reading_languages(browser, origin):
         page = context.new_page()
         page.goto(origin + "/?country=TW")
         picker = page.locator("select.language-choice")
-        assert set(picker.locator("option").evaluate_all("options => options.map(option => option.value)")) == set(expected)
+        assert set(picker.locator("option").evaluate_all("options => options.map(option => option.value)")) == {"auto", *expected}
         for lang, (title, salary) in expected.items():
             picker.select_option(lang)
             expect(page.locator("html")).to_have_attribute("lang", lang)
@@ -143,7 +143,7 @@ def exercise_vietnamese(browser, origin):
         expect(description).to_contain_text("ít nhất 4 năm")
         page.get_by_role("dialog").get_by_role("button", name="Xem bản gốc").click()
         expect(description).to_contain_text("Språk: Svenska och engelska")
-        expect(page.locator("select.language-choice")).to_have_value("vi")
+        expect(page.locator("select.language-choice")).to_have_value("auto")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         print("Passed Vietnamese country searches, currency, visa filters, job requirements and originals at 390px", flush=True)
     finally:
@@ -175,6 +175,40 @@ def exercise_detail_carry(browser, origin):
         finally:
             context.close()
     print("Passed summary-to-detail title carry and changed publisher title", flush=True)
+
+
+def exercise_location_language(browser, origin):
+    context = browser.new_context(locale="en-US", extra_http_headers={"CF-IPCountry": "VN"},
+                                  viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        page.goto(origin + "/?country=CZ")
+        picker = page.locator("select.language-choice")
+        expect(picker.locator("option:checked")).to_have_text("Tự động (Tiếng Việt)")
+        expect(page.get_by_role("button", name="Nhân viên kho")).to_be_visible()
+        assert not any(cookie["name"] == "ijoboard.language" for cookie in context.cookies())
+        # An explicit selection of the current automatic language also pins it while traveling.
+        picker.select_option("vi")
+        context.set_extra_http_headers({"CF-IPCountry": "JP"})
+        page.goto(origin + "/?country=TW")
+        expect(picker).to_have_value("vi")
+        expect(page.get_by_role("button", name="Thông báo tuyển dụng: Tài xế")).to_be_visible()
+        page.goto(origin + "/boards/technology/CL")
+        expect(page.locator("html")).to_have_attribute("lang", "vi")
+        page.locator("select[name=lang]").select_option("auto")
+        expect(page.locator("html")).to_have_attribute("lang", "ja")
+        page.goto(origin + "/?country=CZ")
+        expect(picker.locator("option:checked")).to_have_text("自動（日本語）")
+        picker.select_option("zh-Hans")
+        expect(page.get_by_role("button", name="汽车维修技师")).to_be_visible()
+        picker.select_option("auto")
+        page.reload()
+        expect(page.locator("html")).to_have_attribute("lang", "ja")
+        expect(picker).to_have_value("auto")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        print("Passed automatic country language, manual override while traveling and reset on both interfaces", flush=True)
+    finally:
+        context.close()
 
 
 def exercise_device_fallback(browser, origin):
@@ -278,6 +312,7 @@ def run():
                     exercise_all_reading_languages(browser, origin)
                     exercise_detail_carry(browser, origin)
                     exercise_vietnamese(browser, origin)
+                    exercise_location_language(browser, origin)
                     app.config["TRANSLATOR_KEY"] = ""
                     exercise_device_fallback(browser, origin)
                 finally:

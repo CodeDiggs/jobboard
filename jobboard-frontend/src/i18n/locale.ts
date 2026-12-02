@@ -12,6 +12,7 @@ import hant from "./messages/zh-Hant.json";
 
 export { languages };
 export type Language = keyof typeof languages;
+export type LanguageChoice = Language | "auto";
 export type Message = keyof typeof cs;
 type Values = Record<string, string | number>;
 const catalogs: Record<Exclude<Language, "en">, Record<Message, string>> = {
@@ -32,12 +33,18 @@ export function matchLanguage(tag: string): Language | undefined {
   } catch { /* Ignore invalid or unsupported browser language tags. */ }
 }
 
-export function preferredLanguage(): Language {
+export function savedLanguageChoice(): LanguageChoice {
   try {
     const saved = document.cookie.split("; ").find(cookie => cookie.startsWith(languageCookie + "="))?.split("=")[1];
     if (saved && Object.hasOwn(languages, saved)) return saved as Language;
   } catch { /* Cookies can be disabled. Keep the in-memory selection. */ }
-  for (const tag of navigator.languages ?? [navigator.language]) {
+  return "auto";
+}
+
+export function automaticLanguage(): Language {
+  const initial = document.documentElement.dataset.autoLanguage;
+  if (initial && Object.hasOwn(languages, initial)) return initial as Language;
+  for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language]) {
     const language = matchLanguage(tag);
     if (language) return language;
   }
@@ -50,11 +57,13 @@ export function translate(language: Language, message: Message, values: Values =
     ? typeof values[key] === "number" ? values[key].toLocaleString(language) : String(values[key]) : slot);
 }
 
-export const LocaleContext = createContext<{ language: Language; chooseLanguage: (language: Language) => void }>({
-  language: "en", chooseLanguage: () => {},
+export const LocaleContext = createContext<{
+  language: Language; choice: LanguageChoice; automatic: Language; chooseLanguage: (choice: LanguageChoice) => void;
+}>({
+  language: "en", choice: "auto", automatic: "en", chooseLanguage: () => {},
 });
 export function useLocale() {
-  const { language, chooseLanguage } = useContext(LocaleContext);
+  const { language, choice, automatic, chooseLanguage } = useContext(LocaleContext);
   const t = (message: Message, values?: Values) => translate(language, message, values);
   const known = (text: string) => Object.hasOwn(cs, text) ? t(text as Message) : text;
   function feedback(text: string) {
@@ -72,5 +81,5 @@ export function useLocale() {
     const key = plural === "one" ? "{count} listing" : plural === "few" ? "{count} listings (few)" : "{count} listings";
     return t(key, { count });
   }
-  return { language, chooseLanguage, t, known, feedback, listings };
+  return { language, choice, automatic, chooseLanguage, t, known, feedback, listings };
 }
