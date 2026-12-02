@@ -320,6 +320,7 @@ def exercise_device_fallback(browser, origin):
             page.add_init_script("(() => { const terms = " + json.dumps(terms) + ";" + models + " })();")
             page.goto(origin + "/?country=DK")
             card = page.locator("article.job-card").first
+            card.scroll_into_view_if_needed()
             expect(card.locator(".job-title")).to_have_text(show_title)
             card.get_by_role("button", name="Xem chi tiết").click()
             dialog = page.get_by_role("dialog")
@@ -459,6 +460,26 @@ def exercise_seasonal_staffing(browser, origin):
     print("Passed seasonal work in titles and model-translated job descriptions on mobile", flush=True)
 
 
+def exercise_pay_bounds(browser, origin):
+    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        page.goto(origin + "/?country=SK&region=Trnava")
+        for known, original in (("Từ 60.000 CZK mỗi tháng", "From CZK 60,000 monthly"),
+                                ("Tối đa 113.500 USD mỗi năm", "Up to USD 113,500 Annual")):
+            card = page.locator("article.job-card").filter(has=page.locator(".pay", has_text=known))
+            expect(card.locator(".pay")).to_have_text(known)
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_text(known, exact=True)).to_be_visible()
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(dialog.get_by_text(original, exact=True)).to_be_visible()
+            dialog.get_by_role("button", name="Đóng", exact=True).click()
+    finally:
+        context.close()
+    print("Passed minimum and maximum salary on mobile cards, details and originals", flush=True)
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -494,6 +515,10 @@ def run():
                 Job(id=13, title="Elmontör sökes för Nordverk (heltid)", country="Norway", region="Oslo"),
                 Job(id=14, title="Elmontör sökes för höstuppdrag i Lund", country="Iceland", region="Reykjavík",
                     description="Teamet erbjuder sommaruppdrag under 6 veckor."),
+                Job(id=15, title="Accountant", country="Slovakia", region="Trnava",
+                    origin=JobOrigin(source="uradprace", external_id="15", salary_text="From CZK 60,000 monthly", active=True)),
+                Job(id=16, title="Analyst", country="Slovakia", region="Trnava",
+                    origin=JobOrigin(source="nycjobs", external_id="16", salary_text="Up to USD 113,500 Annual", active=True)),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -516,6 +541,7 @@ def run():
                     exercise_qualifications(browser, origin)
                     exercise_occupation_qualifier(browser, origin)
                     exercise_seasonal_staffing(browser, origin)
+                    exercise_pay_bounds(browser, origin)
                 finally:
                     browser.close()
             finally:

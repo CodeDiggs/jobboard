@@ -16,7 +16,7 @@ from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
 from utils.import_jobs import publish_snapshot
 from utils.jinji_feed import application_window, parse_notices
 from utils.partner_feed import fetch_partner
-from utils.public_datasets import fetch_czechia
+from utils.public_datasets import fetch_czechia, fetch_taiwan
 from utils.source_policy import BASE_FIELDS, PUBLIC_SCOPES, authorized
 from utils.usajobs_feed import fetch_usajobs
 
@@ -168,9 +168,21 @@ class OpenFeedTests(unittest.TestCase):
             net.return_value.__enter__.return_value.raw = io.BytesIO(json.dumps({"polozky": rows}).encode())
             jobs = list(fetch_czechia())
         self.assertEqual([j["id"] for j in jobs], ["1", "2", "3"])
-        self.assertEqual([j["salary_text"] for j in jobs], ["CZK 180 monthly", "CZK 180 hourly", "CZK 180 hourly"])
+        self.assertEqual([j["salary_text"] for j in jobs], ["From CZK 180 monthly", "From CZK 180 hourly", "From CZK 180 hourly"])
         self.assertEqual([job["support_facts"] for job in jobs], [["employee-card", "blue-card", "housing-offered"], [], []])
         self.assertNotIn("Private", json.dumps(jobs))
+
+    def test_taiwan_salary_note_or_published_endpoint_survives_a_complete_import(self):
+        notice = "依學經歷、證照核薪(每月經常性薪資達4萬元以上)"
+        def posting(identifier, low, high, label):
+            return {"OCCU_DESC": "行政專員", "URL_QUERY": f"https://job.taiwanjobs.gov.tw/x?HIRE_ID={identifier}",
+                    "NT_L（薪資範圍下限）": low, "NT_U（薪資範圍上限）": high, "SALARYCD（核薪方式）": label}
+        rows = [posting(1, "-", "-", notice), posting(2, "31000", "-", "月薪"),
+                posting(3, "-", "-", "月薪"), posting(4, "31000", "31000", "月薪")]
+        with patch("utils.public_datasets.fetch_response") as net:
+            net.return_value.__enter__.return_value.json.return_value = rows
+            pay = [row["salary_text"] for row in fetch_taiwan()]
+        self.assertEqual(pay, [notice, "From TWD 31,000 月薪", None, "TWD 31,000 月薪"])
 
     def test_usajobs_terminal_page_and_incomplete_inventory(self):
         records = [{"usajobsControlNumber": n, "positionOpeningStatus": "Accepting applications", "positionTitle": "Teacher",

@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 import ijson
 
 from utils.feed_common import date_iso, end_of_day, fetch_response, pay_range, public_url
+from utils.taiwan_pay import regular_monthly_minimum
 
 NYC_URL = "https://data.cityofnewyork.us/resource/kpav-sd4t.json"
 LV_URL = "https://data.gov.lv/dati/api/3/action/datastore_search"
@@ -148,9 +149,13 @@ def fetch_taiwan():
         def amount(key):
             value = str(row.get(key) or "").replace(",", "")
             return value if re.fullmatch(r"\d+(\.\d+)?", value) else None
+        method = row.get("SALARYCD")
+        salary = pay_range(amount("NT_L"), amount("NT_U"), "TWD", method)
+        if salary is None and regular_monthly_minimum(method) is not None:
+            salary = method
         yield {"id": ref, "title": title, "country": "Taiwan", "region": row.get("CITYNAME") or "",
                "company": row.get("COMPNAME"), "apply_url": url,
-               "salary_text": pay_range(amount("NT_L"), amount("NT_U"), "TWD", row.get("SALARYCD")),
+               "salary_text": salary,
                "expires_at": end_of_day(close, "Asia/Taipei") if close else None}
 
 

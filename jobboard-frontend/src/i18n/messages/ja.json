@@ -469,5 +469,8 @@
   "Spring work assignment": "春季の業務",
   "Summer work assignment": "夏季の業務",
   "Autumn work assignment": "秋季の業務",
-  "Work location: {place}": "勤務地：{place}"
+  "Work location: {place}": "勤務地：{place}",
+  "From {pay}": "{pay}以上",
+  "Up to {pay}": "{pay}以下",
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "給与は学歴・経験・資格に応じて決まります。毎月の経常的な給与は{amount}以上です。"
 }

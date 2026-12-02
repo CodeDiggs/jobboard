@@ -469,5 +469,8 @@
   "Spring work assignment": "Arbeitseinsatz im Frühjahr",
   "Summer work assignment": "Arbeitseinsatz im Sommer",
   "Autumn work assignment": "Arbeitseinsatz im Herbst",
-  "Work location: {place}": "Einsatzort: {place}"
+  "Work location: {place}": "Einsatzort: {place}",
+  "From {pay}": "Ab {pay}",
+  "Up to {pay}": "Bis zu {pay}",
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Das Gehalt richtet sich nach Ausbildung, Berufserfahrung und Zertifikaten. Das regelmäßige Monatsgehalt beträgt mindestens {amount}."
 }

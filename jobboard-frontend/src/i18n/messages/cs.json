@@ -469,5 +469,8 @@
   "Spring work assignment": "Pracovní nasazení na jaře",
   "Summer work assignment": "Pracovní nasazení v létě",
   "Autumn work assignment": "Pracovní nasazení na podzim",
-  "Work location: {place}": "Místo výkonu práce: {place}"
+  "Work location: {place}": "Místo výkonu práce: {place}",
+  "From {pay}": "Od {pay}",
+  "Up to {pay}": "Až {pay}",
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Mzda se stanovuje podle vzdělání, praxe a odborných osvědčení. Pravidelná měsíční mzda činí nejméně {amount}."
 }

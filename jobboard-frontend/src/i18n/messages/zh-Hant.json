@@ -469,5 +469,8 @@
   "Spring work assignment": "春季工作任務",
   "Summer work assignment": "夏季工作任務",
   "Autumn work assignment": "秋季工作任務",
-  "Work location: {place}": "工作地點：{place}"
+  "Work location: {place}": "工作地點：{place}",
+  "From {pay}": "{pay}起",
+  "Up to {pay}": "最高{pay}",
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "薪資依學歷、經驗及證照核定，每月經常性薪資至少為{amount}。"
 }

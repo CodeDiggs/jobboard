@@ -41,6 +41,14 @@
     {
       "source": "\\b(?:höstuppdrag(?:et|en|ets|ens|s)?|(?:autumn|fall) (?:work|staffing|nursing) assignments?)\\b",
       "meaning": "^(?![\\s\\S]*(?:bài tập|bài luyện tập|diễn tập|tập trận)\\s+(?:(?:vào|trong)\\s+)?mùa thu)(?=[\\s\\S]*mùa thu)(?=[\\s\\S]*(?:công (?:việc|tác)|làm việc|việc làm|nhiệm vụ|đợt làm|ca (?:làm|trực)|hợp đồng|đợt công tác))"
+    },
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:tối đa|cao nhất|nhiều nhất|không quá|lên (?:tới|đến)))(?=[\\s\\S]*(?:\\btừ\\b|từ |tối thiểu|ít nhất|trở lên|khởi điểm))"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:\\btừ\\b|từ |tối thiểu|ít nhất|trở lên|khởi điểm))(?=[\\s\\S]*(?:tối đa|cao nhất|nhiều nhất|không quá|lên (?:tới|đến)))"
     }
   ],
   "en": [
@@ -71,6 +79,94 @@
     {
       "source": "\\b(?:höstuppdrag(?:et|en|ets|ens|s)?|(?:autumn|fall) (?:work|staffing|nursing) assignments?)\\b",
       "meaning": "^(?![\\s\\S]*\\b(?:autumn|fall) (?:exercises?|homework|drills?)\\b)(?=[\\s\\S]*\\b(?:autumn|fall)\\b)(?=[\\s\\S]*\\b(?:assignments?|jobs?|staffing|work(?:ing)?|placements?|shifts?|postings?|posts?|contracts?|engagements?)\\b)"
+    },
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*\\b(?:up to|at most|maximum|no more than)\\b)(?=[\\s\\S]*\\b(?:from|at least|minimum|starting at|or more)\\b)"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*\\b(?:from|at least|minimum|starting at|or more)\\b)(?=[\\s\\S]*\\b(?:up to|at most|maximum|no more than)\\b)"
+    }
+  ],
+  "es": [
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*\\b(?:hasta|máxim[oa]|como máximo)\\b)(?=[\\s\\S]*\\b(?:desde|mínim[oa]|al menos|a partir de)\\b)"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*\\b(?:desde|mínim[oa]|al menos|a partir de)\\b)(?=[\\s\\S]*\\b(?:hasta|máxim[oa]|como máximo)\\b)"
+    }
+  ],
+  "de": [
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*\\b(?:bis zu|höchstens|maximal)\\b)(?=[\\s\\S]*\\b(?:ab|mindestens|mindestlohn|mindestens)\\b)"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*\\b(?:ab|mindestens|mindestlohn|mindestens)\\b)(?=[\\s\\S]*\\b(?:bis zu|höchstens|maximal)\\b)"
+    }
+  ],
+  "cs": [
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:\\baž|maximálně|nejvýše))(?=[\\s\\S]*(?:\\bod\\b|nejméně|minimálně))"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:\\bod\\b|nejméně|minimálně))(?=[\\s\\S]*(?:\\baž|maximálně|nejvýše))"
+    }
+  ],
+  "fr": [
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:jusqu[’\\x27]à|au (?:plus|maximum)|maximum))(?=[\\s\\S]*(?:à partir de|au moins|minimum|dès ))"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:à partir de|au moins|minimum|dès ))(?=[\\s\\S]*(?:jusqu[’\\x27]à|au (?:plus|maximum)|maximum))"
+    }
+  ],
+  "ms": [
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:sehingga|maksimum|paling tinggi))(?=[\\s\\S]*(?:sekurang-kurangnya|bermula|minimum|mulai|daripada))"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:sekurang-kurangnya|bermula|minimum|mulai|daripada))(?=[\\s\\S]*(?:sehingga|maksimum|paling tinggi))"
+    }
+  ],
+  "ja": [
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:以下|まで|最大|上限))(?=[\\s\\S]*(?:以上|最低|から))"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:以上|最低|から))(?=[\\s\\S]*(?:以下|まで|最大|上限))"
+    }
+  ],
+  "zh-Hans": [
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:最高|至多|最多|不超过|以下|上限))(?=[\\s\\S]*(?:起|至少|最低|不低于|以上))"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:起|至少|最低|不低于|以上))(?=[\\s\\S]*(?:最高|至多|最多|不超过|以下|上限))"
+    }
+  ],
+  "zh-Hant": [
+    {
+      "source": "^From (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:最高|至多|最多|不超過|以下|上限))(?=[\\s\\S]*(?:起|至少|最低|不低於|以上))"
+    },
+    {
+      "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
+      "meaning": "^(?![\\s\\S]*(?:起|至少|最低|不低於|以上))(?=[\\s\\S]*(?:最高|至多|最多|不超過|以下|上限))"
     }
   ]
 }

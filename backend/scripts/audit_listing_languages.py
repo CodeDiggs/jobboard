@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from utils.listing_translation import FIELDS, description_units
 from utils.published_fields import FEED_CURRENCIES, NUMBER_SEPARATORS, employer_passage, published_pay, swedish_date_notice
 from utils.site_language import LANGUAGES
+from utils.taiwan_pay import pay_disclosure
 from utils.translation_text import facts_preserved, fixed_translation, listing_field
 
 
@@ -35,11 +36,21 @@ def reviewed_facts_match(field, language, value):
         calendar_text = swedish_date_notice(field.text, language)
         if calendar_text is not None:
             return value == calendar_text
+    if field.kind == "salary_text":
+        if field.source == "taiwanjobs" and (expected := pay_disclosure(field.text, language)) is not None:
+            # The source can express ten thousand as one 萬.
+            return value == expected
+        currency = field.text.removeprefix("From ").removeprefix("Up to ").partition(" ")[0]
+        if currency == FEED_CURRENCIES.get(field.source):
+            expected = published_pay(field.text, language, field.source)
+            if expected is not None:
+                original_notation = value
+                if language == "vi":
+                    original_notation = re.sub(r"(?<=\d)[.,](?=\d)", lambda m: m[0].translate(NUMBER_SEPARATORS), value)
+                return value == expected and facts_preserved(field.text, original_notation)
     if language == "vi":
         expected = None
-        if field.kind == "salary_text" and field.text.partition(" ")[0] == FEED_CURRENCIES.get(field.source):
-            expected = published_pay(field.text, language, field.source)
-        elif field.kind == "description" and field.text.startswith("Annual wellness allowance of "):
+        if field.kind == "description" and field.text.startswith("Annual wellness allowance of "):
             expected = employer_passage(field.text, language, field.source, field.employer)
         if expected is not None:
             in_source_notation = re.sub(r"(?<=\d)[.,](?=\d)", lambda m: m[0].translate(NUMBER_SEPARATORS), value)
