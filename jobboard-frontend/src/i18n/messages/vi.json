@@ -419,5 +419,11 @@
   "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "Ứng viên phải sẵn sàng tham gia tuyển dụng ngay hoặc trong vòng hai tuần. Dự kiến bắt đầu làm việc ngày {date}.",
   "Language: {first}": "Ngôn ngữ: {first}",
   "Languages: {first} and {second}": "Ngôn ngữ: {first} và {second}",
-  "Languages: {first} or {second}": "Ngôn ngữ: {first} hoặc {second}"
+  "Languages: {first} or {second}": "Ngôn ngữ: {first} hoặc {second}",
+  "{role} (level {level})": "{role} bậc {level}",
+  "Fixed-term": "Có thời hạn",
+  "Fixed-term contract": "Hợp đồng có thời hạn",
+  "Maternity cover": "Thay người nghỉ thai sản",
+  "Contract type: {value}": "Loại hợp đồng: {value}",
+  "Working pattern: {value}": "Thời gian làm việc: {value}"
 }

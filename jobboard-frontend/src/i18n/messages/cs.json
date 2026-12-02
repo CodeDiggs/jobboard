@@ -419,5 +419,11 @@
   "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "Uchazeči musí být k dispozici pro výběrové řízení ihned nebo do dvou týdnů. Plánovaný nástup: {date}.",
   "Language: {first}": "Jazyk: {first}",
   "Languages: {first} and {second}": "Jazyky: {first} a {second}",
-  "Languages: {first} or {second}": "Jazyky: {first} nebo {second}"
+  "Languages: {first} or {second}": "Jazyky: {first} nebo {second}",
+  "{role} (level {level})": "{role} (úroveň {level})",
+  "Fixed-term": "Na dobu určitou",
+  "Fixed-term contract": "Smlouva na dobu určitou",
+  "Maternity cover": "Zástup za mateřskou dovolenou",
+  "Contract type: {value}": "Typ smlouvy: {value}",
+  "Working pattern: {value}": "Pracovní úvazek: {value}"
 }

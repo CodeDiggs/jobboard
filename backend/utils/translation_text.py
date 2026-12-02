@@ -8,6 +8,7 @@ from typing import NamedTuple
 
 from babel import Locale
 
+from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
 
@@ -19,7 +20,6 @@ FACT = re.compile(
     r"|\d+(?:(?:[,.\-–/:]|[ \u00a0\u202f](?=\d{3}(?!\d)))\d+)*(?:\s?[%‰])?|[$€£¥₹₩₫]"
 )
 NOTICE = re.compile(r"(?:vacancy (?:notice|announcement)|job (?:opening|vacancy))\s*[:：]\s*(\S.*)", re.I)
-TITLE_TAGS = re.compile(r'(?:\s*\(\s*(?:zamk|modk|dpp|dpč|hpp|ičo|osvč|[mfwžhdx](?:\s*[/+]\s*[mfwžhdx]){1,2})\s*\))+\s*$', re.I)
 DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
 # Used only to disambiguate exact glossary entries. Employers can write the rest of a
 # listing in any language, including within the same publisher's feed.
@@ -52,7 +52,12 @@ def title_parts(field, target):
 def listing_field(row, kind):
     source = row.get('source') or ''
     hint = PUBLISHER_TITLE_LANGUAGES.get(source, '') if kind == 'title' else ''
-    correction = reviewed_titles().get(source, {}).get(row[kind]) if kind == 'title' else None
+    correction = None
+    if kind == 'title':
+        titles = reviewed_titles().get(source, {})
+        correction = titles.get(row[kind])
+        if correction is None and titles and (plan := qualified_title(row[kind], source)):
+            correction = titles.get(plan.role)
     company = row.get('company') or ''
     employer_specific = ((correction and 'employer' in correction) or
                          (kind == 'description' and company in EMPLOYER_PASSAGES.get(source, {})))
@@ -133,7 +138,12 @@ def occupation_title(field, target):
 
 def fixed_translation(field, target):
     if field.kind == 'title':
-        return occupation_title(field, target)
+        value = occupation_title(field, target)
+        if value is None and (plan := qualified_title(field.text, field.source)):
+            role = occupation_title(field._replace(text=plan.role), target)
+            if role is not None:
+                value = plan.render(field.text, role, target)
+        return value
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':

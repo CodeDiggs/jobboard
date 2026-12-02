@@ -29,10 +29,12 @@ function carryCardTranslation(current: Job | null, card: Job | undefined, langua
     if ((key !== "title" && key !== "salary_text") || !card[key] || card[key] !== current[key] ||
         previous.missing?.includes(key) || (!previous.complete && !previous.fields[key])) return true;
     if (previous.fields[key] !== undefined) fields[key] = previous.fields[key];
+    else delete fields[key];
     return false;
   });
   if (missing.length === base.missing.length) return current;
-  return { ...current, translation: { ...base, fields, missing, complete: !missing.length } };
+  return { ...current, translation: { ...base, fields, missing, complete: !missing.length,
+    original_title_range: missing.includes("title") ? base.original_title_range : undefined } };
 }
 
 export default function JobModal({ job, openedCard, onClose, original, toggleOriginal }: {

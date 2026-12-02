@@ -498,6 +498,9 @@
     "aliases": {
       "cs": [
         "Asistent/ka pedagoga"
+      ],
+      "en": [
+        "Teaching assistants"
       ]
     }
   },
@@ -510,7 +513,12 @@
     "vi": "Nhân viên hỗ trợ học tập",
     "ja": "学習支援員",
     "zh-Hans": "学习支持助理",
-    "zh-Hant": "學習支援助理"
+    "zh-Hant": "學習支援助理",
+    "aliases": {
+      "en": [
+        "Learning support assistants"
+      ]
+    }
   },
   "Exam invigilator": {
     "cs": "Dozor při zkouškách",

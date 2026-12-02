@@ -9,6 +9,7 @@ export type Translation = {
   reviewed?: boolean;
   /** Half-open Unicode code-point offsets in the displayed description. */
   original_description_ranges?: [number, number][];
+  original_title_range?: [number, number];
 };
 
 export interface Job {

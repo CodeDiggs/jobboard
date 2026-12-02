@@ -7,6 +7,7 @@ from unicodedata import normalize
 
 from babel.dates import format_date
 
+from utils.employment_terms import employment_line
 from utils.site_language import formatting_locale, ui_text
 
 AMOUNT = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
@@ -224,6 +225,8 @@ def swedish_date_notice(text, target):
 
 def published_description(text, target, source, employer=""):
     if value := employer_passage(text, target, source, employer):
+        return value
+    if value := employment_line(text, target):
         return value
     if source == "platsbanken":
         if text in VISA_SENTENCES:

@@ -18,10 +18,12 @@ export function useListingTranslation(listing: Listing | null, language: string)
       const missing: ListingText[] = [];
       for (const key of base.missing ?? []) {
         if (!active) return;
-        if (key === "description" && base.original_description_ranges?.length) {
-          const displayed = Array.from(fields.description ?? source.description ?? "");
+        const ranges = key === "description" ? base.original_description_ranges
+          : key === "title" && base.original_title_range ? [base.original_title_range] : undefined;
+        if (ranges?.length) {
+          const displayed = Array.from(fields[key] ?? source[key] ?? "");
           let end = 0, value = "", complete = true;
-          for (const [start, stop] of base.original_description_ranges) {
+          for (const [start, stop] of ranges) {
             if (!active) return;
             if (!Number.isInteger(start) || !Number.isInteger(stop) || start < end || stop <= start || stop > displayed.length) {
               complete = false;
@@ -34,7 +36,8 @@ export function useListingTranslation(listing: Listing | null, language: string)
             end = stop;
           }
           value += displayed.slice(end).join("");
-          if (value !== source.description) fields.description = value;
+          if (value !== source[key]) fields[key] = value;
+          else delete fields[key];
           if (!complete) missing.push(key);
           continue;
         }
