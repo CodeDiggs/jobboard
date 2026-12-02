@@ -91,6 +91,18 @@ class LiveListingTests(unittest.TestCase):
         self.delta(replaced(), self.now + 20)
         self.assertEqual(self.client.get("/api/jobs?country=SE&page=1").json["jobs"][0]["title"], "Full reconciliation")
 
+    def test_verified_move_abroad_and_withdrawal_keep_one_publisher_id(self):
+        self.publish([self.row], self.now)
+        original = self.client.get("/api/jobs?country=SE&page=1").json["jobs"][0]["id"]
+        event = self.event(100, "Mechanic in Norway", 1000)
+        event.update(workplace_address={"country": "Norge", "country_concept_id": "QJgN_Zge_BzJ"},
+                     employer={"name": "Workshop"}, application_deadline="2099-01-01T23:59:59")
+        self.delta([event], self.now + 10)
+        self.assertEqual(self.client.get("/api/jobs?country=SE&page=1").json["total"], 0)
+        self.assertEqual(self.client.get("/api/jobs?country=NO&page=1").json["jobs"][0]["id"], original)
+        self.delta([{"id": "100", "timestamp": 1100, "removed": True}], self.now + 20)
+        self.assertEqual(self.client.get(f"/api/jobs/{original}").status_code, 404)
+
     def test_belgian_export_changes_during_same_publisher_edition(self):
         day = datetime.now(ZONE).date()
         item = {"numerooffreforem": "12", "titreoffre": "Before", "nomemployeur": "Employer",

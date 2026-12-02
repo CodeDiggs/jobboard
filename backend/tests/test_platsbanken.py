@@ -9,7 +9,7 @@ from requests.exceptions import ChunkedEncodingError
 from app import create_app
 from extensions import db
 from utils.import_jobs import publish_snapshot
-from utils.platsbanken import AD_URL, SWEDEN, normalize_ad
+from utils.platsbanken import AD_URL, normalize_ad
 
 
 def ad(ad_id, county="Skåne län", **fields):
@@ -75,7 +75,44 @@ class PlatsbankenTests(unittest.TestCase):
                 self.assertNotEqual(result.exit_code, 0)
                 self.assertEqual(self.client.get("/api/jobs?country=SE").json, previous)
 
-    def test_search_windows_preserve_boundary_seconds_and_check_country(self):
+    def test_verified_overseas_workplaces_share_one_ad_and_link(self):
+        cyprus = {"country_concept_id": "EDUL_5Zh_4bg", "country": "Cypern", "country_code": "43"}
+        aland = {"country_concept_id": "bUNp_6HW_Vbn", "country": "Åland", "country_code": "246"}
+        record = ad(91, headline="Veterinär – Åland", workplace_address=aland,
+                    workplace_addresses=[aland, cyprus, cyprus], description={"text": "Second work location: Limassol, Cyprus."},
+                    application_deadline="2099-01-01T23:59:59")
+        self.assertEqual(self.refresh([ad(1), record]).exit_code, 0)
+        primary, = self.client.get("/api/jobs?country=AX").json
+        other, = self.client.get("/api/jobs?country=CY").json
+        self.assertEqual(primary["id"], other["id"])
+        self.assertEqual(primary["apply_url"], AD_URL + "91")
+        self.assertEqual(len(primary["locations"]), 2)
+        self.assertEqual(len(self.client.get("/api/jobs?country=SE").json), 1)
+        self.assertEqual(self.client.get("/api/jobs?country=FI").json, [])
+        record.pop("workplace_addresses")
+        record["workplace_address"] = cyprus
+        record["headline"] = "Säljare på Cypern"
+        self.assertEqual(self.refresh([ad(1), record]).exit_code, 0)
+        self.assertEqual(self.client.get("/api/jobs?country=CY").json[0]["id"], primary["id"])
+        self.assertEqual(self.client.get("/api/jobs?country=AX").json, [])
+
+    def test_foreign_location_needs_a_matching_workplace_and_deadline(self):
+        address = {"country_concept_id": "Co3h_1xq_Cwb", "country": "Danmark", "country_code": "44"}
+        record = ad(18, workplace_address=address, headline="Solutions Consultant with Danish and English",
+                    description={"text": "Our employer has offices in Denmark. The role is based in Sofia, Bulgaria."},
+                    application_deadline="2099-01-01T23:59:59")
+        self.assertIsNone(normalize_ad(record))
+        record["description"] = {"text": "The position is based in Dalmose, Denmark."}
+        self.assertEqual(normalize_ad(record)["country"], "Denmark")
+        for excluded in ({"workplace_address": {"country_code": "44", "country": "Danmark"}},
+                         {"workplace_address": {**address, "country": "Bulgaria"}},
+                         {"workplace_model": {"concept_id": "L4T8_Z9y_DkN"}},
+                         {"headline": "Fully remote commercial representative in Denmark"},
+                         {"application_deadline": None}, {"employer": {}},
+                         {"application_details": {"url": "https://www.topcv.vn/job/test"}}):
+            self.assertIsNone(normalize_ad({**record, **excluded}))
+
+    def test_search_windows_preserve_boundary_seconds_across_countries(self):
         from unittest.mock import MagicMock
         from utils.platsbanken import _current_ads, _search
         first = "2026-04-01T12:00:00"
@@ -90,7 +127,7 @@ class PlatsbankenTests(unittest.TestCase):
         response.status_code = 200
         response.json.return_value = {"hits": [], "total": {"value": 0}}
         self.assertEqual(_search(session, limit=1), (0, []))
-        self.assertEqual(session.get.call_args.kwargs["params"]["country"], SWEDEN)
+        self.assertNotIn("country", session.get.call_args.kwargs["params"])
         response.status_code = 206
         with self.assertRaises(ValueError):
             _search(session, limit=1)
