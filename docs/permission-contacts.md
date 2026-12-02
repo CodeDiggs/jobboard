@@ -4,7 +4,7 @@ CodeDiggs uses this register to track who can authorize collecting job ads, stor
 
 ## Publisher research and outreach by country
 
-The [country-by-country publisher list](../backend/data/publisher-markets.csv) covers all 250 countries and territories in the site directory. Look up a country code to find its candidate boards and supporting sources. The [publisher outreach tracker](publisher-outreach.csv) groups the December 1 expansion inquiries by owner, records replies and tracks website and API permissions separately. Earlier correspondence and decisions are recorded below.
+The [country-by-country publisher list](../backend/data/publisher-markets.csv) covers all 250 countries and territories in the site directory. Look up a country code to find its candidate boards and supporting sources. The [publisher outreach tracker](publisher-outreach.csv) groups inquiries by owner, records replies and tracks website and API permissions separately. Its December 2 additions identify prospective contacts. A dated outbound entry records when an inquiry was sent. Earlier correspondence and decisions are recorded below.
 
 The `measured_rank`, `traffic_period`, `traffic_category` and `traffic_evidence` columns record a site's position in Similarweb's October 2026 web-traffic comparison for that market. The list identifies the first-ranked site in each of 58 checked reports. These reports measure visits in the named category. In Norway the traffic leader is a recruitment software platform, and in Saudi Arabia it is a ministry. The table also identifies a vacancy board for each. A blank rank means that we have no matching measurement. Country pages show eligible boards with measured ranks first.
 
