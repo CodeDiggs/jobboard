@@ -469,5 +469,8 @@
   "Spring work assignment": "Đợt làm việc mùa xuân",
   "Summer work assignment": "Đợt làm việc mùa hè",
   "Autumn work assignment": "Đợt làm việc mùa thu",
-  "Work location: {place}": "Nơi làm việc: {place}"
+  "Work location: {place}": "Nơi làm việc: {place}",
+  "From {pay}": "Từ {pay}",
+  "Up to {pay}": "Tối đa {pay}",
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Mức lương được xác định theo trình độ học vấn, kinh nghiệm và chứng chỉ. Tiền lương thường xuyên hằng tháng tối thiểu là {amount}."
 }

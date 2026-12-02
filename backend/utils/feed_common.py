@@ -58,12 +58,23 @@ def fetch_response(url, **kwargs):
 
 
 def pay_range(lo, hi, currency, unit=None):
-    values = []
-    for raw in (lo, hi):
-        if raw in (None, ""):
-            continue
+    def figure(raw):
+        if raw is None or raw == "":
+            return None
         amount = Decimal(str(raw))
-        if amount > 0:
-            values.append(f"{amount:,f}".rstrip("0").rstrip(".") if "." in f"{amount:f}" else f"{amount:,f}")
-    amounts = " – ".join(dict.fromkeys(values))
-    return " ".join(filter(None, [currency, amounts, unit])) if amounts else None
+        if amount <= 0:
+            return None
+        value = f"{amount:,f}"
+        return value.rstrip("0").rstrip(".") if "." in value else value
+
+    low, high = figure(lo), figure(hi)
+    if not low and not high:
+        return None
+    if low and high:
+        label = ""
+        amount = low if low == high else f"{low} – {high}"
+    elif low:
+        label, amount = "From", low
+    else:
+        label, amount = "Up to", high
+    return " ".join(filter(None, (label, currency, amount, unit)))

@@ -11,9 +11,10 @@ from utils.employment_terms import employment_line
 from utils.qualification_terms import licence_bullet, qualification
 from utils.specialist_terms import reviewed_specialist_sentence
 from utils.site_language import formatting_locale, ui_text
+from utils.taiwan_pay import pay_disclosure
 
 AMOUNT = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
-PAY = re.compile(rf"(?P<amount>[A-Z]{{3}} {AMOUNT}(?: – {AMOUNT})?)(?: (?P<period>.+))?")
+PAY = re.compile(rf"(?:(?P<bound>From|Up to) )?(?P<amount>[A-Z]{{3}} {AMOUNT}(?: – {AMOUNT})?)(?: (?P<period>.+))?")
 # These feeds build their pay strings from numeric columns using feed_common.pay_range.
 FEED_CURRENCIES = {"uradprace": "CZK", "usajobs": "USD", "nycjobs": "USD", "nva": "EUR", "taiwanjobs": "TWD"}
 NUMBER_SEPARATORS = str.maketrans(",.", ".,")
@@ -137,6 +138,8 @@ def reviewed_description_parts(text, source):
 
 
 def published_pay(text, target, source):
+    if source == "taiwanjobs" and (disclosure := pay_disclosure(text, target)) is not None:
+        return disclosure
     if source == "platsbanken":
         if text in SWEDISH_PAY:
             return ui_text(target, SWEDISH_PAY[text])
@@ -147,17 +150,22 @@ def published_pay(text, target, source):
     if not match:
         return None
     currency, figures = match["amount"].split(" ", 1)
+    bound = match["bound"]
+    if bound and " – " in figures:
+        return None
     amount = (f"{figures.translate(NUMBER_SEPARATORS)} {currency}"
               if target == "vi" and FEED_CURRENCIES.get(source) == currency else match["amount"])
     period = match["period"]
-    if period is None:
-        return amount  # A monetary figure alone does not establish a pay period.
-    template = PERIODS.get(period.casefold())
-    if not template:
-        return None
-    if target == "en" and period.isascii():
-        return text
-    return ui_text(target, template, amount=amount)
+    if period:
+        template = PERIODS.get(period.casefold())
+        if not template:
+            return None
+        if target == "en" and period.isascii():
+            return text
+        amount = ui_text(target, template, amount=amount)
+    if bound:
+        return ui_text(target, "From {pay}" if bound == "From" else "Up to {pay}", pay=amount)
+    return amount
 
 
 def employer_passage(text, target, source, employer):

@@ -469,5 +469,8 @@
   "Spring work assignment": "Mission au printemps",
   "Summer work assignment": "Mission en été",
   "Autumn work assignment": "Mission en automne",
-  "Work location: {place}": "Lieu de travail : {place}"
+  "Work location: {place}": "Lieu de travail : {place}",
+  "From {pay}": "À partir de {pay}",
+  "Up to {pay}": "Jusqu’à {pay}",
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Le salaire dépend de la formation, de l’expérience et des certifications. La rémunération mensuelle régulière est d’au moins {amount}."
 }

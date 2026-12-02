@@ -10,12 +10,54 @@ from flask import Flask
 
 from scripts.audit_listing_languages import review_status, reviewed_facts_match
 from utils import listing_translation, offline_translation, translation_models
+from utils.feed_common import pay_range
 from utils.published_fields import EMPLOYER_PASSAGES, VISA_SENTENCES, employer_passage, reviewed_description_parts
 from utils.site_language import LANGUAGES, listing_count
 from utils.translation_text import ListingField, facts_preserved, fixed_translation, listing_field, occupation_terms, plausible_output, reviewed_titles, title_parts
 
 
 class OfflineListingTests(unittest.TestCase):
+    def test_salary_bounds_survive_import_translation_and_audit(self):
+        examples = (
+            ('60000.00', None, 'From CZK 60,000 monthly', 'Từ 60.000 CZK mỗi tháng'),
+            (0, '60000.50', 'Up to CZK 60,000.5 monthly', 'Tối đa 60.000,5 CZK mỗi tháng'),
+            (60000, '60000.00', 'CZK 60,000 monthly', '60.000 CZK mỗi tháng'),
+            (60000, 65000, 'CZK 60,000 – 65,000 monthly', '60.000 – 65.000 CZK mỗi tháng'),
+        )
+        for low, high, original, vietnamese in examples:
+            self.assertEqual(pay_range(low, high, 'CZK', 'monthly'), original)
+            field = ListingField('salary_text', original, '', 'uradprace')
+            self.assertEqual(fixed_translation(field, 'vi'), vietnamese)
+            for lang in LANGUAGES:
+                self.assertEqual(review_status(field, lang), 'reviewed', (original, lang))
+        self.assertIsNone(pay_range(None, 0, 'CZK'))
+        self.assertEqual(pay_range(None, '70.50', 'EUR'), 'Up to EUR 70.5')
+        self.assertEqual(fixed_translation(ListingField('salary_text', 'Up to EUR 70.5', '', 'nva'), 'vi'),
+                         'Tối đa 70,5 EUR')
+        for lang in LANGUAGES:
+            low, high = (ListingField('salary_text', prefix + 'USD 750', '', 'usajobs') for prefix in ('From ', 'Up to '))
+            for field, other in ((low, high), (high, low)):
+                good, wrong = fixed_translation(field, lang), fixed_translation(other, lang)
+                self.assertTrue(listing_translation.plausible_output(field.text, good, lang), (lang, good))
+                self.assertFalse(listing_translation.plausible_output(field.text, wrong, lang), (lang, wrong))
+                self.assertFalse(listing_translation.plausible_output(field.text, 'USD 750', lang))
+                self.assertFalse(reviewed_facts_match(field, lang, wrong))
+
+    def test_taiwan_pay_disclosure_retains_credentials_and_converts_the_published_unit(self):
+        for amount in ('4.2萬元', '42,000元', '４２，０００元'):
+            original = f'依學經歷、證照核薪（每月經常性薪資達{amount}以上）'
+            field = ListingField('salary_text', original, '', 'taiwanjobs')
+            vi = fixed_translation(field, 'vi')
+            self.assertIn('trình độ học vấn, kinh nghiệm và chứng chỉ', vi)
+            self.assertIn('thường xuyên hằng tháng tối thiểu là 42.000 TWD', vi)
+            self.assertEqual(fixed_translation(field, 'zh-Hant'), original)
+            self.assertFalse(reviewed_facts_match(field, 'vi', vi.replace('42.000', '4.200')))
+            for lang in LANGUAGES:
+                self.assertEqual(review_status(field, lang), 'reviewed')
+        for unknown in ('未達4萬元', '超過4萬元', '達4萬元以下', '達4,00元以上'):
+            field = ListingField('salary_text', f'依學經歷、證照核薪(每月經常性薪資{unknown})', '', 'taiwanjobs')
+            self.assertIsNone(fixed_translation(field, 'vi'))
+
     def setUp(self):
         app = Flask(__name__)
         app.config.update(LOCAL_TRANSLATION_ENABLED=True)

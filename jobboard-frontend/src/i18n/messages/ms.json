@@ -469,5 +469,8 @@
   "Spring work assignment": "Tugasan kerja pada musim bunga",
   "Summer work assignment": "Tugasan kerja pada musim panas",
   "Autumn work assignment": "Tugasan kerja pada musim luruh",
-  "Work location: {place}": "Tempat kerja: {place}"
+  "Work location: {place}": "Tempat kerja: {place}",
+  "From {pay}": "Sekurang-kurangnya {pay}",
+  "Up to {pay}": "Sehingga {pay}",
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Gaji ditentukan berdasarkan pendidikan, pengalaman dan sijil kelayakan. Gaji bulanan tetap sekurang-kurangnya {amount}."
 }
