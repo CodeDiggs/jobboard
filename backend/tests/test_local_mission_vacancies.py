@@ -71,6 +71,24 @@ class LocalMissionTests(unittest.TestCase):
             self.assertIsNone(eeas.detail(soup(document),"NZ",url,until-1))
         self.assertIsNone(eeas.detail(soup(html),"NZ",url,until))
 
+    def test_guyana_funded_placement_requires_matching_country_and_host(self):
+        url = eeas.HOST + "/delegations/guyana/example_en"
+        html = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-321">'
+                '<article class="node--type-vacancy node--view-mode-full"><h1>Funded traineeship for graduates</h1>'
+                '<div class="field--name-field-category"><div class="field__item">Trainee</div></div>'
+                '<div class="field--name-field-location-text"><div class="field__item">GUYANA</div></div>'
+                '<div class="field--name-field-deadline"><time datetime="2026-12-18">18.12.2026</time></div>'
+                '<p>A placement within the Political Section of the EU Delegation in Guyana.</p>'
+                '<p>Each trainee receives a monthly grant.</p></article></body></html>')
+        deadline = int(datetime(2026, 12, 18, 4, tzinfo=timezone.utc).timestamp())
+        job = eeas.detail(soup(html), "GY", url, deadline - 1)
+        self.assertEqual((job["country"], job["region"], job["expires_at"]), ("Guyana", "", deadline))
+        for outside in (html.replace(">GUYANA<", ">SURINAME<"),
+                        html.replace("Delegation in Guyana", "Delegation in Suriname"),
+                        html.replace("monthly grant", "certificate")):
+            self.assertIsNone(eeas.detail(soup(outside), "GY", url, deadline - 1))
+        self.assertIsNone(eeas.detail(soup(html), "GY", url, deadline))
+
     def test_peace_corps_requires_job_status_own_advert_and_physical_workplace(self):
         markup = ('<div><h2>REF NO: PC 27-01 Example (1 Position)</h2><p>POSITION: Manager</p>'
                   '<p>OPENING DATE : November 23, 2026</p><p>CLOSING DATE: December 7, 2026 (17:00pm Tanzania Time)</p>'
