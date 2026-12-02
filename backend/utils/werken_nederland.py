@@ -19,6 +19,7 @@ from bs4 import BeautifulSoup, SoupStrainer
 from flask import has_app_context
 
 from extensions import db
+from utils.countries import COUNTRIES
 from utils.feed_common import AGENT, fetch_response
 
 SITE = "https://www.werkenvoornederland.nl"
@@ -34,6 +35,10 @@ ISLAND_BASE = re.compile(
     r"(?:^|[.!?]\s+)(?:je werkt vanuit (?:onze |de )?(?:locatie|vestiging|kantoor) op "
     r"|(?:je |jouw |de )?standplaats\s*(?:is\s+|:\s*)|je werkt (?:op locatie )?op )"
     + CURACAO + r"\b", re.I)
+SINT_MAARTEN_NOTICE = re.compile(r"(?:^|-)(?:sint-maarten|philipsburg)(?:-|$)", re.I)
+# The island ministry's published reference has no geographic label in its URL.
+SINT_MAARTEN_SEED = SITE + "/vacatures/senior-policy-officer-engels-BZK-2026-6884"
+ISLAND_TOWNS = {"sint maarten", "philipsburg"}
 REGISTER = Path(__file__).resolve().parents[1] / "data/dutch-localities.txt"
 LOCALITIES = {name.casefold(): name for name in REGISTER.read_text(encoding="utf-8").splitlines()
               if name and not name.startswith("#")}
@@ -91,14 +96,29 @@ def has_curacao_base(html, towns):
                for section in sections for part in section.select("p, li"))
 
 
-def listing(html, url, *, curacao=False):
+def has_sint_maarten_base(html, towns):
+    if not any(town.casefold() in ISLAND_TOWNS for town in towns):
+        return False
+    body = BeautifulSoup(html, "html.parser")
+    duties = body.select_one("#dit_ga_je_doen_anchor")
+    if not duties:
+        raise ValueError("Missing Sint Maarten job description")
+    text = " ".join(duties.stripped_strings)
+    explicit_base = re.search(r"(?:work(?:ing)? (?:on|in)|based (?:on|in)|standplaats(?: is)?|werkt op) "
+                              r"(?:the (?:small )?island of |het eiland )?(?:Sint Maarten|Philipsburg)\b", text, re.I)
+    island_ministry = re.search(r"Ministry of VROMI\b", text, re.I) and re.search(
+        r"on the (?:small )?island of Sint Maarten\b", text, re.I)
+    return bool(explicit_base or island_ministry)
+
+
+def listing(html, url, *, market="NL"):
     if re.search(r"alle rechten voorbehouden|all rights reserved|(?:deze vacature|deze tekst) mag niet worden overgenomen", html, re.I):
         return None
     head = BeautifulSoup(html, "html.parser", parse_only=SoupStrainer(["script", "link"]))
     canonical = head.select_one('link[rel="canonical"][href]')
     if not canonical or canonical["href"] != url:
-        if curacao:
-            raise ValueError("Missing canonical Curaçao vacancy")
+        if market != "NL":
+            raise ValueError("Missing canonical Dutch Caribbean vacancy")
         return None
     for script in head.select('script[type="application/ld+json"]'):
         data = json.loads(script.get_text(), strict=False)
@@ -114,7 +134,7 @@ def listing(html, url, *, curacao=False):
         closes = datetime.combine(date.fromisoformat(data["validThrough"][:10]), midnight.min, ZONE)
         places = data.get("jobLocation") or []
         towns = []
-        address_countries = ("NL", "CW") if curacao else ("NL",)
+        address_countries = {"NL", market}
         for place in places if isinstance(places, list) else [places]:
             address = place.get("address") or {}
             city = (address.get("addressLocality") or "").strip()
@@ -123,19 +143,21 @@ def listing(html, url, *, curacao=False):
         if not towns or data.get("jobLocationType") == "TELECOMMUTE":
             return None
         country = "Netherlands"
-        if curacao:
-            if not has_curacao_base(html, towns):
+        if market != "NL":
+            verifies_base = {"CW": has_curacao_base, "SX": has_sint_maarten_base}[market]
+            if not verifies_base(html, towns):
                 return None
-            country, towns = "Curaçao", [""]  # The publisher identifies the island, without naming a city.
+            country = COUNTRIES[market].name
+            towns = ["Philipsburg" if market == "SX" and "philipsburg" in {t.casefold() for t in towns} else ""]
         return {"id": ref, "title": title, "company": company, "country": country, "region": towns[0],
                 "locations": [(country, town) for town in towns[1:]], "apply_url": url,
                 "opens": opens.isoformat(), "expires_at": int(closes.timestamp())}
-    if curacao:
-        raise ValueError("Missing job posting on Curaçao vacancy")
+    if market != "NL":
+        raise ValueError("Missing job posting on Dutch Caribbean vacancy")
     return None
 
 
-def download(url, *, curacao=False):
+def download(url, *, market="NL"):
     # Four readers, each paused before every request, stay below the published 10 requests/second.
     if not hasattr(HTTP, "session"):
         HTTP.session = requests.Session()
@@ -150,24 +172,48 @@ def download(url, *, curacao=False):
             response.raise_for_status()
             if response.status_code != 200 or "text/html" not in response.headers.get("Content-Type", ""):
                 return False, None
-            return True, listing(response.content.decode("utf-8-sig"), url, curacao=curacao)
+            return True, listing(response.content.decode("utf-8-sig"), url, market=market)
     except (requests.RequestException, UnicodeError, json.JSONDecodeError):
         # Retry just this notice on the next inventory pass. Never cache an error as a withdrawal.
         return False, None
 
 
-def fetch_curacao():
+def national_cache_path():
+    if has_app_context() and db.engine.dialect.name == "sqlite" and db.engine.url.database not in (None, ":memory:"):
+        return Path(db.engine.url.database).with_suffix(".werken-nl.sqlite")
+    return None
+
+
+def island_candidates(market, manifest):
+    pattern = SINT_MAARTEN_NOTICE if market == "SX" else ISLAND_NOTICE
+    urls = {url for url in manifest if pattern.search(unquote(url.rsplit("/", 1)[-1]))}
+    if market == "SX":
+        if SINT_MAARTEN_SEED in manifest:
+            urls.add(SINT_MAARTEN_SEED)
+        # The national collector already visits each dated notice. Recheck the original
+        # island duties when that inventory identifies another island workplace.
+        path = national_cache_path()
+        if path and path.is_file():
+            with closing(sqlite3.connect(path, timeout=15)) as cache:
+                if cache.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='notices'").fetchone():
+                    for url, record in cache.execute("SELECT url, record FROM notices"):
+                        if url in manifest and (job := json.loads(record)):
+                            towns = [job["region"], *(place for _, place in job.get("locations", []))]
+                            if any(town.casefold() in ISLAND_TOWNS for town in towns):
+                                urls.add(url)
+    return sorted(urls)
+
+
+def fetch_island(market):
     now = datetime.now(ZONE)
     seen = set()
-    for url in inventory():
-        if not ISLAND_NOTICE.search(unquote(url.rsplit("/", 1)[-1])):
-            continue
-        verified, job = download(url, curacao=True)
+    for url in island_candidates(market, inventory()):
+        verified, job = download(url, market=market)
         if not verified:
-            raise ValueError("Incomplete Curaçao vacancy check")
+            raise ValueError(f"Incomplete {COUNTRIES[market].name} vacancy check")
         if job and job.pop("opens") <= now.date().isoformat() and now.timestamp() < job["expires_at"]:
             if job["id"] in seen:
-                raise ValueError("Repeated Curaçao vacancy identifier")
+                raise ValueError(f"Repeated {market} vacancy identifier")
             seen.add(job["id"])
             yield job
 
@@ -194,9 +240,7 @@ def verified_jobs(manifest, stored):
 
 def fetch_werken_nederland(publish_progress=None):
     manifest = inventory()
-    filename = ":memory:"
-    if has_app_context() and db.engine.dialect.name == "sqlite" and db.engine.url.database not in (None, ":memory:"):
-        filename = Path(db.engine.url.database).with_suffix(".werken-nl.sqlite")
+    filename = national_cache_path() or ":memory:"
     with closing(sqlite3.connect(filename, timeout=15)) as cache:
         cache.execute("CREATE TABLE IF NOT EXISTS notices (url TEXT PRIMARY KEY, stamp TEXT, record TEXT)")
         stored = {url: (stamp, row) for url, stamp, row in cache.execute("SELECT url,stamp,record FROM notices")}

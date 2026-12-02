@@ -79,12 +79,12 @@ class PublisherUpdatesTests(unittest.TestCase):
                     + json.dumps(item if data is None else data) + '</script>'
                     + f'<section id="bijzonderheden_anchor"><p>{text}</p></section>'
                     + f'<aside><p>{base}</p></aside>')
-        row = werken_nederland.listing(notice(), url, curacao=True)
+        row = werken_nederland.listing(notice(), url, market="CW")
         self.assertEqual((row["country"], row["region"], row["locations"]), ("Curaçao", "", []))
         with patch.object(werken_nederland, "inventory", return_value={url: "1", url.replace("curacao", "utrecht"): "2"}), \
              patch.object(werken_nederland, "download", return_value=(True, row.copy())) as download:
             published, = source_rows("werkencw")
-            download.assert_called_once_with(url, curacao=True)
+            download.assert_called_once_with(url, market="CW")
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
         with app.app_context():
             publish_snapshot("werkencw", [published], 1)
@@ -97,9 +97,29 @@ class PublisherUpdatesTests(unittest.TestCase):
         for html in (notice("Je werkt in Den Haag en reist soms naar Curaçao."),
                      notice().replace('"addressLocality": "Curacao"', '"addressLocality": "Willemstad"'),
                      notice(data=dict(item, jobLocationType="TELECOMMUTE")), notice() + "Alle rechten voorbehouden"):
-            self.assertIsNone(werken_nederland.listing(html, url, curacao=True))
+            self.assertIsNone(werken_nederland.listing(html, url, market="CW"))
         with self.assertRaisesRegex(ValueError, "employer text"):
-            werken_nederland.listing(notice().replace("bijzonderheden_anchor", "related"), url, curacao=True)
+            werken_nederland.listing(notice().replace("bijzonderheden_anchor", "related"), url, market="CW")
+
+    def test_sint_maarten_ministry_reference_requires_the_island_as_workplace(self):
+        url = werken_nederland.SINT_MAARTEN_SEED
+        item = {"@type": "JobPosting", "title": "Policy Officer", "identifier": {"value": "SXM/99/1"},
+                "hiringOrganization": {"name": "Ministry"}, "datePosted": "2000-01-01", "validThrough": "2099-06-30",
+                "jobLocation": {"address": {"addressCountry": "NL", "addressLocality": "Sint Maarten"}}}
+        def notice(duties):
+            return (f'<link rel="canonical" href="{url}"><script type="application/ld+json">'
+                    + json.dumps(item) + f'</script><section id="dit_ga_je_doen_anchor">{duties}</section>')
+        html = notice("You will work on the small island of Sint Maarten.")
+        job = werken_nederland.listing(html, url, market="SX")
+        self.assertEqual((job["country"], job["region"], job["id"]), ("Sint Maarten (Dutch part)", "", "SXM/99/1"))
+        self.assertIsNone(werken_nederland.listing(notice("Based in the village in North Holland."), url, market="SX"))
+        self.assertIsNone(werken_nederland.listing(html.replace('"addressLocality": "Sint Maarten"',
+                                                               '"addressLocality": "Den Haag"'), url, market="SX"))
+        with patch.object(werken_nederland, "inventory", return_value={url: "1", url.replace("BZK", "RVB"): "2"}), \
+             patch.object(werken_nederland, "download", return_value=(True, job.copy())) as download:
+            result, = source_rows("werkensx")
+            download.assert_called_once_with(url, market="SX")
+        self.assertEqual(result["apply_url"], url)
 
     def test_curacao_excludes_closed_and_future_notices_and_rejects_incomplete_checks(self):
         first = werken_nederland.SITE + "/vacatures/example-curacao-1"
