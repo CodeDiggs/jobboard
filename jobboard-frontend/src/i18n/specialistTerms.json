@@ -25,6 +25,22 @@
     {
       "source": "\\b(?:operationssjukskötersk(?:a|an|or|orna)|operating (?:room|theatre|theater) nurses?)\\b",
       "meaning": "(?:điều dưỡng|y tá)\\s+(?:(?:ở|tại)\\s+)?(?:(?:phòng|buồng)\\s+(?:mổ|phẫu thuật)|chu phẫu|phẫu thuật)"
+    },
+    {
+      "source": "\\b(?:vinteruppdrag(?:et|en|ets|ens|s)?|winter (?:work|staffing|nursing) assignments?)\\b",
+      "meaning": "^(?![\\s\\S]*(?:bài tập|bài luyện tập|diễn tập|tập trận)\\s+(?:(?:vào|trong)\\s+)?mùa đông)(?=[\\s\\S]*mùa đông)(?=[\\s\\S]*(?:công (?:việc|tác)|làm việc|việc làm|nhiệm vụ|đợt làm|ca (?:làm|trực)|hợp đồng|đợt công tác))"
+    },
+    {
+      "source": "\\b(?:våruppdrag(?:et|en|ets|ens|s)?|spring (?:work|staffing|nursing) assignments?)\\b",
+      "meaning": "^(?![\\s\\S]*(?:bài tập|bài luyện tập|diễn tập|tập trận)\\s+(?:(?:vào|trong)\\s+)?mùa xuân)(?=[\\s\\S]*mùa xuân)(?=[\\s\\S]*(?:công (?:việc|tác)|làm việc|việc làm|nhiệm vụ|đợt làm|ca (?:làm|trực)|hợp đồng|đợt công tác))"
+    },
+    {
+      "source": "\\b(?:sommaruppdrag(?:et|en|ets|ens|s)?|summer (?:work|staffing|nursing) assignments?)\\b",
+      "meaning": "^(?![\\s\\S]*(?:bài tập|bài luyện tập|diễn tập|tập trận)\\s+(?:(?:vào|trong)\\s+)?mùa (?:hè|hạ))(?=[\\s\\S]*mùa (?:hè|hạ))(?=[\\s\\S]*(?:công (?:việc|tác)|làm việc|việc làm|nhiệm vụ|đợt làm|ca (?:làm|trực)|hợp đồng|đợt công tác))"
+    },
+    {
+      "source": "\\b(?:höstuppdrag(?:et|en|ets|ens|s)?|(?:autumn|fall) (?:work|staffing|nursing) assignments?)\\b",
+      "meaning": "^(?![\\s\\S]*(?:bài tập|bài luyện tập|diễn tập|tập trận)\\s+(?:(?:vào|trong)\\s+)?mùa thu)(?=[\\s\\S]*mùa thu)(?=[\\s\\S]*(?:công (?:việc|tác)|làm việc|việc làm|nhiệm vụ|đợt làm|ca (?:làm|trực)|hợp đồng|đợt công tác))"
     }
   ],
   "en": [
@@ -39,6 +55,22 @@
     {
       "source": "\\b(?:operationssjukskötersk(?:a|an|or|orna)|operating (?:room|theatre|theater) nurses?)\\b",
       "meaning": "\\b(?:(?:operating (?:room|theatre|theater)|perioperative|surgical|scrub) nurses?|nurses? (?:in|for) (?:the )?operating (?:room|theatre|theater))\\b"
+    },
+    {
+      "source": "\\b(?:vinteruppdrag(?:et|en|ets|ens|s)?|winter (?:work|staffing|nursing) assignments?)\\b",
+      "meaning": "^(?![\\s\\S]*\\bwinter (?:exercises?|homework|drills?)\\b)(?=[\\s\\S]*\\bwinter\\b)(?=[\\s\\S]*\\b(?:assignments?|jobs?|staffing|work(?:ing)?|placements?|shifts?|postings?|posts?|contracts?|engagements?)\\b)"
+    },
+    {
+      "source": "\\b(?:våruppdrag(?:et|en|ets|ens|s)?|spring (?:work|staffing|nursing) assignments?)\\b",
+      "meaning": "^(?![\\s\\S]*\\bspring (?:exercises?|homework|drills?)\\b)(?=[\\s\\S]*\\bspring\\b)(?=[\\s\\S]*\\b(?:assignments?|jobs?|staffing|work(?:ing)?|placements?|shifts?|postings?|posts?|contracts?|engagements?)\\b)"
+    },
+    {
+      "source": "\\b(?:sommaruppdrag(?:et|en|ets|ens|s)?|summer (?:work|staffing|nursing) assignments?)\\b",
+      "meaning": "^(?![\\s\\S]*\\bsummer (?:exercises?|homework|drills?)\\b)(?=[\\s\\S]*\\bsummer\\b)(?=[\\s\\S]*\\b(?:assignments?|jobs?|staffing|work(?:ing)?|placements?|shifts?|postings?|posts?|contracts?|engagements?)\\b)"
+    },
+    {
+      "source": "\\b(?:höstuppdrag(?:et|en|ets|ens|s)?|(?:autumn|fall) (?:work|staffing|nursing) assignments?)\\b",
+      "meaning": "^(?![\\s\\S]*\\b(?:autumn|fall) (?:exercises?|homework|drills?)\\b)(?=[\\s\\S]*\\b(?:autumn|fall)\\b)(?=[\\s\\S]*\\b(?:assignments?|jobs?|staffing|work(?:ing)?|placements?|shifts?|postings?|posts?|contracts?|engagements?)\\b)"
     }
   ]
 }

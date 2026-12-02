@@ -463,5 +463,10 @@
   "Interest in mechanics": "Interés por la mecánica",
   "Interest in technology": "Interés por la tecnología",
   "Interest in electronics": "Interés por la electrónica",
-  "Interest in electrical engineering": "Interés por la ingeniería eléctrica"
+  "Interest in electrical engineering": "Interés por la ingeniería eléctrica",
+  "Winter work assignment": "Asignación de trabajo en invierno",
+  "Spring work assignment": "Asignación de trabajo en primavera",
+  "Summer work assignment": "Asignación de trabajo en verano",
+  "Autumn work assignment": "Asignación de trabajo en otoño",
+  "Work location: {place}": "Lugar de trabajo: {place}"
 }

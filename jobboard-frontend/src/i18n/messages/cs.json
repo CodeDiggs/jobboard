@@ -463,5 +463,10 @@
   "Interest in mechanics": "Zájem o mechaniku",
   "Interest in technology": "Zájem o techniku",
   "Interest in electronics": "Zájem o elektroniku",
-  "Interest in electrical engineering": "Zájem o elektrotechniku"
+  "Interest in electrical engineering": "Zájem o elektrotechniku",
+  "Winter work assignment": "Pracovní nasazení v zimě",
+  "Spring work assignment": "Pracovní nasazení na jaře",
+  "Summer work assignment": "Pracovní nasazení v létě",
+  "Autumn work assignment": "Pracovní nasazení na podzim",
+  "Work location: {place}": "Místo výkonu práce: {place}"
 }

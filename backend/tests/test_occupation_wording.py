@@ -122,7 +122,7 @@ class OccupationQualifierTests(unittest.TestCase):
             self.assertEqual(value, fixed_translation(field._replace(text=titles[1]), lang))
             self.assertTrue(value and facts_preserved(titles[0], value))
         self.assertEqual(fixed_translation(field, 'vi'), 'Thợ lắp thiết bị điện · Có hứng thú với cơ khí')
-        for original in ('Elmontör med eller utan erfarenhet', 'Ingen elmontör sökes till Nordverk',
+        for original in ('Elmontör med eller utan erfarenhet', 'Ingen elmontör sökes för Nordverk',
                          'Elmontör till enheten endast på helger', 'Kock eller elmontör till teamet'):
             row = {'title': original}
             with Flask(__name__).app_context(), patch.object(listing_translation, 'translations_for', return_value={}), \
@@ -131,13 +131,13 @@ class OccupationQualifierTests(unittest.TestCase):
                 self.assertEqual(row['translation']['fields'], {})
 
     def test_qualifier_can_finish_independently_without_rewriting_the_occupation(self):
-        title, tail = 'Elmontör sökes till Nordverk (heltid)', 'till Nordverk'
+        title, tail = 'Elmontör sökes för Nordverk (heltid)', 'för Nordverk'
         expected = 'Tuyển dụng: Thợ lắp thiết bị điện · {} · Toàn thời gian'
         row = {'title': title}
         with Flask(__name__).app_context(), patch.object(listing_translation, 'translations_for', return_value={}) as cloud, \
                 patch.object(listing_translation, 'local_translations', return_value={}) as local:
             for wrong in ({tail: 'cho Nordbank'}, {tail: 'bắt buộc đến Nordverk'}, {tail: tail},
-                          {'Elmontör sökes till Nordverk': 'Máy đo điện cho Nordverk'}):
+                          {'Elmontör sökes för Nordverk': 'Máy đo điện cho Nordverk'}):
                 cloud.return_value = wrong
                 listing_translation.translate_listings([row], 'vi')
                 state = row['translation']
@@ -161,3 +161,59 @@ class OccupationQualifierTests(unittest.TestCase):
             listing_translation.translate_listings([row], 'zh-Hans')
             self.assertIn('为Nordverk', row['translation']['fields']['title'])
             self.assertEqual(row['title'], title)
+
+    def test_seasonal_work_and_places_are_independent_of_the_employer_and_occupation(self):
+        title = 'Undersköterska sökes för vinteruppdrag på Vestlandet  - Norge'
+        row = {'title': title, 'description': 'Undersköterska sökes för vinteruppdrag på Vestlandet\nEmploi Helse AS'}
+        expected = 'Tuyển dụng: Phụ tá điều dưỡng · Đợt làm việc mùa đông · Nơi làm việc: Vestlandet'
+        with Flask(__name__).app_context(), patch.object(listing_translation, 'translations_for', return_value={}), \
+                patch.object(listing_translation, 'local_translations', return_value={}):
+            listing_translation.translate_listings([row], 'vi')
+            self.assertEqual(row['translation']['fields']['title'], expected + ', Na Uy')
+            self.assertEqual(row['translation']['fields']['description'].splitlines()[0], expected)
+            self.assertEqual(row['title'], title)
+        for season, english in [('vinter', 'Winter'), ('vår', 'Spring'), ('sommar', 'Summer'), ('höst', 'Autumn')]:
+            text = f'Elmontör till {season}uppdrag i Kiruna!'
+            field = listing_field({'title': text}, 'title')
+            for lang in LANGUAGES:
+                value = fixed_translation(field, lang)
+                self.assertTrue(value and 'Kiruna' in value and facts_preserved(text, value), (lang, text, value))
+            self.assertIn(english + ' work assignment', fixed_translation(field, 'en'))
+        for tail in ('för vinteruppdrag i Kiruna uteslutande på helger', 'för vinteruppdrag i Kiruna – tills vidare'):
+            self.assertIsNone(fixed_translation(listing_field({'title': 'Elmontör ' + tail}, 'title'), 'vi'))
+        standalone = listing_field({'title': 'Höstuppdrag i Varberg!'}, 'title')
+        self.assertEqual(fixed_translation(standalone, 'vi'), 'Đợt làm việc mùa thu · Nơi làm việc: Varberg!')
+
+    def test_staffing_does_not_become_homework_or_a_different_season(self):
+        source = 'Teamet erbjuder sommaruppdrag under 6 veckor.'
+        for lang, good, incorrect in [
+                ('vi', 'Nhóm có đợt làm việc mùa hè kéo dài 6 tuần.',
+                 ['Nhóm có các bài tập mùa hè kéo dài 6 tuần.', 'Đợt làm việc mùa đông kéo dài 6 tuần.',
+                  'Công việc của nhóm gồm các bài tập mùa hè trong 6 tuần.']),
+                ('en', 'The team offers summer assignments for 6 weeks.',
+                 ['The team offers summer exercises for 6 weeks.', 'The team offers winter work for 6 weeks.'])]:
+            self.assertTrue(plausible_output(source, good, lang))
+            for wrong in incorrect:
+                self.assertFalse(plausible_output(source, wrong, lang), wrong)
+        self.assertTrue(plausible_output('Sommarövningar i 6 veckor.', 'Các bài tập mùa hè kéo dài 6 tuần.', 'vi'))
+
+    def test_a_named_workplace_keeps_its_publisher_spelling_in_both_views(self):
+        cases = [
+            ({'title': 'Elmontör sökes till Norge'}, 'Nơi làm việc: Na Uy', True),
+            ({'title': 'Elmontör sökes till Nordverk', 'company': 'Nordverk'}, 'Nơi làm việc: Nordverk', True),
+            ({'title': 'Elmontör sökes till Kiruna', 'region': 'Kiruna'}, 'Nơi làm việc: Kiruna', True),
+            ({'title': 'Elmontör sökes till Neoplan'}, 'Nơi làm việc: Neoplan', False),
+            ({'title': 'Elmontör sökes till Nordverk (heltid)'}, 'Nơi làm việc: Nordverk · Toàn thời gian', False),
+        ]
+        with Flask(__name__).app_context(), patch.object(listing_translation, 'translations_for', return_value={}), \
+                patch.object(listing_translation, 'local_translations', return_value={}):
+            for item, suffix, complete in cases:
+                for summary in (False, True):
+                    row = item.copy()
+                    listing_translation.translate_listings([row], 'vi', summary=summary)
+                    t = row['translation']
+                    self.assertEqual(t['fields']['title'], 'Tuyển dụng: Thợ lắp thiết bị điện · ' + suffix)
+                    self.assertEqual(t['complete'], complete)
+                    self.assertNotIn('original_title_range', t)
+        for name in ('Dig', 'ett nytt uppdrag', 'kunden i Kiruna', 'Kiruna eller Luleå'):
+            self.assertIsNone(fixed_translation(listing_field({'title': 'Elmontör sökes till ' + name}, 'title'), 'vi'))

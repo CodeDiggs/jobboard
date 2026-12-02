@@ -23,6 +23,7 @@ from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_de
 from utils.qualification_terms import STRENGTH, qualification, qualification_sentences
 from utils.site_language import LANGUAGES, match_language
 from utils.specialist_terms import specialist_sentences
+from utils.swedish_assignments import location_label
 from utils.translation_text import (fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field,
                                     plausible_output, qualifier_name_preserved, same_wording, swedish_title_qualifier)
 
@@ -353,20 +354,25 @@ def translate_listings(listings, target, *, summary=False):
         work[field] = None
     translated = {field: value for field in work if (value := fixed_translation(field, target)) is not None}
     reviewed = set(translated)
-    qualifiers = {}
+    qualifiers, published_names = {}, {}
     for field in work:
         if field.kind == "title" and field not in reviewed and (prefix := swedish_title_qualifier(field, target)):
+            if prefix.workplace:
+                # A capitalized name may refer to a client, town or department.
+                # Keep the published name until independently identified.
+                published_names[field] = prefix.with_ending(location_label(prefix.workplace, target), target)
+                continue
             tail = field._replace(kind="title_qualifier", text=prefix.detail, language="sv")
             qualifiers[field] = (prefix, tail)
     # The same batch can still supply a faithful translation of the complete title.
     work.update(dict.fromkeys(tail for _, tail in qualifiers.values()))
-    pending = [field for field in work if field not in translated]
+    pending = [field for field in work if field not in translated and field not in published_names]
     cloud = translations_for(dict.fromkeys(field.text for field in pending), target)
     translated.update({field: value for field in pending if (value := cloud.get(field.text)) is not None
                        and safe_fragment_output(field, value, target)})
     local = local_translations([field for field in pending if field not in translated], target)
     translated.update({field: value for field, value in local.items() if safe_fragment_output(field, value, target)})
-    partial, original_ranges, title_ranges = {}, {}, {}
+    partial, original_ranges, title_ranges = published_names.copy(), {}, {}
     title_qualifier_languages = {}
     for field, (prefix, tail) in qualifiers.items():
         if tail in translated:
@@ -396,6 +402,8 @@ def translate_listings(listings, target, *, summary=False):
         display = plan.render(field.text, role_display, target)
         start = plan.role_start if display == field.text else display.index(role_display)
         partial[field] = display
+        if role in published_names:
+            continue
         if role in title_qualifier_languages:
             left, right = title_ranges[role]
             title_ranges[field] = (start + left, start + right)
