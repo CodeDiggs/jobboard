@@ -419,5 +419,11 @@
   "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "Bewerbende müssen sofort oder innerhalb von zwei Wochen für das Auswahlverfahren zur Verfügung stehen. Der geplante Einsatzbeginn ist der {date}.",
   "Language: {first}": "Sprache: {first}",
   "Languages: {first} and {second}": "Sprachen: {first} und {second}",
-  "Languages: {first} or {second}": "Sprachen: {first} oder {second}"
+  "Languages: {first} or {second}": "Sprachen: {first} oder {second}",
+  "{role} (level {level})": "{role} (Stufe {level})",
+  "Fixed-term": "Befristet",
+  "Fixed-term contract": "Befristeter Vertrag",
+  "Maternity cover": "Mutterschaftsvertretung",
+  "Contract type: {value}": "Vertragsart: {value}",
+  "Working pattern: {value}": "Arbeitszeitmodell: {value}"
 }

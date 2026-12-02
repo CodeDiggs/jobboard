@@ -18,9 +18,10 @@ from bs4 import BeautifulSoup
 from flask import current_app
 
 from utils.countries import country_code
+from utils.employment_terms import qualified_title
 from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_description_parts
 from utils.site_language import LANGUAGES, match_language
-from utils.translation_text import FACT, fixed_translation, listing_field, plausible_output, same_wording
+from utils.translation_text import FACT, facts_preserved, fixed_translation, listing_field, plausible_output, same_wording
 
 TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
 FIELDS = ("title", "description", "salary_text", "visa_type")
@@ -306,8 +307,15 @@ def translate_listings(listings, target, *, summary=False):
     originals = [{key: listing_field(row, key) for key in display_fields
                   if isinstance(row.get(key), str) and row[key].strip()} for row in listings]
     all_fields = dict.fromkeys(field for row in originals for field in row.values())
-    parts, work = {}, {}
+    parts, titles, work = {}, {}, {}
     for field in all_fields:
+        # Unknown occupations may still have unambiguous, delimited employment terms.
+        if field.kind == "title" and (plan := qualified_title(field.text, field.source)):
+            if plan.separated and fixed_translation(field, target) is None:
+                role = field._replace(text=plan.role)
+                titles[field] = (plan, role)
+                work[role] = None
+                continue
         # Official multi-line announcements have a single exact rendering.
         if field.kind == "description" and fixed_translation(field, target) is None:
             units = description_units(field, target)
@@ -322,7 +330,20 @@ def translate_listings(listings, target, *, summary=False):
     cloud = translations_for(dict.fromkeys(field.text for field in pending), target)
     translated.update({field: cloud[field.text] for field in pending if field.text in cloud})
     translated.update(local_translations([field for field in pending if field not in translated], target))
-    partial, original_ranges = {}, {}
+    partial, original_ranges, title_ranges = {}, {}, {}
+    for field, (plan, role) in titles.items():
+        if role in translated:
+            value = plan.render(field.text, translated[role], target)
+            if facts_preserved(field.text, value):
+                translated[field] = value
+                if role in reviewed:
+                    reviewed.add(field)
+                continue
+        # Keep the readable conditions when the occupation needs another translation attempt.
+        display = plan.render(field.text, role.text, target)
+        start = plan.role_start if display == field.text else display.index(role.text)
+        partial[field] = display
+        title_ranges[field] = (start, start + len(role.text))
     for field, units in parts.items():
         output, remaining = assemble_description(units, translated)
         if remaining:
@@ -343,6 +364,8 @@ def translate_listings(listings, target, *, summary=False):
         if source.get("description") in original_ranges:
             # Unicode code-point offsets into the displayed description (or its original).
             row["translation"]["original_description_ranges"] = original_ranges[source["description"]]
+        if source.get("title") in title_ranges:
+            row["translation"]["original_title_range"] = title_ranges[source["title"]]
         for place in [row, *row.get("locations", [])]:
             if place.get("country"):
                 place["country_code"] = country_code(place["country"])

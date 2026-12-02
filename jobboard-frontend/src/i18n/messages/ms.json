@@ -419,5 +419,11 @@
   "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "Calon mesti bersedia untuk menjalani proses pengambilan pekerja dengan segera atau dalam tempoh dua minggu. Tarikh mula yang dirancang ialah {date}.",
   "Language: {first}": "Bahasa: {first}",
   "Languages: {first} and {second}": "Bahasa: {first} dan {second}",
-  "Languages: {first} or {second}": "Bahasa: {first} atau {second}"
+  "Languages: {first} or {second}": "Bahasa: {first} atau {second}",
+  "{role} (level {level})": "{role} (tahap {level})",
+  "Fixed-term": "Bertempoh tetap",
+  "Fixed-term contract": "Kontrak tempoh tetap",
+  "Maternity cover": "Pengganti semasa cuti bersalin",
+  "Contract type: {value}": "Jenis kontrak: {value}",
+  "Working pattern: {value}": "Waktu kerja: {value}"
 }

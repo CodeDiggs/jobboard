@@ -419,5 +419,11 @@
   "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "應徵者須能立即或在兩週內參加甄選。預計到職日為{date}。",
   "Language: {first}": "語言：{first}",
   "Languages: {first} and {second}": "語言：{first}和{second}",
-  "Languages: {first} or {second}": "語言：{first}或{second}"
+  "Languages: {first} or {second}": "語言：{first}或{second}",
+  "{role} (level {level})": "{role}（職務等級 {level}）",
+  "Fixed-term": "定期",
+  "Fixed-term contract": "定期契約",
+  "Maternity cover": "產假職務代理",
+  "Contract type: {value}": "合約類型：{value}",
+  "Working pattern: {value}": "工作安排：{value}"
 }

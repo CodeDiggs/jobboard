@@ -362,6 +362,102 @@ class OfflineListingTests(unittest.TestCase):
             self.assertTrue(facts_preserved(title, expected))
             self.assertIsNone(fixed_translation(field._replace(text=title + " with extra duties"), "vi"))
 
+    def test_unseen_title_combinations_use_the_role_and_each_employment_condition(self):
+        cases = [
+            ("dfevacancies", "Level 7 Learning Support Assistant (part-time, fixed-term)",
+             "Nhân viên hỗ trợ học tập bậc 7 · Bán thời gian · Hợp đồng có thời hạn"),
+            ("dfevacancies", "Teaching assistants: Level 3 (Maternity Leave Cover) (8419)",
+             "Trợ giảng bậc 3 · Thay người nghỉ thai sản (8419)"),
+            ("another employer", "Maintenance technician (part-time, temporary)",
+             "Kỹ thuật viên bảo trì · Bán thời gian · Tạm thời"),
+            ("a new publisher", "Maternity cover – Physiotherapist",
+             "Chuyên viên vật lý trị liệu · Thay người nghỉ thai sản"),
+            ("leforem", "Chauffeur (à temps partiel) (H/F/X)", "Tài xế · Bán thời gian (H/F/X)"),
+        ]
+        with patch.object(listing_translation, "run_local_fields") as worker:
+            for source, original, expected in cases:
+                self.assertNotIn(original, reviewed_titles().get(source, {}))
+                row = {"source": source, "title": original}
+                listing_translation.translate_listings([row], "vi", summary=True)
+                self.assertEqual(row["translation"]["fields"]["title"], expected, original)
+                self.assertTrue(row["translation"]["reviewed"])
+                self.assertTrue(facts_preserved(original, expected))
+                self.assertEqual(row["title"], original)
+            worker.assert_not_called()
+        for target in LANGUAGES:
+            role = listing_field({"title": "Teaching Assistant", "source": "dfevacancies"}, "title")
+            title = role._replace(text="Teaching Assistant - Level 4 (Maternity Cover)")
+            value = fixed_translation(title, target)
+            self.assertIsNotNone(value, target)
+            self.assertTrue(facts_preserved(title.text, value))
+            if target == "en":
+                self.assertEqual(value, title.text)
+
+    def test_unknown_role_is_translated_separately_and_never_marked_reviewed(self):
+        source = "Maternity cover – 🌱 Orchard logistics coordinator"
+        core = "🌱 Orchard logistics coordinator"
+        row = {"source": "a new publisher", "title": source}
+        with patch.object(listing_translation, "translations_for", return_value={}) as cloud, \
+                patch.object(listing_translation, "local_translations", return_value={}) as local:
+            listing_translation.translate_listings([row], "vi")
+            self.assertEqual(list(cloud.call_args.args[0]), [core])
+            self.assertEqual([f.text for f in local.call_args.args[0]], [core])
+            t = row["translation"]
+            self.assertFalse(t["complete"])
+            self.assertFalse(t["reviewed"])
+            self.assertEqual(t["missing"], ["title"])
+            original = t["fields"]["title"]
+            start, end = t["original_title_range"]
+            self.assertEqual(original[start:end], core)
+            self.assertIn("Thay người nghỉ thai sản", original)
+            cloud.return_value = {core: "🌱 Điều phối viên hậu cần vườn cây"}
+            listing_translation.translate_listings([row], "vi")
+            t = row["translation"]
+            self.assertTrue(t["complete"])
+            self.assertFalse(t["reviewed"])
+            self.assertEqual(t["fields"]["title"], "🌱 Điều phối viên hậu cần vườn cây · Thay người nghỉ thai sản")
+            self.assertNotIn("original_title_range", t)
+            self.assertEqual(row["title"], source)
+            cloud.return_value = {}
+            row["title"] = "Maternity Cover - Cover"
+            listing_translation.translate_listings([row], "en")
+            start, end = row["translation"]["original_title_range"]
+            self.assertEqual((start, end), (len("Maternity Cover - "), len(row["title"])))
+
+    def test_ambiguous_title_conditions_and_negative_claims_remain_intact(self):
+        with patch.object(listing_translation, "translations_for", return_value={}) as cloud, \
+                patch.object(listing_translation, "local_translations", return_value={}):
+            for original in ("Permanent Secretary", "Temporary Works Engineer", "Permanent Makeup Artist",
+                             "Teacher (not permanent)", "Teacher (part-time or full-time)",
+                             "Teacher - part time, full time", "Teacher - not full time", "Teacher - full time or part time",
+                             "Teacher (must have a Level 7 qualification)", "Teacher (maternity leave benefits)"):
+                row = {"source": "dfevacancies", "title": original}
+                listing_translation.translate_listings([row], "vi")
+                self.assertEqual(list(cloud.call_args.args[0]), [original], original)
+                self.assertEqual(row["translation"]["fields"], {})
+            protected = {"title": "Temporary Works Engineer (Part-Time)"}
+            listing_translation.translate_listings([protected], "vi")
+            self.assertEqual(list(cloud.call_args.args[0]), ["Temporary Works Engineer"])
+
+    def test_contracts_and_workload_are_reused_in_descriptions_across_publishers(self):
+        source = "Anställningsform: Tidsbegränsad anställning.\nOmfattning: Heltid, 100 %\nOmfattning: 75%"
+        expected = "Loại hợp đồng: Có thời hạn\nThời gian làm việc: Toàn thời gian · 100 %\nThời gian làm việc: 75%"
+        with patch.object(listing_translation, "local_translations", return_value={}):
+            for publisher in ("platsbanken", "different-publisher"):
+                row = {"source": publisher, "description": source}
+                listing_translation.translate_listings([row], "vi")
+                self.assertTrue(row["translation"]["reviewed"])
+                self.assertEqual(row["translation"]["fields"]["description"], expected)
+                self.assertEqual(row["description"], source)
+        for original in ("Contract type: not permanent", "Working pattern: 50% or 75%",
+                         "Working pattern: 20%, 80%", "Omfattning: minst 75%", "Contract type: temporary until 2028"):
+            field = listing_field({"description": original}, "description")
+            self.assertIsNone(fixed_translation(field, "vi"))
+        french = listing_field({"description": "Type de contrat: contrat à durée déterminée"}, "description")
+        self.assertEqual(fixed_translation(french, "vi"), "Loại hợp đồng: Có thời hạn")
+        self.assertEqual(fixed_translation(french, "en"), "Contract type: Fixed-term")
+        self.assertEqual(fixed_translation(french, "fr"), french.text)
+
     def test_swedish_language_labels_preserve_both_languages_and_the_operator(self):
         text = 'Språk: Svenska och engelska'
         field = ListingField('description', text, '', 'platsbanken')

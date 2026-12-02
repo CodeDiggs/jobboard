@@ -219,7 +219,7 @@ def exercise_device_fallback(browser, origin):
         models = """
           Object.defineProperty(window, 'LanguageDetector', { configurable: true, value: {
             availability: async () => 'available',
-            create: async () => ({ detect: async text => [{ detectedLanguage: text.startsWith('Vacancy') ? 'en' : 'ms', confidence: 0.99 }] })
+            create: async () => ({ detect: async text => [{ detectedLanguage: text.startsWith('Vacancy') || text.startsWith('🌱') ? 'en' : 'ms', confidence: 0.99 }] })
           }});
           Object.defineProperty(window, 'Translator', { configurable: true, value: {
             availability: async () => 'available',
@@ -255,6 +255,30 @@ def exercise_device_fallback(browser, origin):
         expect(dialog.locator(".description")).to_have_text("🙂 岗位介绍。 很遗憾，我们无法提供搬迁协助或签证担保。\n\n其他条件。")
         expect(dialog.locator(".listing-language small")).to_have_text("机器翻译")
         print("Passed completion of independent original passages without replacing the checked visa condition", flush=True)
+    finally:
+        context.close()
+
+    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        role = "🌱 Orchard logistics coordinator"
+        translated = "🌱 Điều phối viên hậu cần vườn cây"
+        original_title = "Maternity cover – " + role
+        rendered_title = translated + " · Thay người nghỉ thai sản"
+        page.add_init_script("(() => { const terms = " + json.dumps({role: translated}) + ";" + models + " })();")
+        page.goto(origin + "/?country=IE")
+        card = page.locator("article.job-card").first
+        card.scroll_into_view_if_needed()
+        expect(card.get_by_role("button", name=rendered_title)).to_be_visible()
+        expect(card.locator(".listing-language small")).to_have_text("Bản dịch máy")
+        card.get_by_role("button", name=rendered_title).click()
+        dialog = page.get_by_role("dialog")
+        expect(dialog.get_by_role("heading", name=rendered_title)).to_be_visible()
+        expect(dialog.locator(".description")).to_have_text("Loại hợp đồng: Có thời hạn")
+        dialog.get_by_role("button", name="Xem bản gốc").click()
+        expect(dialog.get_by_role("heading", name=original_title)).to_be_visible()
+        expect(dialog.locator(".description")).to_have_text("Contract type: fixed term")
+        print("Passed device translation of an unseen occupation with independently translated contract terms", flush=True)
     finally:
         context.close()
     context = browser.new_context(locale="zh-TW")
@@ -296,6 +320,8 @@ def run():
                 Job(id=8, title="Testingenjör Elkraft & Stationsautomation - Test Engineer - Electrical", country="Sweden",
                     region="Västerås", description="Språk: Svenska och engelska\nArbetsmodell: På plats – inget distansarbete\nMinst 4 års erfarenhet av transmissions- och distributionsprojekt.",
                     origin=JobOrigin(source="platsbanken", company="Hykmann Global Business Solutions AB", external_id="8", active=True)),
+                Job(id=9, title="Maternity cover – 🌱 Orchard logistics coordinator", country="Ireland", region="Cork",
+                    description="Contract type: fixed term", apply_url="https://example.org/apply/9"),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:

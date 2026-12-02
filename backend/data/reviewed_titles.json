@@ -1704,12 +1704,6 @@
         "vi": "Giáo viên môn toán"
       }
     },
-    "Teaching Assistant Level 2": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 2"
-      }
-    },
     "Headteacher": {
       "language": "en",
       "translations": {
@@ -1744,90 +1738,6 @@
       "language": "en",
       "translations": {
         "vi": "Giám thị phòng thi"
-      }
-    },
-    "Level 2 Teaching Assistant": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 2"
-      }
-    },
-    "Teaching Assistant - Level 2": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 2"
-      }
-    },
-    "Teaching Assistant - Level 1": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 1"
-      }
-    },
-    "Teaching Assistant Level 1": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 1"
-      }
-    },
-    "Teaching Assistant (Level 2)": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 2"
-      }
-    },
-    "Teaching Assistant (Level 1)": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 1"
-      }
-    },
-    "Level 3 Teaching Assistant": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 3"
-      }
-    },
-    "Teaching Assistant Level 3": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 3"
-      }
-    },
-    "Teaching Assistant level 3": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 3"
-      }
-    },
-    "Level 1 Teaching Assistant": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 1"
-      }
-    },
-    "Teaching Assistants: Level 2": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 2"
-      }
-    },
-    "Teaching Assistant: Level 3": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 3"
-      }
-    },
-    "Teaching Assistant - Level 3": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 3"
-      }
-    },
-    "Level 2 Teaching assistant": {
-      "language": "en",
-      "translations": {
-        "vi": "Trợ giảng bậc 2"
       }
     },
     "Teaching Assistant Level 2 - KS2": {

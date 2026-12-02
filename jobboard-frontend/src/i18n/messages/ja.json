@@ -419,5 +419,11 @@
   "Candidates must be available for the recruitment process immediately or within two weeks. The planned start date is {date}.": "選考には、すぐに、または二週間以内に参加できることが条件です。勤務開始予定日は{date}です。",
   "Language: {first}": "言語：{first}",
   "Languages: {first} and {second}": "言語：{first}および{second}",
-  "Languages: {first} or {second}": "言語：{first}または{second}"
+  "Languages: {first} or {second}": "言語：{first}または{second}",
+  "{role} (level {level})": "{role}（職務レベル{level}）",
+  "Fixed-term": "有期",
+  "Fixed-term contract": "有期契約",
+  "Maternity cover": "産休中の職員の代替",
+  "Contract type: {value}": "契約形態：{value}",
+  "Working pattern: {value}": "勤務形態：{value}"
 }
