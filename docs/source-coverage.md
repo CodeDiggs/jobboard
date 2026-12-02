@@ -10,6 +10,22 @@ Humanitaires Jobs supplies the live humanitarian vacancy lists in 34 further mar
 
 Jobee supplies country-filtered listings for Hong Kong and the United Arab Emirates. The checked openings included remote roles that name the eligible country. The board preserves Jobee’s link below its frame. Both publishers host their own content. Their jobs stay outside iJobBoard’s native counts, API, and visa and housing filters. [Jobee widget](https://jobee.pro/widget)
 
+## Country pages awaiting listings
+
+At the December 2, 2026 production check, 92 country or territory pages had indexed vacancies and 84 additional pages had verified publisher collections. Of the remaining 74 pages, 72 offered a verified link to a local job board or recruitment page. The table groups these 72 by their first directory continent. Openings can expire or appear between checks. The [publisher list](../backend/data/publisher-markets.csv) identifies candidate sources for each country. The [outreach register](publisher-outreach.csv) records the owner, replies and use permissions.
+
+| Region | Pages with referral links only | Countries and territories |
+| --- | ---: | --- |
+| Africa | 15 | Botswana, Burkina Faso, Cabo Verde, Comoros, Eritrea, French Southern Territories, Gabon, Guinea, Guinea-Bissau, Liberia, Niger, Saint Helena, Ascension and Tristan da Cunha, Seychelles, Togo, Western Sahara |
+| Antarctica | 1 | Antarctica |
+| Asia | 11 | Bhutan, Christmas Island, Cocos (Keeling) Islands, Georgia, Macao, Maldives, North Korea, Oman, Palestine, State of, Qatar, Russian Federation |
+| Europe | 15 | Andorra, Belarus, Faroe Islands, Gibraltar, Guernsey, Holy See (Vatican City State), Isle of Man, Liechtenstein, Lithuania, Monaco, Montenegro, North Macedonia, San Marino, Slovenia, Svalbard and Jan Mayen |
+| North America | 17 | Anguilla, Antigua and Barbuda, Aruba, Belize, Bermuda, Cayman Islands, Dominica, Grenada, Montserrat, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Trinidad and Tobago, Turks and Caicos Islands, United States Minor Outlying Islands, Virgin Islands, British |
+| Oceania | 11 | Cook Islands, Kiribati, Micronesia, Federated States of, Nauru, Niue, Norfolk Island, Palau, Pitcairn, Tokelau, Tuvalu, Vanuatu |
+| South America | 2 | Falkland Islands (Malvinas), Paraguay |
+
+Bouvet Island and Heard Island and McDonald Islands had no verified applicant-facing recruitment page.
+
 ## Sources enabled on the public board
 
 | Source | Inventory imported | Publication basis |
