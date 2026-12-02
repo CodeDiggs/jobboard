@@ -154,7 +154,7 @@ def fetch_taiwan():
                "expires_at": end_of_day(close, "Asia/Taipei") if close else None}
 
 
-def fetch_france():
+def french_resource():
     with fetch_response(FR_CATALOG) as response:
         meta = response.json()
     if meta.get("license") != "lov2":
@@ -167,48 +167,57 @@ def fetch_france():
     if not url or not current.get("filesize"):
         raise ValueError("Unexpected source or size for the French vacancy export")
     version = datetime.strptime(current["title"][-12:-4], "%Y%m%d").date()
-    day = today("Europe/Paris")
-    territories = {"971": "Guadeloupe", "972": "Martinique", "973": "French Guiana", "974": "Réunion",
-                   "975": "Saint Pierre and Miquelon", "976": "Mayotte", "977": "Saint Barthélemy",
-                   "978": "Saint Martin (French part)", "986": "Wallis and Futuna",
-                   "987": "French Polynesia", "988": "New Caledonia"}
-    jobs = {}
+    return url, current["filesize"], version
+
+
+def french_rows(url, size):
     with fetch_response(url, stream=True) as response:
         # The publisher includes the uncompressed byte count in the catalogue.
         # Keep a temporary file so a truncated CSV ending at a valid row fails too.
         with TemporaryFile() as staged:
             for chunk in response.iter_content(262144):
                 staged.write(chunk)
-            if staged.tell() != current["filesize"]:
+            if staged.tell() != size:
                 raise ValueError("Incomplete French vacancy export")
             staged.seek(0)
             rows = csv.DictReader(io.TextIOWrapper(staged, encoding="utf-8-sig", newline=""), delimiter=";")
             required = {"Référence", "Intitulé du poste", "Localisation du poste", FR_START, FR_END}
             if not required.issubset(rows.fieldnames or []):
                 raise ValueError("Unrecognized French vacancy export")
-            for row in rows:
-                if row["Statut du poste"].strip() != "Vacant" or not row[FR_START] or not row[FR_END]:
-                    continue
-                start, end = (datetime.strptime(row[key], "%d/%m/%Y").date() for key in (FR_START, FR_END))
-                if not start <= day <= end:
-                    continue
-                ref, title = row["Référence"], row["Intitulé du poste"]
-                if not ref or not title:
-                    raise ValueError("Invalid French vacancy reference or title")
-                region = (row["Localisation du poste"] or "").strip()
-                # The national board also lists foreign stations. Do not geocode an
-                # unknown jurisdiction as France. French departments have coded labels.
-                dept = re.search(r"\(\s*([0-9]{2,3}|2[AB])\s*\)", region, re.I)
-                if not dept:
-                    continue
-                country = territories.get(dept[1], "France")
-                if ref in jobs:
-                    jobs[ref]["locations"].add((country, region))
-                    continue
-                jobs[ref] = {"id": ref, "title": title, "country": country, "region": region, "locations": set(),
-                       "company": row.get("Employeur") or row.get("Organisme de rattachement"), "source_date": version.isoformat(),
-                       "description": f"Search Choisir le service public for reference {ref}. Source snapshot dated {version.isoformat()}.",
-                       "expires_at": end_of_day(end, "Europe/Paris") if end.year < 9999 else None}
+            yield from rows
+
+
+def fetch_france():
+    url, size, version = french_resource()
+    day = today("Europe/Paris")
+    territories = {"971": "Guadeloupe", "972": "Martinique", "973": "French Guiana", "974": "Réunion",
+                   "975": "Saint Pierre and Miquelon", "976": "Mayotte", "977": "Saint Barthélemy",
+                   "978": "Saint Martin (French part)", "986": "Wallis and Futuna",
+                   "987": "French Polynesia", "988": "New Caledonia"}
+    jobs = {}
+    for row in french_rows(url, size):
+        if row["Statut du poste"].strip() != "Vacant" or not row[FR_START] or not row[FR_END]:
+            continue
+        start, end = (datetime.strptime(row[key], "%d/%m/%Y").date() for key in (FR_START, FR_END))
+        if not start <= day <= end:
+            continue
+        ref, title = row["Référence"], row["Intitulé du poste"]
+        if not ref or not title:
+            raise ValueError("Invalid French vacancy reference or title")
+        region = (row["Localisation du poste"] or "").strip()
+        # The national board also lists foreign stations. Do not geocode an
+        # unknown jurisdiction as France. French departments have coded labels.
+        dept = re.search(r"\(\s*([0-9]{2,3}|2[AB])\s*\)", region, re.I)
+        if not dept:
+            continue
+        country = territories.get(dept[1], "France")
+        if ref in jobs:
+            jobs[ref]["locations"].add((country, region))
+            continue
+        jobs[ref] = {"id": ref, "title": title, "country": country, "region": region, "locations": set(),
+               "company": row.get("Employeur") or row.get("Organisme de rattachement"), "source_date": version.isoformat(),
+               "description": f"Search Choisir le service public for reference {ref}. Source snapshot dated {version.isoformat()}.",
+               "expires_at": end_of_day(end, "Europe/Paris") if end.year < 9999 else None}
     for job in jobs.values():
         job["locations"] = sorted(job["locations"] - {(job["country"], job["region"])})
         yield job

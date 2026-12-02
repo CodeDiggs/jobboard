@@ -29,7 +29,7 @@ def create_app(config=None):
     from routes.getonboard_website import getonboard_website
     from routes.job_routes import job_bp
     from routes.marketplace import market
-    from utils.import_jobs import refresh_jobs
+    from utils.import_jobs import refresh_jobs, upgrade_usajobs_places
     from utils.coverage import source_coverage
     from utils.employer_billing import setup_billing_portal
 
@@ -52,4 +52,5 @@ def create_app(config=None):
         db.create_all()
         # create_all skips indexes on tables created by older releases.
         deadline_index.create(db.engine, checkfirst=True)
+        upgrade_usajobs_places()
     return app

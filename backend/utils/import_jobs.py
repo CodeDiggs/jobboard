@@ -16,6 +16,7 @@ from utils.listing_version import mark_listings_changed
 from utils.feed_common import country_code
 from utils.mission_editions import EDITION_SOURCES, read_edition
 from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
+from utils.french_diplomatic_jobs import fetch_diplomatic_jobs
 from utils.jinji_feed import fetch_jinji
 from utils.jersey import fetch_jersey
 from utils.edmonton import fetch_edmonton
@@ -35,7 +36,7 @@ from utils.chile import fetch_chile
 from utils.partner_feed import fetch_partner
 from utils.public_datasets import fetch_czechia, fetch_france, fetch_latvia, fetch_nyc, fetch_taiwan
 from utils.euskadi import fetch_euskadi
-from utils.usajobs_feed import fetch_usajobs
+from utils.usajobs_feed import TERRITORY_STATES, fetch_usajobs, territorial_duty_station
 from utils.platsbanken import fetch_platsbanken_jobs
 from utils.scrape_gaijinpot import fetch_gaijinpot_jobs
 
@@ -86,6 +87,42 @@ def permitted_rows(source, rows):
             yield {**permitted, "country": allowed[0][0], "region": allowed[0][1], "locations": allowed[1:]}
 
 
+def replace_places(job, locations):
+    places = {tuple(p) for p in locations} - {(job.country, job.region)}
+    by_place = {(p.country, p.region): p for p in job.places}
+    for place in by_place.keys() - places:
+        job.places.remove(by_place[place])
+    for country, region in sorted(places - by_place.keys()):
+        job.places.append(JobPlace(country=country, region=region))
+
+
+def upgrade_usajobs_places():
+    # Reclassify the last complete OPM edition even when its live feed is
+    # temporarily unavailable. Existing job IDs and original links survive.
+    with db.session.begin():
+        previous = db.session.get(SourcePublication, "usajobs")
+        if previous is None or previous.digest is not None:
+            return
+        claimed = db.session.execute(db.update(SourcePublication).where(
+            SourcePublication.source == "usajobs", SourcePublication.digest.is_(None),
+        ).values(digest=CATALOG["usajobs"]["import_version"]))
+        if not claimed.rowcount:
+            return
+
+        def territorial(model):
+            return db.and_(model.country == "USA", model.region.in_(TERRITORY_STATES))
+
+        affected = db.select(Job).join(Job.origin).where(
+            JobOrigin.source == "usajobs", db.or_(territorial(Job), Job.places.any(territorial(JobPlace))),
+        ).options(db.selectinload(Job.places))
+        jobs = db.session.scalars(affected).all()
+        for job in jobs:
+            job.country, job.region = territorial_duty_station(job.country, job.region)
+            replace_places(job, [territorial_duty_station(p.country, p.region) for p in job.places])
+        if jobs:
+            mark_listings_changed()
+
+
 def write_batch(source, current):
     query = db.select(JobOrigin).options(
         db.joinedload(JobOrigin.job).selectinload(Job.places),
@@ -106,12 +143,7 @@ def write_batch(source, current):
         for field in ("title", "country", "region", "salary", "currency", "description", "visa_type", "apply_url"):
             setattr(origin.job, field, row.get(field))
         job = origin.job
-        places = {tuple(p) for p in row.get("locations", ())} - {(job.country, job.region)}
-        by_place = {(p.country, p.region): p for p in job.places}
-        for place in by_place.keys() - places:
-            job.places.remove(by_place[place])
-        for country, region in sorted(places - by_place.keys()):
-            job.places.append(JobPlace(country=country, region=region))
+        replace_places(job, row.get("locations", ()))
         facts = set(row.get("support_facts", ()))
         present = {fact.kind: fact for fact in job.support_facts}
         for kind in present.keys() - facts:
@@ -183,7 +215,7 @@ def source_rows(source, publish_progress=None):
     feeds = {"irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "werkencw": fetch_curacao,
              "platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
-             "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "edmonton": fetch_edmonton,
+             "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "frdiplomatie": fetch_diplomatic_jobs, "edmonton": fetch_edmonton,
              "helsinkicity": fetch_helsinki, "icmr": fetch_icmr, "dfevacancies": fetch_teaching_vacancies,
              "eucareers": fetch_eu_careers, "carieremd": fetch_cariere, "karrierenrw": fetch_karriere_nrw}
     if source in feeds:

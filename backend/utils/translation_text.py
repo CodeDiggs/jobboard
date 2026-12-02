@@ -23,10 +23,10 @@ NOTICE = re.compile(r"(?:vacancy (?:notice|announcement)|job (?:opening|vacancy)
 DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
 # Used only to disambiguate exact glossary entries. Employers can write the rest of a
 # listing in any language, including within the same publisher's feed.
-TITLE_VOCABULARIES = {"leforem": "fr", "choisirpublic": "fr", "platsbanken": "sv", "werkennl": "nl"}
+TITLE_VOCABULARIES = {"leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "fr", "platsbanken": "sv", "werkennl": "nl"}
 
 
-PUBLISHER_TITLE_LANGUAGES = {'uradprace': 'cs', 'werkencw': 'nl'}
+PUBLISHER_TITLE_LANGUAGES = {'uradprace': 'cs', 'werkencw': 'nl', 'frdiplomatie': 'fr'}
 
 
 class ListingField(NamedTuple):
