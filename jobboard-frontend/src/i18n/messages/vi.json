@@ -472,5 +472,22 @@
   "Work location: {place}": "Nơi làm việc: {place}",
   "From {pay}": "Từ {pay}",
   "Up to {pay}": "Tối đa {pay}",
-  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Mức lương được xác định theo trình độ học vấn, kinh nghiệm và chứng chỉ. Tiền lương thường xuyên hằng tháng tối thiểu là {amount}."
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Mức lương được xác định theo trình độ học vấn, kinh nghiệm và chứng chỉ. Tiền lương thường xuyên hằng tháng tối thiểu là {amount}.",
+  "daytime": "ban ngày",
+  "early mornings": "sáng sớm",
+  "mornings": "buổi sáng",
+  "evenings": "buổi tối",
+  "nights": "ban đêm",
+  "weekends": "cuối tuần",
+  "weekdays": "các ngày thường trong tuần",
+  "Every other weekend": "Làm việc cuối tuần cách tuần",
+  "Every weekend": "Làm việc mỗi cuối tuần",
+  "Shifts run every day of the week": "Có ca làm tất cả các ngày trong tuần",
+  "According to the work schedule": "Theo lịch phân công",
+  "Two-shift schedule": "Chế độ hai ca",
+  "Three-shift schedule": "Chế độ ba ca",
+  "Schedule with {shifts} shifts": "Chế độ {shifts} ca",
+  "Varying schedule": "Giờ làm thay đổi",
+  "Temporary cover": "Hợp đồng thay thế người tạm vắng",
+  "Work schedule: {value}": "Lịch làm việc: {value}"
 }

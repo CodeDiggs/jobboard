@@ -5,6 +5,7 @@ from functools import lru_cache
 from unicodedata import normalize
 
 from utils.site_language import ui_text
+from utils.swedish_schedules import swedish_schedule
 
 # Each spelling has a meaning in a job title or a labelled employment field.
 # Most notably, maternity leave itself is a benefit, not a vacancy covering someone else's leave.
@@ -24,11 +25,12 @@ TERMS = {
                             "de": ("befristet",), "es": ("contrato de duración determinada",)},
     "Temporary": {"en": ("temporary", "temporary contract"), "fr": ("contrat temporaire",),
                   "es": ("contrato temporal",)},
+    "Temporary cover": {"sv": ("vikariat",), "en": ("temporary cover",)},
     "Maternity cover": {"en": ("maternity cover", "maternity leave cover"),
                         "fr": ("remplacement de congé maternité", "remplacement pour congé maternité")},
 }
 SCHEDULE = {"Full-time", "Part-time"}
-DURATION = {"Permanent", "Fixed-term contract", "Temporary"}
+DURATION = {"Permanent", "Fixed-term contract", "Temporary", "Temporary cover"}
 LABELS = {
     "contract type": ("Contract type: {value}", "en"), "employment type": ("Contract type: {value}", "en"),
     "anställningsform": ("Contract type: {value}", "sv"), "type de contrat": ("Contract type: {value}", "fr"),
@@ -70,6 +72,8 @@ def compatible(messages):
 
 
 def employment_line(text, target):
+    if value := swedish_schedule(text, target):
+        return value
     label, colon, raw = text.partition(":")
     heading = LABELS.get(label.strip().casefold()) if colon else None
     if not heading:
@@ -78,7 +82,13 @@ def employment_line(text, target):
     if "\n" in value or "\r" in value:
         return None
     working_pattern = heading[0] == "Working pattern: {value}"
+    swedish_contract = label.strip().casefold() == "anställningsform"
     allowed = SCHEDULE if working_pattern else DURATION | {"Maternity cover"}
+    if swedish_contract:
+        allowed |= SCHEDULE
+        # Swedish publishers combine contract duration, workload and percentage.
+        value = re.sub(r"\b((?:hel|del)tid)\s+(?=\d{1,3}(?:[.,]\d+)?\s?%)", r"\1, ", value, flags=re.I)
+        value = re.sub(r"\s+på\s+(?=(?:hel|del)tid\b)", ", ", value, flags=re.I)
     rendered, messages, languages = [], [], {heading[1]}
     has_percentage = False
     for part in re.split(r"(?<!\d),|,(?!\d)", value):
@@ -91,7 +101,7 @@ def employment_line(text, target):
             messages.append(message)
             languages.add(language)
             rendered.append(ui_text(target, "Fixed-term" if message == "Fixed-term contract" else message))
-        elif working_pattern and not has_percentage and PERCENT.fullmatch(part):
+        elif (working_pattern or swedish_contract) and not has_percentage and PERCENT.fullmatch(part):
             has_percentage = True
             rendered.append(part)
         else:

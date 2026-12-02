@@ -440,7 +440,32 @@
     "vi": "Thợ xây",
     "ja": "れんが積み工",
     "zh-Hans": "砌筑工",
-    "zh-Hant": "砌磚工"
+    "zh-Hant": "砌磚工",
+    "aliases": {"sv": ["Murare"]}
+  },
+  "CNC machine operator": {
+    "cs": "Obsluha CNC stroje",
+    "de": "CNC-Maschinenbediener",
+    "es": "Operador de máquinas CNC",
+    "fr": "Opérateur de machines à commande numérique (CNC)",
+    "ms": "Operator mesin CNC",
+    "vi": "Nhân viên vận hành máy CNC",
+    "ja": "CNC工作機械オペレーター",
+    "zh-Hans": "数控机床操作员",
+    "zh-Hant": "CNC工具機操作員",
+    "aliases": {"sv": ["CNC-operatör", "CNC operatör"], "en": ["CNC operator"]}
+  },
+  "CNC machine operators": {
+    "cs": "Pracovníci obsluhy CNC strojů",
+    "de": "CNC-Maschinenbediener",
+    "es": "Operadores de máquinas CNC",
+    "fr": "Opérateurs de machines à commande numérique (CNC)",
+    "ms": "Operator mesin CNC",
+    "vi": "Nhân viên vận hành máy CNC",
+    "ja": "CNC工作機械オペレーター",
+    "zh-Hans": "数控机床操作员",
+    "zh-Hant": "CNC工具機操作員",
+    "aliases": {"sv": ["CNC-operatörer", "CNC operatörer"], "en": ["CNC operators"]}
   },
   "Roofer": {
     "cs": "Pokrývač",

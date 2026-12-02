@@ -472,5 +472,22 @@
   "Work location: {place}": "Einsatzort: {place}",
   "From {pay}": "Ab {pay}",
   "Up to {pay}": "Bis zu {pay}",
-  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Das Gehalt richtet sich nach Ausbildung, Berufserfahrung und Zertifikaten. Das regelmäßige Monatsgehalt beträgt mindestens {amount}."
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Das Gehalt richtet sich nach Ausbildung, Berufserfahrung und Zertifikaten. Das regelmäßige Monatsgehalt beträgt mindestens {amount}.",
+  "daytime": "tagsüber",
+  "early mornings": "frühmorgens",
+  "mornings": "morgens",
+  "evenings": "abends",
+  "nights": "nachts",
+  "weekends": "an Wochenenden",
+  "weekdays": "wochentags",
+  "Every other weekend": "Jedes zweite Wochenende",
+  "Every weekend": "Jedes Wochenende",
+  "Shifts run every day of the week": "Schichten an allen sieben Tagen der Woche",
+  "According to the work schedule": "Nach Dienstplan",
+  "Two-shift schedule": "Zweischichtbetrieb",
+  "Three-shift schedule": "Dreischichtbetrieb",
+  "Schedule with {shifts} shifts": "Schichtbetrieb mit {shifts} Schichten",
+  "Varying schedule": "Wechselnde Arbeitszeiten",
+  "Temporary cover": "Befristete Vertretung",
+  "Work schedule: {value}": "Arbeitszeiten: {value}"
 }

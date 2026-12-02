@@ -472,5 +472,22 @@
   "Work location: {place}": "Tempat kerja: {place}",
   "From {pay}": "Sekurang-kurangnya {pay}",
   "Up to {pay}": "Sehingga {pay}",
-  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Gaji ditentukan berdasarkan pendidikan, pengalaman dan sijil kelayakan. Gaji bulanan tetap sekurang-kurangnya {amount}."
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Gaji ditentukan berdasarkan pendidikan, pengalaman dan sijil kelayakan. Gaji bulanan tetap sekurang-kurangnya {amount}.",
+  "daytime": "waktu siang",
+  "early mornings": "awal pagi",
+  "mornings": "waktu pagi",
+  "evenings": "waktu petang",
+  "nights": "waktu malam",
+  "weekends": "hujung minggu",
+  "weekdays": "hari bekerja",
+  "Every other weekend": "Bekerja pada hujung minggu berselang-seli",
+  "Every weekend": "Bekerja setiap hujung minggu",
+  "Shifts run every day of the week": "Syif dijadualkan setiap hari dalam seminggu",
+  "According to the work schedule": "Mengikut jadual kerja",
+  "Two-shift schedule": "Sistem dua syif",
+  "Three-shift schedule": "Sistem tiga syif",
+  "Schedule with {shifts} shifts": "Sistem {shifts} syif",
+  "Varying schedule": "Jadual kerja berubah-ubah",
+  "Temporary cover": "Penggantian sementara",
+  "Work schedule: {value}": "Jadual kerja: {value}"
 }

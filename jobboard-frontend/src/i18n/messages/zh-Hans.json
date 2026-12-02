@@ -472,5 +472,22 @@
   "Work location: {place}": "工作地点：{place}",
   "From {pay}": "{pay}起",
   "Up to {pay}": "最高{pay}",
-  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "薪资依学历、经验和证照核定，每月经常性薪资至少为{amount}。"
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "薪资依学历、经验和证照核定，每月经常性薪资至少为{amount}。",
+  "daytime": "白天",
+  "early mornings": "清晨",
+  "mornings": "上午",
+  "evenings": "傍晚",
+  "nights": "夜间",
+  "weekends": "周末",
+  "weekdays": "工作日",
+  "Every other weekend": "隔周在周末上班",
+  "Every weekend": "每个周末上班",
+  "Shifts run every day of the week": "一周每天均有排班",
+  "According to the work schedule": "按排班表工作",
+  "Two-shift schedule": "两班制",
+  "Three-shift schedule": "三班制",
+  "Schedule with {shifts} shifts": "{shifts}班制",
+  "Varying schedule": "工作时间不固定",
+  "Temporary cover": "临时替岗",
+  "Work schedule: {value}": "工作时间安排：{value}"
 }

@@ -49,6 +49,26 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*(?:\\btừ\\b|từ |tối thiểu|ít nhất|trở lên|khởi điểm))(?=[\\s\\S]*(?:tối đa|cao nhất|nhiều nhất|không quá|lên (?:tới|đến)))"
+    },
+    {
+      "source": "\\b(?:CNC[- ]operatör(?:en|er|erna)?|CNC (?:machine )?operators?)\\b",
+      "meaning": "(?=[\\s\\S]*CNC)(?=[\\s\\S]*(?:vận hành|điều khiển|đứng máy))"
+    },
+    {
+      "source": "^[^.!?\\n]{1,100}\\s+sökes\\s+till\\s+[^.!?\\n]{1,100}[.!]?$",
+      "meaning": "(?:tuyển|cần|đang tìm)"
+    },
+    {
+      "source": "\\b(?:varannan helg|every other weekend|alternate weekends)\\b",
+      "meaning": "(?:cuối tuần cách tuần|(?:mỗi|cứ) (?:hai|2) tuần.{0,32}cuối tuần|cuối tuần.{0,20}(?:hai|2) tuần.{0,15}một lần|cách tuần.{0,22}cuối tuần)"
+    },
+    {
+      "source": "\\b(?:inga nattpass|inget nattarbete|no night (?:work|shifts?))\\b",
+      "meaning": "không.{0,34}(?:ca đêm|ban đêm|buổi đêm)"
+    },
+    {
+      "source": "\\b(?:inga helgpass|inget helgarbete|no weekend (?:work|shifts?))\\b",
+      "meaning": "không.{0,34}cuối tuần"
     }
   ],
   "en": [
@@ -87,6 +107,26 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*\\b(?:from|at least|minimum|starting at|or more)\\b)(?=[\\s\\S]*\\b(?:up to|at most|maximum|no more than)\\b)"
+    },
+    {
+      "source": "\\b(?:CNC[- ]operatör(?:en|er|erna)?|CNC (?:machine )?operators?)\\b",
+      "meaning": "\\b(?:CNC (?:machine )?operators?|operators? of CNC (?:machines?|equipment))\\b"
+    },
+    {
+      "source": "^[^.!?\\n]{1,100}\\s+sökes\\s+till\\s+[^.!?\\n]{1,100}[.!]?$",
+      "meaning": "\\b(?:hir(?:ing|e)|recruit(?:ing|ment)?|sought|wanted|seek(?:ing)?|need(?:s|ed)?|required|looking for|vacanc(?:y|ies))\\b"
+    },
+    {
+      "source": "\\b(?:varannan helg|every other weekend|alternate weekends)\\b",
+      "meaning": "\\b(?:every other weekend|alternate weekends|every second weekend|every two weeks on weekends)\\b"
+    },
+    {
+      "source": "\\b(?:inga nattpass|inget nattarbete|no night (?:work|shifts?))\\b",
+      "meaning": "\\b(?:no|without|not required to work)\\b.{0,25}\\bnight"
+    },
+    {
+      "source": "\\b(?:inga helgpass|inget helgarbete|no weekend (?:work|shifts?))\\b",
+      "meaning": "\\b(?:no|without|not required to work)\\b.{0,25}\\bweekend"
     }
   ],
   "es": [

@@ -360,7 +360,8 @@ def translate_listings(listings, target, *, summary=False):
             if prefix.workplace:
                 # A capitalized name may refer to a client, town or department.
                 # Keep the published name until independently identified.
-                published_names[field] = prefix.with_ending(location_label(prefix.workplace, target), target)
+                location = location_label(prefix.workplace, target, localize_country_suffix=True)
+                published_names[field] = prefix.with_ending(location, target)
                 continue
             tail = field._replace(kind="title_qualifier", text=prefix.detail, language="sv")
             qualifiers[field] = (prefix, tail)
