@@ -8,6 +8,7 @@ from unicodedata import normalize
 from babel.dates import format_date
 
 from utils.employment_terms import employment_line
+from utils.qualification_terms import licence_bullet, qualification
 from utils.specialist_terms import reviewed_specialist_sentence
 from utils.site_language import formatting_locale, ui_text
 
@@ -86,7 +87,7 @@ SWEDISH_PAY = {
         "We set pay individually and use a six-month probationary period.",
 }
 SWEDISH_GROSS = re.compile(r"Lön: fr\.o\.m\. (?P<amount>[0-9][0-9., ]* SEK) brutto, beroende på yrkeserfarenhet och kvalifikation")
-SWEDISH_HEADINGS = {"Kvalifikationer": "Qualifications", "Meriterande": "Preferred qualifications"}
+SWEDISH_HEADINGS = {"Kvalifikationer": "Qualifications", "Meriterande": "Preferred qualifications", "Krav": "Required qualifications"}
 SWEDISH_LANGUAGES = {"svenska": "sv", "engelska": "en", "tyska": "de", "franska": "fr", "finska": "fi",
                      "danska": "da", "norska": "no", "spanska": "es", "vietnamesiska": "vi", "arabiska": "ar"}
 LANGUAGE_LINE = re.compile(r"Språk: (\w+)(?: (och|eller) (\w+))?\.?", re.IGNORECASE)
@@ -230,6 +231,10 @@ def published_description(text, target, source, employer=""):
     if value := employment_line(text, target):
         return value
     if value := reviewed_specialist_sentence(text, target):
+        return value
+    if (claim := qualification(text)) and (value := claim.render(text, target)) is not None:
+        return value
+    if value := licence_bullet(text, target):
         return value
     if source == "platsbanken":
         if text in VISA_SENTENCES:

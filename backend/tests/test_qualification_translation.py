@@ -1,0 +1,139 @@
+import unittest
+from unittest.mock import patch
+
+from flask import Flask
+
+from scripts.audit_listing_languages import review_status
+from utils import listing_translation
+from utils.qualification_terms import qualification
+from utils.site_language import LANGUAGES
+from utils.translation_text import facts_preserved, fixed_translation, listing_field
+
+
+class QualificationTranslationTests(unittest.TestCase):
+    def setUp(self):
+        app = Flask(__name__)
+        app.config['LOCAL_TRANSLATION_ENABLED'] = False
+        context = app.app_context()
+        context.push()
+        self.addCleanup(context.pop)
+
+    def test_required_preferred_and_unneeded_stay_with_their_credentials(self):
+        cases = {
+            '🚗 B-KÖRKORT ÄR ETT KRAV FÖR TJÄNSTEN': '🚗 Bắt buộc đối với vị trí này: bằng lái xe hạng B',
+            'Observera att B-körkort är ett krav för tjänsten.': 'Lưu ý: Bắt buộc đối với vị trí này: bằng lái xe hạng B.',
+            'Tidigare säljerfarenhet är meriterande, men inget krav.': 'Ưu tiên nhưng không bắt buộc: kinh nghiệm bán hàng trước đây.',
+            'B-körkort är meriterande.': 'Ưu tiên: bằng lái xe hạng B.',
+            'A valid category BE driving licence is required.': 'Bắt buộc: bằng lái xe hạng BE còn hiệu lực.',
+            "No driver's license is required.": 'Không yêu cầu: bằng lái xe.',
+            'Truckkort är meriterande.': 'Ưu tiên: chứng chỉ đào tạo vận hành xe nâng.',
+            'Svenskt medborgarskap är ett krav.': 'Bắt buộc: quốc tịch Thụy Điển.',
+            'Du behöver ingen tidigare erfarenhet av försäljning.': 'Không yêu cầu: kinh nghiệm bán hàng trước đây.',
+            'Det är meriterande om du har erfarenhet av:': 'Kinh nghiệm được ưu tiên:',
+            'Körkort för manuell bil är ett krav.': 'Bắt buộc: bằng lái xe cho xe số sàn.',
+            'B-körkort och tillgång till bil är meriterande.': 'Ưu tiên: bằng lái xe hạng B và có ô tô để sử dụng.',
+            'B-körkort och egen bil är ett krav.': 'Bắt buộc: bằng lái xe hạng B và ô tô riêng.',
+            'Språkkunskaper i svenska i tal och skrift på lägst nivå C1 enligt Europarådets nivåskala är ett krav.':
+                'Bắt buộc: khả năng nói và viết tiếng Thụy Điển từ bậc C1 trở lên theo Khung tham chiếu chung châu Âu (CEFR).',
+        }
+        for original, expected in cases.items():
+            with self.subTest(original=original):
+                row = {'source': 'new-employer-feed', 'description': original}
+                listing_translation.translate_listings([row], 'vi')
+                self.assertTrue(row['translation']['reviewed'])
+                self.assertEqual(row['translation']['fields']['description'], expected)
+                self.assertEqual(row['description'], original)
+                self.assertTrue(facts_preserved(original, expected))
+
+    def test_all_reading_languages_keep_categories_and_independent_statements(self):
+        original = 'A valid category C1 driving licence is required; previous restaurant experience is preferred but not mandatory.'
+        for lang in LANGUAGES:
+            row = {'description': original}
+            listing_translation.translate_listings([row], lang)
+            t = row['translation']
+            self.assertTrue(t['reviewed'], lang)
+            value = t['fields'].get('description', original)
+            self.assertTrue(facts_preserved(original, value), lang)
+            if lang == 'en':
+                self.assertEqual(original, value)
+            else:
+                self.assertNotIn('restaurant experience is preferred', value)
+            self.assertEqual(review_status(listing_field(row, 'description'), lang), 'reviewed')
+            if lang == 'vi':
+                self.assertEqual(value, 'Bắt buộc: bằng lái xe hạng C1 còn hiệu lực; Ưu tiên nhưng không bắt buộc: kinh nghiệm làm việc tại nhà hàng trước đây.')
+
+    def test_an_unseen_subject_can_be_finished_independently_by_either_provider(self):
+        subject = 'Erfarenhet av service på robotcell 7'
+        original = '🚗 Körkort B är ett krav.  ' + subject + ' är meriterande, men inget krav.'
+        partial = '🚗 Bắt buộc: bằng lái xe hạng B.  Ưu tiên nhưng không bắt buộc: ' + subject + '.'
+        good = 'kinh nghiệm bảo dưỡng trạm rô-bốt 7'
+        row = {'description': original}
+        with patch.object(listing_translation, 'translations_for', return_value={}) as cloud, \
+                patch.object(listing_translation, 'local_translations', return_value={}) as local:
+            listing_translation.translate_listings([row], 'vi')
+            self.assertEqual(list(cloud.call_args.args[0]), [subject])
+            [field] = local.call_args.args[0]
+            self.assertEqual((field.text, field.kind, field.language), (subject, 'qualification_subject', 'sv'))
+            t = row['translation']
+            self.assertEqual(t['fields']['description'], partial)
+            [(start, end)] = t['original_description_ranges']
+            self.assertEqual(partial[start:end], subject)
+            self.assertEqual(t['qualification_subject_languages'], {start: 'sv'})
+            self.assertEqual(t['missing'], ['description'])
+            self.assertFalse(t['complete'])
+            for bad in ('Bắt buộc phải có ' + good, good + ' là một yêu cầu', good.replace('7', '8'), subject, ' '):
+                cloud.return_value = {subject: bad}
+                local.return_value = {field: bad}
+                listing_translation.translate_listings([row], 'vi')
+                self.assertEqual(row['translation']['fields']['description'], partial)
+                self.assertFalse(row['translation']['complete'])
+            local.return_value = {field: good}
+            listing_translation.translate_listings([row], 'vi')
+            self.assertEqual(row['translation']['fields']['description'], partial.replace(subject, good))
+            cloud.return_value = {subject: good}
+            local.return_value = {}
+            listing_translation.translate_listings([row], 'vi')
+            self.assertTrue(row['translation']['complete'])
+            self.assertFalse(row['translation']['reviewed'])
+            self.assertNotIn('qualification_subject_languages', row['translation'])
+            self.assertEqual(row['description'], original)
+
+    def test_conditional_and_qualified_credentials_do_not_become_blanket_requirements(self):
+        cases = ('A driving licence is required only for overnight shifts.',
+                 'Example of a policy that could change, e.g. A driving licence is required.',
+                 'If weekend travel is necessary, a driving licence is mandatory.',
+                 'Erfarenhet av analys krävs inte om du får handledning.',
+                 'A licence is required; unless another driver is available.',
+                 'Knowledge of mandatory reporting is preferred.',
+                 'Körkort A eller B är ett krav om du arbetar kväll.',
+                 'A driving licence valid only in Sweden is required.',
+                 'Den som inte har B-körkort är meriterande.')
+        for text in cases:
+            row = {'description': text}
+            listing_translation.translate_listings([row], 'vi')
+            self.assertIsNone(qualification(text))
+            self.assertFalse(row['translation']['complete'], text)
+            self.assertEqual(row['translation']['fields'], {}, text)
+        for text in ('Har B-körkort', 'B-körkort', 'A category B driving licence'):
+            field = listing_field({'description': text}, 'description')
+            self.assertEqual(fixed_translation(field, 'vi'), 'Bằng lái xe hạng B')
+        self.assertIsNotNone(qualification('Kunskap om industrirobotar är meriterande.'))
+        self.assertIsNone(fixed_translation(listing_field({'description': 'Körkort gäller bara på området'}, 'description'), 'vi'))
+        row = {'description': 'Körkort krävs. Tidigare säljerfarenhet är meriterande.'}
+        listing_translation.translate_listings([row], 'vi')
+        self.assertEqual(row['translation']['fields']['description'],
+                         'Bắt buộc: bằng lái xe. Ưu tiên: kinh nghiệm bán hàng trước đây.')
+
+    def test_an_employers_own_language_keeps_their_qualification_wording(self):
+        original = 'Knowledge of robotic control systems is strongly preferred.'
+        row = {'description': original}
+        with patch.object(listing_translation, 'translations_for', return_value={}) as cloud:
+            listing_translation.translate_listings([row], 'en')
+            self.assertFalse(list(cloud.call_args.args[0]))
+        self.assertTrue(row['translation']['complete'])
+        self.assertEqual(row['description'], original)
+        self.assertEqual(row['translation']['fields'], {})
+
+
+if __name__ == '__main__':
+    unittest.main()

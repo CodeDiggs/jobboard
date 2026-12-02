@@ -9,6 +9,8 @@ export type Translation = {
   reviewed?: boolean;
   /** Half-open Unicode code-point offsets in the displayed description. */
   original_description_ranges?: [number, number][];
+  /** Source languages of isolated qualification subjects, keyed by their original range start. */
+  qualification_subject_languages?: Record<number, string>;
   original_title_range?: [number, number];
 };
 

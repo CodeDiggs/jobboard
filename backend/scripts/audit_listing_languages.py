@@ -52,7 +52,7 @@ def review_status(field, language):
     value = fixed_translation(field, language)
     if value is not None:
         return "reviewed" if value == field.text or reviewed_facts_match(field, language, value) else "failed"
-    if field.kind == "description" and ("\n" in field.text or len(field.text) > 480 or "visa sponsorship" in field.text):
+    if field.kind == "description":
         units = description_units(field, language)
         if units:
             for _, unit in units:

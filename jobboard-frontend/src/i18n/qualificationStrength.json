@@ -1,0 +1,12 @@
+{
+  "en": "\\b(?:must|mandatory|required|preferred|not necessary|not needed)\\b",
+  "cs": "(?:vyžaduje se|nevyžaduje se|(?:je|jsou) (?:nutn|povinn)|výhodou|podmínkou)",
+  "de": "(?:voraussetzung|erforderlich|vorgeschrieben|zwingend|von vorteil|erwünscht|bevorzugt)",
+  "es": "(?:obligatori[oa]|se requiere|se exige|se valora|se prefiere|no se necesita|es imprescindible)",
+  "fr": "(?:obligatoire|(?:est|sont) (?:exig|souhait|requis)|un atout|non exig|pas nécessaire)",
+  "ms": "(?:diwajibkan|tidak diperlukan|diutamakan|syarat wajib|mesti mempunyai)",
+  "vi": "(?:bắt buộc|ưu tiên|là (?:một )?(?:lợi thế|yêu cầu)|không (?:hề )?(?:cần|yêu cầu|đòi hỏi)|phải có|cần phải|yêu cầu phải|điều kiện tiên quyết)",
+  "ja": "(?:必須|歓迎|不要|必ず必要|優遇)",
+  "zh-Hans": "(?:必备|必须|强制|优先|无需|不作要求|硬性要求)",
+  "zh-Hant": "(?:必備|必須|強制|優先|無需|無此要求|非必要)"
+}

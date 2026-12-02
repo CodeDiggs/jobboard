@@ -20,6 +20,7 @@ from flask import current_app
 from utils.countries import country_code
 from utils.employment_terms import qualified_title
 from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_description_parts
+from utils.qualification_terms import STRENGTH, qualification, qualification_sentences
 from utils.site_language import LANGUAGES, match_language
 from utils.specialist_terms import specialist_sentences
 from utils.translation_text import FACT, facts_preserved, fixed_translation, listing_field, plausible_output, same_wording
@@ -41,7 +42,7 @@ def description_units(field, target):
             if line.strip() in VISA_SENTENCES or employer_passage(line, target, field.source, field.employer) is not None:
                 pieces.append(line)
                 continue
-            if sentences := specialist_sentences(line, target):
+            if sentences := qualification_sentences(line) or specialist_sentences(line, target):
                 pieces.extend(sentences)
                 continue
             if len(line.strip()) <= 480:
@@ -55,21 +56,30 @@ def description_units(field, target):
                     start = stop.end()
             if start < len(line):
                 pieces.append(line[start:])
-    if sum(bool(piece.strip()) for piece in pieces) < 2:
-        return []
     context = next((p.strip()[:400] for p in pieces if len(p.strip()) >= 100), "")
     result = []
     for piece in pieces:
         text = piece.strip()
         nearby = context if len(text) < 100 else ""
-        result.append((piece, field._replace(text=text, context=nearby) if text else None))
+        unit = field._replace(text=text, context=nearby) if text else None
+        claim = qualification(text)
+        if unit and claim and claim.item and fixed_translation(unit, target) is None:
+            # A provider can translate the subject without rewriting whether it is required.
+            before, after = claim.frame(target)
+            leading = piece[:len(piece) - len(piece.lstrip())]
+            trailing = piece[len(piece.rstrip()):]
+            result.extend(((leading + before, None),
+                           (claim.item, unit._replace(kind="qualification_subject", text=claim.item, language=claim.language)),
+                           (after + trailing, None)))
+        else:
+            result.append((piece, unit))
         if len(text) >= 100:
             context = text[:400]
-    return result
+    return result if sum(bool(part.strip()) for part, _ in result) > 1 else []
 
 
 def assemble_description(units, translated):
-    output, remaining = [], []
+    output, remaining, subject_languages = [], [], {}
     position = 0
     for piece, unit in units:
         if unit is not None:
@@ -78,9 +88,18 @@ def assemble_description(units, translated):
             else:
                 start = position + len(piece) - len(piece.lstrip())
                 remaining.append((start, start + len(unit.text)))
+                if unit.kind == "qualification_subject":
+                    subject_languages[start] = unit.language
         output.append(piece)
         position += len(piece)
-    return "".join(output), remaining
+    return "".join(output), remaining, subject_languages
+
+
+def safe_subject_output(field, value, target):
+    if field.kind != "qualification_subject":
+        return True
+    return (bool(value.strip()) and not STRENGTH[target].search(value) and plausible_output(field.text, value, target)
+            and (field.language == target or not same_wording(field.text, value)))
 
 
 def protected_html(text):
@@ -334,8 +353,10 @@ def translate_listings(listings, target, *, summary=False):
     reviewed = set(translated)
     pending = [field for field in work if field not in translated]
     cloud = translations_for(dict.fromkeys(field.text for field in pending), target)
-    translated.update({field: cloud[field.text] for field in pending if field.text in cloud})
-    translated.update(local_translations([field for field in pending if field not in translated], target))
+    translated.update({field: value for field in pending if (value := cloud.get(field.text)) is not None
+                       and safe_subject_output(field, value, target)})
+    local = local_translations([field for field in pending if field not in translated], target)
+    translated.update({field: value for field, value in local.items() if safe_subject_output(field, value, target)})
     partial, original_ranges, title_ranges = {}, {}, {}
     for field, (plan, role) in titles.items():
         if role in translated:
@@ -350,8 +371,11 @@ def translate_listings(listings, target, *, summary=False):
         start = plan.role_start if display == field.text else display.index(role.text)
         partial[field] = display
         title_ranges[field] = (start, start + len(role.text))
+    subject_languages = {}
     for field, units in parts.items():
-        output, remaining = assemble_description(units, translated)
+        output, remaining, languages = assemble_description(units, translated)
+        if languages:
+            subject_languages[field] = languages
         if remaining:
             partial[field] = output
             original_ranges[field] = remaining
@@ -370,6 +394,8 @@ def translate_listings(listings, target, *, summary=False):
         if source.get("description") in original_ranges:
             # Unicode code-point offsets into the displayed description (or its original).
             row["translation"]["original_description_ranges"] = original_ranges[source["description"]]
+        if source.get("description") in subject_languages:
+            row["translation"]["qualification_subject_languages"] = subject_languages[source["description"]]
         if source.get("title") in title_ranges:
             row["translation"]["original_title_range"] = title_ranges[source["title"]]
         for place in [row, *row.get("locations", [])]:

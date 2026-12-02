@@ -1,0 +1,231 @@
+"""Keep an employer's stated requirement attached to the qualification it describes."""
+import json
+import re
+from dataclasses import dataclass
+from functools import lru_cache
+
+from utils.site_language import CATALOGS, ui_text
+
+
+REQUIRED = 'Required: {item}'
+PREFERRED = 'Preferred: {item}'
+OPTIONAL = 'Preferred but not required: {item}'
+UNNEEDED = 'Not required: {item}'
+FOR_ROLE = 'Required for this role: {item}'
+STRONGLY = 'Strongly preferred: {item}'
+
+# More-specific expressions come first so a negative or optional statement cannot match as required.
+PREDICATES = {
+    'sv': (
+        (OPTIONAL, r'är (?:meriterande|ett plus|en fördel),? men (?:det är )?(?:inget|inte (?:ett|något)) krav'),
+        (OPTIONAL, r'är (?:inget|inte (?:ett|något)) krav,? men (?:är )?meriterande'),
+        (UNNEEDED, r'(?:är (?:inget|inte (?:ett|något)) krav|krävs inte)'),
+        (FOR_ROLE, r'(?:är ett krav|krävs) för (?:tjänsten|rollen)'),
+        (STRONGLY, r'är (?:starkt|mycket) meriterande'),
+        (PREFERRED, r'är (?:meriterande|ett plus|en fördel)'),
+        (REQUIRED, r'(?:är (?:ett )?krav|krävs)'),
+    ),
+    'en': (
+        (OPTIONAL, r'(?:is |are )?(?:preferred|desirable),? but (?:is |are )?not (?:required|mandatory|essential)'),
+        (UNNEEDED, r'(?:is|are) not (?:required|necessary|mandatory)'),
+        (FOR_ROLE, r'(?:is|are) (?:required|mandatory) for (?:this|the) (?:role|position)'),
+        (STRONGLY, r'(?:is|are) (?:strongly|highly) preferred'),
+        (PREFERRED, r'(?:is|are) (?:preferred|desirable)'),
+        (REQUIRED, r'(?:is|are) (?:required|mandatory|essential)'),
+    ),
+}
+ENDINGS = tuple((lang, strength, re.compile(r'\s+(?:' + pattern + ')$', re.I))
+                for lang, forms in PREDICATES.items() for strength, pattern in forms)
+NO_EXPERIENCE = (
+    ('en', re.compile(r'no (?P<item>.+?) (?:is )?(?:required|needed|necessary)', re.I)),
+    ('sv', re.compile(r'(?:du behöver ingen (?P<unneeded>.+)|ingen (?P<item>.+?) (?:krävs|behövs))', re.I)),
+)
+HEADINGS = tuple((lang, message, re.compile(pattern, re.I)) for lang, message, pattern in (
+    ('sv', 'Required qualifications', r'kvalifikationskrav|de krav vi har är'),
+    ('sv', 'Preferred experience', r'det är meriterande om du (?:(?:också|även) )?har erfarenhet av'),
+    ('sv', 'Preferred qualifications', r'följande är meriterande|det är meriterande (?:med|om du(?: (?:(?:också|även) )?har)?)'),
+    ('en', 'Required qualifications', r'required qualifications|mandatory requirements|requirements'),
+    ('en', 'Preferred qualifications', r'preferred qualifications|desirable qualifications'),
+    ('en', 'Preferred experience', r'preferred experience'),
+    ('en', 'Experience required', r'experience required'),
+))
+SIGNAL = re.compile(r'krav|krävs|behövs|behöver ingen|meriterande|ett plus|en fördel|requir|prefer|mandatory|desirable|essential|needed|necessary', re.I)
+BREAK = re.compile(r'(?<=[.!?])(?i:(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bt\.ex\.)(?<!\bbl\.a\.)(?<!\bdvs\.)(?<!\bvs\.))'
+                   r'(?=[ \t]+[A-ZÅÄÖÉ])')
+BULLET = re.compile(r'^(?:(?:[•▪*–-]|🚗|✅)[ \t\xa0]*)')
+NOTES = {'sv': 'observera att ', 'en': 'please note that '}
+
+# Unknown topics can be translated independently only inside a recognisable noun phrase.
+TOPIC = {
+    'sv': re.compile(r'(?:(?:tidigare|relevant|dokumenterad|praktisk|god|goda) )*(?:erfarenhet (?:av|från|inom|som)|kunskap(?:er)? (?:i|om|inom)|utbildning (?:i|inom))\s+(?=\S)', re.I),
+    'en': re.compile(r'(?:(?:prior|previous|relevant|practical|professional|demonstrated) )*(?:experience (?:in|with|as|of)|knowledge of|proficiency in|familiarity with|certification in)\s+(?=\S)', re.I),
+}
+UNSAFE = re.compile(r'[.!?;:\n]|\b(?:krav|krävs|kräver|inte|inget|ingen|utan|om|endast|måste|men|är|behöver|meriterande|obligatorisk\w*|frivillig\w*|valfri\w*|not|no|never|except|unless|if|only|but|must|required|preferred|mandatory|optional|is|are|should)\b', re.I)
+STRENGTH = {lang: re.compile(pattern, re.I) for lang, pattern in
+            json.loads((CATALOGS / 'qualificationStrength.json').read_text(encoding='utf-8')).items()}
+
+ALIASES = {
+    'sv': {
+        'experience': ('erfarenhet',), 'previous experience': ('tidigare erfarenhet',),
+        'work experience': ('arbetslivserfarenhet',), 'previous work experience': ('tidigare arbetslivserfarenhet',),
+        'sales experience': ('säljerfarenhet', 'erfarenhet av försäljning'),
+        'previous sales experience': ('tidigare säljerfarenhet', 'tidigare erfarenhet av försäljning'),
+        'experience in a similar role': ('erfarenhet av liknande arbete', 'erfarenhet från liknande arbete'),
+        'other language skills': ('övriga språkkunskaper', 'ytterligare språkkunskaper'),
+        'spoken and written Swedish': ('svenska i tal och skrift',),
+        'a forklift training certificate': ('truckkort',),
+        'Swedish citizenship': ('svenskt medborgarskap',),
+    },
+    'en': {
+        'experience': ('experience',), 'previous experience': ('previous experience', 'prior experience'),
+        'work experience': ('work experience',), 'previous work experience': ('prior work experience', 'previous work experience'),
+        'sales experience': ('sales experience', 'experience in sales'),
+        'previous sales experience': ('prior sales experience', 'previous sales experience', 'previous experience in sales'),
+        'previous restaurant experience': ('prior restaurant experience', 'previous restaurant experience'),
+        'previous experience in a hospital setting': ('previous experience in a hospital setting', 'prior experience in a hospital setting'),
+        'experience in a similar role': ('experience in a similar role',),
+        'a forklift training certificate': ('a forklift training certificate', 'forklift training certificate'),
+        'Swedish citizenship': ('swedish citizenship',),
+    },
+}
+WORDS = {lang: {form: message for message, forms in entries.items() for form in forms} for lang, entries in ALIASES.items()}
+CATEGORY = r'(?:AM|A[12]?|B1?|BE|C1?E?|D1?E?)'
+SV_LICENCE = re.compile(rf'(?P<valid>giltigt )?(?:(?P<prefix>{CATEGORY})[ ‐‑-]*körkort|körkort(?: (?:med behörighet )?(?P<suffix>{CATEGORY}))?)', re.I)
+EN_LICENCE = re.compile(rf"(?:(?:a|an) )?(?P<valid>valid )?(?:(?:category |class )?(?P<category>{CATEGORY}) )?(?:driving|driver['’]s) licen[cs]e", re.I)
+SWEDISH_CEFR = re.compile(r'språkkunskap(?:er)? i svenska (?P<spoken>i tal och skrift )?(?:motsvarande lägst|lägst motsvarande|på lägst|lägst) nivå (?P<level>[ABC][12]) enligt Europarådets nivåskala', re.I)
+LICENCE_CONDITIONS = {
+    'sv': {' för manuell bil': '{licence} for manual vehicles', ' (manuell)': '{licence} for manual vehicles',
+           ' och bil': '{licence} and a car', ' och egen bil': '{licence} and your own car',
+           ' och tillgång till bil': '{licence} and access to a car'},
+    'en': {' for manual vehicles': '{licence} for manual vehicles', ' and a car': '{licence} and a car',
+           ' and your own car': '{licence} and your own car', ' and access to a car': '{licence} and access to a car'},
+}
+
+
+def reviewed_subject(text, language, target):
+    key = ' '.join(text.casefold().split())
+    if message := WORDS[language].get(key):
+        return ui_text(target, message)
+    if language == 'sv' and (match := SWEDISH_CEFR.fullmatch(text)):
+        message = ('spoken and written Swedish at CEFR level {level} or higher' if match['spoken']
+                   else 'Swedish at CEFR level {level} or higher')
+        return ui_text(target, message, level=match['level'])
+    return licence_subject(text, language, target)
+
+
+def licence_subject(text, language, target):
+    template = '{licence}'
+    for suffix, condition in LICENCE_CONDITIONS[language].items():
+        if text.casefold().endswith(suffix):
+            text, template = text[:-len(suffix)], condition
+            break
+    match = (SV_LICENCE if language == 'sv' else EN_LICENCE).fullmatch(text)
+    if not match:
+        return None
+    category = (match['prefix'] or match['suffix']) if language == 'sv' else match['category']
+    if category:
+        message = 'a valid category {category} driving licence' if match['valid'] else 'a category {category} driving licence'
+        licence = ui_text(target, message, category=category)
+    else:
+        licence = ui_text(target, 'a valid driving licence' if match['valid'] else 'a driving licence')
+    return ui_text(target, template, licence=licence)
+
+
+def licence_bullet(text, target):
+    # In a list, the heading supplies the requirement. A bare credential cannot supply it.
+    if len(text) > 150 or '\n' in text or '\r' in text or not re.search(r'körkort|licen[cs]e', text, re.I):
+        return None
+    bullet = match[0] if (match := BULLET.match(text)) else ''
+    item = text[len(bullet):].removesuffix('.')
+    language = 'sv' if 'körkort' in item.casefold() else 'en'
+    if language == 'sv':
+        item = re.sub(r'^(?:du )?har ', '', item, flags=re.I)
+    if value := licence_subject(item, language, target):
+        if target == language:
+            return text
+        ending = ('。' if target in ('ja', 'zh-Hans', 'zh-Hant') else '.') if text.endswith('.') else ''
+        return bullet + value[:1].upper() + value[1:] + ending
+    return None
+
+
+@dataclass(frozen=True)
+class Qualification:
+    language: str
+    message: str
+    item: str
+    bullet: str
+    punctuation: str
+    note: bool = False
+
+    def frame(self, target):
+        text = ui_text(target, self.message, item='{item}')
+        if self.note:
+            text = ui_text(target, 'Please note: {condition}', condition=text)
+        punctuation = self.punctuation
+        if target in ('ja', 'zh-Hans', 'zh-Hant'):
+            punctuation = {'.': '。', ':': '：', ';': '；'}.get(punctuation, punctuation)
+        elif target == 'fr' and punctuation in (':', ';'):
+            punctuation = '\u00a0' + punctuation
+        before, _, after = text.partition('{item}')
+        return self.bullet + before, after + punctuation
+
+    def render(self, original, target):
+        if self.language == target:
+            return original
+        value = reviewed_subject(self.item, self.language, target) if self.item else ''
+        if value is None:
+            return None
+        before, after = self.frame(target)
+        return before + value + after
+
+
+def qualification(text):
+    if len(text) > 420 or '\n' in text or '\r' in text or not SIGNAL.search(text):
+        return None
+    return _qualification(text)
+
+
+@lru_cache(maxsize=4096)
+def _qualification(text):
+    bullet = match[0] if (match := BULLET.match(text)) else ''
+    raw = text[len(bullet):]
+    punctuation = raw[-1:] if raw[-1:] in ('.', ':', ';') else ''
+    body = (raw[:-1] if punctuation else raw).rstrip()
+    for language, message, heading in HEADINGS:
+        if heading.fullmatch(body):
+            return Qualification(language, message, '', bullet, punctuation)
+    for language, pattern in NO_EXPERIENCE:
+        if match := pattern.fullmatch(body):
+            item = match[match.lastgroup]
+            if reviewed_subject(item, language, 'en') is not None or safe_topic(item, language):
+                return Qualification(language, UNNEEDED, item, bullet, punctuation)
+            return None
+    for language, strength, ending in ENDINGS:
+        if not (predicate := ending.search(body)):
+            continue
+        item = body[:predicate.start()]
+        note = item.casefold().startswith(NOTES[language])
+        if note:
+            item = item[len(NOTES[language]):]
+        if reviewed_subject(item, language, 'en') is not None or safe_topic(item, language):
+            return Qualification(language, strength, item, bullet, punctuation, note)
+    return None
+
+
+def safe_topic(item, language):
+    head = TOPIC[language].match(item)
+    return len(item) <= 180 and head is not None and not UNSAFE.search(item, head.end())
+
+
+def qualification_sentences(text):
+    if SIGNAL.search(text):
+        sentences = []
+        for sentence in BREAK.split(text):
+            clauses = re.split(r'(?<=;)(?=[ \t]+\S)', sentence)
+            if len(clauses) > 1 and all(qualification(clause.strip()) for clause in clauses):
+                sentences.extend(clauses)
+            else:
+                sentences.append(sentence)
+        if len(sentences) > 1 and any(qualification(sentence.strip()) for sentence in sentences):
+            return sentences
+    return None
