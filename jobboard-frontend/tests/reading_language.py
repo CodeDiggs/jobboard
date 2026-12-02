@@ -390,8 +390,8 @@ def exercise_qualifications(browser, origin):
 
 
 def exercise_occupation_qualifier(browser, origin):
-    original = "Elmontör sökes till Nordverk (heltid)"
-    for answer, phrase in (("cho Nordbank", "till Nordverk"), ("cho Nordverk", "cho Nordverk")):
+    original = "Elmontör sökes för Nordverk (heltid)"
+    for answer, phrase in (("cho Nordbank", "för Nordverk"), ("cho Nordverk", "cho Nordverk")):
         context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
@@ -420,12 +420,43 @@ def exercise_occupation_qualifier(browser, origin):
                 expect(badge).to_have_text("Bản dịch máy")
             else:
                 expect(badge).to_contain_text("Còn nguyên văn")
-            assert all(call == ["sv", "vi", "till Nordverk"] for call in page.evaluate("window.calls"))
+            assert all(call == ["sv", "vi", "för Nordverk"] for call in page.evaluate("window.calls"))
             dialog.get_by_role("button", name="Xem bản gốc").click()
             expect(dialog.get_by_role("heading")).to_have_text(original)
         finally:
             context.close()
     print("Passed independent title qualifiers, named workplace and original across card and detail", flush=True)
+
+
+def exercise_seasonal_staffing(browser, origin):
+    source = "Teamet erbjuder sommaruppdrag under 6 veckor."
+    good = "Nhóm có đợt làm việc mùa hè kéo dài 6 tuần."
+    for answer in ("Công việc của nhóm gồm các bài tập mùa hè trong 6 tuần.", good):
+        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        try:
+            page = context.new_page()
+            page.add_init_script("""
+                window.seasonalCalls = [];
+                Object.defineProperty(window, 'LanguageDetector', {value: {availability: async () => 'available',
+                  create: async () => ({detect: async () => [{detectedLanguage: 'sv', confidence: 1}]})}});
+                Object.defineProperty(window, 'Translator', {value: {availability: async () => 'available',
+                  create: async () => ({translate: async text => {window.seasonalCalls.push(text);
+                    return """ + json.dumps(answer) + """;}, destroy() {}})}});
+            """)
+            page.goto(origin + "/?country=IS&region=Reykjav%C3%ADk")
+            card = page.locator("article.job-card").first
+            title = "Tuyển dụng: Thợ lắp thiết bị điện · Đợt làm việc mùa thu · Nơi làm việc: Lund"
+            expect(card.locator(".job-title")).to_have_text(title)
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading")).to_have_text(title)
+            page.wait_for_function("window.seasonalCalls.length > 0")
+            expect(dialog.locator(".description")).to_have_text(good if answer == good else source)
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(dialog.locator(".description")).to_have_text(source)
+        finally:
+            context.close()
+    print("Passed seasonal work in titles and model-translated job descriptions on mobile", flush=True)
 
 
 def run():
@@ -460,7 +491,9 @@ def run():
                 Job(id=11, title="Maintenance technician", country="Finland", region="Nyland",
                     description=QUALIFICATION_TEXT),
                 Job(id=12, title=FITTER_TITLE, country="Denmark", region="Odense", description=FILLING_DUTY),
-                Job(id=13, title="Elmontör sökes till Nordverk (heltid)", country="Norway", region="Oslo"),
+                Job(id=13, title="Elmontör sökes för Nordverk (heltid)", country="Norway", region="Oslo"),
+                Job(id=14, title="Elmontör sökes för höstuppdrag i Lund", country="Iceland", region="Reykjavík",
+                    description="Teamet erbjuder sommaruppdrag under 6 veckor."),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -482,6 +515,7 @@ def run():
                     exercise_device_fallback(browser, origin)
                     exercise_qualifications(browser, origin)
                     exercise_occupation_qualifier(browser, origin)
+                    exercise_seasonal_staffing(browser, origin)
                 finally:
                     browser.close()
             finally:

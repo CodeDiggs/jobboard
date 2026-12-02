@@ -463,5 +463,10 @@
   "Interest in mechanics": "Minat dalam bidang mekanik",
   "Interest in technology": "Minat dalam bidang teknologi",
   "Interest in electronics": "Minat dalam bidang elektronik",
-  "Interest in electrical engineering": "Minat dalam bidang kejuruteraan elektrik"
+  "Interest in electrical engineering": "Minat dalam bidang kejuruteraan elektrik",
+  "Winter work assignment": "Tugasan kerja pada musim sejuk",
+  "Spring work assignment": "Tugasan kerja pada musim bunga",
+  "Summer work assignment": "Tugasan kerja pada musim panas",
+  "Autumn work assignment": "Tugasan kerja pada musim luruh",
+  "Work location: {place}": "Tempat kerja: {place}"
 }

@@ -13,6 +13,7 @@ from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
+from utils.swedish_assignments import assignment_heading, location_label, seasonal_assignment, swedish_countries, workplace_name
 
 # Latin letters and their combining marks stay within a word. Codes may touch
 # Chinese or Japanese text, but PLN at the start of Czech PLNĚNÍ is not a currency.
@@ -79,7 +80,15 @@ def listing_field(row, kind):
     employer_specific = ((correction and 'employer' in correction) or
                          (kind == 'description' and company in EMPLOYER_PASSAGES.get(source, {})))
     employer = company if employer_specific else ''
-    return ListingField(kind, row[kind], hint, source, employer)
+    confirmed = ''
+    if kind == 'title' and re.search(r'\bsökes till\b', row[kind], re.I):
+        # A card and its details both carry the published employer and locations.
+        match = re.search(r'\bsökes\s+(till\s+[^()!.]+)', row[kind], re.I)
+        name = workplace_name(match[1].strip()) if match else None
+        locations = [row, *row.get('locations', [])]
+        if name and (name == company or any(name == place.get('region') for place in locations)):
+            confirmed = name
+    return ListingField(kind, row[kind], hint, source, employer, confirmed)
 
 
 def occupation_key(text):
@@ -221,6 +230,8 @@ class OccupationWithQualifier(NamedTuple):
     heading: str
     detail: str
     suffix: str
+    workplace: str | None
+    confirmed: bool
 
     def display(self, detail):
         return self.heading + ' · ' + detail + self.suffix
@@ -228,12 +239,17 @@ class OccupationWithQualifier(NamedTuple):
     def reviewed(self, target):
         text = self.detail.rstrip('.!')
         message = INTERESTS.get(occupation_key(text))
-        if not message:
-            return None
+        value = ui_text(target, message) if message else seasonal_assignment(' '.join(text.split()), target)
+        if self.workplace and self.confirmed:
+            value = location_label(self.workplace, target)
+        return self.with_ending(value, target) if value else None
+
+    def with_ending(self, value, target):
+        text = self.detail.rstrip('.!')
         ending = self.detail[len(text):]
         if target in ('ja', 'zh-Hans', 'zh-Hant'):
             ending = ending.translate(str.maketrans({'.': '。', '!': '！'}))
-        return self.display(ui_text(target, message) + ending)
+        return self.display(value + ending)
 
 
 @lru_cache(maxsize=4096)
@@ -255,7 +271,9 @@ def swedish_title_qualifier(field, target):
     if not translated:
         return None
     heading = ui_text(target, 'Hiring: {role}', role=translated) if match['hiring'] else translated
-    return OccupationWithQualifier(translated, heading, match['detail'], suffix)
+    name = workplace_name(match['detail'].rstrip('.!')) if match['hiring'] else None
+    confirmed = bool(name and (name == field.context or name.casefold() in swedish_countries()))
+    return OccupationWithQualifier(translated, heading, match['detail'], suffix, name, confirmed)
 
 
 def qualifier_name_preserved(detail, value):
@@ -264,7 +282,7 @@ def qualifier_name_preserved(detail, value):
 
 
 def reviewed_occupation(field, target):
-    value = occupation_title(field, target) or hiring_title(field, target)
+    value = occupation_title(field, target) or hiring_title(field, target) or assignment_heading(field.text, target)
     if value is None and (qualified := swedish_title_qualifier(field, target)):
         value = qualified.reviewed(target)
     return value
@@ -282,7 +300,12 @@ def fixed_translation(field, target):
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
-        return published_description(field.text, target, field.source, field.employer)
+        value = published_description(field.text, target, field.source, field.employer)
+        # Employers often repeat the vacancy headline on its own line in the description.
+        if value is None and 'uppdrag' in field.text.casefold():
+            heading = swedish_title_qualifier(field, target)
+            return heading.reviewed(target) if heading else assignment_heading(field.text, target)
+        return value
     return None
 
 

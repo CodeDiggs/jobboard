@@ -463,5 +463,10 @@
   "Interest in mechanics": "對機械有興趣",
   "Interest in technology": "對技術有興趣",
   "Interest in electronics": "對電子技術有興趣",
-  "Interest in electrical engineering": "對電機工程有興趣"
+  "Interest in electrical engineering": "對電機工程有興趣",
+  "Winter work assignment": "冬季工作任務",
+  "Spring work assignment": "春季工作任務",
+  "Summer work assignment": "夏季工作任務",
+  "Autumn work assignment": "秋季工作任務",
+  "Work location: {place}": "工作地點：{place}"
 }

@@ -463,5 +463,10 @@
   "Interest in mechanics": "Có hứng thú với cơ khí",
   "Interest in technology": "Có hứng thú với công nghệ",
   "Interest in electronics": "Có hứng thú với điện tử",
-  "Interest in electrical engineering": "Có hứng thú với kỹ thuật điện"
+  "Interest in electrical engineering": "Có hứng thú với kỹ thuật điện",
+  "Winter work assignment": "Đợt làm việc mùa đông",
+  "Spring work assignment": "Đợt làm việc mùa xuân",
+  "Summer work assignment": "Đợt làm việc mùa hè",
+  "Autumn work assignment": "Đợt làm việc mùa thu",
+  "Work location: {place}": "Nơi làm việc: {place}"
 }
