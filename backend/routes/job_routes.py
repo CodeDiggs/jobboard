@@ -182,18 +182,24 @@ def directory_boards():
     suppressed_hosts = {urlsplit(p["site"]).hostname.removeprefix("www.") for p in CATALOG.values()
                         if p.get("directory_link") is False}
     path = Path(__file__).resolve().parents[1] / "data" / "publisher-markets.csv"
+    measured_ranks = {}
     with path.open(encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
+            country = row["country_code"]
+            url = row["website"]
+            if row["status"] in ("Directory link", "Existing catalogue") and row["measured_rank"]:
+                measured_ranks.setdefault(country, {})[url.rstrip("/")] = int(row["measured_rank"])
             if row["status"] != "Directory link":
                 continue
-            url = row["website"]
             dest = urlsplit(url)
             if (dest.scheme != "https" or not dest.hostname or dest.username or dest.password
                     or dest.hostname.removeprefix("www.") in suppressed_hosts):
                 continue
-            boards = local_boards.setdefault(row["country_code"], [])
+            boards = local_boards.setdefault(country, [])
             if all(board["url"].rstrip("/") != url.rstrip("/") for board in boards):
                 boards.append({"name": row["publisher_or_board"], "url": url})
+    for country, ranks in measured_ranks.items():
+        local_boards.get(country, []).sort(key=lambda board: ranks.get(board["url"].rstrip("/"), float("inf")))
     return local_boards
 
 
