@@ -1,4 +1,5 @@
 import visaSponsorship from "./visaSponsorship.json";
+import specialistTerms from "./specialistTerms.json";
 
 /* Use installed browser models only. Downloadable packs require a separate user gesture. */
 type Pair = { sourceLanguage: string; targetLanguage: string };
@@ -10,6 +11,9 @@ type Device = {
 };
 
 const sponsorshipPatterns = new Map(Object.entries(visaSponsorship).map(([language, pattern]) => [language, new RegExp(pattern, "iu")]));
+const specialistPatterns = new Map(Object.entries(specialistTerms).map(([language, entries]) => [
+  language, entries.map(entry => ({ source: new RegExp(entry.source, "iu"), meaning: new RegExp(entry.meaning, "iu") })),
+]));
 const device = globalThis as Device;
 let detector: Promise<Detector> | undefined;
 const cache = new Map<string, string>();
@@ -53,6 +57,7 @@ export async function deviceText(text: string, target: string): Promise<string |
       const repetitions = value.match(/([\p{L}\p{M}]{2,12})(?:[ \t]*\1){3,}/giu) ?? [];
       if (!value.trim() || !sameFacts || !sameNumbers || repetitions.some(part => !text.toLowerCase().includes(part.toLowerCase()))) return;
     }
+    if (specialistPatterns.get(target)?.some(term => term.source.test(text) && !term.meaning.test(value))) return;
     if (cache.size >= 160) cache.delete(cache.keys().next().value!);
     cache.set(key, value);
     return value;

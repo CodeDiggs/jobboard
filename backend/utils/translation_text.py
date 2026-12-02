@@ -11,6 +11,7 @@ from babel import Locale
 from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
+from utils.specialist_terms import specialist_meaning_preserved
 
 FACT = re.compile(
     r"https?://[^\s<>]+|[\w.%+\-]+@[\w.\-]+\.\w+"
@@ -173,7 +174,7 @@ def sponsorship_patterns():
 
 
 def plausible_output(source, value, target):
-    if not facts_preserved(source, value):
+    if not facts_preserved(source, value) or not specialist_meaning_preserved(source, value, target):
         return False
     # An explicit refusal of visa sponsorship must survive both legs of a pivot.
     patterns = sponsorship_patterns()

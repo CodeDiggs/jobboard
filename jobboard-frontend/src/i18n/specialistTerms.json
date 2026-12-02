@@ -1,0 +1,18 @@
+{
+  "vi": [
+    {
+      "source": "\\blåg[ ‑-]*affektiv[ta]?\\s+bemötande(?:t)?\\b",
+      "term": "cách ứng xử bình tĩnh để giảm căng thẳng",
+      "meaning": "(?:ứng xử|tiếp cận|giao tiếp|tương tác|ứng phó|xử lý)[^.!?\\n]{0,70}(?:bình tĩnh|ít kích thích|giảm (?:căng thẳng|kích thích|kích động)|hạ nhiệt)"
+    },
+    {
+      "source": "\\btydliggörande\\s+pedagogik(?:en)?\\b",
+      "term": "phương pháp hướng dẫn có cấu trúc, dễ hiểu",
+      "meaning": "(?:sư phạm|giáo dục|giảng dạy|hướng dẫn)[^.!?\\n]{0,70}(?:dễ hiểu|có cấu trúc|rõ ràng|trực quan)"
+    },
+    {
+      "source": "\\bdagsform(?:en)?\\b",
+      "meaning": "(?:tình trạng|trạng thái|thể trạng|thể lực|phong độ|sức khỏe|sức khoẻ|cảm thấy|cảm nhận|tâm trạng|khả năng|năng lực)[^.!?\\n]{0,70}(?:ngày|hôm đó|hôm ấy|hôm nay|hiện tại)"
+    }
+  ]
+}
