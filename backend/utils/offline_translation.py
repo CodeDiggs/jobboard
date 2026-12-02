@@ -10,6 +10,7 @@ from pathlib import Path
 from utils.site_language import ui_text
 from utils.translation_models import load_model, manifest
 from utils.translation_text import ListingField, NOTICE, facts_preserved, plausible_output, same_wording, title_parts
+from utils.specialist_terms import specialist_meaning_preserved
 
 MODEL_LANG = {'zh-Hans': 'zh', 'zh-Hant': 'zh_hant'}
 GENDER_NEUTRAL_TITLES = {'en', 'ja', 'ms', 'vi', 'zh', 'zh_hant'}
@@ -122,7 +123,8 @@ def translate(fields, target, store, emit):
         if not language:
             continue
         if language == destination:
-            emit(index, field.text)
+            if specialist_meaning_preserved(field.text, field.text, target):
+                emit(index, field.text)
             continue
         if language in ('zh', 'zh_hant') and destination in ('zh', 'zh_hant'):
             value = chinese_converter('t2s' if destination == 'zh' else 's2t').convert(field.text)
@@ -144,7 +146,7 @@ def translate(fields, target, store, emit):
         if index in notices:
             value = ui_text(target, 'Vacancy notice: {role}', role=value)
         value += suffixes[index]
-        if value.casefold() != fields[index].text.strip().casefold() and facts_preserved(fields[index].text, value):
+        if value.casefold() != fields[index].text.strip().casefold() and plausible_output(fields[index].text, value, target):
             emit(index, value)
 
     def from_english(intermediate):

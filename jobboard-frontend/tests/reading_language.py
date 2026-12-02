@@ -27,6 +27,7 @@ TERMS = {
     "Praxe alespoň 3 roky.": "至少需要3年工作经验。",
 }
 SWEDISH_DESCRIPTION = "🙂 Intro. Unfortunately, we cannot assist with relocation or visa sponsorship.\n\nOther conditions."
+CARE_SENTENCE = "På kvällen prövar vi lågaffektivt bemötande."
 
 
 def provider(batch, target):
@@ -219,7 +220,10 @@ def exercise_device_fallback(browser, origin):
         models = """
           Object.defineProperty(window, 'LanguageDetector', { configurable: true, value: {
             availability: async () => 'available',
-            create: async () => ({ detect: async text => [{ detectedLanguage: text.startsWith('Vacancy') || text.startsWith('🌱') ? 'en' : 'ms', confidence: 0.99 }] })
+            create: async () => ({ detect: async text => [{
+              detectedLanguage: text.startsWith('På kvällen') ? 'sv' :
+                text.startsWith('Vacancy') || text.startsWith('🌱') ? 'en' : 'ms', confidence: 0.99
+            }] })
           }});
           Object.defineProperty(window, 'Translator', { configurable: true, value: {
             availability: async () => 'available',
@@ -265,7 +269,9 @@ def exercise_device_fallback(browser, origin):
         translated = "🌱 Điều phối viên hậu cần vườn cây"
         original_title = "Maternity cover – " + role
         rendered_title = translated + " · Thay người nghỉ thai sản"
-        page.add_init_script("(() => { const terms = " + json.dumps({role: translated}) + ";" + models + " })();")
+        bad_care = "Buổi tối, chúng tôi áp dụng điều trị năm thấp."
+        terms = {role: translated, CARE_SENTENCE: bad_care}
+        page.add_init_script("(() => { const terms = " + json.dumps(terms) + ";" + models + " })();")
         page.goto(origin + "/?country=IE")
         card = page.locator("article.job-card").first
         card.scroll_into_view_if_needed()
@@ -279,6 +285,24 @@ def exercise_device_fallback(browser, origin):
         expect(dialog.get_by_role("heading", name=original_title)).to_be_visible()
         expect(dialog.locator(".description")).to_have_text("Contract type: fixed term")
         print("Passed device translation of an unseen occupation with independently translated contract terms", flush=True)
+        page.goto(origin + "/?country=SE&region=Uppsala")
+        page.locator("article.job-card").first.get_by_role("button", name="Xem chi tiết").click()
+        dialog = page.get_by_role("dialog")
+        expect(dialog.locator(".description")).to_have_text(
+            "Chúng tôi áp dụng phương pháp hướng dẫn có cấu trúc, dễ hiểu. " + CARE_SENTENCE)
+        expect(dialog.locator(".listing-language small")).to_contain_text("Còn nguyên văn")
+        expect(dialog.locator(".description")).not_to_contain_text(bad_care)
+        dialog.get_by_role("button", name="Xem bản gốc").click()
+        expect(dialog.locator(".description")).to_have_text("Vi arbetar med tydliggörande pedagogik. " + CARE_SENTENCE)
+        dialog.get_by_role("button", name="Đóng").click()
+        page = context.new_page()
+        terms[CARE_SENTENCE] = "Buổi tối, chúng tôi thử cách ứng xử bình tĩnh để giảm căng thẳng."
+        page.add_init_script("(() => { const terms = " + json.dumps(terms) + ";" + models + " })();")
+        page.goto(origin + "/?country=SE&region=Uppsala")
+        page.locator("article.job-card").first.get_by_role("button", name="Xem chi tiết").click()
+        expect(page.get_by_role("dialog").locator(".description")).to_contain_text(terms[CARE_SENTENCE])
+        expect(page.get_by_role("dialog").locator(".listing-language small")).to_have_text("Bản dịch máy")
+        print("Passed browser rejection of a mistranslated care method and acceptance of a faithful alternative", flush=True)
     finally:
         context.close()
     context = browser.new_context(locale="zh-TW")
@@ -322,6 +346,8 @@ def run():
                     origin=JobOrigin(source="platsbanken", company="Hykmann Global Business Solutions AB", external_id="8", active=True)),
                 Job(id=9, title="Maternity cover – 🌱 Orchard logistics coordinator", country="Ireland", region="Cork",
                     description="Contract type: fixed term", apply_url="https://example.org/apply/9"),
+                Job(id=10, title="Physiotherapist", country="Sweden", region="Uppsala",
+                    description="Vi arbetar med tydliggörande pedagogik. " + CARE_SENTENCE),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:

@@ -458,6 +458,66 @@ class OfflineListingTests(unittest.TestCase):
         self.assertEqual(fixed_translation(french, "en"), "Contract type: Fixed-term")
         self.assertEqual(fixed_translation(french, "fr"), french.text)
 
+    def test_specialist_methods_are_reused_in_unseen_sentences_and_preserve_qualifiers(self):
+        calm = "cách ứng xử bình tĩnh để giảm căng thẳng"
+        teaching = "phương pháp hướng dẫn có cấu trúc, dễ hiểu"
+        cases = {
+            "Vi arbetar med tydliggörande pedagogik och lågaffektivt bemötande.": f"Chúng tôi áp dụng {teaching} và {calm}.",
+            "• Har kunskap om eller erfarenhet av låg-affektivt bemötande": f"• Có kiến thức hoặc kinh nghiệm về {calm}",
+            "Det är meriterande om du har erfarenhet av ett lågaffektivt bemötande eller tydliggörande pedagogik.":
+                f"Có kinh nghiệm về {calm} hoặc {teaching} là một lợi thế.",
+            "Du behöver inte ha erfarenhet av tydliggörande pedagogik.": f"Bạn không cần có kinh nghiệm về {teaching}.",
+            "Du måste ha erfarenhet av tydliggörande pedagogik.": f"Bạn bắt buộc phải có kinh nghiệm về {teaching}.",
+            "Du kan anpassa aktiviteterna utifrån elevens behov och dagsform.":
+                "Bạn có thể điều chỉnh các hoạt động cho phù hợp với nhu cầu và tình trạng của học sinh trong ngày hôm đó.",
+            "Deltagarna kan anpassa övningarna efter sin egen förmåga och dagsform.":
+                "Người tham gia có thể điều chỉnh các bài tập cho phù hợp với khả năng và thể trạng của mình hôm đó.",
+        }
+        with patch.object(listing_translation, "run_local_fields") as worker:
+            for original, expected in cases.items():
+                for publisher in ("platsbanken", "other-publisher"):
+                    row = {"description": original, "source": publisher}
+                    listing_translation.translate_listings([row], "vi")
+                    self.assertEqual(row["translation"]["fields"]["description"], expected)
+                    self.assertTrue(row["translation"]["reviewed"])
+                    self.assertEqual(row["description"], original)
+            worker.assert_not_called()
+        for original in ("Vi arbetar med tydliggörande pedagogik endast på helger.",
+                         "Har kunskap om lågaffektivt bemötande, KBT och MI.", "Vi arbetar inte med lågaffektivt bemötande."):
+            self.assertIsNone(fixed_translation(listing_field({"description": original}, "description"), "vi"))
+        text = "Vi arbetar med tydliggörande pedagogik. På kvällen prövar vi lågaffektivt bemötande."
+        row = {"description": text}
+        with patch.object(listing_translation, "local_translations", return_value={}):
+            listing_translation.translate_listings([row], "vi")
+        t = row["translation"]
+        self.assertFalse(t["reviewed"])
+        display = t["fields"]["description"]
+        self.assertTrue(display.startswith(f"Chúng tôi áp dụng {teaching}. "))
+        [(start, end)] = t["original_description_ranges"]
+        self.assertEqual(display[start:end], "På kvällen prövar vi lågaffektivt bemötande.")
+
+    def test_a_model_must_preserve_each_specialist_term_from_the_original(self):
+        source = "Arbetet omfattar tydliggörande pedagogik och lågaffektivt bemötande."
+        bad = "Công việc bao gồm hướng dẫn có cấu trúc và điều trị năm thấp."
+        good = "Công việc bao gồm hướng dẫn có cấu trúc và cách tiếp cận giúp giảm căng thẳng."
+        self.assertFalse(plausible_output(source, bad, "vi"))
+        self.assertTrue(plausible_output(source, good, "vi"))
+        self.assertFalse(plausible_output("Vi utgår från din dagsform.", "Chúng tôi dựa trên hình thức ban ngày của bạn.", "vi"))
+        self.assertTrue(plausible_output("Vi utgår från din dagsform.", "Chúng tôi dựa vào thể trạng của bạn hôm đó.", "vi"))
+        field = ListingField("description", source, "sv")
+        results = []
+        # The final check compares against Swedish even if the first translation lost the term.
+        def pivot(pair, fields, store):
+            for index in fields:
+                yield index, "The role includes teaching and a treatment." if pair == "sv-en" else bad
+        with patch.object(offline_translation, "source_language", return_value="sv"), \
+                patch.object(offline_translation, "leg", side_effect=pivot):
+            offline_translation.translate([field], "vi", Path("."), lambda i, value: results.append(value))
+        self.assertEqual(results, [])
+        with patch.object(offline_translation, "source_language", return_value="vi"):
+            offline_translation.translate([field], "vi", Path("."), lambda i, value: results.append(value))
+        self.assertEqual(results, [])
+
     def test_swedish_language_labels_preserve_both_languages_and_the_operator(self):
         text = 'Språk: Svenska och engelska'
         field = ListingField('description', text, '', 'platsbanken')

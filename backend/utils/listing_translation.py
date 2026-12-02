@@ -21,6 +21,7 @@ from utils.countries import country_code
 from utils.employment_terms import qualified_title
 from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_description_parts
 from utils.site_language import LANGUAGES, match_language
+from utils.specialist_terms import specialist_sentences
 from utils.translation_text import FACT, facts_preserved, fixed_translation, listing_field, plausible_output, same_wording
 
 TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
@@ -37,8 +38,13 @@ def description_units(field, target):
     pieces = []
     for block in blocks:
         for line in block.splitlines(keepends=True):
-            if (len(line.strip()) <= 480 or line.strip() in VISA_SENTENCES
-                    or employer_passage(line, target, field.source, field.employer) is not None):
+            if line.strip() in VISA_SENTENCES or employer_passage(line, target, field.source, field.employer) is not None:
+                pieces.append(line)
+                continue
+            if sentences := specialist_sentences(line, target):
+                pieces.extend(sentences)
+                continue
+            if len(line.strip()) <= 480:
                 pieces.append(line)
                 continue
             start = 0
