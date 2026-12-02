@@ -1,4 +1,4 @@
-"""Current domestic Platsbanken vacancies from the Swedish Public Employment Service."""
+"""Current Platsbanken vacancies from the Swedish Public Employment Service."""
 
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -8,13 +8,16 @@ from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
 from utils.feed_common import AGENT
+from utils.platsbanken_workplaces import overseas_place
 
 
 SEARCH_URL = "https://jobsearch.api.jobtechdev.se/search"
 SWEDEN = "i46j_HmG_v64"
 PAGE_SIZE = 100
-FIELDS = ("total{value},hits{id,headline,removed,publication_date,workplace_address{country_concept_id,"
-          "country_code,country,region},employer{name},description{text},salary_description,"
+ADDRESS_FIELDS = "country_concept_id,country_code,country,region,city"
+FIELDS = ("total{value},hits{id,headline,removed,publication_date,"
+          f"workplace_address{{{ADDRESS_FIELDS}}},workplace_addresses{{{ADDRESS_FIELDS}}},"
+          "workplace_model{concept_id,label},employer{name},description{text},application_details{url},salary_description,"
           "last_publication_date,application_deadline}")
 AD_URL = "https://arbetsformedlingen.se/platsbanken/annonser/"
 
@@ -37,7 +40,20 @@ def normalize_ad(ad):
     address = ad["workplace_address"] or {}
     if not isinstance(address, dict):
         raise ValueError("Unrecognized Platsbanken workplace address")
-    if not _in_sweden(address):
+    additional = ad.get("workplace_addresses") or []
+    if not isinstance(additional, list):
+        raise ValueError("Unrecognized Platsbanken workplace list")
+    places = []
+    for workplace in [address, *(item for item in additional if item != address)]:
+        if not isinstance(workplace, dict):
+            raise ValueError("Unrecognized Platsbanken workplace address")
+        if _in_sweden(workplace):
+            place = "Sweden", workplace.get("region") or ""
+        else:
+            place = overseas_place(workplace, ad)
+        if place and place not in places:
+            places.append(place)
+    if not places:
         return None
 
     ad_id = str(ad.get("id") or "")
@@ -54,8 +70,9 @@ def normalize_ad(ad):
     return {
         "id": ad_id, "expires_at": min(deadlines) if deadlines else None,
         "title": title,
-        "country": "Sweden",
-        "region": address.get("region") or "",
+        "country": places[0][0],
+        "region": places[0][1],
+        "locations": places[1:],
         "company": (ad.get("employer") or {}).get("name"),
         "description": (ad.get("description") or {}).get("text"),
         "salary_text": ad.get("salary_description") or None,
@@ -64,7 +81,7 @@ def normalize_ad(ad):
 
 
 def _search(session, **params):
-    with session.get(SEARCH_URL, params={"country": SWEDEN, **params}, timeout=(12, 60)) as response:
+    with session.get(SEARCH_URL, params=params, timeout=(12, 60)) as response:
         response.raise_for_status()
         if response.status_code != 200:
             raise ValueError("Expected a complete JobSearch page")
@@ -137,6 +154,7 @@ def fetch_platsbanken_jobs():
         cutoff = datetime.now(ZoneInfo("Europe/Stockholm")).replace(tzinfo=None, microsecond=0)
         for ad in _current_ads(session, cutoff.isoformat()):
             row = normalize_ad(ad)
-            if row is None:
-                raise ValueError("JobSearch returned an unexpected workplace or withdrawn ad")
-            yield row
+            if row is not None:
+                yield row
+            elif ad.get("removed") is True:
+                raise ValueError("JobSearch returned a withdrawn ad in its current inventory")
