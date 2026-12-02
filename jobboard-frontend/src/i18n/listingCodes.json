@@ -1,0 +1,5 @@
+{
+  "latinWord": "A-Za-z0-9\\u00c0-\\u00d6\\u00d8-\\u00f6\\u00f8-\\u024f\\u0300-\\u036f\\u1e00-\\u1eff",
+  "code": "C[ \\t]*/[ \\t]*CE|D[ \\t]*/[ \\t]*DE|B[ \\t]*/[ \\t]*BE|[Zz][Aa][Mm][Kk]|[Mm][Oo][Dd][Kk]|[A-Z]+[-/]?[0-9]+[A-Z0-9/-]*|ADR|CE|HVAC|CNC|ABAP|CTAP|ICTAP|RPL|ICMR|ITSM|GRC|SVPO|HRF|MES|SQL|dbt|ETL|ELT|AWS|CI/CD|DevOps|Kubernetes|Dagster|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|TWD|SEK|HKD|CAD|AUD|NZD|CHF|PLN|NOK|DKK|Kč",
+  "czechRoleEnding": "[a-záčďéěíňóřšťúůýž\\u0300-\\u036f]+n(?:í|i\\u0301)(?:k|ci)[ \\t]*/[ \\t]*ce"
+}

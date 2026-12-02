@@ -82,7 +82,8 @@
     "vi": "Tài xế",
     "ja": "運転手",
     "zh-Hans": "司机",
-    "zh-Hant": "司機"
+    "zh-Hant": "司機",
+    "aliases": {"cs": ["Řidička", "Řidič/ka", "Řidič/řidička"]}
   },
   "Truck driver": {
     "cs": "Řidič nákladního vozidla",
@@ -638,5 +639,252 @@
         "Tandsköterska"
       ]
     }
+  },
+  "Electrical fitter": {
+    "cs": "Elektromontér",
+    "de": "Elektromonteur",
+    "es": "Montador de equipos eléctricos",
+    "fr": "Monteur en équipements électriques",
+    "ms": "Pemasang peralatan elektrik",
+    "vi": "Thợ lắp thiết bị điện",
+    "ja": "電気機器取付工",
+    "zh-Hans": "电气设备安装工",
+    "zh-Hant": "電氣設備安裝人員",
+    "aliases": {
+      "sv": [
+        "Elmontör"
+      ],
+      "cs": [
+        "Elektromontérka",
+        "Elektromontér/ka",
+        "Elektromontér/elektromontérka"
+      ],
+      "fr": [
+        "Monteuse en équipements électriques"
+      ]
+    }
+  },
+  "Assistant nurse": {
+    "cs": "Ošetřovatelský asistent",
+    "de": "Pflegeassistenzkraft",
+    "es": "Auxiliar de enfermería",
+    "fr": "Aide-soignant",
+    "ms": "Pembantu jururawat",
+    "vi": "Phụ tá điều dưỡng",
+    "ja": "看護補助者",
+    "zh-Hans": "护理辅助人员",
+    "zh-Hant": "護理輔助人員",
+    "aliases": {
+      "sv": [
+        "Undersköterska"
+      ],
+      "fr": [
+        "Aide-soignante"
+      ]
+    }
+  },
+  "Operating room nurse": {
+    "cs": "Sálová sestra",
+    "de": "OP-Pflegefachkraft",
+    "es": "Profesional de enfermería de quirófano",
+    "fr": "Infirmier de bloc opératoire",
+    "ms": "Jururawat bilik bedah",
+    "vi": "Điều dưỡng phòng mổ",
+    "ja": "手術室看護師",
+    "zh-Hans": "手术室护士",
+    "zh-Hant": "手術室護理師",
+    "aliases": {
+      "sv": [
+        "Operationssjuksköterska"
+      ],
+      "fr": [
+        "Infirmière de bloc opératoire"
+      ],
+      "en": [
+        "Operating theatre nurse"
+      ]
+    }
+  },
+  "Warehouse worker": {
+    "cs": "Skladník",
+    "de": "Lagerarbeiter",
+    "es": "Operario de almacén",
+    "fr": "Magasinier",
+    "ms": "Pekerja gudang",
+    "vi": "Nhân viên kho",
+    "ja": "倉庫作業員",
+    "zh-Hans": "仓库工作人员",
+    "zh-Hant": "倉庫作業人員",
+    "aliases": {
+      "cs": [
+        "Skladnice",
+        "Skladník/skladnice",
+        "Skladník/ce"
+      ],
+      "fr": [
+        "Magasinière"
+      ],
+      "sv": [
+        "Lagerarbetare"
+      ],
+      "en": [
+        "Warehouse operative"
+      ]
+    }
+  },
+  "Accountant": {
+    "cs": "Účetní",
+    "de": "Buchhalter",
+    "es": "Contable",
+    "fr": "Comptable",
+    "ms": "Akauntan",
+    "vi": "Kế toán viên",
+    "ja": "経理担当者",
+    "zh-Hans": "会计",
+    "zh-Hant": "會計人員",
+    "aliases": {
+      "de": [
+        "Buchhalterin"
+      ]
+    }
+  },
+  "Senior accountant": {
+    "cs": "Senior účetní",
+    "de": "Senior-Buchhalter",
+    "es": "Contable sénior",
+    "fr": "Comptable senior",
+    "ms": "Akauntan kanan",
+    "vi": "Kế toán viên cấp cao",
+    "ja": "シニア経理担当者",
+    "zh-Hans": "资深会计",
+    "zh-Hant": "資深會計人員",
+    "aliases": {
+      "de": [
+        "Senior-Buchhalterin"
+      ]
+    }
+  },
+  "Receptionist": {
+    "cs": "Recepční",
+    "de": "Empfangskraft",
+    "es": "Recepcionista",
+    "fr": "Réceptionniste",
+    "ms": "Penyambut tetamu",
+    "vi": "Nhân viên lễ tân",
+    "ja": "受付スタッフ",
+    "zh-Hans": "接待员",
+    "zh-Hant": "接待人員",
+    "aliases": {
+      "sv": [
+        "Receptionist"
+      ]
+    }
+  },
+  "Receptionists in hotels and other accommodation establishments": {
+    "cs": "Recepční v hotelích a dalších ubytovacích zařízeních",
+    "de": "Empfangskräfte in Hotels und anderen Beherbergungsbetrieben",
+    "es": "Recepcionistas de hoteles y otros alojamientos",
+    "fr": "Réceptionnistes dans les hôtels et autres établissements d’hébergement",
+    "ms": "Penyambut tetamu di hotel dan tempat penginapan lain",
+    "vi": "Nhân viên lễ tân tại khách sạn và các cơ sở lưu trú khác",
+    "ja": "ホテルなどの宿泊施設のフロントスタッフ",
+    "zh-Hans": "酒店及其他住宿场所的前台接待员",
+    "zh-Hant": "飯店及其他住宿設施的櫃檯接待人員"
+  },
+  "Assistant cook": {
+    "cs": "Pomocný kuchař",
+    "de": "Hilfskoch",
+    "es": "Ayudante de cocina",
+    "fr": "Aide-cuisinier",
+    "ms": "Pembantu tukang masak",
+    "vi": "Phụ bếp",
+    "ja": "調理補助スタッフ",
+    "zh-Hans": "助理厨师",
+    "zh-Hant": "助理廚師",
+    "aliases": {
+      "cs": [
+        "Pomocná kuchařka",
+        "Pomocný kuchař/ka",
+        "Pomocný/á kuchař/ka",
+        "Pomocný kuchař/pomocná kuchařka"
+      ],
+      "fr": [
+        "Aide-cuisinière",
+        "Commis de cuisine",
+        "Commise de cuisine"
+      ],
+      "de": [
+        "Hilfsköchin"
+      ],
+      "sv": [
+        "Biträdande kock"
+      ]
+    }
+  },
+  "Truck drivers (excluding tractor-unit drivers)": {
+    "cs": "Řidiči nákladních automobilů (kromě tahačů)",
+    "de": "Lkw-Fahrer (ausgenommen Fahrer von Sattelzugmaschinen)",
+    "es": "Conductores de camiones (excepto conductores de cabezas tractoras)",
+    "fr": "Conducteurs de camions (hors conducteurs de tracteurs routiers)",
+    "ms": "Pemandu lori (tidak termasuk pemandu kepala treler)",
+    "vi": "Tài xế xe tải (không bao gồm tài xế xe đầu kéo)",
+    "ja": "トラック運転手（トラクターヘッドの運転手を除く）",
+    "zh-Hans": "货车司机（牵引车司机除外）",
+    "zh-Hant": "貨車司機（不含曳引車司機）"
+  },
+  "Car and light van drivers (excluding taxi and patient transport drivers)": {
+    "cs": "Řidiči osobních a malých dodávkových automobilů (kromě taxikářů a řidičů zdravotnické dopravní služby)",
+    "de": "Pkw- und Kleintransporterfahrer (ausgenommen Taxi- und Krankentransportfahrer)",
+    "es": "Conductores de turismos y furgonetas ligeras (excepto taxistas y conductores de transporte sanitario de pacientes)",
+    "fr": "Conducteurs de voitures et de camionnettes légères (hors chauffeurs de taxi et conducteurs de véhicules de transport de patients)",
+    "ms": "Pemandu kereta dan van ringan (tidak termasuk pemandu teksi dan pemandu kenderaan pengangkutan pesakit)",
+    "vi": "Tài xế xe con và xe tải van hạng nhẹ (không bao gồm tài xế taxi và tài xế vận chuyển người bệnh)",
+    "ja": "乗用車・小型バンの運転手（タクシー運転手と患者搬送車の運転手を除く）",
+    "zh-Hans": "小汽车和轻型厢式车司机（不含出租车和病人转运车辆司机）",
+    "zh-Hant": "小客車和輕型廂型車司機（不含計程車和病患接送車司機）"
+  },
+  "Teachers of general education subjects in upper secondary schools": {
+    "cs": "Učitelé všeobecně vzdělávacích předmětů na středních školách",
+    "de": "Lehrkräfte für allgemeinbildende Fächer an Schulen der Sekundarstufe II",
+    "es": "Docentes de asignaturas de formación general en la enseñanza secundaria superior",
+    "fr": "Enseignants de matières générales du second cycle du secondaire",
+    "ms": "Guru mata pelajaran umum di sekolah menengah atas",
+    "vi": "Giáo viên dạy các môn văn hóa ở bậc trung học phổ thông",
+    "ja": "後期中等教育の学校の普通教科教員",
+    "zh-Hans": "高中阶段学校文化课教师",
+    "zh-Hant": "高中階段學校一般科目教師"
+  },
+  "Motor vehicle technician": {
+    "cs": "Technik motorových vozidel",
+    "de": "Kraftfahrzeugtechniker",
+    "es": "Técnico de vehículos de motor",
+    "fr": "Technicien automobile",
+    "ms": "Juruteknik kenderaan bermotor",
+    "vi": "Kỹ thuật viên xe cơ giới",
+    "ja": "自動車整備技術者",
+    "zh-Hans": "汽车维修技术员",
+    "zh-Hant": "汽車維修技術人員",
+    "aliases": {
+      "sv": [
+        "Fordonstekniker"
+      ],
+      "fr": [
+        "Technicienne automobile"
+      ],
+      "en": [
+        "Automotive technician"
+      ]
+    }
+  },
+  "Drivers": {
+    "cs": "Řidiči",
+    "de": "Fahrer",
+    "es": "Conductores",
+    "fr": "Chauffeurs",
+    "ms": "Pemandu",
+    "vi": "Tài xế",
+    "ja": "運転手",
+    "zh-Hans": "司机",
+    "zh-Hant": "司機"
   }
 }

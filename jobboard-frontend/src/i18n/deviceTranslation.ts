@@ -1,3 +1,4 @@
+import listingCodes from "./listingCodes.json";
 import visaSponsorship from "./visaSponsorship.json";
 import specialistTerms from "./specialistTerms.json";
 import qualificationStrength from "./qualificationStrength.json";
@@ -29,8 +30,17 @@ function sameLanguage(source: string, target: string) {
   return from.language === to.language && from.script === to.script;
 }
 
-// Conservatively keep originals if the device rewrites numbers, links or permit codes.
-const facts = /https?:\/\/[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|\b(?:[Zz][Aa][Mm][Kk]|[Mm][Oo][Dd][Kk]|[A-Z]+[-/]?\d+[A-Z\d/-]*|ADR|CE|HVAC|CNC|ABAP|CTAP|ICTAP|RPL|ICMR|ITSM|GRC|SVPO|HRF|MES|SQL|dbt|ETL|ELT|AWS|CI\/CD|DevOps|Kubernetes|Dagster|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|TWD|SEK|HKD|CAD|AUD|NZD|CHF|PLN|NOK|DKK)\b|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]/gu;
+// Codes can touch CJK text. A prefix of a Latin word such as Czech PLNĚNÍ is not a currency.
+const word = listingCodes.latinWord;
+const code = `(?<![${word}])(?:${listingCodes.code})(?![${word}])`;
+const facts = new RegExp(String.raw`https?://[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|${code}|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]`, "gu");
+const czechRoleEnding = new RegExp(`(?<![${word}])${listingCodes.czechRoleEnding}(?![${word}])`, "giu");
+
+function listedFacts(text: string) {
+  const endings = text.includes("CE") && text.includes("/")
+    ? new Set(Array.from(text.matchAll(czechRoleEnding), match => match.index + match[0].length - 2)) : undefined;
+  return JSON.stringify(Array.from(text.matchAll(facts)).filter(match => !endings?.has(match.index)).map(match => match[0]).sort());
+}
 
 export async function deviceText(text: string, target: string, subjectLanguage?: string): Promise<string | undefined> {
   if (!device.Translator || text.length > 12000) return;
@@ -57,7 +67,7 @@ export async function deviceText(text: string, target: string, subjectLanguage?:
       try { value = await translator.translate(text); } finally { translator.destroy(); }
       const words = (input: string) => input.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
       if (words(value) === words(text)) return;
-      const sameFacts = JSON.stringify((text.match(facts) ?? []).sort()) === JSON.stringify((value.match(facts) ?? []).sort());
+      const sameFacts = listedFacts(text) === listedFacts(value);
       const sameNumbers = JSON.stringify(text.match(/\p{Nd}+/gu)) === JSON.stringify(value.match(/\p{Nd}+/gu));
       const deniesSponsorship = [...sponsorshipPatterns.values()].some(pattern => pattern.test(text));
       if (deniesSponsorship && !sponsorshipPatterns.get(target)?.test(value)) return;

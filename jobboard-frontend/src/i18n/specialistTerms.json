@@ -13,6 +13,32 @@
     {
       "source": "\\bdagsform(?:en)?\\b",
       "meaning": "(?:tình trạng|trạng thái|thể trạng|thể lực|phong độ|sức khỏe|sức khoẻ|cảm thấy|cảm nhận|tâm trạng|khả năng|năng lực)[^.!?\\n]{0,70}(?:ngày|hôm đó|hôm ấy|hôm nay|hiện tại)"
+    },
+    {
+      "source": "\\b(?:elmontör(?:en|er(?:na)?|s)?|elektromontér(?:ka|ky|em|ů|ům|y|a)?|elektromontéři|electrical (?:equipment )?(?:fitter|assembler|installer)s?)(?![a-zÀ-ÖØ-öø-ž0-9_])",
+      "meaning": "(?:thợ|công nhân|nhân viên|k[ỹĩ] thuật viên)[^.!?\\n]{0,36}(?:lắp[^.!?\\n]{0,36}điện|điện[^.!?\\n]{0,26}lắp)"
+    },
+    {
+      "source": "\\b(?:underskötersk(?:a|an|or|orna)|assistant nurses?|nursing assistants?)\\b",
+      "meaning": "(?:(?:phụ tá|trợ (?:lý|lí)|nhân viên (?:phụ|hỗ trợ)) (?:điều dưỡng|y tá)|(?:điều dưỡng|y tá) (?:phụ tá|trợ lý|trợ lí))"
+    },
+    {
+      "source": "\\b(?:operationssjukskötersk(?:a|an|or|orna)|operating (?:room|theatre|theater) nurses?)\\b",
+      "meaning": "(?:điều dưỡng|y tá)\\s+(?:(?:ở|tại)\\s+)?(?:(?:phòng|buồng)\\s+(?:mổ|phẫu thuật)|chu phẫu|phẫu thuật)"
+    }
+  ],
+  "en": [
+    {
+      "source": "\\b(?:elmontör(?:en|er(?:na)?|s)?|elektromontér(?:ka|ky|em|ů|ům|y|a)?|elektromontéři|electrical (?:equipment )?(?:fitter|assembler|installer)s?)(?![a-zÀ-ÖØ-öø-ž0-9_])",
+      "meaning": "\\b(?:electrical (?:equipment )?(?:fitter|assembler|installer|installation technician)s?|installation electricians?|electricians?)\\b"
+    },
+    {
+      "source": "\\b(?:underskötersk(?:a|an|or|orna)|assistant nurses?|nursing assistants?)\\b",
+      "meaning": "\\b(?:assistant nurses?|(?:nursing|nurse|healthcare|health care) (?:assistants?|aides?))\\b"
+    },
+    {
+      "source": "\\b(?:operationssjukskötersk(?:a|an|or|orna)|operating (?:room|theatre|theater) nurses?)\\b",
+      "meaning": "\\b(?:(?:operating (?:room|theatre|theater)|perioperative|surgical|scrub) nurses?|nurses? (?:in|for) (?:the )?operating (?:room|theatre|theater))\\b"
     }
   ]
 }

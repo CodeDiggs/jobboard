@@ -30,6 +30,8 @@ SWEDISH_DESCRIPTION = "🙂 Intro. Unfortunately, we cannot assist with relocati
 CARE_SENTENCE = "På kvällen prövar vi lågaffektivt bemötande."
 QUALIFICATION_SUBJECT = "Erfarenhet av service på robotcell 7"
 QUALIFICATION_TEXT = "🚗 Körkort B är ett krav. " + QUALIFICATION_SUBJECT + " är meriterande, men inget krav."
+FITTER_TITLE = "Elmontör för en ny verkstad"
+FILLING_DUTY = "PLNĚNÍ nádob – SKLADNÍK/CE, 350 PLN, oprávnění C/CE."
 
 
 def provider(batch, target):
@@ -223,7 +225,7 @@ def exercise_device_fallback(browser, origin):
           Object.defineProperty(window, 'LanguageDetector', { configurable: true, value: {
             availability: async () => 'available',
             create: async () => ({ detect: async text => [{
-              detectedLanguage: text.startsWith('På kvällen') ? 'sv' :
+              detectedLanguage: /^(På kvällen|Elmontör)/.test(text) ? 'sv' : text.startsWith('PLNĚNÍ') ? 'cs' :
                 text.startsWith('Vacancy') || text.startsWith('🌱') ? 'en' : 'ms', confidence: 0.99
             }] })
           }});
@@ -305,6 +307,33 @@ def exercise_device_fallback(browser, origin):
         expect(page.get_by_role("dialog").locator(".description")).to_contain_text(terms[CARE_SENTENCE])
         expect(page.get_by_role("dialog").locator(".listing-language small")).to_have_text("Bản dịch máy")
         print("Passed browser rejection of a mistranslated care method and acceptance of a faithful alternative", flush=True)
+        good_title = "Thợ lắp thiết bị điện cho xưởng mới"
+        good_body = "Chiết rót vào bình – nhân viên kho, 350 PLN, bằng lái hạng C/CE."
+        for title, body, show_title, show_body in (
+                ("Máy đo điện cho xưởng mới", good_body, FITTER_TITLE, good_body),
+                (good_title, good_body.replace("PLN", "EUR"), good_title, FILLING_DUTY),
+                (good_title, good_body.replace("C/CE", "CE"), good_title, FILLING_DUTY),
+                (good_title, good_body, good_title, good_body)):
+            page.close()
+            page = context.new_page()
+            terms = {FITTER_TITLE: title, FILLING_DUTY: body}
+            page.add_init_script("(() => { const terms = " + json.dumps(terms) + ";" + models + " })();")
+            page.goto(origin + "/?country=DK")
+            card = page.locator("article.job-card").first
+            expect(card.locator(".job-title")).to_have_text(show_title)
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading")).to_have_text(show_title)
+            expect(dialog.locator(".description")).to_have_text(show_body)
+            badge = dialog.locator(".listing-language small")
+            if title == good_title and body == good_body:
+                expect(badge).to_have_text("Bản dịch máy")
+            else:
+                expect(badge).to_contain_text("Còn nguyên văn")
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(dialog.get_by_role("heading")).to_have_text(FITTER_TITLE)
+            expect(dialog.locator(".description")).to_have_text(FILLING_DUTY)
+        print("Passed electrical occupation meaning and real currency codes across mobile cards and details", flush=True)
     finally:
         context.close()
     context = browser.new_context(locale="zh-TW")
@@ -391,6 +420,7 @@ def run():
                     description="Vi arbetar med tydliggörande pedagogik. " + CARE_SENTENCE),
                 Job(id=11, title="Maintenance technician", country="Finland", region="Nyland",
                     description=QUALIFICATION_TEXT),
+                Job(id=12, title=FITTER_TITLE, country="Denmark", region="Odense", description=FILLING_DUTY),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:

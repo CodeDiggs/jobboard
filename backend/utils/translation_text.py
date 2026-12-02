@@ -5,6 +5,7 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
+from unicodedata import normalize
 
 from babel import Locale
 
@@ -13,14 +14,22 @@ from utils.published_fields import EMPLOYER_PASSAGES, published_description, pub
 from utils.site_language import CATALOGS, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
 
+# Latin letters and their combining marks stay within a word. Codes may touch
+# Chinese or Japanese text, but PLN at the start of Czech PLNĚNÍ is not a currency.
+CODE_NOTATION = json.loads((CATALOGS / 'listingCodes.json').read_text(encoding='utf-8'))
+LATIN_WORD = CODE_NOTATION['latinWord']
+CZECH_ROLE_ENDING = re.compile(rf"(?<![{LATIN_WORD}]){CODE_NOTATION['czechRoleEnding']}(?![{LATIN_WORD}])", re.I)
 FACT = re.compile(
     r"https?://[^\s<>]+|[\w.%+\-]+@[\w.\-]+\.\w+"
-    r"|(?<![A-Za-z0-9])(?:(?i:zamk|modk)|[A-Z]+[-/]?\d+[A-Z0-9/-]*|ADR|CE|HVAC|CNC|ABAP|CTAP|ICTAP|RPL|ICMR|ITSM|GRC|SVPO|HRF|MES"
-    r"|SQL|dbt|ETL|ELT|AWS|CI/CD|DevOps|Kubernetes|Dagster"
-    r"|USD|EUR|GBP|CZK|MYR|JPY|CNY|VND|TWD|SEK|HKD|CAD|AUD|NZD|CHF|PLN|NOK|DKK|Kč)(?![A-Za-z0-9])"
+    rf"|(?<![{LATIN_WORD}])(?:{CODE_NOTATION['code']})(?![{LATIN_WORD}])"
     r"|\d+(?:(?:[,.\-–/:]|[ \u00a0\u202f](?=\d{3}(?!\d)))\d+)*(?:\s?[%‰])?|[$€£¥₹₩₫]"
 )
 NOTICE = re.compile(r"(?:vacancy (?:notice|announcement)|job (?:opening|vacancy))\s*[:：]\s*(\S.*)", re.I)
+HIRING = tuple((language, re.compile(pattern + r'(?P<end>[.!]?)', re.I)) for language, pattern in (
+    ('sv', r'(?P<role>.+?)\s+sökes'), ('sv', r'vi söker (?:en |ett )?(?P<role>.+?)'),
+    ('en', r'(?:now hiring|hiring|wanted)\s*:\s*(?P<role>.+?)'),
+    ('fr', r'poste à pourvoir\s*:\s*(?P<role>.+?)'),
+))
 DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
 # Used only to disambiguate exact glossary entries. Employers can write the rest of a
 # listing in any language, including within the same publisher's feed.
@@ -66,6 +75,12 @@ def listing_field(row, kind):
     return ListingField(kind, row[kind], hint, source, employer)
 
 
+def occupation_key(text):
+    # Keep accents, words and their order. Employers vary case, nonbreaking spaces
+    # and spacing around a slash when publishing the same occupational title.
+    return re.sub(r'\s*/\s*', '/', ' '.join(normalize('NFC', text).lower().split()))
+
+
 @lru_cache(maxsize=1)
 def occupation_terms():
     entries = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'occupation_terms.json').read_text(encoding='utf-8'))
@@ -78,10 +93,9 @@ def occupation_terms():
             if language in terms:
                 spellings = [terms[language], *spellings]
             for spelling in spellings:
-                candidates = index.setdefault(' '.join(spelling.split()).casefold(), {})
-                if language in candidates and candidates[language] is not terms:
-                    raise ValueError(f'Ambiguous glossary entry for {language}: {spelling}')
-                candidates[language] = terms
+                senses = index.setdefault(occupation_key(spelling), {}).setdefault(language, [])
+                if terms not in senses:
+                    senses.append(terms)
     return index
 
 
@@ -89,6 +103,40 @@ def occupation_terms():
 def reviewed_titles():
     path = Path(__file__).resolve().parents[1] / 'data' / 'reviewed_titles.json'
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+@lru_cache(maxsize=1)
+def reviewed_role_spellings():
+    forms = {}
+    for source, titles in reviewed_titles().items():
+        for title, entry in titles.items():
+            if 'employer' in entry:
+                continue
+            tag = TITLE_TAGS.search(title)
+            role = title[:tag.start()] if tag else title
+            values = {}
+            for language, translation in entry['translations'].items():
+                # Only reuse a tagged correction if we can account for its whole tag.
+                if tag:
+                    translated_tag = TITLE_TAGS.search(translation)
+                    if not translated_tag or occupation_key(translated_tag[0]) != occupation_key(tag[0]):
+                        continue
+                    translation = translation[:translated_tag.start()]
+                values[language] = translation
+            forms.setdefault((source, occupation_key(role)), []).append((entry['language'], values))
+    return forms
+
+
+def reviewed_role(field, body, suffix, target):
+    renderings = set()
+    for language, translations in reviewed_role_spellings().get((field.source, occupation_key(body)), ()):
+        if target == language:
+            renderings.add(field.text)
+        elif target in translations:
+            value = translations[target] + suffix
+            if facts_preserved(field.text, value):
+                renderings.add(value)
+    return renderings.pop() if len(renderings) == 1 else None
 
 
 def occupation_title(field, target):
@@ -100,6 +148,8 @@ def occupation_title(field, target):
         if target in correction['translations']:
             return correction['translations'][target]
     body, suffix = title_parts(field, target)
+    if value := reviewed_role(field, body, suffix, target):
+        return value
     notice = NOTICE.fullmatch(body)
     role = ' '.join((notice[1] if notice else body).split())
     if licence := DRIVING_LICENCE.fullmatch(role):
@@ -109,7 +159,7 @@ def occupation_title(field, target):
                     else 'Driver with a category {category} licence')
         value = ui_text(target, template, category=licence['category'])
     else:
-        candidates = occupation_terms().get(role.casefold())
+        candidates = occupation_terms().get(occupation_key(role))
         if not candidates:
             return None
         source = 'en' if notice else field.language
@@ -117,19 +167,23 @@ def occupation_title(field, target):
             vocabulary = TITLE_VOCABULARIES.get(field.source)
             if vocabulary in candidates:
                 source = vocabulary
-            elif ' ' not in role and re.search('[A-Za-zÀ-ž]', role):
+            elif role.isascii() and ' ' not in role and re.search('[A-Za-z]', role):
                 # E.g. the English "Conductor" differs from the Spanish driving occupation.
                 source = 'en'
-        if source:
-            terms = candidates.get(source)
-        else:
-            first = next(iter(candidates.values()))
-            terms = first if all(entry is first for entry in candidates.values()) else None
-        if terms is None:
+        elif not notice and source not in candidates and (' ' in role or not role.isascii()):
+            # A publisher's usual language is a hint. Employers also post recognized
+            # foreign titles, including Swedish occupations on a Finnish listing.
+            source = None
+        senses = candidates.get(source, ()) if source else [terms for entries in candidates.values() for terms in entries]
+        # Some languages use the same word for a singular and a plural, or for
+        # distinct occupations. Reuse a spelling only if the readings agree here.
+        in_target = candidates.get(target, ())
+        values = {role if not notice and terms in in_target else terms[target] for terms in senses}
+        if len(values) != 1:
             return None
-        if (notice and target == 'en') or (not notice and candidates.get(target) is terms):
+        value = values.pop()
+        if (notice and target == 'en') or (not notice and value == role):
             return field.text
-        value = terms[target]
     if notice:
         value = ui_text(target, 'Vacancy notice: {role}', role=value)
         if target == 'en' and value.casefold() == body.casefold():
@@ -137,11 +191,30 @@ def occupation_title(field, target):
     return value + suffix
 
 
+def hiring_title(field, target):
+    body, suffix = title_parts(field, target)
+    for language, pattern in HIRING:
+        if not (match := pattern.fullmatch(body)):
+            continue
+        role = match['role']
+        translated = occupation_title(field._replace(text=role, language=language), target)
+        if translated is None:
+            return None
+        if language == target and translated == role:
+            return field.text
+        ending = match['end']
+        if target in ('ja', 'zh-Hans', 'zh-Hant'):
+            ending = {'.': '。', '!': '！'}.get(ending, ending)
+        return ui_text(target, 'Hiring: {role}', role=translated) + ending + suffix
+    return None
+
+
 def fixed_translation(field, target):
     if field.kind == 'title':
-        value = occupation_title(field, target)
+        value = occupation_title(field, target) or hiring_title(field, target)
         if value is None and (plan := qualified_title(field.text, field.source)):
-            role = occupation_title(field._replace(text=plan.role), target)
+            role_field = field._replace(text=plan.role)
+            role = occupation_title(role_field, target) or hiring_title(role_field, target)
             if role is not None:
                 value = plan.render(field.text, role, target)
         return value
@@ -152,8 +225,22 @@ def fixed_translation(field, target):
     return None
 
 
+def fact_matches(text):
+    # SKLADNÍK/CE is an occupational gender spelling. A separate CE, including
+    # the second licence in C/CE, is still protected. URLs remain whole matches.
+    matches = FACT.finditer(text)
+    if 'CE' in text and '/' in text:
+        endings = {match.end() - 2 for match in CZECH_ROLE_ENDING.finditer(text)}
+        return (match for match in matches if match.start() not in endings)
+    return matches
+
+
+def fact_counts(text):
+    return Counter(match[0] for match in fact_matches(text))
+
+
 def facts_preserved(source, value):
-    return (Counter(FACT.findall(source)) == Counter(FACT.findall(value))
+    return (fact_counts(source) == fact_counts(value)
             and re.findall(r'\d+', source) == re.findall(r'\d+', value))
 
 
