@@ -6,6 +6,10 @@ Reviewed December 2, 2026 for the CodeDiggs International Job Board. An entry in
 
 Country pages offer an independent unvacancies.org widget where a location supplied by its partner kit had openings on December 2. We checked 72 country or city filters against the publisher. Seventy-one showed vacancies. Botswana was empty. Forty-eight of those 71 markets had no counted iJobBoard vacancies at the time. A city-specific selection is labelled with the city. Readers see the publisher’s own live results, deadlines and application links. Its records stay outside the local database, totals, benefits filters and public API. The partnership desk confirmed receipt of our request about additional markets and reuse rights. [Publisher kit](https://unvacancies.org/partners)
 
+Humanitaires Jobs supplies the live humanitarian vacancy lists in 34 further markets. Its published widget supports country filters and refreshes twice daily. We checked all 47 selections that overlapped empty markets. We held selections that mixed workplaces, displayed procurement or fellowships without a clear vacancy, or lacked a confirmed domestic workplace. The employer and duty station on the original notice determine eligibility. [Widget and permitted use](https://humanitairejobs.org/en/widget/)
+
+Jobee supplies country-filtered listings for Hong Kong and the United Arab Emirates. The checked openings included remote roles that name the eligible country. The board preserves Jobee’s link below its frame. Both publishers host their own content. Their jobs stay outside iJobBoard’s native counts, API, and visa and housing filters. [Jobee widget](https://jobee.pro/widget)
+
 ## Sources enabled on the public board
 
 | Source | Inventory imported | Publication basis |

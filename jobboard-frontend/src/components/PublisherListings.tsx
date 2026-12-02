@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { widgetUrl, type PublisherCollection } from "../data/publisherWidget";
 import { useLocale } from "../i18n/locale";
 
 function watchTheme(update: () => void) {
@@ -11,15 +12,14 @@ function readTheme() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-export default function UnvacanciesListings({ board }: { board: { name: string; url: string } }) {
-  const { t } = useLocale();
+export default function PublisherListings({ board }: { board: PublisherCollection }) {
+  const { t, language } = useLocale();
   const theme = useSyncExternalStore(watchTheme, readTheme);
-  const location = board.url.slice(board.url.lastIndexOf("/") + 1);
-  return <section className="publisher-collection" aria-labelledby="unvacancies-heading">
-    <h2 id="unvacancies-heading" className="section-heading">{board.name}</h2>
+  return <section className="publisher-collection" aria-labelledby="publisher-collection-heading">
+    <h2 id="publisher-collection-heading" className="section-heading">{board.name}</h2>
     <iframe className="publisher-widget" title={board.name}
-      src={`https://unvacancies.org/embed/jobs/limit/5/location/${location}/ref/ijobboard/theme/${theme}`}
-      width="100%" height="440" loading="lazy" sandbox="allow-popups allow-popups-to-escape-sandbox"
+      src={widgetUrl(board, theme, language)}
+      width="100%" height={board.publisher === "Jobee" ? 560 : 450} loading="lazy" sandbox="allow-popups allow-popups-to-escape-sandbox"
       referrerPolicy="strict-origin-when-cross-origin" />
     <p className="collection-credit"><a href={board.url} target="_blank" rel="noopener noreferrer">
       {t("Source")} · {board.name} <span aria-hidden="true">↗</span></a></p>
