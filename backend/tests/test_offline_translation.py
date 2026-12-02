@@ -345,6 +345,23 @@ class OfflineListingTests(unittest.TestCase):
         self.assertEqual(review_status(field, 'fr'), 'pending')
         self.assertEqual(review_status(field._replace(text=text + '\nNew employer condition.'), 'vi'), 'pending')
 
+    def test_vietnamese_teaching_assistant_levels_distinguish_role_school_stage_and_qualification(self):
+        cases = {
+            "Teaching Assistant Level 2": "Trợ giảng bậc 2",
+            "Level 2 Teaching Assistant": "Trợ giảng bậc 2",
+            "Teaching Assistant (Level 1)": "Trợ giảng bậc 1",
+            "Teaching Assistant - Level 3": "Trợ giảng bậc 3",
+            "Teaching Assistant Level 2 - KS2": "Trợ giảng bậc 2 – giai đoạn tiểu học KS2",
+            "Teaching Assistant (must have a Level 3 Early Years Educator Qualification)":
+                "Trợ giảng (bắt buộc có văn bằng hoặc chứng chỉ bậc 3 về giáo dục mầm non)",
+        }
+        for title, expected in cases.items():
+            field = listing_field({"source": "dfevacancies", "title": title}, "title")
+            self.assertEqual(fixed_translation(field, "vi"), expected)
+            self.assertEqual(fixed_translation(field, "en"), title)
+            self.assertTrue(facts_preserved(title, expected))
+            self.assertIsNone(fixed_translation(field._replace(text=title + " with extra duties"), "vi"))
+
     def test_swedish_language_labels_preserve_both_languages_and_the_operator(self):
         text = 'Språk: Svenska och engelska'
         field = ListingField('description', text, '', 'platsbanken')

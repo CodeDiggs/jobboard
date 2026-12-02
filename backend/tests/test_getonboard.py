@@ -77,7 +77,7 @@ class WebsiteCollectionTests(unittest.TestCase):
         self.refresh(feed, [(key, attributes()) for key in feed])
         before = BeautifulSoup(self.client.get(path + "?region=Santiago&page=2").data, "html.parser")
         form = before.select_one("header form")
-        self.assertEqual([option["value"] for option in form.select("select option")], list(LANGUAGES))
+        self.assertEqual([option["value"] for option in form.select("select option")], ["auto", *LANGUAGES])
         self.assertEqual(form.select_one("input[name=page]")["value"], "2")
         response = self.client.post(form["action"], data={"lang": "zh-Hans", "page": 2, "region": "Santiago"})
         self.assertEqual(response.status_code, 303)
@@ -97,6 +97,22 @@ class WebsiteCollectionTests(unittest.TestCase):
             self.assertIn(name, page.h1.get_text())
         self.assertEqual(self.client.post(path + "/language", data={"lang": "invalid"}).status_code, 400)
         self.assertEqual(self.client.post("/boards/technology/ZZ/language", data={"lang": "en"}).status_code, 404)
+
+    def test_reset_to_automatic_follows_reader_country_across_publisher_boards(self):
+        location = {"CF-IPCountry": "VN", "Accept-Language": "en"}
+        board = "/boards/technology/CL"
+        self.client.set_cookie("ijoboard.language", "fr")
+        page = BeautifulSoup(self.client.get(board + "?lang=cs", headers=location).data, "html.parser")
+        self.assertEqual(page.html["lang"], "fr")
+        response = self.client.post(board + "/language", data={"lang": "auto", "region": "Santiago", "page": "1"})
+        self.assertEqual(response.status_code, 303)
+        self.assertNotIn("lang=", response.location)
+        self.assertIsNone(self.client.get_cookie("ijoboard.language"))
+        for path in (response.location, "/boards/poland/solid-jobs"):
+            page = BeautifulSoup(self.client.get(path, headers=location).data, "html.parser")
+            self.assertEqual(page.html["lang"], "vi")
+            auto = page.select_one("select[name=lang] option[selected]")
+            self.assertEqual((auto["value"], auto.get_text()), ("auto", "Tự động (Tiếng Việt)"))
 
     def test_edits_withdrawals_and_last_complete_check(self):
         self.refresh({"one": notice("one")}, [("one", attributes())])

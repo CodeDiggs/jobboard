@@ -4,7 +4,7 @@ from flask import Blueprint, abort, current_app, request
 from extensions import db
 from models import GetOnBoardOffer
 from utils.getonboard import MARKETS, offers_for
-from utils.site_language import LANGUAGES, listing_count, save_reading_language, site_language, ui_text
+from utils.site_language import LANGUAGES, LANGUAGE_VARY, listing_count, reading_language, save_reading_language, ui_text
 
 getonboard_website = Blueprint("getonboard_website", __name__)
 PAGE_SIZE = 12
@@ -27,14 +27,15 @@ def vacancies(market):
     page = min(page, pages)
     rows = db.session.scalars(query.order_by(GetOnBoardOffer.published.desc(), GetOnBoardOffer.key)
                               .limit(PAGE_SIZE).offset((page - 1) * PAGE_SIZE))
-    language = site_language()
+    reader = reading_language(request.args.get("lang"))
+    language = reader.effective
     country = Locale.parse(language, sep="-").territories[market]
     template = current_app.jinja_env.get_template("getonboard.html")
     return template.render(market=market, country=country, city=city, languages=LANGUAGES,
-                           rows=rows, total=total, page=page, pages=pages, language=language,
+                           rows=rows, total=total, page=page, pages=pages, reader=reader, language=language,
                            listing_count=lambda n: listing_count(language, n),
                            t=lambda key, **values: ui_text(language, key, **values)), {
-        "Cache-Control": "no-store", "Vary": "Cookie, Accept-Language", "Content-Security-Policy": "frame-ancestors 'none'",
+        "Cache-Control": "no-store", "Vary": LANGUAGE_VARY, "Content-Security-Policy": "frame-ancestors 'none'",
     }
 
 

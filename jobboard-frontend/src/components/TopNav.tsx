@@ -1,14 +1,13 @@
-import { useLocale } from "../i18n/locale";
+import { languages, useLocale, type LanguageChoice } from "../i18n/locale";
 import { useState } from "react";
 import { useAuth } from "../context/auth";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
-import { languages, type Language } from "../i18n/locale";
 import ThemeToggle from "./ThemeToggle";
 
 export default function TopNav({ onHome, onEmployers, onAccount, online, streaming, publicPreview }: {
   onHome: () => void; onEmployers: () => void; onAccount: () => void; online: boolean | null; streaming: boolean; publicPreview: boolean | null;
 }) {
-  const { language, chooseLanguage, t } = useLocale();
+  const { choice, automatic, chooseLanguage, t } = useLocale();
   const { user, logout } = useAuth();
   const [auth, setAuth] = useState<AuthMode | null>(null);
   const status = t(online === false ? "Service offline" : streaming ? "Live updates" : online ? "Service online" : "Connecting");
@@ -21,7 +20,8 @@ export default function TopNav({ onHome, onEmployers, onAccount, online, streami
     <div className="header-actions">
       <span className="connection" title={status}><i data-online={online} />{status}</span>
       <select className="theme-choice language-choice" aria-label={t("Reading language")} title={t("Reading language")}
-        value={language} onChange={event => chooseLanguage(event.target.value as Language)}>
+        value={choice} onChange={event => chooseLanguage(event.target.value as LanguageChoice)}>
+        <option value="auto">{t("Automatic ({name})", { name: languages[automatic] })}</option>
         {Object.entries(languages).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
       </select>
       <ThemeToggle />

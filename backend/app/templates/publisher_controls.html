@@ -3,7 +3,8 @@
     <input type="hidden" name="page" value="{{ page }}">
     <input type="hidden" name="region" value="{{ region }}">
     <select class="theme-choice" name="lang" aria-label="{{ t('Reading language') }}" onchange="this.form.requestSubmit()">
-      {% for code, name in languages.items() %}<option value="{{ code }}" lang="{{ code }}"{% if code == language %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      <option value="auto"{% if not reader.choice %} selected{% endif %}>{{ t("Automatic ({name})", name=languages[reader.automatic]) }}</option>
+      {% for code, name in languages.items() %}<option value="{{ code }}" lang="{{ code }}"{% if code == reader.choice %} selected{% endif %}>{{ name }}</option>{% endfor %}
     </select>
     <noscript><button>{{ t("Change language") }}</button></noscript>
   </form>

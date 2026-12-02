@@ -1,12 +1,15 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { languageCookie, LocaleContext, preferredLanguage, translate, type Language } from "./locale";
+import { automaticLanguage, languageCookie, LocaleContext, savedLanguageChoice, translate, type LanguageChoice } from "./locale";
 
 export default function LocaleProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState(preferredLanguage);
-  function chooseLanguage(value: Language) {
-    setLanguage(value);
+  const [automatic] = useState(automaticLanguage);
+  const [choice, setChoice] = useState(savedLanguageChoice);
+  const language = choice === "auto" ? automatic : choice;
+  function chooseLanguage(value: LanguageChoice) {
+    setChoice(value);
     try {
-      document.cookie = languageCookie + "=" + value + "; Path=/; Max-Age=31536000; SameSite=Lax" +
+      const cookie = value === "auto" ? "=; Max-Age=0" : "=" + value + "; Max-Age=31536000";
+      document.cookie = languageCookie + cookie + "; Path=/; SameSite=Lax" +
         (location.protocol === "https:" ? "; Secure" : "");
     } catch { /* Still applies for the duration of this visit. */ }
   }
@@ -16,5 +19,5 @@ export default function LocaleProvider({ children }: { children: ReactNode }) {
     document.querySelector('meta[name="description"]')?.setAttribute("content",
       translate(language, "Find job openings by country, territory, or region."));
   }, [language]);
-  return <LocaleContext.Provider value={{ language, chooseLanguage }}>{children}</LocaleContext.Provider>;
+  return <LocaleContext.Provider value={{ language, choice, automatic, chooseLanguage }}>{children}</LocaleContext.Provider>;
 }
