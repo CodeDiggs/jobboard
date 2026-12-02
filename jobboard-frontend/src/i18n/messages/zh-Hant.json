@@ -458,5 +458,6 @@
   "{licence} for manual vehicles": "{licence}（可駕駛手排車輛）",
   "{licence} and a car": "{licence}及汽車",
   "{licence} and your own car": "{licence}及自有汽車",
-  "{licence} and access to a car": "{licence}及可供使用的汽車"
+  "{licence} and access to a car": "{licence}及可供使用的汽車",
+  "Hiring: {role}": "招募職缺：{role}"
 }

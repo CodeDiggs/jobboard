@@ -25,8 +25,9 @@ class OfflineListingTests(unittest.TestCase):
 
     def test_glossary_and_publisher_templates_cover_every_reading_language(self):
         for candidates in occupation_terms().values():
-            for terms in candidates.values():
-                self.assertEqual(set(terms), set(LANGUAGES))
+            for senses in candidates.values():
+                for terms in senses:
+                    self.assertEqual(set(terms), set(LANGUAGES))
         with patch.object(listing_translation, 'run_local_fields') as worker:
             items = listing_translation.translate_listings([
                 {'title': 'Vacancy Notice: Driver', 'salary_text': 'CZK 40,000 – 55,000 monthly',

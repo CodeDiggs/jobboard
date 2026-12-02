@@ -458,5 +458,6 @@
   "{licence} for manual vehicles": "{licence} pro vozidla s manuální převodovkou",
   "{licence} and a car": "{licence} a automobil",
   "{licence} and your own car": "{licence} a vlastní automobil",
-  "{licence} and access to a car": "{licence} a možnost používat automobil"
+  "{licence} and access to a car": "{licence} a možnost používat automobil",
+  "Hiring: {role}": "Obsazujeme pozici: {role}"
 }

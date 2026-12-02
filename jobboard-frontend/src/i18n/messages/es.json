@@ -458,5 +458,6 @@
   "{licence} for manual vehicles": "{licence} para vehículos con cambio manual",
   "{licence} and a car": "{licence} y un automóvil",
   "{licence} and your own car": "{licence} y automóvil propio",
-  "{licence} and access to a car": "{licence} y acceso a un automóvil"
+  "{licence} and access to a car": "{licence} y acceso a un automóvil",
+  "Hiring: {role}": "Se busca: {role}"
 }

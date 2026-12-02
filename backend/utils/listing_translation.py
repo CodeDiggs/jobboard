@@ -23,7 +23,7 @@ from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_de
 from utils.qualification_terms import STRENGTH, qualification, qualification_sentences
 from utils.site_language import LANGUAGES, match_language
 from utils.specialist_terms import specialist_sentences
-from utils.translation_text import FACT, facts_preserved, fixed_translation, listing_field, plausible_output, same_wording
+from utils.translation_text import fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field, plausible_output, same_wording
 
 TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
 FIELDS = ("title", "description", "salary_text", "visa_type")
@@ -104,7 +104,7 @@ def safe_subject_output(field, value, target):
 
 def protected_html(text):
     parts, start = [], 0
-    for match in FACT.finditer(text):
+    for match in fact_matches(text):
         parts.extend((escape(text[start:match.start()]), '<span class="notranslate">',
                       escape(match.group()), "</span>"))
         start = match.end()
@@ -165,7 +165,7 @@ def fetch_batch(batch, target):
             if not isinstance(item, dict) or item.get("to") != target or not isinstance(item.get("text"), str):
                 continue
             html = BeautifulSoup(item["text"], "html.parser")
-            if Counter(node.get_text() for node in html.select(".notranslate")) != Counter(FACT.findall(source)):
+            if Counter(node.get_text() for node in html.select(".notranslate")) != fact_counts(source):
                 continue
             for br in html.find_all("br"):
                 br.replace_with("\n")
