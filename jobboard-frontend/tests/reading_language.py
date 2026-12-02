@@ -480,6 +480,41 @@ def exercise_pay_bounds(browser, origin):
     print("Passed minimum and maximum salary on mobile cards, details and originals", flush=True)
 
 
+def exercise_shift_schedule(browser, origin):
+    source = "I gruppen för dagtid ingår inga nattpass."
+    good = "Nhóm làm ban ngày không có ca đêm."
+    rota = "Lịch làm việc: 75 % · Chế độ ba ca (ban ngày, buổi tối và ban đêm) · Làm việc cuối tuần cách tuần"
+    for answer in ("Nhóm làm ban ngày có cả ca đêm.", good):
+        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        try:
+            page = context.new_page()
+            page.add_init_script("""
+                window.shiftCalls = [];
+                Object.defineProperty(window, 'LanguageDetector', {value: {availability: async () => 'available',
+                  create: async () => ({detect: async () => [{detectedLanguage: 'sv', confidence: 1}]})}});
+                Object.defineProperty(window, 'Translator', {value: {availability: async () => 'available',
+                  create: async () => ({translate: async text => {window.shiftCalls.push(text);
+                    return """ + json.dumps(answer) + """;}, destroy() {}})}});
+            """)
+            page.goto(origin + "/?country=BA&region=Sarajevo")
+            card = page.locator("article.job-card").first
+            title = "Tuyển dụng: Nhân viên vận hành máy CNC · Nơi làm việc: Na Uy"
+            expect(card.locator(".job-title")).to_have_text(title)
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading")).to_have_text(title)
+            page.wait_for_function("window.shiftCalls.length > 0")
+            body = dialog.locator(".description")
+            expect(body).to_contain_text(rota)
+            expect(body).to_contain_text(good if answer == good else source)
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(body).to_contain_text("varannan helg")
+            expect(body).to_contain_text(source)
+        finally:
+            context.close()
+    print("Passed shift rotations, alternate weekends and negative conditions on mobile", flush=True)
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -519,6 +554,8 @@ def run():
                     origin=JobOrigin(source="uradprace", external_id="15", salary_text="From CZK 60,000 monthly", active=True)),
                 Job(id=16, title="Analyst", country="Slovakia", region="Trnava",
                     origin=JobOrigin(source="nycjobs", external_id="16", salary_text="Up to USD 113,500 Annual", active=True)),
+                Job(id=17, title="CNC-operatörer sökes till Norge", country="Bosnia and Herzegovina", region="Sarajevo",
+                    description="Arbetsschema: 75 % tjänst, treskift (dag, kväll och natt), varannan helg\nI gruppen för dagtid ingår inga nattpass."),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -542,6 +579,7 @@ def run():
                     exercise_occupation_qualifier(browser, origin)
                     exercise_seasonal_staffing(browser, origin)
                     exercise_pay_bounds(browser, origin)
+                    exercise_shift_schedule(browser, origin)
                 finally:
                     browser.close()
             finally:

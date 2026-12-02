@@ -472,5 +472,22 @@
   "Work location: {place}": "Lugar de trabajo: {place}",
   "From {pay}": "Desde {pay}",
   "Up to {pay}": "Hasta {pay}",
-  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "El salario se determina según los estudios, la experiencia y las certificaciones. La remuneración mensual habitual es de al menos {amount}."
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "El salario se determina según los estudios, la experiencia y las certificaciones. La remuneración mensual habitual es de al menos {amount}.",
+  "daytime": "en horario diurno",
+  "early mornings": "a primera hora de la mañana",
+  "mornings": "por la mañana",
+  "evenings": "en horario de tarde",
+  "nights": "por la noche",
+  "weekends": "los fines de semana",
+  "weekdays": "entre semana",
+  "Every other weekend": "Fines de semana alternos",
+  "Every weekend": "Todos los fines de semana",
+  "Shifts run every day of the week": "Hay turnos todos los días de la semana",
+  "According to the work schedule": "Según el horario de trabajo",
+  "Two-shift schedule": "Régimen de dos turnos",
+  "Three-shift schedule": "Régimen de tres turnos",
+  "Schedule with {shifts} shifts": "Régimen de {shifts} turnos",
+  "Varying schedule": "Horario variable",
+  "Temporary cover": "Sustitución temporal",
+  "Work schedule: {value}": "Horario de trabajo: {value}"
 }

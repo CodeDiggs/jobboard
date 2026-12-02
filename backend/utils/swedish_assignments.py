@@ -30,9 +30,15 @@ def workplace_name(detail):
     return None
 
 
-def location_label(name, target):
+def location_label(name, target, *, localize_country_suffix=False):
     code = swedish_countries().get(name.casefold())
     place = Locale.parse(target, sep='-').territories.get(code, name) if code else name
+    if not code and localize_country_suffix:
+        locality, separator, country = name.rpartition(' i ')
+        code = swedish_countries().get(country.casefold()) if separator else None
+        if code:
+            join = '、' if target in ('ja', 'zh-Hans', 'zh-Hant') else ', '
+            place = locality + join + Locale.parse(target, sep='-').territories.get(code, country)
     return ui_text(target, 'Work location: {place}', place=place)
 
 

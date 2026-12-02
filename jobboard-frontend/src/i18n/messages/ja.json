@@ -472,5 +472,22 @@
   "Work location: {place}": "勤務地：{place}",
   "From {pay}": "{pay}以上",
   "Up to {pay}": "{pay}以下",
-  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "給与は学歴・経験・資格に応じて決まります。毎月の経常的な給与は{amount}以上です。"
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "給与は学歴・経験・資格に応じて決まります。毎月の経常的な給与は{amount}以上です。",
+  "daytime": "日中",
+  "early mornings": "早朝",
+  "mornings": "午前",
+  "evenings": "夕方",
+  "nights": "夜間",
+  "weekends": "週末",
+  "weekdays": "平日",
+  "Every other weekend": "隔週末に勤務",
+  "Every weekend": "毎週末に勤務",
+  "Shifts run every day of the week": "週のすべての曜日にシフトあり",
+  "According to the work schedule": "勤務表に従う",
+  "Two-shift schedule": "二交替制",
+  "Three-shift schedule": "三交替制",
+  "Schedule with {shifts} shifts": "{shifts}交替制",
+  "Varying schedule": "変動する勤務時間",
+  "Temporary cover": "一時的な代替勤務",
+  "Work schedule: {value}": "勤務時間・シフト：{value}"
 }

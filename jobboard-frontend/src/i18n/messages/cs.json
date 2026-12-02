@@ -472,5 +472,22 @@
   "Work location: {place}": "Místo výkonu práce: {place}",
   "From {pay}": "Od {pay}",
   "Up to {pay}": "Až {pay}",
-  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Mzda se stanovuje podle vzdělání, praxe a odborných osvědčení. Pravidelná měsíční mzda činí nejméně {amount}."
+  "Pay is based on education, experience and certifications. Regular monthly pay is at least {amount}.": "Mzda se stanovuje podle vzdělání, praxe a odborných osvědčení. Pravidelná měsíční mzda činí nejméně {amount}.",
+  "daytime": "přes den",
+  "early mornings": "časně ráno",
+  "mornings": "ráno",
+  "evenings": "večer",
+  "nights": "v noci",
+  "weekends": "o víkendech",
+  "weekdays": "ve všední dny",
+  "Every other weekend": "Každý druhý víkend",
+  "Every weekend": "Každý víkend",
+  "Shifts run every day of the week": "Směny probíhají každý den v týdnu",
+  "According to the work schedule": "Podle rozpisu směn",
+  "Two-shift schedule": "Dvousměnný provoz",
+  "Three-shift schedule": "Třísměnný provoz",
+  "Schedule with {shifts} shifts": "Počet směn v provozu: {shifts}",
+  "Varying schedule": "Proměnlivá pracovní doba",
+  "Temporary cover": "Dočasný zástup",
+  "Work schedule: {value}": "Rozvržení pracovní doby: {value}"
 }

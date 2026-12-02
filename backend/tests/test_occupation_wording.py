@@ -11,6 +11,54 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_swedish_schedules_preserve_workload_times_and_weekend_frequency(self):
+        examples = (
+            ('Arbetstid \tSkiftarbete: dag, kväll och natt, alla dagar',
+             'Lịch làm việc: Làm việc theo ca · ban ngày, buổi tối và ban đêm · Có ca làm tất cả các ngày trong tuần'),
+            ('Arbetsschema: 100 % tjänst, treskift (dag, kväll och natt), varannan helg',
+             'Lịch làm việc: 100 % · Chế độ ba ca (ban ngày, buổi tối và ban đêm) · Làm việc cuối tuần cách tuần'),
+            ('Arbetstider: dag eller natt', 'Lịch làm việc: ban ngày hoặc ban đêm'),
+            ('Arbetstid: Dag/kväll/helg', 'Lịch làm việc: ban ngày/buổi tối/cuối tuần'),
+            ('Arbetstider: 2-skift', 'Lịch làm việc: Chế độ 2 ca'),
+            ('Anställningsform: Vikariat, deltid 75,5 %',
+             'Loại hợp đồng: Hợp đồng thay thế người tạm vắng · Bán thời gian · 75,5 %'),
+        )
+        for source, expected in examples:
+            field = listing_field({'description': source}, 'description')
+            self.assertEqual(fixed_translation(field, 'vi'), expected)
+            for lang in LANGUAGES:
+                value = fixed_translation(field, lang)
+                self.assertTrue(value and facts_preserved(source, value), (lang, source, value))
+        for incomplete in ('Arbetstid: dag eller kanske natt', 'Arbetstid: inga nattpass',
+                           'Arbetstid: dag och kväll eller natt', 'Arbetstider: natt, om du vill',
+                           'Arbetsschema: treskift (dag och natt), ingen helg', 'Anställningsform: Vikariat eller tillsvidare'):
+            self.assertIsNone(fixed_translation(listing_field({'description': incomplete}, 'description'), 'vi'))
+
+    def test_free_text_working_times_keep_negation_and_alternating_weekends(self):
+        for original, correct, wrong in [
+                ('Du arbetar varannan helg.', 'Bạn làm việc cuối tuần cách tuần.', 'Bạn làm việc mỗi cuối tuần.'),
+                ('Teamet har inga nattpass.', 'Nhóm không làm ca đêm.', 'Nhóm làm ca đêm.'),
+                ('Det ingår inget helgarbete.', 'Công việc không yêu cầu làm cuối tuần.', 'Công việc có ca cuối tuần.')]:
+            self.assertTrue(plausible_output(original, correct, 'vi'))
+            self.assertFalse(plausible_output(original, wrong, 'vi'))
+
+    def test_machine_operators_and_masons_keep_trade_and_recruitment_destination(self):
+        for title, expected in (
+                ('CNC-operatörer sökes till Norge', 'Tuyển dụng: Nhân viên vận hành máy CNC · Nơi làm việc: Na Uy'),
+                ('Murare sökes till Moss i Norge', 'Tuyển dụng: Thợ xây · Nơi làm việc: Moss, Na Uy')):
+            with Flask(__name__).app_context(), patch.object(listing_translation, 'translations_for', return_value={}), \
+                    patch.object(listing_translation, 'local_translations', return_value={}):
+                for summary in (False, True):
+                    row = {'title': title, 'source': 'platsbanken', 'country': 'Norway'}
+                    listing_translation.translate_listings([row], 'vi', summary=summary)
+                    self.assertEqual(row['translation']['fields']['title'], expected)
+                    self.assertEqual(row['title'], title)
+        named = listing_field({'title': 'Murare sökes till Byggare i Norge', 'company': 'Byggare i Norge'}, 'title')
+        self.assertTrue(fixed_translation(named, 'vi').endswith('Nơi làm việc: Byggare i Norge'))
+        self.assertFalse(plausible_output('CNC-operatörer sökes till Norge', 'Các nhà khai thác CNC áp dụng cho Na Uy', 'vi'))
+        self.assertFalse(plausible_output('CNC-operatör sökes till Lund', 'CNC machine operators apply to Lund', 'en'))
+        self.assertTrue(plausible_output('CNC-operatör sökes till Lund', 'Hiring a CNC machine operator in Lund', 'en'))
+
     def test_reviewed_words_transfer_across_formatting_and_preserve_the_publishers_tags(self):
         fixtures = (
             ('uradprace', 'KUCHAŘ / KUCHAŘKA', 'Đầu bếp'),
