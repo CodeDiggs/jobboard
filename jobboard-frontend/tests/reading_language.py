@@ -28,6 +28,8 @@ TERMS = {
 }
 SWEDISH_DESCRIPTION = "🙂 Intro. Unfortunately, we cannot assist with relocation or visa sponsorship.\n\nOther conditions."
 CARE_SENTENCE = "På kvällen prövar vi lågaffektivt bemötande."
+QUALIFICATION_SUBJECT = "Erfarenhet av service på robotcell 7"
+QUALIFICATION_TEXT = "🚗 Körkort B är ett krav. " + QUALIFICATION_SUBJECT + " är meriterande, men inget krav."
 
 
 def provider(batch, target):
@@ -319,6 +321,45 @@ def exercise_device_fallback(browser, origin):
         context.close()
 
 
+def exercise_qualifications(browser, origin):
+    translated = "kinh nghiệm bảo dưỡng trạm rô-bốt 7"
+    prefix = "🚗 Bắt buộc: bằng lái xe hạng B. Ưu tiên nhưng không bắt buộc: "
+    for accepted, answer in ((False, "Bắt buộc phải có " + translated), (True, translated)):
+        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        try:
+            page = context.new_page()
+            page.add_init_script("""
+                window.qualificationRequests = [];
+                Object.defineProperty(window, 'LanguageDetector', {value: undefined});
+                Object.defineProperty(window, 'Translator', {value: {
+                  availability: async () => 'available',
+                  create: async pair => ({
+                    translate: async text => {
+                      window.qualificationRequests.push([pair.sourceLanguage, pair.targetLanguage, text]);
+                      return """ + json.dumps(answer) + """;
+                    }, destroy() {}
+                  })
+                }});
+            """)
+            page.goto(origin + "/?country=FI")
+            page.locator("article.job-card").first.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            page.wait_for_function("window.qualificationRequests.length > 0")
+            wording = translated if accepted else QUALIFICATION_SUBJECT
+            expect(dialog.locator(".description")).to_have_text(prefix + wording + ".")
+            badge = dialog.locator(".listing-language small")
+            if accepted:
+                expect(badge).to_have_text("Bản dịch máy")
+            else:
+                expect(badge).to_contain_text("Còn nguyên văn")
+            assert page.evaluate("window.qualificationRequests") == [["sv", "vi", QUALIFICATION_SUBJECT]]
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(dialog.locator(".description")).to_have_text(QUALIFICATION_TEXT)
+        finally:
+            context.close()
+    print("Passed independent qualification subjects, conflicting model output, original and reading language on mobile", flush=True)
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -348,6 +389,8 @@ def run():
                     description="Contract type: fixed term", apply_url="https://example.org/apply/9"),
                 Job(id=10, title="Physiotherapist", country="Sweden", region="Uppsala",
                     description="Vi arbetar med tydliggörande pedagogik. " + CARE_SENTENCE),
+                Job(id=11, title="Maintenance technician", country="Finland", region="Nyland",
+                    description=QUALIFICATION_TEXT),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -367,6 +410,7 @@ def run():
                     exercise_location_language(browser, origin)
                     app.config["TRANSLATOR_KEY"] = ""
                     exercise_device_fallback(browser, origin)
+                    exercise_qualifications(browser, origin)
                 finally:
                     browser.close()
             finally:
