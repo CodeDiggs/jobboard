@@ -459,5 +459,9 @@
   "{licence} and a car": "{licence} y un automóvil",
   "{licence} and your own car": "{licence} y automóvil propio",
   "{licence} and access to a car": "{licence} y acceso a un automóvil",
-  "Hiring: {role}": "Se busca: {role}"
+  "Hiring: {role}": "Se busca: {role}",
+  "Interest in mechanics": "Interés por la mecánica",
+  "Interest in technology": "Interés por la tecnología",
+  "Interest in electronics": "Interés por la electrónica",
+  "Interest in electrical engineering": "Interés por la ingeniería eléctrica"
 }

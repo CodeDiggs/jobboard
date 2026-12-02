@@ -10,7 +10,8 @@ export function useListingTranslation(listing: Listing | null, language: string)
   const [local, setLocal] = useState<Result>();
   const server = listing?.translation?.language === language ? listing.translation : undefined;
   useEffect(() => {
-    if (!listing || !server?.missing?.length || !hasDeviceTranslation(!!server.qualification_subject_languages)) return;
+    const hasSourceHint = !!(server?.qualification_subject_languages || server?.original_title_qualifier_language);
+    if (!listing || !server?.missing?.length || !hasDeviceTranslation(hasSourceHint)) return;
     const source = listing, base = server;
     let active = true;
     async function run() {
@@ -30,8 +31,9 @@ export function useListingTranslation(listing: Listing | null, language: string)
               break;
             }
             const passage = displayed.slice(start, stop).join("");
-            const subjectLanguage = key === "description" ? base.qualification_subject_languages?.[start] : undefined;
-            const replacement = await deviceText(passage, language, subjectLanguage);
+            const sourceHint = key === "title" ? base.original_title_qualifier_language
+              : base.qualification_subject_languages?.[start];
+            const replacement = await deviceText(passage, language, sourceHint);
             value += displayed.slice(end, start).join("") + (replacement ?? passage);
             if (replacement === undefined) complete = false;
             end = stop;

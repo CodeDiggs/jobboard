@@ -459,5 +459,9 @@
   "{licence} and a car": "{licence}と車",
   "{licence} and your own car": "{licence}と自家用車",
   "{licence} and access to a car": "{licence}と利用できる車",
-  "Hiring: {role}": "募集職種：{role}"
+  "Hiring: {role}": "募集職種：{role}",
+  "Interest in mechanics": "機械に関心のある方",
+  "Interest in technology": "技術に関心のある方",
+  "Interest in electronics": "電子工学に関心のある方",
+  "Interest in electrical engineering": "電気工学に関心のある方"
 }

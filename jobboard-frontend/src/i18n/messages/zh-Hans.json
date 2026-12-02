@@ -459,5 +459,9 @@
   "{licence} and a car": "{licence}和汽车",
   "{licence} and your own car": "{licence}和自有汽车",
   "{licence} and access to a car": "{licence}和可供使用的汽车",
-  "Hiring: {role}": "招聘岗位：{role}"
+  "Hiring: {role}": "招聘岗位：{role}",
+  "Interest in mechanics": "对机械感兴趣",
+  "Interest in technology": "对技术感兴趣",
+  "Interest in electronics": "对电子技术感兴趣",
+  "Interest in electrical engineering": "对电气工程感兴趣"
 }

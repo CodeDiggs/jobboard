@@ -34,7 +34,8 @@ function carryCardTranslation(current: Job | null, card: Job | undefined, langua
   });
   if (missing.length === base.missing.length) return current;
   return { ...current, translation: { ...base, fields, missing, complete: !missing.length,
-    original_title_range: missing.includes("title") ? base.original_title_range : undefined } };
+    original_title_range: missing.includes("title") ? base.original_title_range : undefined,
+    original_title_qualifier_language: missing.includes("title") ? base.original_title_qualifier_language : undefined } };
 }
 
 export default function JobModal({ job, openedCard, onClose, original, toggleOriginal }: {

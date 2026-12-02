@@ -12,6 +12,8 @@ export type Translation = {
   /** Source languages of isolated qualification subjects, keyed by their original range start. */
   qualification_subject_languages?: Record<number, string>;
   original_title_range?: [number, number];
+  /** Known language when the remaining title range describes an already translated occupation. */
+  original_title_qualifier_language?: string;
 };
 
 export interface Job {

@@ -459,5 +459,9 @@
   "{licence} and a car": "{licence} dan sebuah kereta",
   "{licence} and your own car": "{licence} dan kereta sendiri",
   "{licence} and access to a car": "{licence} dan akses kepada kereta",
-  "Hiring: {role}": "Jawatan dibuka: {role}"
+  "Hiring: {role}": "Jawatan dibuka: {role}",
+  "Interest in mechanics": "Minat dalam bidang mekanik",
+  "Interest in technology": "Minat dalam bidang teknologi",
+  "Interest in electronics": "Minat dalam bidang elektronik",
+  "Interest in electrical engineering": "Minat dalam bidang kejuruteraan elektrik"
 }

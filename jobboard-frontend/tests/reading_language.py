@@ -30,7 +30,7 @@ SWEDISH_DESCRIPTION = "🙂 Intro. Unfortunately, we cannot assist with relocati
 CARE_SENTENCE = "På kvällen prövar vi lågaffektivt bemötande."
 QUALIFICATION_SUBJECT = "Erfarenhet av service på robotcell 7"
 QUALIFICATION_TEXT = "🚗 Körkort B är ett krav. " + QUALIFICATION_SUBJECT + " är meriterande, men inget krav."
-FITTER_TITLE = "Elmontör för en ny verkstad"
+FITTER_TITLE = "Erfaren elmontör för en ny verkstad"
 FILLING_DUTY = "PLNĚNÍ nádob – SKLADNÍK/CE, 350 PLN, oprávnění C/CE."
 
 
@@ -225,7 +225,7 @@ def exercise_device_fallback(browser, origin):
           Object.defineProperty(window, 'LanguageDetector', { configurable: true, value: {
             availability: async () => 'available',
             create: async () => ({ detect: async text => [{
-              detectedLanguage: /^(På kvällen|Elmontör)/.test(text) ? 'sv' : text.startsWith('PLNĚNÍ') ? 'cs' :
+              detectedLanguage: /^(På kvällen|Erfaren elmontör)/.test(text) ? 'sv' : text.startsWith('PLNĚNÍ') ? 'cs' :
                 text.startsWith('Vacancy') || text.startsWith('🌱') ? 'en' : 'ms', confidence: 0.99
             }] })
           }});
@@ -307,7 +307,7 @@ def exercise_device_fallback(browser, origin):
         expect(page.get_by_role("dialog").locator(".description")).to_contain_text(terms[CARE_SENTENCE])
         expect(page.get_by_role("dialog").locator(".listing-language small")).to_have_text("Bản dịch máy")
         print("Passed browser rejection of a mistranslated care method and acceptance of a faithful alternative", flush=True)
-        good_title = "Thợ lắp thiết bị điện cho xưởng mới"
+        good_title = "Thợ lắp thiết bị điện có kinh nghiệm cho xưởng mới"
         good_body = "Chiết rót vào bình – nhân viên kho, 350 PLN, bằng lái hạng C/CE."
         for title, body, show_title, show_body in (
                 ("Máy đo điện cho xưởng mới", good_body, FITTER_TITLE, good_body),
@@ -389,6 +389,45 @@ def exercise_qualifications(browser, origin):
     print("Passed independent qualification subjects, conflicting model output, original and reading language on mobile", flush=True)
 
 
+def exercise_occupation_qualifier(browser, origin):
+    original = "Elmontör sökes till Nordverk (heltid)"
+    for answer, phrase in (("cho Nordbank", "till Nordverk"), ("cho Nordverk", "cho Nordverk")):
+        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        try:
+            page = context.new_page()
+            page.add_init_script("""
+                window.calls = [];
+                Object.defineProperty(window, 'LanguageDetector', {value: undefined});
+                Object.defineProperty(window, 'Translator', {value: {
+                  availability: async () => 'available',
+                  create: async pair => ({translate: async text => {
+                    window.calls.push([pair.sourceLanguage, pair.targetLanguage, text]);
+                    return """ + json.dumps(answer) + """;
+                  }, destroy() {}})
+                }});
+            """)
+            page.goto(origin + "/?country=NO&region=Oslo")
+            card = page.locator("article.job-card").first
+            card.scroll_into_view_if_needed()
+            title = "Tuyển dụng: Thợ lắp thiết bị điện · " + phrase + " · Toàn thời gian"
+            page.wait_for_function("window.calls.length > 0")
+            expect(card.locator(".job-title")).to_have_text(title)
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading")).to_have_text(title)
+            badge = dialog.locator(".listing-language small")
+            if phrase == answer:
+                expect(badge).to_have_text("Bản dịch máy")
+            else:
+                expect(badge).to_contain_text("Còn nguyên văn")
+            assert all(call == ["sv", "vi", "till Nordverk"] for call in page.evaluate("window.calls"))
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(dialog.get_by_role("heading")).to_have_text(original)
+        finally:
+            context.close()
+    print("Passed independent title qualifiers, named workplace and original across card and detail", flush=True)
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -421,6 +460,7 @@ def run():
                 Job(id=11, title="Maintenance technician", country="Finland", region="Nyland",
                     description=QUALIFICATION_TEXT),
                 Job(id=12, title=FITTER_TITLE, country="Denmark", region="Odense", description=FILLING_DUTY),
+                Job(id=13, title="Elmontör sökes till Nordverk (heltid)", country="Norway", region="Oslo"),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -441,6 +481,7 @@ def run():
                     app.config["TRANSLATOR_KEY"] = ""
                     exercise_device_fallback(browser, origin)
                     exercise_qualifications(browser, origin)
+                    exercise_occupation_qualifier(browser, origin)
                 finally:
                     browser.close()
             finally:

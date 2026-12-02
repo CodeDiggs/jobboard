@@ -30,6 +30,13 @@ HIRING = tuple((language, re.compile(pattern + r'(?P<end>[.!]?)', re.I)) for lan
     ('en', r'(?:now hiring|hiring|wanted)\s*:\s*(?P<role>.+?)'),
     ('fr', r'poste à pourvoir\s*:\s*(?P<role>.+?)'),
 ))
+SWEDISH_QUALIFIER = re.compile(r'(?P<role>[^.!?\n]{1,100}?)\s+(?:(?P<hiring>sökes)\s+)?'
+                              r'(?P<detail>(?:med|för|till|inom|på)\s+\S.{0,180})', re.I)
+QUALIFIER_CONDITION = re.compile(r'\b(?:inte|ej|ingen|inget|inga|utan|eller|endast|enbart|måste|förutom|krav|krävs|meriterande)\b', re.I)
+NAMED_DESTINATION = re.compile(r'(?:till|för|på)\s+([A-ZÅÄÖ][\w’&-]*)[.!]?')
+INTERESTS = {'med mekaniskt intresse': 'Interest in mechanics', 'med intresse för mekanik': 'Interest in mechanics',
+             'med tekniskt intresse': 'Interest in technology', 'med intresse för teknik': 'Interest in technology',
+             'med intresse för elektronik': 'Interest in electronics', 'med intresse för elteknik': 'Interest in electrical engineering'}
 DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
 # Used only to disambiguate exact glossary entries. Employers can write the rest of a
 # listing in any language, including within the same publisher's feed.
@@ -209,12 +216,66 @@ def hiring_title(field, target):
     return None
 
 
+class OccupationWithQualifier(NamedTuple):
+    role: str
+    heading: str
+    detail: str
+    suffix: str
+
+    def display(self, detail):
+        return self.heading + ' · ' + detail + self.suffix
+
+    def reviewed(self, target):
+        text = self.detail.rstrip('.!')
+        message = INTERESTS.get(occupation_key(text))
+        if not message:
+            return None
+        ending = self.detail[len(text):]
+        if target in ('ja', 'zh-Hans', 'zh-Hant'):
+            ending = ending.translate(str.maketrans({'.': '。', '!': '！'}))
+        return self.display(ui_text(target, message) + ending)
+
+
+@lru_cache(maxsize=4096)
+def swedish_title_qualifier(field, target):
+    if len(field.text) > 300 or not re.search(r'\s(?:med|för|till|inom|på)\s', field.text, re.I):
+        return None
+    body, suffix = title_parts(field, target)
+    match = SWEDISH_QUALIFIER.fullmatch(body)
+    if not match or QUALIFIER_CONDITION.search(match['detail']):
+        return None
+    role = match['role']
+    # An employer can write in Swedish in any country. Require a Swedish
+    # occupation, even when the feed usually publishes in another language.
+    key = occupation_key(role)
+    if 'sv' not in occupation_terms().get(key, {}) and not any(
+            lang == 'sv' for lang, _ in reviewed_role_spellings().get((field.source, key), ())):
+        return None
+    translated = occupation_title(field._replace(text=role, language='sv'), target)
+    if not translated:
+        return None
+    heading = ui_text(target, 'Hiring: {role}', role=translated) if match['hiring'] else translated
+    return OccupationWithQualifier(translated, heading, match['detail'], suffix)
+
+
+def qualifier_name_preserved(detail, value):
+    name = NAMED_DESTINATION.fullmatch(detail)
+    return not name or re.search(rf'(?<![{LATIN_WORD}]){re.escape(name[1])}(?![{LATIN_WORD}])', value) is not None
+
+
+def reviewed_occupation(field, target):
+    value = occupation_title(field, target) or hiring_title(field, target)
+    if value is None and (qualified := swedish_title_qualifier(field, target)):
+        value = qualified.reviewed(target)
+    return value
+
+
 def fixed_translation(field, target):
     if field.kind == 'title':
-        value = occupation_title(field, target) or hiring_title(field, target)
+        value = reviewed_occupation(field, target)
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)
-            role = occupation_title(role_field, target) or hiring_title(role_field, target)
+            role = reviewed_occupation(role_field, target)
             if role is not None:
                 value = plan.render(field.text, role, target)
         return value

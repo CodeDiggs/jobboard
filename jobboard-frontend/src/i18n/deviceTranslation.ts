@@ -42,13 +42,13 @@ function listedFacts(text: string) {
   return JSON.stringify(Array.from(text.matchAll(facts)).filter(match => !endings?.has(match.index)).map(match => match[0]).sort());
 }
 
-export async function deviceText(text: string, target: string, subjectLanguage?: string): Promise<string | undefined> {
+export async function deviceText(text: string, target: string, sourceHint?: string): Promise<string | undefined> {
   if (!device.Translator || text.length > 12000) return;
-  const key = JSON.stringify([target, text, subjectLanguage]);
+  const key = JSON.stringify([target, text, sourceHint]);
   const cached = cache.get(key);
   if (cached !== undefined) return cached;
   try {
-    let source = subjectLanguage;
+    let source = sourceHint;
     if (!source) {
       if (!device.LanguageDetector) return;
       if (!detector) {
@@ -75,7 +75,11 @@ export async function deviceText(text: string, target: string, subjectLanguage?:
       if (!value.trim() || !sameFacts || !sameNumbers || repetitions.some(part => !text.toLowerCase().includes(part.toLowerCase()))) return;
     }
     if (specialistPatterns.get(target)?.some(term => term.source.test(text) && !term.meaning.test(value))) return;
-    if (subjectLanguage && strengthPatterns.get(target)?.test(value)) return;
+    if (sourceHint && strengthPatterns.get(target)?.test(value)) return;
+    if (sourceHint === "sv") {
+      const named = /^(?:till|för|på)\s+([A-ZÅÄÖ][\p{L}\p{M}\p{N}_’&-]*)[.!]?$/u.exec(text);
+      if (named && !new RegExp(`(?<![${word}])${named[1]}(?![${word}])`, "u").test(value)) return;
+    }
     if (cache.size >= 160) cache.delete(cache.keys().next().value!);
     cache.set(key, value);
     return value;

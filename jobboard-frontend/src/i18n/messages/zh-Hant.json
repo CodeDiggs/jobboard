@@ -459,5 +459,9 @@
   "{licence} and a car": "{licence}及汽車",
   "{licence} and your own car": "{licence}及自有汽車",
   "{licence} and access to a car": "{licence}及可供使用的汽車",
-  "Hiring: {role}": "招募職缺：{role}"
+  "Hiring: {role}": "招募職缺：{role}",
+  "Interest in mechanics": "對機械有興趣",
+  "Interest in technology": "對技術有興趣",
+  "Interest in electronics": "對電子技術有興趣",
+  "Interest in electrical engineering": "對電機工程有興趣"
 }
