@@ -42,6 +42,17 @@ class CountryDirectoryTests(unittest.TestCase):
             for row in directory:
                 self.assertTrue(all(find_country(alias).code == row["code"] for alias in row["aliases"]))
 
+    def test_directory_links_do_not_grant_permissions_or_add_vacancies(self):
+        directory = {c["code"]: c for c in self.client.get("/api/countries?view=directory").json}
+        arm = directory["AM"]
+        self.assertIn({"name": "staff.am", "url": "https://staff.am/"}, arm["boards"])
+        self.assertEqual((arm["count"], arm["has_domestic_source"]), (0, False))
+        self.assertEqual(self.client.get("/api/jobs?country=AM&page=1").json["total"], 0)
+        for row in directory.values():
+            urls = [board["url"].rstrip("/") for board in row["boards"]]
+            self.assertEqual(len(urls), len(set(urls)))
+            self.assertFalse(any("jobrank.org" in url for url in urls))
+
     def test_legacy_and_secondary_workplaces_match_one_country_and_one_posting(self):
         with self.app.app_context():
             job = Job(title="Engineer", country="United States of America", region="New Jersey")

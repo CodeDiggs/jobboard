@@ -1,5 +1,9 @@
+import csv
 import time
+from functools import lru_cache
+from pathlib import Path
 from threading import Lock
+from urllib.parse import urlsplit
 
 from flask import Blueprint, Response, abort, current_app, jsonify, request, stream_with_context, url_for
 from sqlalchemy.orm import contains_eager, defer
@@ -168,14 +172,35 @@ def country_counts(facts=()):
     return counts
 
 
-def directory_rows(facts=()):
-    counts = country_counts(facts)
-    approvals = grants()
+@lru_cache(maxsize=1)
+def directory_boards():
     local_boards = {}
     for policy in CATALOG.values():
         if len(policy["markets"]) == 1 and policy.get("directory_link", True):
             local_boards.setdefault(policy["markets"][0], []).append({"name": policy["name"], "url": policy["site"]})
     local_boards.setdefault("BE", []).append({"name": "Le Forem", "url": forem.SOURCE})
+    suppressed_hosts = {urlsplit(p["site"]).hostname.removeprefix("www.") for p in CATALOG.values()
+                        if p.get("directory_link") is False}
+    path = Path(__file__).resolve().parents[1] / "data" / "publisher-markets.csv"
+    with path.open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            if row["status"] != "Directory link":
+                continue
+            url = row["website"]
+            dest = urlsplit(url)
+            if (dest.scheme != "https" or not dest.hostname or dest.username or dest.password
+                    or dest.hostname.removeprefix("www.") in suppressed_hosts):
+                continue
+            boards = local_boards.setdefault(row["country_code"], [])
+            if all(board["url"].rstrip("/") != url.rstrip("/") for board in boards):
+                boards.append({"name": row["publisher_or_board"], "url": url})
+    return local_boards
+
+
+def directory_rows(facts=()):
+    counts = country_counts(facts)
+    approvals = grants()
+    local_boards = directory_boards()
     return [{"name": c.name, "code": c.code, "aliases": c.aliases, "count": counts.get(c.name, 0),
                      **country_geography(c.code), "boards": local_boards.get(c.code, []),
                      "has_domestic_source": bool(market_sources(c.code, approvals)[0])}

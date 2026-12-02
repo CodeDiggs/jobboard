@@ -2,6 +2,15 @@
 
 CodeDiggs uses this register to track who can authorize collecting job ads, storing them, displaying them commercially and redistributing specific fields through the public listings API. Country codes identify the markets to discuss. A publisher’s country directory shows where it operates. The signed terms determine which inventory CodeDiggs can use.
 
+## Publisher research and outreach by country
+
+The [country-by-country publisher list](../backend/data/publisher-markets.csv) covers all 250 countries and territories in the site directory. Look up a country code to find its candidate boards and supporting sources. The [publisher outreach tracker](publisher-outreach.csv) groups the December 1 expansion inquiries by owner, records replies and tracks website and API permissions separately. Earlier correspondence and decisions are recorded below.
+
+1. Identify a locally relevant national board, regional edition, public employment service or specialist employer. Each entry names its scope and links to the evidence. The 2023 jobRank country comparisons identify historical leads. Current publisher directories confirm the markets their own services cover. A current audience ranking remains unknown for many markets.
+2. Set a verified applicant-facing landing page to `Directory link` to show it under **Search local job boards**. `Existing catalogue` points to an established source record. `Existing portfolio inquiry` refers to a publisher already contacted. `Historical lead`, `Research only` and `Unresolved` identify follow-up research.
+3. Check both contact registers, then send one inquiry to the responsible organization covering its relevant brands and markets. Record the outcome, reroute rejected mail and keep refusals on file. An alliance can introduce its members. Each rights holder must confirm which listings it can supply.
+4. Record the permitted fields, commercial website display, storage, attribution, withdrawal rules, and public API redistribution. Enable each use only within its confirmed scope. Verify the next refresh and check actual country counts and application links in production.
+
 Last reviewed December 1, 2026. The first 41 sources have recorded permission or eligibility inquiries. The November 30 country audit identified 14 additional publishers. A second review added SOLID.Jobs and sources for Italy, Lithuania and Ukraine. The November 30 batch of 15 inquiries covered 17 of the original sources. Indeed received one request covering Indeed and Glassdoor, and BOLD received one covering Monster and CareerBuilder. The NLx service desk ticket continues an earlier request.
 
 Use `support@ijoboard.com` for new correspondence through Zoho Mail and as the reply address on publisher forms. The first 16 requests went out from the previous CodeDiggs Gmail mailbox. Check the recorded recipient and thread before following up. Form confirmations and automatic replies establish receipt. Record the rights holder’s decision and its scope separately.
