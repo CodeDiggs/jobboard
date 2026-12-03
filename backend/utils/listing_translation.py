@@ -21,7 +21,7 @@ from utils.countries import country_code
 from utils.employment_terms import qualified_title
 from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_description_parts
 from utils.qualification_terms import STRENGTH, qualification, qualification_sentences
-from utils.site_language import LANGUAGES, match_language
+from utils.site_language import CATALOGS, LANGUAGES, match_language
 from utils.specialist_terms import specialist_sentences
 from utils.swedish_assignments import location_label
 from utils.translation_text import (fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field,
@@ -34,6 +34,22 @@ CACHE_TTL = 3600
 # Split long paragraphs at complete sentences. Leave punctuation, paragraph breaks,
 # qualifications and untranslatable sentences in the original text.
 SENTENCE_END = re.compile(r"(?:[.!?](?=\s|$)|[。！？])")
+# Shared with installed-browser translation. Only match explicit pay-period wording;
+# neither a missing unit nor an unfamiliar unit authorizes inventing a new one.
+PAY_PERIOD_WORD = json.loads((CATALOGS / "listingCodes.json").read_text(encoding="utf-8"))["latinWord"]
+PAY_PERIOD_PATTERNS = {
+    period: re.compile(rf"(?<![{PAY_PERIOD_WORD}])(?:{patterns['latin']})(?![{PAY_PERIOD_WORD}])|(?:{patterns['other']})", re.I)
+    for period, patterns in json.loads((CATALOGS / "payPeriods.json").read_text(encoding="utf-8")).items()
+}
+
+
+def pay_periods(text):
+    from unicodedata import normalize
+    return {period for period, pattern in PAY_PERIOD_PATTERNS.items() if pattern.search(normalize("NFC", text))}
+
+
+def pay_period_preserved(source, value):
+    return pay_periods(source) == pay_periods(value)
 
 
 def description_units(field, target):
@@ -98,6 +114,8 @@ def assemble_description(units, translated):
 
 
 def safe_fragment_output(field, value, target):
+    if field.kind == "salary_text":
+        return pay_period_preserved(field.text, value)
     if field.kind not in ("qualification_subject", "title_qualifier"):
         return True
     return (bool(value.strip()) and not STRENGTH[target].search(value) and plausible_output(field.text, value, target)
@@ -317,7 +335,8 @@ def local_translations(fields, target):
                 pending.append(field)
                 budget -= len(field.text)
         if pending and memory_available():
-            fresh = run_local_fields(pending, target)
+            fresh = {field: value for field, value in run_local_fields(pending, target).items()
+                     if safe_fragment_output(field, value, target)}
             with cache.lock:
                 for field, value in fresh.items():
                     cache.remember(keys[field], value)

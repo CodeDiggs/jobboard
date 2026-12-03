@@ -1,0 +1,34 @@
+{
+  "hourly": {
+    "latin": "hourly|(?:per|an) hour|za hodinu|hodinov[áé] mzda|pro Stunde|je Stunde|Stundenlohn|por hora|par heure|taux horaire|sejam|(?:setiap|per) jam|(?:mỗi|theo) giờ|lương giờ|timlön|per timme|i timmen|za godzinę|na godzinę|per uur|uurloon",
+    "other": "時給|時間給|時薪|时薪|每小時|每小时|1時間あたり|/\\s*(?:h|hr|hour|giờ)(?![A-Za-z])"
+  },
+  "daily": {
+    "latin": "daily|(?:per|a) day|za den|denně|pro Tag|je Tag|Tagessatz|por día|al día|par jour|journalier|sehari|(?:setiap|per) hari|(?:mỗi|theo) ngày|daglön|per dag|za dzień|dziennie|per dag|dagloon",
+    "other": "日給|日薪|日額|每日|每天|/\\s*(?:d|day|ngày)(?![A-Za-z])"
+  },
+  "weekly": {
+    "latin": "weekly|(?:per|a) week|za týden|týdně|pro Woche|je Woche|por semana|a la semana|par semaine|hebdomadaire|seminggu|(?:setiap|per) minggu|(?:mỗi|theo) tuần|veckolön|per vecka|za tydzień|tygodniowo|per week|weekloon",
+    "other": "週給|周薪|週薪|每周|每週|/\\s*(?:wk|week|tuần)(?![A-Za-z])"
+  },
+  "monthly": {
+    "latin": "monthly|(?:per|a) month|za měsíc|měsíčně|měsíční mzda|pro Monat|je Monat|monatlich|Monatslohn|por mes|al mes|mensual|par mois|mensuel(?:le)?|sebulan|(?:setiap|per) bulan|(?:mỗi|theo) tháng|månadslön|per månad|i månaden|za miesiąc|miesięcznie|per maand|maandloon",
+    "other": "月給|月薪|每月|/\\s*(?:mo|month|tháng)(?![A-Za-z])"
+  },
+  "yearly": {
+    "latin": "yearly|annual(?:ly)?|(?:per|a) year|per annum|za rok|ročně|roční mzda|pro Jahr|je Jahr|jährlich|Jahresgehalt|por año(?! escolar)|al año|anual|par an|annuel(?:le)?|setahun|(?:setiap|per) tahun|(?:mỗi|theo) năm(?! học)|årslön|per år|rocznie|za rok|per jaar|jaarloon",
+    "other": "年俸|年収|年薪|年額|每年|/\\s*(?:yr|year|năm)(?![A-Za-z])"
+  },
+  "school_year": {
+    "latin": "per school year|za školní rok|pro Schuljahr|por año escolar|par année scolaire|bagi setiap tahun persekolahan|mỗi năm học",
+    "other": "学年あたり|每学年|每學年"
+  },
+  "piece": {
+    "latin": "per piece|za kus|pro Stück|Stücklohn|por pieza|par pièce|setiap unit|mỗi sản phẩm|theo sản phẩm|ackordslön|za sztukę|per stuk",
+    "other": "論件計酬|论件计酬|按件計酬|按件计酬|出来高払い"
+  },
+  "shift": {
+    "latin": "per shift|za směnu|pro Schicht|por turno|par poste|setiap syif|mỗi ca|theo ca|per skift|za zmianę|per dienst",
+    "other": "每班|シフトあたり"
+  }
+}

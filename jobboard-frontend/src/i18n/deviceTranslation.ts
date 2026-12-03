@@ -2,6 +2,7 @@ import listingCodes from "./listingCodes.json";
 import visaSponsorship from "./visaSponsorship.json";
 import specialistTerms from "./specialistTerms.json";
 import qualificationStrength from "./qualificationStrength.json";
+import payPeriods from "./payPeriods.json";
 
 /* Use installed browser models only. Downloadable packs require a separate user gesture. */
 type Pair = { sourceLanguage: string; targetLanguage: string };
@@ -32,6 +33,11 @@ function sameLanguage(source: string, target: string) {
 
 // Codes can touch CJK text. A prefix of a Latin word such as Czech PLNĚNÍ is not a currency.
 const word = listingCodes.latinWord;
+const payPeriodPatterns = Object.entries(payPeriods).map(([period, patterns]) =>
+  [period, new RegExp(`(?<![${word}])(?:${patterns.latin})(?![${word}])|(?:${patterns.other})`, "iu")] as const);
+function salaryPeriods(text: string) {
+  return payPeriodPatterns.filter(([, pattern]) => pattern.test(text.normalize("NFC"))).map(([period]) => period).join(",");
+}
 const code = `(?<![${word}])(?:${listingCodes.code})(?![${word}])`;
 const facts = new RegExp(String.raw`https?://[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|${code}|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]`, "gu");
 const czechRoleEnding = new RegExp(`(?<![${word}])${listingCodes.czechRoleEnding}(?![${word}])`, "giu");
@@ -42,9 +48,9 @@ function listedFacts(text: string) {
   return JSON.stringify(Array.from(text.matchAll(facts)).filter(match => !endings?.has(match.index)).map(match => match[0]).sort());
 }
 
-export async function deviceText(text: string, target: string, sourceHint?: string): Promise<string | undefined> {
+export async function deviceText(text: string, target: string, sourceHint?: string, salary = false): Promise<string | undefined> {
   if (!device.Translator || text.length > 12000) return;
-  const key = JSON.stringify([target, text, sourceHint]);
+  const key = JSON.stringify([target, text, sourceHint, salary]);
   const cached = cache.get(key);
   if (cached !== undefined) return cached;
   try {
@@ -74,6 +80,7 @@ export async function deviceText(text: string, target: string, sourceHint?: stri
       const repetitions = value.match(/([\p{L}\p{M}]{2,12})(?:[ \t]*\1){3,}/giu) ?? [];
       if (!value.trim() || !sameFacts || !sameNumbers || repetitions.some(part => !text.toLowerCase().includes(part.toLowerCase()))) return;
     }
+    if (salary && salaryPeriods(text) !== salaryPeriods(value)) return;
     if (specialistPatterns.get(target)?.some(term => term.source.test(text) && !term.meaning.test(value))) return;
     if (sourceHint && strengthPatterns.get(target)?.test(value)) return;
     if (sourceHint === "sv") {
