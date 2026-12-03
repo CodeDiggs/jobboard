@@ -186,6 +186,37 @@ class OfflineListingTests(unittest.TestCase):
         for company in ('A military charity', None):
             self.assertIsNone(fixed_translation(listing_field({**notice, 'company': company}, 'title'), 'en'))
 
+    def test_affirmative_and_negative_sponsorship_across_reading_languages(self):
+        from utils.translation_text import offers_sponsorship
+        examples = {
+            "en": ("We offer visa sponsorship.", "We do not offer visa sponsorship."),
+            "cs": ("Zaměstnavatel nabízí sponzorování víz.", "Sponzorování víz není k dispozici."),
+            "de": ("Wir bieten Visa-Sponsoring an.", "Kein Visa-Sponsoring."),
+            "es": ("Se ofrece patrocinio de visados.", "No se ofrece patrocinio de visados."),
+            "fr": ("Nous proposons un parrainage de visa.", "Nous ne proposons pas de parrainage de visa."),
+            "ms": ("Tajaan visa ditawarkan.", "Tajaan visa tidak ditawarkan."),
+            "vi": ("Nhà tuyển dụng có bảo lãnh thị thực.", "Nhà tuyển dụng không bảo lãnh thị thực."),
+            "ja": ("ビザのスポンサーシップを提供します。", "ビザのスポンサーシップは提供していません。"),
+            "zh-Hans": ("提供签证担保。", "不提供签证担保。"),
+            "zh-Hant": ("提供簽證擔保。", "不提供簽證擔保。"),
+        }
+        self.assertEqual(examples.keys(), LANGUAGES.keys())
+        for language, (offered, denied) in examples.items():
+            with self.subTest(language=language):
+                self.assertTrue(plausible_output("We offer visa sponsorship.", offered, language))
+                self.assertFalse(plausible_output("We offer visa sponsorship.", denied, language))
+                self.assertTrue(plausible_output("We do not offer visa sponsorship.", denied, language))
+                self.assertFalse(plausible_output("We do not offer visa sponsorship.", offered, language))
+                self.assertTrue(plausible_output(offered, examples["vi"][0], "vi"))
+                self.assertFalse(plausible_output(offered, examples["vi"][1], "vi"))
+                self.assertFalse(plausible_output(denied, examples["vi"][0], "vi"))
+        self.assertFalse(plausible_output("Vi erbjuder visumsponsring.", examples["vi"][1], "vi"))
+        self.assertFalse(plausible_output("Vi erbjuder inte visumsponsring.", examples["vi"][0], "vi"))
+        for ambiguous in ("Visa sponsorship available?", "If eligible, we offer visa sponsorship.",
+                          "We offer visa sponsorship if eligible.", "No visa sponsorship required.",
+                          "Bảo lãnh thị thực"):
+            self.assertFalse(offers_sponsorship(ambiguous), ambiguous)
+
     def test_new_repetitions_and_reversed_sponsorship_are_rejected(self):
         self.assertFalse(plausible_output("Senior Resident (Pathology)", "资深住院医师医师医师医师医师", "zh-Hans"))
         self.assertFalse(plausible_output("Senior Resident (Pathology)", "doctor doctor doctor doctor doctor", "en"))

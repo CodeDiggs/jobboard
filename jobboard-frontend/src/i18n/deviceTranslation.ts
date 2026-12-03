@@ -1,5 +1,6 @@
 import listingCodes from "./listingCodes.json";
 import visaSponsorship from "./visaSponsorship.json";
+import visaSponsorshipOffers from "./visaSponsorshipOffers.json";
 import specialistTerms from "./specialistTerms.json";
 import qualificationStrength from "./qualificationStrength.json";
 import payPeriods from "./payPeriods.json";
@@ -14,6 +15,12 @@ type Device = {
 };
 
 const sponsorshipPatterns = new Map(Object.entries(visaSponsorship).map(([language, pattern]) => [language, new RegExp(pattern, "iu")]));
+const sponsorshipOffers = new Map(Object.entries(visaSponsorshipOffers).map(([language, pattern]) =>
+  [language, new RegExp("^(?:" + pattern + ")$", "iu")]));
+function offersSponsorship(text: string, language?: string) {
+  const patterns = language ? [sponsorshipOffers.get(language)] : [...sponsorshipOffers.values()];
+  return text.split(/[\n.!。！;；]+/u).some(clause => patterns.some(pattern => pattern?.test(clause.trim())));
+}
 const strengthPatterns = new Map(Object.entries(qualificationStrength).map(([language, pattern]) => [language, new RegExp(pattern, "iu")]));
 const specialistPatterns = new Map(Object.entries(specialistTerms).map(([language, entries]) => [
   language, entries.map(entry => ({ source: new RegExp(entry.source, "iu"), meaning: new RegExp(entry.meaning, "iu") })),
@@ -76,7 +83,10 @@ export async function deviceText(text: string, target: string, sourceHint?: stri
       const sameFacts = listedFacts(text) === listedFacts(value);
       const sameNumbers = JSON.stringify(text.match(/\p{Nd}+/gu)) === JSON.stringify(value.match(/\p{Nd}+/gu));
       const deniesSponsorship = [...sponsorshipPatterns.values()].some(pattern => pattern.test(text));
-      if (deniesSponsorship && !sponsorshipPatterns.get(target)?.test(value)) return;
+      const translatedDenial = sponsorshipPatterns.get(target)?.test(value);
+      if (deniesSponsorship && !translatedDenial) return;
+      if (!deniesSponsorship && offersSponsorship(text) &&
+          (translatedDenial || !offersSponsorship(value, target))) return;
       const repetitions = value.match(/([\p{L}\p{M}]{2,12})(?:[ \t]*\1){3,}/giu) ?? [];
       if (!value.trim() || !sameFacts || !sameNumbers || repetitions.some(part => !text.toLowerCase().includes(part.toLowerCase()))) return;
     }

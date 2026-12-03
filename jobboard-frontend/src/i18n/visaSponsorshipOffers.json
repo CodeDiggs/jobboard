@@ -1,0 +1,13 @@
+{
+  "en": "(?:(?:we|the employer|our company) (?:offer|provide|can offer|can provide) visa sponsorship|visa sponsorship (?:is |will be )?(?:available|offered|provided))(?: for (?:this|the) (?:role|position|job))?",
+  "cs": "(?:(?:zaměstnavatel )?(?:nabízí(?:me)?|poskytuje(?:me)?) (?:sponzorování víz|vízové sponzorství|vízový sponzoring|sponzoring víz)|(?:sponzorování víz|vízové sponzorství|sponzoring víz) (?:je k dispozici|je nabízeno|je poskytováno))",
+  "de": "(?:(?:wir|der arbeitgeber|das unternehmen) (?:bieten|bietet) (?:visa[- ]?sponsoring|visum[- ]?sponsoring|visumsponsoring) an|(?:visa[- ]?sponsoring|visum[- ]?sponsoring|visumsponsoring) (?:wird angeboten|ist verfügbar|ist möglich))",
+  "es": "(?:(?:ofrecemos|se ofrece|el empleador ofrece|proporcionamos|se proporciona) patrocinio de visa(?:do)?s?|patrocinio de visa(?:do)?s? (?:disponible|ofrecido|está disponible|se ofrece))",
+  "fr": "(?:(?:nous (?:proposons|offrons|assurons)|l['’]employeur propose) (?:le |un )?parrainage de visa|(?:le |un )?parrainage de visa (?:est )?(?:proposé|offert|disponible|assuré))",
+  "ms": "(?:(?:kami|majikan) (?:menawarkan|menyediakan) (?:tajaan|penajaan) visa|(?:tajaan|penajaan) visa (?:ditawarkan|disediakan|tersedia))",
+  "vi": "(?:(?:(?:nhà tuyển dụng|công ty|chúng tôi) (?:có (?:hỗ trợ )?|hỗ trợ |cung cấp )?|(?:có (?:hỗ trợ )?|hỗ trợ |cung cấp ))bảo lãnh (?:xin )?(?:visa|thị thực)|bảo lãnh (?:visa|thị thực) được (?:cung cấp|hỗ trợ))(?: cho vị trí này)?",
+  "ja": "(?:(?:当社は|雇用主は)?(?:就労)?ビザ(?:の)?(?:スポンサーシップ|スポンサー支援|スポンサー|支援|サポート)(?:を(?:提供します|行います|提供しています|提供可能です)|あり|あります|可能))",
+  "zh-Hans": "(?:(?:我们|雇主|公司|本公司|用人单位)?(?:可|将|会|能够)?提供(?:工作)?签证(?:担保|赞助|资助)|(?:工作)?签证(?:担保|赞助|资助)(?:可提供|可办理|已提供))",
+  "zh-Hant": "(?:(?:我們|僱主|雇主|公司|本公司|用人單位)?(?:可|將|會|能夠)?提供(?:工作)?簽證(?:擔保|贊助|資助)|(?:工作)?簽證(?:擔保|贊助|資助)(?:可提供|可辦理|已提供))",
+  "sv": "(?:(?:vi|arbetsgivaren) erbjuder visumsponsring|visumsponsring erbjuds)"
+}
