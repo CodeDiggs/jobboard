@@ -83,10 +83,9 @@ export async function deviceText(text: string, target: string, sourceHint?: stri
       const sameFacts = listedFacts(text) === listedFacts(value);
       const sameNumbers = JSON.stringify(text.match(/\p{Nd}+/gu)) === JSON.stringify(value.match(/\p{Nd}+/gu));
       const deniesSponsorship = [...sponsorshipPatterns.values()].some(pattern => pattern.test(text));
-      const translatedDenial = sponsorshipPatterns.get(target)?.test(value);
-      if (deniesSponsorship && !translatedDenial) return;
-      if (!deniesSponsorship && offersSponsorship(text) &&
-          (translatedDenial || !offersSponsorship(value, target))) return;
+      const translatedDenial = !!sponsorshipPatterns.get(target)?.test(value);
+      if (deniesSponsorship !== translatedDenial ||
+          offersSponsorship(text) !== offersSponsorship(value, target)) return;
       const repetitions = value.match(/([\p{L}\p{M}]{2,12})(?:[ \t]*\1){3,}/giu) ?? [];
       if (!value.trim() || !sameFacts || !sameNumbers || repetitions.some(part => !text.toLowerCase().includes(part.toLowerCase()))) return;
     }

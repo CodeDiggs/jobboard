@@ -362,13 +362,13 @@ def offers_sponsorship(text, language=None):
 def plausible_output(source, value, target):
     if not facts_preserved(source, value) or not specialist_meaning_preserved(source, value, target):
         return False
-    # An explicit refusal of visa sponsorship must survive both legs of a pivot.
+    # Never add or remove a recognized explicit sponsorship statement in either
+    # leg of a pivot. Unrecognized source-language promises are ambiguous:
+    # keep the original instead of asserting a new benefit or restriction.
     patterns = sponsorship_patterns()
     source_denial = any(p.search(source) for p in patterns.values())
-    target_denial = patterns[target].search(value)
-    if source_denial and not target_denial:
-        return False
-    if not source_denial and offers_sponsorship(source) and (target_denial or not offers_sponsorship(value, target)):
+    target_denial = bool(patterns[target].search(value))
+    if source_denial != target_denial or offers_sponsorship(source) != offers_sponsorship(value, target):
         return False
     return all(
         match[0].casefold() in source.casefold() for match in REPETITION.finditer(value))

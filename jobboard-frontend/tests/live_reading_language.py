@@ -1,10 +1,97 @@
 """Read-only, bounded smoke check of the public production language selector."""
 import json
+import re
+from urllib.request import Request, urlopen
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1] / "src" / "i18n"
 ORIGIN = "https://ijoboard.com"
+
+
+def publisher_check(data):
+    # A single read from the official public JobSearch endpoint for the exact
+    # selected Swedish vacancy, not a crawl of the publisher.
+    url = data.get("apply_url") or ""
+    match = re.fullmatch(r"https://arbetsformedlingen\.se/platsbanken/annonser/([0-9]+)", url)
+    if data.get("source") != "platsbanken" or not match:
+        return {"status": "no supported direct publisher comparison"}
+    try:
+        request = Request("https://jobsearch.api.jobtechdev.se/ad/" + match[1],
+                          headers={"Accept": "application/json", "User-Agent": "iJobBoard translation QA (support@ijoboard.com)"})
+        with urlopen(request, timeout=25) as response:
+            original = json.load(response)
+    except (OSError, ValueError) as error:
+        return {"status": "publisher unavailable", "reason": type(error).__name__, "publisher_id": match[1]}
+    same = {
+        "title": (original.get("headline") or "").strip() == data.get("title"),
+        "description": (original.get("description") or {}).get("text") == data.get("description"),
+        "salary": (original.get("salary_description") or None) == data.get("salary_text"),
+    }
+    return {"status": "matched" if all(same.values()) else "source differs or has changed",
+            "publisher_id": match[1], "fields": same}
+
+
+def check_market(page, country, expected_source):
+    # Limit production translation requests to one page and one detail per market.
+    page.goto(ORIGIN, wait_until="domcontentloaded", timeout=60000)
+    search = page.get_by_role("searchbox")
+    expect(search).to_be_visible(timeout=60000)
+    search.fill(country)
+    with page.expect_response(lambda r: "/api/jobs?" in r.url and "country=" + country in r.url and "lang=vi" in r.url,
+                              timeout=120000) as pending:
+        page.locator('a.country-card[href*="country=' + country + '"]').click(timeout=60000)
+    response = pending.value
+    assert response.ok, f"Market {country} response: {response.status}"
+    rows = response.json().get("jobs", [])
+    selected = next(((index, row) for index, row in enumerate(rows) if row.get("source") == expected_source), None)
+    if selected is None:
+        print("LIVE MARKET SKIPPED:", country, "no expected source on first page", flush=True)
+        return
+    index, row = selected
+    card = page.locator(".job-grid article.job-card").nth(index)
+    expect(card).to_be_visible(timeout=90000)
+    expect(card.locator(".job-title")).to_have_text((row.get("translation") or {}).get("fields", {}).get("title", row["title"]), timeout=90000)
+    title = card.locator(".job-title").inner_text()
+    pay = card.locator(".pay")
+    card_pay = pay.inner_text() if pay.count() else None
+    with page.expect_response(lambda r: f"/api/jobs/{row['id']}?" in r.url and "lang=vi" in r.url, timeout=120000) as pending_detail:
+        card.get_by_role("button", name="Xem chi tiết").click()
+    response = pending_detail.value
+    assert response.ok, "Production detail response: " + str(response.status)
+    data = response.json()
+    dialog = page.get_by_role("dialog")
+    if data.get("description"):
+        expect(dialog.locator(".description")).to_be_visible(timeout=90000)
+    translation = data.get("translation") or {}
+    heading = dialog.get_by_role("heading", level=2).inner_text()
+    details_pay = dialog.locator(".job-facts dt").filter(has_text=re.compile("^Lương$")).locator("xpath=following-sibling::dd[1]")
+    detail_pay = details_pay.inner_text() if details_pay.count() else None
+    displayed_description = dialog.locator(".description").inner_text() if dialog.locator(".description").count() else None
+    original_button = dialog.get_by_role("button", name="Xem bản gốc", exact=True)
+    original_verified = False
+    if original_button.count():
+        original_button.click()
+        expect(dialog.get_by_role("heading", level=2)).to_have_text(data["title"])
+        if data.get("salary_text"):
+            expect(details_pay).to_have_text(data["salary_text"])
+        if data.get("description"):
+            expect(dialog.locator(".description")).to_have_text(data["description"])
+        original_verified = True
+        dialog.get_by_role("button", name="Xem bản dịch", exact=True).click()
+    print("LIVE MARKET:", json.dumps({
+        "country": country, "source": data.get("source"), "id": data.get("id"), "apply_url": data.get("apply_url"),
+        "title_original": data.get("title"), "title_card": title, "title_detail": heading,
+        "pay_original": data.get("salary_text"), "pay_card": card_pay, "pay_detail": detail_pay,
+        "missing": translation.get("missing"), "description_present": bool(data.get("description")),
+        "description_changed": displayed_description != data.get("description") if displayed_description else False,
+        "original_toggle_verified": original_verified, "publisher": publisher_check(data),
+    }, ensure_ascii=False), flush=True)
+    assert title == heading, f"{country} card and detail title differ"
+    assert card_pay == detail_pay, f"{country} card and detail pay differ"
+    dialog.get_by_role("button", name="Đóng", exact=True).click()
+    page.reload(wait_until="domcontentloaded", timeout=60000)
+    expect(page.locator("select.language-choice")).to_have_value("vi", timeout=60000)
 
 
 def main():
@@ -25,7 +112,19 @@ def main():
                 expect(page.locator("html")).to_have_attribute("lang", code)
                 heading = catalogs[code].get("International Job Board", "International Job Board")
                 expect(page.get_by_role("heading", name=heading, exact=True)).to_be_visible()
-                print("LIVE selector/home:", code, flush=True)
+                tr = lambda message: catalogs[code].get(message, message)
+                expect(page.get_by_role("searchbox", name=tr("Find a country or territory"))).to_be_visible(timeout=60000)
+                expect(page.get_by_role("group", name=tr("Job filters"))).to_be_visible()
+                # Read-only form inspection; never submit credentials on production.
+                login = page.locator("header").get_by_role("button", name=tr("Log in"), exact=True)
+                if login.count():
+                    login.click()
+                    dialog = page.get_by_role("dialog")
+                    expect(dialog.get_by_label(tr("Email"), exact=True)).to_be_visible()
+                    expect(dialog.get_by_label(tr("Password"), exact=True)).to_be_visible()
+                    dialog.get_by_role("button", name=tr("Close"), exact=True).click()
+                    print("LIVE login form:", code, flush=True)
+                print("LIVE selector/home/search/filters:", code, flush=True)
             picker.select_option("vi")
             page.reload(wait_until="domcontentloaded", timeout=60000)
             expect(picker).to_have_value("vi", timeout=60000)
@@ -60,6 +159,9 @@ def main():
             }, ensure_ascii=False), flush=True)
             assert title == heading, "Live card and detail title differ; inspect original payload and missing translation fields"
             print("LIVE same-listing card and detail title consistent", flush=True)
+            dialog.get_by_role("button", name="Đóng", exact=True).click()
+            check_market(page, "SE", "platsbanken")
+            check_market(page, "TW", "taiwanjobs")
         finally:
             context.close()
             browser.close()
