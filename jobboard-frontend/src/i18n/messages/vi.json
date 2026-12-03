@@ -490,5 +490,17 @@
   "Schedule with {shifts} shifts": "Chế độ {shifts} ca",
   "Varying schedule": "Giờ làm thay đổi",
   "Temporary cover": "Hợp đồng thay thế người tạm vắng",
-  "Work schedule: {value}": "Lịch làm việc: {value}"
+  "Work schedule: {value}": "Lịch làm việc: {value}",
+  "Billing history is awaiting merchant setup.": "Lịch sử thanh toán đang chờ bên bán hoàn tất thiết lập.",
+  "New purchases appear in billing history. Open the payment document on an earlier placement.": "Các giao dịch mua mới hiển thị trong lịch sử thanh toán. Với tin đăng trước đây, hãy mở chứng từ thanh toán của tin đó.",
+  "Stripe billing history is temporarily unavailable.": "Lịch sử thanh toán trên Stripe tạm thời không truy cập được.",
+  "A verified Stripe billing page is unavailable.": "Không có trang quản lý thanh toán Stripe đã được xác minh.",
+  "This placement has no completed payment.": "Tin đăng này chưa có giao dịch thanh toán hoàn tất.",
+  "Billing is awaiting merchant setup.": "Chức năng quản lý thanh toán đang chờ bên bán hoàn tất thiết lập.",
+  "This payment belongs to a different Stripe environment.": "Giao dịch này thuộc một môi trường Stripe khác.",
+  "The payment document could not be retrieved from Stripe.": "Không lấy được chứng từ thanh toán từ Stripe.",
+  "Payment document unavailable.": "Chứng từ thanh toán hiện không truy cập được.",
+  "Account features are closed during the public preview.": "Các tính năng tài khoản chưa được mở trong giai đoạn thử nghiệm công khai.",
+  "Storage is temporarily busy or unavailable. Please retry.": "Hệ thống lưu trữ đang bận hoặc tạm thời không truy cập được. Vui lòng thử lại.",
+  "The service could not complete this request.": "Hệ thống không thể xử lý xong yêu cầu này."
 }

@@ -647,8 +647,9 @@ def exercise_localized_forms(browser, origin):
     context = browser.new_context(locale="en-US", viewport={"width": 1366, "height": 850})
     try:
         page = context.new_page()
+        mock_message = ["Invalid credentials"]
         page.route("**/api/login", lambda route: route.fulfill(
-            status=401, content_type="application/json", body=json.dumps({"message": "Invalid credentials"})))
+            status=401, content_type="application/json", body=json.dumps({"message": mock_message[0]})))
         page.goto(origin)
         picker = page.locator("select.language-choice")
         languages = json.loads((ROOT / "jobboard-frontend" / "src" / "i18n" / "languages.json").read_text(encoding="utf-8"))
@@ -662,8 +663,11 @@ def exercise_localized_forms(browser, origin):
             expect(dialog.get_by_role("heading", name=tr("Log in"))).to_be_visible()
             dialog.get_by_label(tr("Email"), exact=True).fill("translation-fixture@example.invalid")
             dialog.get_by_label(tr("Password"), exact=True).fill("fixture-only")
-            dialog.get_by_role("button", name=tr("Log in"), exact=True).click()
-            expect(dialog.get_by_role("alert")).to_have_text(tr("Invalid credentials"))
+            for message in ("Invalid credentials", "Account features are closed during the public preview.",
+                            "Storage is temporarily busy or unavailable. Please retry."):
+                mock_message[0] = message
+                dialog.get_by_role("button", name=tr("Log in"), exact=True).click()
+                expect(dialog.get_by_role("alert")).to_have_text(tr(message))
             dialog.get_by_role("button", name=tr("New here? Create an account")).click()
             expect(dialog.get_by_role("heading", name=tr("Create an account"))).to_be_visible()
             expect(dialog.get_by_label(tr("Account type")).locator("option[value=seeker]")).to_have_text(tr("Job seeker"))
@@ -676,6 +680,33 @@ def exercise_localized_forms(browser, origin):
             expect(dialog.get_by_label(tr("New password"))).to_be_visible()
             dialog.get_by_role("button", name=tr("Close"), exact=True).click()
         print("Passed login, registration, reset and API error feedback in all ten reading languages", flush=True)
+    finally:
+        context.close()
+
+
+def exercise_localized_country_in_workplace(browser, origin):
+    context = browser.new_context(locale="en-US")
+    try:
+        page = context.new_page()
+        page.goto(origin + "/?country=CA")
+        picker = page.locator("select.language-choice")
+        languages = json.loads((ROOT / "jobboard-frontend" / "src" / "i18n" / "languages.json").read_text(encoding="utf-8"))
+        for language in languages:
+            catalog = {} if language == "en" else json.loads(
+                (ROOT / "jobboard-frontend" / "src" / "i18n" / "messages" / (language + ".json")).read_text(encoding="utf-8"))
+            tr = lambda message: catalog.get(message, message)
+            picker.select_option(language)
+            for code, city in (("CA", "Toronto"), ("AU", "Sydney")):
+                page.goto(origin + "/?country=" + code)
+                card = page.locator("article.job-card").first
+                expected_country = page.evaluate("([lang, code]) => new Intl.DisplayNames(lang, {type:'region'}).of(code)", [language, code])
+                expected = city + ", " + expected_country
+                expect(card.locator(".location")).to_have_text(expected)
+                card.get_by_role("button", name=tr("View details")).click()
+                dialog = page.get_by_role("dialog")
+                expect(dialog.get_by_text(expected, exact=True)).to_be_visible()
+                dialog.get_by_role("button", name=tr("Close"), exact=True).click()
+        print("Passed two comma-delimited publisher workplace names on card and detail in all ten languages", flush=True)
     finally:
         context.close()
 
@@ -730,6 +761,8 @@ def run():
                 Job(id=21, title="Maintenance technician", country="Switzerland", region="Geneva",
                     description="Nous ne proposons pas de parrainage de visa."),
                 Job(id=22, title="Driver", country="Norway", region="Oslo", description="Training is available."),
+                Job(id=23, title="Driver", country="Canada", region="Toronto, Canada", description="Contract type: fixed term"),
+                Job(id=24, title="Driver", country="Australia", region="Sydney, Australia", description="Contract type: fixed term"),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -745,6 +778,7 @@ def run():
                         print(f"Passed reading-language journey at {width}px", flush=True)
                     exercise_all_reading_languages(browser, origin)
                     exercise_localized_forms(browser, origin)
+                    exercise_localized_country_in_workplace(browser, origin)
                     exercise_detail_carry(browser, origin)
                     exercise_vietnamese(browser, origin)
                     exercise_location_language(browser, origin)

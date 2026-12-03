@@ -490,5 +490,17 @@
   "Schedule with {shifts} shifts": "Régimen de {shifts} turnos",
   "Varying schedule": "Horario variable",
   "Temporary cover": "Sustitución temporal",
-  "Work schedule: {value}": "Horario de trabajo: {value}"
+  "Work schedule: {value}": "Horario de trabajo: {value}",
+  "Billing history is awaiting merchant setup.": "El historial de pagos está pendiente de la configuración por parte del comercio.",
+  "New purchases appear in billing history. Open the payment document on an earlier placement.": "Las compras nuevas aparecen en el historial de pagos. Para una publicación anterior, abra su comprobante de pago.",
+  "Stripe billing history is temporarily unavailable.": "El historial de pagos de Stripe no está disponible temporalmente.",
+  "A verified Stripe billing page is unavailable.": "No hay una página de facturación de Stripe verificada disponible.",
+  "This placement has no completed payment.": "Esta publicación no tiene ningún pago completado.",
+  "Billing is awaiting merchant setup.": "La facturación está pendiente de la configuración por parte del comercio.",
+  "This payment belongs to a different Stripe environment.": "Este pago pertenece a un entorno de Stripe diferente.",
+  "The payment document could not be retrieved from Stripe.": "No se pudo recuperar el comprobante de pago de Stripe.",
+  "Payment document unavailable.": "Comprobante de pago no disponible.",
+  "Account features are closed during the public preview.": "Las funciones de cuenta no están disponibles durante la vista previa pública.",
+  "Storage is temporarily busy or unavailable. Please retry.": "El almacenamiento está ocupado o no disponible temporalmente. Inténtelo de nuevo.",
+  "The service could not complete this request.": "El servicio no pudo completar esta solicitud."
 }

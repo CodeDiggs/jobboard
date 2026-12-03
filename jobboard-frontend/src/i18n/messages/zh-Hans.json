@@ -490,5 +490,17 @@
   "Schedule with {shifts} shifts": "{shifts}班制",
   "Varying schedule": "工作时间不固定",
   "Temporary cover": "临时替岗",
-  "Work schedule: {value}": "工作时间安排：{value}"
+  "Work schedule: {value}": "工作时间安排：{value}",
+  "Billing history is awaiting merchant setup.": "账单历史记录尚待商家完成配置。",
+  "New purchases appear in billing history. Open the payment document on an earlier placement.": "新购买记录会显示在账单历史中。对于较早的发布记录，请打开其付款凭证。",
+  "Stripe billing history is temporarily unavailable.": "Stripe 账单历史暂时不可用。",
+  "A verified Stripe billing page is unavailable.": "无法使用已验证的 Stripe 账单页面。",
+  "This placement has no completed payment.": "此发布记录没有已完成的付款。",
+  "Billing is awaiting merchant setup.": "账单功能尚待商家完成配置。",
+  "This payment belongs to a different Stripe environment.": "此付款属于另一个 Stripe 环境。",
+  "The payment document could not be retrieved from Stripe.": "无法从 Stripe 获取付款凭证。",
+  "Payment document unavailable.": "付款凭证不可用。",
+  "Account features are closed during the public preview.": "公开预览期间暂不开放账户功能。",
+  "Storage is temporarily busy or unavailable. Please retry.": "存储系统暂时繁忙或不可用，请重试。",
+  "The service could not complete this request.": "服务未能完成此请求。"
 }

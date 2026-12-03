@@ -490,5 +490,17 @@
   "Schedule with {shifts} shifts": "{shifts}交替制",
   "Varying schedule": "変動する勤務時間",
   "Temporary cover": "一時的な代替勤務",
-  "Work schedule: {value}": "勤務時間・シフト：{value}"
+  "Work schedule: {value}": "勤務時間・シフト：{value}",
+  "Billing history is awaiting merchant setup.": "加盟店の設定が完了すると、請求履歴を利用できます。",
+  "New purchases appear in billing history. Open the payment document on an earlier placement.": "新しい購入は請求履歴に表示されます。過去の掲載分は、その掲載の支払い書類を開いてください。",
+  "Stripe billing history is temporarily unavailable.": "Stripeの請求履歴は一時的に利用できません。",
+  "A verified Stripe billing page is unavailable.": "確認済みのStripe請求ページを利用できません。",
+  "This placement has no completed payment.": "この掲載に関して完了した支払いはありません。",
+  "Billing is awaiting merchant setup.": "請求機能は加盟店による設定を待っています。",
+  "This payment belongs to a different Stripe environment.": "この支払いは別のStripe環境に属しています。",
+  "The payment document could not be retrieved from Stripe.": "Stripeから支払い書類を取得できませんでした。",
+  "Payment document unavailable.": "支払い書類を利用できません。",
+  "Account features are closed during the public preview.": "一般公開プレビュー中はアカウント機能を利用できません。",
+  "Storage is temporarily busy or unavailable. Please retry.": "ストレージは一時的に混み合っているか、利用できません。もう一度お試しください。",
+  "The service could not complete this request.": "サービスはこのリクエストを完了できませんでした。"
 }
