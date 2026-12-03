@@ -295,6 +295,40 @@ class OfflineListingTests(unittest.TestCase):
         self.assertFalse(row['translation']['reviewed'])
         self.assertEqual(row['translation']['fields']['description'], '岗位介绍。 很遗憾，我们无法提供搬迁协助或签证担保。\n\n其他条件。')
 
+    def test_local_budget_rotates_unresolved_fields_without_losing_completed_work(self):
+        fields = [ListingField('description', 'Untranslated passage ' + chr(65 + i // 26) + chr(65 + i % 26), 'en')
+                  for i in range(listing_translation.LOCAL_BATCH_FIELDS + 3)]
+        # The mock child returns only one completed field, like a native
+        # translation child cut off by its CPU or wall-time budget.
+        def run(pending, target):
+            self.assertEqual(target, 'vi')
+            return {pending[0]: 'Đã dịch đoạn văn'}
+        with patch.object(listing_translation, 'run_local_fields', side_effect=run) as native, \
+                patch.object(listing_translation, 'memory_available', return_value=True):
+            first = listing_translation.local_translations(fields, 'vi')
+            self.assertEqual(len(first), 1)
+            self.assertEqual(native.call_args.args[0], fields[:listing_translation.LOCAL_BATCH_FIELDS])
+            second = listing_translation.local_translations(fields, 'vi')
+            self.assertEqual(native.call_args.args[0][0], fields[listing_translation.LOCAL_BATCH_FIELDS])
+            self.assertEqual(len(second), 2)
+            self.assertEqual(second[fields[0]], first[fields[0]])
+            self.assertNotIn(fields[1], second)
+            # Language and source context remain part of the identity.
+            self.assertEqual(listing_translation.local_translations([fields[0]], 'vi'), first)
+            self.assertEqual(native.call_count, 2)
+            listing_translation.local_translations([fields[0]._replace(context='new context')], 'vi')
+            self.assertEqual(native.call_count, 3)
+
+    def test_local_retry_history_remains_bounded_and_is_cleared_for_successes(self):
+        cache = listing_translation.TranslationCache()
+        keys = [i.to_bytes(4, 'big') for i in range(listing_translation.LOCAL_ATTEMPT_HISTORY + 5)]
+        cache.record_local_attempt(keys)
+        self.assertEqual(len(cache.attempts), listing_translation.LOCAL_ATTEMPT_HISTORY)
+        self.assertNotIn(keys[0], cache.attempts)
+        cache.remember(keys[-1], 'accepted')
+        self.assertNotIn(keys[-1], cache.attempts)
+        self.assertEqual(cache.lookup({'field': keys[-1]}), {'field': 'accepted'})
+
     def test_native_batch_uses_publisher_language_per_field_and_caches_by_text(self):
         def run(fields, target):
             self.assertEqual(target, 'zh-Hans')

@@ -958,5 +958,87 @@
         "Sicherheitsmitarbeiterin"
       ]
     }
+  },
+  "HR Business Partner": {
+    "cs": "Personální partner (HRBP)",
+    "de": "HR-Business-Partner",
+    "es": "Socio estratégico de recursos humanos (HRBP)",
+    "fr": "Partenaire RH (HRBP)",
+    "ms": "Rakan strategik sumber manusia (HRBP)",
+    "vi": "Chuyên viên đối tác nhân sự (HRBP)",
+    "ja": "HRビジネスパートナー",
+    "zh-Hans": "人力资源业务伙伴",
+    "zh-Hant": "人力資源事業夥伴",
+    "aliases": {
+      "en": [
+        "Human Resources Business Partner",
+        "HR business partner (HRBP)"
+      ],
+      "sv": [
+        "HR-businesspartner"
+      ],
+      "de": [
+        "HR-Business-Partnerin"
+      ],
+      "fr": [
+        "HR Business Partner"
+      ],
+      "zh-Hans": [
+        "人力资源业务合作伙伴"
+      ],
+      "zh-Hant": [
+        "人力資源業務夥伴"
+      ]
+    }
+  },
+  "Senior HR Business Partner": {
+    "cs": "Seniorní personální partner (HRBP)",
+    "de": "Senior-HR-Business-Partner",
+    "es": "Socio estratégico sénior de recursos humanos (HRBP)",
+    "fr": "Partenaire RH senior (HRBP)",
+    "ms": "Rakan strategik kanan sumber manusia (HRBP)",
+    "vi": "Chuyên viên đối tác nhân sự cấp cao (HRBP)",
+    "ja": "上級HRビジネスパートナー",
+    "zh-Hans": "高级人力资源业务伙伴",
+    "zh-Hant": "資深人力資源事業夥伴",
+    "aliases": {
+      "en": [
+        "Senior Human Resources Business Partner",
+        "Senior HRBP"
+      ],
+      "sv": [
+        "Senior HR-businesspartner"
+      ],
+      "de": [
+        "Senior-HR-Business-Partnerin"
+      ]
+    }
+  },
+  "Human resources specialist": {
+    "cs": "Specialista v oblasti lidských zdrojů",
+    "de": "Personalfachkraft",
+    "es": "Especialista en recursos humanos",
+    "fr": "Spécialiste des ressources humaines",
+    "ms": "Pakar sumber manusia",
+    "vi": "Chuyên viên nhân sự",
+    "ja": "人事専門職",
+    "zh-Hans": "人力资源专员",
+    "zh-Hant": "人力資源專員",
+    "aliases": {
+      "en": [
+        "HR specialist"
+      ],
+      "sv": [
+        "HR-specialist",
+        "Personalspecialist"
+      ],
+      "de": [
+        "HR-Spezialist",
+        "HR-Spezialistin"
+      ],
+      "fr": [
+        "Spécialiste RH"
+      ]
+    }
   }
 }

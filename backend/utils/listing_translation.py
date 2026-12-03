@@ -31,6 +31,9 @@ TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
 FIELDS = ("title", "description", "salary_text", "visa_type")
 MAX_CHARS = 45000  # Includes the markup, below the 50,000-character provider limit.
 CACHE_TTL = 3600
+LOCAL_BATCH_FIELDS = 32
+LOCAL_BATCH_CHARS = 24000
+LOCAL_ATTEMPT_HISTORY = 4096
 # Split long paragraphs at complete sentences. Leave punctuation, paragraph breaks,
 # qualifications and untranslatable sentences in the original text.
 SENTENCE_END = re.compile(r"(?:[.!?](?=\s|$)|[。！？])")
@@ -231,6 +234,10 @@ class TranslationCache:
     # Per-language locks keep requests for unrelated languages independent.
     entries: OrderedDict = field(default_factory=OrderedDict)
     lock: Lock = field(default_factory=Lock)
+    # Keep network work separate from the short cache lock. A busy provider
+    # must not hide already accepted translations from concurrent requests.
+    fetch_lock: Lock = field(default_factory=Lock)
+    attempts: OrderedDict = field(default_factory=OrderedDict)
     size: int = 0
     retry_at: float = 0
 
@@ -245,6 +252,7 @@ class TranslationCache:
         return result
 
     def remember(self, key, value):
+        self.attempts.pop(key, None)
         weight = len(value.encode("utf-8"))
         if key in self.entries:
             self.size -= self.entries.pop(key)[2]
@@ -253,38 +261,77 @@ class TranslationCache:
         while self.size > 1_000_000 or len(self.entries) > 2048:
             self.size -= self.entries.popitem(last=False)[1][2]
 
+    def choose_local_batch(self, keys, resolved):
+        # First give never-attempted fields a chance, then rotate older
+        # unresolved work. A rejected result or timed-out child is not a
+        # translation and must never be inserted in the result cache.
+        order = {key: index for index, key in enumerate(self.attempts)}
+        pending = sorted((field for field in keys if field not in resolved),
+                         key=lambda field: (keys[field] in order, order.get(keys[field], -1)))
+        budget, batch = LOCAL_BATCH_CHARS, []
+        for field in pending:
+            if len(batch) >= LOCAL_BATCH_FIELDS:
+                break
+            if len(field.text) <= min(budget, 12000):
+                batch.append(field)
+                budget -= len(field.text)
+        return batch
+
+    def record_local_attempt(self, keys):
+        for key in keys:
+            self.attempts[key] = None
+            self.attempts.move_to_end(key)
+        while len(self.attempts) > LOCAL_ATTEMPT_HISTORY:
+            self.attempts.popitem(last=False)
+
 
 def translations_for(texts, target):
     if not current_app.config.get("TRANSLATOR_KEY") or not texts:
         return {}
     caches = current_app.extensions.setdefault("listing_translations", {})
     cache = caches.setdefault(target, TranslationCache())
-    result = {}
-    # Concurrent requests for the same fields share the completed result.
-    if not cache.lock.acquire(timeout=7):
-        return result
-    try:
-        keys = {text: sha256(text.encode()).digest() for text in texts}
+    keys = {text: sha256(text.encode()).digest() for text in texts}
+    with cache.lock:
         result = cache.lookup(keys, CACHE_TTL)
-        if monotonic() < cache.retry_at:
+        retry_at = cache.retry_at
+    if len(result) == len(keys) or monotonic() < retry_at:
+        return result
+    # Concurrent requests for the same language share completed work, while
+    # a timed-out waiter can still return its cached fields.
+    if not cache.fetch_lock.acquire(timeout=7):
+        with cache.lock:
+            return cache.lookup(keys, CACHE_TTL)
+    try:
+        with cache.lock:
+            result = cache.lookup(keys, CACHE_TTL)
+            retry_at = cache.retry_at
+        if len(result) == len(keys) or monotonic() < retry_at:
             return result
         split = {text: list(fragments(text)) for text in texts if text not in result}
         pieces = {}
+        remaining = dict(split)
         for batch in batches(part.strip() for parts in split.values() for part in parts if part.strip()):
             try:
                 pieces.update(fetch_batch(batch, target))
             except (requests.RequestException, ValueError):
-                cache.retry_at = monotonic() + 30
+                with cache.lock:
+                    cache.retry_at = monotonic() + 30
                 break
-        for text, parts in split.items():
-            if all(not part.strip() or part.strip() in pieces for part in parts):
-                value = "".join(part.replace(part.strip(), pieces[part.strip()], 1) if part.strip() else part
-                                for part in parts)
-                result[text] = value
-                cache.remember(keys[text], value)
+            # Publish completed translations after each successful batch,
+            # not only after all the remote work has finished.
+            complete = {}
+            for text, parts in remaining.items():
+                if all(not part.strip() or part.strip() in pieces for part in parts):
+                    complete[text] = "".join(part.replace(part.strip(), pieces[part.strip()], 1) if part.strip() else part
+                                             for part in parts)
+            with cache.lock:
+                for text, value in complete.items():
+                    result[text] = value
+                    cache.remember(keys[text], value)
+                    del remaining[text]
         return result
     finally:
-        cache.lock.release()
+        cache.fetch_lock.release()
 
 
 BACKEND = Path(__file__).resolve().parents[1]
@@ -352,13 +399,10 @@ def local_translations(fields, target):
     try:
         with cache.lock:
             result = cache.lookup(keys)
-        budget = 24000
-        pending = []
-        for field in keys:
-            if field not in result and len(field.text) <= min(budget, 12000):
-                pending.append(field)
-                budget -= len(field.text)
+            pending = cache.choose_local_batch(keys, result)
         if pending and memory_available():
+            with cache.lock:
+                cache.record_local_attempt(keys[field] for field in pending)
             fresh = {field: value for field, value in run_local_fields(pending, target).items()
                      if safe_fragment_output(field, value, target)}
             with cache.lock:
