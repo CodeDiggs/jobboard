@@ -344,12 +344,31 @@ def sponsorship_patterns():
     return {language: re.compile(pattern, re.I) for language, pattern in expressions.items()}
 
 
+@lru_cache(maxsize=1)
+def sponsorship_offer_patterns():
+    expressions = json.loads((CATALOGS / "visaSponsorshipOffers.json").read_text(encoding="utf-8"))
+    return {language: re.compile(pattern, re.I) for language, pattern in expressions.items()}
+
+
+def offers_sponsorship(text, language=None):
+    patterns = sponsorship_offer_patterns()
+    candidates = (patterns[language],) if language else patterns.values()
+    # Only explicit standalone affirmative clauses count. Questions and
+    # conditional offers must not be treated as unconditional sponsorship.
+    return any(pattern.fullmatch(clause.strip()) for clause in re.split(r"[\n.!。！;；]+", text)
+               for pattern in candidates)
+
+
 def plausible_output(source, value, target):
     if not facts_preserved(source, value) or not specialist_meaning_preserved(source, value, target):
         return False
     # An explicit refusal of visa sponsorship must survive both legs of a pivot.
     patterns = sponsorship_patterns()
-    if any(p.search(source) for p in patterns.values()) and not patterns[target].search(value):
+    source_denial = any(p.search(source) for p in patterns.values())
+    target_denial = patterns[target].search(value)
+    if source_denial and not target_denial:
+        return False
+    if not source_denial and offers_sponsorship(source) and (target_denial or not offers_sponsorship(value, target)):
         return False
     return all(
         match[0].casefold() in source.casefold() for match in REPETITION.finditer(value))
