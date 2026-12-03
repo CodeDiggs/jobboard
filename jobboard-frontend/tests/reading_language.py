@@ -597,6 +597,48 @@ def exercise_device_pay_periods(browser, origin):
     print("Passed rejected and faithful browser pay periods on two cards and their details", flush=True)
 
 
+def exercise_device_sponsorship_polarity(browser, origin):
+    examples = (
+        ("AT", "Tài xế", "We offer visa sponsorship.",
+         "Nhà tuyển dụng có bảo lãnh thị thực.", "Nhà tuyển dụng không bảo lãnh thị thực."),
+        ("CH", "Kỹ thuật viên bảo trì", "Nous ne proposons pas de parrainage de visa.",
+         "Nhà tuyển dụng không bảo lãnh thị thực.", "Nhà tuyển dụng có bảo lãnh thị thực."),
+    )
+    for faithful in (False, True):
+        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        try:
+            page = context.new_page()
+            terms = {original: good if faithful else bad for _, _, original, good, bad in examples}
+            page.add_init_script("(() => { const terms = " + json.dumps(terms) + """
+                ; Object.defineProperty(window, 'LanguageDetector', {value: {
+                    availability: async () => 'available', create: async () => ({
+                        detect: async text => [{detectedLanguage: text.startsWith('Nous') ? 'fr' : 'en', confidence: 0.99}]
+                    })
+                }});
+                Object.defineProperty(window, 'Translator', {value: {
+                    availability: async () => 'available', create: async () => ({
+                        translate: async text => terms[text] ?? text, destroy() {}
+                    })
+                }});
+            })();""")
+            for country, title, original, good, _ in examples:
+                page.goto(origin + "/?country=" + country)
+                card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
+                card.get_by_role("button", name="Xem chi tiết").click()
+                dialog = page.get_by_role("dialog")
+                expect(dialog.locator(".description")).to_have_text(good if faithful else original)
+                if faithful:
+                    expect(dialog.locator(".listing-language small")).to_have_text("Bản dịch máy")
+                else:
+                    expect(dialog.locator(".listing-language small")).to_contain_text("Còn nguyên văn")
+                dialog.get_by_role("button", name="Xem bản gốc").click()
+                expect(dialog.locator(".description")).to_have_text(original)
+                dialog.get_by_role("button", name="Đóng", exact=True).click()
+        finally:
+            context.close()
+    print("Passed affirmative and negative visa sponsorship across two browser-model fixtures", flush=True)
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -643,6 +685,9 @@ def run():
                     origin=JobOrigin(source="usajobs", external_id="18", salary_text="30 USD per hour plus bonus", active=True)),
                 Job(id=19, title="Technicien de maintenance", country="France", region="Paris", description="Type de contrat: CDD",
                     origin=JobOrigin(source="choisirpublic", external_id="19", salary_text="40 EUR par mois avec prime", active=True)),
+                Job(id=20, title="Driver", country="Austria", region="Vienna", description="We offer visa sponsorship."),
+                Job(id=21, title="Maintenance technician", country="Switzerland", region="Geneva",
+                    description="Nous ne proposons pas de parrainage de visa."),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -663,6 +708,7 @@ def run():
                     app.config["TRANSLATOR_KEY"] = ""
                     exercise_device_fallback(browser, origin)
                     exercise_device_pay_periods(browser, origin)
+                    exercise_device_sponsorship_polarity(browser, origin)
                     exercise_qualifications(browser, origin)
                     exercise_occupation_qualifier(browser, origin)
                     exercise_seasonal_staffing(browser, origin)

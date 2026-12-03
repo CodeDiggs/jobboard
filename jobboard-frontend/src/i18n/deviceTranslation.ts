@@ -16,24 +16,7 @@ type Device = {
 
 const sponsorshipPatterns = new Map(Object.entries(visaSponsorship).map(([language, pattern]) => [language, new RegExp(pattern, "iu")]));
 const sponsorshipOffers = new Map(Object.entries(visaSponsorshipOffers).map(([language, pattern]) =>
-  [language, new RegExp(`^(?:${pattern})import listingCodes from "./listingCodes.json";
-import visaSponsorship from "./visaSponsorship.json";
-import visaSponsorshipOffers from "./visaSponsorshipOffers.json";
-import specialistTerms from "./specialistTerms.json";
-import qualificationStrength from "./qualificationStrength.json";
-import payPeriods from "./payPeriods.json";
-
-/* Use installed browser models only. Downloadable packs require a separate user gesture. */
-type Pair = { sourceLanguage: string; targetLanguage: string };
-type Detector = { detect: (text: string) => Promise<{ detectedLanguage: string; confidence: number }[]> };
-type Translator = { translate: (text: string) => Promise<string>; destroy: () => void };
-type Device = {
-  LanguageDetector?: { availability: () => Promise<string>; create: () => Promise<Detector> };
-  Translator?: { availability: (pair: Pair) => Promise<string>; create: (pair: Pair) => Promise<Translator> };
-};
-
-const sponsorshipPatterns = new Map(Object.entries(visaSponsorship).map(([language, pattern]) => [language, new RegExp(pattern, "iu")]));
-, "iu")]));
+  [language, new RegExp("^(?:" + pattern + ")$", "iu")]));
 function offersSponsorship(text: string, language?: string) {
   const patterns = language ? [sponsorshipOffers.get(language)] : [...sponsorshipOffers.values()];
   return text.split(/[\n.!。！;；]+/u).some(clause => patterns.some(pattern => pattern?.test(clause.trim())));
