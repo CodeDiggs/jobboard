@@ -39,6 +39,10 @@ The other sampled details were expired, unreadable or lacked a verifiable curren
 
 [Vanuatu's Wok i Kik](https://www.wokikik.com/) showed multiple local vacancies with future deadlines. The operator received a permission inquiry for a widget or feed on December 3. The Vanuatu page remains a referral page while authorization is pending.
 
+### Belize website permission
+
+Work in Belize granted iJobBoard website reposting permission on December 3. Display requires source credit and a link to the Work in Belize notice on each listing, the original application instructions, and removal when a job closes or expires. The publisher provides no feed or API. Public API redistribution and translation remain unconfirmed. The [public vacancy directory](https://www.workinbelize.com/jobs) includes domestic roles with dated closes, such as the [Copalli Rum opening in San Pedro](https://www.workinbelize.com/jobs/account-developer-cayes-5c7fa1fb-0b4). Before enabling automated display, verify how the public detail page reports an early withdrawal and whether a missing detail or missing application instructions can reliably suppress a listing.
+
 ## Country pages awaiting listings
 
 At the December 2, 2026 production check, 92 country or territory pages had indexed vacancies and 84 additional pages had verified publisher collections. Of the remaining 74 pages, 72 offered a verified link to a local job board or recruitment page. The table groups these 72 by their first directory continent. Openings can expire or appear between checks. The [publisher list](../backend/data/publisher-markets.csv) identifies candidate sources for each country. The [outreach register](publisher-outreach.csv) records the owner, replies and use permissions.
