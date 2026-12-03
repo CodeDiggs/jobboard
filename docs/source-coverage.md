@@ -18,6 +18,27 @@ The live [country directory](https://ijoboard.com/api/countries?view=directory) 
 
 Palau has a live government job-board referral and zero counted iJobBoard vacancies. The board’s [General Manager notice](https://jobs.ministryofhrctd.pw/job/detail/7801) opened on December 3 and showed distinct resident and nonresident application paths. The Ministry’s board includes employer notices. Reuse scope and a reliable expiry or withdrawal signal remain pending with the Bureau of Human Resources. The Isle of Man page also had zero counted jobs and a government JobCentre referral. Zoho confirms delivery of the December 1 feed enquiry.
 
+### Publisher-widget follow-up
+
+December 3 review of the 25 previously unresolved country filters found ten with an open-dated vacancy detail on the publisher site and an application destination. This verifies publisher-side inventory only. The embedded views and employer application state still need confirmation before these markets enter the live coverage total.
+
+| Market | Example | Published close |
+| --- | --- | --- |
+| AF | [Vacancy detail](https://unvacancies.org/jobs/national-budget-and-financial-planning-officer-OM-24196) | December 7 |
+| TD | [Vacancy detail](https://unvacancies.org/jobs/management-services-assistant-ssa4-fuel-n-djamena-67447575) | December 7 |
+| CG | [Vacancy detail](https://unvacancies.org/jobs/technical-officer-chemicals-safety-and-management--2604688) | December 9 |
+| CD | [Vacancy detail](https://unvacancies.org/jobs/monitoring-assistant-sc4-nyunzu-70279284) | December 15 |
+| HT | [Vacancy detail](https://unvacancies.org/jobs/contracts-management-officer-N-289055) | December 10 |
+| MG | [Vacancy detail](https://humanitairejobs.org/en/job/ngojobsafrica-337882-mg-129-consultant-international-formation-de-l-anfa-a-la-modelisation/) | December 8 |
+| MW | [Vacancy detail](https://unvacancies.org/jobs/social-and-behaviour-change-specialist-harmful-norms-and-practices-OPS-5295) | December 13 |
+| PG | [Vacancy detail](https://unvacancies.org/jobs/monitoring-evaluation-reporting-learning-and-accountability-merla-assistant-OM-24247) | December 7 |
+| SS | [Vacancy detail](https://unvacancies.org/jobs/logistics-officer-cst-i-malakal-south-sudan-72449075) | December 14 |
+| YE | [Vacancy detail](https://unvacancies.org/jobs/logistics-officer--2602360) | December 11 |
+
+The other sampled details were expired, unreadable or lacked a verifiable current deadline: AO, BI, DJ, IR, LS, LY, ML, MR, MZ, MM, WS, SB, SD, TL and TM. Sudan showed a rolling notice whose employer page did not expose the specific vacancy. These filters may have refreshed since the available publisher snapshots.
+
+[Vanuatu's Wok i Kik](https://www.wokikik.com/) showed multiple local vacancies with future deadlines. The operator received a permission inquiry for a widget or feed on December 3. The Vanuatu page remains a referral page while authorization is pending.
+
 ## Country pages awaiting listings
 
 At the December 2, 2026 production check, 92 country or territory pages had indexed vacancies and 84 additional pages had verified publisher collections. Of the remaining 74 pages, 72 offered a verified link to a local job board or recruitment page. The table groups these 72 by their first directory continent. Openings can expire or appear between checks. The [publisher list](../backend/data/publisher-markets.csv) identifies candidate sources for each country. The [outreach register](publisher-outreach.csv) records the owner, replies and use permissions.
