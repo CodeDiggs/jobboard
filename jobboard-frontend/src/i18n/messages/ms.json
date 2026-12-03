@@ -502,5 +502,15 @@
   "Payment document unavailable.": "Dokumen pembayaran tidak tersedia.",
   "Account features are closed during the public preview.": "Ciri akaun tidak tersedia semasa pratonton awam.",
   "Storage is temporarily busy or unavailable. Please retry.": "Storan sibuk atau tidak tersedia buat sementara waktu. Sila cuba lagi.",
-  "The service could not complete this request.": "Perkhidmatan tidak dapat menyelesaikan permintaan ini."
+  "The service could not complete this request.": "Perkhidmatan tidak dapat menyelesaikan permintaan ini.",
+  "Assignment in {place}": "Tugasan di {place}",
+  "Assignment in {place} County": "Tugasan di daerah {place}",
+  "Day/night shifts": "Syif siang/malam",
+  "Day shift": "Syif siang",
+  "Night shift": "Syif malam",
+  "Department store": "Gedung serbaneka",
+  "Office building": "Bangunan pejabat",
+  "Luxury residential building": "Bangunan kediaman mewah",
+  "Taipei Dome": "Taipei Dome",
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Acara pengambilan pekerja {date} (bulan/hari) di Stesen Perkhidmatan Pekerjaan {station}"
 }

@@ -13,7 +13,7 @@ from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
-from utils.swedish_assignments import assignment_heading, location_label, seasonal_assignment, swedish_countries, workplace_name
+from utils.swedish_assignments import assignment_heading, location_label, regional_assignment, seasonal_assignment, swedish_countries, workplace_name
 
 # Latin letters and their combining marks stay within a word. Codes may touch
 # Chinese or Japanese text, but PLN at the start of Czech PLNĚNÍ is not a currency.
@@ -41,7 +41,17 @@ INTERESTS = {'med mekaniskt intresse': 'Interest in mechanics', 'med intresse f�
 DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
 # Used only to disambiguate exact glossary entries. Employers can write the rest of a
 # listing in any language, including within the same publisher's feed.
-TITLE_VOCABULARIES = {"leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "fr", "platsbanken": "sv", "werkennl": "nl"}
+TITLE_VOCABULARIES = {"leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "fr", "platsbanken": "sv", "werkennl": "nl", "taiwanjobs": "zh-Hant"}
+
+SWEDISH_ASSIGNMENT_TITLE = re.compile(r'(?P<role>[^.!?\n]{1,100}?)\s+[-–—]\s+(?P<assignment>uppdrag i .{1,120})')
+TAIWAN_EVENT = re.compile(r'《(?P<date>[0-9]{1,2}/[0-9]{1,2})(?P<station>艋舺|信義|北投|西門|景美|南港|內湖)站小徵》\s*')
+TAIWAN_STATIONS = {'艋舺': 'Bangka', '信義': 'Xinyi', '北投': 'Beitou', '西門': 'Ximen',
+                   '景美': 'Jingmei', '南港': 'Nangang', '內湖': 'Neihu'}
+TAIWAN_SIMPLIFIED_STATIONS = {'艋舺': '艋舺', '信義': '信义', '北投': '北投', '西門': '西门',
+                              '景美': '景美', '南港': '南港', '內湖': '内湖'}
+TAIWAN_SECURITY = re.compile(r'(?P<shift>日班\s*/\s*夜班|日班|夜班)\s*(?P<role>保全員|保全人員)\s*\((?P<place>百貨|大巨蛋|商辦|豪宅)\)')
+TAIWAN_PLACES = {'百貨': 'Department store', '大巨蛋': 'Taipei Dome',
+                 '商辦': 'Office building', '豪宅': 'Luxury residential building'}
 
 
 PUBLISHER_TITLE_LANGUAGES = {'uradprace': 'cs', 'werkencw': 'nl', 'frdiplomatie': 'fr'}
@@ -281,8 +291,55 @@ def qualifier_name_preserved(detail, value):
     return not name or re.search(rf'(?<![{LATIN_WORD}]){re.escape(name[1])}(?![{LATIN_WORD}])', value) is not None
 
 
+def structured_assignment_title(field, target):
+    if field.source != 'platsbanken':
+        return None
+    body, suffix = title_parts(field, target)
+    if not (match := SWEDISH_ASSIGNMENT_TITLE.fullmatch(body)):
+        return None
+    role = occupation_title(field._replace(kind='title', text=match['role'], language='sv'), target)
+    assignment = regional_assignment(match['assignment'], target)
+    if role and assignment:
+        return role + ' · ' + assignment + suffix
+    return None
+
+
+def taiwan_security_title(field, target):
+    if field.source != 'taiwanjobs':
+        return None
+    text = normalize('NFKC', field.text)
+    event = TAIWAN_EVENT.match(text)
+    if event:
+        from datetime import date
+        try:
+            month, day = map(int, event['date'].split('/'))
+            date(2000, month, day)  # Validate the stated month/day without inventing a year.
+        except ValueError:
+            return None
+        text = text[event.end():]
+    match = TAIWAN_SECURITY.fullmatch(text)
+    if not match:
+        return None
+    if target == 'zh-Hant':
+        return field.text
+    role = occupation_title(field._replace(text=match['role'], language='zh-Hant'), target)
+    if not role:
+        return None
+    shift = {'日班/夜班': 'Day/night shifts', '日班': 'Day shift', '夜班': 'Night shift'}[''.join(match['shift'].split())]
+    parts = [role, ui_text(target, shift), ui_text(target, TAIWAN_PLACES[match['place']])]
+    if event:
+        station = (TAIWAN_SIMPLIFIED_STATIONS[event['station']] if target == 'zh-Hans'
+                   else event['station'] if target == 'ja' else TAIWAN_STATIONS[event['station']])
+        parts.append(ui_text(target, 'Recruitment event {date} (MM/DD) at {station} Employment Service Station',
+                             date=event['date'], station=station))
+    value = ' · '.join(parts)
+    return value if facts_preserved(field.text, value) else None
+
+
 def reviewed_occupation(field, target):
-    value = occupation_title(field, target) or hiring_title(field, target) or assignment_heading(field.text, target)
+    value = (occupation_title(field, target) or hiring_title(field, target)
+             or structured_assignment_title(field, target) or taiwan_security_title(field, target)
+             or assignment_heading(field.text, target))
     if value is None and (qualified := swedish_title_qualifier(field, target)):
         value = qualified.reviewed(target)
     return value
@@ -304,7 +361,7 @@ def fixed_translation(field, target):
         # Employers often repeat the vacancy headline on its own line in the description.
         if value is None and 'uppdrag' in field.text.casefold():
             heading = swedish_title_qualifier(field, target)
-            return heading.reviewed(target) if heading else assignment_heading(field.text, target)
+            return heading.reviewed(target) if heading else (structured_assignment_title(field, target) or assignment_heading(field.text, target))
         return value
     return None
 

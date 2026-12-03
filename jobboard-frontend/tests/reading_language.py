@@ -711,6 +711,31 @@ def exercise_localized_country_in_workplace(browser, origin):
         context.close()
 
 
+def exercise_structured_publisher_titles(browser, origin):
+    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        examples = (
+            ("SE", "Kỹ thuật viên chẩn đoán hình ảnh · Đợt công tác tại tỉnh Halland", "Röntgensjuksköterska – uppdrag i Hallands län"),
+            ("SE", "Điều dưỡng phòng mổ · Đợt công tác tại tỉnh Stockholm", "Operationssjuksköterska – uppdrag i Stockholms län"),
+            ("TW", "Nhân viên bảo vệ · Ca ngày/ca đêm · Cửa hàng bách hóa · Buổi tuyển dụng ngày 12/10 (tháng/ngày) tại Trạm dịch vụ việc làm Bangka", "《12/10艋舺站小徵》日班／夜班 保全員 (百貨)"),
+            ("TW", "Nhân viên bảo vệ · Ca ngày/ca đêm · Taipei Dome (Đài Bắc) · Buổi tuyển dụng ngày 12/10 (tháng/ngày) tại Trạm dịch vụ việc làm Bangka", "《12/10艋舺站小徵》日班／夜班 保全員 (大巨蛋)"),
+        )
+        for country, title, original in examples:
+            page.goto(origin + "/?country=" + country)
+            card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
+            expect(card).to_be_visible()
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading", name=title, exact=True)).to_be_visible()
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(dialog.get_by_role("heading", name=original, exact=True)).to_be_visible()
+            dialog.get_by_role("button", name="Đóng", exact=True).click()
+        print("Passed real-title Swedish and Taiwanese structures on four Vietnamese cards and details", flush=True)
+    finally:
+        context.close()
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -777,7 +802,8 @@ def run():
                         exercise(browser, origin, width)
                         print(f"Passed reading-language journey at {width}px", flush=True)
                     exercise_all_reading_languages(browser, origin)
-                    exercise_localized_forms(browser, origin)
+                    with patch.dict(app.config, {"PUBLIC_PREVIEW": False}):
+                        exercise_localized_forms(browser, origin)
                     exercise_localized_country_in_workplace(browser, origin)
                     exercise_detail_carry(browser, origin)
                     exercise_vietnamese(browser, origin)
@@ -791,6 +817,19 @@ def run():
                     exercise_seasonal_staffing(browser, origin)
                     exercise_pay_bounds(browser, origin)
                     exercise_shift_schedule(browser, origin)
+                    with app.app_context():
+                        db.session.add_all([
+                            Job(id=25, title="Röntgensjuksköterska – uppdrag i Hallands län", country="Sweden", region="Halland",
+                                origin=JobOrigin(source="platsbanken", external_id="25", active=True)),
+                            Job(id=26, title="Operationssjuksköterska – uppdrag i Stockholms län", country="Sweden", region="Stockholm",
+                                origin=JobOrigin(source="platsbanken", external_id="26", active=True)),
+                            Job(id=27, title="《12/10艋舺站小徵》日班／夜班 保全員 (百貨)", country="Taiwan", region="Taipei",
+                                origin=JobOrigin(source="taiwanjobs", external_id="27", salary_text="From TWD 45,480 月薪", active=True)),
+                            Job(id=28, title="《12/10艋舺站小徵》日班／夜班 保全員 (大巨蛋)", country="Taiwan", region="Taipei",
+                                origin=JobOrigin(source="taiwanjobs", external_id="28", salary_text="From TWD 47,000 月薪", active=True)),
+                        ])
+                        db.session.commit()
+                    exercise_structured_publisher_titles(browser, origin)
                 finally:
                     browser.close()
             finally:

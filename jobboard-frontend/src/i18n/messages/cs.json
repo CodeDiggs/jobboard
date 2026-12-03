@@ -502,5 +502,15 @@
   "Payment document unavailable.": "Doklad o platbě není dostupný.",
   "Account features are closed during the public preview.": "Během veřejné zkušební verze nejsou funkce účtu dostupné.",
   "Storage is temporarily busy or unavailable. Please retry.": "Úložiště je dočasně vytížené nebo nedostupné. Zkuste to znovu.",
-  "The service could not complete this request.": "Služba nemohla požadavek dokončit."
+  "The service could not complete this request.": "Služba nemohla požadavek dokončit.",
+  "Assignment in {place}": "Pracovní úkol v místě {place}",
+  "Assignment in {place} County": "Pracovní úkol v kraji {place}",
+  "Day/night shifts": "Denní/noční směny",
+  "Day shift": "Denní směna",
+  "Night shift": "Noční směna",
+  "Department store": "Obchodní dům",
+  "Office building": "Kancelářská budova",
+  "Luxury residential building": "Luxusní obytný dům",
+  "Taipei Dome": "Taipei Dome",
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Náborová akce {date} (měsíc/den) na úřadu práce {station}"
 }

@@ -502,5 +502,15 @@
   "Payment document unavailable.": "Comprobante de pago no disponible.",
   "Account features are closed during the public preview.": "Las funciones de cuenta no están disponibles durante la vista previa pública.",
   "Storage is temporarily busy or unavailable. Please retry.": "El almacenamiento está ocupado o no disponible temporalmente. Inténtelo de nuevo.",
-  "The service could not complete this request.": "El servicio no pudo completar esta solicitud."
+  "The service could not complete this request.": "El servicio no pudo completar esta solicitud.",
+  "Assignment in {place}": "Asignación en {place}",
+  "Assignment in {place} County": "Asignación en el condado de {place}",
+  "Day/night shifts": "Turnos de día/noche",
+  "Day shift": "Turno de día",
+  "Night shift": "Turno de noche",
+  "Department store": "Grandes almacenes",
+  "Office building": "Edificio de oficinas",
+  "Luxury residential building": "Edificio residencial de lujo",
+  "Taipei Dome": "Taipei Dome",
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Evento de contratación {date} (mes/día) en la oficina de empleo de {station}"
 }

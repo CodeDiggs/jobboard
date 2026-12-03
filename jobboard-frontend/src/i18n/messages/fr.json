@@ -502,5 +502,15 @@
   "Payment document unavailable.": "Justificatif de paiement indisponible.",
   "Account features are closed during the public preview.": "Les fonctionnalités de compte sont indisponibles pendant la préversion publique.",
   "Storage is temporarily busy or unavailable. Please retry.": "Le système de stockage est temporairement occupé ou indisponible. Veuillez réessayer.",
-  "The service could not complete this request.": "Le service n’a pas pu traiter cette demande."
+  "The service could not complete this request.": "Le service n’a pas pu traiter cette demande.",
+  "Assignment in {place}": "Mission à {place}",
+  "Assignment in {place} County": "Mission dans le comté de {place}",
+  "Day/night shifts": "Postes de jour/nuit",
+  "Day shift": "Poste de jour",
+  "Night shift": "Poste de nuit",
+  "Department store": "Grand magasin",
+  "Office building": "Immeuble de bureaux",
+  "Luxury residential building": "Immeuble résidentiel de standing",
+  "Taipei Dome": "Taipei Dome",
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Événement de recrutement le {date} (mois/jour) au service de l’emploi de {station}"
 }

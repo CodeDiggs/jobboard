@@ -14,6 +14,19 @@ PLACE = rf"{NAME_WORD}(?:(?: (?:i|de|och))? {NAME_WORD}){{0,3}}"
 DESTINATION = re.compile(rf'(?i:till) (?P<name>{PLACE})')
 ASSIGNMENT = re.compile(rf'(?i:(?:(?:för|till) (?:ett )?)?(?P<season>{"|".join(SEASONS)})uppdrag)'
                         rf'(?:(?i: (?:i|på) )(?P<place>{PLACE})(?:\s+[-–—]\s+(?P<country>{PLACE}))?)?')
+REGIONAL_ASSIGNMENT = re.compile(rf'(?i:uppdrag i) (?P<place>{PLACE})(?: (?P<county>län))?')
+# Genitive forms are a property of Swedish county names, not a generic rule
+# for stripping the final letter from arbitrary place names.
+COUNTY_NAMES = {
+    'Hallands': 'Halland', 'Stockholms': 'Stockholm', 'Uppsala': 'Uppsala',
+    'Södermanlands': 'Södermanland', 'Östergötlands': 'Östergötland',
+    'Jönköpings': 'Jönköping', 'Kronobergs': 'Kronoberg', 'Kalmar': 'Kalmar',
+    'Gotlands': 'Gotland', 'Blekinge': 'Blekinge', 'Skåne': 'Skåne',
+    'Västra Götalands': 'Västra Götaland', 'Värmlands': 'Värmland',
+    'Örebro': 'Örebro', 'Västmanlands': 'Västmanland', 'Dalarnas': 'Dalarna',
+    'Gävleborgs': 'Gävleborg', 'Västernorrlands': 'Västernorrland',
+    'Jämtlands': 'Jämtland', 'Västerbottens': 'Västerbotten', 'Norrbottens': 'Norrbotten',
+}
 NON_NAMES = {'dig', 'mig', 'er', 'oss', 'dem', 'den', 'det', 'denna', 'detta', 'sommaren', 'vintern', 'hösten', 'våren'}
 
 
@@ -59,11 +72,23 @@ def seasonal_assignment(detail, target):
     return value + ' · ' + location_label(place, target)
 
 
+def regional_assignment(detail, target):
+    match = REGIONAL_ASSIGNMENT.fullmatch(detail)
+    if not match:
+        return None
+    place = match['place']
+    if match['county']:
+        if place not in COUNTY_NAMES:
+            return None
+        return ui_text(target, 'Assignment in {place} County', place=COUNTY_NAMES[place])
+    return ui_text(target, 'Assignment in {place}', place=place)
+
+
 def assignment_heading(text, target):
     if 'uppdrag' not in text.casefold() or len(text) > 180:
         return None
     body = text.rstrip('.!')
-    value = seasonal_assignment(' '.join(body.split()), target)
+    value = seasonal_assignment(' '.join(body.split()), target) or regional_assignment(' '.join(body.split()), target)
     if value is None:
         return None
     ending = text[len(body):]

@@ -502,5 +502,15 @@
   "Payment document unavailable.": "Chứng từ thanh toán hiện không truy cập được.",
   "Account features are closed during the public preview.": "Các tính năng tài khoản chưa được mở trong giai đoạn thử nghiệm công khai.",
   "Storage is temporarily busy or unavailable. Please retry.": "Hệ thống lưu trữ đang bận hoặc tạm thời không truy cập được. Vui lòng thử lại.",
-  "The service could not complete this request.": "Hệ thống không thể xử lý xong yêu cầu này."
+  "The service could not complete this request.": "Hệ thống không thể xử lý xong yêu cầu này.",
+  "Assignment in {place}": "Đợt công tác tại {place}",
+  "Assignment in {place} County": "Đợt công tác tại tỉnh {place}",
+  "Day/night shifts": "Ca ngày/ca đêm",
+  "Day shift": "Ca ngày",
+  "Night shift": "Ca đêm",
+  "Department store": "Cửa hàng bách hóa",
+  "Office building": "Tòa nhà văn phòng",
+  "Luxury residential building": "Tòa nhà căn hộ cao cấp",
+  "Taipei Dome": "Taipei Dome (Đài Bắc)",
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Buổi tuyển dụng ngày {date} (tháng/ngày) tại Trạm dịch vụ việc làm {station}"
 }

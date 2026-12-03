@@ -502,5 +502,15 @@
   "Payment document unavailable.": "付款凭证不可用。",
   "Account features are closed during the public preview.": "公开预览期间暂不开放账户功能。",
   "Storage is temporarily busy or unavailable. Please retry.": "存储系统暂时繁忙或不可用，请重试。",
-  "The service could not complete this request.": "服务未能完成此请求。"
+  "The service could not complete this request.": "服务未能完成此请求。",
+  "Assignment in {place}": "在{place}工作任务",
+  "Assignment in {place} County": "在{place}省的工作任务",
+  "Day/night shifts": "白班／夜班",
+  "Day shift": "白班",
+  "Night shift": "夜班",
+  "Department store": "百货商场",
+  "Office building": "办公楼",
+  "Luxury residential building": "高档住宅楼",
+  "Taipei Dome": "台北大巨蛋",
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "{date}（月/日）{station}就业服务站招聘活动"
 }
