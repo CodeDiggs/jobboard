@@ -911,5 +911,52 @@
     "ja": "運転手",
     "zh-Hans": "司机",
     "zh-Hant": "司機"
+  },
+  "Radiographer": {
+    "cs": "Radiologický asistent",
+    "de": "Medizinischer Technologe für Radiologie",
+    "es": "Técnico en imagen para el diagnóstico",
+    "fr": "Manipulateur en électroradiologie médicale",
+    "ms": "Juru radiografi",
+    "vi": "Kỹ thuật viên chẩn đoán hình ảnh",
+    "ja": "診療放射線技師",
+    "zh-Hans": "医学影像技师",
+    "zh-Hant": "醫事放射師",
+    "aliases": {
+      "sv": [
+        "Röntgensjuksköterska"
+      ],
+      "fr": [
+        "Manipulatrice en électroradiologie médicale"
+      ],
+      "de": [
+        "Medizinische Technologin für Radiologie"
+      ]
+    }
+  },
+  "Security guard": {
+    "cs": "Pracovník ostrahy",
+    "de": "Sicherheitsmitarbeiter",
+    "es": "Vigilante de seguridad",
+    "fr": "Agent de sécurité",
+    "ms": "Pengawal keselamatan",
+    "vi": "Nhân viên bảo vệ",
+    "ja": "警備員",
+    "zh-Hans": "保安人员",
+    "zh-Hant": "保全員",
+    "aliases": {
+      "zh-Hant": [
+        "保全人員"
+      ],
+      "zh-Hans": [
+        "保安员"
+      ],
+      "fr": [
+        "Agente de sécurité"
+      ],
+      "de": [
+        "Sicherheitsmitarbeiterin"
+      ]
+    }
   }
 }

@@ -647,8 +647,9 @@ def exercise_localized_forms(browser, origin):
     context = browser.new_context(locale="en-US", viewport={"width": 1366, "height": 850})
     try:
         page = context.new_page()
+        mock_message = ["Invalid credentials"]
         page.route("**/api/login", lambda route: route.fulfill(
-            status=401, content_type="application/json", body=json.dumps({"message": "Invalid credentials"})))
+            status=401, content_type="application/json", body=json.dumps({"message": mock_message[0]})))
         page.goto(origin)
         picker = page.locator("select.language-choice")
         languages = json.loads((ROOT / "jobboard-frontend" / "src" / "i18n" / "languages.json").read_text(encoding="utf-8"))
@@ -662,8 +663,11 @@ def exercise_localized_forms(browser, origin):
             expect(dialog.get_by_role("heading", name=tr("Log in"))).to_be_visible()
             dialog.get_by_label(tr("Email"), exact=True).fill("translation-fixture@example.invalid")
             dialog.get_by_label(tr("Password"), exact=True).fill("fixture-only")
-            dialog.get_by_role("button", name=tr("Log in"), exact=True).click()
-            expect(dialog.get_by_role("alert")).to_have_text(tr("Invalid credentials"))
+            for message in ("Invalid credentials", "Account features are closed during the public preview.",
+                            "Storage is temporarily busy or unavailable. Please retry."):
+                mock_message[0] = message
+                dialog.get_by_role("button", name=tr("Log in"), exact=True).click()
+                expect(dialog.get_by_role("alert")).to_have_text(tr(message))
             dialog.get_by_role("button", name=tr("New here? Create an account")).click()
             expect(dialog.get_by_role("heading", name=tr("Create an account"))).to_be_visible()
             expect(dialog.get_by_label(tr("Account type")).locator("option[value=seeker]")).to_have_text(tr("Job seeker"))
@@ -676,6 +680,58 @@ def exercise_localized_forms(browser, origin):
             expect(dialog.get_by_label(tr("New password"))).to_be_visible()
             dialog.get_by_role("button", name=tr("Close"), exact=True).click()
         print("Passed login, registration, reset and API error feedback in all ten reading languages", flush=True)
+    finally:
+        context.close()
+
+
+def exercise_localized_country_in_workplace(browser, origin):
+    context = browser.new_context(locale="en-US")
+    try:
+        page = context.new_page()
+        page.goto(origin + "/?country=CA")
+        picker = page.locator("select.language-choice")
+        languages = json.loads((ROOT / "jobboard-frontend" / "src" / "i18n" / "languages.json").read_text(encoding="utf-8"))
+        for language in languages:
+            catalog = {} if language == "en" else json.loads(
+                (ROOT / "jobboard-frontend" / "src" / "i18n" / "messages" / (language + ".json")).read_text(encoding="utf-8"))
+            tr = lambda message: catalog.get(message, message)
+            picker.select_option(language)
+            for code, city in (("CA", "Toronto"), ("AU", "Sydney")):
+                page.goto(origin + "/?country=" + code)
+                card = page.locator("article.job-card").first
+                expected_country = page.evaluate("([lang, code]) => new Intl.DisplayNames(lang, {type:'region'}).of(code)", [language, code])
+                expected = city + ", " + expected_country
+                expect(card.locator(".location")).to_have_text(expected)
+                card.get_by_role("button", name=tr("View details")).click()
+                dialog = page.get_by_role("dialog")
+                expect(dialog.get_by_text(expected, exact=True)).to_be_visible()
+                dialog.get_by_role("button", name=tr("Close"), exact=True).click()
+        print("Passed two comma-delimited publisher workplace names on card and detail in all ten languages", flush=True)
+    finally:
+        context.close()
+
+
+def exercise_structured_publisher_titles(browser, origin):
+    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        examples = (
+            ("SE", "Kỹ thuật viên chẩn đoán hình ảnh · Đợt công tác tại tỉnh Halland", "Röntgensjuksköterska – uppdrag i Hallands län"),
+            ("SE", "Điều dưỡng phòng mổ · Đợt công tác tại tỉnh Stockholm", "Operationssjuksköterska – uppdrag i Stockholms län"),
+            ("TW", "Nhân viên bảo vệ · Ca ngày/ca đêm · Cửa hàng bách hóa · Buổi tuyển dụng ngày 12/10 (tháng/ngày) tại Trạm dịch vụ việc làm Bangka", "《12/10艋舺站小徵》日班／夜班 保全員 (百貨)"),
+            ("TW", "Nhân viên bảo vệ · Ca ngày/ca đêm · Taipei Dome (Đài Bắc) · Buổi tuyển dụng ngày 12/10 (tháng/ngày) tại Trạm dịch vụ việc làm Bangka", "《12/10艋舺站小徵》日班／夜班 保全員 (大巨蛋)"),
+        )
+        for country, title, original in examples:
+            page.goto(origin + "/?country=" + country)
+            card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
+            expect(card).to_be_visible()
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading", name=title, exact=True)).to_be_visible()
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(dialog.get_by_role("heading", name=original, exact=True)).to_be_visible()
+            dialog.get_by_role("button", name="Đóng", exact=True).click()
+        print("Passed real-title Swedish and Taiwanese structures on four Vietnamese cards and details", flush=True)
     finally:
         context.close()
 
@@ -730,6 +786,8 @@ def run():
                 Job(id=21, title="Maintenance technician", country="Switzerland", region="Geneva",
                     description="Nous ne proposons pas de parrainage de visa."),
                 Job(id=22, title="Driver", country="Luxembourg", region="Luxembourg", description="Training is available."),
+                Job(id=23, title="Driver", country="Canada", region="Toronto, Canada", description="Contract type: fixed term"),
+                Job(id=24, title="Driver", country="Australia", region="Sydney, Australia", description="Contract type: fixed term"),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -746,6 +804,7 @@ def run():
                     exercise_all_reading_languages(browser, origin)
                     with patch.dict(app.config, {"PUBLIC_PREVIEW": False}):
                         exercise_localized_forms(browser, origin)
+                    exercise_localized_country_in_workplace(browser, origin)
                     exercise_detail_carry(browser, origin)
                     exercise_vietnamese(browser, origin)
                     exercise_location_language(browser, origin)
@@ -758,6 +817,19 @@ def run():
                     exercise_seasonal_staffing(browser, origin)
                     exercise_pay_bounds(browser, origin)
                     exercise_shift_schedule(browser, origin)
+                    with app.app_context():
+                        db.session.add_all([
+                            Job(id=25, title="Röntgensjuksköterska – uppdrag i Hallands län", country="Sweden", region="Halland",
+                                origin=JobOrigin(source="platsbanken", external_id="25", active=True)),
+                            Job(id=26, title="Operationssjuksköterska – uppdrag i Stockholms län", country="Sweden", region="Stockholm",
+                                origin=JobOrigin(source="platsbanken", external_id="26", active=True)),
+                            Job(id=27, title="《12/10艋舺站小徵》日班／夜班 保全員 (百貨)", country="Taiwan", region="Taipei",
+                                origin=JobOrigin(source="taiwanjobs", external_id="27", salary_text="From TWD 45,480 月薪", active=True)),
+                            Job(id=28, title="《12/10艋舺站小徵》日班／夜班 保全員 (大巨蛋)", country="Taiwan", region="Taipei",
+                                origin=JobOrigin(source="taiwanjobs", external_id="28", salary_text="From TWD 47,000 月薪", active=True)),
+                        ])
+                        db.session.commit()
+                    exercise_structured_publisher_titles(browser, origin)
                 finally:
                     browser.close()
             finally:

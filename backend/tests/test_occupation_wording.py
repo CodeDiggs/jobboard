@@ -11,6 +11,46 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_live_swedish_and_taiwan_title_patterns_in_all_reading_languages(self):
+        from utils.site_language import ui_text
+        examples = (
+            ('platsbanken', 'Röntgensjuksköterska – uppdrag i Hallands län',
+             'Kỹ thuật viên chẩn đoán hình ảnh · Đợt công tác tại tỉnh Halland'),
+            ('platsbanken', 'Operationssjuksköterska – uppdrag i Stockholms län',
+             'Điều dưỡng phòng mổ · Đợt công tác tại tỉnh Stockholm'),
+            ('taiwanjobs', '《12/10艋舺站小徵》日班／夜班 保全員 (百貨)',
+             'Nhân viên bảo vệ · Ca ngày/ca đêm · Cửa hàng bách hóa · Buổi tuyển dụng ngày 12/10 (tháng/ngày) tại Trạm dịch vụ việc làm Bangka'),
+            ('taiwanjobs', '《12/10艋舺站小徵》日班／夜班 保全員 (大巨蛋)',
+             'Nhân viên bảo vệ · Ca ngày/ca đêm · Taipei Dome (Đài Bắc) · Buổi tuyển dụng ngày 12/10 (tháng/ngày) tại Trạm dịch vụ việc làm Bangka'),
+            ('taiwanjobs', '夜班保全員(商辦)', 'Nhân viên bảo vệ · Ca đêm · Tòa nhà văn phòng'),
+        )
+        for source, original, expected_vi in examples:
+            for language in LANGUAGES:
+                with self.subTest(source=source, original=original, target=language):
+                    row = {'title': original, 'source': source}
+                    field = listing_field(row, 'title')
+                    value = fixed_translation(field, language)
+                    self.assertIsNotNone(value)
+                    self.assertTrue(facts_preserved(original, value))
+                    if language == 'vi':
+                        self.assertEqual(value, expected_vi)
+                    if source == 'taiwanjobs' and language == 'zh-Hant':
+                        self.assertEqual(value, original)
+                    with patch.object(listing_translation, 'translations_for', return_value={}) as cloud, \
+                            patch.object(listing_translation, 'local_translations', return_value={}) as local:
+                        listing_translation.translate_listings([row], language, summary=True)
+                        self.assertFalse(list(cloud.call_args.args[0]))
+                        self.assertFalse(local.call_args.args[0])
+                    self.assertTrue(row['translation']['complete'])
+                    self.assertTrue(row['translation']['reviewed'])
+        for source, text in (
+            ('platsbanken', 'Röntgensjuksköterska – uppdrag i okänd ort'),
+            ('taiwanjobs', '《13/40艋舺站小徵》日班保全員(百貨)'),
+            ('taiwanjobs', '《12/10未知站小徵》日班保全員(百貨)'),
+            ('taiwanjobs', '日班保全員(其他地點)'),
+        ):
+            self.assertIsNone(fixed_translation(listing_field({'source': source, 'title': text}, 'title'), 'vi'))
+
     def test_french_contract_abbreviations_only_in_labelled_fields(self):
         from utils.site_language import ui_text
         from utils.employment_terms import employment_line, qualified_title

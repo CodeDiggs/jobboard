@@ -242,6 +242,23 @@ class ReadingLanguageTests(unittest.TestCase):
                         self.assertTrue(row["translation"]["complete"])
                         self.assertEqual(row["translation"]["fields"]["salary_text"], corrected[row["salary_text"]])
 
+    def test_user_facing_billing_and_service_errors_are_localized(self):
+        import ast
+        from pathlib import Path
+        module = Path(__file__).resolve().parents[1] / "utils" / "employer_billing.py"
+        expected = {"Account features are closed during the public preview.",
+                    "Storage is temporarily busy or unavailable. Please retry.",
+                    "The service could not complete this request."}
+        for node in ast.walk(ast.parse(module.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "abort":
+                if len(node.args) > 1 and isinstance(node.args[1], ast.Constant) and isinstance(node.args[1].value, str):
+                    expected.add(node.args[1].value)
+        for language in LANGUAGES.keys() - {"en"}:
+            for message in expected:
+                with self.subTest(language=language, message=message):
+                    self.assertIn(message, messages(language))
+                    self.assertNotEqual(message, messages(language)[message])
+
     def test_complete_catalogs_and_named_placeholders(self):
         reference = messages("cs")
         for language in LANGUAGES.keys() - {"en"}:
