@@ -25,6 +25,33 @@ PREDICATES = {
         (PREFERRED, r'är (?:meriterande|ett plus|en fördel)'),
         (REQUIRED, r'(?:är (?:ett )?krav|krävs)'),
     ),
+    # Exact, unconditional qualification predicates from French, German and Czech.
+    # Unknown subjects in these languages remain in free-text translation rather
+    # than being assigned a requirement strength by a partial match.
+    'fr': (
+        (OPTIONAL, r"(?:est )?(?:souhaité(?:e|s|es)?|un atout|apprécié(?:e|s|es)?),? mais (?:n['’]est pas |non |pas )(?:exigé(?:e|s|es)?|obligatoire|requis(?:e|es)?)"),
+        (UNNEEDED, r"n['’]est pas (?:exigé(?:e|s|es)?|obligatoire|requis(?:e|es)?|nécessaire)"),
+        (FOR_ROLE, r"(?:est )?(?:exigé(?:e|s|es)?|obligatoire|requis(?:e|es)?) pour (?:ce|le) poste"),
+        (STRONGLY, r"(?:est )?(?:vivement|fortement) (?:souhaité(?:e|s|es)?|apprécié(?:e|s|es)?)"),
+        (PREFERRED, r"(?:est )?(?:souhaité(?:e|s|es)?|un atout|apprécié(?:e|s|es)?)"),
+        (REQUIRED, r"(?:est )?(?:exigé(?:e|s|es)?|obligatoire|requis(?:e|es)?)"),
+    ),
+    'de': (
+        (OPTIONAL, r"(?:ist )?(?:von Vorteil|erwünscht),? aber (?:nicht erforderlich|keine Voraussetzung|nicht zwingend erforderlich)"),
+        (UNNEEDED, r"(?:ist |sind )?(?:nicht erforderlich|nicht notwendig|keine Voraussetzung)"),
+        (FOR_ROLE, r"(?:ist |sind )?(?:für diese Stelle erforderlich|Voraussetzung für diese Stelle)"),
+        (STRONGLY, r"(?:ist |sind )?(?:besonders erwünscht|sehr erwünscht)"),
+        (PREFERRED, r"(?:ist |sind )?(?:von Vorteil|erwünscht|wünschenswert)"),
+        (REQUIRED, r"(?:ist |sind )?(?:zwingend erforderlich|erforderlich|Voraussetzung|notwendig)"),
+    ),
+    'cs': (
+        (OPTIONAL, r"(?:je )?výhodou,? (?:nikoli|nikoliv|ale není|ne však) podmínkou"),
+        (UNNEEDED, r"(?:není (?:podmínkou|nutn[áéý]|povinn[áéý]|požadován[áé]?))"),
+        (FOR_ROLE, r"(?:je )?(?:podmínkou|nutn[áéý]) pro tuto pozici"),
+        (STRONGLY, r"(?:je )?velkou výhodou"),
+        (PREFERRED, r"(?:je )?výhodou"),
+        (REQUIRED, r"(?:je )?(?:podmínkou|nutn[áéý]|povinn[áéý]|požadován[áé]?)"),
+    ),
     'en': (
         (OPTIONAL, r'(?:is |are )?(?:preferred|desirable),? but (?:is |are )?not (?:required|mandatory|essential)'),
         (UNNEEDED, r'(?:is|are) not (?:required|necessary|mandatory)'),
@@ -44,12 +71,21 @@ HEADINGS = tuple((lang, message, re.compile(pattern, re.I)) for lang, message, p
     ('sv', 'Required qualifications', r'kvalifikationskrav|de krav vi har är'),
     ('sv', 'Preferred experience', r'det är meriterande om du (?:(?:också|även) )?har erfarenhet av'),
     ('sv', 'Preferred qualifications', r'följande är meriterande|det är meriterande (?:med|om du(?: (?:(?:också|även) )?har)?)'),
+    ('fr', 'Required qualifications', r'qualifications requises|conditions obligatoires|exigences obligatoires'),
+    ('fr', 'Preferred qualifications', r'qualifications souhaitées|qualifications appréciées'),
+    ('de', 'Required qualifications', r'Anforderungen|zwingende Voraussetzungen'),
+    ('de', 'Preferred qualifications', r'wünschenswerte Qualifikationen|erwünschte Qualifikationen'),
+    ('cs', 'Required qualifications', r'povinné požadavky|požadované kvalifikace'),
+    ('cs', 'Preferred qualifications', r'výhodou|vítané kvalifikace'),
     ('en', 'Required qualifications', r'required qualifications|mandatory requirements|requirements'),
     ('en', 'Preferred qualifications', r'preferred qualifications|desirable qualifications'),
     ('en', 'Preferred experience', r'preferred experience'),
     ('en', 'Experience required', r'experience required'),
 ))
-SIGNAL = re.compile(r'krav|krävs|behövs|behöver ingen|meriterande|ett plus|en fördel|requir|prefer|mandatory|desirable|essential|needed|necessary', re.I)
+SIGNAL = re.compile(r'krav|krävs|behövs|behöver ingen|meriterande|ett plus|en fördel|requir|prefer|mandatory|desirable|essential|needed|necessary'
+                    r'|exig|obligatoire|requis|souhait|atout|appréci|nécessaire'
+                    r'|erforderlich|voraussetzung|anforderungen|erwünscht|wünschenswert|notwendig|von vorteil'
+                    r'|výhodou|podmínkou|nutn|povinn|požadován|vítané', re.I)
 BREAK = re.compile(r'(?<=[.!?])(?i:(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bt\.ex\.)(?<!\bbl\.a\.)(?<!\bdvs\.)(?<!\bvs\.))'
                    r'(?=[ \t]+[A-ZÅÄÖÉ])')
 BULLET = re.compile(r'^(?:(?:[•▪*–-]|🚗|✅)[ \t\xa0]*)')
@@ -76,6 +112,25 @@ ALIASES = {
         'a forklift training certificate': ('truckkort',),
         'Swedish citizenship': ('svenskt medborgarskap',),
     },
+    'fr': {
+        'experience': ('expérience',), 'previous experience': ('expérience préalable', 'expérience antérieure'),
+        'work experience': ('expérience professionnelle',),
+        'sales experience': ('expérience en vente', 'expérience dans la vente'),
+        'experience in a similar role': ('expérience dans un poste similaire',),
+        'a forklift training certificate': ('certificat de formation à la conduite de chariots élévateurs',),
+    },
+    'de': {
+        'experience': ('erfahrung',), 'previous experience': ('vorherige erfahrung', 'bisherige erfahrung'),
+        'work experience': ('berufserfahrung',), 'sales experience': ('verkaufserfahrung', 'erfahrung im verkauf'),
+        'experience in a similar role': ('erfahrung in einer ähnlichen position',),
+    },
+    'cs': {
+        'experience': ('zkušenosti',), 'previous experience': ('předchozí zkušenosti',),
+        'work experience': ('praxe', 'pracovní zkušenosti', 'pracovní praxe'),
+        'previous work experience': ('předchozí praxe',),
+        'sales experience': ('zkušenosti s prodejem', 'praxe v prodeji'),
+        'experience in a similar role': ('praxe na obdobné pozici', 'zkušenosti na podobné pozici'),
+    },
     'en': {
         'experience': ('experience',), 'previous experience': ('previous experience', 'prior experience'),
         'work experience': ('work experience',), 'previous work experience': ('prior work experience', 'previous work experience'),
@@ -92,6 +147,11 @@ WORDS = {lang: {form: message for message, forms in entries.items() for form in 
 CATEGORY = r'(?:AM|A[12]?|B1?|BE|C1?E?|D1?E?)'
 SV_LICENCE = re.compile(rf'(?P<valid>giltigt )?(?:(?P<prefix>{CATEGORY})[ ‐‑-]*körkort|körkort(?: (?:med behörighet )?(?P<suffix>{CATEGORY}))?)', re.I)
 EN_LICENCE = re.compile(rf"(?:(?:a|an) )?(?P<valid>valid )?(?:(?:category |class )?(?P<category>{CATEGORY}) )?(?:driving|driver['’]s) licen[cs]e", re.I)
+OTHER_LICENCES = {
+    'fr': re.compile(rf"(?:(?:un|le) )?permis de conduire(?: (?:de (?:la )?catégorie )?(?P<category>{CATEGORY}))?(?P<valid> en cours de validité| valide)?", re.I),
+    'de': re.compile(rf"(?:(?:ein|der) )?(?P<valid>gültiger )?führerschein(?: (?:der )?klasse (?P<category>{CATEGORY}))?", re.I),
+    'cs': re.compile(rf"(?P<valid>platný )?(?:řidičský průkaz|řidičské oprávnění)(?: (?:skupiny|sk\.) (?P<category>{CATEGORY}))?", re.I),
+}
 SWEDISH_CEFR = re.compile(r'språkkunskap(?:er)? i svenska (?P<spoken>i tal och skrift )?(?:motsvarande lägst|lägst motsvarande|på lägst|lägst) nivå (?P<level>[ABC][12]) enligt Europarådets nivåskala', re.I)
 LICENCE_CONDITIONS = {
     'sv': {' för manuell bil': '{licence} for manual vehicles', ' (manuell)': '{licence} for manual vehicles',
@@ -104,7 +164,7 @@ LICENCE_CONDITIONS = {
 
 def reviewed_subject(text, language, target):
     key = ' '.join(text.casefold().split())
-    if message := WORDS[language].get(key):
+    if message := WORDS.get(language, {}).get(key):
         return ui_text(target, message)
     if language == 'sv' and (match := SWEDISH_CEFR.fullmatch(text)):
         message = ('spoken and written Swedish at CEFR level {level} or higher' if match['spoken']
@@ -115,12 +175,12 @@ def reviewed_subject(text, language, target):
 
 def licence_subject(text, language, target):
     template = '{licence}'
-    for suffix, condition in LICENCE_CONDITIONS[language].items():
+    for suffix, condition in LICENCE_CONDITIONS.get(language, {}).items():
         if text.casefold().endswith(suffix):
             text, template = text[:-len(suffix)], condition
             break
-    match = (SV_LICENCE if language == 'sv' else EN_LICENCE).fullmatch(text)
-    if not match:
+    pattern = SV_LICENCE if language == 'sv' else EN_LICENCE if language == 'en' else OTHER_LICENCES.get(language)
+    if pattern is None or not (match := pattern.fullmatch(text)):
         return None
     category = (match['prefix'] or match['suffix']) if language == 'sv' else match['category']
     if category:
@@ -204,16 +264,18 @@ def _qualification(text):
         if not (predicate := ending.search(body)):
             continue
         item = body[:predicate.start()]
-        note = item.casefold().startswith(NOTES[language])
+        note_prefix = NOTES.get(language)
+        note = bool(note_prefix and item.casefold().startswith(note_prefix))
         if note:
-            item = item[len(NOTES[language]):]
+            item = item[len(note_prefix):]
         if reviewed_subject(item, language, 'en') is not None or safe_topic(item, language):
             return Qualification(language, strength, item, bullet, punctuation, note)
     return None
 
 
 def safe_topic(item, language):
-    head = TOPIC[language].match(item)
+    pattern = TOPIC.get(language)
+    head = pattern.match(item) if pattern else None
     return len(item) <= 180 and head is not None and not UNSAFE.search(item, head.end())
 
 

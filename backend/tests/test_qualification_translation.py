@@ -62,6 +62,49 @@ class QualificationTranslationTests(unittest.TestCase):
             if lang == 'vi':
                 self.assertEqual(value, 'Bắt buộc: bằng lái xe hạng C1 còn hiệu lực; Ưu tiên nhưng không bắt buộc: kinh nghiệm làm việc tại nhà hàng trước đây.')
 
+    def test_french_german_czech_qualification_strength_in_all_reading_languages(self):
+        examples = (
+            ('fr', 'Un permis de conduire de catégorie B est obligatoire.', 'Required: {item}', 'a category {category} driving licence', {'category': 'B'}),
+            ('fr', 'Expérience en vente souhaitée mais non exigée.', 'Preferred but not required: {item}', 'sales experience', {}),
+            ('fr', 'Expérience professionnelle n’est pas requise.', 'Not required: {item}', 'work experience', {}),
+            ('de', 'Ein gültiger Führerschein der Klasse C1 ist erforderlich.', 'Required: {item}', 'a valid category {category} driving licence', {'category': 'C1'}),
+            ('de', 'Verkaufserfahrung ist von Vorteil, aber keine Voraussetzung.', 'Preferred but not required: {item}', 'sales experience', {}),
+            ('de', 'Berufserfahrung ist nicht erforderlich.', 'Not required: {item}', 'work experience', {}),
+            ('cs', 'Platný řidičský průkaz skupiny B je podmínkou.', 'Required: {item}', 'a valid category {category} driving licence', {'category': 'B'}),
+            ('cs', 'Předchozí praxe je výhodou, nikoli podmínkou.', 'Preferred but not required: {item}', 'previous work experience', {}),
+            ('cs', 'Praxe není nutná.', 'Not required: {item}', 'work experience', {}),
+        )
+        from utils.site_language import ui_text
+        for source, original, strength, item, values in examples:
+            claim = qualification(original)
+            self.assertIsNotNone(claim, original)
+            self.assertEqual((claim.language, claim.message), (source, strength), original)
+            for lang in LANGUAGES:
+                with self.subTest(original=original, target=lang):
+                    row = {'description': original}
+                    listing_translation.translate_listings([row], lang)
+                    result = row['translation']
+                    self.assertTrue(result['reviewed'])
+                    self.assertTrue(result['complete'])
+                    rendered = result['fields'].get('description', original)
+                    if lang == source:
+                        self.assertEqual(rendered, original)
+                    else:
+                        punctuation = '。' if lang in ('ja', 'zh-Hans', 'zh-Hant') else '.'
+                        self.assertEqual(rendered, ui_text(lang, strength, item=ui_text(lang, item, **values)) + punctuation)
+                    self.assertTrue(facts_preserved(original, rendered))
+        # These statements contain conditions or unknown subjects. No exact rule may
+        # turn them into a blanket requirement or preference.
+        for original in (
+            'Le permis de conduire est obligatoire uniquement pour les déplacements.',
+            'Expérience en vente appréciée si vous travaillez le week-end.',
+            'Ein Führerschein ist nur für Nachtschichten erforderlich.',
+            'Erfahrung mit Robotern ist von Vorteil.',
+            'Praxe není nutná, pokud absolvujete školení.',
+            'Zkušenosti s roboty jsou výhodou.',
+        ):
+            self.assertIsNone(qualification(original), original)
+
     def test_an_unseen_subject_can_be_finished_independently_by_either_provider(self):
         subject = 'Erfarenhet av service på robotcell 7'
         original = '🚗 Körkort B är ett krav.  ' + subject + ' är meriterande, men inget krav.'
