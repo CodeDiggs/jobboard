@@ -7,7 +7,7 @@ from threading import Lock
 import time
 
 from bs4 import BeautifulSoup
-from flask import Blueprint, abort, current_app, render_template_string, request
+from flask import Blueprint, abort, current_app, request
 import requests
 
 from utils.feed_common import AGENT
@@ -110,8 +110,8 @@ def vacancies():
     if current_app.config.get("PUBLIC_PREVIEW"):
         abort(404)
     language = reading_language(request.args.get("lang")).effective
-    return render_template_string(
-        PAGE, jobs=current_jobs(), language=language, index=INDEX,
+    return current_app.jinja_env.from_string(PAGE).render(
+        jobs=current_jobs(), language=language, index=INDEX,
         theme="dark" if request.args.get("theme") == "dark" else "light",
         t=lambda key: ui_text(language, key),
     ), {
