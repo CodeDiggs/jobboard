@@ -103,7 +103,9 @@ export default function App() {
   const regular = priority.length ? jobs.filter(job => !priority.includes(job)) : jobs;
   const collection = country?.code === "BE" ? belgian : polish;
   const websiteCollection = listings.data?.website_collection;
-  const displayedTotal = total + (websiteCollection?.total ?? 0) + (hasCollection ? collection.data?.total ?? 0 : 0);
+  const remoteCollection = listings.data?.remote_collection;
+  const remoteTitle = t("Remote jobs open to applicants in {place}", { place: label ?? "" });
+  const displayedTotal = total + (websiteCollection?.total ?? 0) + (remoteCollection?.total ?? 0) + (hasCollection ? collection.data?.total ?? 0 : 0);
   return <ListingUpdates.Provider value={revision}><div className="workspace-shell">
     <a className="skip-link" href="#main">{t("Skip to jobs")}</a>
     <TopNav online={online} streaming={streaming} publicPreview={publicPreview} onHome={() => navigate(null)} onEmployers={() => desk("employer")} onAccount={() => desk("account")} />
@@ -172,7 +174,7 @@ export default function App() {
           {hasCollection && regular.length > 0 && <h2 className="section-heading">{t("Other listings in {place}", { place: region?.name ?? label ?? "" })}</h2>}
           {listings.failed ? <Retry message={t("Job listings could not be loaded.")} onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">{t("Loading listings…")}</p> :
-            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && !websiteCollection && !showAjiraPlex && !partnerBoard && (!hasCollection || collection.data?.total === 0) && !polish.data?.pending &&
+            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && !websiteCollection && !remoteCollection && !showAjiraPlex && !partnerBoard && (!hasCollection || collection.data?.total === 0) && !polish.data?.pending &&
             <div className="notice"><h2>{t(hasBenefits ? "No listings match these filters" : "No current listings")}</h2>{!hasBenefits && <p>{region ? t("Try browsing the whole country.") : country.has_domestic_source
               ? t("Our connected sources have no current listings here.") : t("We haven’t connected a domestic job board for {place} yet.", { place: label ?? "" })}</p>}
               <button className="secondary-button" onClick={() => hasBenefits ? clearFilters() : region ? chooseRegion(null) : navigate(null)}>
@@ -183,6 +185,14 @@ export default function App() {
             <span>{t("Page {page} of {pages}", { page: currentPage, pages })}</span>
             <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage + 1, route.collectionPage)} disabled={currentPage === pages}>{t("Next")}</button>
           </nav>}
+          {remoteCollection && currentPage === 1 &&
+            <section className="publisher-collection" aria-labelledby="remote-jobs-heading">
+              <h2 id="remote-jobs-heading" className="section-heading">{remoteTitle}</h2>
+              <iframe key={remoteCollection.checked + "/" + remoteCollection.total} className="publisher-widget" title={remoteTitle} width="100%" height={450} loading="lazy"
+                src={remoteCollection.url + "?" + new URLSearchParams({ embed: "1", lang: language })} />
+              <p className="collection-credit"><a href={remoteCollection.url + "?" + new URLSearchParams({ lang: language })}>
+                Himalayas · {listingCount(remoteCollection.total)} <span aria-hidden="true">→</span></a></p>
+            </section>}
           {partnerBoard && displayedTotal > 0 && <PublisherListings board={partnerBoard} />}
           {showAjiraPlex && <AjiraPlexListings />}
         </>}

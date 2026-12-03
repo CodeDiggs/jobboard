@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/theme/palette.css">
+  <script src="/theme/appearance.js"></script>
+  <link rel="stylesheet" href="/theme/publisher.css">
+  <title>{{ t("Remote jobs open to applicants in {place}", place=country) }} · Himalayas</title>
+</head>
+<body>
+{% if not embedded %}
+  {% from "publisher_controls.html" import reader_controls with context %}
+  <header><div>
+    <a href="/?country={{ market }}">{{ t("International Job Board") }} · {{ country }}</a>
+    {{ reader_controls(url_for(".choose_language", market=market), 1, "") }}
+  </div></header>
+{% endif %}
+<main>
+  {% if not embedded %}<h1>{{ t("Remote jobs open to applicants in {place}", place=country) }}</h1>{% endif %}
+  <p>{{ count_label }} · {{ t("Source") }} <a href="https://himalayas.app/" target="_blank" rel="external noopener">Himalayas</a> · {{ t("Original text") }}</p>
+  {% for row in rows %}
+  <article>
+    <p class="company">{{ row.company }}</p>
+    <h2><a href="{{ row.guid }}" target="_blank" rel="external noopener">{{ row.title }}</a></h2>
+    <p><a href="{{ row.apply_url }}" target="_blank" rel="external noopener">{{ t("Apply on original site") }} · Himalayas</a></p>
+  </article>
+  {% else %}<p>{{ t("No current listings") }}</p>{% endfor %}
+</main>
+</body>
+</html>
