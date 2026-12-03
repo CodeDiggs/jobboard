@@ -319,6 +319,15 @@ class OfflineListingTests(unittest.TestCase):
             listing_translation.local_translations([fields[0]._replace(context='new context')], 'vi')
             self.assertEqual(native.call_count, 3)
 
+    def test_small_local_batch_rotates_even_if_no_fields_finish(self):
+        fields = [ListingField('description', 'Passage ' + suffix, 'en') for suffix in ('A', 'B', 'C')]
+        with patch.object(listing_translation, 'run_local_fields', return_value={}) as native, \
+                patch.object(listing_translation, 'memory_available', return_value=True):
+            for first in fields:
+                self.assertEqual(listing_translation.local_translations(fields, 'vi'), {})
+                self.assertEqual(native.call_args.args[0][0], first)
+            self.assertEqual(native.call_count, 3)
+
     def test_local_retry_history_remains_bounded_and_is_cleared_for_successes(self):
         cache = listing_translation.TranslationCache()
         keys = [i.to_bytes(4, 'big') for i in range(listing_translation.LOCAL_ATTEMPT_HISTORY + 5)]

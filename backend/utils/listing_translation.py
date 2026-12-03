@@ -402,7 +402,13 @@ def local_translations(fields, target):
             pending = cache.choose_local_batch(keys, result)
         if pending and memory_available():
             with cache.lock:
-                cache.record_local_attempt(keys[field] for field in pending)
+                # If the child stops before yielding any result, a batch
+                # smaller than the field cap must still change retry order.
+                # Advance past the first quarter instead of pinning the same
+                # expensive passage to the front of every retry.
+                advance = max(1, len(pending) // 4)
+                retry_order = pending[advance:] + pending[:advance]
+                cache.record_local_attempt(keys[field] for field in retry_order)
             fresh = {field: value for field, value in run_local_fields(pending, target).items()
                      if safe_fragment_output(field, value, target)}
             with cache.lock:
