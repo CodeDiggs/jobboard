@@ -66,7 +66,8 @@ class QualificationTranslationTests(unittest.TestCase):
         with patch.object(listing_translation, "local_translations", side_effect=translate):
             listing_translation.translate_listings([row], "vi")
         value = row["translation"]["fields"]["description"]
-        self.assertIn("Thực hiện bảo trì thiết bị", value)
+        self.assertIn("sản xuất. Thực hiện bảo trì thiết bị", value)
+        self.assertIn("sản xuất. " + second, value)
         self.assertIn(second, value)
         self.assertEqual(row["translation"]["missing"], ["description"])
         self.assertEqual("".join(value[a:b] for a,b in row["translation"]["original_description_ranges"]), second)

@@ -106,20 +106,34 @@ def description_units(field, target):
     return result if sum(bool(part.strip()) for part, _ in result) > 1 else []
 
 
-def assemble_description(units, translated):
+def assemble_description(units, translated, target):
     output, remaining, subject_languages = [], [], {}
     position = 0
+    previous_source = previous_changed = None
     for piece, unit in units:
+        original_piece = piece
+        changed = unit is not None and unit in translated and translated[unit] != unit.text
+        if unit is not None and unit in translated:
+            piece = piece.replace(unit.text, translated[unit], 1)
+        # A CJK source can join sentences without spaces. In a Latin-script
+        # rendering, add a readable separator at a split sentence boundary,
+        # but never alter untouched adjacent original passages or ranges.
+        if (target not in ("ja", "zh-Hans", "zh-Hant") and previous_source
+                and previous_source[-1:] in "。！？" and original_piece
+                and not original_piece[0].isspace() and (previous_changed or changed)
+                and output[-1] and not output[-1][-1].isspace()
+                and piece and not piece[0].isspace()):
+            output.append(" ")
+            position += 1
         if unit is not None:
-            if unit in translated:
-                piece = piece.replace(unit.text, translated[unit], 1)
-            else:
+            if unit not in translated:
                 start = position + len(piece) - len(piece.lstrip())
                 remaining.append((start, start + len(unit.text)))
                 if unit.kind == "qualification_subject":
                     subject_languages[start] = unit.language
         output.append(piece)
         position += len(piece)
+        previous_source, previous_changed = original_piece, changed
     return "".join(output), remaining, subject_languages
 
 
@@ -442,7 +456,7 @@ def translate_listings(listings, target, *, summary=False):
             title_ranges[field] = (start, start + len(role.text))
     subject_languages = {}
     for field, units in parts.items():
-        output, remaining, languages = assemble_description(units, translated)
+        output, remaining, languages = assemble_description(units, translated, target)
         if languages:
             subject_languages[field] = languages
         if remaining:
