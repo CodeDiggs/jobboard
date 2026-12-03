@@ -36,7 +36,11 @@ class OccupationWordingTests(unittest.TestCase):
                         self.assertEqual(value, expected_vi)
                     if source == 'taiwanjobs' and language == 'zh-Hant':
                         self.assertEqual(value, original)
-                    listing_translation.translate_listings([row], language, summary=True)
+                    with patch.object(listing_translation, 'translations_for', return_value={}) as cloud, \
+                            patch.object(listing_translation, 'local_translations', return_value={}) as local:
+                        listing_translation.translate_listings([row], language, summary=True)
+                        self.assertFalse(list(cloud.call_args.args[0]))
+                        self.assertFalse(local.call_args.args[0])
                     self.assertTrue(row['translation']['complete'])
                     self.assertTrue(row['translation']['reviewed'])
         for source, text in (
