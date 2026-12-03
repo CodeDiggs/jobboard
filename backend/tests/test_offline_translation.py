@@ -186,6 +186,35 @@ class OfflineListingTests(unittest.TestCase):
         for company in ('A military charity', None):
             self.assertIsNone(fixed_translation(listing_field({**notice, 'company': company}, 'title'), 'en'))
 
+    def test_machine_translation_cannot_invent_sponsorship_promises_or_refusals(self):
+        for original in ("Training is available.", "Formation proposée.",
+                         "Visa sponsorship available?", "If eligible, we offer visa sponsorship."):
+            for target, false_offer, false_denial in (
+                ("vi", "Nhà tuyển dụng có bảo lãnh thị thực.", "Nhà tuyển dụng không bảo lãnh thị thực."),
+                ("en", "We offer visa sponsorship.", "We do not offer visa sponsorship."),
+                ("fr", "Nous proposons un parrainage de visa.", "Nous ne proposons pas de parrainage de visa."),
+            ):
+                with self.subTest(original=original, target=target):
+                    self.assertFalse(plausible_output(original, false_offer, target))
+                    self.assertFalse(plausible_output(original, false_denial, target))
+        self.assertTrue(plausible_output("Training is available.", "Có chương trình đào tạo.", "vi"))
+        self.assertFalse(plausible_output("We do not offer visa sponsorship.",
+                                          "Nhà tuyển dụng không bảo lãnh thị thực. Nhà tuyển dụng có bảo lãnh thị thực.", "vi"))
+
+    def test_federal_eligibility_categories_remain_applicant_groups(self):
+        from utils.site_language import messages
+        keys = ("Land and base management", "Family of overseas employees", "Special authorities", "The public")
+        original = "Hiring paths: " + ", ".join(keys) + "\nApplications close 2026-12-31. See the official announcement for eligibility and duties."
+        for lang in LANGUAGES:
+            field = ListingField("description", original, "", "usajobs")
+            output = fixed_translation(field, lang)
+            self.assertIsNotNone(output, lang)
+            self.assertIn("2026-12-31", output)
+            for key in keys:
+                self.assertIn(key if lang == "en" else messages(lang)[key], output)
+        self.assertIn("Nhân viên đang hoặc từng làm việc theo diện có thời hạn hoặc tạm thời", fixed_translation(field, "vi"))
+        self.assertIn("quốc tịch và tư cách ứng tuyển", fixed_translation(field, "vi"))
+
     def test_affirmative_and_negative_sponsorship_across_reading_languages(self):
         from utils.translation_text import offers_sponsorship
         examples = {

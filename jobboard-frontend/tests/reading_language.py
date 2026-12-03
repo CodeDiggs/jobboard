@@ -603,6 +603,8 @@ def exercise_device_sponsorship_polarity(browser, origin):
          "Nhà tuyển dụng có bảo lãnh thị thực.", "Nhà tuyển dụng không bảo lãnh thị thực."),
         ("CH", "Kỹ thuật viên bảo trì", "Nous ne proposons pas de parrainage de visa.",
          "Nhà tuyển dụng không bảo lãnh thị thực.", "Nhà tuyển dụng có bảo lãnh thị thực."),
+        ("LU", "Tài xế", "Training is available.",
+         "Có chương trình đào tạo.", "Nhà tuyển dụng có bảo lãnh thị thực."),
     )
     for faithful in (False, True):
         context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
@@ -637,6 +639,45 @@ def exercise_device_sponsorship_polarity(browser, origin):
         finally:
             context.close()
     print("Passed affirmative and negative visa sponsorship across two browser-model fixtures", flush=True)
+
+
+def exercise_localized_forms(browser, origin):
+    # No real account is used. Route interception supplies a deterministic
+    # server error so every locale's visible validation feedback is exercised.
+    context = browser.new_context(locale="en-US", viewport={"width": 1366, "height": 850})
+    try:
+        page = context.new_page()
+        page.route("**/api/login", lambda route: route.fulfill(
+            status=401, content_type="application/json", body=json.dumps({"message": "Invalid credentials"})))
+        page.goto(origin)
+        picker = page.locator("select.language-choice")
+        languages = json.loads((ROOT / "jobboard-frontend" / "src" / "i18n" / "languages.json").read_text(encoding="utf-8"))
+        for language in languages:
+            catalog = {} if language == "en" else json.loads(
+                (ROOT / "jobboard-frontend" / "src" / "i18n" / "messages" / (language + ".json")).read_text(encoding="utf-8"))
+            tr = lambda message: catalog.get(message, message)
+            picker.select_option(language)
+            page.locator("header").get_by_role("button", name=tr("Log in"), exact=True).click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading", name=tr("Log in"))).to_be_visible()
+            dialog.get_by_label(tr("Email"), exact=True).fill("translation-fixture@example.invalid")
+            dialog.get_by_label(tr("Password"), exact=True).fill("fixture-only")
+            dialog.get_by_role("button", name=tr("Log in"), exact=True).click()
+            expect(dialog.get_by_role("alert")).to_have_text(tr("Invalid credentials"))
+            dialog.get_by_role("button", name=tr("New here? Create an account")).click()
+            expect(dialog.get_by_role("heading", name=tr("Create an account"))).to_be_visible()
+            expect(dialog.get_by_label(tr("Account type")).locator("option[value=seeker]")).to_have_text(tr("Job seeker"))
+            expect(dialog.get_by_label(tr("Account type")).locator("option[value=employer]")).to_have_text(tr("Employer or advertiser"))
+            expect(dialog.get_by_label(tr("Password"), exact=True)).to_have_attribute("placeholder", tr("At least 12 characters"))
+            dialog.get_by_role("button", name=tr("Back to log in")).click()
+            dialog.get_by_role("button", name=tr("Use a recovery code")).click()
+            expect(dialog.get_by_role("heading", name=tr("Reset password"))).to_be_visible()
+            expect(dialog.get_by_label(tr("Recovery code"))).to_be_visible()
+            expect(dialog.get_by_label(tr("New password"))).to_be_visible()
+            dialog.get_by_role("button", name=tr("Close"), exact=True).click()
+        print("Passed login, registration, reset and API error feedback in all ten reading languages", flush=True)
+    finally:
+        context.close()
 
 
 def run():
@@ -688,6 +729,7 @@ def run():
                 Job(id=20, title="Driver", country="Austria", region="Vienna", description="We offer visa sponsorship."),
                 Job(id=21, title="Maintenance technician", country="Switzerland", region="Geneva",
                     description="Nous ne proposons pas de parrainage de visa."),
+                Job(id=22, title="Driver", country="Luxembourg", region="Luxembourg", description="Training is available."),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -702,6 +744,8 @@ def run():
                         exercise(browser, origin, width)
                         print(f"Passed reading-language journey at {width}px", flush=True)
                     exercise_all_reading_languages(browser, origin)
+                    with patch.dict(app.config, {"PUBLIC_PREVIEW": False}):
+                        exercise_localized_forms(browser, origin)
                     exercise_detail_carry(browser, origin)
                     exercise_vietnamese(browser, origin)
                     exercise_location_language(browser, origin)
