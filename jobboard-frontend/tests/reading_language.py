@@ -603,7 +603,7 @@ def exercise_device_sponsorship_polarity(browser, origin):
          "Nhà tuyển dụng có bảo lãnh thị thực.", "Nhà tuyển dụng không bảo lãnh thị thực."),
         ("CH", "Kỹ thuật viên bảo trì", "Nous ne proposons pas de parrainage de visa.",
          "Nhà tuyển dụng không bảo lãnh thị thực.", "Nhà tuyển dụng có bảo lãnh thị thực."),
-        ("NO", "Tài xế", "Training is available.",
+        ("LU", "Tài xế", "Training is available.",
          "Có chương trình đào tạo.", "Nhà tuyển dụng có bảo lãnh thị thực."),
     )
     for faithful in (False, True):
@@ -729,7 +729,7 @@ def run():
                 Job(id=20, title="Driver", country="Austria", region="Vienna", description="We offer visa sponsorship."),
                 Job(id=21, title="Maintenance technician", country="Switzerland", region="Geneva",
                     description="Nous ne proposons pas de parrainage de visa."),
-                Job(id=22, title="Driver", country="Norway", region="Oslo", description="Training is available."),
+                Job(id=22, title="Driver", country="Luxembourg", region="Luxembourg", description="Training is available."),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
