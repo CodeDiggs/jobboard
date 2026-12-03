@@ -97,6 +97,7 @@ export function getJobs(params: { source?: JobSource; country?: string; region?:
 }
 
 type JobPage = { jobs: Job[]; total: number; page: number; pages: number;
+  remote_collection?: { total: number; checked: number; url: string };
   website_collection?: { name: string; total: number; url: string } };
 export const getJobPage = (query: string, signal: AbortSignal) =>
   apiRequest<JobPage>("/api/jobs?" + query, { signal, cache: "no-store" });

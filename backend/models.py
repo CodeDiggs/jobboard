@@ -85,6 +85,23 @@ class SolidPlace(db.Model):
     city = db.Column(db.String(150), primary_key=True, index=True)
 
 
+class HimalayasOffer(db.Model):
+    """Country-specific remote roles licensed for the website only."""
+    market = db.Column(db.String(2), primary_key=True)
+    guid = db.Column(db.Text, primary_key=True)
+    title = db.Column(db.Text, nullable=False)
+    company = db.Column(db.Text, nullable=False)
+    apply_url = db.Column(db.Text, nullable=False)
+    expires = db.Column(db.BigInteger, nullable=False)
+    visible_until = db.Column(db.BigInteger, nullable=False, index=True)
+
+
+class HimalayasCheck(db.Model):
+    last_success = db.Column(db.BigInteger, nullable=True)
+    market = db.Column(db.String(2), primary_key=True)
+    next_check = db.Column(db.BigInteger, nullable=False)
+
+
 class GetOnBoardOffer(db.Model):
     """Website-only inventory, separate from the board's public Job records."""
     key = db.Column(db.String(255), primary_key=True)

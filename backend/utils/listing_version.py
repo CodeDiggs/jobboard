@@ -6,7 +6,7 @@ import time
 from sqlalchemy.exc import IntegrityError
 
 from extensions import db
-from models import GetOnBoardOffer, JobDeadline, ListingRevision, SolidOffer, SourceRefresh
+from models import GetOnBoardOffer, HimalayasOffer, JobDeadline, ListingRevision, SolidOffer, SourceRefresh
 from utils.forem import version as forem_version
 from utils.mission_editions import DAY, MISSION_SOURCES
 from utils.source_policy import authorized, grant_digest, grants
@@ -37,7 +37,9 @@ def listing_version():
     website_deadline = db.select(db.func.max(SolidOffer.ends)).where(SolidOffer.ends <= int(time.time())).scalar_subquery()
     technology_deadline = db.select(db.func.max(GetOnBoardOffer.expires)).where(
         GetOnBoardOffer.expires <= int(time.time())).scalar_subquery()
-    revisions = db.session.execute(db.select(revision, latest_deadline, website_deadline, technology_deadline)).one()
+    remote_deadline = db.select(db.func.max(HimalayasOffer.visible_until)).where(
+        HimalayasOffer.visible_until <= int(time.time())).scalar_subquery()
+    revisions = db.session.execute(db.select(revision, latest_deadline, website_deadline, technology_deadline, remote_deadline)).one()
     approvals = grants()
     active = sorted((key, grant_digest(key, approvals)) for key in approvals if authorized(key, approvals))
     fresh = sorted(db.session.scalars(fresh_sources(MISSION_SOURCES | {"getonboard"})))

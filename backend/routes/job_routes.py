@@ -9,8 +9,8 @@ from flask import Blueprint, Response, abort, current_app, jsonify, request, str
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
-from models import GetOnBoardOffer, GetOnBoardPlace, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
-from utils import forem, getonboard, solid_jobs
+from models import GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
+from utils import forem, getonboard, himalayas, solid_jobs
 from utils.browse_filters import country_geography, matching_facts, requested_facts
 from utils.listing_translation import translate_listings
 from utils.countries import COUNTRIES, country_code, location_country
@@ -106,6 +106,13 @@ def listing_response(source=None):
                   "total": total, "page": page, "pages": pages}
         translate_listings(result["jobs"], request.args.get("lang"), summary=True)
         market = country_code(country)
+        if market and not facts and not region and source is None:
+            remote = himalayas.visible_offers(market).with_only_columns(db.func.count(HimalayasOffer.guid))
+            number = db.session.scalar(remote)
+            if number:
+                check = db.session.get(HimalayasCheck, market)
+                result["remote_collection"] = {"total": number, "checked": check.last_success,
+                                               "url": url_for("himalayas_website.vacancies", market=market)}
         if not facts and source is None and market in getonboard.MARKETS:
             eligible = getonboard.offers_for(market, region)
             number = db.session.scalar(eligible.with_only_columns(db.func.count(GetOnBoardOffer.key)))
@@ -167,6 +174,9 @@ def country_counts(facts=()):
     if polish:
         counts["Poland"] = counts.get("Poland", 0) + polish
     for market, count in getonboard.country_counts().items():
+        name = COUNTRIES[market].name
+        counts[name] = counts.get(name, 0) + count
+    for market, count in himalayas.country_counts().items():
         name = COUNTRIES[market].name
         counts[name] = counts.get(name, 0) + count
     return counts
