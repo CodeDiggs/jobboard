@@ -217,6 +217,7 @@ class ReadingLanguageTests(unittest.TestCase):
                 self.assertFalse(translation.pay_period_preserved("30 USD", hourly))
                 self.assertFalse(translation.pay_period_preserved("30 USD per month", "30 USD"))
         self.assertTrue(translation.pay_period_preserved("30 EUR per school year", "30 EUR mỗi năm học"))
+        self.assertTrue(translation.pay_period_preserved("30 EUR per school year", "30 EUR bagi setiap tahun persekolahan"))
         self.assertFalse(translation.pay_period_preserved("30 EUR per school year", "30 EUR mỗi năm"))
         self.assertTrue(translation.pay_period_preserved("30 PLN za godzinę", "30 PLN mỗi giờ"))
         self.assertTrue(translation.pay_period_preserved("30 SEK timlön", "30 SEK mỗi giờ"))

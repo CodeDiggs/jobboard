@@ -4,7 +4,7 @@
     "other": "時給|時間給|時薪|时薪|每小時|每小时|1時間あたり|/\\s*(?:h|hr|hour|giờ)(?![A-Za-z])"
   },
   "daily": {
-    "latin": "daily|(?:per|a) day|za den|denně|pro Tag|je Tag|Tagessatz|por día|al día|par jour|journalier|sehari|(?:setiap|per) hari|(?:mỗi|theo) ngày|daglön|per dag|za dzień|dziennie|per dag|dagloon",
+    "latin": "daily|(?:per|a) day|za den|denně|pro Tag|je Tag|Tagessatz|por día|al día|par jour|journalier|sehari|(?:setiap|per) hari|(?:mỗi|theo) ngày|daglön|per dag|za dzień|dziennie|dagloon",
     "other": "日給|日薪|日額|每日|每天|/\\s*(?:d|day|ngày)(?![A-Za-z])"
   },
   "weekly": {
@@ -16,7 +16,7 @@
     "other": "月給|月薪|每月|/\\s*(?:mo|month|tháng)(?![A-Za-z])"
   },
   "yearly": {
-    "latin": "yearly|annual(?:ly)?|(?:per|a) year|per annum|za rok|ročně|roční mzda|pro Jahr|je Jahr|jährlich|Jahresgehalt|por año(?! escolar)|al año|anual|par an|annuel(?:le)?|setahun|(?:setiap|per) tahun|(?:mỗi|theo) năm(?! học)|årslön|per år|rocznie|za rok|per jaar|jaarloon",
+    "latin": "yearly|annual(?:ly)?|(?:per|a) year|per annum|za rok|ročně|roční mzda|pro Jahr|je Jahr|jährlich|Jahresgehalt|por año(?! escolar)|al año|anual|par an|annuel(?:le)?|setahun|(?:setiap|per) tahun(?! persekolahan)|(?:mỗi|theo) năm(?! học)|årslön|per år|rocznie|per jaar|jaarloon",
     "other": "年俸|年収|年薪|年額|每年|/\\s*(?:yr|year|năm)(?![A-Za-z])"
   },
   "school_year": {
