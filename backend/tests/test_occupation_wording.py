@@ -11,6 +11,19 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_french_contract_abbreviations_only_in_labelled_fields(self):
+        from utils.site_language import ui_text
+        from utils.employment_terms import employment_line, qualified_title
+        for acronym, message in (("CDD", "Fixed-term"), ("CDI", "Permanent")):
+            original = f"Type de contrat: {acronym}"
+            for language in LANGUAGES:
+                with self.subTest(original=original, language=language):
+                    self.assertEqual(employment_line(original, language), original if language == "fr" else
+                                     ui_text(language, "Contract type: {value}", value=ui_text(language, message)))
+            self.assertIsNone(qualified_title(f"Technicien {acronym}", "choisirpublic"))
+        self.assertIsNone(employment_line("Type de contrat: CDD ou CDI", "vi"))
+        self.assertIsNone(employment_line("Contract type: CDI", "vi"))
+
     def test_swedish_schedules_preserve_workload_times_and_weekend_frequency(self):
         examples = (
             ('Arbetstid \tSkiftarbete: dag, kväll och natt, alla dagar',

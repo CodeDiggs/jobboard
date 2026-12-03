@@ -48,7 +48,7 @@ export function useListingTranslation(listing: Listing | null, language: string)
         if (base.fields[key] !== undefined) { missing.push(key); continue; }
         const text = source[key];
         if (!text) continue;
-        const value = await deviceText(text, language);
+        const value = await deviceText(text, language, undefined, key === "salary_text");
         if (value === undefined) missing.push(key);
         else if (value !== text) fields[key] = value;
       }

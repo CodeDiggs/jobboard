@@ -94,6 +94,10 @@ def employment_line(text, target):
     for part in re.split(r"(?<!\d),|,(?!\d)", value):
         part = part.strip()
         term = SPELLINGS.get(key(part))
+        # CDD and CDI are unambiguous in this labelled French contract field.
+        # Do not treat these acronyms as job-title markers or generic words.
+        if heading == ("Contract type: {value}", "fr"):
+            term = {"cdd": ("Fixed-term contract", "fr"), "cdi": ("Permanent", "fr")}.get(key(part), term)
         if term:
             message, language = term
             if message not in allowed:

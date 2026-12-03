@@ -107,14 +107,44 @@ def exercise_all_reading_languages(browser, origin):
         picker = page.locator("select.language-choice")
         assert set(picker.locator("option").evaluate_all("options => options.map(option => option.value)")) == {"auto", *expected}
         for lang, (title, salary) in expected.items():
+            catalog = {} if lang == "en" else json.loads(
+                (ROOT / "jobboard-frontend" / "src" / "i18n" / "messages" / (lang + ".json")).read_text(encoding="utf-8"))
+            localize = lambda message: catalog.get(message, message)
             picker.select_option(lang)
             expect(page.locator("html")).to_have_attribute("lang", lang)
+            page.goto(origin)
+            expect(picker).to_have_value(lang)
+            expect(page.get_by_role("heading", name=localize("International Job Board"))).to_be_visible()
+            expect(page.get_by_role("group", name=localize("Job filters"))).to_be_visible()
+            search = page.get_by_role("searchbox", name=localize("Find a country or territory"))
+            expect(search).to_have_attribute("placeholder", localize("Enter a name or country code"))
+            search.fill("TW")
+            page.locator('a.country-card[href*="country=TW"]').click()
+            expect(page.locator('select[name="visa"] option[value="sponsored"]')).to_have_text(localize("Visa sponsorship offered"))
             card = page.locator("article.job-card")
             expect(card.get_by_role("button", name=title)).to_be_visible()
             expect(card.locator(".pay")).to_have_text(salary)
             if lang == "zh-Hans":
                 expect(card.get_by_text("已核对的译文")).to_be_visible()
-        print("Passed card title and hourly pay in all ten reading languages", flush=True)
+            card.get_by_role("button", name=title, exact=True).click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading", name=title, exact=True)).to_be_visible()
+            expect(dialog.get_by_text(salary, exact=True)).to_be_visible()
+            expected_description = ("Contract type: fixed term" if lang == "en" else
+                                    localize("Contract type: {value}").format(value=localize("Fixed-term")))
+            expect(dialog.locator(".description")).to_have_text(expected_description)
+            expect(dialog.get_by_role("link", name=localize("Apply on original site"))).to_have_attribute(
+                "href", "https://example.org/publisher/5")
+            dialog.get_by_role("button", name=localize("Show original")).click()
+            expect(dialog.locator(".description")).to_have_text("Contract type: fixed term")
+            expect(dialog.get_by_text("TWD 196 時薪", exact=True)).to_be_visible()
+            dialog.get_by_role("button", name=localize("Show translation")).click()
+            expect(dialog.locator(".description")).to_have_text(expected_description)
+            dialog.get_by_role("button", name=localize("Close"), exact=True).click()
+            page.reload()
+            expect(picker).to_have_value(lang)
+            expect(page.get_by_role("button", name=title, exact=True)).to_be_visible()
+        print("Passed navigation, search, filters, card and detail, hourly pay, originals and reload in all ten reading languages", flush=True)
     finally:
         context.close()
 
@@ -515,6 +545,58 @@ def exercise_shift_schedule(browser, origin):
     print("Passed shift rotations, alternate weekends and negative conditions on mobile", flush=True)
 
 
+def exercise_device_pay_periods(browser, origin):
+    # Two unknown-format salary strings from different languages; the device
+    # model must not silently substitute or invent a payment interval.
+    examples = {
+        "30 USD per hour plus bonus": ("30 USD mỗi tháng cộng tiền thưởng", "30 USD mỗi giờ cộng tiền thưởng"),
+        "40 EUR par mois avec prime": ("40 EUR mỗi giờ cộng tiền thưởng", "40 EUR mỗi tháng cộng tiền thưởng"),
+    }
+    for faithful in (False, True):
+        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        try:
+            page = context.new_page()
+            terms = {source: choices[int(faithful)] for source, choices in examples.items()}
+            page.add_init_script("(() => { const terms = " + json.dumps(terms) + """
+                ; Object.defineProperty(window, 'LanguageDetector', {value: {
+                    availability: async () => 'available', create: async () => ({
+                        detect: async text => [{detectedLanguage: text.includes('par mois') ? 'fr' : 'en', confidence: 0.99}]
+                    })
+                }});
+                Object.defineProperty(window, 'Translator', {value: {
+                    availability: async () => 'available', create: async () => ({
+                        translate: async text => terms[text] ?? text, destroy() {}
+                    })
+                }});
+            })();""")
+            page.goto(origin + "/?country=US")
+            picker = page.locator("select.language-choice")
+            picker.select_option("vi")
+            for country, title, original in (("US", "Tài xế", "30 USD per hour plus bonus"),
+                                             ("FR", "Kỹ thuật viên bảo trì", "40 EUR par mois avec prime")):
+                page.goto(origin + "/?country=" + country)
+                expected = terms[original] if faithful else original
+                card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
+                card.scroll_into_view_if_needed()
+                expect(card.locator(".pay")).to_have_text(expected)
+                card.get_by_role("button", name="Xem chi tiết").click()
+                dialog = page.get_by_role("dialog")
+                expect(dialog.get_by_text(expected, exact=True)).to_be_visible()
+                if faithful:
+                    expect(dialog.locator(".listing-language small")).to_have_text("Bản dịch máy")
+                else:
+                    expect(dialog.locator(".listing-language small")).to_contain_text("Còn nguyên văn")
+                dialog.get_by_role("button", name="Xem bản gốc").click()
+                expect(dialog.get_by_text(original, exact=True)).to_be_visible()
+                dialog.get_by_role("button", name="Đóng", exact=True).click()
+            page.reload()
+            expect(picker).to_have_value("vi")
+            expect(page.get_by_role("button", name="Kỹ thuật viên bảo trì", exact=True)).to_be_visible()
+        finally:
+            context.close()
+    print("Passed rejected and faithful browser pay periods on two cards and their details", flush=True)
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -532,6 +614,7 @@ def run():
                 Job(id=4, title="Vacancy Notice: Fleet Coordinator", country="Malaysia", region="Kuala Lumpur",
                     apply_url="https://example.org/publisher/4"),
                 Job(id=5, title="Vacancy Notice: Driver", country="Taiwan", region="Taipei",
+                    description="Contract type: fixed term", apply_url="https://example.org/publisher/5",
                     origin=JobOrigin(source="taiwanjobs", external_id="5", salary_text="TWD 196 時薪", active=True)),
                 Job(id=6, title="Kock", country="Sweden", region="Stockholm", description=SWEDISH_DESCRIPTION,
                     origin=JobOrigin(source="platsbanken", external_id="6", active=True)),
@@ -556,6 +639,10 @@ def run():
                     origin=JobOrigin(source="nycjobs", external_id="16", salary_text="Up to USD 113,500 Annual", active=True)),
                 Job(id=17, title="CNC-operatörer sökes till Norge", country="Bosnia and Herzegovina", region="Sarajevo",
                     description="Arbetsschema: 75 % tjänst, treskift (dag, kväll och natt), varannan helg\nI gruppen för dagtid ingår inga nattpass."),
+                Job(id=18, title="Driver", country="USA", region="New York", description="Contract type: fixed term",
+                    origin=JobOrigin(source="usajobs", external_id="18", salary_text="30 USD per hour plus bonus", active=True)),
+                Job(id=19, title="Technicien de maintenance", country="France", region="Paris", description="Type de contrat: CDD",
+                    origin=JobOrigin(source="choisirpublic", external_id="19", salary_text="40 EUR par mois avec prime", active=True)),
             ])
             db.session.commit()
         with patch.object(listing_translation, "fetch_batch", side_effect=provider), sync_playwright() as playwright:
@@ -575,6 +662,7 @@ def run():
                     exercise_location_language(browser, origin)
                     app.config["TRANSLATOR_KEY"] = ""
                     exercise_device_fallback(browser, origin)
+                    exercise_device_pay_periods(browser, origin)
                     exercise_qualifications(browser, origin)
                     exercise_occupation_qualifier(browser, origin)
                     exercise_seasonal_staffing(browser, origin)

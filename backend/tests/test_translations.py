@@ -196,6 +196,52 @@ class ReadingLanguageTests(unittest.TestCase):
             self.assertNotIn('"translation"', download)
             self.assertIn("Technicien de maintenance", download)
 
+    def test_machine_salary_periods_survive_in_every_reading_language(self):
+        samples = {
+            "en": ("USD 30 per hour", "USD 30 per month"),
+            "cs": ("USD 30 za hodinu", "USD 30 měsíčně"),
+            "de": ("USD 30 pro Stunde", "USD 30 pro Monat"),
+            "es": ("USD 30 por hora", "USD 30 al mes"),
+            "fr": ("USD 30 par heure", "USD 30 par mois"),
+            "ms": ("USD 30 sejam", "USD 30 sebulan"),
+            "vi": ("USD 30 mỗi giờ", "USD 30 mỗi tháng"),
+            "ja": ("時給 USD 30", "月給 USD 30"),
+            "zh-Hans": ("USD 30 每小时", "USD 30 每月"),
+            "zh-Hant": ("USD 30 時薪", "USD 30 月薪"),
+        }
+        self.assertEqual(samples.keys(), LANGUAGES.keys())
+        for language, (hourly, monthly) in samples.items():
+            with self.subTest(language=language):
+                self.assertTrue(translation.pay_period_preserved("30 USD per hour", hourly))
+                self.assertFalse(translation.pay_period_preserved("30 USD per hour", monthly))
+                self.assertFalse(translation.pay_period_preserved("30 USD", hourly))
+                self.assertFalse(translation.pay_period_preserved("30 USD per month", "30 USD"))
+        self.assertTrue(translation.pay_period_preserved("30 EUR per school year", "30 EUR mỗi năm học"))
+        self.assertTrue(translation.pay_period_preserved("30 EUR per school year", "30 EUR bagi setiap tahun persekolahan"))
+        self.assertFalse(translation.pay_period_preserved("30 EUR per school year", "30 EUR mỗi năm"))
+        self.assertTrue(translation.pay_period_preserved("30 PLN za godzinę", "30 PLN mỗi giờ"))
+        self.assertTrue(translation.pay_period_preserved("30 SEK timlön", "30 SEK mỗi giờ"))
+
+    def test_incorrect_machine_pay_period_is_not_displayed_in_summary_or_detail(self):
+        # Unstructured employer salary fields go through machine translation, not the exact feed templates.
+        sources = {"30 USD per hour plus bonus": "30 USD mỗi tháng cộng tiền thưởng",
+                   "40 EUR par mois avec prime": "40 EUR mỗi giờ cộng tiền thưởng"}
+        corrected = {"30 USD per hour plus bonus": "30 USD mỗi giờ cộng tiền thưởng",
+                     "40 EUR par mois avec prime": "40 EUR mỗi tháng cộng tiền thưởng"}
+        with self.app.app_context(), patch.object(translation, "local_translations", return_value={}):
+            for summary in (True, False):
+                with patch.object(translation, "translations_for", return_value=sources):
+                    rows = translation.translate_listings([{"salary_text": text} for text in sources], "vi", summary=summary)
+                    for row in rows:
+                        self.assertEqual(row["translation"]["missing"], ["salary_text"])
+                        self.assertNotIn("salary_text", row["translation"]["fields"])
+                        self.assertIn(row["salary_text"], sources)
+                with patch.object(translation, "translations_for", return_value=corrected):
+                    rows = translation.translate_listings([{"salary_text": text} for text in sources], "vi", summary=summary)
+                    for row in rows:
+                        self.assertTrue(row["translation"]["complete"])
+                        self.assertEqual(row["translation"]["fields"]["salary_text"], corrected[row["salary_text"]])
+
     def test_complete_catalogs_and_named_placeholders(self):
         reference = messages("cs")
         for language in LANGUAGES.keys() - {"en"}:
