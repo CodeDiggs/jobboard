@@ -744,7 +744,8 @@ def run():
                         exercise(browser, origin, width)
                         print(f"Passed reading-language journey at {width}px", flush=True)
                     exercise_all_reading_languages(browser, origin)
-                    exercise_localized_forms(browser, origin)
+                    with patch.dict(app.config, {"PUBLIC_PREVIEW": False}):
+                        exercise_localized_forms(browser, origin)
                     exercise_detail_carry(browser, origin)
                     exercise_vietnamese(browser, origin)
                     exercise_location_language(browser, origin)
