@@ -12,6 +12,12 @@ Humanitaires Jobs supplies the live humanitarian vacancy lists in 34 further mar
 
 Jobee supplies country-filtered listings for Hong Kong and the United Arab Emirates. The checked openings included remote roles that name the eligible country. The board preserves Jobee’s link below its frame. Both publishers host their own content. Their jobs stay outside iJobBoard’s native counts, API, and visa and housing filters. [Jobee widget](https://jobee.pro/widget)
 
+## December 3 production directory check
+
+The live [country directory](https://ijoboard.com/api/countries?view=directory) returned 250 markets. Its built-in count was positive in 168 markets. The count combines indexed jobs and selected collections served by iJobBoard, including website-only Himalayas listings. It excludes publisher-hosted widgets. Among the 82 zero-count markets, 26 had a supported publisher widget configured, 54 had referral links only and two had neither a count nor a directory link (Bouvet Island and Heard Island and McDonald Islands). The API snapshot alone does not establish whether each widget or referral leads to a current vacancy.
+
+Palau has a live government job-board referral and zero counted iJobBoard vacancies. The board’s [General Manager notice](https://jobs.ministryofhrctd.pw/job/detail/7801) opened on December 3 and showed distinct resident and nonresident application paths. The Ministry’s board includes employer notices. Reuse scope and a reliable expiry or withdrawal signal remain pending with the Bureau of Human Resources. The Isle of Man page also had zero counted jobs and a government JobCentre referral. Zoho confirms delivery of the December 1 feed enquiry.
+
 ## Country pages awaiting listings
 
 At the December 2, 2026 production check, 92 country or territory pages had indexed vacancies and 84 additional pages had verified publisher collections. Of the remaining 74 pages, 72 offered a verified link to a local job board or recruitment page. The table groups these 72 by their first directory continent. Openings can expire or appear between checks. The [publisher list](../backend/data/publisher-markets.csv) identifies candidate sources for each country. The [outreach register](publisher-outreach.csv) records the owner, replies and use permissions.
