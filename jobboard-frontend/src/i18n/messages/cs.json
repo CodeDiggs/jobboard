@@ -512,5 +512,17 @@
   "Office building": "Kancelářská budova",
   "Luxury residential building": "Luxusní obytný dům",
   "Taipei Dome": "Taipei Dome",
-  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Náborová akce {date} (měsíc/den) na úřadu práce {station}"
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Náborová akce {date} (měsíc/den) na úřadu práce {station}",
+  "Job responsibilities": "Pracovní náplň",
+  "About the role": "O pracovní pozici",
+  "About the employer": "O zaměstnavateli",
+  "What we offer": "Co nabízíme",
+  "How to apply": "Jak se přihlásit",
+  "Your profile": "Váš profil",
+  "Work environment": "Pracovní prostředí",
+  "Employment conditions": "Pracovní podmínky",
+  "Scientist in {specialty}": "Vědecký pracovník – {specialty}",
+  "Senior scientist in {specialty}": "Vedoucí vědecký pracovník – {specialty}",
+  "Asphalt applications": "Aplikace asfaltu",
+  "Paints and coatings": "Barvy a nátěrové hmoty"
 }

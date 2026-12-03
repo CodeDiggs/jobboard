@@ -512,5 +512,17 @@
   "Office building": "オフィスビル",
   "Luxury residential building": "高級住宅",
   "Taipei Dome": "台北ドーム",
-  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "{date}（月/日） {station}就業サービスステーションの採用イベント"
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "{date}（月/日） {station}就業サービスステーションの採用イベント",
+  "Job responsibilities": "仕事内容",
+  "About the role": "募集職種について",
+  "About the employer": "雇用主について",
+  "What we offer": "当社が提供するもの",
+  "How to apply": "応募方法",
+  "Your profile": "求める人物像",
+  "Work environment": "職場環境",
+  "Employment conditions": "雇用条件",
+  "Scientist in {specialty}": "研究員（{specialty}）",
+  "Senior scientist in {specialty}": "上級研究員（{specialty}）",
+  "Asphalt applications": "アスファルト用途",
+  "Paints and coatings": "塗料・コーティング"
 }
