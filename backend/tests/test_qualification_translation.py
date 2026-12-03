@@ -18,6 +18,60 @@ class QualificationTranslationTests(unittest.TestCase):
         context.push()
         self.addCleanup(context.pop)
 
+    def test_reviewed_description_headings_preserve_structure_in_all_languages(self):
+        from utils.published_fields import description_heading
+        from utils.site_language import ui_text
+        examples = (("sv", "Arbetsuppgifter:", "Job responsibilities"),
+                    ("fr", "Vos missions :", "Job responsibilities"),
+                    ("de", "Ihre Aufgaben:", "Job responsibilities"),
+                    ("en", "How to apply:", "How to apply"),
+                    ("zh-Hant", "工作內容：", "Job responsibilities"),
+                    ("ja", "応募方法：", "How to apply"))
+        for source, original, message in examples:
+            for language in LANGUAGES:
+                with self.subTest(original=original, language=language):
+                    result = description_heading(original, language)
+                    punctuation = "：" if language in ("ja", "zh-Hans", "zh-Hant") else "\u00a0:" if language == "fr" else ":"
+                    self.assertEqual(result, original if language == source else ui_text(language, message) + punctuation)
+        for text in ("We offer visa sponsorship.", "What we offer: training and housing",
+                     "Arbetsuppgifter och krav", "Your profile must include a licence"):
+            self.assertIsNone(description_heading(text, "vi"))
+        original = "Arbetsuppgifter:\nEn okänd arbetsuppgift.\nSå ansöker du:"
+        row = {"description": original, "source": "platsbanken"}
+        with patch.object(listing_translation, "translations_for", return_value={}):
+            listing_translation.translate_listings([row], "vi")
+        result = row["translation"]
+        value = result["fields"]["description"]
+        self.assertEqual(value, "Nhiệm vụ công việc:\nEn okänd arbetsuppgift.\nCách ứng tuyển:")
+        self.assertEqual(result["missing"], ["description"])
+        self.assertEqual([value[a:b] for a, b in result["original_description_ranges"]], ["En okänd arbetsuppgift."])
+        self.assertEqual(row["description"], original)
+
+    def test_dense_cjk_paragraphs_can_complete_independent_sentences(self):
+        # One line below the old 480-character limit, but beyond the model's
+        # CJK-character limit. Only split at actual sentence boundaries.
+        sentence = "工作內容包含設備維護、品質檢查及生產紀錄。" * 4
+        second = "應徵者須具備相關工作經驗並遵守安全規範。" * 5
+        original = sentence + second
+        self.assertLess(len(original), 480)
+        self.assertGreater(listing_translation.cjk_count(original), 160)
+        units = listing_translation.bounded_description_pieces(original)
+        self.assertEqual("".join(units), original)
+        self.assertTrue(all(listing_translation.cjk_count(unit) <= 150 for unit in units))
+        self.assertGreater(len(units), 1)
+        row = {"description": original}
+        def translate(fields, _target):
+            return {field: "Thực hiện bảo trì thiết bị, kiểm tra chất lượng và ghi chép sản xuất."
+                    for field in fields if field.text == "工作內容包含設備維護、品質檢查及生產紀錄。"}
+        with patch.object(listing_translation, "local_translations", side_effect=translate):
+            listing_translation.translate_listings([row], "vi")
+        value = row["translation"]["fields"]["description"]
+        self.assertIn("sản xuất. Thực hiện bảo trì thiết bị", value)
+        self.assertIn("sản xuất. " + second, value)
+        self.assertIn(second, value)
+        self.assertEqual(row["translation"]["missing"], ["description"])
+        self.assertEqual("".join(value[a:b] for a,b in row["translation"]["original_description_ranges"]), second)
+
     def test_required_preferred_and_unneeded_stay_with_their_credentials(self):
         cases = {
             '🚗 B-KÖRKORT ÄR ETT KRAV FÖR TJÄNSTEN': '🚗 Bắt buộc đối với vị trí này: bằng lái xe hạng B',

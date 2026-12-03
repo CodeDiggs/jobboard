@@ -11,6 +11,28 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_research_titles_keep_the_specialty_and_seniority(self):
+        from utils.site_language import ui_text
+        examples = (
+            ("Scientist - Asphalt Applications", "Scientist in {specialty}", "Asphalt applications"),
+            ("Senior Scientist – Paints and Coatings", "Senior scientist in {specialty}", "Paints and coatings"),
+        )
+        for original, template, specialty in examples:
+            for language in LANGUAGES:
+                row = {"title": original, "source": "platsbanken"}
+                with self.subTest(original=original, language=language):
+                    with patch.object(listing_translation, "translations_for", return_value={}) as cloud, \
+                            patch.object(listing_translation, "local_translations", return_value={}) as local:
+                        listing_translation.translate_listings([row], language, summary=True)
+                        self.assertFalse(list(cloud.call_args.args[0]))
+                        self.assertFalse(local.call_args.args[0])
+                    translation = row["translation"]
+                    self.assertTrue(translation["complete"])
+                    self.assertTrue(translation["reviewed"])
+                    self.assertEqual(translation["fields"].get("title", original), original if language == "en" else
+                                     ui_text(language, template, specialty=ui_text(language, specialty)))
+        self.assertIsNone(fixed_translation(listing_field({"title": "Scientist – Asphalt Applications or Sales"}, "title"), "vi"))
+
     def test_live_swedish_and_taiwan_title_patterns_in_all_reading_languages(self):
         from utils.site_language import ui_text
         examples = (

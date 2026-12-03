@@ -512,5 +512,17 @@
   "Office building": "Bangunan pejabat",
   "Luxury residential building": "Bangunan kediaman mewah",
   "Taipei Dome": "Taipei Dome",
-  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Acara pengambilan pekerja {date} (bulan/hari) di Stesen Perkhidmatan Pekerjaan {station}"
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Acara pengambilan pekerja {date} (bulan/hari) di Stesen Perkhidmatan Pekerjaan {station}",
+  "Job responsibilities": "Tanggungjawab jawatan",
+  "About the role": "Tentang jawatan ini",
+  "About the employer": "Tentang majikan",
+  "What we offer": "Apa yang kami tawarkan",
+  "How to apply": "Cara memohon",
+  "Your profile": "Profil anda",
+  "Work environment": "Persekitaran kerja",
+  "Employment conditions": "Syarat pekerjaan",
+  "Scientist in {specialty}": "Saintis dalam bidang {specialty}",
+  "Senior scientist in {specialty}": "Saintis kanan dalam bidang {specialty}",
+  "Asphalt applications": "Aplikasi asfalt",
+  "Paints and coatings": "Cat dan salutan"
 }

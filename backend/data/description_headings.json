@@ -1,0 +1,333 @@
+{
+  "Job responsibilities": {
+    "en": [
+      "job responsibilities",
+      "responsibilities",
+      "main responsibilities",
+      "your responsibilities",
+      "duties",
+      "main duties",
+      "your tasks"
+    ],
+    "sv": [
+      "arbetsuppgifter",
+      "dina arbetsuppgifter",
+      "huvudsakliga arbetsuppgifter"
+    ],
+    "cs": [
+      "pracovní náplň",
+      "náplň práce"
+    ],
+    "de": [
+      "aufgaben",
+      "ihre aufgaben",
+      "deine aufgaben"
+    ],
+    "es": [
+      "funciones",
+      "responsabilidades del puesto"
+    ],
+    "fr": [
+      "missions du poste",
+      "vos missions",
+      "principales missions"
+    ],
+    "ms": [
+      "tanggungjawab jawatan",
+      "tanggungjawab kerja"
+    ],
+    "vi": [
+      "nhiệm vụ công việc",
+      "mô tả nhiệm vụ"
+    ],
+    "ja": [
+      "仕事内容",
+      "業務内容"
+    ],
+    "zh-Hans": [
+      "岗位职责",
+      "工作职责"
+    ],
+    "zh-Hant": [
+      "工作職責",
+      "工作內容"
+    ]
+  },
+  "About the role": {
+    "en": [
+      "about the role",
+      "about the position",
+      "about the job"
+    ],
+    "sv": [
+      "om tjänsten",
+      "om jobbet"
+    ],
+    "cs": [
+      "o pracovní pozici"
+    ],
+    "de": [
+      "über die stelle"
+    ],
+    "es": [
+      "sobre el puesto"
+    ],
+    "fr": [
+      "à propos du poste"
+    ],
+    "ms": [
+      "tentang jawatan ini"
+    ],
+    "vi": [
+      "giới thiệu về vị trí"
+    ],
+    "ja": [
+      "募集職種について"
+    ],
+    "zh-Hans": [
+      "关于该职位"
+    ],
+    "zh-Hant": [
+      "關於此職缺"
+    ]
+  },
+  "About the employer": {
+    "en": [
+      "about the employer",
+      "about us",
+      "about the company"
+    ],
+    "sv": [
+      "om arbetsgivaren",
+      "om oss",
+      "om företaget"
+    ],
+    "cs": [
+      "o zaměstnavateli",
+      "o nás"
+    ],
+    "de": [
+      "über den arbeitgeber",
+      "über uns"
+    ],
+    "es": [
+      "sobre el empleador",
+      "sobre nosotros"
+    ],
+    "fr": [
+      "à propos de l’employeur",
+      "à propos de nous"
+    ],
+    "ms": [
+      "tentang majikan",
+      "tentang kami"
+    ],
+    "vi": [
+      "giới thiệu về nhà tuyển dụng",
+      "về chúng tôi"
+    ],
+    "ja": [
+      "雇用主について",
+      "会社概要"
+    ],
+    "zh-Hans": [
+      "关于雇主",
+      "公司简介"
+    ],
+    "zh-Hant": [
+      "關於雇主",
+      "公司簡介"
+    ]
+  },
+  "What we offer": {
+    "en": [
+      "what we offer",
+      "we offer"
+    ],
+    "sv": [
+      "vad vi erbjuder",
+      "vi erbjuder"
+    ],
+    "cs": [
+      "co nabízíme",
+      "nabízíme"
+    ],
+    "de": [
+      "was wir bieten",
+      "wir bieten"
+    ],
+    "es": [
+      "qué ofrecemos",
+      "ofrecemos"
+    ],
+    "fr": [
+      "ce que nous proposons",
+      "nous proposons"
+    ],
+    "ms": [
+      "apa yang kami tawarkan"
+    ],
+    "vi": [
+      "quyền lợi và chế độ đãi ngộ"
+    ],
+    "ja": [
+      "当社が提供するもの"
+    ],
+    "zh-Hans": [
+      "我们提供的待遇"
+    ],
+    "zh-Hant": [
+      "我們提供的待遇"
+    ]
+  },
+  "How to apply": {
+    "en": [
+      "how to apply",
+      "application instructions"
+    ],
+    "sv": [
+      "så ansöker du",
+      "ansökan"
+    ],
+    "cs": [
+      "jak se přihlásit"
+    ],
+    "de": [
+      "so bewerben sie sich"
+    ],
+    "es": [
+      "cómo postularse",
+      "cómo solicitar el puesto"
+    ],
+    "fr": [
+      "comment postuler"
+    ],
+    "ms": [
+      "cara memohon"
+    ],
+    "vi": [
+      "cách ứng tuyển"
+    ],
+    "ja": [
+      "応募方法"
+    ],
+    "zh-Hans": [
+      "申请方式"
+    ],
+    "zh-Hant": [
+      "應徵方式"
+    ]
+  },
+  "Your profile": {
+    "en": [
+      "your profile",
+      "candidate profile"
+    ],
+    "sv": [
+      "din profil"
+    ],
+    "cs": [
+      "váš profil"
+    ],
+    "de": [
+      "ihr profil",
+      "dein profil"
+    ],
+    "es": [
+      "tu perfil",
+      "perfil del candidato"
+    ],
+    "fr": [
+      "votre profil",
+      "profil recherché"
+    ],
+    "ms": [
+      "profil anda"
+    ],
+    "vi": [
+      "hồ sơ ứng viên"
+    ],
+    "ja": [
+      "求める人物像"
+    ],
+    "zh-Hans": [
+      "任职者条件"
+    ],
+    "zh-Hant": [
+      "應徵者條件"
+    ]
+  },
+  "Work environment": {
+    "en": [
+      "work environment",
+      "working environment"
+    ],
+    "sv": [
+      "arbetsmiljö"
+    ],
+    "cs": [
+      "pracovní prostředí"
+    ],
+    "de": [
+      "arbeitsumfeld"
+    ],
+    "es": [
+      "entorno de trabajo"
+    ],
+    "fr": [
+      "environnement de travail"
+    ],
+    "ms": [
+      "persekitaran kerja"
+    ],
+    "vi": [
+      "môi trường làm việc"
+    ],
+    "ja": [
+      "職場環境"
+    ],
+    "zh-Hans": [
+      "工作环境"
+    ],
+    "zh-Hant": [
+      "工作環境"
+    ]
+  },
+  "Employment conditions": {
+    "en": [
+      "employment conditions",
+      "terms of employment",
+      "employment terms"
+    ],
+    "sv": [
+      "anställningsvillkor"
+    ],
+    "cs": [
+      "pracovní podmínky"
+    ],
+    "de": [
+      "beschäftigungsbedingungen"
+    ],
+    "es": [
+      "condiciones de empleo"
+    ],
+    "fr": [
+      "conditions d’emploi"
+    ],
+    "ms": [
+      "syarat pekerjaan"
+    ],
+    "vi": [
+      "điều kiện làm việc"
+    ],
+    "ja": [
+      "雇用条件"
+    ],
+    "zh-Hans": [
+      "聘用条件"
+    ],
+    "zh-Hant": [
+      "聘用條件"
+    ]
+  }
+}

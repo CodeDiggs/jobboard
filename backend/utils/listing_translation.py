@@ -34,6 +34,26 @@ CACHE_TTL = 3600
 # Split long paragraphs at complete sentences. Leave punctuation, paragraph breaks,
 # qualifications and untranslatable sentences in the original text.
 SENTENCE_END = re.compile(r"(?:[.!?](?=\s|$)|[。！？])")
+CJK = re.compile(r"[\u3400-\u9fff\u3040-\u30ff]")
+# Keep dense CJK units under the local model's existing limit when a real
+# sentence boundary exists; never cut a sentence merely to fit a budget.
+def cjk_count(text):
+    return sum(1 for _ in CJK.finditer(text))
+
+
+def bounded_description_pieces(line):
+    if len(line.strip()) <= 480 and cjk_count(line) <= 150:
+        return [line]
+    pieces, start = [], 0
+    for stop in SENTENCE_END.finditer(line):
+        part = line[start:stop.end()]
+        # CJK punctuation is a reliable boundary even in a compact sentence.
+        if stop.group() in "。！？" or len(part) >= 150:
+            pieces.append(part)
+            start = stop.end()
+    if start < len(line):
+        pieces.append(line[start:])
+    return pieces or [line]
 # Shared with installed-browser translation. Only match explicit pay-period wording;
 # neither a missing unit nor an unfamiliar unit authorizes inventing a new one.
 PAY_PERIOD_WORD = json.loads((CATALOGS / "listingCodes.json").read_text(encoding="utf-8"))["latinWord"]
@@ -63,17 +83,7 @@ def description_units(field, target):
             if sentences := qualification_sentences(line) or specialist_sentences(line, target):
                 pieces.extend(sentences)
                 continue
-            if len(line.strip()) <= 480:
-                pieces.append(line)
-                continue
-            start = 0
-            for stop in SENTENCE_END.finditer(line):
-                # Keep abbreviations and short clauses with their context.
-                if stop.end() - start >= 150:
-                    pieces.append(line[start:stop.end()])
-                    start = stop.end()
-            if start < len(line):
-                pieces.append(line[start:])
+            pieces.extend(bounded_description_pieces(line))
     context = next((p.strip()[:400] for p in pieces if len(p.strip()) >= 100), "")
     result = []
     for piece in pieces:
@@ -96,20 +106,34 @@ def description_units(field, target):
     return result if sum(bool(part.strip()) for part, _ in result) > 1 else []
 
 
-def assemble_description(units, translated):
+def assemble_description(units, translated, target):
     output, remaining, subject_languages = [], [], {}
     position = 0
+    previous_source = previous_changed = None
     for piece, unit in units:
+        original_piece = piece
+        changed = unit is not None and unit in translated and translated[unit] != unit.text
+        if unit is not None and unit in translated:
+            piece = piece.replace(unit.text, translated[unit], 1)
+        # A CJK source can join sentences without spaces. In a Latin-script
+        # rendering, add a readable separator at a split sentence boundary,
+        # but never alter untouched adjacent original passages or ranges.
+        if (target not in ("ja", "zh-Hans", "zh-Hant") and previous_source
+                and previous_source[-1:] in "。！？" and original_piece
+                and not original_piece[0].isspace() and (previous_changed or changed)
+                and output[-1] and not output[-1][-1].isspace()
+                and piece and not piece[0].isspace()):
+            output.append(" ")
+            position += 1
         if unit is not None:
-            if unit in translated:
-                piece = piece.replace(unit.text, translated[unit], 1)
-            else:
+            if unit not in translated:
                 start = position + len(piece) - len(piece.lstrip())
                 remaining.append((start, start + len(unit.text)))
                 if unit.kind == "qualification_subject":
                     subject_languages[start] = unit.language
         output.append(piece)
         position += len(piece)
+        previous_source, previous_changed = original_piece, changed
     return "".join(output), remaining, subject_languages
 
 
@@ -432,7 +456,7 @@ def translate_listings(listings, target, *, summary=False):
             title_ranges[field] = (start, start + len(role.text))
     subject_languages = {}
     for field, units in parts.items():
-        output, remaining, languages = assemble_description(units, translated)
+        output, remaining, languages = assemble_description(units, translated, target)
         if languages:
             subject_languages[field] = languages
         if remaining:

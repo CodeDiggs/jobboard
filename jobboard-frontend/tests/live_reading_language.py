@@ -94,6 +94,38 @@ def check_market(page, country, expected_source):
     expect(page.locator("select.language-choice")).to_have_value("vi", timeout=60000)
 
 
+def check_previously_audited_ids(page):
+    # Revisit exact previously observed listings, rather than assuming the
+    # first job in a continually refreshed country result is the same vacancy.
+    examples = (
+        (145454, "Röntgensjuksköterska – uppdrag i Hallands län", "vi",
+         "Kỹ thuật viên chẩn đoán hình ảnh · Đợt công tác tại tỉnh Halland"),
+        (141442, "《12/10艋舺站小徵》日班／夜班 保全員 (百貨)", "vi",
+         "Nhân viên bảo vệ · Ca ngày/ca đêm · Cửa hàng bách hóa · Buổi tuyển dụng ngày 12/10 (tháng/ngày) tại Trạm dịch vụ việc làm Bangka"),
+        (145463, "Scientist - Asphalt Applications", "vi",
+         "Nhà khoa học nghiên cứu về ứng dụng vật liệu asphalt"),
+    )
+    for job_id, original, language, expected in examples:
+        response = page.request.get(f"{ORIGIN}/api/jobs/{job_id}?lang={language}", timeout=120000)
+        if response.status == 404:
+            print("LIVE RECHECK EXPIRED:", job_id, flush=True)
+            continue
+        assert response.ok, f"Recheck {job_id}: {response.status}"
+        row = response.json()
+        if row.get("title") != original:
+            print("LIVE RECHECK SOURCE CHANGED:", job_id, flush=True)
+            continue
+        translation = row.get("translation") or {}
+        fields = translation.get("fields") or {}
+        actual = fields.get("title", row["title"])
+        print("LIVE EXACT RECHECK:", json.dumps({
+            "id": job_id, "language": language, "title": actual,
+            "expected": expected, "title_matches": actual == expected,
+            "missing": translation.get("missing"), "description_ranges": len(translation.get("original_description_ranges") or []),
+            "publisher": publisher_check(row)
+        }, ensure_ascii=False), flush=True)
+
+
 def main():
     languages = json.loads((ROOT / "languages.json").read_text(encoding="utf-8"))
     catalogs = {code: {} if code == "en" else json.loads(
@@ -162,6 +194,7 @@ def main():
             dialog.get_by_role("button", name="Đóng", exact=True).click()
             check_market(page, "SE", "platsbanken")
             check_market(page, "TW", "taiwanjobs")
+            check_previously_audited_ids(page)
         finally:
             context.close()
             browser.close()

@@ -336,9 +336,26 @@ def taiwan_security_title(field, target):
     return value if facts_preserved(field.text, value) else None
 
 
+SCIENTIFIC_TITLE = re.compile(r"(?P<senior>senior )?scientist\s+[-–—]\s+(?P<specialty>asphalt applications|paints and coatings)", re.I)
+SCIENTIFIC_SPECIALTIES = {"asphalt applications": "Asphalt applications", "paints and coatings": "Paints and coatings"}
+
+
+def scientific_title(field, target):
+    # Only translate exact known specialties. Do not reinterpret an unfamiliar
+    # qualifier or infer a degree, seniority, employer, or research subject.
+    body, suffix = title_parts(field, target)
+    match = SCIENTIFIC_TITLE.fullmatch(body)
+    if not match:
+        return None
+    if target == "en":
+        return field.text
+    message = "Senior scientist in {specialty}" if match["senior"] else "Scientist in {specialty}"
+    return ui_text(target, message, specialty=ui_text(target, SCIENTIFIC_SPECIALTIES[match["specialty"].casefold()])) + suffix
+
+
 def reviewed_occupation(field, target):
     value = (occupation_title(field, target) or hiring_title(field, target)
-             or structured_assignment_title(field, target) or taiwan_security_title(field, target)
+             or scientific_title(field, target) or structured_assignment_title(field, target) or taiwan_security_title(field, target)
              or assignment_heading(field.text, target))
     if value is None and (qualified := swedish_title_qualifier(field, target)):
         value = qualified.reviewed(target)

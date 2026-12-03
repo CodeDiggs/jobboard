@@ -233,7 +233,34 @@ def swedish_date_notice(text, target):
     return None
 
 
+# These aliases represent whole section headings, not qualification or benefit claims.
+DESCRIPTION_HEADINGS = {}
+for message, languages in json.loads(
+        (Path(__file__).resolve().parents[1] / "data" / "description_headings.json").read_text(encoding="utf-8")).items():
+    for language, forms in languages.items():
+        for form in forms:
+            DESCRIPTION_HEADINGS.setdefault(form.casefold(), []).append((language, message))
+
+
+def description_heading(text, target):
+    if "\n" in text or "\r" in text or len(text) > 120:
+        return None
+    body = text.rstrip()
+    punctuation = body[-1:] if body[-1:] in (":", "：") else ""
+    key = " ".join(normalize("NFC", (body[:-1] if punctuation else body)).casefold().split())
+    candidates = DESCRIPTION_HEADINGS.get(key, ())
+    if len({message for _, message in candidates}) != 1:
+        return None
+    if any(language == target for language, _ in candidates):
+        return text
+    message = candidates[0][1]
+    ending = ("：" if target in ("ja", "zh-Hans", "zh-Hant") else "\u00a0:" if target == "fr" else ":") if punctuation else ""
+    return ui_text(target, message) + ending
+
+
 def published_description(text, target, source, employer=""):
+    if value := description_heading(text, target):
+        return value
     if value := employer_passage(text, target, source, employer):
         return value
     if value := employment_line(text, target):

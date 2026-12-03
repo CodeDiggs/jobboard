@@ -512,5 +512,17 @@
   "Office building": "商辦大樓",
   "Luxury residential building": "豪宅",
   "Taipei Dome": "臺北大巨蛋",
-  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "{date}（月/日）{station}就業服務站徵才活動"
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "{date}（月/日）{station}就業服務站徵才活動",
+  "Job responsibilities": "工作職責",
+  "About the role": "關於此職缺",
+  "About the employer": "關於雇主",
+  "What we offer": "我們提供的待遇",
+  "How to apply": "應徵方式",
+  "Your profile": "應徵者條件",
+  "Work environment": "工作環境",
+  "Employment conditions": "聘用條件",
+  "Scientist in {specialty}": "研究人員（{specialty}）",
+  "Senior scientist in {specialty}": "資深研究人員（{specialty}）",
+  "Asphalt applications": "瀝青應用",
+  "Paints and coatings": "塗料與塗層"
 }

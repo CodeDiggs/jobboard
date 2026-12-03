@@ -736,6 +736,31 @@ def exercise_structured_publisher_titles(browser, origin):
         context.close()
 
 
+def exercise_description_headings(browser, origin):
+    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined});")
+        page.goto(origin + "/?country=IS")
+        for role, original, rendered in (
+            ("Tài xế", "Arbetsuppgifter:\nEn okänd arbetsuppgift.\nSå ansöker du:",
+             "Nhiệm vụ công việc:\nEn okänd arbetsuppgift.\nCách ứng tuyển:"),
+            ("Nhân viên kho", "Vos missions :\nUne tâche non reconnue.\nComment postuler :",
+             "Nhiệm vụ công việc:\nUne tâche non reconnue.\nCách ứng tuyển:"),
+        ):
+            card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=role, exact=True))
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.locator(".description")).to_have_text(rendered)
+            expect(dialog.locator(".listing-language small")).to_contain_text("Còn nguyên văn")
+            dialog.get_by_role("button", name="Xem bản gốc", exact=True).click()
+            expect(dialog.locator(".description")).to_have_text(original)
+            dialog.get_by_role("button", name="Đóng", exact=True).click()
+    finally:
+        context.close()
+    print("Passed independently translated Swedish and French description headings and original toggles", flush=True)
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -830,6 +855,15 @@ def run():
                         ])
                         db.session.commit()
                     exercise_structured_publisher_titles(browser, origin)
+                    with app.app_context():
+                        db.session.add_all([
+                            Job(id=29, title="Driver", country="Iceland", region="Reykjavík",
+                                description="Arbetsuppgifter:\nEn okänd arbetsuppgift.\nSå ansöker du:"),
+                            Job(id=30, title="Warehouse worker", country="Iceland", region="Reykjavík",
+                                description="Vos missions :\nUne tâche non reconnue.\nComment postuler :"),
+                        ])
+                        db.session.commit()
+                    exercise_description_headings(browser, origin)
                 finally:
                     browser.close()
             finally:

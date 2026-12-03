@@ -512,5 +512,17 @@
   "Office building": "Bürogebäude",
   "Luxury residential building": "Luxuswohngebäude",
   "Taipei Dome": "Taipei Dome",
-  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Bewerberveranstaltung {date} (Monat/Tag) bei der Arbeitsvermittlungsstelle {station}"
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Bewerberveranstaltung {date} (Monat/Tag) bei der Arbeitsvermittlungsstelle {station}",
+  "Job responsibilities": "Aufgaben",
+  "About the role": "Über die Stelle",
+  "About the employer": "Über den Arbeitgeber",
+  "What we offer": "Was wir bieten",
+  "How to apply": "So bewerben Sie sich",
+  "Your profile": "Ihr Profil",
+  "Work environment": "Arbeitsumfeld",
+  "Employment conditions": "Beschäftigungsbedingungen",
+  "Scientist in {specialty}": "Wissenschaftler – {specialty}",
+  "Senior scientist in {specialty}": "Senior-Wissenschaftler – {specialty}",
+  "Asphalt applications": "Asphaltanwendungen",
+  "Paints and coatings": "Farben und Beschichtungen"
 }

@@ -512,5 +512,17 @@
   "Office building": "Tòa nhà văn phòng",
   "Luxury residential building": "Tòa nhà căn hộ cao cấp",
   "Taipei Dome": "Taipei Dome (Đài Bắc)",
-  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Buổi tuyển dụng ngày {date} (tháng/ngày) tại Trạm dịch vụ việc làm {station}"
+  "Recruitment event {date} (MM/DD) at {station} Employment Service Station": "Buổi tuyển dụng ngày {date} (tháng/ngày) tại Trạm dịch vụ việc làm {station}",
+  "Job responsibilities": "Nhiệm vụ công việc",
+  "About the role": "Giới thiệu về vị trí",
+  "About the employer": "Giới thiệu về nhà tuyển dụng",
+  "What we offer": "Quyền lợi và chế độ đãi ngộ",
+  "How to apply": "Cách ứng tuyển",
+  "Your profile": "Tiêu chí về ứng viên",
+  "Work environment": "Môi trường làm việc",
+  "Employment conditions": "Điều kiện làm việc",
+  "Scientist in {specialty}": "Nhà khoa học nghiên cứu về {specialty}",
+  "Senior scientist in {specialty}": "Nhà khoa học cấp cao nghiên cứu về {specialty}",
+  "Asphalt applications": "ứng dụng vật liệu asphalt",
+  "Paints and coatings": "sơn và lớp phủ"
 }
