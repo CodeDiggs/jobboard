@@ -4,13 +4,16 @@ import type { Language } from "../i18n/locale";
 export type PublisherCollection = {
   name: string;
   url: string;
-  publisher: "unvacancies.org" | "Humanitaires Jobs" | "Jobee";
+  publisher: "unvacancies.org" | "Humanitaires Jobs" | "Jobee" | "Work in Belize";
   location: string;
 };
 
 export function publisherCollection(country?: Country): PublisherCollection | undefined {
   if (!country) return;
   for (const board of country.boards) {
+    if (country.code === "BZ" && board.url === "https://www.workinbelize.com/") {
+      return { ...board, publisher: "Work in Belize", location: country.code };
+    }
     const dutyStation = /^https:\/\/unvacancies\.org\/jobs\/location\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(board.url);
     if (dutyStation) return { ...board, publisher: "unvacancies.org", location: dutyStation[1] };
     if (/^https:\/\/humanitairejobs\.org\/en\/country\/[a-z0-9-]+\/$/.test(board.url)) {
@@ -30,6 +33,9 @@ export function widgetUrl({ publisher, location }: PublisherCollection, theme: "
       n: "5", theme: theme === "dark" ? "sombre" : "clair",
     });
     return "https://humanitairejobs.org/widget/?" + query;
+  }
+  if (publisher === "Work in Belize") {
+    return "/boards/work-in-belize?" + new URLSearchParams({ lang: language, theme });
   }
   if (publisher === "Jobee") return "https://jobee.pro/embed/jobs?country=" + location;
   return `https://unvacancies.org/embed/jobs/limit/5/location/${location}/ref/ijobboard/theme/${theme}`;
