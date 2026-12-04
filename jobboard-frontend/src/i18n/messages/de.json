@@ -524,5 +524,7 @@
   "Scientist in {specialty}": "Wissenschaftler – {specialty}",
   "Senior scientist in {specialty}": "Senior-Wissenschaftler – {specialty}",
   "Asphalt applications": "Asphaltanwendungen",
-  "Paints and coatings": "Farben und Beschichtungen"
+  "Paints and coatings": "Farben und Beschichtungen",
+  "Publisher interface language: {language}.": "Sprache der Anbieteroberfläche: {language}.",
+  "This collection is supplied by the publisher. Listing text may be in its original language.": "Diese Sammlung wird vom Anbieter bereitgestellt. Stellenanzeigen können in der Originalsprache erscheinen."
 }

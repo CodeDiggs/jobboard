@@ -106,6 +106,8 @@ def check_previously_audited_ids(page):
         (145463, "Scientist - Asphalt Applications", "vi",
          "Nhà khoa học nghiên cứu về ứng dụng vật liệu asphalt"),
         (145635, "HR Business Partner", "vi", "Chuyên viên đối tác nhân sự (HRBP)"),
+        (36402, "Mécanicien PL - SDIS de La Réunion", "vi", "Thợ sửa xe hạng nặng · SDIS de La Réunion"),
+        (36402, "Mécanicien PL - SDIS de La Réunion", "zh-Hans", "重型车辆维修技师 · SDIS de La Réunion"),
     )
     for job_id, original, language, expected in examples:
         response = page.request.get(f"{ORIGIN}/api/jobs/{job_id}?lang={language}", timeout=120000)

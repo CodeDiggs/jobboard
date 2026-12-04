@@ -69,6 +69,10 @@
     {
       "source": "\\b(?:inga helgpass|inget helgarbete|no weekend (?:work|shifts?))\\b",
       "meaning": "không.{0,34}cuối tuần"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "(?:thợ|kỹ thuật viên|nhân viên).{0,40}(?:sửa|bảo dưỡng|bảo trì|cơ khí).{0,40}(?:xe hạng nặng|xe tải|xe trọng tải lớn|xe tải nặng|xe cơ giới hạng nặng)"
     }
   ],
   "en": [
@@ -127,6 +131,10 @@
     {
       "source": "\\b(?:inga helgpass|inget helgarbete|no weekend (?:work|shifts?))\\b",
       "meaning": "\\b(?:no|without|not required to work)\\b.{0,25}\\bweekend"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "(?:heavy[- ](?:duty|vehicle).{0,30}(?:mechanic|technician)|(?:mechanic|technician).{0,30}(?:heavy[- ](?:duty|vehicle)|trucks?)|truck mechanic)"
     }
   ],
   "es": [
@@ -137,6 +145,10 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*\\b(?:desde|mínim[oa]|al menos|a partir de)\\b)(?=[\\s\\S]*\\b(?:hasta|máxim[oa]|como máximo)\\b)"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "mecánic[oa].{0,40}(?:vehículos pesados|camiones)"
     }
   ],
   "de": [
@@ -147,6 +159,10 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*\\b(?:ab|mindestens|mindestlohn|mindestens)\\b)(?=[\\s\\S]*\\b(?:bis zu|höchstens|maximal)\\b)"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "(?:nutzfahrzeugmechaniker|(?:lkw|lastkraftwagen).{0,20}(?:mechaniker|mechatroniker)|mechaniker.{0,40}(?:nutzfahrzeug|lkw))"
     }
   ],
   "cs": [
@@ -157,6 +173,10 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*(?:\\bod\\b|nejméně|minimálně))(?=[\\s\\S]*(?:\\baž|maximálně|nejvýše))"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "(?:mechanik.{0,36}(?:nákladních|těžkých)|(?:nákladních|těžkých).{0,36}mechanik)"
     }
   ],
   "fr": [
@@ -167,6 +187,10 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*(?:à partir de|au moins|minimum|dès ))(?=[\\s\\S]*(?:jusqu[’\\x27]à|au (?:plus|maximum)|maximum))"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "mécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)"
     }
   ],
   "ms": [
@@ -177,6 +201,10 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*(?:sekurang-kurangnya|bermula|minimum|mulai|daripada))(?=[\\s\\S]*(?:sehingga|maksimum|paling tinggi))"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "mekanik.{0,30}(?:kenderaan berat|lori)"
     }
   ],
   "ja": [
@@ -187,6 +215,10 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*(?:以上|最低|から))(?=[\\s\\S]*(?:以下|まで|最大|上限))"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "(?:大型車両|大型自動車|大型トラック).{0,20}(?:整備|修理)"
     }
   ],
   "zh-Hans": [
@@ -197,6 +229,10 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*(?:起|至少|最低|不低于|以上))(?=[\\s\\S]*(?:最高|至多|最多|不超过|以下|上限))"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "(?:重型车辆|重型汽车|重型卡车|重型货车).{0,12}(?:维修|修理|机修|保养)"
     }
   ],
   "zh-Hant": [
@@ -207,6 +243,10 @@
     {
       "source": "^Up to (?:CZK|USD|EUR|TWD) [0-9]",
       "meaning": "^(?![\\s\\S]*(?:起|至少|最低|不低於|以上))(?=[\\s\\S]*(?:最高|至多|最多|不超過|以下|上限))"
+    },
+    {
+      "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
+      "meaning": "(?:重型車輛|重型汽車|重型卡車|重型貨車).{0,12}(?:維修|修理|機修|保養)"
     }
   ]
 }

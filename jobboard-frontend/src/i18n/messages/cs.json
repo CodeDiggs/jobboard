@@ -524,5 +524,7 @@
   "Scientist in {specialty}": "Vědecký pracovník – {specialty}",
   "Senior scientist in {specialty}": "Seniorní vědecký pracovník – {specialty}",
   "Asphalt applications": "Aplikace asfaltu",
-  "Paints and coatings": "Barvy a nátěrové hmoty"
+  "Paints and coatings": "Barvy a nátěrové hmoty",
+  "Publisher interface language: {language}.": "Jazyk rozhraní vydavatele: {language}.",
+  "This collection is supplied by the publisher. Listing text may be in its original language.": "Tuto kolekci poskytuje vydavatel. Text nabídek může být v původním jazyce."
 }
