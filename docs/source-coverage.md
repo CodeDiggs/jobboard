@@ -4,6 +4,8 @@ Reviewed December 3, 2026 for the CodeDiggs International Job Board. An entry in
 
 Himalayas confirmed on December 3 that iJobBoard may display remote vacancies on its ad-supported website. The country pages show a selection from the first page of a country-specific search, limited to notices that name that country as their sole eligible location. These roles describe where the applicant can work remotely. Each notice links to Himalayas and preserves the original application URL. Search results are checked twice daily, disappear on expiry and are hidden after 24 hours without a successful check. The hosted website stores these records separately from public feeds and preview builds. [Himalayas developer guidance](https://himalayas.app/api) · [API terms](https://himalayas.app/terms)
 
+Expansion of the Himalayas integration is on hold pending written clarification of whether clause 27 applies to the existing website feed. CodeDiggs sent that question on December 4. [Publisher outreach register](publisher-outreach.csv)
+
 ## Publisher-hosted collections
 
 Country pages offer an independent unvacancies.org widget where a location supplied by its partner kit had openings on December 2. We checked 72 country or city filters against the publisher. Seventy-one showed vacancies. Botswana was empty. Forty-eight of those 71 markets had no counted iJobBoard vacancies at the time. A city-specific selection is labelled with the city. Readers see the publisher’s own live results, deadlines and application links. Its records stay outside the local database, totals, benefits filters and public API. The partnership desk confirmed receipt of our request about additional markets and reuse rights. [Publisher kit](https://unvacancies.org/partners)
