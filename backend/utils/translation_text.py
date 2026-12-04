@@ -414,10 +414,28 @@ def taiwan_accounting_title(field, target):
     return role + " · " + ui_text(target, TAIWAN_CITY[match["city"]])
 
 
+LEAN_TITLE = re.compile(r"(?P<role>lean (?:manufacturing )?engineer)\s+[-–—]\s+(?P<industry>automotive|manufacturing)", re.I)
+LEAN_INDUSTRIES = {"automotive": "Automotive industry", "manufacturing": "Manufacturing industry"}
+
+
+def lean_engineer_title(field, target):
+    body, suffix = title_parts(field, target)
+    match = LEAN_TITLE.fullmatch(body)
+    if not match:
+        return None
+    if target == "en":
+        return field.text
+    role = occupation_title(field._replace(text=match["role"], language="en"), target)
+    if role:
+        return role + " · " + ui_text(target, LEAN_INDUSTRIES[match["industry"].casefold()]) + suffix
+    return None
+
+
 def reviewed_occupation(field, target):
     value = (occupation_title(field, target) or hiring_title(field, target)
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
              or taiwan_accounting_title(field, target) or scientific_title(field, target)
+             or lean_engineer_title(field, target)
              or structured_assignment_title(field, target) or taiwan_security_title(field, target)
              or assignment_heading(field.text, target))
     if value is None and (qualified := swedish_title_qualifier(field, target)):

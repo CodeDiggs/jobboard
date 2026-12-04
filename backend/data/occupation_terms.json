@@ -1105,5 +1105,59 @@
         "Kostenbuchhalterin"
       ]
     }
+  },
+  "Policy officer": {
+    "cs": "Pracovník pro tvorbu politik",
+    "de": "Referent für Politikentwicklung",
+    "es": "Especialista en políticas",
+    "fr": "Chargé de mission en politiques publiques",
+    "ms": "Pegawai dasar",
+    "vi": "Chuyên viên chính sách",
+    "ja": "政策担当官",
+    "zh-Hans": "政策专员",
+    "zh-Hant": "政策專員",
+    "aliases": {
+      "nl": [
+        "Beleidsmedewerker"
+      ]
+    }
+  },
+  "Senior policy officer": {
+    "cs": "Seniorní pracovník pro tvorbu politik",
+    "de": "Erfahrener Referent für Politikentwicklung",
+    "es": "Especialista sénior en políticas",
+    "fr": "Chargé de mission senior en politiques publiques",
+    "ms": "Pegawai kanan dasar",
+    "vi": "Chuyên viên chính sách cấp cao",
+    "ja": "上級政策担当官",
+    "zh-Hans": "高级政策专员",
+    "zh-Hant": "資深政策專員",
+    "aliases": {
+      "nl": [
+        "Senior beleidsmedewerker"
+      ]
+    }
+  },
+  "Lean engineer": {
+    "cs": "Inženýr pro zlepšování procesů metodou Lean",
+    "de": "Lean-Ingenieur für Prozessverbesserung",
+    "es": "Ingeniero de mejora de procesos Lean",
+    "fr": "Ingénieur en amélioration des processus Lean",
+    "ms": "Jurutera penambahbaikan proses Lean",
+    "vi": "Kỹ sư cải tiến quy trình theo phương pháp Lean",
+    "ja": "リーンプロセス改善エンジニア",
+    "zh-Hans": "精益流程改进工程师",
+    "zh-Hant": "精實流程改善工程師"
+  },
+  "Lean manufacturing engineer": {
+    "cs": "Inženýr štíhlé výroby",
+    "de": "Ingenieur für Lean Manufacturing",
+    "es": "Ingeniero de producción Lean",
+    "fr": "Ingénieur en production Lean",
+    "ms": "Jurutera pembuatan Lean",
+    "vi": "Kỹ sư sản xuất tinh gọn (Lean)",
+    "ja": "リーン生産技術エンジニア",
+    "zh-Hans": "精益生产工程师",
+    "zh-Hant": "精實生產工程師"
   }
 }

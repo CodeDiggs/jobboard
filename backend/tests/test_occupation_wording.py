@@ -11,6 +11,20 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_lean_engineering_preserves_industry_and_technical_occupation(self):
+        examples = (
+            ("Lean Engineer – Automotive", "Kỹ sư cải tiến quy trình theo phương pháp Lean · Ngành ô tô"),
+            ("Lean Manufacturing Engineer – Manufacturing", "Kỹ sư sản xuất tinh gọn (Lean) · Ngành sản xuất"),
+        )
+        for original, expected in examples:
+            field = listing_field({"source": "platsbanken", "title": original}, "title")
+            self.assertEqual(fixed_translation(field, "vi"), expected)
+            for language in LANGUAGES:
+                result = fixed_translation(field, language)
+                self.assertIsNotNone(result, (original, language))
+                self.assertTrue(facts_preserved(original, result))
+        self.assertIsNone(fixed_translation(listing_field({"title": "Lean Engineer – Automotive or Sales"}, "title"), "vi"))
+
     def test_swedish_subject_and_taiwan_cost_accounting_titles(self):
         examples = (
             ("platsbanken", "Gymnasielärare i svenska", "Giáo viên môn tiếng Thụy Điển ở bậc THPT"),

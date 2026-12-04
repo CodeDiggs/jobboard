@@ -110,7 +110,9 @@ def check_previously_audited_ids(page):
         (36402, "Mécanicien PL - SDIS de La Réunion", "zh-Hans", "重型车辆维修技师 · SDIS de La Réunion"),
         (151302, "Gymnasielärare i svenska", "vi", "Giáo viên môn tiếng Thụy Điển ở bậc THPT"),
         (150980, "成本會計（台北）", "vi", "Kế toán chi phí · Đài Bắc"),
+        (145641, "Lean Engineer – Automotive", "vi", "Kỹ sư cải tiến quy trình theo phương pháp Lean · Ngành ô tô"),
     )
+    failures = []
     for job_id, original, language, expected in examples:
         response = page.request.get(f"{ORIGIN}/api/jobs/{job_id}?lang={language}", timeout=120000)
         if response.status == 404:
@@ -135,6 +137,10 @@ def check_previously_audited_ids(page):
             "description_sha256": hashlib.sha256((row.get("description") or "").encode()).hexdigest(),
             "publisher": publisher_check(row)
         }, ensure_ascii=False), flush=True)
+        # The previous reviewed rules are already deployed. A successful
+        # HTTP response alone is not proof that a known translation is fixed.
+        if job_id != 145641 and actual != expected:
+            failures.append((job_id, language, actual))
         if job_id == 145463 and "description" in (translation.get("missing") or []):
             # One repeat request measures whether accepted partial work survives
             # a retry. Do not print or persist the employer's description.
@@ -149,6 +155,27 @@ def check_previously_audited_ids(page):
                     "untranslated_characters": sum(b-a for a,b in ranges) if ranges else
                         len(again.get("description") or "") if "description" in (next_translation.get("missing") or []) else 0,
                 }, ensure_ascii=False), flush=True)
+    assert not failures, f"Previously deployed title corrections regressed: {failures}"
+
+
+def check_publisher_language_notice(page, catalogs):
+    # Verify the actual live host and the configured external frame language.
+    # Do not download or alter the publisher's restricted vacancy text.
+    page.route("https://humanitairejobs.org/widget/**", lambda route: route.abort())
+    try:
+        page.goto(ORIGIN + "/?country=KM", wait_until="domcontentloaded", timeout=60000)
+        picker = page.locator("select.language-choice")
+        for language in ("vi", "zh-Hans"):
+            picker.select_option(language)
+            catalog = catalogs[language]
+            interface_name = page.evaluate("lang => new Intl.DisplayNames(lang, {type: 'language'}).of('en')", language)
+            notice = page.get_by_test_id("publisher-original-language")
+            expect(notice).to_contain_text(catalog["Publisher interface language: {language}."].replace("{language}", interface_name), timeout=60000)
+            expect(notice).to_contain_text(catalog["This collection is supplied by the publisher. Listing text may be in its original language."])
+            expect(page.locator('iframe.publisher-widget[src*="humanitairejobs.org"]')).to_have_attribute("src", re.compile(r"langue=en"))
+            print("LIVE COMOROS ORIGINAL-LANGUAGE NOTICE:", language, notice.inner_text(), flush=True)
+    finally:
+        page.unroute("https://humanitairejobs.org/widget/**")
 
 
 def main():
@@ -220,6 +247,7 @@ def main():
             check_market(page, "SE", "platsbanken")
             check_market(page, "TW", "taiwanjobs")
             check_previously_audited_ids(page)
+            check_publisher_language_notice(page, catalogs)
         finally:
             context.close()
             browser.close()

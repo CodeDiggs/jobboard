@@ -42,8 +42,34 @@ function sameLanguage(source: string, target: string) {
 const word = listingCodes.latinWord;
 const payPeriodPatterns = Object.entries(payPeriods).map(([period, patterns]) =>
   [period, new RegExp(`(?<![${word}])(?:${patterns.latin})(?![${word}])|(?:${patterns.other})`, "iu")] as const);
-function salaryPeriods(text: string) {
-  return payPeriodPatterns.filter(([, pattern]) => pattern.test(text.normalize("NFC"))).map(([period]) => period).join(",");
+function payPeriodSequence(text: string) {
+  const matches = payPeriodPatterns.flatMap(([period, pattern]) =>
+    Array.from(text.normalize("NFC").matchAll(new RegExp(pattern.source, "giu")),
+      match => ({ start: match.index, length: match[0].length, period })));
+  matches.sort((a, b) => a.start - b.start || b.length - a.length || a.period.localeCompare(b.period));
+  const result: string[] = [];
+  let end = -1;
+  for (const match of matches) if (match.start >= end) {
+    result.push(match.period);
+    end = match.start + match.length;
+  }
+  return result;
+}
+
+function payClauseSignatures(text: string) {
+  return text.split(/[;；\r\n|]+/u).map(clause => ({
+    numbers: clause.match(/\p{Nd}+/gu) ?? [], periods: payPeriodSequence(clause),
+  })).filter(clause => clause.numbers.length && clause.periods.length);
+}
+
+function salaryPeriodsPreserved(source: string, value: string) {
+  const original = payPeriodSequence(source), translated = payPeriodSequence(value);
+  const kinds = [...new Set(original)].sort();
+  if (kinds.join(",") !== [...new Set(translated)].sort().join(",")) return false;
+  if (kinds.length <= 1) return true;
+  if (original.join(",") !== translated.join(",")) return false;
+  const clauses = payClauseSignatures(source);
+  return clauses.length < 2 || JSON.stringify(clauses) === JSON.stringify(payClauseSignatures(value));
 }
 const code = `(?<![${word}])(?:${listingCodes.code})(?![${word}])`;
 const facts = new RegExp(String.raw`https?://[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|${code}|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]`, "gu");
@@ -55,9 +81,9 @@ function listedFacts(text: string) {
   return JSON.stringify(Array.from(text.matchAll(facts)).filter(match => !endings?.has(match.index)).map(match => match[0]).sort());
 }
 
-export async function deviceText(text: string, target: string, sourceHint?: string, salary = false): Promise<string | undefined> {
+export async function deviceText(text: string, target: string, sourceHint?: string, salary = false, revision?: string | null): Promise<string | undefined> {
   if (!device.Translator || text.length > 12000) return;
-  const key = JSON.stringify([target, text, sourceHint, salary]);
+  const key = JSON.stringify([target, text, sourceHint, salary, revision]);
   const cached = cache.get(key);
   if (cached !== undefined) return cached;
   try {
@@ -89,7 +115,7 @@ export async function deviceText(text: string, target: string, sourceHint?: stri
       const repetitions = value.match(/([\p{L}\p{M}]{2,12})(?:[ \t]*\1){3,}/giu) ?? [];
       if (!value.trim() || !sameFacts || !sameNumbers || repetitions.some(part => !text.toLowerCase().includes(part.toLowerCase()))) return;
     }
-    if (salary && salaryPeriods(text) !== salaryPeriods(value)) return;
+    if (salary && !salaryPeriodsPreserved(text, value)) return;
     if (specialistPatterns.get(target)?.some(term => term.source.test(text) && !term.meaning.test(value))) return;
     if (sourceHint && strengthPatterns.get(target)?.test(value)) return;
     if (sourceHint === "sv") {

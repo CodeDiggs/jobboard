@@ -358,6 +358,32 @@ class OfflineListingTests(unittest.TestCase):
             with patch.object(progress, "time", return_value=progress.time() + progress.TTL + 10):
                 self.assertEqual(progress.load(path, [field], "vi"), {})
 
+    def test_progress_cache_survives_separate_interpreter_processes(self):
+        import subprocess
+        import sys
+        from utils import translation_progress as progress
+        from utils.translation_text import ListingField
+        with TemporaryDirectory() as folder:
+            path = str(Path(folder) / "progress.sqlite3")
+            script = """
+from utils.translation_progress import save, load, revision
+from utils.translation_text import ListingField
+import json, sys
+field = ListingField("description", "Public fixture passage.", "", "platsbanken")
+if sys.argv[2] == "write":
+    save(sys.argv[1], {field: "Đoạn văn kiểm thử."}, "vi")
+else:
+    print(json.dumps({"value": load(sys.argv[1], [field], "vi").get(field), "revision": revision()}))
+"""
+            backend = Path(progress.__file__).resolve().parents[1]
+            subprocess.run([sys.executable, "-c", script, path, "write"], cwd=backend, check=True,
+                           capture_output=True, text=True, timeout=30)
+            result = subprocess.run([sys.executable, "-c", script, path, "read"], cwd=backend, check=True,
+                                    capture_output=True, text=True, timeout=30)
+            self.assertTrue(Path(path).is_file())
+            import json
+            self.assertEqual(json.loads(result.stdout), {"value": "Đoạn văn kiểm thử.", "revision": progress.revision()})
+
     def test_progress_cache_excludes_restricted_and_contact_bearing_fields(self):
         from utils import translation_progress as progress
         with TemporaryDirectory() as folder:
@@ -557,6 +583,64 @@ class OfflineListingTests(unittest.TestCase):
             self.assertEqual(fixed_translation(field, "en"), title)
             self.assertTrue(facts_preserved(title, expected))
             self.assertIsNone(fixed_translation(field._replace(text=title + " with extra duties"), "vi"))
+
+    def test_dutch_language_version_qualifiers_keep_role_and_original_names(self):
+        from utils.employment_terms import qualified_title
+        from utils.site_language import ui_text
+        for source, original, role, label in (
+            ("werkensx", "Senior Policy Officer (Engels)", "Senior policy officer", "English-language version"),
+            ("werkencw", "Senior beleidsmedewerker (Nederlands)", "Senior policy officer", "Dutch-language version"),
+            ("werkennl", "Policy Officer (Engels)", "Policy officer", "English-language version"),
+        ):
+            for language in LANGUAGES:
+                with self.subTest(source=source, original=original, target=language):
+                    field = listing_field({"source": source, "title": original}, "title")
+                    value = fixed_translation(field, language)
+                    self.assertIsNotNone(value)
+                    self.assertTrue(facts_preserved(original, value))
+                    self.assertTrue(value.endswith(ui_text(language, label)))
+                    if language == "vi":
+                        self.assertEqual(value, ("Chuyên viên chính sách cấp cao" if role.startswith("Senior") else
+                                                 "Chuyên viên chính sách") + " · " + ui_text(language, label))
+                    if language == "zh-Hans":
+                        self.assertNotIn("恩格斯", value)
+                    row = {"source": source, "title": original}
+                    with patch.object(listing_translation, "translations_for", return_value={}) as cloud, \
+                            patch.object(listing_translation, "local_translations", return_value={}) as local:
+                        listing_translation.translate_listings([row], language, summary=True)
+                        self.assertFalse(list(cloud.call_args.args[0]))
+                        self.assertFalse(local.call_args.args[0])
+                    self.assertTrue(row["translation"]["reviewed"])
+                    self.assertEqual(row["title"], original)
+        for source, title in (
+            ("other-publisher", "Policy Officer (Engels)"),
+            ("werkensx", "Policy Officer (Friedrich Engels)"),
+            ("werkensx", "Policy Officer Engels"),
+            ("werkensx", "Policy Officer (Engels or Nederlands)"),
+            ("werkensx", "Policy Officer (Engels) (Nederlands)"),
+        ):
+            self.assertIsNone(qualified_title(title, source), title)
+
+    def test_unknown_dutch_role_does_not_send_language_label_to_machine_provider(self):
+        original = "Coastal Infrastructure Coordinator (Engels)"
+        core = "Coastal Infrastructure Coordinator"
+        row = {"source": "werkensx", "title": original}
+        with patch.object(listing_translation, "translations_for", return_value={}) as cloud, \
+                patch.object(listing_translation, "local_translations", return_value={}) as local:
+            listing_translation.translate_listings([row], "vi", summary=True)
+            self.assertEqual(list(cloud.call_args.args[0]), [core])
+            self.assertEqual([field.text for field in local.call_args.args[0]], [core])
+            partial = row["translation"]
+            self.assertEqual(partial["fields"]["title"], core + " · Bản tiếng Anh")
+            self.assertEqual(partial["missing"], ["title"])
+            a, b = partial["original_title_range"]
+            self.assertEqual(partial["fields"]["title"][a:b], core)
+            cloud.return_value = {core: "Điều phối viên hạ tầng ven biển"}
+            listing_translation.translate_listings([row], "vi", summary=True)
+            self.assertEqual(row["translation"]["fields"]["title"], "Điều phối viên hạ tầng ven biển · Bản tiếng Anh")
+            self.assertTrue(row["translation"]["complete"])
+            self.assertFalse(row["translation"]["reviewed"])
+            self.assertEqual(row["title"], original)
 
     def test_unseen_title_combinations_use_the_role_and_each_employment_condition(self):
         cases = [
