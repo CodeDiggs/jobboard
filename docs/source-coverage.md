@@ -8,36 +8,57 @@ Himalayas confirmed on December 3 that iJobBoard may display remote vacancies on
 
 Country pages offer an independent unvacancies.org widget where a location supplied by its partner kit had openings on December 2. We checked 72 country or city filters against the publisher. Seventy-one showed vacancies. Botswana was empty. Forty-eight of those 71 markets had no counted iJobBoard vacancies at the time. A city-specific selection is labelled with the city. Readers see the publisher’s own live results, deadlines and application links. Its records stay outside the local database, totals, benefits filters and public API. The partnership desk confirmed receipt of our request about additional markets and reuse rights. [Publisher kit](https://unvacancies.org/partners)
 
-Humanitaires Jobs supplies the live humanitarian vacancy lists in 34 further markets. Its published widget supports country filters and refreshes twice daily. We checked all 47 selections that overlapped empty markets. We held selections that mixed workplaces, displayed procurement or fellowships without a clear vacancy, or lacked a confirmed domestic workplace. The employer and duty station on the original notice determine eligibility. [Widget and permitted use](https://humanitairejobs.org/en/widget/)
+Humanitaires Jobs supplies the live humanitarian vacancy lists in 35 markets including Comoros. Its published widget supports country filters and refreshes twice daily. The December 2 review checked 47 selections that overlapped empty markets. We held selections that mixed workplaces, displayed procurement or fellowships without a clear vacancy, or lacked a confirmed domestic workplace. The employer and duty station on the original notice determine eligibility. [Widget and permitted use](https://humanitairejobs.org/en/widget/)
 
 Jobee supplies country-filtered listings for Hong Kong and the United Arab Emirates. The checked openings included remote roles that name the eligible country. The board preserves Jobee’s link below its frame. Both publishers host their own content. Their jobs stay outside iJobBoard’s native counts, API, and visa and housing filters. [Jobee widget](https://jobee.pro/widget)
 
 ## December 3 production directory check
 
-The live [country directory](https://ijoboard.com/api/countries?view=directory) returned 250 markets. Its built-in count was positive in 168 markets. The count combines indexed jobs and selected collections served by iJobBoard, including website-only Himalayas listings. It excludes publisher-hosted widgets. Among the 82 zero-count markets, 26 had a supported publisher widget configured, 54 had referral links only and two had neither a count nor a directory link (Bouvet Island and Heard Island and McDonald Islands). The API snapshot alone does not establish whether each widget or referral leads to a current vacancy.
+The live [country directory](https://ijoboard.com/api/countries?view=directory) returned 250 markets. Its built-in count was positive in 168 markets. The count combines indexed jobs and selected collections served by iJobBoard, including website-only Himalayas listings. It excludes publisher-hosted widgets. Before the Comoros change, 26 of the 82 zero-count markets had a supported publisher widget configured, 54 had referral links only and two had neither a count nor a directory link (Bouvet Island and Heard Island and McDonald Islands). The API snapshot alone does not establish whether each widget or referral leads to a current vacancy.
 
-Palau has a live government job-board referral and zero counted iJobBoard vacancies. The board’s [General Manager notice](https://jobs.ministryofhrctd.pw/job/detail/7801) opened on December 3 and showed distinct resident and nonresident application paths. The Ministry’s board includes employer notices. Reuse scope and a reliable expiry or withdrawal signal remain pending with the Bureau of Human Resources. The Isle of Man page also had zero counted jobs and a government JobCentre referral. Zoho confirms delivery of the December 1 feed enquiry.
+Palau has a live government job-board referral and zero counted iJobBoard vacancies. The board’s [General Manager notice](https://jobs.ministryofhrctd.pw/job/detail/7801) opened on December 3 and showed distinct resident and nonresident application paths. The Ministry’s board includes employer notices. Reuse scope and a reliable expiry or withdrawal signal remain pending with the Bureau of Human Resources. The college and telecommunications corporation have separate employer careers pages. Their HR offices received permission requests on December 3. The [college lists vacancies open until filled](https://pcc.palau.edu/about/jobs-pcc/), and the [telecommunications corporation careers page](https://www.pnccpalau.com/careers) and an earlier PDF list different closing conditions for the same administrative position. Both are directory referrals while those questions are open. The Isle of Man page also had zero counted jobs and a government JobCentre referral. Zoho confirms delivery of the December 1 feed enquiry.
 
-### Publisher-widget follow-up
+### December 3 evening check of the 25 unresolved widgets
 
-December 3 review of the 25 previously unresolved country filters found ten with an open-dated vacancy detail on the publisher site and an application destination. This verifies publisher-side inventory only. The embedded views and employer application state still need confirmation before these markets enter the live coverage total.
+All 25 filters were opened inside their deployed iJobBoard country pages. Twenty-four rendered at least one vacancy card. Iran's frame reported zero openings. The sample below follows one card per nonempty market through the publisher to the employer. The directory count for each of these markets was zero at the time. These are publisher-hosted vacancies.
 
-| Market | Example | Published close |
+| Market | Original vacancy | Verification |
 | --- | --- | --- |
-| AF | [Vacancy detail](https://unvacancies.org/jobs/national-budget-and-financial-planning-officer-OM-24196) | December 7 |
-| TD | [Vacancy detail](https://unvacancies.org/jobs/management-services-assistant-ssa4-fuel-n-djamena-67447575) | December 7 |
-| CG | [Vacancy detail](https://unvacancies.org/jobs/technical-officer-chemicals-safety-and-management--2604688) | December 9 |
-| CD | [Vacancy detail](https://unvacancies.org/jobs/monitoring-assistant-sc4-nyunzu-70279284) | December 15 |
-| HT | [Vacancy detail](https://unvacancies.org/jobs/contracts-management-officer-N-289055) | December 10 |
-| MG | [Vacancy detail](https://humanitairejobs.org/en/job/ngojobsafrica-337882-mg-129-consultant-international-formation-de-l-anfa-a-la-modelisation/) | December 8 |
-| MW | [Vacancy detail](https://unvacancies.org/jobs/social-and-behaviour-change-specialist-harmful-norms-and-practices-OPS-5295) | December 13 |
-| PG | [Vacancy detail](https://unvacancies.org/jobs/monitoring-evaluation-reporting-learning-and-accountability-merla-assistant-OM-24247) | December 7 |
-| SS | [Vacancy detail](https://unvacancies.org/jobs/logistics-officer-cst-i-malakal-south-sudan-72449075) | December 14 |
-| YE | [Vacancy detail](https://unvacancies.org/jobs/logistics-officer--2602360) | December 11 |
+| Angola | [UNOPS 5407, infrastructure project manager](https://careers.unops.org/careersmarketplace/JobDetail/Project-Manager-Infrastructure/5407) | Luanda, Apply control |
+| Chad | [UNICEF, WASH specialist](https://jobs.unicef.org/jobs/wash-specialist-p-3-ft-62947-n-djamena-chad-wcar-chad-lac) | N'Djamena, Apply control |
+| Djibouti | [WFP JR128803, programme assistant](https://wfp.wd3.myworkdayjobs.com/job_openings/job/Tadjoura-Djibouti-The-Republic-Of/Programme-Assistant_JR128803) | Tadjoura, Apply control |
+| Lesotho | [WFP JR128776, SABER consultant](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Maseru-Lesotho-The-Kingdom-Of/SABER-Consultant--Lesotho-Nationals-only-_JR128776) | Maseru, Lesotho nationals only, Apply control |
+| Libya | [UN Secretariat 289495, finance and budget assistant](https://careers.un.org/jobSearchDescription/289495?language=en) | Tripoli, Apply Now links to the UN application system |
+| Madagascar | [Medair, project coordinator](https://www.medair.org/jobs/project-coordinator-4) | Madagascar, Apply link on the employer posting |
+| Malawi | [WFP JR128875, financial service providers consultant](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Lilongwe-Malawi-The-Republic-Of/National-Consultant---Financial-Service-Providers---Capacity-Assessment-Specialist_JR128875) | Lilongwe, Apply control |
+| Papua New Guinea | [UNOPS 5383, driver](https://careers.unops.org/careersmarketplace/JobDetail/Driver/5383) | Port Moresby, Apply control |
+| South Sudan | [UNOPS 3507, procurement specialist](https://careers.unops.org/careersmarketplace/JobDetail/Procurement-Specialist/3507) | Juba, Apply control |
+| Yemen | [WFP JR128949, aviation officer](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Aden-Yemen-The-Republic-Of/Aviation-Officer-NOA_JR128949) | Aden, Apply control |
 
-The other sampled details were expired, unreadable or lacked a verifiable current deadline: AO, BI, DJ, IR, LS, LY, ML, MR, MZ, MM, WS, SB, SD, TL and TM. Sudan showed a rolling notice whose employer page did not expose the specific vacancy. These filters may have refreshed since the available publisher snapshots.
+For the following 14 additional markets, the publisher detail opened and the employer published a matching requisition, eligible location and a future deadline. The employer's application control still needs an end-to-end browser check. Oracle dates below use UTC from the employer's external posting record. Workday supplies a date without a time in its structured posting.
 
-[Vanuatu's Wok i Kik](https://www.wokikik.com/) showed multiple local vacancies with future deadlines. The operator received a permission inquiry for a widget or feed on December 3. The Vanuatu page remains a referral page while authorization is pending.
+| Market | Employer requisition | Employer deadline or validity |
+| --- | --- | --- |
+| Afghanistan | [IOM 24196, Kabul](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24196) | December 7, 00:00 UTC |
+| Burundi | [UNDP 38327, Bujumbura](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38327) | December 5, 04:59 UTC. The employer specifies tiers 0, 1 and 2. |
+| Congo (Brazzaville) | [UNHCR JR2670007, senior supply assistant](https://unhcr.wd3.myworkdayjobs.com/External/job/Brazzaville-Congo/Senior-Supply-Assistant_JR2670007-1) | Publisher close December 13, employer validThrough December 14 |
+| DR Congo | [WFP JR128720, Kinshasa](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Kinshasa-Congo-The-Dem-RepOf/Business-Support-Assistant--Aviation--SC4---Kinshasa---DR-Congo_JR128720-1) | Publisher close December 15, employer validThrough December 16 |
+| Haiti | [UNDP 38353, Port-au-Prince](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38353) | December 22, 04:59 UTC |
+| Mali | [IOM 23954, Bamako](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/23954) | December 11, 10:50 UTC |
+| Mauritania | [UNDP 38279, Nouakchott](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38279) | December 10, 04:59 UTC. The employer specifies tiers 0, 1 and 2. |
+| Mozambique | [UNFPA 38278, Nampula](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/38278) | December 16, 04:59 UTC. National post. |
+| Myanmar | [UNDP 38396, project coordinator](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38396) | December 10, 04:59 UTC |
+| Samoa | [UNDP 38365, Apia](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38365) | December 9, 04:59 UTC. Open to tier 1 and 2 applicants. |
+| Solomon Islands | [UNDP 38027, Honiara](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38027) | December 10, 04:59 UTC |
+| Sudan | [IOM 24332, Khartoum](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24332) | December 17, 21:59 UTC |
+| Timor-Leste | [IOM 24244, Dili](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24244) | December 8, 15:00 UTC |
+| Turkmenistan | [UNDP 38343, Ashkhabad](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38343) | December 15, 04:59 UTC |
+
+The new [Comoros selection](https://humanitairejobs.org/en/country/comoros/) is outside those 25. The publisher offers a twice-daily country-filtered frame. Its single card matched [IOM 24062](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24062), a national legal consultancy in Moroni. IOM's external requisition opened December 3 and closes December 17 at 15:00 UTC. The embedded publisher handles job content and original application links. The website stores no vacancy records from this widget and excludes it from API and indexed totals.
+
+Other filters reviewed on December 3 need narrower selections or fresher data. Burkina Faso's two results included a [request for a consulting firm](https://livinggoods.applytojob.com/apply/D7K1GrFJus/Capitalisation-De-LExprience-De-Digitalisation-Des-Services-Des-ASBCBF). Niger had an open WFP job in Tahoua, but another displayed notice gave an [October 18 deadline](https://jobs.smartrecruiters.com/snv/744000154130973). Togo's [SNV posting](https://jobs.smartrecruiters.com/snv/744000161999819) said it had expired. Guinea's single Kankan card did not open an active employer vacancy during the check. Palestine's selection mixed West Bank, Jerusalem and Amman duty stations.
+
+[Vanuatu's Wok i Kik](https://www.wokikik.com/) showed multiple local vacancies with future deadlines. The operator declined republication because of its employer contracts. Vanuatu links to the operator and to Daily Post Jobs. The separate Daily Post permission inquiry was delivered December 3.
 
 ### Belize website permission
 
@@ -45,17 +66,17 @@ Work in Belize granted iJobBoard website reposting permission on December 3. Dis
 
 ## Country pages awaiting listings
 
-At the December 2, 2026 production check, 92 country or territory pages had indexed vacancies and 84 additional pages had verified publisher collections. Of the remaining 74 pages, 72 offered a verified link to a local job board or recruitment page. The table groups these 72 by their first directory continent. Openings can expire or appear between checks. The [publisher list](../backend/data/publisher-markets.csv) identifies candidate sources for each country. The [outreach register](publisher-outreach.csv) records the owner, replies and use permissions.
+The December 3 directory snapshot had 54 zero-count markets with referral links and no publisher collection. Adding Comoros to the live widget register leaves the following 53 in that group. A local board can have vacancies even when the iJobBoard page offers only a referral. The [publisher list](../backend/data/publisher-markets.csv) gives the routes for each country and the [outreach register](publisher-outreach.csv) records delivery and permissions.
 
-| Region | Pages with referral links only | Countries and territories |
+| Region | Referral-only pages | Countries and territories |
 | --- | ---: | --- |
-| Africa | 15 | Botswana, Burkina Faso, Cabo Verde, Comoros, Eritrea, French Southern Territories, Gabon, Guinea, Guinea-Bissau, Liberia, Niger, Saint Helena, Ascension and Tristan da Cunha, Seychelles, Togo, Western Sahara |
+| Africa | 10 | Burkina Faso, Cabo Verde, Eritrea, French Southern Territories, Guinea, Guinea-Bissau, Niger, Saint Helena (including Ascension and Tristan da Cunha), Togo, Western Sahara |
 | Antarctica | 1 | Antarctica |
-| Asia | 11 | Bhutan, Christmas Island, Cocos (Keeling) Islands, Georgia, Macao, Maldives, North Korea, Oman, Palestine, State of, Qatar, Russian Federation |
-| Europe | 15 | Andorra, Belarus, Faroe Islands, Gibraltar, Guernsey, Holy See (Vatican City State), Isle of Man, Liechtenstein, Lithuania, Monaco, Montenegro, North Macedonia, San Marino, Slovenia, Svalbard and Jan Mayen |
-| North America | 17 | Anguilla, Antigua and Barbuda, Aruba, Belize, Bermuda, Cayman Islands, Dominica, Grenada, Montserrat, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Trinidad and Tobago, Turks and Caicos Islands, United States Minor Outlying Islands, Virgin Islands, British |
-| Oceania | 11 | Cook Islands, Kiribati, Micronesia, Federated States of, Nauru, Niue, Norfolk Island, Palau, Pitcairn, Tokelau, Tuvalu, Vanuatu |
-| South America | 2 | Falkland Islands (Malvinas), Paraguay |
+| Asia | 7 | Bhutan, Christmas Island, Cocos (Keeling) Islands, Macao, Maldives, North Korea, Palestine |
+| Europe | 9 | Andorra, Faroe Islands, Gibraltar, Guernsey, Holy See (Vatican City State), Isle of Man, Monaco, Montenegro, Svalbard and Jan Mayen |
+| North America | 14 | Anguilla, Antigua and Barbuda, Bermuda, Cayman Islands, Dominica, Grenada, Montserrat, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, South Georgia and the South Sandwich Islands, Turks and Caicos Islands, United States Minor Outlying Islands, British Virgin Islands |
+| Oceania | 11 | Cook Islands, Kiribati, Federated States of Micronesia, Nauru, Niue, Norfolk Island, Palau, Pitcairn, Tokelau, Tuvalu, Vanuatu |
+| South America | 1 | Falkland Islands (Malvinas) |
 
 Bouvet Island and Heard Island and McDonald Islands had no verified applicant-facing recruitment page.
 
