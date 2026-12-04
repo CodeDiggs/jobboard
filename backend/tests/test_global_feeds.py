@@ -17,7 +17,7 @@ from utils.import_jobs import publish_snapshot
 from utils.jinji_feed import application_window, parse_notices
 from utils.partner_feed import fetch_partner
 from utils.public_datasets import fetch_czechia, fetch_taiwan
-from utils.source_policy import BASE_FIELDS, PUBLIC_SCOPES, authorized
+from utils.source_policy import BASE_FIELDS, CATALOG, PUBLIC_SCOPES, authorized
 from utils.usajobs_feed import fetch_usajobs
 
 
@@ -115,13 +115,30 @@ class PartnerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unexpected"):
                 list(fetch_partner("indeed"))
 
-    def test_documented_hong_kong_and_reliefweb_adapters_on_fixtures(self):
+    def test_declined_hong_kong_terms_override_an_existing_grant(self):
         self.allow("hkcivil", method="api", markets=["HK"])
         hong_kong = {"common": [{"vacancies": [{"jobid": 17, "jobname": "Teacher", "deptnamejve": "Education",
                       "pubdate": "2020-01-01", "enddate": "2099-02-01 09:00:00"}]}, {"timestamp": "2026-11-30 12:00:00"}, {"language": "en"}]}
+        # Model a publication made before the owner declined the terms.
+        with patch.dict(CATALOG["hkcivil"], access="agreement"), self.app.app_context():
+            with patch("utils.approved_apis.fetch_response") as net:
+                net.return_value.__enter__.return_value.json.return_value = hong_kong
+                rows = list(fetch_hkcivil())
+            self.assertEqual(rows[0]["id"], "17")
+            publish_snapshot("hkcivil", rows, 1)
+            job, = self.client.get("/api/jobs?country=HK").json
+
         with patch("utils.approved_apis.fetch_response") as net:
-            net.return_value.__enter__.return_value.json.return_value = hong_kong
-            self.assertEqual(list(fetch_hkcivil())[0]["id"], "17")
+            with self.assertRaisesRegex(ValueError, "hkcivil is disabled"):
+                list(fetch_hkcivil())
+            run = self.app.test_cli_runner().invoke(args=["refresh-jobs", "hkcivil"])
+            self.assertNotEqual(run.exit_code, 0)
+            self.assertIn("hkcivil is disabled", run.output)
+            net.assert_not_called()
+        self.assertEqual(self.client.get("/api/jobs?country=HK").json, [])
+        self.assertEqual(self.client.get(f"/api/jobs/{job['id']}").status_code, 404)
+
+    def test_documented_reliefweb_adapter_on_fixtures(self):
         self.allow("reliefweb", method="api", markets=["KE"], publisher_ids=[12])
         fields = {"title": "Analyst", "url": "https://reliefweb.int/job/12", "date": {"closing": "2099-02-01T12:00:00Z"},
                   "source": [{"id": 12, "name": "Example"}], "country": [{"iso3": "KEN"}]}

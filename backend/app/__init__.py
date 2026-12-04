@@ -28,6 +28,7 @@ def create_app(config=None):
     from routes.solid_website import solid_website
     from routes.getonboard_website import getonboard_website
     from routes.himalayas_website import himalayas_website
+    from routes.nav_website import nav_website
     from routes.workinbelize_website import workinbelize
     from routes.job_routes import job_bp
     from routes.marketplace import market
@@ -47,6 +48,7 @@ def create_app(config=None):
     app.register_blueprint(solid_website)
     app.register_blueprint(getonboard_website)
     app.register_blueprint(himalayas_website)
+    app.register_blueprint(nav_website)
     app.register_blueprint(workinbelize)
     app.cli.add_command(refresh_jobs)
     app.cli.add_command(source_coverage)

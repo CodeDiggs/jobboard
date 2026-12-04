@@ -21,6 +21,8 @@ def post_worker_init(worker):
         from utils.forem import run_forem_loop
         from utils.solid_jobs import run_solid_loop
         from utils.himalayas import run_loop as run_himalayas
+        from utils.nav_feed import run_loop as run_nav
+        Thread(target=run_nav, args=(app,), daemon=True, name="nav-vacancies").start()
         Thread(target=run_himalayas, args=(app,), daemon=True, name="himalayas-remote-jobs").start()
         Thread(target=run_solid_loop, args=(app,), daemon=True, name="polish-website-jobs").start()
         Thread(target=run_forem_loop, args=(app,), daemon=True, name="belgian-job-editions").start()

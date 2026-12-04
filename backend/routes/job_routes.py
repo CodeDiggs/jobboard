@@ -10,7 +10,8 @@ from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
 from models import GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
-from utils import forem, getonboard, himalayas, solid_jobs
+from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
+from utils import forem, getonboard, himalayas, nav_feed, solid_jobs
 from utils.browse_filters import country_geography, matching_facts, requested_facts
 from utils.listing_translation import translate_listings
 from utils.countries import COUNTRIES, country_code, location_country
@@ -88,7 +89,11 @@ def listing_response(source=None):
     if source:
         query = query.where(JobOrigin.source == source)
     featured = Job.placement.has(Placement.plan.in_(("featured", "spotlight")))
-    ordering = (db.case((featured, 1), else_=0).desc(), Job.id.desc())
+    ordering = [db.case((featured, 1), else_=0).desc()]
+    if country in COUNTRY_DEPARTMENTS:
+        verified_notice = db.and_(JobOrigin.source == "choisirpublic", Job.apply_url.is_not(None))
+        ordering.append(db.case((verified_notice, 1), else_=0).desc())
+    ordering.append(Job.id.desc())
     if "page" in request.args or "page_size" in request.args:
         try:
             page = int(request.args.get("page", "1"))
@@ -113,6 +118,11 @@ def listing_response(source=None):
                 check = db.session.get(HimalayasCheck, market)
                 result["remote_collection"] = {"total": number, "checked": check.last_success,
                                                "url": url_for("himalayas_website.vacancies", market=market)}
+        if market == "SJ" and not facts and not region and source is None:
+            number = nav_feed.count()
+            if number:
+                result["website_collection"] = {"name": "NAV Arbeidsplassen", "total": number,
+                                                "url": url_for("nav_website.vacancies", lang=request.args.get("lang"))}
         if not facts and source is None and market in getonboard.MARKETS:
             eligible = getonboard.offers_for(market, region)
             number = db.session.scalar(eligible.with_only_columns(db.func.count(GetOnBoardOffer.key)))
@@ -179,6 +189,10 @@ def country_counts(facts=()):
     for market, count in himalayas.country_counts().items():
         name = COUNTRIES[market].name
         counts[name] = counts.get(name, 0) + count
+    svalbard = nav_feed.count()
+    if svalbard:
+        name = COUNTRIES["SJ"].name
+        counts[name] = counts.get(name, 0) + svalbard
     return counts
 
 
