@@ -1,4 +1,5 @@
 """Read-only, bounded smoke check of the public production language selector."""
+import hashlib
 import json
 import re
 from urllib.request import Request, urlopen
@@ -104,6 +105,7 @@ def check_previously_audited_ids(page):
          "Nhân viên bảo vệ · Ca ngày/ca đêm · Cửa hàng bách hóa · Buổi tuyển dụng ngày 12/10 (tháng/ngày) tại Trạm dịch vụ việc làm Bangka"),
         (145463, "Scientist - Asphalt Applications", "vi",
          "Nhà khoa học nghiên cứu về ứng dụng vật liệu asphalt"),
+        (145635, "HR Business Partner", "vi", "Chuyên viên đối tác nhân sự (HRBP)"),
     )
     for job_id, original, language, expected in examples:
         response = page.request.get(f"{ORIGIN}/api/jobs/{job_id}?lang={language}", timeout=120000)
@@ -122,8 +124,27 @@ def check_previously_audited_ids(page):
             "id": job_id, "language": language, "title": actual,
             "expected": expected, "title_matches": actual == expected,
             "missing": translation.get("missing"), "description_ranges": len(translation.get("original_description_ranges") or []),
+            "original_description_characters": len(row.get("description") or ""),
+            "untranslated_characters": sum(b - a for a, b in translation.get("original_description_ranges") or [])
+                if translation.get("original_description_ranges") else
+                len(row.get("description") or "") if "description" in (translation.get("missing") or []) else 0,
+            "description_sha256": hashlib.sha256((row.get("description") or "").encode()).hexdigest(),
             "publisher": publisher_check(row)
         }, ensure_ascii=False), flush=True)
+        if job_id == 145463 and "description" in (translation.get("missing") or []):
+            # One repeat request measures whether accepted partial work survives
+            # a retry. Do not print or persist the employer's description.
+            repeat = page.request.get(f"{ORIGIN}/api/jobs/{job_id}?lang={language}", timeout=120000)
+            if repeat.ok:
+                again = repeat.json()
+                next_translation = again.get("translation") or {}
+                ranges = next_translation.get("original_description_ranges") or []
+                print("LIVE REPEAT COVERAGE:", json.dumps({
+                    "id": job_id, "same_original": row.get("description") == again.get("description"),
+                    "missing": next_translation.get("missing"),
+                    "untranslated_characters": sum(b-a for a,b in ranges) if ranges else
+                        len(again.get("description") or "") if "description" in (next_translation.get("missing") or []) else 0,
+                }, ensure_ascii=False), flush=True)
 
 
 def main():

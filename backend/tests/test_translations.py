@@ -63,6 +63,39 @@ class ReadingLanguageTests(unittest.TestCase):
     def page(self, country, target="zh-Hans"):
         return self.client.get("/api/jobs", query_string={"country": country, "page": 1, "lang": target}).json["jobs"]
 
+    def test_warm_cloud_cache_is_readable_when_provider_is_busy(self):
+        with self.app.app_context(), patch.object(translation, "fetch_batch",
+                return_value={"Cold original": "Bản dịch đã lưu"}) as fetch:
+            self.assertEqual(translation.translations_for(["Cold original"], "vi"),
+                             {"Cold original": "Bản dịch đã lưu"})
+            cache = self.app.extensions["listing_translations"]["vi"]
+            with patch.object(cache, "fetch_lock") as busy:
+                busy.acquire.return_value = False
+                self.assertEqual(translation.translations_for(["Cold original"], "vi"),
+                                 {"Cold original": "Bản dịch đã lưu"})
+                busy.acquire.assert_not_called()
+                self.assertEqual(translation.translations_for(["Cold original", "New original"], "vi"),
+                                 {"Cold original": "Bản dịch đã lưu"})
+                busy.acquire.assert_called_once_with(timeout=7)
+            self.assertEqual(fetch.call_count, 1)
+
+    def test_cloud_batches_publish_progress_before_later_network_failure(self):
+        texts = ["Original sentence " + chr(65 + i // 26) + chr(65 + i % 26) for i in range(101)]
+        visible = []
+        def fetch(batch, target):
+            if len(batch) == 100:
+                return {source: "Bản dịch " + source[-2:] for source in batch}
+            # First batch is already available, despite this provider request
+            # still holding the fetch lock.
+            visible.append(translation.translations_for([texts[0]], target))
+            raise requests.Timeout()
+        with self.app.app_context(), patch.object(translation, "fetch_batch", side_effect=fetch) as mock:
+            result = translation.translations_for(texts, "vi")
+            self.assertEqual(len(result), 100)
+            self.assertEqual(visible, [{texts[0]: result[texts[0]]}])
+            self.assertEqual(translation.translations_for(texts, "vi"), result)
+            self.assertEqual(mock.call_count, 2)
+
     def test_two_markets_mixed_languages_originals_cache_and_detail(self):
         with patch.object(translation.requests, "post", side_effect=translator_response) as post:
             czech, = self.page("CZ")

@@ -11,6 +11,22 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_human_resources_titles_distinguish_specialist_and_seniority(self):
+        examples = (
+            ("HR Business Partner", "Chuyên viên đối tác nhân sự (HRBP)"),
+            ("Human Resources Business Partner", "Chuyên viên đối tác nhân sự (HRBP)"),
+            ("Senior HR Business Partner", "Chuyên viên đối tác nhân sự cấp cao (HRBP)"),
+            ("HR-specialist", "Chuyên viên nhân sự"),
+        )
+        for original, expected in examples:
+            field = listing_field({"title": original, "source": "platsbanken"}, "title")
+            self.assertEqual(fixed_translation(field, "vi"), expected)
+            for target in LANGUAGES:
+                value = fixed_translation(field, target)
+                self.assertIsNotNone(value, (original, target))
+                self.assertTrue(facts_preserved(original, value))
+        self.assertIsNone(fixed_translation(listing_field({"title": "HR Business Partner or HR Manager"}, "title"), "vi"))
+
     def test_research_titles_keep_the_specialty_and_seniority(self):
         from utils.site_language import ui_text
         examples = (
