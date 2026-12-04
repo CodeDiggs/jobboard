@@ -12,6 +12,27 @@ Humanitaires Jobs supplies the live humanitarian vacancy lists in 35 markets inc
 
 Jobee supplies country-filtered listings for Hong Kong and the United Arab Emirates. The checked openings included remote roles that name the eligible country. The board preserves Jobee’s link below its frame. Both publishers host their own content. Their jobs stay outside iJobBoard’s native counts, API, and visa and housing filters. [Jobee widget](https://jobee.pro/widget)
 
+## Verified production coverage on December 3, 2026
+
+At 7:45 p.m. Eastern, 193 of the 250 country pages had a verified current vacancy. The public directory showed a positive count in 167 markets. We checked vacancy details on the site and the zero-count publisher widgets. Each market appears in one row, using the first verified route in table order.
+
+| What an applicant could open | Markets |
+| --- | ---: |
+| An indexed vacancy with a job-specific application route | 73 |
+| An attributed website-only listing with an application link | 93 |
+| A current vacancy in a publisher-hosted collection | 27 |
+| A referral to a local board only | 53 |
+| An indexed reference leading to a general search, Saint Pierre and Miquelon | 1 |
+| An empty publisher widget, Iran | 1 |
+| No verified route, Bouvet Island and Heard Island and McDonald Islands | 2 |
+| **Total** | **250** |
+
+Comoros gained a publisher-hosted IOM vacancy in Moroni. Eight territories gained their first verified application route through the daily French public-service import. They were French Guiana, Martinique, Mayotte, New Caledonia, Réunion, Saint Barthélemy, Saint Martin (French part), and Wallis and Futuna. Guadeloupe and French Polynesia already had website-only vacancies. [Comoros deployment](https://github.com/CodeDiggs/jobboard/pull/82) · [French public-service deployment](https://github.com/CodeDiggs/jobboard/pull/84)
+
+After the automatic production refresh, all 28 French notices matched the official reference and territory and were within their expiry. Twenty-three originals offered a web application and five supplied an employer email. The signed-out Apply link opened from a card in all ten territories. The eight newly verified territories produced 22 of the 28 links. Saint Pierre and Miquelon's sole indexed reference had no verified original. Its prefecture was asked how to track new references and early withdrawals. [Official Wallis and Futuna notice](https://choisirleservicepublic.gouv.fr/offre-emploi/AGRI_2026-17-A5O8600008-58029/) · [Publisher outreach](publisher-outreach.csv)
+
+The Réunion mechanic card lost the occupational meaning of the French title in Vietnamese and Simplified Chinese. The audit issue records the two localized responses, the country page and the original vacancy. [Translation audit #85](https://github.com/CodeDiggs/jobboard/issues/85)
+
 ## December 3 production directory check
 
 The live [country directory](https://ijoboard.com/api/countries?view=directory) returned 250 markets. Its built-in count was positive in 168 markets. The count combines indexed jobs and selected collections served by iJobBoard, including website-only Himalayas listings. It excludes publisher-hosted widgets. Before the Comoros change, 26 of the 82 zero-count markets had a supported publisher widget configured, 54 had referral links only and two had neither a count nor a directory link (Bouvet Island and Heard Island and McDonald Islands). The API snapshot alone does not establish whether each widget or referral leads to a current vacancy.
