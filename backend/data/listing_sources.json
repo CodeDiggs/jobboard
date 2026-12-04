@@ -95,7 +95,7 @@
   "nav": {"name":"NAV Arbeidsplassen","markets":["NO"],"access":"partner","site":"https://arbeidsplassen.nav.no/","terms":"https://arbeidsplassen.nav.no/vilkar-api"},
   "jobmarketfi": {"name":"Job Market Finland","markets":["FI"],"access":"agreement","site":"https://tyomarkkinatori.fi/en","terms":"https://tyomarkkinatori.fi/en/instructions-and-support/interfaces/interfaces-for-job-postings"},
   "francetravail": {"name":"France Travail","markets":["FR"],"access":"agreement","site":"https://www.francetravail.fr/","terms":"https://www.data.gouv.fr/dataservices/api-offres-demploi"},
-  "hkcivil": {"name":"Hong Kong Civil Service Bureau","markets":["HK"],"access":"agreement","site":"https://csboa2.csb.gov.hk/csboa/joa/JVE_001.action","terms":"https://data.gov.hk/en/terms-and-conditions","credit":"© Government of the Hong Kong SAR, Civil Service Bureau · DATA.GOV.HK"},
+  "hkcivil": {"name":"Hong Kong Civil Service Bureau","markets":["HK"],"access":"declined","site":"https://csboa2.csb.gov.hk/csboa/joa/JVE_001.action","terms":"https://data.gov.hk/en/terms-and-conditions","credit":"© Government of the Hong Kong SAR, Civil Service Bureau · DATA.GOV.HK"},
   "nlx": {"name":"National Labor Exchange","markets":["US"],"access":"agreement","site":"https://usnlx.com/","terms":"https://www.naswa.org/national-labor-exchange/nlx-services-and-tools"},
   "ziprecruiter": {"name":"ZipRecruiter","markets":["US"],"access":"agreement","site":"https://www.ziprecruiter.com/","terms":"https://www.ziprecruiter.com/jobboard.io"},
   "mynavi": {"name":"Mynavi Tenshoku","markets":["JP"],"access":"agreement","site":"https://tenshoku.mynavi.jp/","terms":"https://tenshoku.mynavi.jp/rules/member/"},
