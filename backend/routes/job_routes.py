@@ -10,6 +10,7 @@ from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
 from models import GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
+from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
 from utils import forem, getonboard, himalayas, solid_jobs
 from utils.browse_filters import country_geography, matching_facts, requested_facts
 from utils.listing_translation import translate_listings
@@ -88,7 +89,11 @@ def listing_response(source=None):
     if source:
         query = query.where(JobOrigin.source == source)
     featured = Job.placement.has(Placement.plan.in_(("featured", "spotlight")))
-    ordering = (db.case((featured, 1), else_=0).desc(), Job.id.desc())
+    ordering = [db.case((featured, 1), else_=0).desc()]
+    if country in COUNTRY_DEPARTMENTS:
+        verified_notice = db.and_(JobOrigin.source == "choisirpublic", Job.apply_url.is_not(None))
+        ordering.append(db.case((verified_notice, 1), else_=0).desc())
+    ordering.append(Job.id.desc())
     if "page" in request.args or "page_size" in request.args:
         try:
             page = int(request.args.get("page", "1"))

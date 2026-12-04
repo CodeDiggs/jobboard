@@ -2,13 +2,14 @@
 import csv
 import io
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from tempfile import TemporaryFile
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 import ijson
 
+from utils.french_territorial_notices import TERRITORIES, verify_territorial_links
 from utils.feed_common import date_iso, end_of_day, fetch_response, pay_range, public_url
 from utils.taiwan_pay import regular_monthly_minimum
 
@@ -195,10 +196,6 @@ def french_rows(url, size):
 def fetch_france():
     url, size, version = french_resource()
     day = today("Europe/Paris")
-    territories = {"971": "Guadeloupe", "972": "Martinique", "973": "French Guiana", "974": "Réunion",
-                   "975": "Saint Pierre and Miquelon", "976": "Mayotte", "977": "Saint Barthélemy",
-                   "978": "Saint Martin (French part)", "986": "Wallis and Futuna",
-                   "987": "French Polynesia", "988": "New Caledonia"}
     jobs = {}
     for row in french_rows(url, size):
         if row["Statut du poste"].strip() != "Vacant" or not row[FR_START] or not row[FR_END]:
@@ -215,7 +212,7 @@ def fetch_france():
         dept = re.search(r"\(\s*([0-9]{2,3}|2[AB])\s*\)", region, re.I)
         if not dept:
             continue
-        country = territories.get(dept[1], "France")
+        country = TERRITORIES[dept[1]][0] if dept[1] in TERRITORIES else "France"
         if ref in jobs:
             jobs[ref]["locations"].add((country, region))
             continue
@@ -223,6 +220,7 @@ def fetch_france():
                "company": row.get("Employeur") or row.get("Organisme de rattachement"), "source_date": version.isoformat(),
                "description": f"Search Choisir le service public for reference {ref}. Source snapshot dated {version.isoformat()}.",
                "expires_at": end_of_day(end, "Europe/Paris") if end.year < 9999 else None}
+    verify_territorial_links(jobs, datetime.now(timezone.utc))
     for job in jobs.values():
         job["locations"] = sorted(job["locations"] - {(job["country"], job["region"])})
         yield job
