@@ -23,7 +23,7 @@ function applicationUrl(value?: string | null) {
 function carryCardTranslation(current: Job | null, card: Job | undefined, language: string) {
   const base = current?.translation, previous = card?.translation;
   if (!current || !card || current.id !== card.id || current.source !== card.source || current.company !== card.company || base?.language !== language ||
-      previous?.language !== language || !base.missing?.length) return current;
+      previous?.language !== language || base.revision !== previous.revision || !base.missing?.length) return current;
   const fields = { ...base.fields };
   const missing = base.missing.filter(key => {
     if ((key !== "title" && key !== "salary_text") || !card[key] || card[key] !== current[key] ||

@@ -319,6 +319,56 @@ class OfflineListingTests(unittest.TestCase):
             listing_translation.local_translations([fields[0]._replace(context='new context')], 'vi')
             self.assertEqual(native.call_count, 3)
 
+    def test_public_progress_survives_restart_and_never_crosses_sources_or_languages(self):
+        from utils import translation_progress as progress
+        original = "Vi söker en noggrann medarbetare."
+        good = "Chúng tôi cần tuyển một nhân viên cẩn thận."
+        field = ListingField("description", original, "", "platsbanken")
+        with TemporaryDirectory() as folder:
+            path = str(Path(folder) / "progress.sqlite3")
+            # Both successful and missing fields are considered, but only
+            # accepted public CC0 content may be saved.
+            app = Flask("first")
+            app.config.update(PUBLIC_TRANSLATION_CACHE_PATH=path, LOCAL_TRANSLATION_ENABLED=False)
+            with app.app_context(), patch.object(listing_translation, "translations_for",
+                    return_value={original: good}), patch.object(listing_translation, "local_translations", return_value={}):
+                row = {"description": original, "source": "platsbanken"}
+                listing_translation.translate_listings([row], "vi")
+                self.assertEqual(row["translation"]["fields"]["description"], good)
+                self.assertFalse(row["translation"]["reviewed"])
+            self.assertTrue(Path(path).is_file())
+            app = Flask("second")
+            app.config.update(PUBLIC_TRANSLATION_CACHE_PATH=path, LOCAL_TRANSLATION_ENABLED=False)
+            with app.app_context(), patch.object(listing_translation, "translations_for", return_value={}) as cloud, \
+                    patch.object(listing_translation, "local_translations", return_value={}):
+                row = {"description": original, "source": "platsbanken"}
+                listing_translation.translate_listings([row], "vi")
+                self.assertTrue(row["translation"]["complete"])
+                self.assertEqual(row["translation"]["fields"]["description"], good)
+                self.assertFalse(list(cloud.call_args.args[0]))
+                for language, source, text in (("vi", "nav", original), ("vi", "local", original),
+                                              ("fr", "platsbanken", original),
+                                              ("vi", "platsbanken", original + " Ändrat.")):
+                    changed = {"description": text, "source": source}
+                    listing_translation.translate_listings([changed], language)
+                    self.assertFalse(changed["translation"]["complete"])
+            self.assertEqual(progress.load(path, [field], "vi"), {field: good})
+            with patch.object(progress, "revision", return_value="different-policy"):
+                self.assertEqual(progress.load(path, [field], "vi"), {})
+            with patch.object(progress, "time", return_value=progress.time() + progress.TTL + 10):
+                self.assertEqual(progress.load(path, [field], "vi"), {})
+
+    def test_progress_cache_excludes_restricted_and_contact_bearing_fields(self):
+        from utils import translation_progress as progress
+        with TemporaryDirectory() as folder:
+            path = str(Path(folder) / "progress.sqlite3")
+            fields = {ListingField("description", "Vacancy description", "", source): "Bản dịch"
+                      for source in ("nav", "himalayas", "solidjobs", "getonboard", "local", "workinbelize")}
+            fields[ListingField("description", "Contact name@example.invalid", "", "platsbanken")] = "Liên hệ name@example.invalid"
+            fields[ListingField("description", "Training available", "", "platsbanken")] = "Liên hệ test@example.invalid"
+            progress.save(path, fields, "vi")
+            self.assertFalse(Path(path).exists())
+
     def test_small_local_batch_rotates_even_if_no_fields_finish(self):
         fields = [ListingField('description', 'Passage ' + suffix, 'en') for suffix in ('A', 'B', 'C')]
         with patch.object(listing_translation, 'run_local_fields', return_value={}) as native, \

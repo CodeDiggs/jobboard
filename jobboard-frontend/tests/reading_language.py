@@ -186,6 +186,45 @@ def exercise_vietnamese(browser, origin):
         context.close()
 
 
+def exercise_refresh_translation_progress(browser, origin):
+    context = browser.new_context(locale="zh-CN", viewport={"width": 1366, "height": 850})
+    try:
+        page = context.new_page()
+        page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined}); Object.defineProperty(window, 'EventSource', {value: undefined});")
+        version = ["first"]
+        mode = ["complete"]
+        def listing_version(route):
+            route.fulfill(status=200, content_type="application/json", body=json.dumps({"revision": version[0]}))
+        def page_response(route):
+            response = route.fetch()
+            data = response.json()
+            for row in data["jobs"]:
+                if row["id"] != 1:
+                    continue
+                if mode[0] != "complete":
+                    row["translation"].update(fields={}, complete=False, missing=["title"], reviewed=False)
+                if mode[0] == "changed":
+                    row["title"] = "Changed publisher title"
+                elif mode[0] == "new-policy":
+                    row["translation"]["revision"] = "different-policy"
+            route.fulfill(response=response, json=data)
+        page.route("**/api/listing-version", listing_version)
+        page.route("**/api/jobs?*", page_response)
+        page.goto(origin + "/?country=CZ")
+        card = page.locator("article.job-card").filter(has=page.get_by_role("button", name="汽车维修技师", exact=True))
+        expect(card).to_be_visible()
+        for state, expected in (("partial", "汽车维修技师"), ("new-policy", "Mechanik motorových vozidel"),
+                                ("complete", "汽车维修技师"), ("changed", "Changed publisher title")):
+            mode[0] = state
+            version[0] = state
+            with page.expect_response(lambda r: "/api/jobs?" in r.url, timeout=30000):
+                page.evaluate("window.dispatchEvent(new Event('online'))")
+            expect(page.get_by_role("button", name=expected, exact=True)).to_be_visible()
+    finally:
+        context.close()
+    print("Passed translation retention across listing refreshes and invalidation on changed originals or policy", flush=True)
+
+
 def exercise_detail_carry(browser, origin):
     for updated in (False, True):
         context = browser.new_context(locale="zh-CN")
@@ -893,6 +932,7 @@ def run():
                         exercise_localized_forms(browser, origin)
                     exercise_localized_country_in_workplace(browser, origin)
                     exercise_detail_carry(browser, origin)
+                    exercise_refresh_translation_progress(browser, origin)
                     exercise_vietnamese(browser, origin)
                     exercise_location_language(browser, origin)
                     app.config["TRANSLATOR_KEY"] = ""
