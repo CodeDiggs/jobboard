@@ -133,6 +133,7 @@ Use `support@ijoboard.com` for new correspondence through Zoho Mail and as the r
 | --- | --- |
 | Peace Corps, Cameroon, Senegal and Tanzania | Scheduled access to all three offices returned HTTP 403. On December 1 CodeDiggs asked the [agency open data office](https://files.peacecorps.gov/documents/Peace_Corps_Open_Data_Plan_July_2025.pdf#page=4), `OSIRP@peacecorps.gov`, for a supported feed or notifications, the permitted frequency and any exceptions for third-party material. Awaiting guidance. |
 | European External Action Service | After the Malaysia and New Zealand checks received HTTP 429, CodeDiggs asked the [EEAS website team](https://www.eeas.europa.eu/news-channels_en), `website@eeas.europa.eu`, on December 1 for a vacancy feed, withdrawal notifications and the recommended polling interval. |
+| Préfecture de Saint-Pierre-et-Miquelon | The [official HR directory](https://lannuaire.service-public.gouv.fr/collectivites-d-outre-mer/saint-pierre-et-miquelon/772a51c8-277a-4b9d-bbd6-d2a26ab76f2a) lists the prefecture’s general correspondence address. A French-language inquiry on December 3 asked how to match replacement notices and how to reuse the prefecture’s own vacancies. Check the individual Zoho delivery indicator in the [outreach register](publisher-outreach.csv) before following up. |
 
 ### Keeping the register current
 
