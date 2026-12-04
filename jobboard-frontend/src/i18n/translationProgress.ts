@@ -1,6 +1,6 @@
 import type { Job, ListingText, Translation } from "../api";
 
-export type TranslationListing = Pick<Job, "id" | "source" | "company" | "title" | "description" | "visa_type" | "salary_text" | "translation">;
+export type TranslationListing = Pick<Job, "source" | "company" | "title" | "description" | "visa_type" | "salary_text" | "translation"> & { id?: Job["id"] };
 export type DisplayProgress = { listing: TranslationListing; language: string; translation: Translation };
 const keys: ListingText[] = ["title", "salary_text", "visa_type", "description"];
 
@@ -15,7 +15,7 @@ export function carryProgress(listing: TranslationListing | null, base: Translat
                               previous: DisplayProgress | undefined, language: string) {
   if (!listing || !base || !previous || previous.language !== language ||
       !base.revision || base.revision !== previous.translation.revision ||
-      listing.id !== previous.listing.id || listing.source !== previous.listing.source ||
+      listing.id == null || listing.id !== previous.listing.id || listing.source !== previous.listing.source ||
       listing.company !== previous.listing.company || listing.title !== previous.listing.title ||
       !base.missing?.length) return base;
   const fields = { ...base.fields };

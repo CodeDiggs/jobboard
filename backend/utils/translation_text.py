@@ -382,9 +382,42 @@ def french_heavy_vehicle_title(field, target):
     return None
 
 
+SWEDISH_TEACHER = re.compile(r"gymnasielärare i (?P<subject>svenska|engelska|matematik|fysik|kemi|biologi)", re.I)
+TEACHER_SUBJECTS = {"svenska": "Swedish language", "engelska": "English language",
+                    "matematik": "Mathematics", "fysik": "Physics", "kemi": "Chemistry", "biologi": "Biology"}
+TAIWAN_COST_ACCOUNTANT = re.compile(r"成本會計\s*\((?P<city>台北|臺北|台中|臺中|高雄)\)")
+TAIWAN_CITY = {"台北": "Taipei", "臺北": "Taipei", "台中": "Taichung", "臺中": "Taichung", "高雄": "Kaohsiung"}
+
+
+def subject_teacher_title(field, target):
+    if field.source != "platsbanken":
+        return None
+    body, suffix = title_parts(field, target)
+    match = SWEDISH_TEACHER.fullmatch(body)
+    if not match:
+        return None
+    return ui_text(target, "Upper-secondary teacher of {subject}",
+                   subject=ui_text(target, TEACHER_SUBJECTS[match["subject"].casefold()])) + suffix
+
+
+def taiwan_accounting_title(field, target):
+    if field.source != "taiwanjobs":
+        return None
+    match = TAIWAN_COST_ACCOUNTANT.fullmatch(normalize("NFKC", field.text))
+    if not match:
+        return None
+    if target == "zh-Hant":
+        return field.text
+    role = occupation_title(field._replace(text="成本會計", language="zh-Hant"), target)
+    if not role:
+        return None
+    return role + " · " + ui_text(target, TAIWAN_CITY[match["city"]])
+
+
 def reviewed_occupation(field, target):
     value = (occupation_title(field, target) or hiring_title(field, target)
-             or french_heavy_vehicle_title(field, target) or scientific_title(field, target)
+             or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
+             or taiwan_accounting_title(field, target) or scientific_title(field, target)
              or structured_assignment_title(field, target) or taiwan_security_title(field, target)
              or assignment_heading(field.text, target))
     if value is None and (qualified := swedish_title_qualifier(field, target)):

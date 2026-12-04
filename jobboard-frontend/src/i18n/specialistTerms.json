@@ -73,6 +73,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "(?:thợ|kỹ thuật viên|nhân viên).{0,40}(?:sửa|bảo dưỡng|bảo trì|cơ khí).{0,40}(?:xe hạng nặng|xe tải|xe trọng tải lớn|xe tải nặng|xe cơ giới hạng nặng)"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "(?:giáo viên|giảng dạy).{0,45}(?:môn|tiếng) Thụy Điển"
     }
   ],
   "en": [
@@ -135,6 +139,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "(?:heavy[- ](?:duty|vehicle).{0,30}(?:mechanic|technician)|(?:mechanic|technician).{0,30}(?:heavy[- ](?:duty|vehicle)|trucks?)|truck mechanic)"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "(?:teach(?:er|ing).{0,70}Swedish|Swedish.{0,40}teach(?:er|ing))"
     }
   ],
   "es": [
@@ -149,6 +157,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "mecánic[oa].{0,40}(?:vehículos pesados|camiones)"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "(?:docente|profesor(?:a)?).{0,50}sueco"
     }
   ],
   "de": [
@@ -163,6 +175,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "(?:nutzfahrzeugmechaniker|(?:lkw|lastkraftwagen).{0,20}(?:mechaniker|mechatroniker)|mechaniker.{0,40}(?:nutzfahrzeug|lkw))"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "(?:lehrkraft|lehrer(?:in)?).{0,50}schwedisch"
     }
   ],
   "cs": [
@@ -177,6 +193,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "(?:mechanik.{0,36}(?:nákladních|těžkých)|(?:nákladních|těžkých).{0,36}mechanik)"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "(?:učitel|učitelka).{0,50}švédštiny"
     }
   ],
   "fr": [
@@ -191,6 +211,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "mécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "(?:enseignant(?:e)?|professeur).{0,50}suédois"
     }
   ],
   "ms": [
@@ -205,6 +229,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "mekanik.{0,30}(?:kenderaan berat|lori)"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "guru.{0,40}bahasa Sweden"
     }
   ],
   "ja": [
@@ -219,6 +247,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "(?:大型車両|大型自動車|大型トラック).{0,20}(?:整備|修理)"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "スウェーデン語.{0,30}(?:教員|教師)"
     }
   ],
   "zh-Hans": [
@@ -233,6 +265,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "(?:重型车辆|重型汽车|重型卡车|重型货车).{0,12}(?:维修|修理|机修|保养)"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "瑞典语.{0,20}(?:教师|老师)"
     }
   ],
   "zh-Hant": [
@@ -247,6 +283,10 @@
     {
       "source": "\\bmécanicien(?:ne|\\(ne\\))?\\s+(?:poids lourds?|PL)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])",
       "meaning": "(?:重型車輛|重型汽車|重型卡車|重型貨車).{0,12}(?:維修|修理|機修|保養)"
+    },
+    {
+      "source": "\\bgymnasielärare i svenska\\b",
+      "meaning": "瑞典語.{0,20}(?:教師|老師)"
     }
   ]
 }

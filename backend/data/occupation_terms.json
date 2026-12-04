@@ -1086,5 +1086,24 @@
         "Spécialiste RH"
       ]
     }
+  },
+  "Cost accountant": {
+    "cs": "Účetní nákladů",
+    "de": "Kostenbuchhalter",
+    "es": "Contable de costes",
+    "fr": "Comptable analytique",
+    "ms": "Akauntan kos",
+    "vi": "Kế toán chi phí",
+    "ja": "原価計算担当者",
+    "zh-Hans": "成本会计",
+    "zh-Hant": "成本會計",
+    "aliases": {
+      "en": [
+        "Cost accounting specialist"
+      ],
+      "de": [
+        "Kostenbuchhalterin"
+      ]
+    }
   }
 }

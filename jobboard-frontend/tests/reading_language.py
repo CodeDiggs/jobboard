@@ -806,16 +806,17 @@ def exercise_french_vehicle_titles(browser, origin):
     try:
         page = context.new_page()
         page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined});")
-        for language, role, close, view, show_original in (
-            ("vi", "Thợ sửa xe hạng nặng", "Đóng", "Xem chi tiết", "Xem bản gốc"),
-            ("zh-Hans", "重型车辆维修技师", "关闭", "查看详情", "显示原文"),
+        for language, role in (
+            ("vi", "Thợ sửa xe hạng nặng"),
+            ("zh-Hans", "重型车辆维修技师"),
         ):
             # Get exact labels from the same catalog, not assumptions about wording.
             catalog = json.loads((ROOT / "jobboard-frontend" / "src" / "i18n" / "messages" / (language + ".json")).read_text(encoding="utf-8"))
-            page.goto(origin + "/?country=RE")
+            page.goto(origin)
             page.locator("select.language-choice").select_option(language)
-            for original, employer in (("Mécanicien PL - SDIS de La Réunion", "SDIS de La Réunion"),
-                                       ("Mécanicienne PL - SDIS de la Guadeloupe", "SDIS de la Guadeloupe")):
+            for country, original, employer in (("RE", "Mécanicien PL - SDIS de La Réunion", "SDIS de La Réunion"),
+                                                 ("GP", "Mécanicienne PL - SDIS de la Guadeloupe", "SDIS de la Guadeloupe")):
+                page.goto(origin + "/?country=" + country)
                 title = role + " · " + employer
                 card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
                 expect(card).to_be_visible()
@@ -970,7 +971,7 @@ def run():
                         db.session.add_all([
                             Job(id=31, title="Mécanicien PL - SDIS de La Réunion", country="Réunion", region="",
                                 origin=JobOrigin(source="choisirpublic", external_id="31", active=True)),
-                            Job(id=32, title="Mécanicienne PL - SDIS de la Guadeloupe", country="Réunion", region="",
+                            Job(id=32, title="Mécanicienne PL - SDIS de la Guadeloupe", country="Guadeloupe", region="",
                                 origin=JobOrigin(source="choisirpublic", external_id="32", active=True)),
                         ])
                         db.session.commit()
