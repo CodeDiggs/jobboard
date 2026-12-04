@@ -67,13 +67,49 @@ PAY_PERIOD_PATTERNS = {
 }
 
 
-def pay_periods(text):
+def pay_period_sequence(text):
     from unicodedata import normalize
-    return {period for period, pattern in PAY_PERIOD_PATTERNS.items() if pattern.search(normalize("NFC", text))}
+    text = normalize("NFC", text)
+    # Longest match wins where a specific pay phrase overlaps a shorter one.
+    matches = sorted((match.start(), -len(match[0]), period)
+                     for period, pattern in PAY_PERIOD_PATTERNS.items()
+                     for match in pattern.finditer(text))
+    result, end = [], -1
+    for start, negative_length, period in matches:
+        if start >= end:
+            result.append(period)
+            end = start - negative_length
+    return tuple(result)
+
+
+def pay_periods(text):
+    return set(pay_period_sequence(text))
+
+
+def pay_clause_signatures(text):
+    # Semicolon, line break and pipe are explicit boundaries; a slash can
+    # belong to an hourly rate and a comma to a formatted amount.
+    result = []
+    for clause in re.split(r"[;；\r\n|]+", text):
+        periods = pay_period_sequence(clause)
+        numbers = tuple(re.findall(r"\d+", clause))
+        if periods and numbers:
+            result.append((numbers, periods))
+    return result
 
 
 def pay_period_preserved(source, value):
-    return pay_periods(source) == pay_periods(value)
+    original, translated = pay_period_sequence(source), pay_period_sequence(value)
+    if set(original) != set(translated):
+        return False
+    if len(set(original)) <= 1:
+        return True
+    # Facts are also checked by the providers. Equal sets alone cannot
+    # distinguish "30 hourly; 5000 monthly" from swapped payment intervals.
+    if original != translated:
+        return False
+    clauses = pay_clause_signatures(source)
+    return len(clauses) < 2 or clauses == pay_clause_signatures(value)
 
 
 def description_units(field, target):

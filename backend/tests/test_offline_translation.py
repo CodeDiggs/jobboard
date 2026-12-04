@@ -358,6 +358,32 @@ class OfflineListingTests(unittest.TestCase):
             with patch.object(progress, "time", return_value=progress.time() + progress.TTL + 10):
                 self.assertEqual(progress.load(path, [field], "vi"), {})
 
+    def test_progress_cache_survives_separate_interpreter_processes(self):
+        import subprocess
+        import sys
+        from utils import translation_progress as progress
+        from utils.translation_text import ListingField
+        with TemporaryDirectory() as folder:
+            path = str(Path(folder) / "progress.sqlite3")
+            script = """
+from utils.translation_progress import save, load, revision
+from utils.translation_text import ListingField
+import json, sys
+field = ListingField("description", "Public fixture passage.", "", "platsbanken")
+if sys.argv[2] == "write":
+    save(sys.argv[1], {field: "Đoạn văn kiểm thử."}, "vi")
+else:
+    print(json.dumps({"value": load(sys.argv[1], [field], "vi").get(field), "revision": revision()}))
+"""
+            backend = Path(progress.__file__).resolve().parents[1]
+            subprocess.run([sys.executable, "-c", script, path, "write"], cwd=backend, check=True,
+                           capture_output=True, text=True, timeout=30)
+            result = subprocess.run([sys.executable, "-c", script, path, "read"], cwd=backend, check=True,
+                                    capture_output=True, text=True, timeout=30)
+            self.assertTrue(Path(path).is_file())
+            import json
+            self.assertEqual(json.loads(result.stdout), {"value": "Đoạn văn kiểm thử.", "revision": progress.revision()})
+
     def test_progress_cache_excludes_restricted_and_contact_bearing_fields(self):
         from utils import translation_progress as progress
         with TemporaryDirectory() as folder:

@@ -34,7 +34,7 @@ export function useListingTranslation(listing: TranslationListing | null, langua
             const passage = displayed.slice(start, stop).join("");
             const sourceHint = key === "title" ? base.original_title_qualifier_language
               : base.qualification_subject_languages?.[start];
-            const replacement = await deviceText(passage, language, sourceHint);
+            const replacement = await deviceText(passage, language, sourceHint, false, base.revision);
             value += displayed.slice(end, start).join("") + (replacement ?? passage);
             if (replacement === undefined) complete = false;
             end = stop;
@@ -49,7 +49,7 @@ export function useListingTranslation(listing: TranslationListing | null, langua
         if (base.fields[key] !== undefined) { missing.push(key); continue; }
         const text = source[key];
         if (!text) continue;
-        const value = await deviceText(text, language, undefined, key === "salary_text");
+        const value = await deviceText(text, language, undefined, key === "salary_text", base.revision);
         if (value === undefined) missing.push(key);
         else if (value !== text) fields[key] = value;
       }
