@@ -22,6 +22,10 @@ The Turks and Caicos government vacancy list showed two posts with December dead
 
 NAV’s Svalbard search and feed both showed vacancies in Longyearbyen and Ny-Ålesund. NAV confirms commercial website display with direct employer application links. Its production credential was issued on December 4. The country directory links to NAV’s search while feed activation is pending. [NAV Svalbard search](https://arbeidsplassen.nav.no/stillinger?county=SVALBARD&v=6) · [NAV feed terms](https://arbeidsplassen.nav.no/vilkar-api)
 
+The Svalbard reader displays original job titles, employers and towns, with separate links to the NAV notice and the employer’s exact application. The first selection covers EasyCruit and Jobbnorge vacancy-specific applications. Three municipal jobs opened named application forms. A Kartverket opening in Ny-Ålesund opened a public NAV notice and led to a sign-in that kept the job identifier. Coop’s employer page showed no current openings in the page text, so it is outside this selection. There was no verified Jan Mayen vacancy. [Municipal vacancy and application](https://arbeidsplassen.nav.no/stillinger/stilling/c847e017-840f-443d-b6ce-50d28bba24d8) · [Kartverket notice](https://arbeidsplassen.nav.no/stillinger/stilling/048f44bb-2e21-46fd-bb38-a91063aebf59)
+
+The worker starts from 45 days of changes, follows later updates and checks the stored notices individually every 30 minutes. A closure, removal or change of workplace removes the notice. If NAV is unavailable, each notice disappears within an hour of its last successful check or at its earlier application deadline. The production service reads `NAV_FEED_TOKEN`. The country page links to the website collection and its count. The public jobs API exports no NAV posting records.
+
 The Jobee Malaysia preview included listings that Jobee attributed to Himalayas. Opening the original posting through Jobee requires an account. The Malaysia widget is on hold. [Publisher country page](https://jobee.pro/jobs/browse/malaysia)
 
 ## Verified production coverage on December 3, 2026

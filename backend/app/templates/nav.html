@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/theme/palette.css">
+  <script src="/theme/appearance.js"></script>
+  <link rel="stylesheet" href="/theme/publisher.css">
+  <title>{{ t("Jobs in {place}", place=country) }} · NAV Arbeidsplassen</title>
+</head>
+<body>
+{% from "publisher_controls.html" import reader_controls with context %}
+<header><div>
+  <a href="/?country=SJ">{{ t("International Job Board") }} · {{ country }}</a>
+  {{ reader_controls(url_for(".choose_language"), 1, "") }}
+</div></header>
+<main>
+  <h1>{{ t("Jobs in {place}", place=country) }}</h1>
+  <p>{{ t("Source") }} · <a href="https://arbeidsplassen.nav.no/stillinger?county=SVALBARD&amp;v=6">NAV Arbeidsplassen</a> · {{ t("Original text") }}</p>
+  {% for row in rows %}
+  <article>
+    <p class="company">{{ row.company }} · {{ row.city }}</p>
+    <h2><a href="https://arbeidsplassen.nav.no/stillinger/stilling/{{ row.uuid }}" rel="external">{{ row.title }}</a></h2>
+    <p><a href="{{ row.apply_url }}" rel="external">{{ t("Apply on original site") }}</a></p>
+  </article>
+  {% else %}<p>{{ t("No current listings") }}</p>{% endfor %}
+</main>
+</body>
+</html>

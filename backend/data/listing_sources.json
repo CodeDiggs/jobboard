@@ -92,7 +92,7 @@
   "linkedin": {"name":"LinkedIn Jobs","markets":["US","JP"],"access":"agreement","site":"https://www.linkedin.com/jobs/","terms":"https://www.linkedin.com/legal/crawling-terms"},
   "jobbank": {"name":"Canada Job Bank","markets":["CA"],"access":"agreement","site":"https://www.jobbank.gc.ca/","terms":"https://www.jobbank.gc.ca/network"},
   "hellowork": {"name":"Hello Work","markets":["JP"],"access":"restricted","site":"https://www.hellowork.mhlw.go.jp/","terms":"https://www.mhlw.go.jp/content/11601000/0000034203.pdf"},
-  "nav": {"name":"NAV Arbeidsplassen","markets":["NO"],"access":"partner","site":"https://arbeidsplassen.nav.no/","terms":"https://arbeidsplassen.nav.no/vilkar-api"},
+  "nav": {"name":"NAV Arbeidsplassen","markets":["NO","SJ"],"access":"website","site":"https://arbeidsplassen.nav.no/","terms":"https://arbeidsplassen.nav.no/vilkar-api"},
   "jobmarketfi": {"name":"Job Market Finland","markets":["FI"],"access":"agreement","site":"https://tyomarkkinatori.fi/en","terms":"https://tyomarkkinatori.fi/en/instructions-and-support/interfaces/interfaces-for-job-postings"},
   "francetravail": {"name":"France Travail","markets":["FR"],"access":"agreement","site":"https://www.francetravail.fr/","terms":"https://www.data.gouv.fr/dataservices/api-offres-demploi"},
   "hkcivil": {"name":"Hong Kong Civil Service Bureau","markets":["HK"],"access":"declined","site":"https://csboa2.csb.gov.hk/csboa/joa/JVE_001.action","terms":"https://data.gov.hk/en/terms-and-conditions","credit":"© Government of the Hong Kong SAR, Civil Service Bureau · DATA.GOV.HK"},

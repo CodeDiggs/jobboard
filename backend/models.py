@@ -102,6 +102,24 @@ class HimalayasCheck(db.Model):
     next_check = db.Column(db.BigInteger, nullable=False)
 
 
+class NavOffer(db.Model):
+    """Original-language website notices. Public job endpoints never query their contents."""
+    uuid = db.Column(db.String(36), primary_key=True)
+    title = db.Column(db.Text, nullable=False)
+    company = db.Column(db.Text, nullable=False)
+    city = db.Column(db.Text, nullable=False)
+    apply_url = db.Column(db.Text, nullable=False)
+    visible_until = db.Column(db.BigInteger, nullable=False, index=True)
+
+
+class NavFeedState(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    page = db.Column(db.String(80), nullable=False)
+    etag = db.Column(db.Text)
+    next_poll = db.Column(db.BigInteger, nullable=False, default=0)
+    next_review = db.Column(db.BigInteger, nullable=False, default=0)
+
+
 class GetOnBoardOffer(db.Model):
     """Website-only inventory, separate from the board's public Job records."""
     key = db.Column(db.String(255), primary_key=True)

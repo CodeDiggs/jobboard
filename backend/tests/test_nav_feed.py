@@ -1,0 +1,125 @@
+import os
+import unittest
+from datetime import datetime, timezone
+from unittest.mock import Mock, patch
+
+from bs4 import BeautifulSoup
+
+from app import create_app
+from extensions import db
+from models import NavFeedState, NavOffer
+from utils import nav_feed
+from utils.source_policy import authorized
+
+
+UID = "00000000-0000-4000-8000-000000000111"
+PAGE = "/api/v1/feed/00000000-0000-4000-8000-000000000112"
+NOW = int(datetime(2026, 12, 4, 12, tzinfo=timezone.utc).timestamp())
+
+
+def entry():
+    return {"uuid": UID, "status": "ACTIVE", "ad_content": {
+        "uuid": UID, "title": "Original vacancy title", "employer": {"name": "Office"},
+        "workLocations": [{"country": "NORGE", "county": "SVALBARD", "city": "Longyearbyen"}],
+        "published": "2026-12-01T00:00:00+01:00", "applicationDue": "2026-12-12T00:00:00",
+        "expires": "2026-12-13T00:00:00+01:00", "applicationUrl": "https://longyearbyen.easycruit.com/vacancy/application/42/19?iso=no",
+    }}
+
+
+def reply(body, code=200):
+    response = Mock(status_code=code, headers={"ETag": '"edition"'})
+    response.json.return_value = body
+    return response
+
+
+def page(status="ACTIVE", municipality="SVALBARD", next_url=None):
+    return reply({"items": [{"id": UID, "url": "/api/v1/feedentry/" + UID,
+                             "_feed_entry": {"uuid": UID, "status": status, "municipal": municipality}}],
+                  "feed_url": PAGE, "next_url": next_url})
+
+
+class NavFeedTests(unittest.TestCase):
+    def setUp(self):
+        self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
+        self.client = self.app.test_client()
+
+    def test_refresh_render_and_withdrawal(self):
+        with patch.dict(os.environ, NAV_FEED_TOKEN="test-only"), self.app.app_context(), patch("time.time", return_value=NOW):
+            client = Mock()
+            client.get.side_effect = [page(), reply(entry())]
+            nav_feed.refresh(client, NOW)
+            self.assertEqual(nav_feed.count(), 1)
+            listing = self.client.get("/api/jobs?country=SJ&page=1").json
+            self.assertEqual(listing["jobs"], [])
+            self.assertEqual(listing["website_collection"]["total"], 1)
+            html = self.client.get(listing["website_collection"]["url"])
+            self.assertIn("noindex", html.headers["X-Robots-Tag"])
+            soup = BeautifulSoup(html.data, "html.parser")
+            self.assertEqual(soup.select_one("article h2").get_text(strip=True), "Original vacancy title")
+            self.assertEqual(soup.select("article a")[-1]["href"], entry()["ad_content"]["applicationUrl"])
+            self.assertEqual(self.client.get("/api/jobs?country=SJ").json, [])
+            self.assertNotIn("website_collection", self.client.get("/api/jobs?country=NO&page=1").json)
+            self.assertFalse(authorized("nav"))
+            with patch("time.time", return_value=NOW + nav_feed.HOUR):
+                self.assertEqual(nav_feed.count(), 0)
+            client.get.side_effect = [page("INACTIVE", "OSLO")]
+            nav_feed.refresh(client, NOW + 901)
+            self.assertIsNone(db.session.get(NavOffer, UID))
+            self.assertEqual(client.get.call_args.kwargs["headers"], {"If-None-Match": '"edition"'})
+
+    def test_location_cutoff_and_private_configuration(self):
+        data = entry()
+        ad = data["ad_content"]
+        row = nav_feed.selected_offer(data, UID, NOW)
+        self.assertEqual(row["visible_until"], NOW + nav_feed.HOUR)
+        end = int(datetime(2026, 12, 11, 23, tzinfo=timezone.utc).timestamp())
+        self.assertEqual(nav_feed.selected_offer(data, UID, end - 1)["visible_until"], end)
+        self.assertIsNone(nav_feed.selected_offer(data, UID, end))
+        ad["applicationDue"] = "2026-12-12"
+        self.assertEqual(nav_feed.application_deadline(ad["applicationDue"]), end + 86400)
+        ad["workLocations"].append({"country": "NORGE", "county": "OSLO", "city": "Oslo"})
+        self.assertIsNone(nav_feed.selected_offer(data, UID, NOW))
+        ad["workLocations"].pop()
+        ad["applicationUrl"] = "https://jobseeker.jobbnorge.no/apply/42"
+        self.assertEqual(nav_feed.selected_offer(data, UID, NOW)["apply_url"], ad["applicationUrl"])
+        ad["applicationUrl"] = "https://employer.example/ledige-stillinger/"
+        self.assertIsNone(nav_feed.selected_offer(data, UID, NOW))
+        ad["applicationUrl"] = ""
+        self.assertIsNone(nav_feed.selected_offer(data, UID, NOW))
+        with patch.dict(os.environ, NAV_FEED_TOKEN=""):
+            self.assertEqual(self.client.get("/boards/nav/SJ").status_code, 404)
+
+    def test_mainland_move_and_untrusted_cursor(self):
+        with self.app.app_context():
+            client = Mock()
+            client.get.side_effect = [page(), reply(entry())]
+            nav_feed.refresh(client, NOW)
+            moved = entry()
+            moved["ad_content"]["workLocations"] = [{"country": "NORGE", "county": "OSLO", "city": "Oslo"}]
+            client.get.side_effect = [page(municipality="OSLO"), reply(moved)]
+            nav_feed.refresh(client, NOW + 901)
+            self.assertIsNone(db.session.get(NavOffer, UID))
+            client.reset_mock()
+            client.get.side_effect = [page(next_url="https://other.example/continuation")]
+            with self.assertRaisesRegex(ValueError, "Unexpected NAV continuation"):
+                nav_feed.refresh(client, NOW + 1802)
+            self.assertEqual(client.get.call_count, 1)
+            self.assertFalse(client.get.call_args.kwargs["allow_redirects"])
+
+    def test_transient_error_keeps_cursor_and_early_removal_deletes_notice(self):
+        with self.app.app_context():
+            client = Mock()
+            client.get.side_effect = [page(), reply(entry())]
+            nav_feed.refresh(client, NOW)
+            client.get.side_effect = [page(), reply({}, 503)]
+            with self.assertRaises(ValueError):
+                nav_feed.refresh(client, NOW + 901)
+            db.session.rollback()
+            self.assertEqual(db.session.get(NavFeedState, 1).page, PAGE)
+            self.assertIsNotNone(db.session.get(NavOffer, UID))
+            client.get.side_effect = [page(), reply({}, 410)]
+            nav_feed.refresh(client, NOW + 902)
+            self.assertIsNone(db.session.get(NavOffer, UID))
+            client.get.side_effect = [reply({}, 404)]
+            nav_feed.refresh(client, NOW + 1850)
+            self.assertEqual(db.session.get(NavFeedState, 1).page, nav_feed.INDEX)
