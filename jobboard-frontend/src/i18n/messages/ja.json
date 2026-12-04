@@ -524,5 +524,17 @@
   "Scientist in {specialty}": "研究員（{specialty}）",
   "Senior scientist in {specialty}": "上級研究員（{specialty}）",
   "Asphalt applications": "アスファルト用途",
-  "Paints and coatings": "塗料・コーティング"
+  "Paints and coatings": "塗料・コーティング",
+  "Publisher interface language: {language}.": "掲載元の画面言語：{language}。",
+  "This collection is supplied by the publisher. Listing text may be in its original language.": "この求人一覧は掲載元が提供しています。求人本文は原文の言語で表示される場合があります。",
+  "Upper-secondary teacher of {subject}": "高校の{subject}教員",
+  "Swedish language": "スウェーデン語",
+  "English language": "英語",
+  "Mathematics": "数学",
+  "Physics": "物理",
+  "Chemistry": "化学",
+  "Biology": "生物",
+  "Taipei": "台北",
+  "Taichung": "台中",
+  "Kaohsiung": "高雄"
 }

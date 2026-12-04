@@ -49,6 +49,10 @@ def create_web_app():
         if not filename.is_absolute() or not filename.parent.is_dir():
             raise RuntimeError("Use an absolute SQLite path under the attached persistent disk.")
         config["SQLALCHEMY_ENGINE_OPTIONS"]["connect_args"] = {"timeout": 10}
+        # The translation cache is optional and separate from the catalogue DB.
+        # Only use the attached persistent disk, never a preview snapshot.
+        if not preview and filename.is_relative_to(Path("/var/data")):
+            config["PUBLIC_TRANSLATION_CACHE_PATH"] = str(filename.parent / "public-translation-cache-v1.sqlite3")
     app = create_app(config)
 
     if preview:

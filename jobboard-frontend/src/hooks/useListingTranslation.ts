@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState } from "react";
-import type { Job, ListingText, Translation } from "../api";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { ListingText } from "../api";
 import { deviceText, hasDeviceTranslation } from "../i18n/deviceTranslation";
 
-type Listing = Pick<Job, "title" | "description" | "visa_type" | "salary_text" | "translation">;
-type Result = { listing: Listing; language: string; translation: Translation };
+import { carryProgress, type DisplayProgress, type TranslationListing } from "../i18n/translationProgress";
 
-export function useListingTranslation(listing: Listing | null, language: string) {
+export function useListingTranslation(listing: TranslationListing | null, language: string) {
   const element = useRef<HTMLElement>(null);
-  const [local, setLocal] = useState<Result>();
-  const server = listing?.translation?.language === language ? listing.translation : undefined;
+  const [local, setLocal] = useState<DisplayProgress>();
+  const last = useRef<DisplayProgress | undefined>(undefined);
+  const raw = listing?.translation?.language === language ? listing.translation : undefined;
+  const server = useMemo(() => carryProgress(listing, raw, last.current, language), [listing, raw, language]);
   useEffect(() => {
     const hasSourceHint = !!(server?.qualification_subject_languages || server?.original_title_qualifier_language);
     if (!listing || !server?.missing?.length || !hasDeviceTranslation(hasSourceHint)) return;
@@ -52,7 +53,7 @@ export function useListingTranslation(listing: Listing | null, language: string)
         if (value === undefined) missing.push(key);
         else if (value !== text) fields[key] = value;
       }
-      if (active) setLocal({ listing: source, language, translation: { language, fields, missing, complete: !missing.length } });
+      if (active) setLocal({ listing: source, language, translation: { language, revision: base.revision, fields, missing, complete: !missing.length } });
     }
     const node = element.current;
     let observer: IntersectionObserver | undefined;
@@ -68,5 +69,8 @@ export function useListingTranslation(listing: Listing | null, language: string)
     return () => { active = false; observer?.disconnect(); };
   }, [listing, language, server]);
   const translation = local?.listing === listing && local?.language === language ? local.translation : server;
+  useEffect(() => {
+    last.current = listing && translation ? { listing, language, translation } : undefined;
+  }, [listing, language, translation]);
   return { element, translation };
 }

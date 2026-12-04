@@ -9,7 +9,11 @@
     "ja": "建築物の維持管理に関する技術アドバイザー",
     "zh-Hans": "建筑维护技术顾问",
     "zh-Hant": "建築維護技術顧問",
-    "aliases": {"nl": ["Adviseur bouwkunde Instandhouding"]}
+    "aliases": {
+      "nl": [
+        "Adviseur bouwkunde Instandhouding"
+      ]
+    }
   },
   "Building projects adviser": {
     "cs": "Technický poradce pro stavební projekty",
@@ -21,7 +25,11 @@
     "ja": "建築プロジェクトの技術アドバイザー",
     "zh-Hans": "建筑项目技术顾问",
     "zh-Hant": "建築專案技術顧問",
-    "aliases": {"nl": ["Adviseur bouwkunde Projecten"]}
+    "aliases": {
+      "nl": [
+        "Adviseur bouwkunde Projecten"
+      ]
+    }
   },
   "Electrical maintenance adviser": {
     "cs": "Technický poradce pro údržbu elektrických zařízení",
@@ -33,7 +41,11 @@
     "ja": "電気設備の保守に関する技術アドバイザー",
     "zh-Hans": "电气维护技术顾问",
     "zh-Hant": "電氣維護技術顧問",
-    "aliases": {"nl": ["Adviseur elektrotechniek Instandhouding"]}
+    "aliases": {
+      "nl": [
+        "Adviseur elektrotechniek Instandhouding"
+      ]
+    }
   },
   "Motor vehicle mechanic": {
     "cs": "Mechanik motorových vozidel",
@@ -83,7 +95,13 @@
     "ja": "運転手",
     "zh-Hans": "司机",
     "zh-Hant": "司機",
-    "aliases": {"cs": ["Řidička", "Řidič/ka", "Řidič/řidička"]}
+    "aliases": {
+      "cs": [
+        "Řidička",
+        "Řidič/ka",
+        "Řidič/řidička"
+      ]
+    }
   },
   "Truck driver": {
     "cs": "Řidič nákladního vozidla",
@@ -441,7 +459,11 @@
     "ja": "れんが積み工",
     "zh-Hans": "砌筑工",
     "zh-Hant": "砌磚工",
-    "aliases": {"sv": ["Murare"]}
+    "aliases": {
+      "sv": [
+        "Murare"
+      ]
+    }
   },
   "CNC machine operator": {
     "cs": "Obsluha CNC stroje",
@@ -453,7 +475,15 @@
     "ja": "CNC工作機械オペレーター",
     "zh-Hans": "数控机床操作员",
     "zh-Hant": "CNC工具機操作員",
-    "aliases": {"sv": ["CNC-operatör", "CNC operatör"], "en": ["CNC operator"]}
+    "aliases": {
+      "sv": [
+        "CNC-operatör",
+        "CNC operatör"
+      ],
+      "en": [
+        "CNC operator"
+      ]
+    }
   },
   "CNC machine operators": {
     "cs": "Pracovníci obsluhy CNC strojů",
@@ -465,7 +495,15 @@
     "ja": "CNC工作機械オペレーター",
     "zh-Hans": "数控机床操作员",
     "zh-Hant": "CNC工具機操作員",
-    "aliases": {"sv": ["CNC-operatörer", "CNC operatörer"], "en": ["CNC operators"]}
+    "aliases": {
+      "sv": [
+        "CNC-operatörer",
+        "CNC operatörer"
+      ],
+      "en": [
+        "CNC operators"
+      ]
+    }
   },
   "Roofer": {
     "cs": "Pokrývač",
@@ -498,7 +536,18 @@
     "vi": "Thợ sửa xe hạng nặng",
     "ja": "大型車両整備士",
     "zh-Hans": "重型车辆维修技师",
-    "zh-Hant": "重型車輛維修技師"
+    "zh-Hant": "重型車輛維修技師",
+    "aliases": {
+      "fr": [
+        "Mécanicien PL",
+        "Mécanicienne PL",
+        "Mécanicien(ne) PL",
+        "Mécanicien poids lourd",
+        "Mécanicienne poids lourds",
+        "Mécanicien / mécanicienne poids lourds",
+        "Mécanicien / mécanicienne PL"
+      ]
+    }
   },
   "Forklift operator": {
     "cs": "Řidič vysokozdvižného vozíku",
@@ -1035,6 +1084,25 @@
       ],
       "fr": [
         "Spécialiste RH"
+      ]
+    }
+  },
+  "Cost accountant": {
+    "cs": "Účetní nákladů",
+    "de": "Kostenbuchhalter",
+    "es": "Contable de costes",
+    "fr": "Comptable analytique",
+    "ms": "Akauntan kos",
+    "vi": "Kế toán chi phí",
+    "ja": "原価計算担当者",
+    "zh-Hans": "成本会计",
+    "zh-Hant": "成本會計",
+    "aliases": {
+      "en": [
+        "Cost accounting specialist"
+      ],
+      "de": [
+        "Kostenbuchhalterin"
       ]
     }
   }

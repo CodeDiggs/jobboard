@@ -524,5 +524,17 @@
   "Scientist in {specialty}": "研究人員（{specialty}）",
   "Senior scientist in {specialty}": "資深研究人員（{specialty}）",
   "Asphalt applications": "瀝青應用",
-  "Paints and coatings": "塗料與塗層"
+  "Paints and coatings": "塗料與塗層",
+  "Publisher interface language: {language}.": "發布方介面語言：{language}。",
+  "This collection is supplied by the publisher. Listing text may be in its original language.": "此職缺集合由發布方提供。職缺內容可能以原始語言顯示。",
+  "Upper-secondary teacher of {subject}": "高中{subject}教師",
+  "Swedish language": "瑞典語",
+  "English language": "英語",
+  "Mathematics": "數學",
+  "Physics": "物理",
+  "Chemistry": "化學",
+  "Biology": "生物",
+  "Taipei": "臺北",
+  "Taichung": "臺中",
+  "Kaohsiung": "高雄"
 }

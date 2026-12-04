@@ -26,10 +26,14 @@ export function publisherCollection(country?: Country): PublisherCollection | un
   }
 }
 
+export function humanitairesInterfaceLanguage(language: Language): "en" | "fr" | "es" {
+  return language === "fr" || language === "es" ? language : "en";
+}
+
 export function widgetUrl({ publisher, location }: PublisherCollection, theme: "light" | "dark", language: Language) {
   if (publisher === "Humanitaires Jobs") {
     const query = new URLSearchParams({
-      pays: location, langue: language === "fr" || language === "es" ? language : "en",
+      pays: location, langue: humanitairesInterfaceLanguage(language),
       n: "5", theme: theme === "dark" ? "sombre" : "clair",
     });
     return "https://humanitairejobs.org/widget/?" + query;

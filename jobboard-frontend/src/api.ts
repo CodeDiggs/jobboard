@@ -3,6 +3,8 @@ import type { SupportFact } from "./data/browseFilters";
 export type ListingText = "title" | "description" | "salary_text" | "visa_type";
 export type Translation = {
   language: string;
+  /** Changes whenever reviewed wording or the translation safety policy changes. */
+  revision?: string | null;
   fields: Partial<Record<ListingText, string>>;
   missing?: ListingText[];
   complete: boolean;

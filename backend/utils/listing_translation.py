@@ -15,9 +15,10 @@ from time import monotonic
 
 import requests
 from bs4 import BeautifulSoup
-from flask import current_app
+from flask import current_app, has_app_context
 
 from utils.countries import country_code
+from utils import translation_progress
 from utils.employment_terms import qualified_title
 from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_description_parts
 from utils.qualification_terms import STRENGTH, qualification, qualification_sentences
@@ -461,11 +462,20 @@ def translate_listings(listings, target, *, summary=False):
     # The same batch can still supply a faithful translation of the complete title.
     work.update(dict.fromkeys(tail for _, tail in qualifiers.values()))
     pending = [field for field in work if field not in translated and field not in published_names]
+    cache_path = current_app.config.get("PUBLIC_TRANSLATION_CACHE_PATH") if pending and has_app_context() else None
+    durable = {field: value for field, value in translation_progress.load(cache_path, pending, target).items()
+               if plausible_output(field.text, value, target) and safe_fragment_output(field, value, target)}
+    translated.update(durable)
+    pending = [field for field in pending if field not in durable]
     cloud = translations_for(dict.fromkeys(field.text for field in pending), target)
-    translated.update({field: value for field in pending if (value := cloud.get(field.text)) is not None
-                       and safe_fragment_output(field, value, target)})
-    local = local_translations([field for field in pending if field not in translated], target)
-    translated.update({field: value for field, value in local.items() if safe_fragment_output(field, value, target)})
+    accepted = {field: value for field in pending if (value := cloud.get(field.text)) is not None
+                and safe_fragment_output(field, value, target)}
+    local = local_translations([field for field in pending if field not in accepted], target)
+    accepted.update({field: value for field, value in local.items() if safe_fragment_output(field, value, target)})
+    translated.update(accepted)
+    if cache_path:
+        translation_progress.save(cache_path, {field: value for field, value in accepted.items()
+            if translation_progress.eligible(field) and plausible_output(field.text, value, target)}, target)
     partial, original_ranges, title_ranges = published_names.copy(), {}, {}
     title_qualifier_languages = {}
     for field, (prefix, tail) in qualifiers.items():
@@ -522,7 +532,8 @@ def translate_listings(listings, target, *, summary=False):
         missing = [key for key, field in source.items() if field not in translated]
         fields.update({key: partial[source[key]] for key in missing
                        if source[key] in partial and partial[source[key]] != source[key].text})
-        row["translation"] = {"language": target, "fields": fields, "complete": not missing, "missing": missing,
+        row["translation"] = {"language": target, "revision": translation_progress.revision(),
+                              "fields": fields, "complete": not missing, "missing": missing,
                               "reviewed": bool(source) and all(field in reviewed for field in source.values())}
         if source.get("description") in original_ranges:
             # Unicode code-point offsets into the displayed description (or its original).

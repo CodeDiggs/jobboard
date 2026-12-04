@@ -1,6 +1,7 @@
 """Browser regression for one language choice across markets. Build the frontend before running."""
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -183,6 +184,45 @@ def exercise_vietnamese(browser, origin):
         print("Passed Vietnamese country searches, currency, visa filters, job requirements and originals at 390px", flush=True)
     finally:
         context.close()
+
+
+def exercise_refresh_translation_progress(browser, origin):
+    context = browser.new_context(locale="zh-CN", viewport={"width": 1366, "height": 850})
+    try:
+        page = context.new_page()
+        page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined}); Object.defineProperty(window, 'EventSource', {value: undefined});")
+        version = ["first"]
+        mode = ["complete"]
+        def listing_version(route):
+            route.fulfill(status=200, content_type="application/json", body=json.dumps({"revision": version[0]}))
+        def page_response(route):
+            response = route.fetch()
+            data = response.json()
+            for row in data["jobs"]:
+                if row["id"] != 1:
+                    continue
+                if mode[0] != "complete":
+                    row["translation"].update(fields={}, complete=False, missing=["title"], reviewed=False)
+                if mode[0] == "changed":
+                    row["title"] = "Changed publisher title"
+                elif mode[0] == "new-policy":
+                    row["translation"]["revision"] = "different-policy"
+            route.fulfill(response=response, json=data)
+        page.route("**/api/listing-version", listing_version)
+        page.route("**/api/jobs?*", page_response)
+        page.goto(origin + "/?country=CZ")
+        card = page.locator("article.job-card").filter(has=page.get_by_role("button", name="汽车维修技师", exact=True))
+        expect(card).to_be_visible()
+        for state, expected in (("partial", "汽车维修技师"), ("new-policy", "Mechanik motorových vozidel"),
+                                ("complete", "汽车维修技师"), ("changed", "Changed publisher title")):
+            mode[0] = state
+            version[0] = state
+            with page.expect_response(lambda r: "/api/jobs?" in r.url, timeout=30000):
+                page.evaluate("window.dispatchEvent(new Event('online'))")
+            expect(page.get_by_role("button", name=expected, exact=True)).to_be_visible()
+    finally:
+        context.close()
+    print("Passed translation retention across listing refreshes and invalidation on changed originals or policy", flush=True)
 
 
 def exercise_detail_carry(browser, origin):
@@ -761,6 +801,68 @@ def exercise_description_headings(browser, origin):
     print("Passed independently translated Swedish and French description headings and original toggles", flush=True)
 
 
+def exercise_french_vehicle_titles(browser, origin):
+    context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined});")
+        for language, role in (
+            ("vi", "Thợ sửa xe hạng nặng"),
+            ("zh-Hans", "重型车辆维修技师"),
+        ):
+            # Get exact labels from the same catalog, not assumptions about wording.
+            catalog = json.loads((ROOT / "jobboard-frontend" / "src" / "i18n" / "messages" / (language + ".json")).read_text(encoding="utf-8"))
+            page.goto(origin)
+            page.locator("select.language-choice").select_option(language)
+            for country, original, employer in (("RE", "Mécanicien PL - SDIS de La Réunion", "SDIS de La Réunion"),
+                                                 ("GP", "Mécanicienne PL - SDIS de la Guadeloupe", "SDIS de la Guadeloupe")):
+                page.goto(origin + "/?country=" + country)
+                title = role + " · " + employer
+                card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
+                expect(card).to_be_visible()
+                card.get_by_role("button", name=catalog["View details"]).click()
+                dialog = page.get_by_role("dialog")
+                expect(dialog.get_by_role("heading", name=title, exact=True)).to_be_visible()
+                dialog.get_by_role("button", name=catalog["Show original"], exact=True).click()
+                expect(dialog.get_by_role("heading", name=original, exact=True)).to_be_visible()
+                dialog.get_by_role("button", name=catalog["Close"], exact=True).click()
+    finally:
+        context.close()
+    print("Passed French heavy-vehicle roles on two cards and details in Vietnamese and Simplified Chinese", flush=True)
+
+
+def exercise_publisher_language_notice(browser, origin):
+    context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        # Do not fetch the external publisher's frame in a deterministic test.
+        page.route("https://humanitairejobs.org/widget/**", lambda route: route.fulfill(
+            status=200, content_type="text/html", body="<p>Publisher fixture</p>"))
+        def directory(route):
+            response = route.fetch()
+            data = response.json()
+            for row in data:
+                if row["code"] == "KM":
+                    row["aliases"] = [*row.get("aliases", []), "COM"]
+                    row["boards"] = [{"name": "Humanitaires Jobs", "url": "https://humanitairejobs.org/en/country/comoros/"}]
+            route.fulfill(response=response, json=data)
+        page.route("**/api/countries?view=directory*", directory)
+        page.goto(origin + "/?country=KM")
+        picker = page.locator("select.language-choice")
+        for lang in ("vi", "zh-Hans", "fr", "es"):
+            picker.select_option(lang)
+            catalog = json.loads((ROOT / "jobboard-frontend" / "src" / "i18n" / "messages" / (lang + ".json")).read_text(encoding="utf-8"))
+            interface = lang if lang in ("fr", "es") else "en"
+            name = page.evaluate("([lang, code]) => new Intl.DisplayNames(lang, {type: 'language'}).of(code)", [lang, interface])
+            notice = page.get_by_test_id("publisher-original-language")
+            expect(notice).to_contain_text(catalog["Publisher interface language: {language}."].replace("{language}", name))
+            expect(notice).to_contain_text(catalog["This collection is supplied by the publisher. Listing text may be in its original language."])
+            expect(page.locator("iframe.publisher-widget")).to_have_attribute("src", re.compile(r"langue=" + interface))
+    finally:
+        context.close()
+    print("Passed original-language explanation and supported publisher frame languages", flush=True)
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -831,6 +933,7 @@ def run():
                         exercise_localized_forms(browser, origin)
                     exercise_localized_country_in_workplace(browser, origin)
                     exercise_detail_carry(browser, origin)
+                    exercise_refresh_translation_progress(browser, origin)
                     exercise_vietnamese(browser, origin)
                     exercise_location_language(browser, origin)
                     app.config["TRANSLATOR_KEY"] = ""
@@ -864,6 +967,16 @@ def run():
                         ])
                         db.session.commit()
                     exercise_description_headings(browser, origin)
+                    with app.app_context():
+                        db.session.add_all([
+                            Job(id=31, title="Mécanicien PL - SDIS de La Réunion", country="Réunion", region="",
+                                origin=JobOrigin(source="choisirpublic", external_id="31", active=True)),
+                            Job(id=32, title="Mécanicienne PL - SDIS de la Guadeloupe", country="Guadeloupe", region="",
+                                origin=JobOrigin(source="choisirpublic", external_id="32", active=True)),
+                        ])
+                        db.session.commit()
+                    exercise_french_vehicle_titles(browser, origin)
+                    exercise_publisher_language_notice(browser, origin)
                 finally:
                     browser.close()
             finally:

@@ -524,5 +524,17 @@
   "Scientist in {specialty}": "Scientifique – {specialty}",
   "Senior scientist in {specialty}": "Scientifique senior – {specialty}",
   "Asphalt applications": "Applications de l’asphalte",
-  "Paints and coatings": "Peintures et revêtements"
+  "Paints and coatings": "Peintures et revêtements",
+  "Publisher interface language: {language}.": "Langue de l’interface de l’éditeur : {language}.",
+  "This collection is supplied by the publisher. Listing text may be in its original language.": "Cette collection est fournie par l’éditeur. Les annonces peuvent être rédigées dans leur langue d’origine.",
+  "Upper-secondary teacher of {subject}": "Enseignant du second cycle du secondaire en {subject}",
+  "Swedish language": "suédois",
+  "English language": "anglais",
+  "Mathematics": "mathématiques",
+  "Physics": "physique",
+  "Chemistry": "chimie",
+  "Biology": "biologie",
+  "Taipei": "Taipei",
+  "Taichung": "Taichung",
+  "Kaohsiung": "Kaohsiung"
 }

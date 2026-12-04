@@ -11,6 +11,49 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_swedish_subject_and_taiwan_cost_accounting_titles(self):
+        examples = (
+            ("platsbanken", "Gymnasielärare i svenska", "Giáo viên môn tiếng Thụy Điển ở bậc THPT"),
+            ("platsbanken", "Gymnasielärare i matematik", "Giáo viên môn toán ở bậc THPT"),
+            ("taiwanjobs", "成本會計（台北）", "Kế toán chi phí · Đài Bắc"),
+            ("taiwanjobs", "成本會計（高雄）", "Kế toán chi phí · Cao Hùng"),
+        )
+        for source, original, expected in examples:
+            field = listing_field({"source": source, "title": original}, "title")
+            self.assertEqual(fixed_translation(field, "vi"), expected)
+            for target in LANGUAGES:
+                self.assertIsNotNone(fixed_translation(field, target), (original, target))
+                self.assertTrue(facts_preserved(original, fixed_translation(field, target)))
+        self.assertFalse(plausible_output(examples[0][1], "Giáo viên trung học ở Thụy Điển", "vi"))
+        self.assertTrue(plausible_output(examples[0][1], examples[0][2], "vi"))
+        self.assertIsNone(fixed_translation(listing_field({"source": "platsbanken",
+            "title": "Gymnasielärare i svenska och engelska"}, "title"), "vi"))
+
+    def test_french_heavy_vehicle_mechanics_are_not_mechanisms(self):
+        from utils.site_language import LANGUAGES
+        examples = (
+            ("Mécanicien PL - SDIS de La Réunion", "Thợ sửa xe hạng nặng · SDIS de La Réunion"),
+            ("Mécanicienne PL - SDIS de la Guadeloupe", "Thợ sửa xe hạng nặng · SDIS de la Guadeloupe"),
+            ("Mécanicien(ne) PL", "Thợ sửa xe hạng nặng"),
+            ("Mécanicien poids lourds", "Thợ sửa xe hạng nặng"),
+        )
+        for original, expected in examples:
+            field = listing_field({"source": "choisirpublic", "title": original}, "title")
+            self.assertEqual(fixed_translation(field, "vi"), expected)
+            for target in LANGUAGES:
+                with self.subTest(original=original, target=target):
+                    self.assertIsNotNone(fixed_translation(field, target))
+                    self.assertTrue(facts_preserved(original, fixed_translation(field, target)))
+        self.assertEqual(fixed_translation(listing_field({"source": "choisirpublic",
+            "title": examples[0][0]}, "title"), "zh-Hans"), "重型车辆维修技师 · SDIS de La Réunion")
+        self.assertIsNone(fixed_translation(listing_field({"source": "choisirpublic",
+            "title": "Mécanicien PL - permis obligatoire"}, "title"), "vi"))
+        self.assertIsNone(fixed_translation(listing_field({"source": "choisirpublic", "title": "PL"}, "title"), "vi"))
+        self.assertFalse(plausible_output(examples[0][0], "Cơ chế PL - SDIS de La Réunion", "vi"))
+        self.assertFalse(plausible_output(examples[0][0], "系统性PL - 留尼汪岛", "zh-Hans"))
+        self.assertTrue(plausible_output(examples[0][0], examples[0][1], "vi"))
+        self.assertTrue(plausible_output(examples[0][0], "Heavy vehicle mechanic · SDIS de La Réunion", "en"))
+
     def test_human_resources_titles_distinguish_specialist_and_seniority(self):
         examples = (
             ("HR Business Partner", "Chuyên viên đối tác nhân sự (HRBP)"),
