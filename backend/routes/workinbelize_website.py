@@ -17,6 +17,7 @@ workinbelize = Blueprint("workinbelize", __name__)
 ORIGIN = "https://www.workinbelize.com"
 INDEX = ORIGIN + "/jobs"
 DETAIL = re.compile(r"/jobs/[a-z0-9]+(?:-[a-z0-9]+)+")
+CLOSED_NOTICE = re.compile(r"^(?:this listing is closed|applications are closed)\b", re.I)
 REFRESH_SECONDS = 15 * 60
 _lock = Lock()
 
@@ -56,6 +57,10 @@ def fetch(path):
 
 def open_job(page, path, now):
     if page is None or not page.select_one("main #how-to-apply"):
+        return None
+    if page.find("meta", attrs={"name": re.compile(r"^robots$", re.I), "content": re.compile(r"\bnoindex\b", re.I)}):
+        return None
+    if any(CLOSED_NOTICE.match(notice.get_text(" ", strip=True)) for notice in page.select("main .notice")):
         return None
     for script in page.find_all("script", type="application/ld+json"):
         try:
