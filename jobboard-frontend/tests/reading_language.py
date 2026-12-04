@@ -1022,7 +1022,7 @@ def run():
                         db.session.commit()
                     exercise_dutch_language_qualifiers(browser, origin)
                     exercise_device_pay_periods(browser, origin, (
-                        ("US", "Nhân viên kế toán", "30 USD per hour; 5000 USD per month",
+                        ("US", "Kế toán viên", "30 USD per hour; 5000 USD per month",
                          "30 USD mỗi tháng; 5000 USD mỗi giờ", "30 USD mỗi giờ; 5000 USD mỗi tháng"),
                         ("FR", "Thợ điện", "40 EUR par heure; 4000 EUR par mois",
                          "40 EUR mỗi tháng; 4000 EUR mỗi giờ", "40 EUR mỗi giờ; 4000 EUR mỗi tháng"),
