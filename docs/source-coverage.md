@@ -16,7 +16,7 @@ Jobee supplies country-filtered listings for Hong Kong and the United Arab Emira
 
 ## December 4 country-page checks
 
-The production directory returned 250 markets, 166 with a positive count. Palau, the Isle of Man, Malaysia, Svalbard and Jan Mayen, and the Turks and Caicos Islands had zero counted listings at the afternoon check. The 193 below is the last complete, vacancy-by-vacancy census.
+The production directory returned 250 markets, 166 with a positive count. Palau, the Isle of Man, Malaysia, Svalbard and Jan Mayen, and the Turks and Caicos Islands had zero counted listings at the afternoon check. The December 3 census found 193 markets with openings. The evening December 4 check below updates that figure.
 
 The Turks and Caicos government vacancy list showed two posts with December deadlines. The Executive Director notice named Providenciales and included the original application instructions. The government received a request for reuse permission on December 4. The country page links to the public vacancy list. [Government vacancies](https://careers.gov.tc/jobs.aspx) · [Publisher outreach](publisher-outreach.csv)
 
@@ -39,6 +39,43 @@ After deployment, the Malaysia page rendered all five cards and the public jobs 
 The official careers link appeared on both Indian Ocean territory pages. Both directory counts were zero. In Belize, the website collection showed eight original application links. The Front Desk Agent notice displayed application instructions. The withdrawn Inventory Clerk returned HTTP 200 with a closure notice, noindex, no application section and no JobPosting metadata. It was absent from the collection. [Christmas Island](https://ijoboard.com/?country=CX) · [Cocos (Keeling) Islands](https://ijoboard.com/?country=CC) · [Work in Belize collection](https://ijoboard.com/boards/work-in-belize)
 
 Locate Isle of Man identifies the JobCentre as its feed operator and directs enquiries there. Its December 4 Education Support Officer notice named Castle Rushen High School and linked to Jobtrain requisition 36054. Zoho showed the existing December 1 JobCentre inquiry as delivered, with no operator reply found on December 4. The iJobBoard page remains a referral. [Operator attribution](https://www.locate.im/working/job-search) · [School vacancy](https://www.locate.im/working/job-search/1027234/education-support-officer---special-educational-needs---castle-rushen-high-school)
+
+### December 4 evening check of the 25 previously unresolved widgets
+
+At 7 p.m. Eastern the production directory returned 250 markets, 165 with a positive built-in count. Of the 85 zero-count markets, 29 had a publisher-hosted widget, 54 offered only directory referrals and two had no verified route (Bouvet Island and Heard Island and McDonald Islands). Svalbard and Jan Mayen still had no active NAV collection.
+
+All 25 country pages from the [December 3 widget sample](#december-3-evening-check-of-the-25-unresolved-widgets) loaded their frames. Twenty-four showed 95 visible vacancy cards altogether. For each of those markets, one card matched an open employer posting for that workplace. Iran explicitly displayed zero. The count below describes visible cards per page. It does not count the publisher's advertised inventory or treat every card as independently verified.
+
+| Cards visible | Countries |
+| ---: | --- |
+| 5 | Afghanistan, Angola, Burundi, Chad, Congo (Brazzaville), DR Congo, Haiti, Madagascar, Malawi, Myanmar, Papua New Guinea, South Sudan, Sudan, Timor-Leste, Yemen |
+| 3 | Libya, Mozambique, Samoa, Solomon Islands |
+| 2 | Djibouti, Lesotho, Mauritania |
+| 1 | Mali, Turkmenistan |
+| 0 | Iran |
+
+Myanmar's current sample was UNFPA 38428, a national monitoring and evaluation post in Yangon closing December 21 at 10:30 UTC. In Dili, UNOPS 5244 offered a job-specific Apply link. Other checks included the WFP Apply link in Tadjoura, the UN Secretariat Apply link in Tripoli, the Medair application in Madagascar and UNICEF's published December 15 closing date in Chad. For employer systems using Oracle or Workday, a matching external requisition, eligible location and future deadline established that the job was open. [Yangon requisition](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/38428) · [Dili application route](https://careers.unops.org/careersmarketplace/JobDetail/Project-Management-Support-Senior-Assistant/5244)
+
+The other four zero-count widgets also opened matching local vacancies. Comoros showed IOM 24062 in Moroni, Malaysia showed UNDP 38351 in Kuala Lumpur, Hong Kong showed MongoDB's Account Development Representative and the UAE showed Amazon's Dubai role 10619742. In total, 28 of the 29 zero-count widgets opened a current vacancy. Jobee's public details open without an account. Its onward application step asks for sign-in. [Hong Kong employer](https://www.mongodb.com/careers/jobs/8433369) · [Dubai employer](https://www.amazon.jobs/en/jobs/10619742/senior-product-manager-technical-aws-forward-deployed-engineering)
+
+The check of all 165 positive-count pages opened at least one signed-out iJobBoard vacancy detail or website-only listing per market and inspected its application route. Saint Pierre and Miquelon's single indexed reference still led only to the national search page. The 28 additional markets with employer-matched widget vacancies bring December 4 evening coverage to **192 of 250**. Each market is counted once in the first qualifying category below. The employer records behind the 28 widget samples were independently rechecked. The other 164 markets were checked at the iJobBoard listing and application-link level.
+
+| Best available route on December 4 | Markets |
+| --- | ---: |
+| Indexed vacancy detail with an application route | 71 |
+| Website-only vacancy with an application route | 93 |
+| Current vacancy in a publisher-hosted widget | 28 |
+| Directory referrals only | 54 |
+| Indexed reference leading to a general search (Saint Pierre and Miquelon) | 1 |
+| Empty widget (Iran) | 1 |
+| No verified route (Bouvet Island and Heard Island and McDonald Islands) | 2 |
+| **Total** | **250** |
+
+### New employer referrals and permission requests
+
+The Pacific Community's Senior Pharmacist vacancy is based in Funafuti, Tuvalu. Its original application form opened and the employer gives a December 13 deadline at 11 p.m. Nouméa time. Tuvalu links to SPC Careers while permission for automated reuse is pending. A different SPC fisheries attachment is based in Nouméa and involves travel to Vanuatu. It does not establish a Vanuatu opening. [Funafuti employer notice](https://careers.spc.int/view/1e33cebf-757d-41e3-b397-f60dde557172) · [SPC fisheries duty station](https://careers.spc.int/view/5e61fc5a-7d80-4b52-8894-5aa02766c4f6)
+
+Antarctica and the French Southern Territories link to the French Polar Institute's public station recruitment and contract guide, which leads to its candidate portal. A specific salaried station vacancy still needs verification. Saint Vincent and the Grenadines' Service Commissions vacancies index appeared in search with dated notices, but an individual application could not be verified. Its entry remains research only. Zoho confirmed delivery of separate December 4 permission requests to SPC, the Service Commissions Department and the French Polar Institute. Each recipient's reply and permission remain pending. [Polar recruitment guide](https://institut-polaire.fr/fr/emplois/procedure/) · [Service Commissions vacancies](https://psc.gov.vc/psc/index.php/vacancies) · [Publisher outreach](publisher-outreach.csv)
 
 ## Verified production coverage on December 3, 2026
 
