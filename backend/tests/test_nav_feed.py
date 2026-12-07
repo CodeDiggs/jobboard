@@ -1,6 +1,8 @@
 import os
 import unittest
 from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from bs4 import BeautifulSoup
@@ -42,6 +44,27 @@ class NavFeedTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
         self.client = self.app.test_client()
+
+    def test_credential_format_and_safe_worker_diagnostics(self):
+        example = "example.test-credential"
+        for value in (example, "  " + example + "\n", "Bearer " + example):
+            self.assertEqual(nav_feed.authorization(value), "Bearer " + example)
+        for value in ("https://example.org/" + example, example + "\nsecond-line"):
+            with self.assertRaises(nav_feed.NavFeedError) as caught:
+                nav_feed.authorization(value)
+            self.assertNotIn(example, str(caught.exception))
+
+        with TemporaryDirectory() as temp:
+            uri = "sqlite:///" + str(Path(temp) / "nav.db")
+            app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": uri})
+            with patch.dict(os.environ, NAV_FEED_TOKEN=example), patch.object(nav_feed.requests, "Session") as client:
+                session = client.return_value.__enter__.return_value
+                session.get.return_value = reply({"message": example}, 401)
+                with patch.object(nav_feed.time, "sleep", side_effect=StopIteration), self.assertLogs(app.logger, "WARNING") as logs:
+                    with self.assertRaises(StopIteration):
+                        nav_feed.run_loop(app)
+                self.assertIn("NAV feed returned HTTP 401", logs.output[0])
+                self.assertNotIn(example, str(logs.output))
 
     def test_refresh_render_and_withdrawal(self):
         with patch.dict(os.environ, NAV_FEED_TOKEN="test-only"), self.app.app_context(), patch("time.time", return_value=NOW):
