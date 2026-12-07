@@ -1,10 +1,18 @@
 # Vacancy sources and permissions
 
-Reviewed December 4, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+Reviewed December 7, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
 Himalayas confirmed on December 3 that iJobBoard may display remote vacancies on its ad-supported website. The country pages show a selection from the first page of a country-specific search, limited to notices that name that country as their sole eligible location. These roles describe where the applicant can work remotely. Each notice links to Himalayas and preserves the original application URL. Search results are checked twice daily, disappear on expiry and are hidden after 24 hours without a successful check. The hosted website stores these records separately from public feeds and preview builds. [Himalayas developer guidance](https://himalayas.app/api) · [API terms](https://himalayas.app/terms)
 
-Expansion of the Himalayas integration is on hold pending written clarification of whether clause 27 applies to the existing website feed. CodeDiggs sent that question on December 4. [Publisher outreach register](publisher-outreach.csv)
+Himalayas replied on December 4 that its general terms, including clause 27, apply to the API. It declined to waive or change the indemnity. Expansion is on hold pending the owner’s decision about continued use. [Publisher outreach register](publisher-outreach.csv)
+
+## December 7 production and publisher checks
+
+At 22:11 UTC the Svalbard and Jan Mayen NAV collection returned HTTP 200 and showed zero postings. The country page linked to NAV’s Svalbard search. We checked two active notices against NAV’s feed and employer application routes. Longyearbyen’s arts centre opened a named EasyCruit form. Kartverket’s notice for two operators in Ny-Ålesund opened the Jobbnorge sign-in for application 311749. The production directory showed 164 positive counts among 250 markets. This check did not re-audit every publisher widget or establish a new total of markets with verified openings. [Svalbard country page](https://ijoboard.com/?country=SJ) · [NAV collection](https://ijoboard.com/boards/nav/SJ?lang=en)
+
+HeadHunter approved the proposed website use in Belarus, Kazakhstan, Kyrgyzstan, Russia and Uzbekistan, subject to app registration and reflecting edits, archival and withdrawals within two hours. Expertini declined reuse in Vietnam. Andorra directed CodeDiggs to the formal public-data request procedure. Zoho confirmed delivery of the request for the official form. Hong Kong referred CodeDiggs back to the terms it had declined. ReliefWeb provided documentation without clearing any originating publisher. The Aruba labour department’s vacancy alias bounced. Zoho then confirmed delivery to the department’s published government address. [Publisher outreach register](publisher-outreach.csv) · [HeadHunter developer portal](https://dev.hh.ru/admin) · [Aruba vacancy department](https://dpl.aw/contacto/)
+
+The live Belize collection showed eight listings. The Executive Assistant card opened IGNITE Media’s application instructions on Work in Belize. [Website collection](https://ijoboard.com/boards/work-in-belize) · [Employer application instructions](https://www.workinbelize.com/jobs/executive-assistant-b307f460-fdd#how-to-apply)
 
 ## Publisher-hosted collections
 
