@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import HimalayasCheck, HimalayasOffer
@@ -23,7 +24,7 @@ def notice(now, **changes):
 class RemoteWebsiteTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
         self.now = int(time.time())
 
     def save(self, jobs):

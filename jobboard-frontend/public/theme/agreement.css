@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  display: grid; min-height: 100vh; min-height: 100svh; padding: clamp(12px, 5vw, 64px);
+  place-items: center;
+  background: radial-gradient(ellipse at 22% 5%, var(--hero-start), var(--bg) 68%);
+}
+.agreement-panel {
+  width: min(100%, 42rem); padding: clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid var(--line-strong); border-radius: 16px;
+  background: var(--panel); box-shadow: 0 18px 64px var(--modal-shadow); overflow-wrap: anywhere;
+}
+header, .actions { display: flex; align-items: center; justify-content: space-between; gap: .65rem; flex-wrap: wrap; }
+.wordmark { color: var(--cyan); font-size: 1.12rem; font-weight: 750; }
+h1 { font-size: clamp(1.55rem, 4.5vw, 2.15rem); line-height: 1.15; margin: 1.3rem 0 .65rem; }
+h2 { font-size: 1.08rem; line-height: 1.35; margin: 1.1rem 0 .25rem; }
+p { margin: .35rem 0 1rem; }
+a { color: var(--cyan); }
+summary, button { cursor: pointer; }
+summary { padding: .65rem 0; }
+.languages { position: relative; }
+.languages nav {
+  position: absolute; right: 0; z-index: 1; min-width: 10rem; max-height: 50vh; overflow: auto;
+  display: grid; padding: .45rem; background: var(--field); border: 1px solid var(--line-strong); border-radius: 8px;
+}
+.languages a { padding: .4rem .7rem; }
+.full { border-block: 1px solid var(--line); margin: 1rem 0; }
+.full summary { font-weight: 650; }
+.full small { color: var(--muted); margin-inline-start: .35rem; font-weight: 400; white-space: nowrap; }
+.consent { display: flex; align-items: flex-start; gap: .65rem; cursor: pointer; padding: .55rem .1rem; }
+.consent input { width: 1.25rem; height: 1.25rem; flex: none; margin: .15rem 0 0; accent-color: var(--cyan); }
+.actions { justify-content: flex-start; margin: .8rem 0; }
+button, .button {
+  display: inline-block; padding: .65rem 1rem; min-height: 44px; border: 1px solid var(--line-strong);
+  border-radius: 8px; font: inherit; font-weight: 620; color: var(--ink); background: var(--panel); text-decoration: none;
+}
+.primary { background: var(--cyan); border-color: var(--cyan); color: var(--bg); }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+footer { color: var(--muted); margin-top: 1.25rem; font-size: .85rem; }
+.error { color: var(--danger); }

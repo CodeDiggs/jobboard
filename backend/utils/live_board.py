@@ -4,6 +4,9 @@ from contextlib import suppress
 
 from a2wsgi import WSGIMiddleware
 
+from werkzeug.http import parse_cookie
+
+from routes.visitor_terms import RECEIPT, has_agreement
 from utils.listing_version import listing_version
 
 
@@ -47,7 +50,14 @@ class LiveBoard:
                     await task
             await send({"type": "lifespan.shutdown.complete"})
         elif scope["type"] == "http" and scope["path"] == "/api/listing-events" and scope["method"] == "GET":
-            await self.subscribe(scope, receive, send)
+            cookie = dict(scope.get("headers", [])).get(b"cookie", b"").decode("latin1")
+            if has_agreement(self.app, parse_cookie(cookie).get(RECEIPT)):
+                await self.subscribe(scope, receive, send)
+            else:
+                await send({"type": "http.response.start", "status": 428, "headers": [
+                    (b"content-type", b"application/json"), (b"cache-control", b"private, no-store"),
+                    (b"link", b'</terms>; rel="terms-of-service"')]})
+                await send({"type": "http.response.body", "body": b'{"terms":"/terms"}'})
         else:
             await self.http(scope, receive, send)
 
@@ -56,7 +66,8 @@ class LiveBoard:
                    (b"x-accel-buffering", b"no")]
         origin = dict(scope["headers"]).get(b"origin", b"")
         if origin and origin.decode("latin1") in self.app.config["CORS_ORIGINS"]:
-            headers.extend([(b"access-control-allow-origin", origin), (b"vary", b"Origin")])
+            headers.extend([(b"access-control-allow-origin", origin), (b"access-control-allow-credentials", b"true"),
+                            (b"vary", b"Origin, Cookie")])
         await send({"type": "http.response.start", "status": 200, "headers": headers})
         await send({"type": "http.response.body", "body": b"retry: 3000\n: connected\n\n", "more_body": True})
         inbox = asyncio.Queue(maxsize=1)

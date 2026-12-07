@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 from uuid import uuid4
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import SolidOffer, SolidPlace, SourceRefresh
@@ -24,7 +25,7 @@ def response(payload):
 class RegionalListingsTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
         self.key = str(uuid4())
         self.link = "https://solid.jobs/o/testoffer/ijoboard"
         self.row = dict(key=self.key, title="Engineer <onsite>", company="Employer", link=self.link,

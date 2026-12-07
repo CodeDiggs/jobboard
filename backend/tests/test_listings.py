@@ -8,6 +8,7 @@ from unittest.mock import patch
 from requests import HTTPError, Response
 from sqlalchemy.exc import IntegrityError
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import Job
@@ -74,7 +75,7 @@ class BoardTests(GrantedGaijinPotTests):
     def setUp(self):
         super().setUp()
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
         self.rows, _ = parse_page(SNAPSHOT)
 
     def publish(self, rows, when=1, source="gaijinpot"):

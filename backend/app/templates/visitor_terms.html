@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ terms.title }} · iJobBoard</title>
+  <link rel="stylesheet" href="/theme/palette.css">
+  <link rel="stylesheet" href="/theme/agreement.css">
+  <script src="/theme/appearance.js"></script>
+</head>
+<body>
+<main>
+  <section class="agreement-panel" {% if mode == "gate" %}role="dialog" aria-modal="true"{% endif %} aria-labelledby="heading">
+    <header>
+      <span class="wordmark">iJobBoard</span>
+      <details class="languages"><summary aria-label="{{ t('Reading language') }} · {{ languages[lang] }}">{{ languages[lang] }}</summary>
+        <nav aria-label="{{ t('Reading language') }}">{% for code, name in languages.items() %}
+          <a lang="{{ code }}" hreflang="{{ code }}" href="{{ url_for(request.endpoint if request.method == 'GET' else 'agreement.full_terms', lang=code, next=target) }}"{% if code == lang %} aria-current="true"{% endif %}>{{ name }}</a>
+        {% endfor %}</nav>
+      </details>
+    </header>
+    {% if mode == "declined" %}
+      <h1 id="heading">{{ terms.declined }}</h1>
+      <p>{{ terms.closed }}</p>
+      <a class="button primary" href="{{ url_for('agreement.show', next=target, lang=chosen) }}">{{ terms.review }}</a>
+    {% else %}
+      <h1 id="heading">{{ terms.title }}</h1>
+      <p class="intro">{{ terms.intro }}</p>
+      <details class="full" id="full-terms"{% if mode == "full" %} open{% endif %}>
+        <summary>{{ terms.full }} <small>{{ version }}</small></summary>
+        <article>{% for heading, paragraph in terms.sections %}
+          <h2>{{ heading }}</h2><p>{{ paragraph }}</p>
+        {% endfor %}</article>
+      </details>
+      {% if error %}<p class="error" role="alert">{{ terms.retry }}</p>{% endif %}
+      <form action="/agreement" method="post">
+        <input type="hidden" name="challenge" value="{{ challenge }}">
+        <input type="hidden" name="edition" value="{{ edition }}">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        {% if chosen %}<input type="hidden" name="manual" value="yes">{% endif %}
+        <input type="hidden" name="next" value="{{ target }}">
+        {% if not accepted or error %}
+          <label class="consent"><input type="checkbox" name="agree" value="yes" required> <span>{{ terms.check }}</span></label>
+        {% endif %}
+        <div class="actions">
+          {% if accepted and not error %}<a class="button primary" href="{{ target }}">{{ t('International Job Board') }}</a>
+          {% else %}<button class="primary" name="decision" value="accept">{{ terms.accept }}</button>{% endif %}
+          <button name="decision" value="decline" formnovalidate>{{ terms.decline }}</button>
+        </div>
+      </form>
+    {% endif %}
+    <footer>CodeDiggs LLC · <a href="mailto:support@ijoboard.com">support@ijoboard.com</a></footer>
+  </section>
+</main>
+</body>
+</html>

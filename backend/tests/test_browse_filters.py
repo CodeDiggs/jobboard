@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
+from agreed_client import agreed_client
 from app import create_app
 from utils.browse_filters import country_geography
 from utils.countries import COUNTRIES
@@ -24,7 +25,7 @@ class BrowseFiltersTests(unittest.TestCase):
 
     def test_combined_filters_agree_across_counts_pages_and_publisher_changes(self):
         app = create_app({"TESTING": True, "JOBBOARD_ENV": "production", "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        client = app.test_client()
+        client = agreed_client(app)
         template = {"country": "Czechia", "region": "Prague", "title": "Mechanik"}
         both = ["employee-card", "housing-offered"]
         rows = [dict(template, id=i, support_facts=facts) for i, facts in enumerate([both, both, ["employee-card"], []], 1)]

@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from requests.exceptions import ChunkedEncodingError
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from utils.import_jobs import publish_snapshot
@@ -33,7 +34,7 @@ def search_results(ads):
 class PlatsbankenTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
 
     def refresh(self, ads):
         with patch("utils.platsbanken._search", side_effect=search_results(ads)):

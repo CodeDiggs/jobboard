@@ -1,0 +1,42 @@
+{
+  "title": "Nutzungsbedingungen und Haftung",
+  "intro": "Bitte prüfen Sie vor der Nutzung die Verteilung der Verantwortung. Sie verzichten gegenüber CodeDiggs LLC auf Ansprüche, die ausschließlich durch unabhängige Arbeitgeber, Herausgeber oder externe Bewerbungsportale verursacht werden. Ihre gesetzlich geschützten Rechte bleiben bestehen. Für Unternehmen, die Inhalte einstellen, gilt zusätzlich die unten erläuterte Verpflichtung.",
+  "full": "Vollständige Vereinbarung lesen",
+  "check": "Ich akzeptiere die Nutzungsbedingungen einschließlich der Haftungsgrenzen und der mir verbleibenden Rechte.",
+  "accept": "Zustimmen und fortfahren",
+  "decline": "Ablehnen",
+  "declined": "Sie haben abgelehnt",
+  "closed": "Die Stellenbörse bleibt für diesen Besuch geschlossen. Sie können die Vereinbarung erneut lesen oder uns kontaktieren.",
+  "review": "Vereinbarung erneut lesen",
+  "retry": "Ihre Wahl wurde nicht gespeichert. Prüfen Sie diese Fassung, erlauben Sie Erstanbieter-Cookies und versuchen Sie es erneut.",
+  "sections": [
+    [
+      "Angebot",
+      "CodeDiggs LLC betreibt iJobBoard und zeigt Stellenanzeigen, Daten mit Quellenangabe, Links, eingebettete Jobbörsen und Werbung. Arbeitgeber entscheiden über Einstellungen. Eine Anzeige garantiert weder Echtheit noch Verfügbarkeit, örtliche Zugangsberechtigung, Stellenangebot oder Visum. Werbung ist keine Empfehlung."
+    ],
+    [
+      "Vor der Bewerbung",
+      "Prüfen Sie Originalanzeige und Arbeitgeber, Frist, Standort, Berechtigung zur Fernarbeit, Gehalt, Währung, Zahlungszeitraum, Unterkunft und Visumunterstützung. Übersetzungen und Zusammenfassungen können Fehler enthalten. Klären Sie die Arbeitserlaubnis mit der zuständigen Behörde. Externe Seiten haben eigene Bedingungen und Datenschutzregeln. Zahlen Sie nicht für eine Stellenzusage und geben Sie keine Bankzugangsdaten aufgrund einer Anzeige weiter."
+    ],
+    [
+      "Konten, Anzeigen und Bewerberdaten",
+      "Machen Sie richtige Angaben und teilen Sie nur Inhalte, zu deren Nutzung Sie berechtigt sind. Arbeitgeber müssen Anzeigen aktuell halten, ihre Identität korrekt angeben, Arbeits- und Antidiskriminierungsrecht beachten und Bewerberdaten nur für zulässige Einstellungszwecke verwenden. Schützen Sie personenbezogene Daten. Betrug, Identitätstäuschung, Phishing und unbefugte Weitergabe sind untersagt. Wir können gefährliche, rechtswidrige oder zurückgezogene Anzeigen entfernen."
+    ],
+    [
+      "Rechte an Inhalten",
+      "Erhalten Sie vorgeschriebene Quellenangaben und ursprüngliche Bewerbungslinks. Automatisierte Erhebung, Wiederveröffentlichung, Weiterverkauf und Weiterverbreitung erfordern die Zustimmung der Rechteinhaber, soweit eine Quellenlizenz oder das Gesetz sie nicht bereits gestattet. Diese Vereinbarung gewährt keine zusätzlichen Rechte an fremden Inhalten."
+    ],
+    [
+      "Haftung und geschützte Rechte",
+      "Soweit gesetzlich zulässig, verzichten Sie gegenüber CodeDiggs auf Ansprüche, die ausschließlich auf unabhängige Dritte zurückgehen, etwa wegen fehlerhafter oder zurückgezogener Anzeigen, externer Bewerbungsportale oder Einstellungsentscheidungen. Das umfasst auch allein dadurch verursachte mittelbare Schäden. Der Verzicht erfasst keine von CodeDiggs selbst verursachten Schäden. Die Haftung für Betrug, Vorsatz, grobe Fahrlässigkeit sowie fahrlässig verursachte Todesfälle oder Personenschäden bleibt unberührt. Alle zwingenden Rechte, insbesondere aus Verbraucher-, Datenschutz-, Arbeits- und Antidiskriminierungsrecht, sowie das Recht auf Behördenmeldungen bleiben bestehen."
+    ],
+    [
+      "Unternehmen, die Inhalte einstellen",
+      "Wer Anzeigen für ein Unternehmen einstellt, bestätigt seine Vertretungsbefugnis. Soweit rechtlich zulässig, erstattet das Unternehmen CodeDiggs angemessene Kosten und Schadenersatz aus Ansprüchen Dritter anteilig, soweit sie auf seine rechtswidrigen oder rechtsverletzenden Inhalte oder auf die unbefugte Nutzung von Bewerberdaten zurückgehen. CodeDiggs informiert es unverzüglich und ermöglicht eine angemessene Mitwirkung an der Verteidigung. Vom Unternehmen ist kein durch CodeDiggs selbst verursachter Anteil zu tragen. Für Arbeitsuchende bei der Bewerbung gilt diese Verpflichtung nicht."
+    ],
+    [
+      "Zustimmung und Kontakt",
+      "Der Nachweis enthält Textfassung, Sprache, Zeitpunkt und eine Zufallskennung. Ein Erstanbieter-Cookie merkt sich die Wahl für diese Browsersitzung. Wesentliche Änderungen erfordern erneute Zustimmung. Für Berichtigungen, Löschungen, Betrugsmeldungen, Datenschutzanfragen und Fragen schreiben Sie an support@ijoboard.com. Ist eine Bestimmung unwirksam, gelten die übrigen im rechtlich zulässigen Umfang weiter."
+    ]
+  ]
+}

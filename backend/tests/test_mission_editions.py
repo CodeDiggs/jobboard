@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
+from agreed_client import agreed_client
 from app import create_app
 from scripts.publish_mission_editions import collect
 from utils.feed_common import PublisherRateLimit
@@ -38,7 +39,7 @@ class PublisherChecksTests(unittest.TestCase):
 class MissionEditionTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
         self.source = "peacecorpstz"
         self.checked = int(time.time()) - 300
         self.job = {"id": "PC 27-01", "title": "Program Manager", "company": "Peace Corps Tanzania",

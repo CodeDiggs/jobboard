@@ -5,6 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import Job, JobOrigin, JobPlace, SourcePublication
@@ -44,7 +45,7 @@ class OverseasVacancyTests(unittest.TestCase):
             db.session.commit()
             old_id, secondary_id, local_id = old.id, secondary.id, untouched.id
         for _ in range(2):
-            client = create_app(settings).test_client()
+            client = agreed_client(create_app(settings))
             def jobs(code):
                 return client.get(f"/api/jobs?country={code}&page=1").json["jobs"]
             for code in ("GU", "PR"):
