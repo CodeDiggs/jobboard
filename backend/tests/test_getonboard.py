@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from bs4 import BeautifulSoup
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import GetOnBoardOffer, SourceRefresh
@@ -36,7 +37,7 @@ def attributes(**changes):
 class WebsiteCollectionTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
 
     def refresh(self, feed, records):
         with self.app.app_context(), patch.object(getonboard, "publisher_feed", return_value=feed), \

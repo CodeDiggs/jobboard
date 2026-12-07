@@ -8,6 +8,7 @@ from unittest.mock import patch
 from cryptography.fernet import Fernet
 from sqlalchemy.exc import OperationalError
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import Job, SourcePublication, SourceRefresh
@@ -32,7 +33,7 @@ class RenderTests(unittest.TestCase):
 
     def test_web_api_and_storage_share_one_origin_and_survive_restart(self):
         app = create_web_app()
-        client = app.test_client()
+        client = agreed_client(app)
         self.assertEqual(app.config["PUBLIC_APP_URL"], self.env["RENDER_EXTERNAL_URL"])
         self.assertEqual(app.config["JWT_SECRET_KEY"], self.env["JWT_SECRET_KEY"])
         with client.get("/") as home:
@@ -48,11 +49,11 @@ class RenderTests(unittest.TestCase):
             db.session.add(Job(title="Persistent position", country="USA", region="New Jersey"))
             db.session.commit()
             db.engine.dispose()
-        again = create_web_app().test_client()
+        again = agreed_client(create_web_app())
         self.assertEqual(again.get("/api/jobs?country=US&page=1").json["total"], 1)
 
     def test_first_visit_uses_reader_country_and_supported_browser_languages(self):
-        client = create_web_app().test_client()
+        client = agreed_client(create_web_app())
         cases = [
             ("VN", "en-US", "vi"), ("JP", "vi-VN", "ja"), ("CZ", "en", "cs"), ("MY", "ja", "ms"),
             ("TW", "zh,en;q=0.8", "zh-Hant"), ("HK", "ja", "zh-Hant"), ("CN", "en", "zh-Hans"),
@@ -74,7 +75,7 @@ class RenderTests(unittest.TestCase):
         self.assertIn('lang="zh-Hant" data-auto-language="vi"', manual.get_data(as_text=True))
 
     def test_dependent_health_and_required_host_secrets(self):
-        client = create_web_app().test_client()
+        client = agreed_client(create_web_app())
         with patch.object(db.session, "execute", side_effect=OperationalError(None, None, Exception())):
             self.assertEqual(client.get("/health").status_code, 503)
         with patch.object(db.session, "scalars", side_effect=OperationalError(None, None, Exception())):
@@ -102,7 +103,7 @@ class RenderTests(unittest.TestCase):
         with patch("render_app.CATALOG_FILE", catalog), patch.dict(os.environ, {
                 "JOBBOARD_PUBLIC_PREVIEW": "true", "JWT_SECRET_KEY": "", "RESUME_ENCRYPTION_KEY": "",
                 "DATABASE_URL": "sqlite:////unused/private.db"}):
-            client = create_web_app().test_client()
+            client = agreed_client(create_web_app())
             self.assertTrue(client.get("/health").json["public_preview"])
             self.assertTrue(client.get("/api/plans").json["public_preview"])
             self.assertFalse(client.get("/api/plans").json["checkout_ready"])

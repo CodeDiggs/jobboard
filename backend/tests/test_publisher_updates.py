@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import SourcePublication
@@ -55,7 +56,7 @@ class PublisherUpdatesTests(unittest.TestCase):
 
     def test_public_board_requires_rechecked_dutch_edition(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        client = app.test_client()
+        client = agreed_client(app)
         current = {"id": "NL-12", "title": "Planner", "company": "Public service", "country": "Netherlands",
                    "region": "Utrecht", "apply_url": werken_nederland.SITE + "/vacatures/test"}
         with app.app_context():
@@ -88,7 +89,7 @@ class PublisherUpdatesTests(unittest.TestCase):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
         with app.app_context():
             publish_snapshot("werkencw", [published], 1)
-        client = app.test_client()
+        client = agreed_client(app)
         self.assertEqual(client.get("/api/jobs?country=CW&page=1").json["total"], 1)
         self.assertEqual(client.get("/api/jobs?country=NL&page=1").json["total"], 0)
         with app.app_context():
@@ -177,7 +178,7 @@ class PublisherUpdatesTests(unittest.TestCase):
 
     def test_standalone_publisher_page_uses_the_shared_theme(self):
         app = create_app({"SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        client = app.test_client()
+        client = agreed_client(app)
         page = BeautifulSoup(client.get("/boards/poland/solid-jobs").data, "html.parser")
         self.assertEqual([item["value"] for item in page.select("[data-appearance-choice] option")],
                          ["system", "light", "dark"])

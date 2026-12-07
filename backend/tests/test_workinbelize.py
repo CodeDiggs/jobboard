@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
+from agreed_client import agreed_client
 from app import create_app
 from routes import workinbelize_website as source
 
@@ -30,7 +31,7 @@ class WorkInBelizeTests(unittest.TestCase):
 
     def test_refresh_removes_job_after_directory_removal_or_missing_detail(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        client = app.test_client()
+        client = agreed_client(app)
         directory = BeautifulSoup(f'<main><a href="{self.path}">Inventory Clerk</a></main>', "html.parser")
         pages = {"/jobs": directory, self.path: self.detail()}
         with patch.object(source, "fetch", side_effect=pages.get), patch.object(source, "REFRESH_SECONDS", 0):

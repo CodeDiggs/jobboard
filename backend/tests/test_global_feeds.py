@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 from zoneinfo import ZoneInfo
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import Job, JobOrigin
@@ -42,7 +43,7 @@ class PartnerTests(unittest.TestCase):
         self.approval = {"reference": "test-only", "method": "snapshot", "scopes": sorted(PUBLIC_SCOPES), "fields": sorted(BASE_FIELDS),
                          "markets": ["US"], "snapshot_file": str(self.feed)}
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
 
     def allow(self, source="indeed", **fields):
         self.grants.write_text(json.dumps({source: {**self.approval, **fields}}))
@@ -152,7 +153,7 @@ class PartnerTests(unittest.TestCase):
 class OpenFeedTests(unittest.TestCase):
     def test_secondary_locations_match_pairs_and_deadlines_apply_between_imports(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        client = app.test_client()
+        client = agreed_client(app)
         row = {"id": "1", "title": "Engineer", "country": "USA", "region": "Texas", "expires_at": int(time.time()) + 3600,
                "locations": [("Japan", "Tokyo"), ("Japan", "Osaka"), ("USA", "New Jersey")]}
         with app.app_context():

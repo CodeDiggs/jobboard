@@ -10,6 +10,7 @@ from unittest.mock import MagicMock, patch
 import click
 from bs4 import BeautifulSoup
 
+from agreed_client import agreed_client
 from app import create_app
 from utils.cariere import fetch_cariere
 from utils.chile import fetch_chile
@@ -170,7 +171,7 @@ class DomesticVacancyTests(unittest.TestCase):
     def test_confirmed_empty_withdraws_jobs_and_failed_fetch_preserves_them(self):
         with TemporaryDirectory() as tmp:
             app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///" + str(Path(tmp) / "jobs.db")})
-            api = app.test_client()
+            api = agreed_client(app)
             with app.app_context():
                 publish_snapshot("edmonton", [{"id": "123", "country": "Canada", "region": "Alberta", "title": "Mechanic"}], 1)
                 with patch("utils.import_jobs.source_rows", side_effect=ValueError("Unexpected export")):

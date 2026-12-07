@@ -1,0 +1,42 @@
+{
+  "title": "Condiciones de uso y responsabilidad",
+  "intro": "Antes de usar iJobBoard, revise qué responsabilidad asume cada parte. Usted libera a CodeDiggs LLC de reclamaciones por daños causados exclusivamente por un empleador, un editor o un portal de candidaturas independiente. Conserva sus derechos protegidos por ley. Las empresas que publican contenido tienen una obligación adicional que se explica a continuación.",
+  "full": "Leer el acuerdo completo",
+  "check": "Acepto las condiciones de uso, incluidos los límites de responsabilidad y los derechos que conservo.",
+  "accept": "Acepto y deseo continuar",
+  "decline": "Rechazar",
+  "declined": "Ha rechazado el acuerdo",
+  "closed": "El portal de empleo queda cerrado durante esta visita. Puede volver a leer el acuerdo o escribirnos.",
+  "review": "Volver a leer el acuerdo",
+  "retry": "No se pudo registrar su elección. Revise esta versión, permita las cookies propias del sitio y vuelva a enviarla.",
+  "sections": [
+    [
+      "Qué ofrece iJobBoard",
+      "CodeDiggs LLC gestiona iJobBoard. Mostramos ofertas de empleadores, datos con su fuente, enlaces, bolsas de empleo integradas y publicidad. Los empleadores deciden a quién contratar. Una publicación no garantiza que la vacante sea auténtica, siga abierta, admita candidaturas de su país ni que reciba una oferta o un visado. La publicidad no implica respaldo."
+    ],
+    [
+      "Antes de postularse",
+      "Consulte el anuncio original y verifique la identidad del empleador, el plazo, el lugar, los países admitidos para el trabajo remoto, el salario, la moneda, el período de pago, el alojamiento y el patrocinio de visado. Las traducciones y los resúmenes pueden contener errores. Confirme el permiso de trabajo con la autoridad competente. Los sitios externos tienen sus propias condiciones y prácticas de privacidad. Nunca pague para conseguir un empleo ni envíe claves bancarias en respuesta a un anuncio."
+    ],
+    [
+      "Cuentas, anuncios y datos de candidatos",
+      "Proporcione información veraz y comparta solo material que esté autorizado a usar. Los empleadores deben identificarse correctamente, actualizar las ofertas, cumplir las normas laborales y contra la discriminación y utilizar datos de candidatos solo para fines de contratación autorizados. Proteja los datos personales. Se prohíben el fraude, la suplantación, la obtención engañosa de datos y la divulgación no autorizada. Podemos retirar ofertas peligrosas, ilícitas o canceladas."
+    ],
+    [
+      "Contenido de los editores",
+      "Conserve los créditos obligatorios y los enlaces originales de solicitud. La recopilación automatizada, republicación, reventa o redistribución requiere permiso del titular de los derechos salvo que la licencia de origen o la ley ya lo permitan. Este acuerdo no concede derechos adicionales sobre los contenidos de los editores."
+    ],
+    [
+      "Responsabilidad y derechos que conserva",
+      "En la medida permitida por la ley, libera a CodeDiggs de reclamaciones por daños causados exclusivamente por terceros independientes, como anuncios de terceros inexactos o retirados, portales externos o decisiones de contratación. Esto incluye los daños indirectos causados exclusivamente por dichos actos. La liberación excluye los daños causados por CodeDiggs. Ninguna condición limita la responsabilidad por fraude, conducta dolosa, negligencia grave, muerte o lesiones personales causadas por negligencia. Conserva todos sus derechos irrenunciables, incluidos los de consumo, privacidad, empleo y no discriminación, y puede acudir a las autoridades."
+    ],
+    [
+      "Empresas que publican contenido",
+      "Si publica un anuncio en nombre de una empresa, confirma su facultad para representarla. En la medida permitida por la ley, la empresa reembolsará a CodeDiggs los gastos razonables y las indemnizaciones por reclamaciones de terceros en la proporción causada por su contenido ilícito o infractor o por su uso no autorizado de datos de candidatos. CodeDiggs le notificará oportunamente y le dará una oportunidad razonable de participar en la defensa. La empresa no asumirá la parte causada por CodeDiggs. Esta obligación no se aplica a quienes buscan empleo al presentar una candidatura."
+    ],
+    [
+      "Su elección y contacto",
+      "El comprobante registra la versión del texto, el idioma, la hora y un identificador aleatorio. Una cookie propia recuerda su elección durante esta sesión. Los cambios sustanciales requieren una nueva aceptación. Para correcciones, retiradas, fraudes, solicitudes de privacidad o preguntas, escriba a support@ijoboard.com. Si alguna cláusula resulta inaplicable, las demás seguirán vigentes en la medida permitida por la ley."
+    ]
+  ]
+}

@@ -7,6 +7,7 @@ from unittest.mock import Mock, patch
 
 from bs4 import BeautifulSoup
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import NavFeedState, NavOffer
@@ -43,7 +44,7 @@ def page(status="ACTIVE", municipality="SVALBARD", next_url=None):
 class NavFeedTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
 
     def test_credential_format_and_safe_worker_diagnostics(self):
         example = "example.test-credential"
@@ -68,6 +69,7 @@ class NavFeedTests(unittest.TestCase):
 
     def test_refresh_render_and_withdrawal(self):
         with patch.dict(os.environ, NAV_FEED_TOKEN="test-only"), self.app.app_context(), patch("time.time", return_value=NOW):
+            self.client = agreed_client(self.app)
             client = Mock()
             client.get.side_effect = [page(), reply(entry())]
             nav_feed.refresh(client, NOW)

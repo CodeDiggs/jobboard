@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import StreamCursor
@@ -23,7 +24,7 @@ class LiveListingTests(unittest.TestCase):
         self.sidecar = root / "leforem.db"
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///" + str(root / "jobs.db"),
                                "FOREM_COLLECTION_PATH": self.sidecar})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
         self.now = int(time.time()) - 100
         self.row = {"id": "100", "country": "Sweden", "region": "Skåne län", "title": "First"}
 
