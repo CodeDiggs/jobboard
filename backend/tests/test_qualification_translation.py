@@ -18,6 +18,26 @@ class QualificationTranslationTests(unittest.TestCase):
         context.push()
         self.addCleanup(context.pop)
 
+    def test_swedish_headings_and_flexible_hours_do_not_strengthen_qualifications(self):
+        from utils.published_fields import description_heading
+        from utils.site_language import ui_text
+
+        for lang in LANGUAGES:
+            end = '：' if lang in ('ja', 'zh-Hans', 'zh-Hant') else '\u00a0:' if lang == 'fr' else ':'
+            for source, key in [('KVALIFIKATIONER', 'Qualifications'), ('mErItErAnDe', 'Preferred qualifications'),
+                                ('KRAV', 'Required qualifications'), ('ARBETSBESKRIVNING', 'Job description')]:
+                self.assertEqual(description_heading(source + ' :', lang, 'platsbanken'), ui_text(lang, key) + end)
+            for source in ('Flexibel arbetstid', 'Flexibla arbetstider'):
+                field = listing_field({'source': 'platsbanken', 'description': source}, 'description')
+                self.assertEqual(fixed_translation(field, lang), ui_text(lang, 'Flexible working hours'))
+            field = listing_field({'source': 'platsbanken', 'description': 'Arbetstid: Flexibel arbetstid'}, 'description')
+            self.assertEqual(fixed_translation(field, lang), ui_text(lang, 'Work schedule: {value}', value=ui_text(lang, 'Flexible working hours')))
+        from utils.swedish_schedules import swedish_schedule
+        self.assertIsNone(swedish_schedule('Flexibel arbetstid erbjuds inte.', 'vi'))
+        for text in ('Krav på legitimation', 'Meriterande men inte ett krav', 'FLEXIBEL ARBETSTID ERBJUDS INTE'):
+            self.assertIsNone(description_heading(text, 'vi', 'platsbanken'))
+        self.assertIsNone(description_heading('KRAV', 'vi', 'usajobs'))
+
     def test_reviewed_description_headings_preserve_structure_in_all_languages(self):
         from utils.published_fields import description_heading
         from utils.site_language import ui_text
