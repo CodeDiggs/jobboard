@@ -85,6 +85,15 @@ class DomesticVacancyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(fetch_eu_careers())
 
+        app = create_app({"TESTING": True, "PUBLIC_PREVIEW": False, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        with app.app_context():
+            publish_snapshot("eucareers", [job], 1)
+        client = agreed_client(app)
+        card, = client.get("/api/jobs?country=LU&page=1").json["jobs"]
+        detail = client.get(f"/api/jobs/{card['id']}").json
+        self.assertEqual(detail["application_method"], "publisher")
+        self.assertEqual(detail["apply_url"], "https://eu-careers.europa.eu/jobs/one_en")
+
     def test_eu_careers_short_visible_page_does_not_hide_later_vacancies(self):
         def catalogue(slug, place, summary, *, more=False):
             pager = ('<nav class="ecl-pagination"><a aria-label="Go to next page" href="?page=1">Next</a></nav>'
