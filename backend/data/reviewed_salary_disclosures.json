@@ -1,0 +1,163 @@
+{
+  "Fast månadslön, grundlön: {amount} euro": {
+    "language": "sv",
+    "translations": {
+      "en": "Fixed monthly pay. Base salary of {amount} EUR.",
+      "cs": "Pevná měsíční mzda. Základní mzda činí {amount} EUR.",
+      "de": "Festes Monatsgehalt. Das Grundgehalt beträgt {amount} EUR.",
+      "es": "Sueldo mensual fijo. El sueldo base es de {amount} EUR.",
+      "fr": "Rémunération mensuelle fixe. Le salaire de base est de {amount} EUR.",
+      "ms": "Gaji bulanan tetap. Gaji asas ialah {amount} EUR.",
+      "vi": "Lương cố định hằng tháng. Mức lương cơ bản là {amount} EUR.",
+      "ja": "固定月給制で、基本給は月額{amount} EURです。",
+      "zh-Hans": "固定月薪，基本工资为每月 {amount} EUR。",
+      "zh-Hant": "固定月薪，基本薪資為每月 {amount} EUR。"
+    }
+  },
+  "Fast månadslön, grundlön: {amount} euro + eventuella erfarenhetstillägg.": {
+    "language": "sv",
+    "translations": {
+      "en": "Fixed monthly pay. Base salary of {amount} EUR, with a possible supplement for experience.",
+      "cs": "Pevná měsíční mzda. Základní mzda činí {amount} EUR, případně s příplatkem za praxi.",
+      "de": "Festes Monatsgehalt. Zum Grundgehalt von {amount} EUR kann eine Erfahrungszulage hinzukommen.",
+      "es": "Sueldo mensual fijo. Al sueldo base de {amount} EUR puede sumarse un complemento por experiencia.",
+      "fr": "Rémunération mensuelle fixe. Une prime liée à l’expérience peut s’ajouter au salaire de base de {amount} EUR.",
+      "ms": "Gaji bulanan tetap. Gaji asas ialah {amount} EUR, dengan kemungkinan elaun tambahan berdasarkan pengalaman.",
+      "vi": "Lương cố định hằng tháng. Ngoài mức lương cơ bản {amount} EUR, người lao động có thể được hưởng phụ cấp theo kinh nghiệm.",
+      "ja": "固定月給制で、基本給は月額{amount} EURです。経験に応じた手当が加算される場合があります。",
+      "zh-Hans": "固定月薪，基本工资为每月 {amount} EUR，另可能有按工作经验发放的津贴。",
+      "zh-Hant": "固定月薪，基本薪資為每月 {amount} EUR，另可能依工作經驗加發津貼。"
+    }
+  },
+  "Årslön: {low} - {high} NOK, -": {
+    "language": "sv",
+    "translations": {
+      "en": "Annual salary of {low}–{high} NOK.",
+      "cs": "Roční mzda činí {low} až {high} NOK.",
+      "de": "Jahresgehalt von {low} bis {high} NOK.",
+      "es": "Sueldo anual de {low} a {high} NOK.",
+      "fr": "Salaire annuel de {low} à {high} NOK.",
+      "ms": "Gaji tahunan antara {low} hingga {high} NOK.",
+      "vi": "Lương từ {low} đến {high} NOK mỗi năm.",
+      "ja": "年俸は{low}～{high} NOKです。",
+      "zh-Hans": "年薪为 {low} 至 {high} NOK。",
+      "zh-Hant": "年薪為 {low} 至 {high} NOK。"
+    }
+  },
+  "Lønnsnivå. {low} - {high} NOK": {
+    "language": "no",
+    "translations": {
+      "en": "Pay range of {low}–{high} NOK.",
+      "cs": "Mzdové rozpětí je {low} až {high} NOK.",
+      "de": "Gehaltsspanne von {low} bis {high} NOK.",
+      "es": "Rango salarial de {low} a {high} NOK.",
+      "fr": "Rémunération comprise entre {low} et {high} NOK.",
+      "ms": "Julat gaji antara {low} hingga {high} NOK.",
+      "vi": "Mức lương từ {low} đến {high} NOK.",
+      "ja": "給与額は{low}～{high} NOKです。",
+      "zh-Hans": "薪酬范围为 {low} 至 {high} NOK。",
+      "zh-Hant": "薪資範圍為 {low} 至 {high} NOK。"
+    }
+  },
+  "Årslön (brutto): {amount} SEK.": {
+    "language": "sv",
+    "translations": {
+      "en": "Gross annual salary of {amount} SEK.",
+      "cs": "Hrubá roční mzda činí {amount} SEK.",
+      "de": "Das Bruttojahresgehalt beträgt {amount} SEK.",
+      "es": "Sueldo bruto anual de {amount} SEK.",
+      "fr": "Salaire annuel brut de {amount} SEK.",
+      "ms": "Gaji kasar tahunan ialah {amount} SEK.",
+      "vi": "Lương trước thuế và các khoản khấu trừ là {amount} SEK mỗi năm.",
+      "ja": "税・社会保険料などの控除前の年俸は{amount} SEKです。",
+      "zh-Hans": "税前及扣款前年薪为 {amount} SEK。",
+      "zh-Hant": "稅前且未扣除其他款項的年薪為 {amount} SEK。"
+    }
+  },
+  "Konkurrenskraftig lön": {
+    "language": "sv",
+    "translations": {
+      "en": "Competitive pay.",
+      "cs": "Konkurenceschopná mzda.",
+      "de": "Wettbewerbsfähige Vergütung.",
+      "es": "Sueldo competitivo.",
+      "fr": "Rémunération compétitive.",
+      "ms": "Gaji yang kompetitif.",
+      "vi": "Mức lương cạnh tranh.",
+      "ja": "競争力のある給与です。",
+      "zh-Hans": "薪资具有竞争力。",
+      "zh-Hant": "薪資具競爭力。"
+    }
+  },
+  "En bruttotimlön på {low}-{high} DKK, beroende på dina kvalifikationer och erfarenheter.\nPensionsordning.\n5 veckors semester.": {
+    "language": "sv",
+    "translations": {
+      "en": "Gross hourly pay of {low}–{high} DKK, depending on your qualifications and experience. Pension plan. 5 weeks of annual leave.",
+      "cs": "Hrubá hodinová mzda činí {low} až {high} DKK podle vaší kvalifikace a zkušeností. Penzijní program a 5 týdnů dovolené.",
+      "de": "Der Bruttostundenlohn beträgt je nach Qualifikation und Erfahrung {low} bis {high} DKK. Altersvorsorge und 5 Wochen Urlaub.",
+      "es": "Sueldo bruto de {low} a {high} DKK por hora, según la cualificación y la experiencia. Plan de pensiones y 5 semanas de vacaciones.",
+      "fr": "Salaire horaire brut de {low} à {high} DKK, selon vos qualifications et votre expérience. Régime de retraite et 5 semaines de congés annuels.",
+      "ms": "Gaji kasar antara {low} hingga {high} DKK sejam, bergantung pada kelayakan dan pengalaman anda. Skim pencen dan 5 minggu cuti tahunan.",
+      "vi": "Lương trước thuế và các khoản khấu trừ từ {low} đến {high} DKK mỗi giờ, tùy theo trình độ và kinh nghiệm. Có chế độ hưu trí và 5 tuần nghỉ phép hằng năm.",
+      "ja": "控除前の時給は、資格と経験に応じて{low}～{high} DKKです。年金制度と年間5週間の休暇があります。",
+      "zh-Hans": "税前及扣款前时薪为 {low} 至 {high} DKK，具体取决于资历和经验。设有养老金计划，每年有 5 周休假。",
+      "zh-Hant": "稅前且未扣除其他款項的時薪為 {low} 至 {high} DKK，依資歷與經驗而定。另有退休金計畫，每年有 5 週休假。"
+    }
+  },
+  "The hourly wage ranges from DKK {low} to DKK {high}.\nYour final hourly wage will be agreed upon based on your experience, qualifications, and the number of machines you are able to operate.": {
+    "language": "en",
+    "translations": {
+      "cs": "Hodinová mzda se pohybuje od {low} do {high} DKK. Konečná sazba bude dohodnuta podle vašich zkušeností, kvalifikace a počtu strojů, které umíte obsluhovat.",
+      "de": "Der Stundenlohn liegt zwischen {low} und {high} DKK. Der endgültige Satz wird anhand Ihrer Erfahrung, Qualifikation und der Anzahl der Maschinen vereinbart, die Sie bedienen können.",
+      "es": "El sueldo por hora va de {low} a {high} DKK. La tarifa definitiva se acordará según la experiencia, la cualificación y el número de máquinas que sepa manejar.",
+      "fr": "Le salaire horaire varie de {low} à {high} DKK. Le taux définitif sera convenu selon votre expérience, vos qualifications et le nombre de machines que vous savez utiliser.",
+      "ms": "Gaji sejam antara {low} hingga {high} DKK. Kadar akhir akan dipersetujui berdasarkan pengalaman, kelayakan dan bilangan mesin yang dapat anda kendalikan.",
+      "vi": "Lương từ {low} đến {high} DKK mỗi giờ. Mức cụ thể do hai bên thỏa thuận, tùy theo kinh nghiệm, trình độ và số máy bạn có thể vận hành.",
+      "ja": "時給は{low}～{high} DKKです。最終的な時給は、経験、資格、および操作できる機械の台数を考慮して協議のうえ決定します。",
+      "zh-Hans": "时薪为 {low} 至 {high} DKK。最终时薪由双方根据你的经验、资历及能操作的机器数量商定。",
+      "zh-Hant": "時薪為 {low} 至 {high} DKK。最終時薪由雙方依經驗、資歷及能操作的機器數量議定。"
+    }
+  },
+  "Salary based on qualifications and experience. But {low}-{high} NOK and up to {cap} NOK pr month.": {
+    "language": "en",
+    "translations": {
+      "cs": "Mzda závisí na kvalifikaci a zkušenostech. Inzerát uvádí rozpětí {low} až {high} NOK a měsíční maximum {cap} NOK.",
+      "de": "Das Gehalt richtet sich nach Qualifikation und Erfahrung. Angegeben sind eine Spanne von {low} bis {high} NOK und ein monatlicher Höchstbetrag von {cap} NOK.",
+      "es": "El sueldo depende de la cualificación y la experiencia. La oferta indica un rango de {low} a {high} NOK y un máximo mensual de {cap} NOK.",
+      "fr": "Le salaire dépend des qualifications et de l’expérience. L’annonce indique une fourchette de {low} à {high} NOK et un maximum mensuel de {cap} NOK.",
+      "ms": "Gaji bergantung pada kelayakan dan pengalaman. Iklan menyatakan julat {low} hingga {high} NOK dan jumlah maksimum bulanan sebanyak {cap} NOK.",
+      "vi": "Lương tùy theo trình độ và kinh nghiệm. Tin tuyển dụng ghi mức từ {low} đến {high} NOK và mức tối đa là {cap} NOK mỗi tháng.",
+      "ja": "給与は資格と経験によります。求人票には{low}～{high} NOKの範囲と、月額上限{cap} NOKが記載されています。",
+      "zh-Hans": "薪资取决于资历和经验。招聘公告列出的范围为 {low} 至 {high} NOK，每月最高为 {cap} NOK。",
+      "zh-Hant": "薪資依資歷與經驗而定。職缺公告列出的範圍為 {low} 至 {high} NOK，每月上限為 {cap} NOK。"
+    }
+  },
+  "Competitive salary based on qualifications and experience, in accordance with Norwegian employment regulations.\n\nNOK {low} -{high} /hour depending on experience and qualifications.": {
+    "language": "en",
+    "translations": {
+      "cs": "Konkurenceschopná mzda podle kvalifikace a zkušeností v souladu s norskými pracovněprávními předpisy. Hodinová mzda činí podle zkušeností a kvalifikace {low} až {high} NOK.",
+      "de": "Wettbewerbsfähige Vergütung nach Qualifikation und Erfahrung gemäß den norwegischen Beschäftigungsvorschriften. Der Stundenlohn beträgt je nach Erfahrung und Qualifikation {low} bis {high} NOK.",
+      "es": "Sueldo competitivo según la cualificación y la experiencia, conforme a la normativa laboral noruega. La tarifa es de {low} a {high} NOK por hora, según la experiencia y la cualificación.",
+      "fr": "Rémunération compétitive selon les qualifications et l’expérience, conformément à la réglementation norvégienne du travail. Le salaire horaire varie de {low} à {high} NOK selon l’expérience et les qualifications.",
+      "ms": "Gaji yang kompetitif berdasarkan kelayakan dan pengalaman, selaras dengan peraturan pekerjaan Norway. Kadarnya antara {low} hingga {high} NOK sejam, bergantung pada pengalaman dan kelayakan.",
+      "vi": "Mức lương cạnh tranh, căn cứ vào trình độ và kinh nghiệm, theo quy định lao động của Na Uy. Lương từ {low} đến {high} NOK mỗi giờ, tùy theo kinh nghiệm và trình độ.",
+      "ja": "ノルウェーの労働規則に従い、資格と経験に応じた競争力のある給与を支給します。時給は経験と資格に応じて{low}～{high} NOKです。",
+      "zh-Hans": "薪资符合挪威劳动规定，根据资历和经验确定，具有竞争力。时薪为 {low} 至 {high} NOK，具体取决于经验和资历。",
+      "zh-Hant": "薪資符合挪威勞動規定，依資歷與經驗訂定，具競爭力。時薪為 {low} 至 {high} NOK，依經驗與資歷而定。"
+    }
+  },
+  "Salary and applicable supplements in accordance with the relevant Norwegian collective agreement (tariff) and assignment-specific terms.": {
+    "language": "en",
+    "translations": {
+      "cs": "Mzda a příslušné příplatky se řídí platnou norskou kolektivní smlouvou a podmínkami konkrétního pracovního úkolu.",
+      "de": "Gehalt und gegebenenfalls anfallende Zulagen richten sich nach dem einschlägigen norwegischen Tarifvertrag und den Bedingungen des jeweiligen Einsatzes.",
+      "es": "El sueldo y los complementos que correspondan se rigen por el convenio colectivo noruego aplicable y las condiciones específicas de la asignación.",
+      "fr": "Le salaire et les suppléments applicables sont régis par la convention collective norvégienne concernée et les conditions propres à la mission.",
+      "ms": "Gaji dan elaun yang berkenaan mengikut perjanjian kolektif Norway yang berkaitan dan syarat khusus tugasan.",
+      "vi": "Lương và các khoản phụ cấp áp dụng tuân theo thỏa ước lao động tập thể có liên quan của Na Uy và điều kiện riêng của đợt công tác.",
+      "ja": "給与と該当する手当は、適用されるノルウェーの労働協約および個別の業務条件に従います。",
+      "zh-Hans": "工资和适用的津贴按相关挪威集体协议及该项工作的具体条件执行。",
+      "zh-Hant": "薪資與適用津貼依相關挪威團體協約及該項工作的具體條件辦理。"
+    }
+  }
+}

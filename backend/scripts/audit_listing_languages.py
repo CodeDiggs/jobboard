@@ -7,15 +7,17 @@ import json
 import re
 import sys
 from collections import Counter
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
 import ijson
+from babel.numbers import NumberFormatError, parse_decimal
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from utils.listing_translation import FIELDS, description_units
-from utils.published_fields import FEED_CURRENCIES, NUMBER_SEPARATORS, employer_passage, published_pay, swedish_date_notice
-from utils.site_language import LANGUAGES
+from utils.published_fields import FEED_CURRENCIES, NUMBER_SEPARATORS, employer_passage, published_pay, salary_disclosure, swedish_date_notice
+from utils.site_language import LANGUAGES, formatting_locale
 from utils.taiwan_pay import pay_disclosure
 from utils.translation_text import facts_preserved, fixed_translation, listing_field
 
@@ -31,12 +33,30 @@ def records(native, belgian):
         yield from (json.loads(line) for line in stream if line.strip())
 
 
+def disclosed_salary_matches(field, language, value):
+    # Count the bounds, monthly cap and any numeric benefits independently of
+    # the renderer. For source-language English, the publisher's spacing is valid.
+    if value == field.text:
+        return salary_disclosure(field.text)[0]["language"] == language
+    numeral = r"[0-9]+(?:(?:[.,]|[ \u00a0\u202f](?=[0-9]{3}(?![0-9])))[0-9]+)*"
+    before = [Decimal("".join(v.split()).replace(",", ".")) for v in re.findall(numeral, field.text)]
+    try:
+        after = [parse_decimal(v, locale=formatting_locale(language)) for v in re.findall(numeral, value)]
+    except NumberFormatError:
+        return False
+    codes = r"EUR|NOK|SEK|DKK"
+    return (before == after and value == published_pay(field.text, language, field.source)
+            and set(re.findall(codes, field.text.replace("euro", "EUR"))) == set(re.findall(codes, value)))
+
+
 def reviewed_facts_match(field, language, value):
     if field.kind == "description" and field.source == "platsbanken":
         calendar_text = swedish_date_notice(field.text, language)
         if calendar_text is not None:
             return value == calendar_text
     if field.kind == "salary_text":
+        if field.source == "platsbanken" and salary_disclosure(field.text):
+            return disclosed_salary_matches(field, language, value)
         if field.source == "taiwanjobs" and (expected := pay_disclosure(field.text, language)) is not None:
             # The source can express ten thousand as one 萬.
             return value == expected

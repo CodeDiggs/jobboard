@@ -43,6 +43,43 @@ class OfflineListingTests(unittest.TestCase):
                 self.assertFalse(listing_translation.plausible_output(field.text, 'USD 750', lang))
                 self.assertFalse(reviewed_facts_match(field, lang, wrong))
 
+    def test_cross_border_employer_pay_disclosures_keep_period_currency_and_conditions(self):
+        originals = (
+            "Fast månadslön, grundlön: 5 636,76 euro",
+            "Fast månadslön, grundlön: 5 210,74 euro + eventuella erfarenhetstillägg.",
+            "Årslön (brutto): 302 524,94 SEK.",
+            "Årslön: 500 000 - 580 000 NOK, -",
+            "Lønnsnivå. 500 000 - 550 000 NOK",
+            "Konkurrenskraftig lön",
+            "En bruttotimlön på 200-220 DKK, beroende på dina kvalifikationer och erfarenheter.\nPensionsordning.\n5 veckors semester.",
+            "The hourly wage ranges from DKK 195 to DKK 250.\nYour final hourly wage will be agreed upon based on your experience, qualifications, and the number of machines you are able to operate.",
+            "Salary based on qualifications and experience. But 200-250 NOK and up to 40 000 NOK pr month.",
+            "Competitive salary based on qualifications and experience, in accordance with Norwegian employment regulations.\n\nNOK 210 -240 /hour depending on experience and qualifications.",
+            "Salary and applicable supplements in accordance with the relevant Norwegian collective agreement (tariff) and assignment-specific terms.",
+        )
+        for original in originals:
+            field = ListingField('salary_text', original, '', 'platsbanken')
+            for language in LANGUAGES:
+                with self.subTest(text=original, language=language):
+                    self.assertEqual(review_status(field, language), 'reviewed')
+            self.assertIsNone(fixed_translation(field._replace(source='local'), 'vi'))
+            self.assertIsNone(fixed_translation(field._replace(text=original + ' Subject to other conditions.'), 'vi'))
+        base, supplement, annual, _, no_period = [ListingField('salary_text', text, '', 'platsbanken') for text in originals[:5]]
+        self.assertEqual(fixed_translation(base, 'vi'), 'Lương cố định hằng tháng. Mức lương cơ bản là 5.636,76 EUR.')
+        self.assertEqual(fixed_translation(base._replace(text=base.text.replace('5 636,76','6 001,00')), 'en'),
+                         'Fixed monthly pay. Base salary of 6,001.00 EUR.')
+        self.assertIn('có thể được hưởng phụ cấp theo kinh nghiệm', fixed_translation(supplement, 'vi'))
+        self.assertFalse(reviewed_facts_match(supplement, 'vi', fixed_translation(base, 'vi')))
+        self.assertEqual(fixed_translation(annual, 'vi'),
+                         'Lương trước thuế và các khoản khấu trừ là 302.524,94 SEK mỗi năm.')
+        self.assertEqual(fixed_translation(no_period, 'vi'), 'Mức lương từ 500.000 đến 550.000 NOK.')
+        cap = ListingField('salary_text', originals[8], '', 'platsbanken')
+        translated = fixed_translation(cap, 'vi')
+        self.assertIn('mức tối đa là 40.000 NOK mỗi tháng', translated)
+        self.assertNotIn('giờ', translated)
+        self.assertFalse(reviewed_facts_match(cap, 'vi', translated.replace('40.000', '4.000')))
+        self.assertFalse(reviewed_facts_match(cap, 'vi', translated.replace('NOK', 'DKK')))
+
     def test_taiwan_pay_disclosure_retains_credentials_and_converts_the_published_unit(self):
         for amount in ('4.2萬元', '42,000元', '４２，０００元'):
             original = f'依學經歷、證照核薪（每月經常性薪資達{amount}以上）'

@@ -2,10 +2,14 @@
 import json
 import re
 from datetime import date
+from decimal import Decimal
+from functools import lru_cache
 from pathlib import Path
+from string import Formatter
 from unicodedata import normalize
 
 from babel.dates import format_date
+from babel.numbers import format_decimal
 
 from utils.countries import find_country
 from utils.employment_terms import employment_line
@@ -145,12 +149,54 @@ def reviewed_description_parts(text, source):
     return None
 
 
+# This feed includes employer disclosures in several languages and currencies.
+DISCLOSURE_NUMERAL = r"(?:[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3}){1,4}|[0-9]{1,15})(?:,[0-9]{2})?"
+
+
+def compile_salary_disclosures():
+    path = Path(__file__).resolve().parents[1] / "data" / "reviewed_salary_disclosures.json"
+    patterns = []
+    for template, entry in json.loads(path.read_text(encoding="utf-8")).items():
+        parts = []
+        for literal, field, _, _ in Formatter().parse(template):
+            parts.append(re.escape(literal))
+            if field:
+                parts.append(f"(?P<{field}>{DISCLOSURE_NUMERAL})")
+        patterns.append((re.compile("".join(parts)), entry))
+    return patterns
+
+
+SALARY_DISCLOSURES = compile_salary_disclosures()
+
+
+@lru_cache(maxsize=256)
+def salary_disclosure(text):
+    for pattern, entry in SALARY_DISCLOSURES:
+        if match := pattern.fullmatch(text):
+            return entry, match.groupdict()
+    return None
+
+
+def render_disclosed_pay(text, target, disclosure):
+    entry, numbers = disclosure
+    if entry["language"] == target:
+        return text
+    figures = {}
+    for field, published in numbers.items():
+        amount = Decimal("".join(published.split()).replace(",", "."))
+        pattern = "#,##0.00" if "," in published else "#,##0"
+        figures[field] = format_decimal(amount, format=pattern, locale=formatting_locale(target))
+    return entry["translations"][target].format(**figures)
+
+
 def published_pay(text, target, source):
     if source == "taiwanjobs" and (disclosure := pay_disclosure(text, target)) is not None:
         return disclosure
     if source == "platsbanken":
         if text in SWEDISH_PAY:
             return ui_text(target, SWEDISH_PAY[text])
+        if disclosure := salary_disclosure(text):
+            return render_disclosed_pay(text, target, disclosure)
         if match := SWEDISH_GROSS.fullmatch(text):
             return ui_text(target, "Gross pay from {amount}, depending on professional experience and qualifications.",
                            amount=match["amount"])

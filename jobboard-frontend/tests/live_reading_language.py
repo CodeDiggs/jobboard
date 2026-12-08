@@ -138,6 +138,9 @@ def check_previously_audited_ids(page):
         (36402, "Mécanicien PL - SDIS de La Réunion", "zh-Hans", "重型车辆维修技师 · SDIS de La Réunion"),
         (151302, "Gymnasielärare i svenska", "vi", "Giáo viên môn tiếng Thụy Điển ở bậc THPT"),
         (150980, "成本會計（台北）", "vi", "Kế toán chi phí · Đài Bắc"),
+        (157454, "EEAS Vacancy: Funded traineeship for young graduates at the EU Delegation to CUBA - Political, Press and Information Section",
+         "vi", "Thông báo tuyển dụng của EEAS: Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp – Phái đoàn Liên minh châu Âu tại Cuba (Ban Chính trị, Báo chí và Thông tin)"),
+        (139383, "KPCN Aspirant Agenten", "vi", "Học viên cảnh sát · KPCN"),
         (145641, "Lean Engineer – Automotive", "vi", "Kỹ sư cải tiến quy trình theo phương pháp Lean · Ngành ô tô"),
     )
     failures = []
@@ -167,7 +170,7 @@ def check_previously_audited_ids(page):
         }, ensure_ascii=False), flush=True)
         # The previous reviewed rules are already deployed. A successful
         # HTTP response alone is not proof that a known translation is fixed.
-        if job_id != 145641 and actual != expected:
+        if actual != expected:
             failures.append((job_id, language, actual))
         if job_id == 145463 and "description" in (translation.get("missing") or []):
             # One repeat request measures whether accepted partial work survives
