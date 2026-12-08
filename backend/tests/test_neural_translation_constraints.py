@@ -41,10 +41,15 @@ class TranslationInputTests(unittest.TestCase):
     def test_regional_growth_and_the_residents_place_stay_attached(self):
         for county, area in [('Blekinge', 'länet'), ('Halland', 'regionen')]:
             source = f'Vi arbetar för att skapa livskvalitet för {county}s invånare och växtkraft för {area}.'
-            plan = constrained_text(ListingField('description', source, 'sv'), 'vi')
+            field = ListingField('description', source, 'sv')
+            plan = constrained_text(field, 'en')
             self.assertIn('goda möjligheter', plan.text)
             self.assertIn(('XQZ0', county), plan.literal_slots)
             self.assertNotIn('växtkraft', plan.text)
+            vi = constrained_text(field, 'vi')
+            self.assertIn(county, vi.replacements[0])
+            self.assertIn('thúc đẩy sự phát triển', vi.replacements[0])
+            self.assertNotIn('quận', vi.replacements[0])
         self.assertIsNone(constrained_text(ListingField('description', 'God växtkraft för tomatplantorna.', 'sv'), 'vi'))
 
     def test_numeric_paragraph_keeps_independent_sentences_and_full_original(self):

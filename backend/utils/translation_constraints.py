@@ -49,6 +49,8 @@ COUNTY_RESIDENTS = re.compile(r"\bskapa livskvalitet för (" + '|'.join(map(re.e
                               r")s invånare och växtkraft för (länet|regionen|kommunen)\b", re.I)
 REGIONAL_GROWTH = re.compile(r"\bväxtkraft för (länet|regionen|kommunen)\b", re.I)
 RESIDENTS_PLACE = re.compile(r"\binvånarna i (" + '|'.join(map(re.escape, COUNTY_NAMES.values())) + r")\b")
+LOCAL_DEVELOPMENT = re.compile(r"förbättra livskvaliteten för invånarna i (" + '|'.join(map(re.escape, COUNTY_NAMES.values())) +
+                               r") och skapa goda möjligheter för (länet|regionen|kommunen) att utvecklas\b")
 DOMAIN_TERMS = {
     'clinical': ((re.compile(r'\bvårdavdelning(?:en|ar|arna)?\b', re.I), 'hospital inpatient ward'),),
     'social_services': (
@@ -287,6 +289,11 @@ def constrained_text(field, target):
             spans.append((m.end() - len(name), m.end(), name))
     for m in NAMED_CONTACT.finditer(text):
         spans.append((*m.span("person"), m["person"]))
+    if target == 'vi' and field.kind == 'description':
+        for match in LOCAL_DEVELOPMENT.finditer(text):
+            residents = 'hạt ' + match[1] if match[2] == 'länet' else match[1]
+            area = {'länet': 'địa phương', 'regionen': 'vùng', 'kommunen': 'địa phương'}[match[2]]
+            add(match, f'nâng cao chất lượng cuộc sống của người dân {residents} và thúc đẩy sự phát triển của {area}', 'sv')
     if field.kind == 'description':
         for match in RESIDENTS_PLACE.finditer(text):
             spans.append((*match.span(1), match[1]))
