@@ -2,6 +2,7 @@
 import json
 import re
 from collections import Counter
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
@@ -20,6 +21,7 @@ from utils.swedish_assignments import assignment_heading, location_label, region
 # Latin letters and their combining marks stay within a word. Codes may touch
 # Chinese or Japanese text, but PLN at the start of Czech PLNĚNÍ is not a currency.
 CODE_NOTATION = json.loads((CATALOGS / 'listingCodes.json').read_text(encoding='utf-8'))
+REVIEWED_TERMS = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'reviewed_translation_terms.json').read_text(encoding='utf-8'))
 LATIN_WORD = CODE_NOTATION['latinWord']
 CZECH_ROLE_ENDING = re.compile(rf"(?<![{LATIN_WORD}]){CODE_NOTATION['czechRoleEnding']}(?![{LATIN_WORD}])", re.I)
 FACT = re.compile(
@@ -47,6 +49,7 @@ TITLE_VOCABULARIES = {"leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "f
 
 SWEDISH_ASSIGNMENT_TITLE = re.compile(r'(?P<role>[^.!?\n]{1,100}?)\s+[-–—]\s+(?P<assignment>uppdrag i .{1,120})')
 TAIWAN_EVENT = re.compile(r'《(?P<date>[0-9]{1,2}/[0-9]{1,2})(?P<station>艋舺|信義|北投|西門|景美|南港|內湖)站小徵》\s*')
+TAIWAN_EVENT_SUFFIX = re.compile(r'\s*\((?P<date>[0-9]{1,2}/[0-9]{1,2})徵才\)$')
 TAIWAN_STATIONS = {'艋舺': 'Bangka', '信義': 'Xinyi', '北投': 'Beitou', '西門': 'Ximen',
                    '景美': 'Jingmei', '南港': 'Nangang', '內湖': 'Neihu'}
 TAIWAN_SIMPLIFIED_STATIONS = {'艋舺': '艋舺', '信義': '信义', '北投': '北投', '西門': '西门',
@@ -54,6 +57,11 @@ TAIWAN_SIMPLIFIED_STATIONS = {'艋舺': '艋舺', '信義': '信义', '北投': 
 TAIWAN_SECURITY = re.compile(r'(?P<shift>日班\s*/\s*夜班|日班|夜班)\s*(?P<role>保全員|保全人員)\s*\((?P<place>百貨|大巨蛋|商辦|豪宅)\)')
 TAIWAN_PLACES = {'百貨': 'Department store', '大巨蛋': 'Taipei Dome',
                  '商辦': 'Office building', '豪宅': 'Luxury residential building'}
+TAIWAN_OFFICE_CLEANING = re.compile(r'(?P<size>小型|中型|大型)辦公室清潔(?:人員|員|工)?')
+OFFICE_SIZES = {'小型': 'office_small', '中型': 'office_medium', '大型': 'office_large'}
+CZECH_GENDER = re.compile(r'\s+(?:[-–—]\s+)?(?:M\s*/\s*Ž|\(M\s*/\s*Ž\))$', re.I)
+CZECH_STATUS = re.compile(r'\s+(?:[-–—]\s+)?(?:(?P<limit>pouze|přednostně)\s+)?pro\s+(?P<status>ID\s*/\s*OZZ|OZZ\s*/\s*ID|OZZ|OZP)\s*$', re.I)
+CZECH_AUTOMOTIVE = re.compile(r'\b(?:autoelektrikář(?:ka)?|autotroni[kč]\w*|autodiagnostik|(?:silničních )?motorových vozidel)\b', re.I)
 
 
 PUBLISHER_TITLE_LANGUAGES = {'uradprace': 'cs', 'werkencw': 'nl', 'frdiplomatie': 'fr'}
@@ -311,34 +319,91 @@ def structured_assignment_title(field, target):
     return None
 
 
-def taiwan_security_title(field, target):
+def czech_occupation_title(field, target):
+    if field.language != 'cs' or len(field.text) > 300:
+        return None
+    text = field.text.strip()
+    gender = CZECH_GENDER.search(text)
+    if gender:
+        text = text[:gender.start()]
+    status = CZECH_STATUS.search(text)
+    if status:
+        text = text[:status.start()]
+        if not gender and (gender := CZECH_GENDER.search(text)):
+            text = text[:gender.start()]
+    vehicle = CZECH_AUTOMOTIVE.search(text)
+    if not (gender or status or vehicle):
+        return None
+    if vehicle:
+        # The standalone "diagnostik" can also be a medical occupation.
+        # A recognized vehicle role supplies its domain for this coordinated title.
+        sections = re.split(r'\s+[-–—]\s+', text)
+        result = []
+        for section in sections:
+            labels = []
+            for part in section.split('/'):
+                role = part.strip()
+                if role.casefold() == 'diagnostik':
+                    role = 'Diagnostik motorových vozidel'
+                label = occupation_title(field._replace(text=role), target)
+                if not label:
+                    return None
+                labels.append(label)
+            result.append(' / '.join(labels))
+        heading = ' · '.join(result)
+    else:
+        heading = occupation_title(field._replace(text=text), target)
+    if not heading:
+        return None
+    if target == 'cs':
+        return field.text
+    if status:
+        qualifier = {'': 'eligible_status', 'pouze': 'only_status', 'přednostně': 'preferred_status'}[
+            (status['limit'] or '').casefold()]
+        code = ''.join(status['status'].upper().split())
+        heading += ' · ' + REVIEWED_TERMS[qualifier][target].format(status=code)
+    if gender:
+        heading += ' (' + REVIEWED_TERMS['gender_m_f'][target] + ')'
+    return heading if facts_preserved(field.text, heading) else None
+
+
+def taiwan_structured_title(field, target):
     if field.source != 'taiwanjobs':
         return None
     text = normalize('NFKC', field.text)
-    event = TAIWAN_EVENT.match(text)
+    prefix = TAIWAN_EVENT.match(text)
+    event = prefix or TAIWAN_EVENT_SUFFIX.search(text)
     if event:
-        from datetime import date
         try:
             month, day = map(int, event['date'].split('/'))
             date(2000, month, day)  # Validate the stated month/day without inventing a year.
         except ValueError:
             return None
-        text = text[event.end():]
+        text = text[event.end():] if prefix else text[:event.start()]
     match = TAIWAN_SECURITY.fullmatch(text)
-    if not match:
+    office = TAIWAN_OFFICE_CLEANING.fullmatch(text)
+    if not (match or office or event):
         return None
+    if office:
+        size = REVIEWED_TERMS[OFFICE_SIZES[office['size']]][target]
+        parts = [REVIEWED_TERMS['office_cleaner_size'][target].format(size=size)]
+    else:
+        role = occupation_title(field._replace(text=match['role'] if match else text, language='zh-Hant'), target)
+        if not role:
+            return None
+        parts = [role]
     if target == 'zh-Hant':
         return field.text
-    role = occupation_title(field._replace(text=match['role'], language='zh-Hant'), target)
-    if not role:
-        return None
-    shift = {'日班/夜班': 'Day/night shifts', '日班': 'Day shift', '夜班': 'Night shift'}[''.join(match['shift'].split())]
-    parts = [role, ui_text(target, shift), ui_text(target, TAIWAN_PLACES[match['place']])]
-    if event:
-        station = (TAIWAN_SIMPLIFIED_STATIONS[event['station']] if target == 'zh-Hans'
-                   else event['station'] if target == 'ja' else TAIWAN_STATIONS[event['station']])
+    if match:
+        shift = {'日班/夜班': 'Day/night shifts', '日班': 'Day shift', '夜班': 'Night shift'}[''.join(match['shift'].split())]
+        parts.extend((ui_text(target, shift), ui_text(target, TAIWAN_PLACES[match['place']])))
+    if prefix:
+        station = (TAIWAN_SIMPLIFIED_STATIONS[prefix['station']] if target == 'zh-Hans'
+                   else prefix['station'] if target == 'ja' else TAIWAN_STATIONS[prefix['station']])
         parts.append(ui_text(target, 'Recruitment event {date} (MM/DD) at {station} Employment Service Station',
-                             date=event['date'], station=station))
+                             date=prefix['date'], station=station))
+    elif event:
+        parts.append(REVIEWED_TERMS['recruitment_event_date'][target].format(date=event['date']))
     value = ' · '.join(parts)
     return value if facts_preserved(field.text, value) else None
 
@@ -492,11 +557,11 @@ def eeas_traineeship_title(field, target):
 
 
 def reviewed_occupation(field, target):
-    value = (occupation_title(field, target) or hiring_title(field, target)
+    value = (czech_occupation_title(field, target) or occupation_title(field, target) or hiring_title(field, target)
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
              or taiwan_accounting_title(field, target) or scientific_title(field, target)
              or lean_engineer_title(field, target) or tutoring_title(field, target)
-             or structured_assignment_title(field, target) or taiwan_security_title(field, target)
+             or structured_assignment_title(field, target) or taiwan_structured_title(field, target)
              or assignment_heading(field.text, target))
     if value is None and (qualified := swedish_title_qualifier(field, target)):
         value = qualified.reviewed(target)

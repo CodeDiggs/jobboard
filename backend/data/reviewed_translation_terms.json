@@ -550,5 +550,113 @@
     "ja": "採用前に、スウェーデン警察が管理する犯罪歴登録簿および犯罪被疑者登録簿の抄本を提示する必要があります",
     "zh-Hans": "受聘前须出示瑞典警方犯罪记录登记册和犯罪嫌疑人登记册的摘录",
     "zh-Hant": "受聘前須出示瑞典警方犯罪紀錄登記冊及犯罪嫌疑人登記冊的摘錄"
+  },
+  "office_cleaner_size": {
+    "en": "Cleaner for a {size} office",
+    "cs": "Pracovník úklidu {size} kanceláře",
+    "de": "Reinigungskraft für ein {size} Büro",
+    "es": "Personal de limpieza para una oficina {size}",
+    "fr": "Agent d’entretien pour un bureau {size}",
+    "ms": "Pekerja pembersihan pejabat {size}",
+    "vi": "Nhân viên vệ sinh văn phòng {size}",
+    "ja": "{size}オフィスの清掃員",
+    "zh-Hans": "{size}办公室保洁员",
+    "zh-Hant": "{size}辦公室清潔人員"
+  },
+  "office_small": {
+    "en": "small",
+    "cs": "malé",
+    "de": "kleines",
+    "es": "pequeña",
+    "fr": "de petite taille",
+    "ms": "kecil",
+    "vi": "nhỏ",
+    "ja": "小規模",
+    "zh-Hans": "小型",
+    "zh-Hant": "小型"
+  },
+  "office_medium": {
+    "en": "medium-sized",
+    "cs": "středně velké",
+    "de": "mittelgroßes",
+    "es": "mediana",
+    "fr": "de taille moyenne",
+    "ms": "bersaiz sederhana",
+    "vi": "quy mô vừa",
+    "ja": "中規模",
+    "zh-Hans": "中型",
+    "zh-Hant": "中型"
+  },
+  "office_large": {
+    "en": "large",
+    "cs": "velké",
+    "de": "großes",
+    "es": "grande",
+    "fr": "de grande taille",
+    "ms": "besar",
+    "vi": "lớn",
+    "ja": "大規模",
+    "zh-Hans": "大型",
+    "zh-Hant": "大型"
+  },
+  "gender_m_f": {
+    "en": "male/female",
+    "cs": "muži/ženy",
+    "de": "m/w",
+    "es": "hombre/mujer",
+    "fr": "H/F",
+    "ms": "lelaki/wanita",
+    "vi": "nam/nữ",
+    "ja": "男性・女性",
+    "zh-Hans": "男/女",
+    "zh-Hant": "男/女"
+  },
+  "eligible_status": {
+    "en": "For applicants with {status} status",
+    "cs": "Pro uchazeče se statusem {status}",
+    "de": "Für Bewerbende mit dem Status {status}",
+    "es": "Para personas candidatas con la condición {status}",
+    "fr": "Pour les candidats ayant le statut {status}",
+    "ms": "Untuk pemohon berstatus {status}",
+    "vi": "Dành cho ứng viên thuộc diện {status}",
+    "ja": "{status}に該当する方が対象",
+    "zh-Hans": "面向具有{status}身份的应聘者",
+    "zh-Hant": "適合具{status}身分的應徵者"
+  },
+  "preferred_status": {
+    "en": "Preference for applicants with {status} status",
+    "cs": "Přednostně pro uchazeče se statusem {status}",
+    "de": "Bevorzugt für Bewerbende mit dem Status {status}",
+    "es": "Se dará preferencia a candidatos con la condición {status}",
+    "fr": "Priorité aux candidats ayant le statut {status}",
+    "ms": "Keutamaan kepada pemohon berstatus {status}",
+    "vi": "Ưu tiên ứng viên thuộc diện {status}",
+    "ja": "{status}に該当する方を優先",
+    "zh-Hans": "优先考虑具有{status}身份的应聘者",
+    "zh-Hant": "優先考慮具{status}身分的應徵者"
+  },
+  "only_status": {
+    "en": "Only for applicants with {status} status",
+    "cs": "Pouze pro uchazeče se statusem {status}",
+    "de": "Nur für Bewerbende mit dem Status {status}",
+    "es": "Solo para personas candidatas con la condición {status}",
+    "fr": "Réservé aux candidats ayant le statut {status}",
+    "ms": "Hanya untuk pemohon berstatus {status}",
+    "vi": "Chỉ dành cho ứng viên thuộc diện {status}",
+    "ja": "{status}に該当する方のみ",
+    "zh-Hans": "仅限具有{status}身份的应聘者",
+    "zh-Hant": "僅限具{status}身分的應徵者"
+  },
+  "recruitment_event_date": {
+    "en": "Recruitment event on {date} (MM/DD)",
+    "cs": "Náborová akce {date} (měsíc/den)",
+    "de": "Recruitingveranstaltung am {date} (Monat/Tag)",
+    "es": "Jornada de contratación el {date} (mes/día)",
+    "fr": "Rencontre de recrutement le {date} (mois/jour)",
+    "ms": "Acara pengambilan pekerja pada {date} (bulan/hari)",
+    "vi": "Buổi tuyển dụng ngày {date} (tháng/ngày)",
+    "ja": "採用イベント {date}（月/日）",
+    "zh-Hans": "招聘活动 {date}（月/日）",
+    "zh-Hant": "徵才活動 {date}（月/日）"
   }
 }

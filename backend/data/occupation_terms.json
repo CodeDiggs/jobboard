@@ -1159,5 +1159,116 @@
     "ja": "リーン生産技術エンジニア",
     "zh-Hans": "精益生产工程师",
     "zh-Hant": "精實生產工程師"
+  },
+  "Office cleaner": {
+    "cs": "Pracovník úklidu kanceláří",
+    "de": "Büroreinigungskraft",
+    "es": "Personal de limpieza de oficinas",
+    "fr": "Agent d’entretien de bureaux",
+    "ms": "Pekerja pembersihan pejabat",
+    "vi": "Nhân viên vệ sinh văn phòng",
+    "ja": "オフィス清掃員",
+    "zh-Hans": "办公室保洁员",
+    "zh-Hant": "辦公室清潔人員",
+    "aliases": {
+      "cs": [
+        "Pracovnice/k úklidu kanceláří",
+        "Pracovník/pracovnice úklidu kanceláří",
+        "Pracovnice úklidu kanceláří",
+        "Uklízeč/ka kanceláří",
+        "Úklid kanceláří"
+      ],
+      "zh-Hant": [
+        "辦公室清潔",
+        "辦公室清潔員",
+        "辦公室清潔工"
+      ]
+    }
+  },
+  "Wax polishing technician": {
+    "cs": "Technik pro leštění voskem",
+    "de": "Fachkraft für Wachspolitur",
+    "es": "Técnico de encerado y pulido",
+    "fr": "Technicien de cirage et de lustrage",
+    "ms": "Juruteknik penggilapan dengan lilin",
+    "vi": "Kỹ thuật viên đánh bóng bằng sáp",
+    "ja": "ワックス仕上げ技術員",
+    "zh-Hans": "打蜡技术员",
+    "zh-Hant": "打蠟技術員",
+    "aliases": {
+      "zh-Hant": [
+        "打蠟技術人員"
+      ]
+    }
+  },
+  "Road motor vehicle mechanic": {
+    "cs": "Opravář silničních motorových vozidel",
+    "de": "Mechaniker für Straßenkraftfahrzeuge",
+    "es": "Mecánico de vehículos automóviles de carretera",
+    "fr": "Mécanicien de véhicules automobiles routiers",
+    "ms": "Mekanik kenderaan bermotor jalan raya",
+    "vi": "Thợ sửa chữa xe cơ giới đường bộ",
+    "ja": "道路用自動車整備士",
+    "zh-Hans": "道路机动车维修技师",
+    "zh-Hant": "道路機動車輛維修技師"
+  },
+  "Automotive electrician": {
+    "cs": "Autoelektrikář",
+    "de": "Kfz-Elektriker",
+    "es": "Electricista de vehículos",
+    "fr": "Électricien automobile",
+    "ms": "Juruelektrik automotif",
+    "vi": "Thợ điện ô tô",
+    "ja": "自動車電装整備士",
+    "zh-Hans": "汽车电工",
+    "zh-Hant": "汽車電工",
+    "aliases": {
+      "cs": [
+        "Autoelektrikářka"
+      ]
+    }
+  },
+  "Automotive diagnostic technician": {
+    "cs": "Diagnostik motorových vozidel",
+    "de": "Kfz-Diagnosetechniker",
+    "es": "Técnico de diagnóstico de vehículos",
+    "fr": "Technicien en diagnostic automobile",
+    "ms": "Juruteknik diagnostik automotif",
+    "vi": "Kỹ thuật viên chẩn đoán ô tô",
+    "ja": "自動車故障診断技術者",
+    "zh-Hans": "汽车故障诊断技师",
+    "zh-Hant": "汽車故障診斷技師",
+    "aliases": {
+      "cs": [
+        "Autodiagnostik"
+      ]
+    }
+  },
+  "Automotive mechatronics technician": {
+    "cs": "Autotronik",
+    "de": "Kfz-Mechatroniker",
+    "es": "Técnico en mecatrónica de vehículos",
+    "fr": "Technicien en mécatronique automobile",
+    "ms": "Juruteknik mekatronik automotif",
+    "vi": "Kỹ thuật viên cơ điện tử ô tô",
+    "ja": "自動車メカトロニクス技術者",
+    "zh-Hans": "汽车机电一体化技师",
+    "zh-Hant": "汽車機電整合技師",
+    "aliases": {
+      "cs": [
+        "Autotronička"
+      ]
+    }
+  },
+  "Cleaners and helpers in administrative buildings": {
+    "cs": "Uklízeči a pomocníci v administrativních objektech",
+    "de": "Reinigungs- und Hilfskräfte in Verwaltungsgebäuden",
+    "es": "Personal de limpieza y auxiliares en edificios administrativos",
+    "fr": "Agents de nettoyage et aides dans les bâtiments administratifs",
+    "ms": "Pekerja pembersihan dan pembantu di bangunan pentadbiran",
+    "vi": "Nhân viên vệ sinh và phụ việc tại các tòa nhà hành chính",
+    "ja": "庁舎・管理棟の清掃員・補助作業員",
+    "zh-Hans": "行政办公楼清洁员及辅助人员",
+    "zh-Hant": "行政辦公大樓清潔及輔助人員"
   }
 }

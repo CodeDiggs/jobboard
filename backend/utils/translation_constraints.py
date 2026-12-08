@@ -1,18 +1,15 @@
 """Protect publisher facts and supply grammatical employment terms before machine translation."""
-import json
 import re
 from dataclasses import dataclass
 from datetime import date
-from pathlib import Path
 from unicodedata import category, name
 
 from babel.dates import format_date, format_skeleton, get_month_names
 
 from utils.site_language import formatting_locale, ui_text
-from utils.translation_text import SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
+from utils.translation_text import REVIEWED_TERMS as TERMS, SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
 from utils.translation_work_terms import VIDEO, employment_spans
 
-TERMS = json.loads((Path(__file__).resolve().parents[1] / "data" / "reviewed_translation_terms.json").read_text())
 MONTHS = {v.casefold(): k for k, v in get_month_names("wide", locale="sv").items()}
 MONTH = "|".join(map(re.escape, MONTHS))
 WORKLOAD = re.compile(r"\b(?:tjänsten|anställningen|arbetstiden)\s+(?:motsvarar|omfattar|är på)\s+"
