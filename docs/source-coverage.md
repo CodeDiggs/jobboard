@@ -2,6 +2,12 @@
 
 Reviewed December 8, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## Gabon and Liberia · December 8, 2026 (UTC)
+
+Both country pages previously offered a general directory referral and showed zero indexed listings. The credited Humanitaires Jobs widget gives applicants in Gabon two Wildlife Conservation Society openings in Loango or Lopé National Park. In Liberia it shows five openings with Education Development Center, Last Mile Health and Pact. The employers’ own recruitment pages identified the workplaces and displayed an application route for all seven. Last Mile Health limits its two positions to Liberian nationals currently in Liberia. [Gabon vacancies](https://humanitairejobs.org/en/country/gabon/) · [Liberia vacancies](https://humanitairejobs.org/en/country/liberia/)
+
+The publisher refreshes its widget twice daily. Its stated terms do not give a deadline for early withdrawals. The board embeds the publisher’s cards, preserves its credit and original links, and counts no indexed vacancies from these widgets. Separate permission for storage, external translation and public API redistribution is outstanding. [Publisher widget terms](https://humanitairejobs.org/en/widget/)
+
 ## Geneva and Tonga · December 8, 2026
 
 The EU delegation to the United Nations in Geneva published one funded traineeship notice covering several sections. The original requires a separate application form and the email address for the chosen section. Applicants may apply to one section. The delegation lists Geneva as the workplace and December 13 as the closing date. iJobBoard uses midnight at the start of that date in Switzerland. It checks the delegation's own index every six hours. A completed refresh removes a notice that disappears, closes or leads to HTTP 404 or 410. The previous complete edition ages out after 24 hours if the publisher cannot be checked. The Bern delegation has a separate index. [Geneva vacancy and application form](https://www.eeas.europa.eu/delegations/un-geneva/funded-traineeships-young-graduates-eu-delegation-united-nations-and-other-international-0_en) · [Geneva vacancy index](https://www.eeas.europa.eu/vacancies/site/62_en)
