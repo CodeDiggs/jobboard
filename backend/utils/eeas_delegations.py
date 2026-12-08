@@ -19,6 +19,7 @@ _rate_limit = None
 OFFICES = {
     "BB": ("barbados", "Bridgetown", "America/Barbados"),
     "CH": ("switzerland", "Bern", "Europe/Zurich"),
+    "CU": ("cuba", "Habana", "America/Havana"),
     "GY": ("guyana", "Georgetown", "America/Guyana"),
     "IS": ("iceland", "Reykjavík", "Atlantic/Reykjavik"),
     "JO": ("jordan", "Amman", "Asia/Amman"),
@@ -96,7 +97,8 @@ def detail(soup, code, url, now):
     notice = plain(article)
     if restricted(notice):
         return None
-    funded = category == "Trainee" and title.casefold().startswith("funded traineeship") and "monthly grant" in notice.casefold()
+    heading = re.sub(r"^eeas vacancy:\s*", "", title.casefold())
+    funded = category == "Trainee" and heading.startswith("funded traineeship") and "monthly grant" in notice.casefold()
     if not title or (category != "Local Agent" and not funded):
         return None
     location = plain(article.select_one(".field--name-field-location-text .field__item"))
