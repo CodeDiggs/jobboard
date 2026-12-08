@@ -16,7 +16,7 @@ from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
-from utils.swedish_assignments import assignment_heading, location_label, regional_assignment, seasonal_assignment, swedish_countries, workplace_name
+from utils.swedish_assignments import assignment_heading, care_unit, location_label, regional_assignment, seasonal_assignment, swedish_countries, workplace_name
 
 # Latin letters and their combining marks stay within a word. Codes may touch
 # Chinese or Japanese text, but PLN at the start of Czech PLNĚNÍ is not a currency.
@@ -42,6 +42,12 @@ NAMED_DESTINATION = re.compile(r'(?:till|för|på)\s+([A-ZÅÄÖ][\w’&-]*)[.!]
 INTERESTS = {'med mekaniskt intresse': 'Interest in mechanics', 'med intresse för mekanik': 'Interest in mechanics',
              'med tekniskt intresse': 'Interest in technology', 'med intresse för teknik': 'Interest in technology',
              'med intresse för elektronik': 'Interest in electronics', 'med intresse för elteknik': 'Interest in electrical engineering'}
+CARE_TRAINING = re.compile(r"krav:\s*utbildning som (?P<role>[\w -]+)\.", re.I)
+CARE_LICENCE = re.compile(r"du (?:ska|måste) vara legitimerad (?P<role>[\w -]+?)"
+                          r"(?P<preferred>, gärna med erfarenhet av yrket och patientgrupperna)?\.", re.I)
+SPECIALTIES = {'barnsjukvård': 'pediatric care', 'rehabilitering': 'rehabilitation'}
+CARE_TEAM = re.compile(r"vi söker en (?P<role>[\w -]+?) med erfarenhet av (?P<specialty>" +
+                       '|'.join(SPECIALTIES) + r") till vårt team på (?P<unit>[^.!?\n]+)\.", re.I)
 DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
 # Used only to disambiguate exact glossary entries. Employers can write the rest of a
 # listing in any language, including within the same publisher's feed.
@@ -264,7 +270,8 @@ class OccupationWithQualifier(NamedTuple):
     def reviewed(self, target):
         text = self.detail.rstrip('.!')
         message = INTERESTS.get(occupation_key(text))
-        value = ui_text(target, message) if message else seasonal_assignment(' '.join(text.split()), target)
+        detail = ' '.join(text.split())
+        value = ui_text(target, message) if message else (care_unit(detail, target) or seasonal_assignment(detail, target))
         if self.workplace and self.confirmed:
             value = location_label(self.workplace, target)
         return self.with_ending(value, target) if value else None
@@ -304,6 +311,32 @@ def swedish_title_qualifier(field, target):
 def qualifier_name_preserved(detail, value):
     name = NAMED_DESTINATION.fullmatch(detail)
     return not name or re.search(rf'(?<![{LATIN_WORD}]){re.escape(name[1])}(?![{LATIN_WORD}])', value) is not None
+
+
+def care_description(field, target):
+    if field.source != 'platsbanken':
+        return None
+    match = CARE_TRAINING.fullmatch(field.text) or CARE_LICENCE.fullmatch(field.text) or CARE_TEAM.fullmatch(field.text)
+    if not match or 'sv' not in occupation_terms().get(occupation_key(match['role']), {}):
+        return None
+    role = occupation_title(field._replace(kind='title', language='sv', text=match['role']), target)
+    if not role:
+        return None
+    if target in ('vi', 'en', 'fr', 'es', 'ms', 'cs'):
+        role = role[:1].lower() + role[1:]
+    if match.re is CARE_TRAINING:
+        return ui_text(target, 'Required training: {role}.', role=role)
+    if match.re is CARE_LICENCE:
+        value = ui_text(target, 'You must be licensed to practise in this profession: {role}.', role=role)
+        if match['preferred']:
+            join = '' if target in ('ja', 'zh-Hans', 'zh-Hant') else ' '
+            value += join + ui_text(target, 'Experience in this profession and with these patient groups is preferred.')
+        return value
+    unit = care_unit(match['unit'], target)
+    if unit:
+        return ui_text(target, 'Our team in {unit} is recruiting for this role: {role}. We are looking for experience in {specialty}.',
+                       role=role, unit=unit, specialty=ui_text(target, SPECIALTIES[match['specialty'].casefold()]))
+    return None
 
 
 def structured_assignment_title(field, target):
@@ -580,7 +613,7 @@ def fixed_translation(field, target):
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
-        value = published_description(field.text, target, field.source, field.employer)
+        value = care_description(field, target) or published_description(field.text, target, field.source, field.employer)
         # Employers often repeat the vacancy headline on its own line in the description.
         if value is None and 'uppdrag' in field.text.casefold():
             heading = swedish_title_qualifier(field, target)

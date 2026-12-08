@@ -27,6 +27,40 @@ class TranslationInputTests(unittest.TestCase):
         self.ctx.push()
         self.addCleanup(self.ctx.pop)
 
+    def test_retry_keeps_age_ranges_and_statute_numbers(self):
+        model = Mock()
+        model.translate_long.side_effect = ['Prise en charge des enfants de 0 à 18 ans.',
+                                            'Prise en charge des enfants de XQZ0 ans.']
+        self.assertEqual(translate_line(model, 'Care for children aged 0-18.', 'fr'),
+                         'Prise en charge des enfants de 0-18 ans.')
+        model.translate_long.side_effect = ['法律（2018年58月58日）に基づきます。', '法律（XQZ0）に基づきます。']
+        self.assertEqual(translate_line(model, 'Under the law (2018:585).', 'ja'), '法律（2018:585）に基づきます。')
+        model.translate_long.side_effect = ['Prise en charge des enfants de 1 à 18 ans.', 'Prise en charge sans limite.']
+        self.assertIsNone(translate_line(model, 'Care for children aged 0-18.', 'fr'))
+
+    def test_regional_growth_and_the_residents_place_stay_attached(self):
+        for county, area in [('Blekinge', 'länet'), ('Halland', 'regionen')]:
+            source = f'Vi arbetar för att skapa livskvalitet för {county}s invånare och växtkraft för {area}.'
+            field = ListingField('description', source, 'sv')
+            plan = constrained_text(field, 'en')
+            self.assertIn('goda möjligheter', plan.text)
+            self.assertIn(('XQZ0', county), plan.literal_slots)
+            self.assertNotIn('växtkraft', plan.text)
+            vi = constrained_text(field, 'vi')
+            self.assertIn(county, vi.replacements[0])
+            self.assertIn('thúc đẩy sự phát triển', vi.replacements[0])
+            self.assertNotIn('quận', vi.replacements[0])
+        self.assertIsNone(constrained_text(ListingField('description', 'God växtkraft för tomatplantorna.', 'sv'), 'vi'))
+
+    def test_numeric_paragraph_keeps_independent_sentences_and_full_original(self):
+        text = ("Vårt team utvecklar arbetet tillsammans med andra verksamheter inom kommunen. "
+                "Arbetet gäller barn i åldrarna 0-18 år och deras familjer. "
+                "Vi följer upp de insatser som har beslutats och samarbetar med andra verksamheter när det behövs.")
+        pieces = listing.mixed_language_sentences(text)
+        self.assertEqual(''.join(pieces), text)
+        self.assertEqual(sum('0-18' in piece for piece in pieces), 1)
+        self.assertGreater(len(pieces), 1)
+
     def test_decoder_restores_only_copied_printable_utf8(self):
         self.assertEqual(decode_model_bytes('Bj<0xC3><0xB6>rk', 'Vid Björk AB'), 'Björk')
         self.assertEqual(decode_model_bytes('hr<0x40>example.org', 'hr@example.org'), 'hr@example.org')

@@ -5,6 +5,7 @@ from utils.translation_text import TECHNICAL_CODE, plausible_output, same_wordin
 
 UNEXPECTED_MARK = re.compile(r"\[\s*(?:<0x2[Bb]>|\+)\s*\]")
 LATIN_BOUNDARY = r"(?<![A-Za-z0-9_])(?:{})(?![A-Za-z0-9_])"
+NUMERIC_REFERENCE = re.compile(r"(?<![\w./:–-])\d+(?:[:/–-]\d+)+(?![\w/:–-]|\.\d)")
 
 
 def validated(raw, source, target):
@@ -26,7 +27,7 @@ def retry_spellings(engine, source, target, literals):
     mapping = {marker: spelling for marker, spelling in literals if marker in TOKEN.findall(source)}
     used = {int(token[3:]) for token in TOKEN.findall(source)}
     number = max(used, default=-1) + 1
-    for code in dict.fromkeys(TECHNICAL_CODE.findall(source)):
+    for code in dict.fromkeys(TECHNICAL_CODE.findall(source) + NUMERIC_REFERENCE.findall(source)):
         mapping[code] = f"XQZ{number}"
         number += 1
     if not mapping or len(set(mapping.values())) != len(mapping) or any(v in source for v in mapping.values()):
@@ -77,7 +78,7 @@ def translate_line(engine, source, target, literals=()):
     raw = engine.translate_long(source)
     if value := validated(raw, source, target):
         return value
-    if literals or TECHNICAL_CODE.search(source):
+    if literals or TECHNICAL_CODE.search(source) or NUMERIC_REFERENCE.search(source):
         if value := retry_spellings(engine, source, target, literals):
             return value
     if UNEXPECTED_MARK.search(raw) and not UNEXPECTED_MARK.search(source):

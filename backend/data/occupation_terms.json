@@ -1270,5 +1270,37 @@
     "ja": "庁舎・管理棟の清掃員・補助作業員",
     "zh-Hans": "行政办公楼清洁员及辅助人员",
     "zh-Hant": "行政辦公大樓清潔及輔助人員"
+  },
+  "Social services caseworker": {
+    "cs": "Sociální pracovník pro vedení případů",
+    "de": "Fachkraft für Fallarbeit im Sozialdienst",
+    "es": "Profesional del trabajo social a cargo de casos",
+    "fr": "Travailleur social chargé du suivi des dossiers",
+    "ms": "Pegawai pengurusan kes perkhidmatan sosial",
+    "vi": "Nhân viên công tác xã hội phụ trách hồ sơ",
+    "ja": "福祉事務のケースワーカー",
+    "zh-Hans": "社会服务个案工作者",
+    "zh-Hant": "社會服務個案工作員",
+    "aliases": {
+      "sv": [
+        "Socialsekreterare"
+      ]
+    }
+  },
+  "Dietitian": {
+    "cs": "Nutriční terapeut",
+    "de": "Diätfachkraft",
+    "es": "Dietista",
+    "fr": "Diététicien",
+    "ms": "Pegawai dietetik",
+    "vi": "Chuyên viên dinh dưỡng",
+    "ja": "栄養療法を担当する栄養士",
+    "zh-Hans": "营养师",
+    "zh-Hant": "營養師",
+    "aliases": {
+      "sv": [
+        "Dietist"
+      ]
+    }
   }
 }

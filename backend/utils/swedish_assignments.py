@@ -28,6 +28,27 @@ COUNTY_NAMES = {
     'Jämtlands': 'Jämtland', 'Västerbottens': 'Västerbotten', 'Norrbottens': 'Norrbotten',
 }
 NON_NAMES = {'dig', 'mig', 'er', 'oss', 'dem', 'den', 'det', 'denna', 'detta', 'sommaren', 'vintern', 'hösten', 'våren'}
+CARE_UNITS = {
+    'individ- och familjeomsorgen': 'Individual and family social services',
+    'ifo:s vuxenmottagning': 'Adult intake, individual and family social services (IFO)',
+    'rehabkliniken': 'Rehabilitation clinic', 'rehabiliteringskliniken': 'Rehabilitation clinic',
+    'barnavdelningen': 'Pediatric ward',
+}
+CARE_UNIT = re.compile(r"(?i:(?:till |på )?(?P<unit>" + '|'.join(map(re.escape, CARE_UNITS)) +
+                       r"))(?: (?P<number>\d{1,3}))?"
+                       rf"(?:(?: (?i:på) |, )(?P<name>Region {PLACE}|{PLACE}(?: kommun)?))?")
+
+
+def care_unit(detail, target):
+    match = CARE_UNIT.fullmatch(detail)
+    if not match:
+        return None
+    label = ui_text(target, CARE_UNITS[match['unit'].casefold()])
+    if match['number']:
+        label += ' ' + match['number']
+    if match['name']:
+        label += ' · ' + match['name']
+    return label
 
 
 @lru_cache(maxsize=1)

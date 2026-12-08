@@ -11,6 +11,51 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_swedish_care_roles_and_units_preserve_scope(self):
+        from utils.site_language import ui_text
+        from utils.swedish_assignments import care_unit
+
+        cases = [
+            ('Socialsekreterare till IFO:s vuxenmottagning', 'Social services caseworker',
+             'Adult intake, individual and family social services (IFO)', ''),
+            ('Dietist till Rehabkliniken, Region Blekinge', 'Dietitian', 'Rehabilitation clinic', ' · Region Blekinge'),
+            ('Socialsekreterare till Individ- och familjeomsorgen, Kramfors kommun', 'Social services caseworker',
+             'Individual and family social services', ' · Kramfors kommun'),
+            ('Dietist till barnavdelningen 12', 'Dietitian', 'Pediatric ward', ' 12'),
+        ]
+        for lang in LANGUAGES:
+            for source, role, unit, suffix in cases:
+                actual = fixed_translation(listing_field({'source': 'platsbanken', 'title': source}, 'title'), lang)
+                term = fixed_translation(listing_field({'title': role}, 'title'), lang)
+                self.assertEqual(actual, term + ' · ' + ui_text(lang, unit) + suffix)
+        self.assertIsNone(care_unit('till barnavdelningen eller annan enhet', 'vi'))
+        self.assertIsNone(care_unit('till IFO:s ungdomsmottagning', 'vi'))
+
+    def test_swedish_care_credentials_preferences_and_contract_dates(self):
+        from utils.published_fields import reviewed_description_parts
+        from utils.site_language import ui_text
+
+        def translated(text, lang):
+            return fixed_translation(listing_field({'source': 'platsbanken', 'description': text}, 'description'), lang)
+
+        contract = ('Tillträde tidigast 1 februari 2027  eller enligt överenskommelse till och med 2027-12-31')
+        licence = 'Du ska vara legitimerad dietist, gärna med erfarenhet av yrket och patientgrupperna.'
+        for lang in LANGUAGES:
+            self.assertIn(ui_text(lang, 'Experience in this profession and with these patient groups is preferred.'),
+                          translated(licence, lang))
+            self.assertTrue(translated('Du måste vara legitimerad tandläkare.', lang))
+            self.assertTrue(translated('Krav: Utbildning som dietist.', lang))
+            extension = ui_text(lang, 'An extension may be possible.')
+            self.assertIn(extension, translated(contract + ' med eventuell möjlighet till förlängning.', lang))
+            self.assertNotIn(extension, translated(contract + '.', lang))
+        self.assertIsNone(translated(contract.replace('2027-12-31', '2027-01-31') + '.', 'vi'))
+        self.assertIsNone(translated('Du behöver inte vara legitimerad dietist.', 'vi'))
+        self.assertIsNone(reviewed_description_parts('Det innebär inte att du ska vara legitimerad dietist.', 'platsbanken'))
+        mixed = 'Allmänt, bl.a. om tjänsten.  ' + licence + ' Avdelning 12.'
+        parts = reviewed_description_parts(mixed, 'platsbanken')
+        self.assertEqual(''.join(parts), mixed)
+        self.assertIn('Allmänt, bl.a. om tjänsten.', parts)
+
     def test_eeas_funded_placements_name_the_host_mission_in_vietnamese(self):
         original = "Funded traineeship for young graduates at the EU Delegation to "
         heading = "Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp – Phái đoàn Liên minh châu Âu tại "

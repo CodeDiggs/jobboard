@@ -7,6 +7,7 @@ from unicodedata import category, name
 from babel.dates import format_date, format_skeleton, get_month_names
 
 from utils.site_language import formatting_locale, ui_text
+from utils.swedish_assignments import COUNTY_NAMES
 from utils.translation_text import REVIEWED_TERMS as TERMS, SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
 from utils.translation_work_terms import VIDEO, employment_spans
 
@@ -42,6 +43,31 @@ INDUSTRY = re.compile(r"\b(?:HSE(?:&S)?|(?i:processindustri\w*|produktionsanläg
 DIGITAL = re.compile(r"\b(?:webb\w*|e-handel\w*)\b", re.I)
 SCHOOL_PUPIL = re.compile(r"\belev(?:erna|er|en)?\b", re.I)
 OTHER_EDUCATION = re.compile(r"\b(?:universitet|högskol|grundskol|vuxenutbildn)\w*", re.I)
+SOCIAL_SERVICES = re.compile(r"\b(?:socialsekreterare|individ- och familjeomsorg\w*|IFO:s vuxenmottagning)\b", re.I)
+CLINICAL = re.compile(r"\b(?:barnsjukvård|vårdavdelning\w*|legitimerad dietist|rehabkliniken)\b", re.I)
+COUNTY_RESIDENTS = re.compile(r"\bskapa livskvalitet för (" + '|'.join(map(re.escape, COUNTY_NAMES.values())) +
+                              r")s invånare och växtkraft för (länet|regionen|kommunen)\b", re.I)
+REGIONAL_GROWTH = re.compile(r"\bväxtkraft för (länet|regionen|kommunen)\b", re.I)
+RESIDENTS_PLACE = re.compile(r"\binvånarna i (" + '|'.join(map(re.escape, COUNTY_NAMES.values())) + r")\b")
+LOCAL_DEVELOPMENT = re.compile(r"förbättra livskvaliteten för invånarna i (" + '|'.join(map(re.escape, COUNTY_NAMES.values())) +
+                               r") och skapa goda möjligheter för (länet|regionen|kommunen) att utvecklas\b")
+DOMAIN_TERMS = {
+    'clinical': ((re.compile(r'\bvårdavdelning(?:en|ar|arna)?\b', re.I), 'hospital inpatient ward'),),
+    'social_services': (
+        (re.compile(r'\bvuxenmottagning(?:en|sgruppen)?\b', re.I), 'adult social services intake'),
+        (re.compile(r'\blönetillägg(?:et)?\b', re.I), 'pay supplement'),
+    ),
+}
+VI_DOMAIN_TERMS = {
+    'clinical': (
+        (re.compile(r'\bdeltagande (?:på|i) ronder\b', re.I), 'tham gia đi buồng cùng ê-kíp điều trị'),
+        (re.compile(r'\bnutritionsutredning\b', re.I), 'đánh giá tình trạng dinh dưỡng'),
+    ),
+    'social_services': (
+        (re.compile(r'\bmyndighetsutövning\b', re.I), 'thực thi thẩm quyền hành chính'),
+        (re.compile(r'\bsocialsekreterare\b', re.I), 'nhân viên công tác xã hội phụ trách hồ sơ'),
+    ),
+}
 
 
 def source_domain(text):
@@ -49,12 +75,34 @@ def source_domain(text):
         return "school"
     if INDUSTRY.search(text):
         return "industry"
+    if SOCIAL_SERVICES.search(text):
+        return "social_services"
+    if CLINICAL.search(text):
+        return "clinical"
     return ""
 
 
 def contextual_source(text, target, domain, kind):
+    if kind == "description":
+        text = COUNTY_RESIDENTS.sub(r"förbättra livskvaliteten för invånarna i \1 och skapa goda möjligheter för \2 att utvecklas", text)
+        text = REGIONAL_GROWTH.sub(r"goda möjligheter för \1 att utvecklas", text)
+        # An explicit headcount is the subject of these clauses. Keeping it in its own
+        # sentence prevents a pivot model from dropping it or attaching it to a group name.
+        text = re.sub(r"\bI (Region [A-ZÅÄÖ][\w-]*(?: [A-ZÅÄÖ][\w-]*){0,2}) är vi "
+                      r"(\d+(?:[ \u00a0\u202f]\d{3})*) (medarbetare|anställda) som (ansvarar för|arbetar med)\b",
+                      r"\1 har \2 \3. Vi \4", text)
+        text = re.sub(r"\b(\d+ medarbetare) uppdelade i ([\w]+) grupper, (?=[\w-]+(?:gruppen|ningen)\b)",
+                      r"\1. Medarbetarna är indelade i \2 grupper. Grupperna är ", text, flags=re.I)
+        if domain == 'social_services' and target not in ('ja', 'vi'):
+            text = re.sub(r'\bvuxenmottagningsgruppen\b', 'socialtjänstens mottagningsgrupp för vuxna', text, flags=re.I)
+            text = re.sub(r'\bvuxenmottagning(?:en)?\b', 'socialtjänstens mottagning för vuxna', text, flags=re.I)
+            text = re.sub(r'\blönetillägg(?:et)?\b', 'extra ersättning utöver grundlönen', text, flags=re.I)
+        if domain == 'clinical' and target not in ('ja', 'vi'):
+            text = re.sub(r'\bvårdavdelning(?:en)?\b', 'avdelning för inneliggande patienter på sjukhuset', text, flags=re.I)
     text = MOTIVATION.sub(r"\1motivation", text)
     text = ADVANTAGE.sub(r"\1en fördel", text)
+    text = re.sub(r'\bär meriterande\b', 'är en fördel', text, flags=re.I)
+    text = re.sub(r'\bmeriterande är (?=(?:minst |tidigare |erfarenhet\b))', 'Det är en fördel att ha ', text, flags=re.I)
     text = re.sub(r"(?i)\b(?:ses|betraktas|räknas) som meriterande\b", "räknas som en fördel", text)
     text = re.sub(r"\bsom sektionschef\b", "i rollen som chef för avdelningen", text, flags=re.I)
     text = re.sub(r"\b(?:det )?kollegiala lärandet\b|\bkollegialt lärande\b",
@@ -63,8 +111,9 @@ def contextual_source(text, target, domain, kind):
         text = re.sub(r"\bsektionschef\b", "chef för avdelningen", text, flags=re.I)
     if kind == "description" and target == "ja":
         counts = {"två": "2", "tre": "3", "fyra": "4", "fem": "5", "sex": "6", "sju": "7", "åtta": "8", "nio": "9", "tio": "10"}
-        text = re.sub(r"\b(" + "|".join(counts) + r")(?= skolor\b)",
+        text = re.sub(r"\b(" + "|".join(counts) + r")(?=\s+(?:grupper|dagar|års erfarenhet|ledstjärnor(?:na)?|skolor)\b)",
                       lambda m: counts[m[0].casefold()], text, flags=re.I)
+        text = re.sub(r'\ben gång per vecka\b', '1 gång per vecka', text, flags=re.I)
     text = ASPIRATION.sub(r"\1framstående \2", text)
     text = re.sub(r"(?i)\b(ser fram emot) (din|er) ansökan(?=[.!?]|$)", r"\1 att få \2 ansökan om anställning", text)
     if SV_RECRUITMENT.search(text):
@@ -167,6 +216,19 @@ def constrained_text(field, target):
         if hint:
             language = hint
 
+    if target in ('vi', 'ja') and field.kind == 'description':
+        for pattern, message in DOMAIN_TERMS.get(domain, ()):
+            for match in pattern.finditer(text):
+                value = ui_text(target, message)
+                if match.start() == 0:
+                    value = value[:1].upper() + value[1:]
+                add(match, value, 'sv')
+    if target == 'vi' and field.kind == 'description':
+        for pattern, meaning in VI_DOMAIN_TERMS.get(domain, ()):
+            for match in pattern.finditer(text):
+                value = meaning[:1].upper() + meaning[1:] if match.start() == 0 else meaning
+                add(match, value, 'sv')
+
     if field.kind == "description" and (heading := re.fullmatch(r"(?i:kontakt|contact|contacto)([:：]?)", text)):
         punctuation = ("：" if target in ("ja", "zh-Hans", "zh-Hant") else " :" if target == "fr" else ":") if heading[1] else ""
         add(heading, TERMS["contact_heading"][target] + punctuation)
@@ -227,6 +289,14 @@ def constrained_text(field, target):
             spans.append((m.end() - len(name), m.end(), name))
     for m in NAMED_CONTACT.finditer(text):
         spans.append((*m.span("person"), m["person"]))
+    if target == 'vi' and field.kind == 'description':
+        for match in LOCAL_DEVELOPMENT.finditer(text):
+            residents = 'hạt ' + match[1] if match[2] == 'länet' else match[1]
+            area = {'länet': 'địa phương', 'regionen': 'vùng', 'kommunen': 'địa phương'}[match[2]]
+            add(match, f'nâng cao chất lượng cuộc sống của người dân {residents} và thúc đẩy sự phát triển của {area}', 'sv')
+    if field.kind == 'description':
+        for match in RESIDENTS_PLACE.finditer(text):
+            spans.append((*match.span(1), match[1]))
     # Protect the whole contact token through every pivot. The surrounding sentence
     # still goes to the model. Azure already protects simple numeric facts as HTML.
     for m in fact_matches(text):
