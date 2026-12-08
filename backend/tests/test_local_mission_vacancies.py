@@ -89,6 +89,29 @@ class LocalMissionTests(unittest.TestCase):
             self.assertIsNone(eeas.detail(soup(outside), "GY", url, deadline - 1))
         self.assertIsNone(eeas.detail(soup(html), "GY", url, deadline))
 
+    def test_macedonian_traineeship_needs_host_evidence_when_the_city_is_missing(self):
+        url = eeas.HOST + "/delegations/north-macedonia/example_en"
+        html = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-470067">'
+                '<article class="node--type-vacancy node--view-mode-full">'
+                '<h1>Funded traineeship at the EU Delegation to North Macedonia</h1>'
+                '<div class="field--name-field-category"><div class="field__item">Trainee</div></div>'
+                '<p>A placement within the Political, Press and Information Section of the EU Delegation to North Macedonia.</p>'
+                '<p>Each selected trainee receives a monthly grant.</p>'
+                '<div class="field--name-field-deadline"><time datetime="2026-12-16">16.12.2026</time></div>'
+                '</article></body></html>')
+        cutoff = int(datetime(2026, 12, 15, 23, tzinfo=timezone.utc).timestamp())
+        job = eeas.detail(soup(html), "MK", url, cutoff - 1)
+        self.assertEqual((job["country"], job["region"], job["apply_url"], job["expires_at"]),
+                         ("North Macedonia", "", url, cutoff))
+        other_location = '<div class="field--name-field-location-text"><div class="field__item">Brussels</div></div>'
+        for changed in (html.replace("Information Section of the EU Delegation to North Macedonia", "Information Section in Brussels"),
+                        html.replace("at the EU Delegation to North Macedonia", "for applicants from North Macedonia"),
+                        html.replace("</article>", other_location + "</article>"),
+                        html.replace("</article>", "<p>Location: Brussels</p></article>"),
+                        html.replace("monthly grant", "certificate")):
+            self.assertIsNone(eeas.detail(soup(changed), "MK", url, cutoff - 1))
+        self.assertIsNone(eeas.detail(soup(html), "MK", url, cutoff))
+
     def test_habana_accepts_publisher_heading_only_for_open_funded_local_placement(self):
         url = eeas.HOST + "/delegations/cuba/example_en"
         html = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-123">'

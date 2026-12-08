@@ -2,6 +2,24 @@
 
 Reviewed December 8, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## North Macedonia, Norway, Moldova and Ascension Island · December 8, 2026
+
+The production directory before this change showed 85 of 250 markets with a positive built-in count. North Macedonia had zero, Norway had 45, Moldova had 412 and Saint Helena, Ascension and Tristan da Cunha had zero. Each of these three EU delegations publishes its own vacancies under the [EEAS reuse notice](https://www.eeas.europa.eu/eeas/legal-notice_en). The board checks each index every six hours, credits the EEAS and preserves the original application instructions. A completed refresh removes a withdrawn notice. For a date-only deadline the board stops showing the listing at the start of that date in the workplace’s time zone.
+
+| Market | Original notice | Workplace and deadline |
+| --- | --- | --- |
+| North Macedonia | [Funded traineeship](https://www.eeas.europa.eu/delegations/north-macedonia/funded-traineeship-young-graduates-eu-delegation-north-macedonia_en) | The original names the host delegation in both the title and placement description. It gives no city. Applications require the publisher’s form and recruitment email by December 16. The placement is subject to funding. |
+| Norway | [Funded traineeship](https://www.eeas.europa.eu/delegations/norway/funded-traineeship-young-graduates-eu-delegation-norway_en) | Oslo. The host considers applicants already living in Oslo. Applications go to the delegation by January 3, 2027. |
+| Moldova | [Trade Officer](https://www.eeas.europa.eu/delegations/moldova/trade-officer_en) | Chisinau. The delegation gives December 20 at 18:00 local time, or 16:00 UTC, and specifies the email subject and required documents. |
+
+The [Ascension Island Government careers page](https://ascensionisland.recruitee.com/) offers separate applications for [Director of Estates](https://ascensionisland.recruitee.com/o/director-of-estates) and [Hydroponics Manager](https://ascensionisland.recruitee.com/o/hydroponics-manager-1) in Georgetown. The SH country page links to the employer alongside its existing St Helena Government referral. Ascension received a separate request covering its own jobs. Both island employers retain their vacancy details and forms while permission is pending. These two routes share one market code and add zero to its built-in count.
+
+### December 8 recheck of the 25 previously unresolved widgets
+
+The ten remaining country pages rendered 33 individual vacancy cards in their publisher-hosted frames. Angola, Burundi, Madagascar and Myanmar each showed five, Solomon Islands four, Samoa and Mauritania three each, Djibouti two, Turkmenistan one and Iran zero. The earlier 15 widgets showed 65 cards. In the full 25-page sample, 24 had visible cards and Iran explicitly showed an empty list. The 98 visible cards describe what applicants could see in the widgets. They are outside the site’s job totals and public API. A stale card or an advertised inventory total alone does not establish coverage.
+
+Matching local postings included [UNICEF in Luanda](https://jobs.unicef.org/jobs/national-consultant-electronic-immunisation-registry-roadmap-coordination-and-support-luanda-angola-office-based-open-to-nationals-only-5-5-months-597419-angola-luanda), [SEED Madagascar’s vacancy in Fort Dauphin](https://madagascar.co.uk/jobs), [ICRC in Mandalay](https://careers.icrc.org/job/Mandalay-%28MAY%29-Staff-Health-Officer-34366/1462855633/), [WFP in Tadjoura](https://wfp.wd3.myworkdayjobs.com/en-US/job_openings/job/Tadjoura-Djibouti-The-Republic-Of/Programme-Assistant_JR128803) and [IOM in Honiara](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24339).
+
 ## EU Careers and Pacific island recruitment · December 8, 2026
 
 The EU Careers catalogue showed 125 public vacancy cards across seven pages. Its first page advertised positions 1–20 but rendered 18 numbered rows. The previous count check stopped the entire refresh on that page. The revised check follows every page, validates its advertised range and total, rejects duplicate links and checks every numbered row when the publisher renders a short page. A complete refresh found 72 current notices from the six reviewed employers, including the European Commission’s Kyiv policy-officer notice, reference DEFIS/COM/2026/2099, closing December 18 at 12:00 CET. [EU Careers](https://eu-careers.europa.eu/jobs_en) · [Kyiv vacancy and application form](https://eu-careers.europa.eu/jobs/call-expression-interest-policy-officers_en)

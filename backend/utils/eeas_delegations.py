@@ -24,7 +24,10 @@ OFFICES = {
     "IS": ("iceland", "Reykjavík", "Atlantic/Reykjavik"),
     "JO": ("jordan", "Amman", "Asia/Amman"),
     "LK": ("sri-lanka", "Colombo", "Asia/Colombo"),
+    "MD": ("moldova", "Chisinau", "Europe/Chisinau"),
+    "MK": ("north-macedonia", "Skopje", "Europe/Skopje"),
     "MY": ("malaysia", "Kuala Lumpur", "Asia/Kuala_Lumpur"),
+    "NO": ("norway", "Oslo", "Europe/Oslo"),
     "NZ": ("aotearoa-new-zealand", "Wellington", "Pacific/Auckland"),
 }
 CATEGORY = ".field--name-field-category .field__item"
@@ -102,17 +105,23 @@ def detail(soup, code, url, now):
     if not title or (category != "Local Agent" and not funded):
         return None
     location = plain(article.select_one(".field--name-field-location-text .field__item"))
-    if city.casefold() not in location.casefold() and not re.search(r"\bLOCATION\s*:\s*" + re.escape(city) + r"\b", notice, re.I):
-        # This office also represents Suriname and CARICOM. Its funded notices
-        # can give only GUYANA in the location field and confirm the host delegation in the body.
-        if not (code == "GY" and funded and location.casefold() == "guyana"
-                and re.search(r"\bof the EU Delegation in Guyana\b", notice, re.I)):
+    country = COUNTRIES[code].name
+    country_only = location.casefold() in {"", country.casefold()}
+    city_in_notice = country_only and re.search(r"\bLOCATION\s*:\s*" + re.escape(city) + r"\b", notice, re.I)
+    if city.casefold() not in location.casefold() and not city_in_notice:
+        # These funded placements name the host in the notice without giving a city.
+        guyana_host = (code == "GY" and location.casefold() == "guyana"
+                       and re.search(r"\bof the EU Delegation in Guyana\b", notice, re.I))
+        macedonian_host = (code == "MK" and country_only
+                           and re.search(r"\bat the EU Delegation to North Macedonia\b", title, re.I)
+                           and re.search(r"\bwithin the [^.!?]{1,100}?section of the EU Delegation to North Macedonia\b", notice, re.I))
+        if not funded or not (guyana_host or macedonian_host) or re.search(r"\bLOCATION\s*:", notice, re.I):
             return None
         city = ""
     until = closing_time(article, code)
     if not until or until <= now:
         return None
-    return dict(id=key, title=title, company="European External Action Service", country=COUNTRIES[code].name,
+    return dict(id=key, title=title, company="European External Action Service", country=country,
                 region=city, expires_at=until, apply_url=url)
 
 
