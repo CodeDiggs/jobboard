@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 from utils.countries import COUNTRIES
-from utils.feed_common import PublisherRateLimit
+from utils.feed_common import PublisherHTTPError, PublisherRateLimit
 from utils.notice_documents import page as read_page, plain, restricted
 from utils.source_policy import CATALOG
 
@@ -52,12 +52,12 @@ def page(url):
             _next_request = time.monotonic() + 6
 
 
-def closing_time(article, code):
+def closing_time(article, code, timezone_name):
     date_tag = article.select_one(".field--name-field-deadline time[datetime]")
     if not date_tag:
         return None
     day = datetime.strptime(plain(date_tag), "%d.%m.%Y")
-    zone = ZoneInfo(OFFICES[code][2])
+    zone = ZoneInfo(timezone_name)
     dates = (day.strftime("%d/%m/%Y"), day.strftime("%d %B %Y"), f"{day.day} {day:%B %Y}")
     candidates = []
     for element in article.select("p,li"):
@@ -84,8 +84,8 @@ def closing_time(article, code):
     return int(min(candidates)) if candidates else int(day.replace(tzinfo=zone).timestamp())
 
 
-def detail(soup, code, url, now):
-    namespace, city, _ = OFFICES[code]
+def detail(soup, code, url, now, *, office=None):
+    namespace, city, timezone_name = office or OFFICES[code]
     article = soup.select_one("article.node--type-vacancy.node--view-mode-full")
     key = next((c.removeprefix("page-node-") for c in soup.body.get("class", []) if re.fullmatch(r"page-node-\d+", c)), None) if soup.body else None
     canonical = soup.select_one('link[rel="canonical"][href]')
@@ -95,6 +95,9 @@ def detail(soup, code, url, now):
             original.path.removesuffix("_en") != urlsplit(url).path.removesuffix("_en")):
         raise ValueError("Missing original EEAS vacancy")
     if not urlsplit(url).path.startswith("/delegations/" + namespace + "/"):
+        return None
+    status = article.select_one("span.vacancy")
+    if status and not STATUS.intersection(status.get("class", [])):
         return None
     category, title = plain(article.select_one(CATEGORY)), plain(article.select_one("h1"))
     notice = plain(article)
@@ -106,6 +109,11 @@ def detail(soup, code, url, now):
         return None
     location = plain(article.select_one(".field--name-field-location-text .field__item"))
     country = COUNTRIES[code].name
+    # The Geneva mission's reviewed intake uses section-specific addresses on its original notice.
+    if namespace == "un-geneva":
+        contact = article.find("a", href=re.compile(r"^mailto:delegation-geneva-[\w.-]+@eeas\.europa\.eu$", re.I))
+        if not funded or not contact or location.casefold() not in {"geneva", "geneva, switzerland"}:
+            return None
     country_only = location.casefold() in {"", country.casefold()}
     city_in_notice = country_only and re.search(r"\bLOCATION\s*:\s*" + re.escape(city) + r"\b", notice, re.I)
     if city.casefold() not in location.casefold() and not city_in_notice:
@@ -118,7 +126,7 @@ def detail(soup, code, url, now):
         if not funded or not (guyana_host or macedonian_host) or re.search(r"\bLOCATION\s*:", notice, re.I):
             return None
         city = ""
-    until = closing_time(article, code)
+    until = closing_time(article, code, timezone_name)
     if not until or until <= now:
         return None
     return dict(id=key, title=title, company="European External Action Service", country=country,
@@ -128,6 +136,7 @@ def detail(soup, code, url, now):
 def fetch_delegation(source):
     policy = CATALOG[source]
     code, base = policy["markets"][0], policy["site"]
+    office = policy.get("eeas_office", OFFICES[code])
     next_url, seen = base, set()
     page_number = 0
     while next_url:
@@ -148,10 +157,16 @@ def fetch_delegation(source):
             seen.add(path)
             if not (set(status.get("class", [])) & STATUS) or plain(card.select_one(CATEGORY)) not in ("Local Agent", "Trainee"):
                 continue
-            if not re.fullmatch("/delegations/" + OFFICES[code][0] + r"/[\w%-]+_en", path):
+            if not re.fullmatch("/delegations/" + office[0] + r"/[\w%-]+_en", path):
                 continue
             url = HOST + path
-            job = detail(page(url), code, url, time.time())
+            try:
+                notice = page(url)
+            except PublisherHTTPError as error:
+                if error.status in (404, 410):
+                    continue  # The index can still link to a withdrawn notice.
+                raise
+            job = detail(notice, code, url, time.time(), office=office)
             if job:
                 yield job
         next_link = results.select_one('li.pager__item--next a[href], a[rel="next"][href]')
