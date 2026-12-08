@@ -505,7 +505,8 @@ def machine_translations(fields, target, *, detail=False, reviewed=None):
                 reviewed.add(field)
         else:
             plans[field] = plan
-            inputs[field] = field._replace(text=plan.text, language=plan.language, detection_text=field.text)
+            inputs[field] = field._replace(text=plan.text, language=plan.language, detection_text=field.text,
+                                           literal_slots=plan.literal_slots)
 
     def accept(field, provider_input, value):
         if not value or not safe_fragment_output(provider_input, value, target):

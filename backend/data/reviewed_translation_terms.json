@@ -166,5 +166,17 @@
     "ja": "{code}スペシャリスト",
     "zh-Hans": "{code}专员",
     "zh-Hant": "{code}專員"
+  },
+  "contact_heading": {
+    "en": "Contact",
+    "cs": "Kontakt",
+    "de": "Kontakt",
+    "es": "Contacto",
+    "fr": "Contact",
+    "ms": "Maklumat hubungan",
+    "vi": "Thông tin liên hệ",
+    "ja": "連絡先",
+    "zh-Hans": "联系方式",
+    "zh-Hant": "聯絡資訊"
   }
 }

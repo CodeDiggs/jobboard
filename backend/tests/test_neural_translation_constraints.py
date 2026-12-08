@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import gettempdir
 from unittest.mock import patch
+from unittest.mock import Mock
 
 from flask import Flask
 
@@ -10,7 +11,8 @@ from scripts.audit_listing_languages import review_status
 from utils import listing_translation as listing
 from utils.site_language import LANGUAGES
 from utils.translation_constraints import TERMS, constrained_text, decode_model_bytes
-from utils.translation_text import ListingField, plausible_output
+from utils.translation_decoding import translate_line
+from utils.translation_text import ListingField, facts_preserved, plausible_output
 
 ENGLISH = ("Our team works in several countries and offers a comprehensive employment benefits package "
            "for all employees. You will work closely with local colleagues to improve customer service.")
@@ -31,6 +33,37 @@ class TranslationInputTests(unittest.TestCase):
         for bad in ['<0xFF>', '<0x0A>', '<0x41>', '<0xGG>', '<0xC3>']:
             self.assertIsNone(decode_model_bytes(bad, 'Björk'))
         self.assertIsNone(decode_model_bytes('<0x41>', 'literal <0x41> text'))
+
+    def test_native_target_letters_and_percentage_typography(self):
+        self.assertEqual(decode_model_bytes('<0xC3><0x8A>tre', 'Be', 'fr'), 'Être')
+        self.assertEqual(decode_model_bytes('技艺<0xE5><0xA8><0xB4>熟', 'skilled', 'zh-Hans'), '技艺娴熟')
+        for raw in ['<0x40>', '<0x30>', '<0x0A>', '<0x3C>', '<0xD0><0x90>']:
+            self.assertIsNone(decode_model_bytes(raw, 'No copied symbols', 'fr'))
+        self.assertTrue(facts_preserved('97 % and 2‰', '97% et 2 ‰'))
+        for wrong in ['79%', '97‰', '97', '97% and 8%']:
+            self.assertFalse(facts_preserved('97 %', wrong))
+
+    def test_retry_requires_the_actual_name_and_every_technical_code(self):
+        model = Mock()
+        model.translate_long.side_effect = [
+            'V XQZ0 XQZ0 jsou dva týmy.', 'V Bj<0xC3><0xB6>rk AB jsou dva týmy.']
+        self.assertEqual(translate_line(model, 'At XQZ0 there are two teams.', 'cs', (('XQZ0', 'Björk AB'),)),
+                         'V XQZ0 jsou dva týmy.')
+        model.translate_long.side_effect = ['该团队负责安全工作。', '该团队负责XQZ0工作。']
+        self.assertEqual(translate_line(model, 'The team oversees HSE.', 'zh-Hans'), '该团队负责HSE工作。')
+        model.translate_long.side_effect = ['该团队负责安全工作。', '该团队负责XQZ9工作。']
+        self.assertIsNone(translate_line(model, 'The team oversees HSE.', 'zh-Hans'))
+        model.translate_long.side_effect = ['Le prestataire embauche.', 'Le client recrute.']
+        self.assertIsNone(translate_line(model, 'XQZ0 is hiring.', 'fr', (('XQZ0', 'Björk AB'),)))
+
+    def test_malay_decoder_retranslates_the_sentence_with_an_invented_marker(self):
+        model = Mock()
+        translations = {'Report promptly.': 'Lapor segera. [<0x2B>]', 'Report promptly': 'Lapor segera'}
+        model.translate_long.side_effect = translations.__getitem__
+        self.assertEqual(translate_line(model, 'Report promptly.', 'ms'), 'Lapor segera.')
+        self.assertEqual(model.translate_long.call_args.args, ('Report promptly',))
+        translations['Report promptly'] = 'Lapor segera. [+]'
+        self.assertIsNone(translate_line(model, 'Report promptly.', 'ms'))
 
     def test_both_providers_must_keep_facts_and_names(self):
         item = ListingField('description', 'Hos Björk Gymnasium, skriv till team@example.org inom 15 dagar.', 'sv')
