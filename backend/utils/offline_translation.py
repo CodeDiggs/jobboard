@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from utils.site_language import ui_text
+from utils.translation_constraints import OTHER_EDUCATION, SCHOOL_PUPIL, decode_model_bytes
 from utils.translation_models import load_model, manifest
 from utils.translation_text import ListingField, NOTICE, facts_preserved, plausible_output, same_wording, title_parts
 from utils.specialist_terms import specialist_meaning_preserved
@@ -84,8 +85,8 @@ def leg(pair, fields, store):
                     break  # Very long sentence units may be silently truncated by the model.
                 paragraphs.append(engine.translate_long(line) if line.strip() else line)
             else:
-                value = '\n'.join(paragraphs).strip()
-                if (value and not same_wording(source, value) and '<0x' not in value
+                value = decode_model_bytes('\n'.join(paragraphs).strip(), source)
+                if (value and not same_wording(source, value)
                         and plausible_output(source, value, target)):
                     yield index, value
         except (ValueError, RuntimeError):
@@ -117,7 +118,7 @@ def translate(fields, target, store, emit):
         body, suffix = title_parts(field, target) if field.kind == 'title' else (field.text, '')
         notice = NOTICE.fullmatch(body) if field.kind == 'title' else None
         try:
-            language = 'en' if notice else source_language(body, field.language, field.context)
+            language = 'en' if notice else source_language(field.detection_text or body, field.language, field.context)
         except (ValueError, RuntimeError):
             continue
         if not language:
@@ -152,6 +153,17 @@ def translate(fields, target, store, emit):
     def from_english(intermediate):
         for index in alternatives.intersection(intermediate):
             intermediate[index] = REPEATED_ROLE.sub(r'\g<role>', intermediate[index])
+        # English "student" covers both school pupils and university students.
+        # The Swedish original and the school context distinguish them before
+        # the Vietnamese decoder chooses its own grammar and word order.
+        if target == 'vi':
+            for index, value in intermediate.items():
+                original = fields[index].detection_text or fields[index].text
+                if fields[index].domain == 'school' and SCHOOL_PUPIL.search(original) and not OTHER_EDUCATION.search(original):
+                    value = re.sub(r'(?i)\b(?:school )?(?:student|pupil)(s?)\b', r'pupil\1', value)
+                    if re.search(r'\bnärvaro\b', original, re.I):
+                        value = re.sub(r'\battendance\b(?! (?:at|in)\b)', 'attendance at school', value, flags=re.I)
+                    intermediate[index] = value
         for index, value in leg('en-' + destination, intermediate, store):
             finish(index, value)
 

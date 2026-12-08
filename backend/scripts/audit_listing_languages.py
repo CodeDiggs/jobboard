@@ -19,6 +19,7 @@ from utils.listing_translation import FIELDS, description_units
 from utils.published_fields import FEED_CURRENCIES, NUMBER_SEPARATORS, employer_passage, published_pay, salary_disclosure, swedish_date_notice
 from utils.site_language import LANGUAGES, formatting_locale
 from utils.taiwan_pay import pay_disclosure
+from utils.translation_constraints import constrained_text
 from utils.translation_text import facts_preserved, fixed_translation, listing_field
 
 
@@ -78,6 +79,13 @@ def reviewed_facts_match(field, language, value):
     return facts_preserved(field.text, value)
 
 
+def constrained_status(field, language):
+    plan = constrained_text(field, language)
+    if plan is not None and plan.entirely_known:
+        return "reviewed" if plan.restore(plan.text) else "failed"
+    return "pending"
+
+
 @lru_cache(maxsize=4096)
 def review_status(field, language):
     value = fixed_translation(field, language)
@@ -91,11 +99,14 @@ def review_status(field, language):
                     continue
                 wording = fixed_translation(unit, language)
                 if wording is None:
-                    return "pending"
+                    status = constrained_status(unit, language)
+                    if status != "reviewed":
+                        return status
+                    continue
                 if wording != unit.text and not reviewed_facts_match(unit, language, wording):
                     return "failed"
             return "reviewed"
-    return "pending"
+    return constrained_status(field, language)
 
 
 def audit(rows, writer):

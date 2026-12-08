@@ -19,6 +19,7 @@ from flask import current_app, has_app_context
 
 from utils.countries import country_code
 from utils import translation_progress
+from utils.translation_constraints import constrained_text, source_domain
 from utils.employment_terms import qualified_title
 from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_description_parts
 from utils.qualification_terms import STRENGTH, qualification, qualification_sentences
@@ -33,6 +34,7 @@ FIELDS = ("title", "description", "salary_text", "visa_type")
 MAX_CHARS = 45000  # Includes the markup, below the 50,000-character provider limit.
 CACHE_TTL = 3600
 LOCAL_BATCH_FIELDS = 32
+LOCAL_DETAIL_FIELDS = 64
 LOCAL_BATCH_CHARS = 24000
 LOCAL_ATTEMPT_HISTORY = 4096
 # Split long paragraphs at complete sentences. Leave punctuation, paragraph breaks,
@@ -43,6 +45,32 @@ CJK = re.compile(r"[\u3400-\u9fff\u3040-\u30ff]")
 # sentence boundary exists; never cut a sentence merely to fit a budget.
 def cjk_count(text):
     return sum(1 for _ in CJK.finditer(text))
+
+
+def mixed_language_sentences(line):
+    """Split only on real sentence boundaries with evidence of a language change."""
+    if len(line) > 12000 or not re.search(r"[.!?]\s+\S|[。！？]\s*\S", line):
+        return []
+    from fast_langdetect import detect
+    from fxtranslate import discovery
+
+    sentences = discovery.segment_sentences(line.strip())
+    languages, pieces, end = set(), [], 0
+    for sentence in sentences:
+        sentence = sentence.strip()
+        start = line.find(sentence, end)
+        if not sentence or start < end or line[end:start].strip():
+            return []
+        pieces.append(line[end:start + len(sentence)])
+        end = start + len(sentence)
+        if len(languages) < 2 and (len(re.findall(r"[^\W\d_]+", sentence)) >= 3 or cjk_count(sentence) >= 8):
+            guesses = detect(sentence[:1500], model="lite", k=1)
+            if guesses and guesses[0]["score"] >= 0.70:
+                languages.add(guesses[0]["lang"])
+    if len(languages) < 2 or line[end:].strip():
+        return []
+    pieces[-1] += line[end:]
+    return pieces
 
 
 def bounded_description_pieces(line):
@@ -113,6 +141,7 @@ def pay_period_preserved(source, value):
 
 
 def description_units(field, target):
+    domain = source_domain(field.text)
     blocks = reviewed_description_parts(field.text, field.source) or [field.text]
     pieces = []
     for block in blocks:
@@ -123,13 +152,20 @@ def description_units(field, target):
             if sentences := qualification_sentences(line) or specialist_sentences(line, target):
                 pieces.extend(sentences)
                 continue
-            pieces.extend(bounded_description_pieces(line))
+            # An English paragraph can contain a Swedish requirement, or vice versa.
+            # Every language is routed separately without changing the publisher text.
+            try:
+                sentences = mixed_language_sentences(line)
+            except (ImportError, OSError, RuntimeError, ValueError):
+                sentences = []
+            for sentence in sentences or [line]:
+                pieces.extend(bounded_description_pieces(sentence))
     context = next((p.strip()[:400] for p in pieces if len(p.strip()) >= 100), "")
     result = []
     for piece in pieces:
         text = piece.strip()
         nearby = context if len(text) < 100 else ""
-        unit = field._replace(text=text, context=nearby) if text else None
+        unit = field._replace(text=text, context=nearby, domain=domain) if text else None
         claim = qualification(text)
         if unit and claim and claim.item and fixed_translation(unit, target) is None:
             # A provider can translate the subject without rewriting whether it is required.
@@ -298,7 +334,7 @@ class TranslationCache:
         while self.size > 1_000_000 or len(self.entries) > 2048:
             self.size -= self.entries.popitem(last=False)[1][2]
 
-    def choose_local_batch(self, keys, resolved):
+    def choose_local_batch(self, keys, resolved, field_limit):
         # First give never-attempted fields a chance, then rotate older
         # unresolved work. A rejected result or timed-out child is not a
         # translation and must never be inserted in the result cache.
@@ -307,7 +343,7 @@ class TranslationCache:
                          key=lambda field: (keys[field] in order, order.get(keys[field], -1)))
         budget, batch = LOCAL_BATCH_CHARS, []
         for field in pending:
-            if len(batch) >= LOCAL_BATCH_FIELDS:
+            if len(batch) >= field_limit:
                 break
             if len(field.text) <= min(budget, 12000):
                 batch.append(field)
@@ -418,7 +454,7 @@ def run_local_fields(fields, target):
     return result
 
 
-def local_translations(fields, target):
+def local_translations(fields, target, *, field_limit=LOCAL_BATCH_FIELDS):
     if not fields or not current_app.config['LOCAL_TRANSLATION_ENABLED']:
         return {}
     # One child across all languages. Native weights are released as soon as its batch finishes.
@@ -436,7 +472,7 @@ def local_translations(fields, target):
     try:
         with cache.lock:
             result = cache.lookup(keys)
-            pending = cache.choose_local_batch(keys, result)
+            pending = cache.choose_local_batch(keys, result, field_limit)
         if pending and memory_available():
             with cache.lock:
                 # If the child stops before yielding any result, a batch
@@ -455,6 +491,44 @@ def local_translations(fields, target):
         return result
     finally:
         lock.release()
+
+
+def machine_translations(fields, target, *, detail=False, reviewed=None):
+    plans, inputs, accepted = {}, {}, {}
+    for field in fields:
+        plan = constrained_text(field, target)
+        if plan is None:
+            inputs[field] = field
+        elif plan.entirely_known:
+            accepted[field] = plan.restore(plan.text)
+            if reviewed is not None:
+                reviewed.add(field)
+        else:
+            plans[field] = plan
+            inputs[field] = field._replace(text=plan.text, language=plan.language, detection_text=field.text)
+
+    def accept(field, provider_input, value):
+        if not value or not safe_fragment_output(provider_input, value, target):
+            return False
+        if field in plans:
+            if not plausible_output(provider_input.text, value, target):
+                return False
+            value = plans[field].restore(value)
+        if not value or not safe_fragment_output(field, value, target):
+            return False
+        accepted[field] = value
+        return True
+
+    cloud = translations_for(dict.fromkeys(item.text for item in inputs.values()), target)
+    unresolved = {field: item for field, item in inputs.items() if not accept(field, item, cloud.get(item.text))}
+    pending = list(dict.fromkeys(unresolved.values()))
+    # A single detail can contain dozens of short lines. Keep the directory cap
+    # and the same character, memory and execution budgets on both routes.
+    options = {"field_limit": LOCAL_DETAIL_FIELDS} if detail and len(pending) > LOCAL_BATCH_FIELDS else {}
+    local = local_translations(pending, target, **options)
+    for field, item in unresolved.items():
+        accept(field, item, local.get(item))
+    return accepted
 
 
 def translate_listings(listings, target, *, summary=False):
@@ -503,15 +577,11 @@ def translate_listings(listings, target, *, summary=False):
                if plausible_output(field.text, value, target) and safe_fragment_output(field, value, target)}
     translated.update(durable)
     pending = [field for field in pending if field not in durable]
-    cloud = translations_for(dict.fromkeys(field.text for field in pending), target)
-    accepted = {field: value for field in pending if (value := cloud.get(field.text)) is not None
-                and safe_fragment_output(field, value, target)}
-    local = local_translations([field for field in pending if field not in accepted], target)
-    accepted.update({field: value for field, value in local.items() if safe_fragment_output(field, value, target)})
+    accepted = machine_translations(pending, target, detail=not summary and len(listings) == 1, reviewed=reviewed)
     translated.update(accepted)
     if cache_path:
         translation_progress.save(cache_path, {field: value for field, value in accepted.items()
-            if translation_progress.eligible(field) and plausible_output(field.text, value, target)}, target)
+            if field not in reviewed and translation_progress.eligible(field) and plausible_output(field.text, value, target)}, target)
     partial, original_ranges, title_ranges = published_names.copy(), {}, {}
     title_qualifier_languages = {}
     for field, (prefix, tail) in qualifiers.items():
