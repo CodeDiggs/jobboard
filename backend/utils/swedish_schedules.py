@@ -50,6 +50,8 @@ def shift_times(text, target):
 
 
 def swedish_schedule(text, target):
+    if text.casefold() == "varje dag, dygnet runt.":
+        return ui_text(target, "Every day, around the clock.")
     if FLEXIBLE_HOURS.fullmatch(text.removesuffix(".")):
         period = "。" if target in ("ja", "zh-Hans", "zh-Hant") else "."
         return ui_text(target, "Flexible working hours") + (period if text.endswith(".") else "")

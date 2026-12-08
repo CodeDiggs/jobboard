@@ -48,7 +48,7 @@ def cjk_count(text):
 
 
 def mixed_language_sentences(line):
-    """Split only on real sentence boundaries with evidence of a language change."""
+    """Isolate language changes and the facts in longer multi-sentence passages."""
     if len(line) > 12000 or not re.search(r"[.!?]\s+\S|[。！？]\s*\S", line):
         return []
     from fast_langdetect import detect
@@ -67,10 +67,13 @@ def mixed_language_sentences(line):
             guesses = detect(sentence[:1500], model="lite", k=1)
             if guesses and guesses[0]["score"] >= 0.70:
                 languages.add(guesses[0]["lang"])
-    if len(languages) < 2 or line[end:].strip():
+    # When one numeric range or reference is rejected, other complete sentences
+    # in the same employer paragraph can still be translated and cached independently.
+    separate_facts = len(line.strip()) >= 220 and any(c.isdigit() for c in line)
+    if (len(languages) < 2 and not separate_facts) or line[end:].strip():
         return []
     pieces[-1] += line[end:]
-    return pieces
+    return pieces if len(pieces) > 1 else []
 
 
 def bounded_description_pieces(line):

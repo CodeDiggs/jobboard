@@ -101,7 +101,15 @@ LANGUAGE_LINE = re.compile(r"Språk: (\w+)(?: (och|eller) (\w+))?\.?", re.IGNORE
 SWEDISH_MONTHS = {month: n for n, month in enumerate(
     "januari februari mars april maj juni juli augusti september oktober november december".split(), 1)}
 SWEDISH_DATE = r"[0-9]{1,2} (?:" + "|".join(SWEDISH_MONTHS) + r") [0-9]{4}"
+CONTRACT_DATES = re.compile(rf"tillträde tidigast (?P<start>{SWEDISH_DATE}|{DATE})\s+eller enligt överenskommelse "
+                            rf"till och med (?P<end>{SWEDISH_DATE}|{DATE})"
+                            r"(?P<extension> med (?:eventuell )?möjlighet till förlängning)?\.", re.I)
+ROLLING_SELECTION = re.compile(r"urval kan (?:komma att )?ske löpande,? så "
+                               r"(?P<prompt>vänta inte med din ansökan|tveka inte (?:att )?skicka in din ansökan redan idag)!", re.I)
 SWEDISH_DATE_NOTICES = (
+    (re.compile(rf"varaktighet:\s*tillsvidare,\s*tillträde:\s*(?P<start>{DATE}|{SWEDISH_DATE})\s+eller enligt överenskommelse\.", re.I),
+     "Permanent employment. Start date: {start}, or as agreed."),
+    (CONTRACT_DATES, "The earliest start is {start}, or another date by agreement. The contract runs through {end}."),
     (re.compile(rf"Uppdragsperiod: (?P<start>{SWEDISH_DATE}) [–-] (?P<end>{SWEDISH_DATE})"),
      "Assignment period: {start} – {end}"),
     (re.compile(rf"Sista ansökningsdag: (?P<date>{SWEDISH_DATE})"), "Application deadline: {date}"),
@@ -142,12 +150,20 @@ VISA_SENTENCE_PATTERN = re.compile(
 )
 
 
+# Some employers place these clauses immediately after a different sentence in one paragraph.
+# Match only at a sentence boundary so a negation or condition cannot be separated from its verb.
+SWEDISH_CLAUSE = re.compile(
+    r"((?:^|(?<=[.!?\r\n]))[^\S\r\n]*(?:du (?:ska|måste) vara legitimerad\b|krav:\s*utbildning som\b|"
+    r"vi söker en [\w -]{1,60} med erfarenhet av\b|tillträde tidigast\b|urval kan (?:komma att )?ske löpande\b)"
+    r"[^.!?\r\n]{1,280}[.!?](?=\s|$))", re.I)
+
+
 def reviewed_description_parts(text, source):
-    if source == "platsbanken" and "visa sponsorship" in text and text not in VISA_SENTENCES:
-        parts = VISA_SENTENCE_PATTERN.split(text)
-        if len(parts) > 1:
-            return parts
-    return None
+    if source != "platsbanken":
+        return None
+    blocks = VISA_SENTENCE_PATTERN.split(text) if "visa sponsorship" in text and text not in VISA_SENTENCES else [text]
+    parts = [piece for block in blocks for piece in SWEDISH_CLAUSE.split(block) if piece]
+    return parts if len(parts) > 1 else None
 
 
 # This feed includes employer disclosures in several languages and currencies.
@@ -269,6 +285,10 @@ def swedish_language_notice(text, target):
 
 
 def swedish_date_notice(text, target):
+    if match := ROLLING_SELECTION.fullmatch(text):
+        key = ('Applications may be assessed as they arrive, so please apply today!' if match['prompt'].casefold().endswith('idag')
+               else 'Applications may be assessed as they arrive, so please apply promptly!')
+        return ui_text(target, key)
     for pattern, message in SWEDISH_DATE_NOTICES:
         match = pattern.fullmatch(text)
         if not match:
@@ -276,15 +296,24 @@ def swedish_date_notice(text, target):
         dates = {}
         try:
             for name, value in match.groupdict().items():
-                day, month, year = value.split()
-                dates[name] = date(int(year), SWEDISH_MONTHS[month], int(day))
+                if name == 'extension':
+                    continue
+                if re.fullmatch(DATE, value):
+                    dates[name] = date.fromisoformat(value)
+                else:
+                    day, month, year = value.casefold().split()
+                    dates[name] = date(int(year), SWEDISH_MONTHS[month], int(day))
         except ValueError:
             return None
         if "end" in dates and dates["end"] < dates["start"]:
             return None
         date_format = "d 'tháng' M 'năm' y" if target == "vi" else "long"
-        return ui_text(target, message, **{k: format_date(v, format=date_format, locale=formatting_locale(target))
-                                          for k, v in dates.items()})
+        value = ui_text(target, message, **{k: format_date(v, format=date_format, locale=formatting_locale(target))
+                                           for k, v in dates.items()})
+        if pattern is CONTRACT_DATES and match['extension']:
+            join = '' if target in ('ja', 'zh-Hans', 'zh-Hant') else ' '
+            value += join + ui_text(target, 'An extension may be possible.')
+        return value
     return None
 
 
