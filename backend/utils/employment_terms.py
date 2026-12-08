@@ -29,6 +29,12 @@ TERMS = {
     "Maternity cover": {"en": ("maternity cover", "maternity leave cover"),
                         "fr": ("remplacement de congé maternité", "remplacement pour congé maternité")},
 }
+# On this Dutch government's vacancy feed, these *standalone parenthetical*
+# labels identify a language version of the posting, not a citizenship,
+# proficiency requirement or person's surname. Never interpret them on an
+# unrelated publisher, inside a longer name, or as an unlabelled title suffix.
+DUTCH_POSTING_SOURCES = {"werkennl", "werkencw", "werkensx"}
+POSTING_LANGUAGE = {"engels": "English-language version", "nederlands": "Dutch-language version"}
 SCHEDULE = {"Full-time", "Part-time"}
 DURATION = {"Permanent", "Fixed-term contract", "Temporary", "Temporary cover"}
 LABELS = {
@@ -150,7 +156,9 @@ def qualified_title(text, source):
         group = PARENTHESES.search(role)
         if group:
             forms = [key(part) for part in group[1].split(",")]
-            if all(form in SPELLINGS or LEVEL.fullmatch(form) for form in forms):
+            language_marker = (source in DUTCH_POSTING_SOURCES and len(forms) == 1
+                               and forms[0] in POSTING_LANGUAGE)
+            if language_marker or all(form in SPELLINGS or LEVEL.fullmatch(form) for form in forms):
                 after = forms + after
                 role = role[:group.start()].rstrip()
                 continue
@@ -173,8 +181,15 @@ def qualified_title(text, source):
     if not forms or not role or DANGLING.search(role) or role.endswith("-") or role.startswith("-"):
         return None
     messages, languages, level = [], set(), None
+    posting_language = None
     for form in forms:
-        if match := LEVEL.fullmatch(form):
+        if form in POSTING_LANGUAGE:
+            if source not in DUTCH_POSTING_SOURCES or posting_language:
+                return None
+            posting_language = POSTING_LANGUAGE[form]
+            messages.append(posting_language)
+            languages.add("nl")
+        elif match := LEVEL.fullmatch(form):
             if level or source != "dfevacancies" or not UK_SUPPORT_ROLE.fullmatch(role):
                 return None
             level = match[1]

@@ -15,6 +15,7 @@ from werkzeug.serving import make_server
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 from extensions import db
+from utils.countries import COUNTRIES
 from models import Job, JobOrigin
 from render_app import create_web_app
 from utils import listing_translation
@@ -640,13 +641,14 @@ def exercise_shift_schedule(browser, origin):
     print("Passed shift rotations, alternate weekends and negative conditions on mobile", flush=True)
 
 
-def exercise_device_pay_periods(browser, origin):
-    # Two unknown-format salary strings from different languages; the device
-    # model must not silently substitute or invent a payment interval.
-    examples = {
-        "30 USD per hour plus bonus": ("30 USD mỗi tháng cộng tiền thưởng", "30 USD mỗi giờ cộng tiền thưởng"),
-        "40 EUR par mois avec prime": ("40 EUR mỗi giờ cộng tiền thưởng", "40 EUR mỗi tháng cộng tiền thưởng"),
-    }
+def exercise_device_pay_periods(browser, origin, cases=None):
+    # Unknown-format salary strings from different languages; the device
+    # model must not silently substitute, swap or invent a payment interval.
+    cases = cases or (
+        ("US", "Tài xế", "30 USD per hour plus bonus", "30 USD mỗi tháng cộng tiền thưởng", "30 USD mỗi giờ cộng tiền thưởng"),
+        ("FR", "Kỹ thuật viên bảo trì", "40 EUR par mois avec prime", "40 EUR mỗi giờ cộng tiền thưởng", "40 EUR mỗi tháng cộng tiền thưởng"),
+    )
+    examples = {original: (wrong, right) for _, _, original, wrong, right in cases}
     for faithful in (False, True):
         context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
         try:
@@ -667,8 +669,7 @@ def exercise_device_pay_periods(browser, origin):
             page.goto(origin + "/?country=US")
             picker = page.locator("select.language-choice")
             picker.select_option("vi")
-            for country, title, original in (("US", "Tài xế", "30 USD per hour plus bonus"),
-                                             ("FR", "Kỹ thuật viên bảo trì", "40 EUR par mois avec prime")):
+            for country, title, original, _, _ in cases:
                 page.goto(origin + "/?country=" + country)
                 expected = terms[original] if faithful else original
                 card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
@@ -686,10 +687,10 @@ def exercise_device_pay_periods(browser, origin):
                 dialog.get_by_role("button", name="Đóng", exact=True).click()
             page.reload()
             expect(picker).to_have_value("vi")
-            expect(page.get_by_role("button", name="Kỹ thuật viên bảo trì", exact=True)).to_be_visible()
+            expect(page.get_by_role("button", name=cases[-1][1], exact=True)).to_be_visible()
         finally:
             context.close()
-    print("Passed rejected and faithful browser pay periods on two cards and their details", flush=True)
+    print(f"Passed rejected and faithful browser pay periods on {len(cases)} cards and their details", flush=True)
 
 
 def exercise_device_sponsorship_polarity(browser, origin):
@@ -918,6 +919,35 @@ def exercise_publisher_language_notice(browser, origin):
     print("Passed original-language explanation and supported publisher frame languages", flush=True)
 
 
+def exercise_dutch_language_qualifiers(browser, origin):
+    context = agreed_context(browser, origin, locale="en-US", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined});")
+        for language, expected in (
+            ("vi", ("Chuyên viên chính sách cấp cao · Bản tiếng Anh",
+                    "Chuyên viên chính sách cấp cao · Bản tiếng Hà Lan")),
+            ("zh-Hans", ("高级政策专员 · 英文版", "高级政策专员 · 荷兰语版")),
+        ):
+            catalog = json.loads((ROOT / "jobboard-frontend" / "src" / "i18n" / "messages" / (language + ".json")).read_text(encoding="utf-8"))
+            page.goto(origin)
+            page.locator("select.language-choice").select_option(language)
+            for (country, original), title in zip((("SX", "Senior Policy Officer (Engels)"),
+                                                 ("CW", "Senior beleidsmedewerker (Nederlands)")), expected):
+                page.goto(origin + "/?country=" + country)
+                card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
+                expect(card).to_be_visible()
+                card.get_by_role("button", name=catalog["View details"]).click()
+                dialog = page.get_by_role("dialog")
+                expect(dialog.get_by_role("heading", name=title, exact=True)).to_be_visible()
+                dialog.get_by_role("button", name=catalog["Show original"], exact=True).click()
+                expect(dialog.get_by_role("heading", name=original, exact=True)).to_be_visible()
+                dialog.get_by_role("button", name=catalog["Close"], exact=True).click()
+    finally:
+        context.close()
+    print("Passed mixed-language Dutch posting qualifiers in two cards and details, Vietnamese and Simplified Chinese", flush=True)
+
+
 def run():
     with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "browser.db"), "JOBBOARD_ENV": "production",
@@ -1033,6 +1063,27 @@ def run():
                         db.session.commit()
                     exercise_french_vehicle_titles(browser, origin)
                     exercise_publisher_language_notice(browser, origin)
+                    with app.app_context():
+                        db.session.add_all([
+                            Job(id=33, title="Senior Policy Officer (Engels)", country=COUNTRIES["SX"].name, region="",
+                                origin=JobOrigin(source="werkensx", external_id="33", active=True)),
+                            Job(id=34, title="Senior beleidsmedewerker (Nederlands)", country="Curaçao", region="",
+                                origin=JobOrigin(source="werkencw", external_id="34", active=True)),
+                            Job(id=35, title="Accountant", country="USA", region="New York",
+                                origin=JobOrigin(source="usajobs", external_id="35", active=True,
+                                    salary_text="30 USD per hour; 5000 USD per month")),
+                            Job(id=36, title="Electrician", country="France", region="Paris",
+                                origin=JobOrigin(source="choisirpublic", external_id="36", active=True,
+                                    salary_text="40 EUR par heure; 4000 EUR par mois")),
+                        ])
+                        db.session.commit()
+                    exercise_dutch_language_qualifiers(browser, origin)
+                    exercise_device_pay_periods(browser, origin, (
+                        ("US", "Kế toán viên", "30 USD per hour; 5000 USD per month",
+                         "30 USD mỗi tháng; 5000 USD mỗi giờ", "30 USD mỗi giờ; 5000 USD mỗi tháng"),
+                        ("FR", "Thợ điện", "40 EUR par heure; 4000 EUR par mois",
+                         "40 EUR mỗi tháng; 4000 EUR mỗi giờ", "40 EUR mỗi giờ; 4000 EUR mỗi tháng"),
+                    ))
                 finally:
                     browser.close()
             finally:

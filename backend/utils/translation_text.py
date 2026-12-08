@@ -9,6 +9,8 @@ from unicodedata import normalize
 
 from babel import Locale
 
+from utils.countries import find_country
+from utils.source_policy import CATALOG
 from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
@@ -414,10 +416,50 @@ def taiwan_accounting_title(field, target):
     return role + " · " + ui_text(target, TAIWAN_CITY[match["city"]])
 
 
+LEAN_TITLE = re.compile(r"(?P<role>lean (?:manufacturing )?engineer)\s+[-–—]\s+(?P<industry>automotive|manufacturing)", re.I)
+LEAN_INDUSTRIES = {"automotive": "Automotive industry", "manufacturing": "Manufacturing industry"}
+
+
+def lean_engineer_title(field, target):
+    body, suffix = title_parts(field, target)
+    match = LEAN_TITLE.fullmatch(body)
+    if not match:
+        return None
+    if target == "en":
+        return field.text
+    role = occupation_title(field._replace(text=match["role"], language="en"), target)
+    if role:
+        return role + " · " + ui_text(target, LEAN_INDUSTRIES[match["industry"].casefold()]) + suffix
+    return None
+
+
+EEAS_TRAINEESHIP = re.compile(
+    r"(?P<notice>EEAS vacancy:\s*)?funded traineeship for young graduates at the "
+    r"(?:EU|European Union) Delegation (?:to|in) (?P<country>[\w ’'()-]+?)"
+    r"(?:\s+[-–—]\s+(?P<section>Political, Press and Information Section))?", re.I)
+
+
+def eeas_traineeship_title(field, target):
+    if target != "vi" or CATALOG.get(field.source, {}).get("collector") != "eeas":
+        return None
+    match = EEAS_TRAINEESHIP.fullmatch(field.text.strip())
+    if not match or not (country := find_country(match["country"])):
+        return None
+    place = Locale.parse("vi").territories.get(country.code)
+    if not place:
+        return None
+    heading = ("Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp"
+               f" – Phái đoàn Liên minh châu Âu tại {place}")
+    if match["section"]:
+        heading += " (Ban Chính trị, Báo chí và Thông tin)"
+    return ("Thông báo tuyển dụng của EEAS: " if match["notice"] else "") + heading
+
+
 def reviewed_occupation(field, target):
     value = (occupation_title(field, target) or hiring_title(field, target)
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
              or taiwan_accounting_title(field, target) or scientific_title(field, target)
+             or lean_engineer_title(field, target)
              or structured_assignment_title(field, target) or taiwan_security_title(field, target)
              or assignment_heading(field.text, target))
     if value is None and (qualified := swedish_title_qualifier(field, target)):
@@ -427,7 +469,7 @@ def reviewed_occupation(field, target):
 
 def fixed_translation(field, target):
     if field.kind == 'title':
-        value = reviewed_occupation(field, target)
+        value = eeas_traineeship_title(field, target) or reviewed_occupation(field, target)
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)
             role = reviewed_occupation(role_field, target)
