@@ -9,6 +9,8 @@ from unicodedata import normalize
 
 from babel import Locale
 
+from utils.countries import find_country
+from utils.source_policy import CATALOG
 from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
@@ -431,6 +433,28 @@ def lean_engineer_title(field, target):
     return None
 
 
+EEAS_TRAINEESHIP = re.compile(
+    r"(?P<notice>EEAS vacancy:\s*)?funded traineeship for young graduates at the "
+    r"(?:EU|European Union) Delegation (?:to|in) (?P<country>[\w ’'()-]+?)"
+    r"(?:\s+[-–—]\s+(?P<section>Political, Press and Information Section))?", re.I)
+
+
+def eeas_traineeship_title(field, target):
+    if target != "vi" or CATALOG.get(field.source, {}).get("collector") != "eeas":
+        return None
+    match = EEAS_TRAINEESHIP.fullmatch(field.text.strip())
+    if not match or not (country := find_country(match["country"])):
+        return None
+    place = Locale.parse("vi").territories.get(country.code)
+    if not place:
+        return None
+    heading = ("Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp"
+               f" – Phái đoàn Liên minh châu Âu tại {place}")
+    if match["section"]:
+        heading += " (Ban Chính trị, Báo chí và Thông tin)"
+    return ("Thông báo tuyển dụng của EEAS: " if match["notice"] else "") + heading
+
+
 def reviewed_occupation(field, target):
     value = (occupation_title(field, target) or hiring_title(field, target)
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
@@ -445,7 +469,7 @@ def reviewed_occupation(field, target):
 
 def fixed_translation(field, target):
     if field.kind == 'title':
-        value = reviewed_occupation(field, target)
+        value = eeas_traineeship_title(field, target) or reviewed_occupation(field, target)
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)
             role = reviewed_occupation(role_field, target)

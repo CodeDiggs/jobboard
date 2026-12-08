@@ -188,6 +188,14 @@ def main():
         try:
             page = context.new_page()
             page.goto(ORIGIN, wait_until="domcontentloaded", timeout=60000)
+            if page.locator('form[action="/agreement"]').count():
+                # A fresh, anonymous test browser only accepts our reviewed production edition.
+                terms_dir = ROOT.parents[2] / "backend/data/visitor_terms/2026-12-08"
+                texts = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in terms_dir.glob("*.json")}
+                edition = "2026-12-08." + hashlib.sha256(json.dumps(texts, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+                assert page.locator('input[name="edition"]').input_value() == edition
+                page.get_by_role("checkbox").check()
+                page.locator('button[value="accept"]').click()
             picker = page.locator("select.language-choice")
             expect(picker).to_be_visible(timeout=60000)
             assert set(picker.locator("option").evaluate_all("options => options.map(option => option.value)")) == {"auto", *languages}

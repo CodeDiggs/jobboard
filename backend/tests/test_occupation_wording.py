@@ -11,6 +11,30 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_eeas_funded_placements_name_the_host_mission_in_vietnamese(self):
+        original = "Funded traineeship for young graduates at the EU Delegation to "
+        heading = "Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp – Phái đoàn Liên minh châu Âu tại "
+        for source, title, expected in (
+            ("eeascu", "EEAS Vacancy: " + original + "CUBA - Political, Press and Information Section",
+             "Thông báo tuyển dụng của EEAS: " + heading + "Cuba (Ban Chính trị, Báo chí và Thông tin)"),
+            ("eeasmk", original + "North Macedonia", heading + "Bắc Macedonia"),
+            ("eeasno", original + "Norway", heading + "Na Uy"),
+        ):
+            for summary in (True, False):
+                row = {"source": source, "title": title}
+                with self.subTest(source=source, summary=summary), Flask(__name__).app_context():
+                    listing_translation.translate_listings([row], "vi", summary=summary)
+                    self.assertEqual(row["title"], title)
+                    self.assertEqual(row["translation"]["fields"]["title"], expected)
+                    self.assertTrue(row["translation"]["reviewed"])
+        for source, title in (
+            ("eeasno", original + "Norway and Iceland"),
+            ("eeascu", original + "CUBA - Unpaid alternative"),
+            ("eeascu", "EU delegation travels to Cuba"),
+            ("platsbanken", original + "Norway"),
+        ):
+            self.assertIsNone(fixed_translation(listing_field({"source": source, "title": title}, "title"), "vi"))
+
     def test_lean_engineering_preserves_industry_and_technical_occupation(self):
         examples = (
             ("Lean Engineer – Automotive", "Kỹ sư cải tiến quy trình theo phương pháp Lean · Ngành ô tô"),

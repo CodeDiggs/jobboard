@@ -28,6 +28,21 @@ OSLO = ZoneInfo("Europe/Oslo")
 HOUR = 3600
 
 
+class NavFeedError(ValueError):
+    """An operator diagnostic containing only fixed labels and HTTP status codes."""
+
+
+def authorization(value):
+    value = value.strip()
+    if value[:7].lower() == "bearer ":
+        value = value[7:].strip()
+    if value.lower().startswith(("https://", "http://")):
+        raise NavFeedError("NAV_FEED_TOKEN contains a URL; use the issued bearer credential")
+    if not re.fullmatch(r"[A-Za-z0-9._~+/\-]+=*", value):
+        raise NavFeedError("NAV_FEED_TOKEN must contain one bearer credential")
+    return "Bearer " + value
+
+
 def enabled():
     return (not current_app.config.get("PUBLIC_PREVIEW") and CATALOG["nav"]["access"] == "website"
             and not CATALOG["nav"].get("publisher_check_paused") and bool(os.environ.get("NAV_FEED_TOKEN")))
@@ -67,12 +82,12 @@ def original_application(value):
 
 def selected_offer(entry, uid, now):
     if entry.get("uuid") != uid:
-        raise ValueError("NAV detail identity mismatch")
+        raise NavFeedError("NAV detail identity mismatch")
     if entry["status"] != "ACTIVE":
         return None
     ad = entry["ad_content"]
     if ad.get("uuid") != uid:
-        raise ValueError("NAV advertisement identity mismatch")
+        raise NavFeedError("NAV advertisement identity mismatch")
     cities = set()
     for place in ad.get("workLocations") or ():
         country = (place.get("country") or "").strip().upper()
@@ -107,7 +122,7 @@ def update_offer(session, uid, now):
     elif response.status_code == 200:
         values = selected_offer(response.json(), uid, now)
     else:
-        raise ValueError(f"NAV detail returned {response.status_code}")
+        raise NavFeedError(f"NAV detail returned HTTP {response.status_code}")
     if values is None:
         return bool(db.session.execute(db.delete(NavOffer).where(NavOffer.uuid == uid)).rowcount)
     db.session.merge(NavOffer(uuid=uid, **values))
@@ -137,7 +152,7 @@ def refresh(session, now):
         elif PAGE.fullmatch(state.page):
             headers = {"If-None-Match": state.etag} if state.etag else {}
         else:
-            raise ValueError("Unexpected NAV feed cursor")
+            raise NavFeedError("Unexpected NAV feed cursor")
         response = get(session, state.page, headers)
         if response.status_code == 304:
             state.next_poll = now + HOUR // 4
@@ -149,18 +164,18 @@ def refresh(session, now):
             db.session.commit()
             return
         if response.status_code != 200:
-            raise ValueError(f"NAV feed returned {response.status_code}")
+            raise NavFeedError(f"NAV feed returned HTTP {response.status_code}")
         page = response.json()
         here, following = page["feed_url"], page["next_url"]
         if not PAGE.fullmatch(here) or (following is not None and (not PAGE.fullmatch(following) or following == here)):
-            raise ValueError("Unexpected NAV continuation")
+            raise NavFeedError("Unexpected NAV continuation")
         changed = False
         known = set(db.session.scalars(db.select(NavOffer.uuid)))
         for item in page["items"]:
             uid, header = item["id"], item["_feed_entry"]
             if (not isinstance(uid, str) or not re.fullmatch(UUID, uid) or header["uuid"] != uid
                     or item["url"] != "/api/v1/feedentry/" + uid):
-                raise ValueError("Invalid NAV feed entry")
+                raise NavFeedError("Invalid NAV feed entry")
             if header["status"] != "ACTIVE":
                 if uid in known:
                     db.session.execute(db.delete(NavOffer).where(NavOffer.uuid == uid))
@@ -194,7 +209,12 @@ def run_loop(app):
             return
         lock_file = Path(db.engine.url.database).with_suffix(".nav-refresh.lock")
     with lock_file.open("a") as lock, requests.Session() as session:
-        session.headers.update({"Authorization": "Bearer " + os.environ["NAV_FEED_TOKEN"],
+        try:
+            bearer = authorization(os.environ["NAV_FEED_TOKEN"])
+        except NavFeedError as error:
+            app.logger.warning("NAV refresh disabled until configuration changes (%s)", error)
+            return
+        session.headers.update({"Authorization": bearer,
                                 "Accept": "application/json", "User-Agent": AGENT})
         while True:
             delay = 30
@@ -206,6 +226,9 @@ def run_loop(app):
                     pass
                 except PublisherRateLimit as error:
                     delay = max(30, error.retry_at - int(time.time()))
+                except NavFeedError as error:
+                    app.logger.warning("NAV refresh deferred (%s)", error)
+                    delay = 60
                 except (requests.RequestException, SQLAlchemyError, ValueError, KeyError, TypeError) as error:
                     # A request exception can carry request details. Log only its class.
                     app.logger.warning("NAV refresh deferred (%s)", type(error).__name__)

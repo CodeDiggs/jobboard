@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import pycountry
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import Job, JobPlace
@@ -17,7 +18,7 @@ from utils.source_policy import CATALOG
 class CountryDirectoryTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
 
     def test_all_locations_exist_on_a_fresh_install_without_provider_requests(self):
         codes = {c.alpha_2 for c in pycountry.countries} | {"XK"}

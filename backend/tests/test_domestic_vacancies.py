@@ -10,6 +10,7 @@ from unittest.mock import MagicMock, patch
 import click
 from bs4 import BeautifulSoup
 
+from agreed_client import agreed_client
 from app import create_app
 from utils.cariere import fetch_cariere
 from utils.chile import fetch_chile
@@ -83,6 +84,40 @@ class DomesticVacancyTests(unittest.TestCase):
             fetch.side_effect = [response(body=first + next_page), response(body=second.replace("to 2", "to 4"))]
             with self.assertRaises(ValueError):
                 list(fetch_eu_careers())
+
+        app = create_app({"TESTING": True, "PUBLIC_PREVIEW": False, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        with app.app_context():
+            publish_snapshot("eucareers", [job], 1)
+        client = agreed_client(app)
+        card, = client.get("/api/jobs?country=LU&page=1").json["jobs"]
+        detail = client.get(f"/api/jobs/{card['id']}").json
+        self.assertEqual(detail["application_method"], "publisher")
+        self.assertEqual(detail["apply_url"], "https://eu-careers.europa.eu/jobs/one_en")
+
+    def test_eu_careers_short_visible_page_does_not_hide_later_vacancies(self):
+        def catalogue(slug, place, summary, *, more=False):
+            pager = ('<nav class="ecl-pagination"><a aria-label="Go to next page" href="?page=1">Next</a></nav>'
+                     if more else "")
+            return f'''<section id="eujmp-vacancy-listing"><h4>Jobs <span>(3)</span></h4>
+                <p>Showing results {summary}</p><div class="ecl-layout-wrapper__content">
+                <div class="ecl-layout-item ecl-layout-item--1"><div class="eujmp-vacancy-result">
+                <a class="eujmp-vacancy-result__title" href="/jobs/{slug}_en">Officer</a>
+                <ul class="eujmp-vacancy-result__top-meta"><li>European Commission</li>
+                <li><time datetime="2099-01-01T12:00:00Z"></time></li></ul>
+                <p><span class="eujmp-vacancy-result__location-icon"></span>{place}</p>
+                </div></div></div>{pager}</section>'''
+
+        first = catalogue("one", "Brussels, Belgium", "1 to 2", more=True)
+        last = catalogue("two", "Kyiv, Ukraine", "2 to 3")
+        with patch("utils.eu_careers.fetch_response") as fetch:
+            fetch.side_effect = [response(body=first), response(body=last)]
+            self.assertEqual([j["country"] for j in fetch_eu_careers()], ["Belgium", "Ukraine"])
+            missing_card = first.replace('<div class="ecl-layout-item ', '<div></div><div class="ecl-layout-item ')
+            for pages in ([missing_card], [first, last.replace("2 to 3", "4 to 5")],
+                          [first, last.replace("(3)", "(4)")], [first, last.replace("/two_en", "/one_en")]):
+                fetch.side_effect = [response(body=html) for html in pages]
+                with self.assertRaises(ValueError):
+                    list(fetch_eu_careers())
 
     def test_chile_requires_permission_before_requesting_the_export(self):
         with patch("utils.chile.grants", return_value={}), patch("utils.chile.fetch_response") as fetch:
@@ -170,7 +205,7 @@ class DomesticVacancyTests(unittest.TestCase):
     def test_confirmed_empty_withdraws_jobs_and_failed_fetch_preserves_them(self):
         with TemporaryDirectory() as tmp:
             app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///" + str(Path(tmp) / "jobs.db")})
-            api = app.test_client()
+            api = agreed_client(app)
             with app.app_context():
                 publish_snapshot("edmonton", [{"id": "123", "country": "Canada", "region": "Alberta", "title": "Mechanic"}], 1)
                 with patch("utils.import_jobs.source_rows", side_effect=ValueError("Unexpected export")):

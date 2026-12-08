@@ -15,6 +15,7 @@ from werkzeug.serving import make_server
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 from extensions import db
+from utils.countries import COUNTRIES
 from models import Job, JobOrigin
 from render_app import create_web_app
 from utils import listing_translation
@@ -41,8 +42,63 @@ def provider(batch, target):
     return {text: TERMS[text] for text in batch if text in TERMS}
 
 
+def exercise_visitor_agreement(browser, origin, width):
+    context = browser.new_context(locale="en-US", viewport={"width": width, "height": 740})
+    page = context.new_page()
+    requested = []
+    page.on("request", lambda req: requested.append(req.url))
+    target = origin + "/?country=CZ"
+    try:
+        page.goto(target)
+        dialog = page.get_by_role("dialog")
+        expect(dialog.get_by_role("heading", level=1)).to_have_text("Terms of Use and Liability")
+        expect(page.get_by_role("checkbox")).not_to_be_checked()
+        page.keyboard.press("Escape")
+        expect(dialog).to_be_visible()
+        dialog.locator('button[value="accept"]').click()
+        expect(page.get_by_role("checkbox")).to_be_focused()
+        assert all(url.startswith(origin + "/") and "/api/" not in url for url in requested)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        dialog.locator('button[value="decline"]').click()
+        expect(page.get_by_role("heading", name="You declined the agreement")).to_be_visible()
+        assert context.request.get(origin + "/api/jobs").status == 428
+        page.get_by_role("link", name="Review the agreement").click()
+        page.locator("details.languages summary").click()
+        page.get_by_role("link", name="Tiếng Việt").click()
+        expect(page.locator("html")).to_have_attribute("lang", "vi")
+        page.locator("#full-terms summary").click()
+        expect(page.get_by_role("heading", name="Dành cho doanh nghiệp đăng tin")).to_be_visible()
+        page.get_by_role("checkbox").focus()
+        page.keyboard.press("Space")
+        page.keyboard.press("Tab")
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(target)
+        expect(page.locator("html")).to_have_attribute("lang", "vi")
+        expect(page.locator("footer a[href='/terms']")).to_be_visible()
+        page.reload()
+        expect(page.locator("footer a[href='/terms']")).to_be_visible()
+        page.locator("footer a[href='/terms']").click()
+        expect(page.locator("#full-terms")).to_have_attribute("open", "")
+        assert not page.get_by_role("checkbox").count()
+        assert context.request.get(origin + "/api/jobs?country=CZ&page=1").ok
+    finally:
+        context.close()
+    print("Passed visitor agreement, decline and deep-link return at width", width, flush=True)
+
+
+def agreed_context(browser, origin, **options):
+    context = browser.new_context(**options)
+    terms = context.request.get(origin + "/terms?format=json").json()
+    result = context.request.post(origin + "/agreement", data={
+        "decision": "accept", "agree": True, "lang": terms["language"],
+        "edition": terms["edition"], "challenge": terms["challenge"],
+    })
+    assert result.ok, result.status
+    return context
+
+
 def exercise(browser, origin, width):
-    context = browser.new_context(viewport={"width": width, "height": 850}, locale="en-US")
+    context = agreed_context(browser, origin, viewport={"width": width, "height": 850}, locale="en-US")
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -101,7 +157,7 @@ def exercise_all_reading_languages(browser, origin):
         "zh-Hans": ("招聘启事：司机", "每小时 TWD 196"),
         "zh-Hant": ("徵才公告：司機", "每小時 TWD 196"),
     }
-    context = browser.new_context(locale="en-US")
+    context = agreed_context(browser, origin, locale="en-US")
     try:
         page = context.new_page()
         page.goto(origin + "/?country=TW")
@@ -151,7 +207,7 @@ def exercise_all_reading_languages(browser, origin):
 
 
 def exercise_vietnamese(browser, origin):
-    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
     try:
         page = context.new_page()
         page.goto(origin)
@@ -187,7 +243,7 @@ def exercise_vietnamese(browser, origin):
 
 
 def exercise_refresh_translation_progress(browser, origin):
-    context = browser.new_context(locale="zh-CN", viewport={"width": 1366, "height": 850})
+    context = agreed_context(browser, origin, locale="zh-CN", viewport={"width": 1366, "height": 850})
     try:
         page = context.new_page()
         page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined}); Object.defineProperty(window, 'EventSource', {value: undefined});")
@@ -227,7 +283,7 @@ def exercise_refresh_translation_progress(browser, origin):
 
 def exercise_detail_carry(browser, origin):
     for updated in (False, True):
-        context = browser.new_context(locale="zh-CN")
+        context = agreed_context(browser, origin, locale="zh-CN")
         try:
             page = context.new_page()
             page.add_init_script("Object.defineProperty(window, 'Translator', { value: undefined });")
@@ -253,7 +309,7 @@ def exercise_detail_carry(browser, origin):
 
 
 def exercise_location_language(browser, origin):
-    context = browser.new_context(locale="en-US", extra_http_headers={"CF-IPCountry": "VN"},
+    context = agreed_context(browser, origin, locale="en-US", extra_http_headers={"CF-IPCountry": "VN"},
                                   viewport={"width": 390, "height": 844})
     try:
         page = context.new_page()
@@ -287,7 +343,7 @@ def exercise_location_language(browser, origin):
 
 
 def exercise_device_fallback(browser, origin):
-    context = browser.new_context(locale="zh-CN")
+    context = agreed_context(browser, origin, locale="zh-CN")
     try:
         page = context.new_page()
         # Test the installed-model branch on hosts without downloaded browser language packs.
@@ -336,7 +392,7 @@ def exercise_device_fallback(browser, origin):
     finally:
         context.close()
 
-    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
     try:
         page = context.new_page()
         role = "🌱 Orchard logistics coordinator"
@@ -407,7 +463,7 @@ def exercise_device_fallback(browser, origin):
         print("Passed electrical occupation meaning and real currency codes across mobile cards and details", flush=True)
     finally:
         context.close()
-    context = browser.new_context(locale="zh-TW")
+    context = agreed_context(browser, origin, locale="zh-TW")
     try:
         page = context.new_page()
         page.add_init_script("Object.defineProperty(window, 'Translator', { value: undefined });")
@@ -425,7 +481,7 @@ def exercise_qualifications(browser, origin):
     translated = "kinh nghiệm bảo dưỡng trạm rô-bốt 7"
     prefix = "🚗 Bắt buộc: bằng lái xe hạng B. Ưu tiên nhưng không bắt buộc: "
     for accepted, answer in ((False, "Bắt buộc phải có " + translated), (True, translated)):
-        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
             page.add_init_script("""
@@ -463,7 +519,7 @@ def exercise_qualifications(browser, origin):
 def exercise_occupation_qualifier(browser, origin):
     original = "Elmontör sökes för Nordverk (heltid)"
     for answer, phrase in (("cho Nordbank", "för Nordverk"), ("cho Nordverk", "cho Nordverk")):
-        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
             page.add_init_script("""
@@ -503,7 +559,7 @@ def exercise_seasonal_staffing(browser, origin):
     source = "Teamet erbjuder sommaruppdrag under 6 veckor."
     good = "Nhóm có đợt làm việc mùa hè kéo dài 6 tuần."
     for answer in ("Công việc của nhóm gồm các bài tập mùa hè trong 6 tuần.", good):
-        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
             page.add_init_script("""
@@ -531,7 +587,7 @@ def exercise_seasonal_staffing(browser, origin):
 
 
 def exercise_pay_bounds(browser, origin):
-    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
     try:
         page = context.new_page()
         page.goto(origin + "/?country=SK&region=Trnava")
@@ -555,7 +611,7 @@ def exercise_shift_schedule(browser, origin):
     good = "Nhóm làm ban ngày không có ca đêm."
     rota = "Lịch làm việc: 75 % · Chế độ ba ca (ban ngày, buổi tối và ban đêm) · Làm việc cuối tuần cách tuần"
     for answer in ("Nhóm làm ban ngày có cả ca đêm.", good):
-        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
             page.add_init_script("""
@@ -594,7 +650,7 @@ def exercise_device_pay_periods(browser, origin, cases=None):
     )
     examples = {original: (wrong, right) for _, _, original, wrong, right in cases}
     for faithful in (False, True):
-        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
             terms = {source: choices[int(faithful)] for source, choices in examples.items()}
@@ -647,7 +703,7 @@ def exercise_device_sponsorship_polarity(browser, origin):
          "Có chương trình đào tạo.", "Nhà tuyển dụng có bảo lãnh thị thực."),
     )
     for faithful in (False, True):
-        context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+        context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
             terms = {original: good if faithful else bad for _, _, original, good, bad in examples}
@@ -684,7 +740,7 @@ def exercise_device_sponsorship_polarity(browser, origin):
 def exercise_localized_forms(browser, origin):
     # No real account is used. Route interception supplies a deterministic
     # server error so every locale's visible validation feedback is exercised.
-    context = browser.new_context(locale="en-US", viewport={"width": 1366, "height": 850})
+    context = agreed_context(browser, origin, locale="en-US", viewport={"width": 1366, "height": 850})
     try:
         page = context.new_page()
         mock_message = ["Invalid credentials"]
@@ -725,7 +781,7 @@ def exercise_localized_forms(browser, origin):
 
 
 def exercise_localized_country_in_workplace(browser, origin):
-    context = browser.new_context(locale="en-US")
+    context = agreed_context(browser, origin, locale="en-US")
     try:
         page = context.new_page()
         page.goto(origin + "/?country=CA")
@@ -752,7 +808,7 @@ def exercise_localized_country_in_workplace(browser, origin):
 
 
 def exercise_structured_publisher_titles(browser, origin):
-    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
     try:
         page = context.new_page()
         examples = (
@@ -777,7 +833,7 @@ def exercise_structured_publisher_titles(browser, origin):
 
 
 def exercise_description_headings(browser, origin):
-    context = browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 844})
+    context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
     try:
         page = context.new_page()
         page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined});")
@@ -802,7 +858,7 @@ def exercise_description_headings(browser, origin):
 
 
 def exercise_french_vehicle_titles(browser, origin):
-    context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
+    context = agreed_context(browser, origin, locale="en-US", viewport={"width": 390, "height": 844})
     try:
         page = context.new_page()
         page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined});")
@@ -832,7 +888,7 @@ def exercise_french_vehicle_titles(browser, origin):
 
 
 def exercise_publisher_language_notice(browser, origin):
-    context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
+    context = agreed_context(browser, origin, locale="en-US", viewport={"width": 390, "height": 844})
     try:
         page = context.new_page()
         # Do not fetch the external publisher's frame in a deterministic test.
@@ -864,7 +920,7 @@ def exercise_publisher_language_notice(browser, origin):
 
 
 def exercise_dutch_language_qualifiers(browser, origin):
-    context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
+    context = agreed_context(browser, origin, locale="en-US", viewport={"width": 390, "height": 844})
     try:
         page = context.new_page()
         page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined});")
@@ -955,6 +1011,7 @@ def run():
                 browser = playwright.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
                 try:
                     for width in (1366, 360):
+                        exercise_visitor_agreement(browser, origin, width)
                         exercise(browser, origin, width)
                         print(f"Passed reading-language journey at {width}px", flush=True)
                     exercise_all_reading_languages(browser, origin)
@@ -1008,7 +1065,7 @@ def run():
                     exercise_publisher_language_notice(browser, origin)
                     with app.app_context():
                         db.session.add_all([
-                            Job(id=33, title="Senior Policy Officer (Engels)", country="Sint Maarten", region="",
+                            Job(id=33, title="Senior Policy Officer (Engels)", country=COUNTRIES["SX"].name, region="",
                                 origin=JobOrigin(source="werkensx", external_id="33", active=True)),
                             Job(id=34, title="Senior beleidsmedewerker (Nederlands)", country="Curaçao", region="",
                                 origin=JobOrigin(source="werkencw", external_id="34", active=True)),

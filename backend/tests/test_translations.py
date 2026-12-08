@@ -8,6 +8,7 @@ from unittest.mock import MagicMock, patch
 import requests
 from bs4 import BeautifulSoup
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import Job, JobDeadline, SolidOffer, SolidPlace, SourceRefresh
@@ -50,7 +51,7 @@ class ReadingLanguageTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
                                "TRANSLATOR_KEY": "fixture", "PUBLIC_PREVIEW": True})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
         with self.app.app_context():
             db.session.add_all([
                 Job(id=1, title="Mechanik motorových vozidel a autobusů", country="Czechia", region="Praha",

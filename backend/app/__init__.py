@@ -19,6 +19,7 @@ def create_app(config=None):
     init_extensions(app)
 
     from routes.aggregate_routes import aggregate_bp
+    from routes.visitor_terms import agreement
     from routes.auth_routes import auth_bp
     from routes.external.gaijinpot_routes import gaijinpot_bp
     from routes.external.indeed_routes import indeed_bp
@@ -36,6 +37,7 @@ def create_app(config=None):
     from utils.coverage import source_coverage
     from utils.employer_billing import setup_billing_portal
 
+    app.register_blueprint(agreement)
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(market, url_prefix="/api")
     app.register_blueprint(job_bp, url_prefix="/api")

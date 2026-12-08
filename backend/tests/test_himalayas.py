@@ -5,12 +5,13 @@ from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import HimalayasCheck, HimalayasOffer
 from utils import himalayas
 from utils.feed_common import PublisherRateLimit
-from utils.source_policy import authorized
+from utils.source_policy import CATALOG, authorized
 
 
 def notice(now, **changes):
@@ -20,10 +21,48 @@ def notice(now, **changes):
                  "locationRestrictions": ["Botswana"], "pubDate": now - 60, "expiryDate": now + 864000}, **changes)
 
 
+class WithheldHimalayasTests(unittest.TestCase):
+    def test_existing_offers_disappear_and_refresh_stops_on_policy_withdrawal(self):
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
+        client = agreed_client(app)
+        now = int(time.time())
+
+        def directory():
+            return {c["code"]: c["count"] for c in client.get("/api/countries?view=directory").json}
+
+        with app.app_context():
+            with patch.dict(CATALOG["himalayas"], access="website"):
+                offers = himalayas.selected_offers({"jobs": [notice(now)]}, "BW", now)
+                himalayas.replace_market("BW", offers, now)
+                before = client.get("/api/listing-version").json
+                self.assertEqual(directory()["BW"], 1)
+                self.assertEqual(client.get("/boards/remote/BW?embed=1").status_code, 200)
+
+            self.assertFalse(himalayas.enabled())
+            self.assertFalse(authorized("himalayas", {"himalayas": {"reference": "old grant"}}))
+            self.assertNotEqual(client.get("/api/listing-version").json, before)
+            self.assertEqual(directory()["BW"], 0)
+            self.assertFalse(himalayas.country_counts())
+            for path in ("/boards/remote/BW", "/boards/remote/BW?embed=1&lang=vi"):
+                self.assertEqual(client.get(path).status_code, 404)
+            self.assertEqual(client.post("/boards/remote/BW/language", data={"lang": "en"}).status_code, 404)
+            for path in ("/api/jobs", "/api/aggregate/all"):
+                self.assertEqual(client.get(path + "?country=BW").json, [])
+                page = client.get(path + "?country=BW&page=1").json
+                self.assertEqual(page["total"], 0)
+                self.assertNotIn("remote_collection", page)
+            with patch.object(himalayas, "search_market") as fetch:
+                himalayas.refresh_next()
+                himalayas.run_loop(app)
+                fetch.assert_not_called()
+
+
 class RemoteWebsiteTests(unittest.TestCase):
     def setUp(self):
+        # Preserve the licensed adapter's behavior using a simulated future approval.
+        self.enterContext(patch.dict(CATALOG["himalayas"], access="website"))
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
         self.now = int(time.time())
 
     def save(self, jobs):

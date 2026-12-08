@@ -63,7 +63,10 @@ export class ApiError extends Error {
 }
 
 export async function apiResponse(path: string, options?: RequestInit): Promise<Response> {
-  const response = await fetch(apiBase + path, options);
+  const response = await fetch(apiBase + path, { credentials: "include", ...options });
+  if (response.status === 428) {
+    location.assign("/agreement?" + new URLSearchParams({ next: location.pathname + location.search }));
+  }
   if (!response.ok) {
     const error = await response.json().catch(() => null);
     throw new ApiError(error?.message ?? error?.msg ?? "The service could not complete this request.", response.status);

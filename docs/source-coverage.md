@@ -1,10 +1,54 @@
 # Vacancy sources and permissions
 
-Reviewed December 4, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+Reviewed December 8, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
-Himalayas confirmed on December 3 that iJobBoard may display remote vacancies on its ad-supported website. The country pages show a selection from the first page of a country-specific search, limited to notices that name that country as their sole eligible location. These roles describe where the applicant can work remotely. Each notice links to Himalayas and preserves the original application URL. Search results are checked twice daily, disappear on expiry and are hidden after 24 hours without a successful check. The hosted website stores these records separately from public feeds and preview builds. [Himalayas developer guidance](https://himalayas.app/api) · [API terms](https://himalayas.app/terms)
+## North Macedonia, Norway, Moldova and Ascension Island · December 8, 2026
 
-Expansion of the Himalayas integration is on hold pending written clarification of whether clause 27 applies to the existing website feed. CodeDiggs sent that question on December 4. [Publisher outreach register](publisher-outreach.csv)
+The production directory before this change showed 85 of 250 markets with a positive built-in count. North Macedonia had zero, Norway had 45, Moldova had 412 and Saint Helena, Ascension and Tristan da Cunha had zero. Each of these three EU delegations publishes its own vacancies under the [EEAS reuse notice](https://www.eeas.europa.eu/eeas/legal-notice_en). The board checks each index every six hours, credits the EEAS and preserves the original application instructions. A completed refresh removes a withdrawn notice. For a date-only deadline the board stops showing the listing at the start of that date in the workplace’s time zone.
+
+| Market | Original notice | Workplace and deadline |
+| --- | --- | --- |
+| North Macedonia | [Funded traineeship](https://www.eeas.europa.eu/delegations/north-macedonia/funded-traineeship-young-graduates-eu-delegation-north-macedonia_en) | The original names the host delegation in both the title and placement description. It gives no city. Applications require the publisher’s form and recruitment email by December 16. The placement is subject to funding. |
+| Norway | [Funded traineeship](https://www.eeas.europa.eu/delegations/norway/funded-traineeship-young-graduates-eu-delegation-norway_en) | Oslo. The host considers applicants already living in Oslo. Applications go to the delegation by January 3, 2027. |
+| Moldova | [Trade Officer](https://www.eeas.europa.eu/delegations/moldova/trade-officer_en) | Chisinau. The delegation gives December 20 at 18:00 local time, or 16:00 UTC, and specifies the email subject and required documents. |
+
+The [Ascension Island Government careers page](https://ascensionisland.recruitee.com/) offers separate applications for [Director of Estates](https://ascensionisland.recruitee.com/o/director-of-estates) and [Hydroponics Manager](https://ascensionisland.recruitee.com/o/hydroponics-manager-1) in Georgetown. The SH country page links to the employer alongside its existing St Helena Government referral. Ascension received a separate request covering its own jobs. Both island employers retain their vacancy details and forms while permission is pending. These two routes share one market code and add zero to its built-in count.
+
+### December 8 recheck of the 25 previously unresolved widgets
+
+The ten remaining country pages rendered 33 individual vacancy cards in their publisher-hosted frames. Angola, Burundi, Madagascar and Myanmar each showed five, Solomon Islands four, Samoa and Mauritania three each, Djibouti two, Turkmenistan one and Iran zero. The earlier 15 widgets showed 65 cards. In the full 25-page sample, 24 had visible cards and Iran explicitly showed an empty list. The 98 visible cards describe what applicants could see in the widgets. They are outside the site’s job totals and public API. A stale card or an advertised inventory total alone does not establish coverage.
+
+Matching local postings included [UNICEF in Luanda](https://jobs.unicef.org/jobs/national-consultant-electronic-immunisation-registry-roadmap-coordination-and-support-luanda-angola-office-based-open-to-nationals-only-5-5-months-597419-angola-luanda), [SEED Madagascar’s vacancy in Fort Dauphin](https://madagascar.co.uk/jobs), [ICRC in Mandalay](https://careers.icrc.org/job/Mandalay-%28MAY%29-Staff-Health-Officer-34366/1462855633/), [WFP in Tadjoura](https://wfp.wd3.myworkdayjobs.com/en-US/job_openings/job/Tadjoura-Djibouti-The-Republic-Of/Programme-Assistant_JR128803) and [IOM in Honiara](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24339).
+
+## EU Careers and Pacific island recruitment · December 8, 2026
+
+The EU Careers catalogue showed 125 public vacancy cards across seven pages. Its first page advertised positions 1–20 but rendered 18 numbered rows. The previous count check stopped the entire refresh on that page. The revised check follows every page, validates its advertised range and total, rejects duplicate links and checks every numbered row when the publisher renders a short page. A complete refresh found 72 current notices from the six reviewed employers, including the European Commission’s Kyiv policy-officer notice, reference DEFIS/COM/2026/2099, closing December 18 at 12:00 CET. [EU Careers](https://eu-careers.europa.eu/jobs_en) · [Kyiv vacancy and application form](https://eu-careers.europa.eu/jobs/call-expression-interest-policy-officers_en)
+
+The EU delegation in Cuba publishes a funded traineeship in Havana for applicants already resident in Cuba. The board checks the delegation's own vacancy index every six hours, credits the EEAS and links to its original instructions. The one notice offers two tracks and counts once. The publisher gives December 10 without a time, so iJobBoard removes it at the start of December 10 in Havana. An earlier withdrawal removes it on the next successful check. [EEAS notice and application instructions](https://www.eeas.europa.eu/delegations/cuba/eeas-vacancy-funded-traineeship-young-graduates-eu-delegation-cuba-political-press-and-information_en) · [EEAS reuse terms](https://www.eeas.europa.eu/eeas/legal-notice_en)
+
+The University of Hawaiʻi's Pacific Forest Resilience Program publishes separate applications for Koror (Palau), Pohnpei (Federated States of Micronesia), Majuro (Marshall Islands), Saipan (Northern Mariana Islands) and Tutuila (American Samoa). Each original notice showed an Apply control, required local residency and gave December 23 at 11:59 p.m. Hawaiʻi time as its closing time. December 10 is the first review date. The five country pages link to the program's hiring page as a directory referral. These referrals contribute no jobs to the indexed counts or public API. The program lead received one request for recurring publication rights across the five markets. [Employer hiring page](https://pacificforest.ctahr.hawaii.edu/) · [Publisher outreach register](publisher-outreach.csv)
+
+The deployed directory returned 85 of 250 markets with a positive count, up from 84 after the Himalayas hold. Ukraine rose from zero to one indexed notice. Cuba rose from 12 to 13. The five Pacific hiring links were also visible on their respective country pages. Palau and the Federated States of Micronesia still showed zero indexed jobs. This check covered the named markets and did not recalculate worldwide coverage from widgets and referrals. [Ukraine](https://ijoboard.com/?country=UA) · [Cuba](https://ijoboard.com/?country=CU) · [Palau](https://ijoboard.com/?country=PW) · [Micronesia](https://ijoboard.com/?country=FM)
+
+Slovenia’s directory links to the EU Agency for the Cooperation of Energy Regulators (ACER). Its careers page offers separate official application links for its Ljubljana staff vacancies ACER/2026/11 and ACER/2026/12. The agency received a request for its preferred source, permitted fields and financial terms. Its listings stay on the employer’s site while that request is pending. © ACER, accessed December 2026. [Agency vacancies](https://acer.europa.eu/the-agency/careers/vacancies) · [Reuse terms](https://www.acer.europa.eu/legal-notice) · [Slovenia](https://ijoboard.com/?country=SI)
+
+## Himalayas publication hold · December 8, 2026
+
+CodeDiggs placed the Himalayas feed on hold in every market. The catalogue disables polling, website listings, embedded collection pages and directory counts from this source. Public API redistribution remains excluded. Keep the adapter, source references and the API team's correspondence for reconsideration.
+
+Himalayas approved credited display on the ad-supported website on December 3. On December 4 it confirmed that clause 27 applies and declined to modify the indemnity. The owner declined to publish on that basis. Reopening requires written revised terms or a waiver that addresses the exposure, owner approval of the specific wording and a fresh vacancy check. The original application links, explicit geographic eligibility, expiry, attribution and export limits still govern any future integration. [Himalayas terms](https://himalayas.app/terms) · [Publisher outreach register](publisher-outreach.csv)
+
+At 00:34 UTC on December 8, after deployment, 84 of 250 markets had a positive directory count, down from 164 at 00:20 UTC. Eighty markets went from a positive count to zero. Botswana’s two and Georgia’s one Himalayas opening disappeared, and their direct and embedded Himalayas pages returned HTTP 404. Separate checks for Lithuania, Oman, Belize and Poland also showed zero Himalayas listings. Belize still showed eight jobs in the independent Work in Belize collection. Its Executive Assistant link opened the publisher’s application instructions. Publisher-hosted and website-only collections can have openings when a market’s directory count is zero. [Production change](https://github.com/CodeDiggs/jobboard/pull/101) · [Belize website collection](https://ijoboard.com/boards/work-in-belize) · [Original application instructions](https://www.workinbelize.com/jobs/executive-assistant-b307f460-fdd#how-to-apply)
+
+## December 7 production and publisher checks
+
+At 22:11 UTC the Svalbard and Jan Mayen NAV collection returned HTTP 200 and showed zero postings. The country page linked to NAV’s Svalbard search. We checked two active notices against NAV’s feed and employer application routes. Longyearbyen’s arts centre opened a named EasyCruit form. Kartverket’s notice for two operators in Ny-Ålesund opened the Jobbnorge sign-in for application 311749. The production directory showed 164 positive counts among 250 markets. This check did not re-audit every publisher widget or establish a new total of markets with verified openings. [Svalbard country page](https://ijoboard.com/?country=SJ) · [NAV collection](https://ijoboard.com/boards/nav/SJ?lang=en)
+
+The production worker retried once per minute. After the diagnostic update, the feed returned HTTP 401 at 22:38 UTC. NAV’s test feed returned two active notices that passed the workplace, deadline and original application filters. The production collection still showed zero. Zoho marked the registration follow-up delivered at 22:39 UTC. [Production diagnostics change](https://github.com/CodeDiggs/jobboard/pull/98)
+
+HeadHunter approved the proposed website use in Belarus, Kazakhstan, Kyrgyzstan, Russia and Uzbekistan, subject to app registration and reflecting edits, archival and withdrawals within two hours. Expertini declined reuse in Vietnam. Zoho confirmed delivery of a separate inquiry to JobsGO. Vietnam links to JobsGO’s public vacancy directory while permission for individual listings is pending. Andorra directed CodeDiggs to the formal public-data request procedure. Zoho confirmed delivery of the request for the official form. Hong Kong referred CodeDiggs back to the terms it had declined. ReliefWeb provided documentation without clearing any originating publisher. The Aruba labour department’s vacancy alias bounced. Zoho then confirmed delivery to the department’s published government address. [Publisher outreach register](publisher-outreach.csv) · [HeadHunter developer portal](https://dev.hh.ru/admin) · [Aruba vacancy department](https://dpl.aw/contacto/)
+
+The live Belize collection showed eight listings. The Executive Assistant card opened IGNITE Media’s application instructions on Work in Belize. [Website collection](https://ijoboard.com/boards/work-in-belize) · [Employer application instructions](https://www.workinbelize.com/jobs/executive-assistant-b307f460-fdd#how-to-apply)
 
 ## Publisher-hosted collections
 
@@ -16,7 +60,7 @@ Jobee supplies country-filtered listings for Hong Kong and the United Arab Emira
 
 ## December 4 country-page checks
 
-The production directory returned 250 markets, 166 with a positive count. Palau, the Isle of Man, Malaysia, Svalbard and Jan Mayen, and the Turks and Caicos Islands had zero counted listings at the afternoon check. The 193 below is the last complete, vacancy-by-vacancy census.
+The production directory returned 250 markets, 166 with a positive count. Palau, the Isle of Man, Malaysia, Svalbard and Jan Mayen, and the Turks and Caicos Islands had zero counted listings at the afternoon check. The December 3 census found 193 markets with openings. The evening December 4 check below updates that figure.
 
 The Turks and Caicos government vacancy list showed two posts with December deadlines. The Executive Director notice named Providenciales and included the original application instructions. The government received a request for reuse permission on December 4. The country page links to the public vacancy list. [Government vacancies](https://careers.gov.tc/jobs.aspx) · [Publisher outreach](publisher-outreach.csv)
 
@@ -39,6 +83,43 @@ After deployment, the Malaysia page rendered all five cards and the public jobs 
 The official careers link appeared on both Indian Ocean territory pages. Both directory counts were zero. In Belize, the website collection showed eight original application links. The Front Desk Agent notice displayed application instructions. The withdrawn Inventory Clerk returned HTTP 200 with a closure notice, noindex, no application section and no JobPosting metadata. It was absent from the collection. [Christmas Island](https://ijoboard.com/?country=CX) · [Cocos (Keeling) Islands](https://ijoboard.com/?country=CC) · [Work in Belize collection](https://ijoboard.com/boards/work-in-belize)
 
 Locate Isle of Man identifies the JobCentre as its feed operator and directs enquiries there. Its December 4 Education Support Officer notice named Castle Rushen High School and linked to Jobtrain requisition 36054. Zoho showed the existing December 1 JobCentre inquiry as delivered, with no operator reply found on December 4. The iJobBoard page remains a referral. [Operator attribution](https://www.locate.im/working/job-search) · [School vacancy](https://www.locate.im/working/job-search/1027234/education-support-officer---special-educational-needs---castle-rushen-high-school)
+
+### December 4 evening check of the 25 previously unresolved widgets
+
+At 7 p.m. Eastern the production directory returned 250 markets, 165 with a positive built-in count. Of the 85 zero-count markets, 29 had a publisher-hosted widget, 54 offered only directory referrals and two had no verified route (Bouvet Island and Heard Island and McDonald Islands). Svalbard and Jan Mayen still had no active NAV collection.
+
+All 25 country pages from the [December 3 widget sample](#december-3-evening-check-of-the-25-unresolved-widgets) loaded their frames. Twenty-four showed 95 visible vacancy cards altogether. For each of those markets, one card matched an open employer posting for that workplace. Iran explicitly displayed zero. The count below describes visible cards per page. It does not count the publisher's advertised inventory or treat every card as independently verified.
+
+| Cards visible | Countries |
+| ---: | --- |
+| 5 | Afghanistan, Angola, Burundi, Chad, Congo (Brazzaville), DR Congo, Haiti, Madagascar, Malawi, Myanmar, Papua New Guinea, South Sudan, Sudan, Timor-Leste, Yemen |
+| 3 | Libya, Mozambique, Samoa, Solomon Islands |
+| 2 | Djibouti, Lesotho, Mauritania |
+| 1 | Mali, Turkmenistan |
+| 0 | Iran |
+
+Myanmar's current sample was UNFPA 38428, a national monitoring and evaluation post in Yangon closing December 21 at 10:30 UTC. In Dili, UNOPS 5244 offered a job-specific Apply link. Other checks included the WFP Apply link in Tadjoura, the UN Secretariat Apply link in Tripoli, the Medair application in Madagascar and UNICEF's published December 15 closing date in Chad. For employer systems using Oracle or Workday, a matching external requisition, eligible location and future deadline established that the job was open. [Yangon requisition](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/38428) · [Dili application route](https://careers.unops.org/careersmarketplace/JobDetail/Project-Management-Support-Senior-Assistant/5244)
+
+The other four zero-count widgets also opened matching local vacancies. Comoros showed IOM 24062 in Moroni, Malaysia showed UNDP 38351 in Kuala Lumpur, Hong Kong showed MongoDB's Account Development Representative and the UAE showed Amazon's Dubai role 10619742. In total, 28 of the 29 zero-count widgets opened a current vacancy. Jobee's public details open without an account. Its onward application step asks for sign-in. [Hong Kong employer](https://www.mongodb.com/careers/jobs/8433369) · [Dubai employer](https://www.amazon.jobs/en/jobs/10619742/senior-product-manager-technical-aws-forward-deployed-engineering)
+
+The check of all 165 positive-count pages opened at least one signed-out iJobBoard vacancy detail or website-only listing per market and inspected its application route. Saint Pierre and Miquelon's single indexed reference still led only to the national search page. The 28 additional markets with employer-matched widget vacancies bring December 4 evening coverage to **192 of 250**. Each market is counted once in the first qualifying category below. The employer records behind the 28 widget samples were independently rechecked. The other 164 markets were checked at the iJobBoard listing and application-link level.
+
+| Best available route on December 4 | Markets |
+| --- | ---: |
+| Indexed vacancy detail with an application route | 71 |
+| Website-only vacancy with an application route | 93 |
+| Current vacancy in a publisher-hosted widget | 28 |
+| Directory referrals only | 54 |
+| Indexed reference leading to a general search (Saint Pierre and Miquelon) | 1 |
+| Empty widget (Iran) | 1 |
+| No verified route (Bouvet Island and Heard Island and McDonald Islands) | 2 |
+| **Total** | **250** |
+
+### New employer referrals and permission requests
+
+The Pacific Community's Senior Pharmacist vacancy is based in Funafuti, Tuvalu. Its original application form opened and the employer gives a December 13 deadline at 11 p.m. Nouméa time. Tuvalu links to SPC Careers while permission for automated reuse is pending. A different SPC fisheries attachment is based in Nouméa and involves travel to Vanuatu. It does not establish a Vanuatu opening. [Funafuti employer notice](https://careers.spc.int/view/1e33cebf-757d-41e3-b397-f60dde557172) · [SPC fisheries duty station](https://careers.spc.int/view/5e61fc5a-7d80-4b52-8894-5aa02766c4f6)
+
+Antarctica and the French Southern Territories link to the French Polar Institute's public station recruitment and contract guide, which leads to its candidate portal. A specific salaried station vacancy still needs verification. Saint Vincent and the Grenadines' Service Commissions vacancies index appeared in search with dated notices, but an individual application could not be verified. Its entry remains research only. Zoho confirmed delivery of separate December 4 permission requests to SPC, the Service Commissions Department and the French Polar Institute. Each recipient's reply and permission remain pending. [Polar recruitment guide](https://institut-polaire.fr/fr/emplois/procedure/) · [Service Commissions vacancies](https://psc.gov.vc/psc/index.php/vacancies) · [Publisher outreach](publisher-outreach.csv)
 
 ## Verified production coverage on December 3, 2026
 
@@ -231,7 +312,7 @@ The contact register lists the responsible entity, contact route, market scope, 
 | Canada Job Bank, Job Market Finland and France Travail | Partner onboarding or API access and publication rights need confirmation. [Canada](https://www.jobbank.gc.ca/network) · [Finland](https://tyomarkkinatori.fi/en/instructions-and-support/interfaces/interfaces-for-job-postings) · [France](https://www.data.gouv.fr/dataservices/api-offres-demploi) |
 | ReliefWeb | The read-API adapter supports an approved app name and expressly authorized originating publishers. Obtain permission for the fields, markets and distribution channels being used. [Jobs API](https://apidoc.reliefweb.int/read/resources/jobs/) · [Terms](https://reliefweb.int/terms-and-conditions) |
 | Norway, NAV Arbeidsplassen | NAV approved commercial display on ijoboard.com on December 1. NAV issued a one-time production credential on December 4. Website integration requires hourly synchronization, prompt edits and removals, and direct application links. NAV has reserved a decision about public API redistribution. [Feed documentation](https://navikt.github.io/pam-stilling-feed/) · [Terms](https://arbeidsplassen.nav.no/vilkar-api) |
-| Hello Work, Adzuna and Himalayas | The standard Hello Work agreement limits distribution to eligible users. Adzuna commercial use needs a licence and prescribed presentation. Himalayas approved website display on December 3 and prohibits downstream feeds. All three sources are excluded from public export. [Hello Work operator manual](https://www.hellowork.mhlw.go.jp/doc/kyuujin_dounyuu_manual_pri202508.pdf) · [Adzuna](https://developer.adzuna.com/docs/terms_of_service) · [Himalayas](https://himalayas.app/terms) |
+| Hello Work, Adzuna and Himalayas | The standard Hello Work agreement limits distribution to eligible users. Adzuna commercial use needs a licence and prescribed presentation. Himalayas approved website display on December 3. CodeDiggs suspended it on December 8 under the current indemnity. All three sources are excluded from public export. [Hello Work operator manual](https://www.hellowork.mhlw.go.jp/doc/kyuujin_dounyuu_manual_pri202508.pdf) · [Adzuna](https://developer.adzuna.com/docs/terms_of_service) · [Himalayas](https://himalayas.app/terms) |
 
 CodeDiggs declined the Hong Kong Civil Service vacancy feed on December 3 because the DATA.GOV.HK terms require indemnifying the government and relevant organisations. The source catalogue blocks automated collection, website publication and public API distribution, including when a local grant exists. Jobee hosts the separate vacancy widget on the Hong Kong page. [DATA.GOV.HK terms](https://data.gov.hk/en/terms-and-conditions) · [Jobee widget](https://jobee.pro/widget)
 

@@ -9,7 +9,7 @@ from extensions import db
 from models import GetOnBoardOffer, HimalayasOffer, JobDeadline, ListingRevision, NavOffer, SolidOffer, SourceRefresh
 from utils.forem import version as forem_version
 from utils.mission_editions import DAY, MISSION_SOURCES
-from utils.source_policy import authorized, grant_digest, grants
+from utils.source_policy import CATALOG, authorized, grant_digest, grants
 
 
 def mark_listings_changed():
@@ -46,4 +46,6 @@ def listing_version():
     approvals = grants()
     active = sorted((key, grant_digest(key, approvals)) for key in approvals if authorized(key, approvals))
     fresh = sorted(db.session.scalars(fresh_sources(MISSION_SOURCES | {"getonboard"})))
-    return hashlib.sha256(json.dumps([*revisions, active, forem_version(), fresh]).encode()).hexdigest()[:24]
+    # A policy withdrawal changes the directory even when cached offers have not expired.
+    remote_policy = CATALOG["himalayas"]["access"]
+    return hashlib.sha256(json.dumps([*revisions, active, forem_version(), fresh, remote_policy]).encode()).hexdigest()[:24]

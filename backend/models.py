@@ -6,6 +6,13 @@ from utils.application_policy import publisher_only
 from utils.source_policy import CATALOG, attribution
 
 
+class VisitorAgreement(db.Model):
+    id = db.Column(db.String(32), primary_key=True)
+    edition = db.Column(db.String(80), nullable=False)
+    language = db.Column(db.String(12), nullable=False)
+    accepted_at = db.Column(db.BigInteger, nullable=False)
+
+
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(120), unique=True, nullable=False)

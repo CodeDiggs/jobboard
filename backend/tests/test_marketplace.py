@@ -14,6 +14,7 @@ import pikepdf
 from cryptography.fernet import Fernet
 from stripe.billing_portal import Configuration
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement
@@ -37,7 +38,7 @@ class MarketplaceTests(unittest.TestCase):
             JWT_SECRET_KEY="fixture-key-for-jobboard-accounts-testing", RESUME_ENCRYPTION_KEY=Fernet.generate_key(),
             STRIPE_SECRET_KEY="sk_test_fixture", STRIPE_WEBHOOK_SECRET="whsec_fixture", STRIPE_BILLING_PORTAL_CONFIGURATION="bpc_fixture",
             PUBLIC_APP_URL="https://board.example"))
-        self.client = self.app.test_client()
+        self.client = agreed_client(self.app)
         self.employer = self.register("purchaser", "employer")
         self.seeker = self.register("applicant", "seeker")
         with self.app.app_context():
@@ -316,6 +317,8 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 1)
         second = self.client.post("/api/login", json={"email":"applicant@example.invalid","password":"long-fixture-password"})
         self.assertEqual(self.client.post("/api/logout", headers=self.seeker).status_code, 200)
+        self.assertEqual(self.client.get("/api/profile", headers=self.seeker).status_code, 428)
+        self.client = agreed_client(self.app)
         self.assertEqual(self.client.get("/api/profile", headers=self.seeker).status_code, 401)
         self.assertEqual(self.client.get("/api/profile", headers={"Authorization":"Bearer "+second.json["access_token"]}).status_code, 200)
 

@@ -38,7 +38,7 @@ export function useListingUpdates() {
       setStreaming(false);
       void check();
       if (typeof EventSource === "undefined") return;
-      const events = new EventSource(listingEventsUrl);
+      const events = new EventSource(listingEventsUrl, { withCredentials: true });
       stream = events;
       events.onmessage = event => {
         if (stream !== events) return;
