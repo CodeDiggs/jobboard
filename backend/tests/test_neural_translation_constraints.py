@@ -38,6 +38,15 @@ class TranslationInputTests(unittest.TestCase):
         model.translate_long.side_effect = ['Prise en charge des enfants de 1 à 18 ans.', 'Prise en charge sans limite.']
         self.assertIsNone(translate_line(model, 'Care for children aged 0-18.', 'fr'))
 
+    def test_regional_growth_and_the_residents_place_stay_attached(self):
+        for county, area in [('Blekinge', 'länet'), ('Halland', 'regionen')]:
+            source = f'Vi arbetar för att skapa livskvalitet för {county}s invånare och växtkraft för {area}.'
+            plan = constrained_text(ListingField('description', source, 'sv'), 'vi')
+            self.assertIn('goda möjligheter', plan.text)
+            self.assertIn(('XQZ0', county), plan.literal_slots)
+            self.assertNotIn('växtkraft', plan.text)
+        self.assertIsNone(constrained_text(ListingField('description', 'God växtkraft för tomatplantorna.', 'sv'), 'vi'))
+
     def test_numeric_paragraph_keeps_independent_sentences_and_full_original(self):
         text = ("Vårt team utvecklar arbetet tillsammans med andra verksamheter inom kommunen. "
                 "Arbetet gäller barn i åldrarna 0-18 år och deras familjer. "

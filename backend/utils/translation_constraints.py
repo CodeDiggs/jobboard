@@ -7,6 +7,7 @@ from unicodedata import category, name
 from babel.dates import format_date, format_skeleton, get_month_names
 
 from utils.site_language import formatting_locale, ui_text
+from utils.swedish_assignments import COUNTY_NAMES
 from utils.translation_text import REVIEWED_TERMS as TERMS, SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
 from utils.translation_work_terms import VIDEO, employment_spans
 
@@ -44,6 +45,10 @@ SCHOOL_PUPIL = re.compile(r"\belev(?:erna|er|en)?\b", re.I)
 OTHER_EDUCATION = re.compile(r"\b(?:universitet|högskol|grundskol|vuxenutbildn)\w*", re.I)
 SOCIAL_SERVICES = re.compile(r"\b(?:socialsekreterare|individ- och familjeomsorg\w*|IFO:s vuxenmottagning)\b", re.I)
 CLINICAL = re.compile(r"\b(?:barnsjukvård|vårdavdelning\w*|legitimerad dietist|rehabkliniken)\b", re.I)
+COUNTY_RESIDENTS = re.compile(r"\bskapa livskvalitet för (" + '|'.join(map(re.escape, COUNTY_NAMES.values())) +
+                              r")s invånare och växtkraft för (länet|regionen|kommunen)\b", re.I)
+REGIONAL_GROWTH = re.compile(r"\bväxtkraft för (länet|regionen|kommunen)\b", re.I)
+RESIDENTS_PLACE = re.compile(r"\binvånarna i (" + '|'.join(map(re.escape, COUNTY_NAMES.values())) + r")\b")
 DOMAIN_TERMS = {
     'clinical': ((re.compile(r'\bvårdavdelning(?:en|ar|arna)?\b', re.I), 'hospital inpatient ward'),),
     'social_services': (
@@ -77,6 +82,8 @@ def source_domain(text):
 
 def contextual_source(text, target, domain, kind):
     if kind == "description":
+        text = COUNTY_RESIDENTS.sub(r"förbättra livskvaliteten för invånarna i \1 och skapa goda möjligheter för \2 att utvecklas", text)
+        text = REGIONAL_GROWTH.sub(r"goda möjligheter för \1 att utvecklas", text)
         # An explicit headcount is the subject of these clauses. Keeping it in its own
         # sentence prevents a pivot model from dropping it or attaching it to a group name.
         text = re.sub(r"\bI (Region [A-ZÅÄÖ][\w-]*(?: [A-ZÅÄÖ][\w-]*){0,2}) är vi "
@@ -280,6 +287,9 @@ def constrained_text(field, target):
             spans.append((m.end() - len(name), m.end(), name))
     for m in NAMED_CONTACT.finditer(text):
         spans.append((*m.span("person"), m["person"]))
+    if field.kind == 'description':
+        for match in RESIDENTS_PLACE.finditer(text):
+            spans.append((*match.span(1), match[1]))
     # Protect the whole contact token through every pivot. The surrounding sentence
     # still goes to the model. Azure already protects simple numeric facts as HTML.
     for m in fact_matches(text):
