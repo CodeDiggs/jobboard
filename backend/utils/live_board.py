@@ -13,7 +13,12 @@ from utils.listing_version import listing_version
 class LiveBoard:
     def __init__(self, flask_app):
         self.app = flask_app
-        self.http = WSGIMiddleware(flask_app, workers=4)
+        # Keep two of the four request threads available for ordinary browsing
+        # even when slow listing reads continue after a client disconnects.
+        self.http = WSGIMiddleware(flask_app, workers=2)
+        self.listings = WSGIMiddleware(flask_app, workers=2)
+        # Readiness still exercises the Flask route and its catalogue query.
+        self.health = WSGIMiddleware(flask_app, workers=1)
         self.listeners = set()
         self.revision = None
 
@@ -49,6 +54,11 @@ class LiveBoard:
                 with suppress(asyncio.CancelledError):
                     await task
             await send({"type": "lifespan.shutdown.complete"})
+        elif scope["type"] == "http" and scope["method"] in {"GET", "HEAD"} and scope["path"] == "/health":
+            await self.health(scope, receive, send)
+        elif (scope["type"] == "http" and scope["method"] in {"GET", "HEAD"}
+              and (scope["path"] == "/api/jobs" or scope["path"].startswith("/api/jobs/"))):
+            await self.listings(scope, receive, send)
         elif scope["type"] == "http" and scope["path"] == "/api/listing-events" and scope["method"] == "GET":
             cookie = dict(scope.get("headers", [])).get(b"cookie", b"").decode("latin1")
             if has_agreement(self.app, parse_cookie(cookie).get(RECEIPT)):

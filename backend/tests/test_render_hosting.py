@@ -1,9 +1,12 @@
+import asyncio
+import json
 import os
 import tempfile
 import time
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from threading import Event
+from unittest.mock import AsyncMock, patch
 
 from cryptography.fernet import Fernet
 from sqlalchemy.exc import OperationalError
@@ -13,6 +16,8 @@ from app import create_app
 from extensions import db
 from models import Job, SourcePublication, SourceRefresh
 from render_app import create_web_app
+from routes.visitor_terms import RECEIPT
+from utils.live_board import LiveBoard
 from utils.source_policy import CATALOG
 from utils.preview_catalog import build_catalog
 
@@ -86,6 +91,64 @@ class RenderTests(unittest.TestCase):
                            ("DATABASE_URL", "sqlite:///relative.db")):
             with self.subTest(key=key), patch.dict(os.environ, {key: value}), self.assertRaises(RuntimeError):
                 create_web_app()
+
+    def test_busy_listing_requests_leave_navigation_and_database_health_available(self):
+        app = create_web_app()
+        cookie = agreed_client(app).get_cookie(RECEIPT)
+        headers = [(b"cookie", f"{RECEIPT}={cookie.value}".encode())]
+        with app.app_context():
+            vacancy = Job(title="Open position", country="USA", region="New Jersey")
+            db.session.add(vacancy)
+            db.session.commit()
+            detail = f"/api/jobs/{vacancy.id}"
+
+        async def exercise():
+            server = LiveBoard(app)
+            loop = asyncio.get_running_loop()
+            entered = asyncio.Queue()
+            release = Event()
+            original = app.wsgi_app
+
+            def busy(environ, start_response):
+                path = environ["PATH_INFO"]
+                if path in {"/api/jobs", detail, "/api/banners"}:
+                    loop.call_soon_threadsafe(entered.put_nowait, path)
+                    release.wait(10)
+                return original(environ, start_response)
+
+            app.wsgi_app = busy
+
+            async def get(path):
+                scope = {"type": "http", "method": "GET", "path": path, "http_version": "1.1",
+                         "query_string": b"page=1" if path == "/api/jobs" else b"", "headers": headers}
+                send = AsyncMock()
+                await server(scope, AsyncMock(), send)
+                messages = [call.args[0] for call in send.await_args_list]
+                return messages[0]["status"], b"".join(m.get("body", b"") for m in messages[1:])
+
+            queued = [asyncio.create_task(get(path)) for path in ("/api/jobs", detail) * 2]
+            try:
+                for _ in range(2):
+                    await asyncio.wait_for(entered.get(), 2)
+                status, body = await asyncio.wait_for(get("/"), 2)
+                self.assertEqual(status, 200)
+                self.assertIn(b"Job Board", body)
+
+                # Fill the remaining ordinary workers while the listings are still busy.
+                queued.extend(asyncio.create_task(get("/api/banners")) for _ in range(2))
+                for _ in range(2):
+                    self.assertEqual(await asyncio.wait_for(entered.get(), 2), "/api/banners")
+                status, body = await asyncio.wait_for(get("/health"), 2)
+                self.assertEqual((status, json.loads(body)["status"]), (200, "ok"))
+                with patch.object(db.session, "execute", side_effect=OperationalError(None, None, Exception())):
+                    status, body = await asyncio.wait_for(get("/health"), 2)
+                    self.assertEqual((status, json.loads(body)["status"]), (503, "unavailable"))
+            finally:
+                release.set()
+                responses = await asyncio.gather(*queued)
+            self.assertTrue(all(status == 200 for status, _ in responses))
+
+        asyncio.run(exercise())
 
     def test_free_build_packages_only_public_jobs_and_refuses_private_requests(self):
         catalog = self.frontend.parent / "public-build" / "catalog.db"
