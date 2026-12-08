@@ -19,9 +19,12 @@ ROTATIONS = {"treskift": "Three-shift schedule", "tre skift": "Three-shift sched
 FREQUENCIES = {"varannan helg": "Every other weekend", "varje helg": "Every weekend",
                "alla dagar": "Shifts run every day of the week", "alla veckans dagar": "Shifts run every day of the week"}
 VARIES = "du kommer att variera mellan att arbeta "
+FLEXIBLE_HOURS = re.compile(r"flexibel arbetstid|flexibla arbetstider", re.I)
 
 
 def shift_times(text, target):
+    if FLEXIBLE_HOURS.fullmatch(text):
+        return ui_text(target, "Flexible working hours")
     if text in ROTATIONS:
         return ui_text(target, ROTATIONS[text])
     if re.fullmatch(r"[23]-skift", text):
@@ -47,6 +50,9 @@ def shift_times(text, target):
 
 
 def swedish_schedule(text, target):
+    if FLEXIBLE_HOURS.fullmatch(text.removesuffix(".")):
+        period = "。" if target in ("ja", "zh-Hans", "zh-Hant") else "."
+        return ui_text(target, "Flexible working hours") + (period if text.endswith(".") else "")
     line = HEADING.fullmatch(text)
     if not line:
         return None

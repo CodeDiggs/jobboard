@@ -93,7 +93,8 @@ SWEDISH_PAY = {
         "We set pay individually and use a six-month probationary period.",
 }
 SWEDISH_GROSS = re.compile(r"Lön: fr\.o\.m\. (?P<amount>[0-9][0-9., ]* SEK) brutto, beroende på yrkeserfarenhet och kvalifikation")
-SWEDISH_HEADINGS = {"Kvalifikationer": "Qualifications", "Meriterande": "Preferred qualifications", "Krav": "Required qualifications"}
+SWEDISH_HEADINGS = {"kvalifikationer": "Qualifications", "meriterande": "Preferred qualifications",
+                   "krav": "Required qualifications", "arbetsbeskrivning": "Job description"}
 SWEDISH_LANGUAGES = {"svenska": "sv", "engelska": "en", "tyska": "de", "franska": "fr", "finska": "fi",
                      "danska": "da", "norska": "no", "spanska": "es", "vietnamesiska": "vi", "arabiska": "ar"}
 LANGUAGE_LINE = re.compile(r"Språk: (\w+)(?: (och|eller) (\w+))?\.?", re.IGNORECASE)
@@ -296,13 +297,15 @@ for message, languages in json.loads(
             DESCRIPTION_HEADINGS.setdefault(form.casefold(), []).append((language, message))
 
 
-def description_heading(text, target):
+def description_heading(text, target, source=""):
     if "\n" in text or "\r" in text or len(text) > 120:
         return None
     body = text.rstrip()
     punctuation = body[-1:] if body[-1:] in (":", "：") else ""
     key = " ".join(normalize("NFC", (body[:-1] if punctuation else body)).casefold().split())
     candidates = DESCRIPTION_HEADINGS.get(key, ())
+    if source == "platsbanken" and key in SWEDISH_HEADINGS:
+        candidates = (("sv", SWEDISH_HEADINGS[key]),)
     if len({message for _, message in candidates}) != 1:
         return None
     if any(language == target for language, _ in candidates):
@@ -313,7 +316,7 @@ def description_heading(text, target):
 
 
 def published_description(text, target, source, employer=""):
-    if value := description_heading(text, target):
+    if value := description_heading(text, target, source):
         return value
     if value := employer_passage(text, target, source, employer):
         return value
@@ -337,8 +340,6 @@ def published_description(text, target, source, employer=""):
             return text
         if text in VISA_SENTENCES:
             return text if target == "en" else VISA_SENTENCES[text][target]
-        if heading := SWEDISH_HEADINGS.get(text.removesuffix(":")):
-            return ui_text(target, heading) + (":" if text.endswith(":") else "")
         if text.casefold().startswith("språk:") and (rendered := swedish_language_notice(text, target)):
             return rendered
         if rendered := swedish_date_notice(text, target):
