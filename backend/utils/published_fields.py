@@ -7,6 +7,7 @@ from unicodedata import normalize
 
 from babel.dates import format_date
 
+from utils.countries import find_country
 from utils.employment_terms import employment_line
 from utils.qualification_terms import licence_bullet, qualification
 from utils.specialist_terms import reviewed_specialist_sentence
@@ -111,7 +112,14 @@ EMPLOYER_PASSAGES = json.loads(
     (Path(__file__).resolve().parents[1] / "data" / "reviewed_employer_passages.json").read_text(encoding="utf-8"))
 CONTACT_NAME = r"(?P<contact>[^\W\d_]+(?:[ '\-][^\W\d_]+){1,6})"
 CONTACT_EMAIL = r"(?P<email>[\w.%+\-]+@[\w.\-]+\.\w+)"
+ENGLISH_WORK_LOCATION = re.compile(r"Location: (?P<locality>[^\W\d_][\w ’'.,-]{0,100}), (?P<country>[^\W\d_][\w ’'-]+)")
+# Union names, a representative's name and an email address are already usable
+# in their published spelling. Match only a whole attribution line.
+UNION_CONTACT = re.compile(rf"(?:Unionen|Akademikerna): {CONTACT_NAME} [–-] {CONTACT_EMAIL}")
+HASHTAGS_ONLY = re.compile(r"(?:#[^\W_][\w]*)(?:[ \t]+#[^\W_][\w]*)*")
 PASSAGE_VALUES = (
+    (re.compile(rf"If you have any questions about the recruitment process or your application or need assistance, please contact: {CONTACT_EMAIL}"),
+     "If you have any questions about the recruitment process or your application or need assistance, please contact: {email}"),
     (re.compile(rf"Annual wellness allowance of (?P<amount>{AMOUNT} SEK)\."),
      "Annual wellness allowance of {amount}."),
     (re.compile(rf"Har du frågor om livet som veteran, vänligen kontakta {CONTACT_EMAIL}\."),
@@ -271,7 +279,16 @@ def published_description(text, target, source, employer=""):
         return value
     if value := licence_bullet(text, target):
         return value
+    if source == "rcnbq" and text.removesuffix(".").casefold() in {"het nederlanderschap", "nederlandse nationaliteit"}:
+        return ui_text(target, "Dutch nationality is required.")
     if source == "platsbanken":
+        if (place := ENGLISH_WORK_LOCATION.fullmatch(text)) and (country := find_country(place["country"])):
+            if target == "en":
+                return text
+            name = formatting_locale(target).territories.get(country.code, place["country"])
+            return ui_text(target, "Work location: {place}", place=place["locality"] + ", " + name)
+        if UNION_CONTACT.fullmatch(text) or HASHTAGS_ONLY.fullmatch(text):
+            return text
         if text in VISA_SENTENCES:
             return text if target == "en" else VISA_SENTENCES[text][target]
         if heading := SWEDISH_HEADINGS.get(text.removesuffix(":")):

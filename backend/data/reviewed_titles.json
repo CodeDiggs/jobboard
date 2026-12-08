@@ -1752,5 +1752,37 @@
         "vi": "Trợ giảng (bắt buộc có văn bằng hoặc chứng chỉ bậc 3 về giáo dục mầm non)"
       }
     }
+  },
+  "rcnbq": {
+    "KPCN Aspirant Agenten": {
+      "language": "nl",
+      "translations": {
+        "en": "Police recruits · KPCN",
+        "cs": "Policejní čekatelé · KPCN",
+        "de": "Polizeianwärterinnen und Polizeianwärter · KPCN",
+        "es": "Policías en formación · KPCN",
+        "fr": "Élèves agents de police · KPCN",
+        "ms": "Pelatih polis · KPCN",
+        "vi": "Học viên cảnh sát · KPCN",
+        "ja": "警察官候補生（KPCN）",
+        "zh-Hans": "警察学员（KPCN）",
+        "zh-Hant": "警察學員（KPCN）"
+      }
+    },
+    "JICN Medior werkmeester": {
+      "language": "nl",
+      "translations": {
+        "en": "Mid-level prison work instructor · JICN",
+        "cs": "Instruktor práce ve věznici (střední úroveň zkušeností) · JICN",
+        "de": "Arbeitsanleiter im Justizvollzug (mittlere Erfahrungsstufe) · JICN",
+        "es": "Instructor de trabajo penitenciario (nivel intermedio) · JICN",
+        "fr": "Moniteur de travail en détention (niveau intermédiaire) · JICN",
+        "ms": "Pengajar kerja banduan (peringkat pertengahan) · JICN",
+        "vi": "Cán bộ hướng dẫn lao động tại cơ sở giam giữ (bậc trung) · JICN",
+        "ja": "矯正施設の作業指導員（中堅）· JICN",
+        "zh-Hans": "监所劳动指导员（中级）· JICN",
+        "zh-Hant": "矯正機關作業指導員（中級）· JICN"
+      }
+    }
   }
 }
