@@ -66,6 +66,8 @@ class ListingField(NamedTuple):
     source: str = ''
     employer: str = ''
     context: str = ''
+    detection_text: str = ''
+    domain: str = ''
 
 
 def title_parts(field, target):
@@ -548,6 +550,7 @@ def same_wording(source, value):
 # Neural decoders occasionally repeat the same word dozens of times (including in
 # languages without spaces). Reject new repetition and leave the original available.
 REPETITION = re.compile(r"([^\W\d_]{2,12})(?:[ \t]*\1){3,}", re.I)
+TECHNICAL_CODE = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Z]{2,8}(?:&[A-Z]{1,6})+|QA/QC|HSE|QHSE|HSSE)(?![A-Za-z0-9_])")
 
 
 @lru_cache(maxsize=1)
@@ -573,6 +576,8 @@ def offers_sponsorship(text, language=None):
 
 def plausible_output(source, value, target):
     if not facts_preserved(source, value) or not specialist_meaning_preserved(source, value, target):
+        return False
+    if Counter(TECHNICAL_CODE.findall(source)) != Counter(TECHNICAL_CODE.findall(value)):
         return False
     # Never add or remove a recognized explicit sponsorship statement in either
     # leg of a pivot. Unrecognized source-language promises are ambiguous:

@@ -1,0 +1,222 @@
+"""Protect publisher facts and supply grammatical employment terms before machine translation."""
+import json
+import re
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+from babel.dates import format_date, format_skeleton, get_month_names
+
+from utils.site_language import formatting_locale, ui_text
+from utils.translation_text import SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
+
+TERMS = json.loads((Path(__file__).resolve().parents[1] / "data" / "reviewed_translation_terms.json").read_text())
+MONTHS = {v.casefold(): k for k, v in get_month_names("wide", locale="sv").items()}
+MONTH = "|".join(map(re.escape, MONTHS))
+WORKLOAD = re.compile(r"\b(?:tjänsten|anställningen|arbetstiden)\s+(?:motsvarar|omfattar|är på)\s+"
+                      r"(?P<percent>\d{1,3}(?:[.,]\d+)?(?:\s*[-–]\s*\d{1,3}(?:[.,]\d+)?)?\s?%)"
+                      r"(?:\s+av\s+(?:en\s+)?heltid)?(?=\s*[.!?;]|\s*$)", re.I)
+START = re.compile(r"\b(?:tillträde|anställningsstart|startdatum)\s+(?:sker\s+)?enligt överenskommelse\b", re.I)
+COVER = re.compile(r"\b(?:tjänsten|anställningen) är (?:en|ett) vikariat\b(?: under (?P<year>(?:19|20)\d\d)\b)?", re.I)
+END = re.compile(rf"\b(?:(?P<assignment>uppdraget (?:löper|pågår)) )?(?:prel\.|preliminärt)\s+(?:fram\s+)?till\s+(?P<month>{MONTH})\s+(?P<year>(?:19|20)\d\d)\b", re.I)
+EXTENT = re.compile(r"\bomfattningen är (?:cirka|ca\.?) (?P<percent>\d{1,3}(?:[.,]\d+)?\s?%)", re.I)
+JOB_SCOPE = re.compile(r"\b(?:uppdraget|tjänsten|anställningen|arbetstiden)\b[^.!?]{0,160}$", re.I)
+PLACE_LABEL = re.compile(r"(?i:placeringsort|stationeringsort):\s*(?P<place>[A-ZÅÄÖÉ][\w’'-]*(?:[ -][A-ZÅÄÖÉ][\w’'-]*){0,3})(?P<stop>[.!]?)$")
+SUBJECT_END = r"\b(?!\s+(?:som andraspråk|skolor|kommuner|företag|organisationer|gymnasieskolor)\b)"
+TEACHER = re.compile(r"\b(?:(?P<hiring>vi söker (?:dig som är|en) legitimerad) )?(?:" + SWEDISH_TEACHER.pattern + ")" + SUBJECT_END, re.I)
+SUBJECTS = "|".join(TEACHER_SUBJECTS)
+TEACHING_QUALIFICATION = re.compile(rf"\b(?:(?P<you>du är) )?gymnasielärare med ämnesbehörighet (?:inom|i) (?P<subject>{SUBJECTS}){SUBJECT_END}", re.I)
+TEACH_ACTION = re.compile(rf"(?P<bullet>[-–•]\s*)?undervisa i (?P<subject>{SUBJECTS})(?P<stop>[.!]?)$", re.I)
+
+# Disambiguate common job-ad senses in the *source language*. Both neural
+# providers still translate the full surrounding sentence with its normal syntax.
+MOTIVATION = re.compile(r"(\bengagemang (?:och|samt) )driv\b", re.I)
+ADVANTAGE = re.compile(r"(\b(?:är det|det är|ses som|räknas som) )en merit\b", re.I)
+ASPIRATION = re.compile(r"(\b(?:skapa|erbjuda) (?:en|ett) )([\w-]*(?:skola|utbildning|arbetsplats)) utöver det vanliga\b", re.I)
+SV_APPLICATION = re.compile(r"\b(din|er) ansökan(?=[.,!?]|$| (?:har|nått|når|kommit)\b)", re.I)
+SV_APPLICATIONS = re.compile(r"\bansökningar(?= (?:via|per) e-post\b)", re.I)
+SV_RECRUITMENT = re.compile(r"\b(?:rekryter\w*|jobbansök\w*|jobbspecifik\w*|jobbannons\w*)\b", re.I)
+EN_APPLICATION = re.compile(r"\byour (?:job |employment )?application(?=[.,!?]|$)", re.I)
+EN_RECRUITMENT = re.compile(r"\b(?:recruitment|job application|employment application|job vacancy)\b", re.I)
+UPPER_SCHOOL = re.compile(r"\bgymnasie(?:lärare|skol\w*|elev\w*)\b", re.I)
+INDUSTRY = re.compile(r"\b(?:HSE(?:&S)?|(?i:processindustri\w*|produktionsanläggning\w*|tillverkningsindustri\w*))\b")
+DIGITAL = re.compile(r"\b(?:webb\w*|e-handel\w*)\b", re.I)
+SCHOOL_PUPIL = re.compile(r"\belev(?:erna|er|en)?\b", re.I)
+OTHER_EDUCATION = re.compile(r"\b(?:universitet|högskol|grundskol|vuxenutbildn)\w*", re.I)
+
+
+def source_domain(text):
+    if UPPER_SCHOOL.search(text):
+        return "school"
+    if INDUSTRY.search(text):
+        return "industry"
+    return ""
+
+
+def contextual_source(text, target, domain):
+    text = MOTIVATION.sub(r"\1motivation", text)
+    text = ADVANTAGE.sub(r"\1en fördel", text)
+    text = ASPIRATION.sub(r"\1framstående \2", text)
+    text = re.sub(r"(?i)\b(ser fram emot) (din|er) ansökan(?=[.!?]|$)", r"\1 att få \2 ansökan om anställning", text)
+    if SV_RECRUITMENT.search(text):
+        text = SV_APPLICATION.sub(r"\1 ansökan om anställning", text)
+        text = SV_APPLICATIONS.sub("ansökningar om anställning", text)
+    if target != "en" and EN_RECRUITMENT.search(text):
+        text = EN_APPLICATION.sub("your application for employment", text)
+    if domain == "industry" and not DIGITAL.search(text):
+        for pattern, meaning in ((r"\bsiteledningen\b", "ledningen för anläggningen"),
+                                 (r"\bsitens\b", "anläggningens"), (r"\bsiten\b", "anläggningen"),
+                                 (r"\b(vår|denna) site\b", r"\1 anläggning")):
+            text = re.sub(pattern, meaning, text, flags=re.I)
+        for suffix, wording in (("teamet", "arbetsgruppen för"), ("team", "arbetsgrupp för"),
+                                ("organisationen", "organisationen för"), ("arbete", "arbete med")):
+            text = re.sub(r"\b([A-Z]{2,6})-" + suffix + r"\b", wording + r" \1", text)
+        text = re.sub(r"(?i)\b(leda, )coacha( och )", r"\1handleda\2", text)
+        text = re.sub(r"\bgör dig till en viktig aktör i\b", "ger dig en viktig roll i", text, flags=re.I)
+    if domain == "school":
+        text = re.sub(r"\bverksamheten når sina mål\b", "skolan når sina mål", text, flags=re.I)
+        if target == "vi" and not OTHER_EDUCATION.search(text):
+            text = SCHOOL_PUPIL.sub(lambda m: "skol" + m[0].lower(), text)
+    return text
+
+
+INITIAL = r"[A-ZÀ-ÖØ-Þ][^\W\d_]*(?:[-’'][^\W\d_]+)*"
+ORGANISATION = re.compile(rf"(?<!\w)(?:{INITIAL}[ \t]+){{1,5}}(?:Gymnasiet|Gymnasium|Universitet|Aktiebolag|AB|GmbH|Ltd|LLC)(?!\w)")
+LEADING = re.compile(r"^(?:(?:At|By|From|In|Visit|Hos|Om|På|Till|Vid|Vi|Från|För|En|Ett)\s+)+")
+ACRONYM = r"[A-Z]{2,}(?:[&/.-][A-Z]+)*"
+ROLE_TITLE = re.compile(rf"(?:(?P<level>Senior|Junior) )?(?P<code>{ACRONYM})\s+(?P<role>Manager|Engineer|Analyst|Coordinator|Director|Specialist|Technician|Officer)")
+TOKEN = re.compile(r"XQZ[0-9]+", re.I)
+BOUNDED_TOKEN = re.compile(r"(?<![A-Za-z0-9_])XQZ[0-9]+(?![A-Za-z0-9_])")
+BYTE_RUN = re.compile(r"(?:<0x[0-9A-Fa-f]{2}>)+")
+
+
+def decode_model_bytes(value, source):
+    """SentencePiece byte fallback can surface individual UTF-8 bytes in a copied name."""
+    if "<0x" not in value:
+        return value
+    if "<0x" in source:
+        return None
+
+    def decoded(match):
+        raw = bytes(int(digits, 16) for digits in re.findall(r"<0x([\da-fA-F]{2})>", match[0]))
+        chars = raw.decode("utf-8")
+        if not chars.isprintable() or chars not in source:
+            raise ValueError
+        return chars
+
+    try:
+        value = BYTE_RUN.sub(decoded, value)
+    except (UnicodeError, ValueError):
+        return None
+    return None if "<0x" in value else value
+
+
+@dataclass(frozen=True)
+class ConstrainedText:
+    text: str
+    replacements: tuple
+    language: str
+
+    def restore(self, value):
+        # A dropped, duplicated, invented or reordered marker invalidates this candidate.
+        expected = [f"XQZ{i}" for i in range(len(self.replacements))]
+        if TOKEN.findall(value) != expected or BOUNDED_TOKEN.findall(value) != expected:
+            return None
+        if not self.entirely_known and not re.search(r"[^\W\d_]", TOKEN.sub("", value)):
+            return None
+        return TOKEN.sub(lambda m: self.replacements[int(m[0][3:])], value)
+
+    @property
+    def entirely_known(self):
+        return not re.search(r"\w", TOKEN.sub("", self.text))
+
+
+def constrained_text(field, target):
+    if field.kind not in ("title", "description") or TOKEN.search(field.text):
+        return None
+    domain = field.domain or source_domain(field.text)
+    text = contextual_source(field.text, target, domain)
+    spans = []
+    language = field.language
+
+    def add(match, replacement, hint=""):
+        nonlocal language
+        spans.append((match.start(), match.end(), replacement))
+        if hint:
+            language = hint
+
+    for regex, key in ((WORKLOAD, "workload"), (START, "start_by_agreement"), (COVER, "cover_position"),
+                       (END, "expected_until"), (EXTENT, "approximate_workload")):
+        for m in regex.finditer(text):
+            if key == "approximate_workload" and not JOB_SCOPE.search(text[:m.start()]):
+                continue
+            values = m.groupdict()
+            term = key
+            if key == "expected_until":
+                month = date(int(m["year"]), MONTHS[m["month"].casefold()], 1)
+                # Czech "do" takes the genitive month. Other locales choose their
+                # own month/year order, including numeric months in East Asia.
+                stamp = (format_date(month, "MMMM y", locale="cs") if target == "cs"
+                         else format_skeleton("yMMMM", month, locale=formatting_locale(target)))
+                values = {"date": stamp}
+                if m["assignment"]:
+                    term = "assignment_until"
+            elif key == "cover_position" and m["year"]:
+                term = "cover_during_year"
+            add(m, TERMS[term][target].format(**values), "sv")
+    for m in TEACHER.finditer(text):
+        subject = ui_text(target, TEACHER_SUBJECTS[m["subject"].casefold()])
+        role = (TERMS["seeking_licensed_teacher"][target].format(subject=subject) if m["hiring"]
+                else ui_text(target, "Upper-secondary teacher of {subject}", subject=subject))
+        if not m["hiring"] and m.start() and target not in ("de", "ja", "zh-Hans", "zh-Hant"):
+            role = role[:1].lower() + role[1:]
+        add(m, role, "sv")
+    if m := PLACE_LABEL.fullmatch(text):
+        add(m, ui_text(target, "Workplace: {place}", place=m["place"]) + m["stop"], "sv")
+    for m in TEACHING_QUALIFICATION.finditer(text):
+        subject = ui_text(target, TEACHER_SUBJECTS[m["subject"].casefold()])
+        label = TERMS["teaching_qualification"][target].format(subject=subject)
+        if m["you"]:
+            label = TERMS["you_are"][target].format(role=label)
+        add(m, label, "sv")
+    if m := TEACH_ACTION.fullmatch(text):
+        subject = ui_text(target, TEACHER_SUBJECTS[m["subject"].casefold()])
+        label = TERMS["teach_subject"][target].format(subject=subject)
+        add(m, ((m["bullet"].rstrip() + " ") if m["bullet"] else "") + label + m["stop"], "sv")
+    if field.kind == "title" and (role := ROLE_TITLE.fullmatch(text)):
+        role_term = "role_" + role["role"].lower()
+        if not role["level"] and role_term in TERMS:
+            add(role, TERMS[role_term][target].format(code=role["code"]))
+        else:
+            spans.append((*role.span("code"), role["code"]))
+        language = "en"
+    for m in ORGANISATION.finditer(text):
+        name = LEADING.sub("", m[0])
+        if " " in name:
+            spans.append((m.end() - len(name), m.end(), name))
+    # Protect the whole contact token through every pivot. The surrounding sentence
+    # still goes to the model. Azure already protects simple numeric facts as HTML.
+    for m in fact_matches(text):
+        if "@" in m[0] or "://" in m[0]:
+            add(m, m[0])
+    if field.kind == "description":
+        for m in TECHNICAL_CODE.finditer(text):
+            if "&" in m[0] or "/" in m[0]:
+                add(m, m[0])
+    for m in re.finditer(r"\blärarlegitimation\b", text, re.I):
+        add(m, TERMS["teaching_licence"][target], "sv")
+    if not spans and text == field.text:
+        return None
+    parts, replacements, end = [], [], 0
+    for left, right, replacement in sorted(spans, key=lambda s: (s[0], -s[1])):
+        if left >= end:
+            parts.extend((text[end:left], f"XQZ{len(replacements)}"))
+            replacements.append(replacement)
+            end = right
+    parts.append(text[end:])
+    body = "".join(parts)
+    # Swedish "drivs av" between two named organisations means "operated by".
+    # In other contexts this verb can literally refer to power or propulsion.
+    if len(replacements) == 2 and all(ORGANISATION.fullmatch(v) for v in replacements):
+        body = re.sub(r"^(XQZ0) drivs av (XQZ1[.!]?)$", r"\1 förvaltas av \2", body, flags=re.I)
+    return ConstrainedText(body, tuple(replacements), language)

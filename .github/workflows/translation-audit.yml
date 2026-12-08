@@ -30,6 +30,8 @@ jobs:
       - run: npm --prefix jobboard-frontend ci --include=dev
       - run: npm --prefix jobboard-frontend run build
       - name: Translation and location unit tests
+        env:
+          JOBBOARD_TEST_NEURAL_MODELS: '1'
         working-directory: backend
         run: python -m unittest discover -s tests -p 'test_*translation*.py' && python -m unittest discover -s tests -p 'test_occupation_wording.py' && python -m unittest discover -s tests -p 'test_render_hosting.py'
       - run: python -m playwright install --with-deps chromium
