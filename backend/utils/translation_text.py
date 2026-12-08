@@ -90,6 +90,8 @@ def listing_field(row, kind):
             correction = titles.get(plan.role)
     company = row.get('company') or ''
     employer_specific = ((correction and 'employer' in correction) or
+                         (kind == 'title' and source == 'platsbanken' and company == 'Allakando AB'
+                          and row[kind].startswith('Allakando läxhjälp')) or
                          (kind == 'description' and company in EMPLOYER_PASSAGES.get(source, {})))
     employer = company if employer_specific else ''
     confirmed = ''
@@ -433,25 +435,56 @@ def lean_engineer_title(field, target):
     return None
 
 
+ALLAKANDO_TUTOR = re.compile(
+    r"Allakando läxhjälp,? (?P<city>[^,\d\n]+), privatlärare"
+    r"(?: (?P<lessons>\d+(?:[-–]\d+)?) lektion(?:er)?/vecka)?, (?P<subject>[^,\n]+)")
+TUTOR_SUBJECTS_VI = {"matematik": "môn Toán", "engelska": "tiếng Anh", "spanska": "tiếng Tây Ban Nha",
+                     "franska": "tiếng Pháp", "generellt studiestöd": "hỗ trợ học tập",
+                     "allmän läxhjälp": "hỗ trợ làm bài tập"}
+
+
+def tutoring_title(field, target):
+    if target != "vi" or field.source != "platsbanken" or field.employer != "Allakando AB":
+        return None
+    match = ALLAKANDO_TUTOR.fullmatch(field.text)
+    if not match or not (subject := TUTOR_SUBJECTS_VI.get(match["subject"].casefold())):
+        return None
+    frequency = f" · {match['lessons']} buổi/tuần" if match["lessons"] else ""
+    return f"Gia sư {subject} tại {match['city']} · Allakando{frequency}"
+
+
 EEAS_TRAINEESHIP = re.compile(
-    r"(?P<notice>EEAS vacancy:\s*)?funded traineeship for young graduates at the "
-    r"(?:EU|European Union) Delegation (?:to|in) (?P<country>[\w ’'()-]+?)"
-    r"(?:\s+[-–—]\s+(?P<section>Political, Press and Information Section))?", re.I)
+    r"(?P<notice>EEAS vacancy:\s*)?funded traineeship(?P<plural>s?) for young graduates at the "
+    r"(?:EU|European Union) Delegation (?:to|in) (?P<host>[^\n]+?)"
+    r"(?:\s+[-–—]\s+(?P<section>Political, Press and Information Section|Multiple sections))?", re.I)
+EEAS_MISSIONS_VI = {
+    "switzerland and liechtenstein": "Phái đoàn Liên minh châu Âu phụ trách Thụy Sĩ và Liechtenstein",
+    "guyana, suriname and caricom": "Phái đoàn Liên minh châu Âu phụ trách Guyana, Suriname và Cộng đồng Caribe (CARICOM)",
+    "the united nations and other international organisations in geneva":
+        "Phái đoàn Liên minh châu Âu bên cạnh Liên Hợp Quốc và các tổ chức quốc tế khác tại Geneva",
+}
 
 
 def eeas_traineeship_title(field, target):
     if target != "vi" or CATALOG.get(field.source, {}).get("collector") != "eeas":
         return None
     match = EEAS_TRAINEESHIP.fullmatch(field.text.strip())
-    if not match or not (country := find_country(match["country"])):
+    if not match:
         return None
-    place = Locale.parse("vi").territories.get(country.code)
-    if not place:
-        return None
-    heading = ("Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp"
-               f" – Phái đoàn Liên minh châu Âu tại {place}")
-    if match["section"]:
-        heading += " (Ban Chính trị, Báo chí và Thông tin)"
+    mission = EEAS_MISSIONS_VI.get(match["host"].casefold())
+    if not mission:
+        country = find_country(match["host"])
+        if not country or not (place := Locale.parse("vi").territories.get(country.code)):
+            return None
+        mission = f"Phái đoàn Liên minh châu Âu tại {place}"
+    placement = "Các vị trí thực tập có tài trợ" if match["plural"] else "Chương trình thực tập có tài trợ"
+    heading = placement + " dành cho người mới tốt nghiệp"
+    if (match["section"] or "").casefold() == "multiple sections":
+        heading += " tại nhiều bộ phận của " + mission
+    else:
+        heading += " – " + mission
+        if match["section"]:
+            heading += " (Ban Chính trị, Báo chí và Thông tin)"
     return ("Thông báo tuyển dụng của EEAS: " if match["notice"] else "") + heading
 
 
@@ -459,7 +492,7 @@ def reviewed_occupation(field, target):
     value = (occupation_title(field, target) or hiring_title(field, target)
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
              or taiwan_accounting_title(field, target) or scientific_title(field, target)
-             or lean_engineer_title(field, target)
+             or lean_engineer_title(field, target) or tutoring_title(field, target)
              or structured_assignment_title(field, target) or taiwan_security_title(field, target)
              or assignment_heading(field.text, target))
     if value is None and (qualified := swedish_title_qualifier(field, target)):

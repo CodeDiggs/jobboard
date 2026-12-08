@@ -575,6 +575,20 @@
           "vi": "Thử nghiệm"
         }
       }
+    },
+    "Nouryon Surface Chemistry AB": {
+      "language": "en",
+      "passages": {
+        "We are looking for a detail-oriented and customer-focused Scientist with experience in emulsions, surface science or asphalt applications to join our European Asphalt Applications team. Does that sound like you?": {
+          "vi": "Nhóm phụ trách ứng dụng vật liệu asphalt tại châu Âu của chúng tôi đang tìm một nhà khoa học tỉ mỉ, chú trọng nhu cầu của khách hàng và có kinh nghiệm về nhũ tương, khoa học bề mặt hoặc ứng dụng vật liệu asphalt. Bạn có thấy mình phù hợp với vị trí này không?"
+        },
+        "In your future role as Scientist - Asphalt Applications you will": {
+          "vi": "Trong vai trò nhà khoa học nghiên cứu về ứng dụng vật liệu asphalt, bạn sẽ"
+        },
+        "If you have any questions about the recruitment process or your application or need assistance, please contact: {email}": {
+          "vi": "Nếu có thắc mắc về quy trình tuyển dụng hoặc hồ sơ ứng tuyển, hay cần hỗ trợ, bạn vui lòng liên hệ: {email}"
+        }
+      }
     }
   }
 }

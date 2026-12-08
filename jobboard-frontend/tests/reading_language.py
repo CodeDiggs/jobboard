@@ -919,6 +919,35 @@ def exercise_publisher_language_notice(browser, origin):
     print("Passed original-language explanation and supported publisher frame languages", flush=True)
 
 
+def exercise_partial_title_and_description(browser, origin, width):
+    context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": width, "height": 844})
+    try:
+        page = context.new_page()
+        page.add_init_script("Object.defineProperty(window, 'Translator', {value: undefined})")
+        page.goto(origin + "/?country=BQ")
+        for title, original, description, original_description, missing in (
+            ("Học viên cảnh sát · KPCN", "KPCN Aspirant Agenten", "Een onbekende aanvullende voorwaarde.",
+             "Een onbekende aanvullende voorwaarde.", "Mô tả công việc"),
+            ("Onbekende functie bij de dienst", "Onbekende functie bij de dienst", "Ứng viên phải có quốc tịch Hà Lan.",
+             "Het Nederlanderschap.", "Tên vị trí tuyển dụng"),
+        ):
+            card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.locator(".description")).to_have_text(description)
+            expect(dialog.get_by_role("heading", level=2)).to_have_text(title)
+            expect(dialog.locator(".listing-language small")).to_contain_text(missing)
+            dialog.get_by_role("button", name="Xem bản gốc", exact=True).click()
+            expect(dialog.get_by_role("heading", level=2)).to_have_text(original)
+            expect(dialog.locator(".description")).to_have_text(original_description)
+            dialog.get_by_role("button", name="Xem bản dịch", exact=True).click()
+            expect(dialog.locator(".description")).to_have_text(description)
+            dialog.get_by_role("button", name="Đóng", exact=True).click()
+    finally:
+        context.close()
+    print(f"Passed title-only and description-only translation on the same cards and details at {width}px", flush=True)
+
+
 def exercise_dutch_language_qualifiers(browser, origin):
     context = agreed_context(browser, origin, locale="en-US", viewport={"width": 390, "height": 844})
     try:
@@ -1075,9 +1104,17 @@ def run():
                             Job(id=36, title="Electrician", country="France", region="Paris",
                                 origin=JobOrigin(source="choisirpublic", external_id="36", active=True,
                                     salary_text="40 EUR par heure; 4000 EUR par mois")),
+                            Job(id=37, title="KPCN Aspirant Agenten", country=COUNTRIES["BQ"].name, region="",
+                                description="Een onbekende aanvullende voorwaarde.",
+                                origin=JobOrigin(source="rcnbq", external_id="37", active=True)),
+                            Job(id=38, title="Onbekende functie bij de dienst", country=COUNTRIES["BQ"].name, region="",
+                                description="Het Nederlanderschap.",
+                                origin=JobOrigin(source="rcnbq", external_id="38", active=True)),
                         ])
                         db.session.commit()
                     exercise_dutch_language_qualifiers(browser, origin)
+                    for width in (390, 1366):
+                        exercise_partial_title_and_description(browser, origin, width)
                     exercise_device_pay_periods(browser, origin, (
                         ("US", "Kế toán viên", "30 USD per hour; 5000 USD per month",
                          "30 USD mỗi tháng; 5000 USD mỗi giờ", "30 USD mỗi giờ; 5000 USD mỗi tháng"),

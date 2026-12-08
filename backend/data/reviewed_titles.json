@@ -1752,5 +1752,22 @@
         "vi": "Trợ giảng (bắt buộc có văn bằng hoặc chứng chỉ bậc 3 về giáo dục mầm non)"
       }
     }
+  },
+  "rcnbq": {
+    "KPCN Aspirant Agenten": {
+      "language": "nl",
+      "translations": {
+        "en": "Police recruits · KPCN",
+        "cs": "Policejní čekatelé · KPCN",
+        "de": "Polizeianwärterinnen und Polizeianwärter · KPCN",
+        "es": "Policías en formación · KPCN",
+        "fr": "Élèves agents de police · KPCN",
+        "ms": "Pelatih polis · KPCN",
+        "vi": "Học viên cảnh sát · KPCN",
+        "ja": "警察官候補生（KPCN）",
+        "zh-Hans": "警察学员（KPCN）",
+        "zh-Hant": "警察學員（KPCN）"
+      }
+    }
   }
 }

@@ -35,6 +35,73 @@ class OccupationWordingTests(unittest.TestCase):
         ):
             self.assertIsNone(fixed_translation(listing_field({"source": source, "title": title}, "title"), "vi"))
 
+    def test_eeas_plural_placements_distinguish_missions_and_departments(self):
+        opening = "Funded traineeships for young graduates at the EU Delegation to "
+        intro = "Các vị trí thực tập có tài trợ dành cho người mới tốt nghiệp"
+        for source, host, suffix in (
+            ("eeasungeneva", "the United Nations and other international organisations in Geneva - Multiple sections",
+             " tại nhiều bộ phận của Phái đoàn Liên minh châu Âu bên cạnh Liên Hợp Quốc và các tổ chức quốc tế khác tại Geneva"),
+            ("eeasch", "Switzerland and Liechtenstein", " – Phái đoàn Liên minh châu Âu phụ trách Thụy Sĩ và Liechtenstein"),
+            ("eeasis", "Iceland", " – Phái đoàn Liên minh châu Âu tại Iceland"),
+        ):
+            field = listing_field({"source": source, "title": opening + host}, "title")
+            self.assertEqual(fixed_translation(field, "vi"), intro + suffix)
+        field = listing_field({"source": "eeasgy", "title": opening.replace("traineeships", "traineeship")
+                               + "Guyana, Suriname and CARICOM"}, "title")
+        self.assertIn("phụ trách Guyana, Suriname và Cộng đồng Caribe (CARICOM)", fixed_translation(field, "vi"))
+
+    def test_tutor_headlines_keep_subject_location_and_published_frequency(self):
+        for title, expected in (
+            ("Allakando läxhjälp Upplands Väsby, privatlärare, Matematik", "Gia sư môn Toán tại Upplands Väsby · Allakando"),
+            ("Allakando läxhjälp Ronneby, privatlärare 2 lektioner/vecka, Matematik",
+             "Gia sư môn Toán tại Ronneby · Allakando · 2 buổi/tuần"),
+            ("Allakando läxhjälp, Höganäs, privatlärare 1-2 lektioner/vecka, Franska",
+             "Gia sư tiếng Pháp tại Höganäs · Allakando · 1-2 buổi/tuần"),
+        ):
+            row = {"source": "platsbanken", "company": "Allakando AB", "title": title}
+            self.assertEqual(fixed_translation(listing_field(row, "title"), "vi"), expected)
+            self.assertIsNone(fixed_translation(listing_field(dict(row, company="Other employer"), "title"), "vi"))
+        row["title"] = "Allakando läxhjälp Ronneby, privatlärare, Matematik eller Spanska"
+        self.assertIsNone(fixed_translation(listing_field(row, "title"), "vi"))
+
+    def test_dutch_police_trainees_and_employer_nationality_requirement(self):
+        title = listing_field({"source": "rcnbq", "title": "KPCN Aspirant Agenten"}, "title")
+        self.assertEqual(fixed_translation(title, "en"), "Police recruits · KPCN")
+        self.assertEqual(fixed_translation(title, "vi"), "Học viên cảnh sát · KPCN")
+        for wording in ("Nederlandse nationaliteit.", "Het Nederlanderschap."):
+            field = listing_field({"source": "rcnbq", "description": wording}, "description")
+            for language in LANGUAGES:
+                self.assertTrue(fixed_translation(title, language))
+                self.assertIsNotNone(fixed_translation(field, language))
+            self.assertEqual(fixed_translation(field, "vi"), "Ứng viên phải có quốc tịch Hà Lan.")
+            self.assertIsNone(fixed_translation(field._replace(text=wording.rstrip(".") + " is een pré."), "vi"))
+
+    def test_recruitment_contact_and_identifier_lines_keep_original_values(self):
+        row = {"source": "platsbanken", "company": "Nouryon Surface Chemistry AB", "description":
+               "If you have any questions about the recruitment process or your application or need assistance, please contact: jobs@example.org"}
+        field = listing_field(row, "description")
+        self.assertEqual(fixed_translation(field, "vi"),
+            "Nếu có thắc mắc về quy trình tuyển dụng hoặc hồ sơ ứng tuyển, hay cần hỗ trợ, bạn vui lòng liên hệ: jobs@example.org")
+        for text in ("Unionen: Anna Svensson – anna@example.org", "Akademikerna: Jon Larsson – jon@example.org",
+                     "#WeAreNouryon #GrowWithUs"):
+            for language in LANGUAGES:
+                self.assertEqual(fixed_translation(field._replace(text=text), language), text)
+        for text in ("Unionen: Anna söker förstärkning", "#WeAreNouryon – Join our team"):
+            self.assertIsNone(fixed_translation(field._replace(text=text), "vi"))
+
+    def test_simplified_chinese_cnc_and_workplace_lines_preserve_source_facts(self):
+        for source, title in (("uradprace", "Obsluha CNC stroje (m/ž)"),
+                              ("platsbanken", "Vi söker en CNC-operatör"),
+                              ("leforem", "CNC Operator (F/H/X)")):
+            rendered = fixed_translation(listing_field({"source": source, "title": title}, "title"), "zh-Hans")
+            self.assertIn("数控（CNC）机床操作员", rendered)
+            self.assertTrue(facts_preserved(title, rendered))
+        for text, expected in (("Location: Södra Vi, Vimmerby, Sweden", "Nơi làm việc: Södra Vi, Vimmerby, Thụy Điển"),
+                               ("Location: Oslo, Norway", "Nơi làm việc: Oslo, Na Uy")):
+            field = listing_field({"source": "platsbanken", "description": text}, "description")
+            self.assertEqual(fixed_translation(field, "vi"), expected)
+            self.assertEqual(fixed_translation(field, "en"), text)
+
     def test_lean_engineering_preserves_industry_and_technical_occupation(self):
         examples = (
             ("Lean Engineer – Automotive", "Kỹ sư cải tiến quy trình theo phương pháp Lean · Ngành ô tô"),
