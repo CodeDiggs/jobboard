@@ -89,6 +89,24 @@ class LocalMissionTests(unittest.TestCase):
             self.assertIsNone(eeas.detail(soup(outside), "GY", url, deadline - 1))
         self.assertIsNone(eeas.detail(soup(html), "GY", url, deadline))
 
+    def test_habana_accepts_publisher_heading_only_for_open_funded_local_placement(self):
+        url = eeas.HOST + "/delegations/cuba/example_en"
+        html = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-123">'
+                '<article class="node--type-vacancy node--view-mode-full">'
+                '<h1>EEAS Vacancy: Funded traineeship for graduates</h1>'
+                '<div class="field--name-field-category"><div class="field__item">Trainee</div></div>'
+                '<div class="field--name-field-location-text"><div class="field__item">Habana, Cuba</div></div>'
+                '<div class="field--name-field-deadline"><time datetime="2026-12-10">10.12.2026</time></div>'
+                '<p>Each selected trainee will receive a monthly grant.</p></article></body></html>')
+        cutoff = int(datetime(2026, 12, 10, 5, tzinfo=timezone.utc).timestamp())
+        job = eeas.detail(soup(html), "CU", url, cutoff - 1)
+        self.assertEqual((job["country"], job["region"], job["apply_url"], job["expires_at"]),
+                         ("Cuba", "Habana", url, cutoff))
+        for updated in (html.replace("Habana, Cuba", "Brussels"), html.replace("monthly grant", "certificate"),
+                        html.replace("Funded traineeship", "Unfunded traineeship")):
+            self.assertIsNone(eeas.detail(soup(updated), "CU", url, cutoff - 1))
+        self.assertIsNone(eeas.detail(soup(html), "CU", url, cutoff))
+
     def test_peace_corps_requires_job_status_own_advert_and_physical_workplace(self):
         markup = ('<div><h2>REF NO: PC 27-01 Example (1 Position)</h2><p>POSITION: Manager</p>'
                   '<p>OPENING DATE : November 23, 2026</p><p>CLOSING DATE: December 7, 2026 (17:00pm Tanzania Time)</p>'
