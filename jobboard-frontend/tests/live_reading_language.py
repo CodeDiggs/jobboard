@@ -2,12 +2,44 @@
 import hashlib
 import json
 import re
+from time import sleep
 from urllib.request import Request, urlopen
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1] / "src" / "i18n"
 ORIGIN = "https://ijoboard.com"
+
+
+def read_public(request):
+    # A deploy or upstream restart may briefly interrupt a read. Repeat the
+    # same request and report the status. Other failures stay visible.
+    for attempt in range(3):
+        response = request()
+        if response.status not in (502, 503, 504) or attempt == 2:
+            return response
+        print(f"LIVE transient HTTP {response.status} at {response.url}; retrying", flush=True)
+        sleep(5 * (attempt + 1))
+
+
+def open_page(page, url):
+    response = read_public(lambda: page.goto(url, wait_until="domcontentloaded", timeout=60000))
+    assert response.ok, f"{url}: HTTP {response.status}"
+
+
+def open_detail(page, card, matches):
+    def click(control):
+        with page.expect_response(matches, timeout=120000) as pending:
+            control.click()
+        return pending.value
+
+    response = click(card.get_by_role("button", name="Xem chi tiết"))
+    if response.status in (502, 503, 504):
+        print(f"LIVE detail HTTP {response.status} at {response.url}; using the dialog retry", flush=True)
+        sleep(5)
+        response = click(page.get_by_role("dialog").get_by_role("button", name="Thử lại", exact=True))
+    assert response.ok, f"{response.url}: HTTP {response.status}"
+    return response
 
 
 def publisher_check(data):
@@ -35,7 +67,7 @@ def publisher_check(data):
 
 def check_market(page, country, expected_source):
     # Limit production translation requests to one page and one detail per market.
-    page.goto(ORIGIN, wait_until="domcontentloaded", timeout=60000)
+    open_page(page, ORIGIN)
     search = page.get_by_role("searchbox")
     expect(search).to_be_visible(timeout=60000)
     search.fill(country)
@@ -56,10 +88,7 @@ def check_market(page, country, expected_source):
     title = card.locator(".job-title").inner_text()
     pay = card.locator(".pay")
     card_pay = pay.inner_text() if pay.count() else None
-    with page.expect_response(lambda r: f"/api/jobs/{row['id']}?" in r.url and "lang=vi" in r.url, timeout=120000) as pending_detail:
-        card.get_by_role("button", name="Xem chi tiết").click()
-    response = pending_detail.value
-    assert response.ok, "Production detail response: " + str(response.status)
+    response = open_detail(page, card, lambda r: f"/api/jobs/{row['id']}?" in r.url and "lang=vi" in r.url)
     data = response.json()
     dialog = page.get_by_role("dialog")
     if data.get("description"):
@@ -91,7 +120,6 @@ def check_market(page, country, expected_source):
     assert title == heading, f"{country} card and detail title differ"
     assert card_pay == detail_pay, f"{country} card and detail pay differ"
     dialog.get_by_role("button", name="Đóng", exact=True).click()
-    page.reload(wait_until="domcontentloaded", timeout=60000)
     expect(page.locator("select.language-choice")).to_have_value("vi", timeout=60000)
 
 
@@ -114,7 +142,7 @@ def check_previously_audited_ids(page):
     )
     failures = []
     for job_id, original, language, expected in examples:
-        response = page.request.get(f"{ORIGIN}/api/jobs/{job_id}?lang={language}", timeout=120000)
+        response = read_public(lambda: page.request.get(f"{ORIGIN}/api/jobs/{job_id}?lang={language}", timeout=120000))
         if response.status == 404:
             print("LIVE RECHECK EXPIRED:", job_id, flush=True)
             continue
@@ -144,7 +172,7 @@ def check_previously_audited_ids(page):
         if job_id == 145463 and "description" in (translation.get("missing") or []):
             # One repeat request measures whether accepted partial work survives
             # a retry. Do not print or persist the employer's description.
-            repeat = page.request.get(f"{ORIGIN}/api/jobs/{job_id}?lang={language}", timeout=120000)
+            repeat = read_public(lambda: page.request.get(f"{ORIGIN}/api/jobs/{job_id}?lang={language}", timeout=120000))
             if repeat.ok:
                 again = repeat.json()
                 next_translation = again.get("translation") or {}
@@ -163,7 +191,7 @@ def check_publisher_language_notice(page, catalogs):
     # Do not download or alter the publisher's restricted vacancy text.
     page.route("https://humanitairejobs.org/widget/**", lambda route: route.abort())
     try:
-        page.goto(ORIGIN + "/?country=KM", wait_until="domcontentloaded", timeout=60000)
+        open_page(page, ORIGIN + "/?country=KM")
         picker = page.locator("select.language-choice")
         for language in ("vi", "zh-Hans"):
             picker.select_option(language)
@@ -187,7 +215,7 @@ def main():
         context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
-            page.goto(ORIGIN, wait_until="domcontentloaded", timeout=60000)
+            open_page(page, ORIGIN)
             if page.locator('form[action="/agreement"]').count():
                 # A fresh, anonymous test browser only accepts our reviewed production edition.
                 terms_dir = ROOT.parents[2] / "backend/data/visitor_terms/2026-12-08"
@@ -195,7 +223,10 @@ def main():
                 edition = "2026-12-08." + hashlib.sha256(json.dumps(texts, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
                 assert page.locator('input[name="edition"]').input_value() == edition
                 page.get_by_role("checkbox").check()
-                page.locator('button[value="accept"]').click()
+                with page.expect_response(lambda r: r.request.method == "POST" and r.url == ORIGIN + "/agreement") as receipt:
+                    page.locator('button[value="accept"]').click()
+                assert receipt.value.status == 303, f"Agreement submission: HTTP {receipt.value.status}"
+                open_page(page, ORIGIN)
             picker = page.locator("select.language-choice")
             expect(picker).to_be_visible(timeout=60000)
             assert set(picker.locator("option").evaluate_all("options => options.map(option => option.value)")) == {"auto", *languages}
@@ -232,10 +263,7 @@ def main():
             title = card.locator(".job-title").inner_text()
             pay = card.locator(".pay")
             card_pay = pay.inner_text() if pay.count() else None
-            with page.expect_response(lambda r: "/api/jobs/" in r.url and "lang=vi" in r.url, timeout=90000) as detail:
-                card.get_by_role("button", name="Xem chi tiết").click()
-            response = detail.value
-            assert response.ok, "Production detail response status: " + str(response.status)
+            response = open_detail(page, card, lambda r: "/api/jobs/" in r.url and "lang=vi" in r.url)
             data = response.json()
             dialog = page.get_by_role("dialog")
             if data.get("description"):
