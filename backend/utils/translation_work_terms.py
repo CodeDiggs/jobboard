@@ -42,6 +42,25 @@ APPLICATION_DATE_CONTEXT = re.compile(r"\b(?:sista ansökningsdag(?:en)?(?: är)
 POLICE_RECORDS = r"belastnings- och misstankeregist(?:er|ret|ren)"
 RECORD_BEFORE_EMPLOYMENT = re.compile(
     rf"\butdrag ur Polismyndighetens {POLICE_RECORDS} (?:ska|skall) uppvisas (?:före|innan) anställning\b", re.I)
+LEAVE_TYPES = {
+    'lediga dagar': 'days_off', 'extra lediga dagar': 'additional_days_off',
+    'extra ledighet': 'additional_leave', 'extra betald ledighet': 'additional_paid_leave',
+    'fler semesterdagar': 'more_annual_leave_days', 'extra semesterdagar': 'more_annual_leave_days',
+}
+LEAVE_EXCHANGE = re.compile(
+    r"\b(?:(?:(?P<offer>vidare erbjuds|vi erbjuder även|vi erbjuder våra medarbetare förmåner så ?som) )?"
+    r"(?P<with_wellness>friskvårdsbidrag (?:och|samt) ))?"
+    r"(?P<option>möjlighet(?:en)? att |möjlighet(?:en)? till (?=utbyte av ))?"
+    r"(?:byta(?: ut)?|växla|utbyte av) (?:ditt |sitt )?(?P<pay>semester(?:dags)?tillägg)(?:et)? "
+    r"(?:mot|till) (?P<leave>" + '|'.join(LEAVE_TYPES) + r")\b", re.I)
+HR_ROLES = {'hr-administratör': 'hr_administrator', 'hr-specialist': 'hr_specialist', 'rekryteringschef': 'recruitment_manager'}
+CONTACT_NAME = r"[A-ZÀ-ÖØ-Þ][^\W\d_]*(?:[-’'][^\W\d_]+)*"
+PROTECTED_CONTACT = re.compile(
+    r"\b(?i:för dig med skyddade personuppgifter hänvisar vi till) (?P<role>(?i:" + '|'.join(HR_ROLES) +
+    rf")) (?P<person>{CONTACT_NAME}(?: {CONTACT_NAME}){{1,3}}) (?i:för (?:vidare|mer) information (?:kring|om) hur du ansöker)\b")
+PROTECTED_CONTACT_IN_AD = re.compile(
+    r"\bom du har skyddade personuppgifter ber vi dig (?:att )?kontakta (?:den )?kontaktpersonen "
+    r"som (?:finns |är )?angiven i annonsen\b", re.I)
 
 
 def employment_spans(text, kind, target, terms):
@@ -124,6 +143,22 @@ def employment_spans(text, kind, target, terms):
             role = term('with_responsibility', role=role, scope=term(DEPARTMENTS[match['also'].casefold()]))
         yield match, role
     if kind == 'description':
+        for match in re.finditer(r'\bfriskvårdsbidrag(?:et)?\b', text, re.I):
+            yield match, term('wellness_allowance')
+        for match in LEAVE_EXCHANGE.finditer(text):
+            pay = 'leave_pay_per_day' if match['pay'].casefold() == 'semesterdagstillägg' else 'leave_pay_supplement'
+            template = 'leave_exchange_option' if match['option'] else 'leave_exchange'
+            wording = term(template, pay=term(pay), leave=term(LEAVE_TYPES[match['leave'].casefold()]))
+            if match['with_wellness']:
+                wording = format_list([term('wellness_allowance'), wording], locale=locale)
+                if match['offer']:
+                    offer = 'employee_benefits_include' if 'förmåner' in match['offer'].casefold() else 'additional_benefits_include'
+                    wording = term(offer, benefits=wording)
+            yield match, wording
+        for match in PROTECTED_CONTACT.finditer(text):
+            yield match, term('protected_contact_application', person=match['person'], role=term(HR_ROLES[match['role'].casefold()]))
+        for match in PROTECTED_CONTACT_IN_AD.finditer(text):
+            yield match, term('protected_contact_in_ad')
         for match in FUNCTION_LIST.finditer(text):
             yield match, functions(match[0])
         for match in re.finditer(r'\bengagerad och drivande sektionschef\b', text, re.I):
