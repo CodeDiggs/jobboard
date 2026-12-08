@@ -824,7 +824,8 @@ else:
         field = ListingField("description", source, "sv")
         results = []
         # The final check compares against Swedish even if the first translation lost the term.
-        def pivot(pair, fields, store):
+        def pivot(pair, fields, store, literal_maps=None):
+            self.assertFalse(literal_maps)
             for index in fields:
                 yield index, "The role includes teaching and a treatment." if pair == "sv-en" else bad
         with patch.object(offline_translation, "source_language", return_value="sv"), \
