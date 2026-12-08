@@ -12,6 +12,12 @@ from utils.countries import country_code, location_country
 AGENT = "CodeDiggsJobBoard/1.0 (+https://codediggs.com/)"
 
 
+class PublisherHTTPError(ValueError):
+    def __init__(self, host, status):
+        self.status = status
+        super().__init__(f"{host} returned HTTP {status}; expected a complete response")
+
+
 class PublisherRateLimit(ValueError):
     def __init__(self, host, retry_after):
         now = int(unix_time())
@@ -53,7 +59,7 @@ def fetch_response(url, **kwargs):
         response.close()
         if status == 429:
             raise PublisherRateLimit(urlsplit(url).hostname, retry_after)
-        raise ValueError(f"{urlsplit(url).hostname} returned HTTP {status}; expected a complete response")
+        raise PublisherHTTPError(urlsplit(url).hostname, status)
     return response
 
 

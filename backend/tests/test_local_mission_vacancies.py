@@ -71,6 +71,51 @@ class LocalMissionTests(unittest.TestCase):
             self.assertIsNone(eeas.detail(soup(document),"NZ",url,until-1))
         self.assertIsNone(eeas.detail(soup(html),"NZ",url,until))
 
+    def test_geneva_mission_is_independent_of_bern_and_removes_closed_placements(self):
+        source = "eeasungeneva"
+        index_url = eeas.CATALOG[source]["site"]
+        path = "/delegations/un-geneva/traineeships_en"
+        url = eeas.HOST + path
+        cutoff = int(datetime(2026, 12, 12, 23, tzinfo=timezone.utc).timestamp())
+        index = ('<h1>Vacancies</h1><div class="view-filterpage-vacancies"><div class="node--type-vacancy">'
+                 f'<h3 class="card-title"><a href="{path}">Traineeships</a></h3>'
+                 '<span class="vacancy expiring_soon"></span>'
+                 '<div class="field--name-field-category"><div class="field__item">Trainee</div></div></div></div>')
+        article = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-469633">'
+                   '<article class="node--type-vacancy node--view-mode-full"><h1>Funded traineeships in Geneva</h1>'
+                   '<span class="vacancy expiring_soon"></span><p>Each selected trainee receives a monthly grant.</p>'
+                   '<div class="field--name-field-category"><div class="field__item">Trainee</div></div>'
+                   '<div class="field--name-field-location-text"><div class="field__item">Geneva</div></div>'
+                   '<div class="field--name-field-deadline"><time datetime="2026-12-13">13.12.2026</time></div>'
+                   '<a href="mailto:delegation-geneva-internship@eeas.europa.eu">Apply</a></article></body></html>')
+
+        def collect(index_html=index, notice=article, now=cutoff - 1):
+            def read(request_url):
+                if request_url == index_url:
+                    return soup(index_html)
+                self.assertEqual(request_url, url)
+                if isinstance(notice, Exception):
+                    raise notice
+                return soup(notice)
+
+            with patch.object(eeas, "page", side_effect=read), patch.object(eeas.time, "time", return_value=now):
+                return list(eeas.fetch_delegation(source))
+
+        job, = collect()
+        self.assertEqual((job["country"], job["region"], job["apply_url"], job["expires_at"]),
+                         ("Switzerland", "Geneva", url, cutoff))
+        self.assertIsNone(eeas.detail(soup(article), "CH", url, cutoff - 1))
+        self.assertEqual(collect(index.replace("/un-geneva/", "/switzerland/")), [])
+        self.assertEqual(collect(index.replace("expiring_soon", "expired")), [])
+        for status in (404, 410):
+            self.assertEqual(collect(notice=eeas.PublisherHTTPError("www.eeas.europa.eu", status)), [])
+        with self.assertRaises(eeas.PublisherHTTPError):
+            collect(notice=eeas.PublisherHTTPError("www.eeas.europa.eu", 503))
+        for changed in (article.replace(">Geneva<", ">Geneva, New York<"), article.replace("monthly grant", "certificate"),
+                        article.replace("mailto:", ""), article.replace("expiring_soon", "expired")):
+            self.assertEqual(collect(notice=changed), [])
+        self.assertEqual(collect(now=cutoff), [])
+
     def test_guyana_funded_placement_requires_matching_country_and_host(self):
         url = eeas.HOST + "/delegations/guyana/example_en"
         html = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-321">'
