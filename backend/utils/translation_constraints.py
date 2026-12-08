@@ -10,6 +10,7 @@ from babel.dates import format_date, format_skeleton, get_month_names
 
 from utils.site_language import formatting_locale, ui_text
 from utils.translation_text import SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
+from utils.translation_work_terms import VIDEO, employment_spans
 
 TERMS = json.loads((Path(__file__).resolve().parents[1] / "data" / "reviewed_translation_terms.json").read_text())
 MONTHS = {v.casefold(): k for k, v in get_month_names("wide", locale="sv").items()}
@@ -54,9 +55,19 @@ def source_domain(text):
     return ""
 
 
-def contextual_source(text, target, domain):
+def contextual_source(text, target, domain, kind):
     text = MOTIVATION.sub(r"\1motivation", text)
     text = ADVANTAGE.sub(r"\1en fördel", text)
+    text = re.sub(r"(?i)\b(?:ses|betraktas|räknas) som meriterande\b", "räknas som en fördel", text)
+    text = re.sub(r"\bsom sektionschef\b", "i rollen som chef för avdelningen", text, flags=re.I)
+    text = re.sub(r"\b(?:det )?kollegiala lärandet\b|\bkollegialt lärande\b",
+                  "gemensamt lärande mellan kollegor", text, flags=re.I)
+    if kind == "description" and target in ("ja", "zh-Hans", "zh-Hant"):
+        text = re.sub(r"\bsektionschef\b", "chef för avdelningen", text, flags=re.I)
+    if kind == "description" and target == "ja":
+        counts = {"två": "2", "tre": "3", "fyra": "4", "fem": "5", "sex": "6", "sju": "7", "åtta": "8", "nio": "9", "tio": "10"}
+        text = re.sub(r"\b(" + "|".join(counts) + r")(?= skolor\b)",
+                      lambda m: counts[m[0].casefold()], text, flags=re.I)
     text = ASPIRATION.sub(r"\1framstående \2", text)
     text = re.sub(r"(?i)\b(ser fram emot) (din|er) ansökan(?=[.!?]|$)", r"\1 att få \2 ansökan om anställning", text)
     if SV_RECRUITMENT.search(text):
@@ -65,6 +76,12 @@ def contextual_source(text, target, domain):
     if target != "en" and EN_RECRUITMENT.search(text):
         text = EN_APPLICATION.sub("your application for employment", text)
     if domain == "industry" and not DIGITAL.search(text):
+        text = re.sub(r"\b5S(?=, daglig styrning\b)", "5S-metoden", text)
+        text = re.sub(r"\bdriva(?= och utveckla förbättringsarbete\b)", "Leda", text, flags=re.I)
+        if re.search(r"\b(?:järnvägsspår|skrot|stålverk|vågstation)\b", text, re.I):
+            text = re.sub(r"\bvågsystem\b", "utrustning för vägning", text, flags=re.I)
+            text = re.sub(r"\bradiakportal\b", "portal för mätning av radioaktiv strålning", text, flags=re.I)
+            text = re.sub(r"\bglödskal\b", "järnoxid från ytan på upphettat stål", text, flags=re.I)
         for pattern, meaning in ((r"\bsiteledningen\b", "ledningen för anläggningen"),
                                  (r"\bsitens\b", "anläggningens"), (r"\bsiten\b", "anläggningen"),
                                  (r"\b(vår|denna) site\b", r"\1 anläggning")):
@@ -83,6 +100,7 @@ def contextual_source(text, target, domain):
 
 INITIAL = r"[A-ZÀ-ÖØ-Þ][^\W\d_]*(?:[-’'][^\W\d_]+)*"
 ORGANISATION = re.compile(rf"(?<!\w)(?:{INITIAL}[ \t]+){{1,5}}(?:Gymnasiet|Gymnasium|Universitet|Aktiebolag|AB|GmbH|Ltd|LLC)(?!\w)")
+NAMED_CONTACT = re.compile(rf"\b(?i:HR-administratör|HR-specialist|rekryteringschef) (?P<person>{INITIAL}(?: {INITIAL}){{1,3}})\b")
 LEADING = re.compile(r"^(?:(?:At|By|From|In|Visit|Hos|Om|På|Till|Vid|Vi|Från|För|En|Ett)\s+)+")
 ACRONYM = r"[A-Z]{2,}(?:[&/.-][A-Z]+)*"
 ROLE_TITLE = re.compile(rf"(?:(?P<level>Senior|Junior) )?(?P<code>{ACRONYM})\s+(?P<role>Manager|Engineer|Analyst|Coordinator|Director|Specialist|Technician|Officer)")
@@ -142,7 +160,7 @@ def constrained_text(field, target):
     if field.kind not in ("title", "description") or TOKEN.search(field.text):
         return None
     domain = field.domain or source_domain(field.text)
-    text = contextual_source(field.text, target, domain)
+    text = contextual_source(field.text, target, domain, field.kind)
     spans = []
     language = field.language
 
@@ -155,6 +173,11 @@ def constrained_text(field, target):
     if field.kind == "description" and (heading := re.fullmatch(r"(?i:kontakt|contact|contacto)([:：]?)", text)):
         punctuation = ("：" if target in ("ja", "zh-Hans", "zh-Hant") else " :" if target == "fr" else ":") if heading[1] else ""
         add(heading, TERMS["contact_heading"][target] + punctuation)
+    for match, wording in employment_spans(text, field.kind, target, TERMS):
+        add(match, wording, "sv")
+    if field.kind == "description" and (video := VIDEO.search(text)):
+        wording = TERMS["company_video"][target].format(company=video["company"])
+        spans.append((video.start("company"), video.end(), wording))
 
     for regex, key in ((WORKLOAD, "workload"), (START, "start_by_agreement"), (COVER, "cover_position"),
                        (END, "expected_until"), (EXTENT, "approximate_workload")):
@@ -205,10 +228,12 @@ def constrained_text(field, target):
         name = LEADING.sub("", m[0])
         if " " in name:
             spans.append((m.end() - len(name), m.end(), name))
+    for m in NAMED_CONTACT.finditer(text):
+        spans.append((*m.span("person"), m["person"]))
     # Protect the whole contact token through every pivot. The surrounding sentence
     # still goes to the model. Azure already protects simple numeric facts as HTML.
     for m in fact_matches(text):
-        if "@" in m[0] or "://" in m[0]:
+        if "@" in m[0] or "://" in m[0] or m[0].lower().startswith("www."):
             add(m, m[0])
     if field.kind == "description":
         for m in TECHNICAL_CODE.finditer(text):
