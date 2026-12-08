@@ -102,6 +102,37 @@ class EmploymentTermsTests(unittest.TestCase):
         name = constrained_text(field._replace(text='Kontakta HR-specialist Björn Åström för information.'), 'vi')
         self.assertEqual(name.literal_slots, (('XQZ0', 'Björn Åström'),))
 
+    def test_exchanging_a_pay_supplement_retains_the_kind_of_leave(self):
+        cases = [
+            ('Möjlighet att byta ut semesterdagstillägg mot lediga dagar', 'ngày nghỉ', False),
+            ('Möjlighet till utbyte av semesterdagstillägg mot extra betald ledighet', 'thời gian nghỉ thêm có hưởng lương', True),
+            ('Växla ditt semestertillägg mot fler semesterdagar', 'ngày phép năm bổ sung', False),
+        ]
+        for source, leave, paid in cases:
+            for target in LANGUAGES:
+                plan = constrained_text(ListingField('description', source, 'sv'), target)
+                self.assertTrue(plan.entirely_known)
+                value = plan.restore(plan.text)
+                if target == 'vi':
+                    self.assertIn('khoản tiền trả thêm', value)
+                    self.assertIn(leave, value)
+                    self.assertEqual('có hưởng lương' in value, paid)
+        for source in ('Byta semesterdagar mot pengar', 'Växla semestertillägg mot tre lediga dagar'):
+            self.assertIsNone(constrained_text(ListingField('description', source, 'sv'), 'vi'))
+        conditional = ListingField('description', 'Möjlighet att växla semesterdagstillägg mot fler semesterdagar om verksamheten tillåter.', 'sv')
+        self.assertIn('om verksamheten tillåter', constrained_text(conditional, 'vi').text)
+
+    def test_protected_contact_instructions_keep_the_recipient_and_do_not_add_a_name(self):
+        named = 'För dig med skyddade personuppgifter hänvisar vi till HR-specialist Åsa Björk för mer information om hur du ansöker.'
+        unnamed = 'Om du har skyddade personuppgifter ber vi dig att kontakta den kontaktpersonen som finns angiven i annonsen.'
+        for target in LANGUAGES:
+            for source in (named, unnamed):
+                plan = constrained_text(ListingField('description', source, 'sv'), target)
+                self.assertTrue(plan.entirely_known)
+                self.assertEqual('Åsa Björk' in plan.restore(plan.text), source == named)
+        different = ListingField('description', 'Om du har skyddade personuppgifter ska du inte använda formuläret.', 'sv')
+        self.assertIsNone(constrained_text(different, 'vi'))
+
     def test_grade_ranges_dates_and_employer_figures_are_typed_separately(self):
         field = ListingField('description', 'årskurs 4-6', 'sv')
         self.assertEqual(constrained_text(field, 'ja').restore('XQZ0'), '第4学年から第6学年')
