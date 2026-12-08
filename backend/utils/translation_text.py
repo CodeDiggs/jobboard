@@ -68,6 +68,7 @@ class ListingField(NamedTuple):
     context: str = ''
     detection_text: str = ''
     domain: str = ''
+    literal_slots: tuple = ()
 
 
 def title_parts(field, target):
@@ -533,12 +534,18 @@ def fact_matches(text):
     return matches
 
 
-def fact_counts(text):
-    return Counter(match[0] for match in fact_matches(text))
+def fact_counts(text, *, normalize_percent=False):
+    values = (match[0] for match in fact_matches(text))
+    if normalize_percent:
+        # Spacing before a percentage sign is typographic. Keep the amount,
+        # sign, order and every other part of a protected fact exact.
+        values = (re.sub(r"(?<=\d)[ \u00a0\u202f]+(?=[%‰]$)", "", value)
+                  if value[0].isdigit() else value for value in values)
+    return Counter(values)
 
 
 def facts_preserved(source, value):
-    return (fact_counts(source) == fact_counts(value)
+    return (fact_counts(source, normalize_percent=True) == fact_counts(value, normalize_percent=True)
             and re.findall(r'\d+', source) == re.findall(r'\d+', value))
 
 

@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from unicodedata import category, name
 
 from babel.dates import format_date, format_skeleton, get_month_names
 
@@ -88,10 +89,12 @@ ROLE_TITLE = re.compile(rf"(?:(?P<level>Senior|Junior) )?(?P<code>{ACRONYM})\s+(
 TOKEN = re.compile(r"XQZ[0-9]+", re.I)
 BOUNDED_TOKEN = re.compile(r"(?<![A-Za-z0-9_])XQZ[0-9]+(?![A-Za-z0-9_])")
 BYTE_RUN = re.compile(r"(?:<0x[0-9A-Fa-f]{2}>)+")
+HAN_LETTERS = ("CJK UNIFIED IDEOGRAPH",)
+TARGET_SCRIPTS = {"ja": ("HIRAGANA", "KATAKANA", *HAN_LETTERS), "zh-Hans": HAN_LETTERS, "zh-Hant": HAN_LETTERS}
 
 
-def decode_model_bytes(value, source):
-    """SentencePiece byte fallback can surface individual UTF-8 bytes in a copied name."""
+def decode_model_bytes(value, source, target=None):
+    """Decode valid SentencePiece UTF-8 for copied text or letters of the target script."""
     if "<0x" not in value:
         return value
     if "<0x" in source:
@@ -100,7 +103,10 @@ def decode_model_bytes(value, source):
     def decoded(match):
         raw = bytes(int(digits, 16) for digits in re.findall(r"<0x([\da-fA-F]{2})>", match[0]))
         chars = raw.decode("utf-8")
-        if not chars.isprintable() or chars not in source:
+        scripts = TARGET_SCRIPTS.get(target, ("LATIN",))
+        target_letters = target and all(not ch.isascii() and category(ch).startswith("L") and
+                                        name(ch, "").startswith(scripts) for ch in chars)
+        if not chars.isprintable() or (chars not in source and not target_letters):
             raise ValueError
         return chars
 
@@ -116,6 +122,7 @@ class ConstrainedText:
     text: str
     replacements: tuple
     language: str
+    literal_slots: tuple
 
     def restore(self, value):
         # A dropped, duplicated, invented or reordered marker invalidates this candidate.
@@ -144,6 +151,10 @@ def constrained_text(field, target):
         spans.append((match.start(), match.end(), replacement))
         if hint:
             language = hint
+
+    if field.kind == "description" and (heading := re.fullmatch(r"(?i:kontakt|contact|contacto)([:：]?)", text)):
+        punctuation = ("：" if target in ("ja", "zh-Hans", "zh-Hant") else " :" if target == "fr" else ":") if heading[1] else ""
+        add(heading, TERMS["contact_heading"][target] + punctuation)
 
     for regex, key in ((WORKLOAD, "workload"), (START, "start_by_agreement"), (COVER, "cover_position"),
                        (END, "expected_until"), (EXTENT, "approximate_workload")):
@@ -207,10 +218,13 @@ def constrained_text(field, target):
         add(m, TERMS["teaching_licence"][target], "sv")
     if not spans and text == field.text:
         return None
-    parts, replacements, end = [], [], 0
+    parts, replacements, literal_slots, end = [], [], [], 0
     for left, right, replacement in sorted(spans, key=lambda s: (s[0], -s[1])):
         if left >= end:
-            parts.extend((text[end:left], f"XQZ{len(replacements)}"))
+            marker = f"XQZ{len(replacements)}"
+            parts.extend((text[end:left], marker))
+            if replacement == text[left:right]:
+                literal_slots.append((marker, replacement))
             replacements.append(replacement)
             end = right
     parts.append(text[end:])
@@ -219,4 +233,4 @@ def constrained_text(field, target):
     # In other contexts this verb can literally refer to power or propulsion.
     if len(replacements) == 2 and all(ORGANISATION.fullmatch(v) for v in replacements):
         body = re.sub(r"^(XQZ0) drivs av (XQZ1[.!]?)$", r"\1 förvaltas av \2", body, flags=re.I)
-    return ConstrainedText(body, tuple(replacements), language)
+    return ConstrainedText(body, tuple(replacements), language, tuple(literal_slots))

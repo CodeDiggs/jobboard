@@ -8,7 +8,8 @@ from functools import lru_cache
 from pathlib import Path
 
 from utils.site_language import ui_text
-from utils.translation_constraints import OTHER_EDUCATION, SCHOOL_PUPIL, decode_model_bytes
+from utils.translation_constraints import OTHER_EDUCATION, SCHOOL_PUPIL
+from utils.translation_decoding import translate_line
 from utils.translation_models import load_model, manifest
 from utils.translation_text import ListingField, NOTICE, facts_preserved, plausible_output, same_wording, title_parts
 from utils.specialist_terms import specialist_meaning_preserved
@@ -66,7 +67,7 @@ def title_case(text):
     return lowered[:1].upper() + lowered[1:]
 
 
-def leg(pair, fields, store):
+def leg(pair, fields, store, literal_maps=None):
     if not fields:
         return
     try:
@@ -83,9 +84,12 @@ def leg(pair, fields, store):
                 clauses = re.split(r'[.!?。！？]', line)
                 if any(len(clause) > 600 or sum('\u3400' <= char <= '\u9fff' for char in clause) > 160 for clause in clauses):
                     break  # Very long sentence units may be silently truncated by the model.
-                paragraphs.append(engine.translate_long(line) if line.strip() else line)
+                value = translate_line(engine, line, target, (literal_maps or {}).get(index, ())) if line.strip() else line
+                if value is None:
+                    break
+                paragraphs.append(value)
             else:
-                value = decode_model_bytes('\n'.join(paragraphs).strip(), source)
+                value = '\n'.join(paragraphs).strip()
                 if (value and not same_wording(source, value)
                         and plausible_output(source, value, target)):
                     yield index, value
@@ -110,6 +114,7 @@ def pivot_batches(items):
 def translate(fields, target, store, emit):
     destination = MODEL_LANG.get(target, target)
     groups = defaultdict(dict)
+    literal_maps = {i: field.literal_slots for i, field in enumerate(fields) if field.literal_slots}
     notices = set()
     suffixes = {}
     for index, field in enumerate(fields):
@@ -164,7 +169,7 @@ def translate(fields, target, store, emit):
                     if re.search(r'\bnärvaro\b', original, re.I):
                         value = re.sub(r'\battendance\b(?! (?:at|in)\b)', 'attendance at school', value, flags=re.I)
                     intermediate[index] = value
-        for index, value in leg('en-' + destination, intermediate, store):
+        for index, value in leg('en-' + destination, intermediate, store, literal_maps):
             finish(index, value)
 
     english = groups.pop('en', {})
@@ -172,11 +177,11 @@ def translate(fields, target, store, emit):
         if source + '-en' not in manifest():
             continue
         if destination == 'en':
-            for index, value in leg(source + '-en', items, store):
+            for index, value in leg(source + '-en', items, store, literal_maps):
                 finish(index, value)
             continue
         for batch in pivot_batches(items):
-            intermediate = dict(leg(source + '-en', batch, store))
+            intermediate = dict(leg(source + '-en', batch, store, literal_maps))
             if english:
                 intermediate.update(english)
                 english = {}
