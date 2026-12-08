@@ -309,7 +309,7 @@ class OccupationWordingTests(unittest.TestCase):
             ('leforem', 'Comptable (H/F/X)', 'Kế toán viên (H/F/X)'),
             ('uradprace', 'POMOCNÝ / Á KUCHAŘ / KA (DPČ)', 'Phụ bếp (DPČ)'),
             ('uradprace', 'Učitelé všeobecně vzdělávacích předmětů na středních školách (m/ž)',
-             'Giáo viên dạy các môn văn hóa ở bậc trung học phổ thông (m/ž)'),
+             'Giáo viên dạy các môn văn hóa ở bậc trung học phổ thông (nam/nữ)'),
         )
         for source, title, expected in fixtures:
             with self.subTest(title=title):
