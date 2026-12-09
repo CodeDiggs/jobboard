@@ -27,6 +27,39 @@ class TranslationInputTests(unittest.TestCase):
         self.ctx.push()
         self.addCleanup(self.ctx.pop)
 
+    def test_bare_employer_paths_survive_translation_pivots(self):
+        from utils.translation_text import BARE_WEB_PATH, fact_matches
+
+        for ref in ('gnesta.se/anstallningsformaner', 'jobs.example.org/careers/role-7?lang=sv&ref=4#benefits'):
+            source = f'Läs mer på {ref}.'
+            item = ListingField('description', source, 'sv')
+            self.assertEqual([m[0] for m in fact_matches(source)], [ref])
+            for lang in LANGUAGES:
+                plan = constrained_text(item, lang)
+                self.assertIn(('XQZ0', ref), plan.literal_slots)
+                self.assertEqual(plan.restore('XQZ0 で詳細をご確認ください。'), ref + ' で詳細をご確認ください。')
+            self.assertFalse(facts_preserved(source, source.replace(ref, ref + 's')))
+        self.assertIsNone(BARE_WEB_PATH.search('Datum 2026.12/09.'))
+
+    def test_benefit_examples_and_staff_lower_bound_are_preserved(self):
+        source = 'Du har flera fina anställningsförmåner, till exempel utökad föräldraledighet och ett bra försäkringsskydd.'
+        for lang in LANGUAGES:
+            item = ListingField('description', source, 'sv')
+            plan = constrained_text(item, lang)
+            self.assertTrue(plan.entirely_known, lang)
+            rendered = plan.restore(plan.text)
+            self.assertIn(TERMS['extended_parental_leave'][lang], rendered)
+            self.assertIn(TERMS['good_insurance_cover'][lang], rendered)
+            self.assertNotIn(TERMS['wellness_allowance'][lang], rendered)
+        item = ListingField('description', 'Vi har över 3 400 anställda.', 'sv')
+        plan = constrained_text(item, 'vi')
+        self.assertEqual(plan.restore(plan.text), 'Chúng tôi có hơn 3.400 nhân viên.')
+        unknown = source.replace('och', 'eller')
+        plan = constrained_text(ListingField('description', unknown, 'sv'), 'vi')
+        self.assertFalse(plan and plan.entirely_known)
+        acronym = constrained_text(ListingField('description', 'IFO ansvarar för individuellt stöd.', 'sv'), 'ja')
+        self.assertEqual(acronym.literal_slots, (('XQZ0', 'IFO'),))
+
     def test_retry_keeps_age_ranges_and_statute_numbers(self):
         model = Mock()
         model.translate_long.side_effect = ['Prise en charge des enfants de 0 à 18 ans.',
