@@ -39,15 +39,19 @@ def normalize(text):
     return " ".join(unicodedata.normalize("NFKC", text).split())
 
 
-def snapshot(html, anchor, source_id=None):
+def snapshot(html, anchor, source_id=None, *, root_selector=None, keep_forms=False, required=()):
     doc = BeautifulSoup(html, "html.parser")
-    root = doc.select_one("main, [role=main], #content") or doc.body
+    # Some official CMS pages wrap substantive text inside a form. Only
+    # explicitly reviewed sources may select a different root or keep it.
+    root = doc.select_one(root_selector) if root_selector else (doc.select_one("main, [role=main], #content") or doc.body)
     if root is None:
         raise ValueError("missing document content")
-    for node in root.select("script, style, noscript, nav, footer, header, form, [aria-hidden=true], .govuk-feedback"):
+    ignored = "script, style, noscript, nav, footer, header, [aria-hidden=true], .govuk-feedback"
+    ignored += ", input, button, textarea, select" if keep_forms else ", form"
+    for node in root.select(ignored):
         node.decompose()
     text = normalize(root.get_text(" ", strip=True))
-    if normalize(anchor).casefold() not in text.casefold() or len(text) < 80:
+    if len(text) < 80 or any(normalize(a).casefold() not in text.casefold() for a in (anchor, *required)):
         raise ValueError("expected official passage not found")
     result = {"digest": hashlib.sha256(text.encode("utf-8")).hexdigest()}
     if source_id == "gb-visitor":
@@ -154,7 +158,10 @@ def fetch_source(session, source, robots_cache):
         data = get_bytes(session, source["url"], kind=kind)
         if kind == "pdf":
             return pdf_snapshot(data, source["anchor"])
-        return snapshot(data, source["anchor"], source["id"])
+        return snapshot(data, source["anchor"], source["id"],
+                        root_selector=source.get("root_selector"),
+                        keep_forms=source.get("keep_forms", False),
+                        required=source.get("required", ()))
     except CheckFailure as error:
         if error.block_host:
             robots_cache[origin] = error
