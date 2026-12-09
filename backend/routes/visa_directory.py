@@ -4,7 +4,7 @@ import unicodedata
 from datetime import datetime, timezone
 from xml.etree import ElementTree as ET
 
-from flask import Blueprint, Response, abort, current_app, redirect, render_template, request, url_for
+from flask import Blueprint, Response, abort, current_app, redirect, request, url_for
 
 from utils.countries import COUNTRIES, find_country
 from utils.site_language import CATALOGS, COOKIE, LANGUAGES, formatting_locale, reading_language, ui_text
@@ -87,7 +87,8 @@ def page(mode, *, code=None, q="", country=None):
                                               content_language=language if language in v["text"] else "en")
                                          for v in upcoming]))
     updates = records(state, country)
-    response = Response(render_template("visa_directory.html", mode=mode, labels=labels, language=language,
+    template = current_app.jinja_env.get_template("visa_directory.html")
+    response = Response(template.render(mode=mode, labels=labels, language=language,
                          languages=LANGUAGES, choice=reader.choice, automatic=reader.automatic,
                          t=lambda key, **values: ui_text(language, key, **values),
                          destinations=destinations, code=code, q=q, country=country, guide=guide,
