@@ -603,37 +603,47 @@ def tutoring_title(field, target):
 
 EEAS_TRAINEESHIP = re.compile(
     r"(?P<notice>EEAS vacancy:\s*)?funded traineeship(?P<plural>s?) for young graduates at the "
-    r"(?:EU|European Union) Delegation (?:to|in) (?P<host>[^\n]+?)"
+    r"(?:EU|European Union) (?:Delegation (?:to|in)|(?P<permanent>Permanent Mission) to) (?P<host>[^\n]+?)"
     r"(?:\s+[-–—]\s+(?P<section>Political, Press and Information Section|Multiple sections))?", re.I)
-EEAS_MISSIONS_VI = {
-    "switzerland and liechtenstein": "Phái đoàn Liên minh châu Âu phụ trách Thụy Sĩ và Liechtenstein",
-    "guyana, suriname and caricom": "Phái đoàn Liên minh châu Âu phụ trách Guyana, Suriname và Cộng đồng Caribe (CARICOM)",
-    "the united nations and other international organisations in geneva":
-        "Phái đoàn Liên minh châu Âu bên cạnh Liên Hợp Quốc và các tổ chức quốc tế khác tại Geneva",
+EEAS_HEADINGS = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'reviewed_eeas_traineeships.json').read_text(encoding='utf-8'))
+EEAS_ORGANIZATIONS = {
+    "the world trade organization": "wto",
+    "the united nations and other international organizations in geneva": "un_geneva",
+}
+EEAS_REGIONS_VI = {
+    "switzerland and liechtenstein": "phụ trách Thụy Sĩ và Liechtenstein",
+    "guyana, suriname and caricom": "phụ trách Guyana, Suriname và Cộng đồng Caribe (CARICOM)",
 }
 
 
 def eeas_traineeship_title(field, target):
-    if target != "vi" or CATALOG.get(field.source, {}).get("collector") != "eeas":
+    if CATALOG.get(field.source, {}).get("collector") != "eeas":
         return None
     match = EEAS_TRAINEESHIP.fullmatch(field.text.strip())
     if not match:
         return None
-    mission = EEAS_MISSIONS_VI.get(match["host"].casefold())
-    if not mission:
-        country = find_country(match["host"])
-        if not country or not (place := Locale.parse("vi").territories.get(country.code)):
-            return None
-        mission = f"Phái đoàn Liên minh châu Âu tại {place}"
-    placement = "Các vị trí thực tập có tài trợ" if match["plural"] else "Chương trình thực tập có tài trợ"
-    heading = placement + " dành cho người mới tốt nghiệp"
-    if (match["section"] or "").casefold() == "multiple sections":
-        heading += " tại nhiều bộ phận của " + mission
+    host = match["host"].casefold().replace("organisation", "organization")
+    organization = EEAS_ORGANIZATIONS.get(host)
+    if organization and target == "en":
+        return field.text
+    words = EEAS_HEADINGS.get(target)
+    if not words:
+        return None
+    if organization:
+        relationship = words[organization]
+    elif target == "vi" and host in EEAS_REGIONS_VI:
+        relationship = EEAS_REGIONS_VI[host]
+    elif target == "vi" and (country := find_country(match["host"])) and (place := Locale.parse("vi").territories.get(country.code)):
+        relationship = f"tại {place}"
     else:
-        heading += " – " + mission
-        if match["section"]:
-            heading += " (Ban Chính trị, Báo chí và Thông tin)"
-    return ("Thông báo tuyển dụng của EEAS: " if match["notice"] else "") + heading
+        return None
+    mission = words["permanent" if match["permanent"] else "delegation"].format(host=relationship)
+    placement = words["plural" if match["plural"] else "singular"]
+    section = (match["section"] or "").casefold()
+    heading = words["multiple" if section == "multiple sections" else "title"].format(mission=mission, placement=placement)
+    if section and section != "multiple sections":
+        heading += f" ({words['section']})"
+    return (words["notice"] + ": " if match["notice"] else "") + heading
 
 
 def reviewed_occupation(field, target):
