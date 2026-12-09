@@ -100,6 +100,10 @@ def detail_check(row, jid, label, revision):
         "original_description_sha256": hashlib.sha256(original.encode()).hexdigest(),
         "translated_description_sha256": hashlib.sha256(description.encode()).hexdigest(),
         "source_excerpt": excerpt(original, source_terms), "translated_excerpt": excerpt(description, terms),
+        # Capture the relevant employer wording when a semantic assertion fails.
+        # Keep the evidence bounded and omit contact-bearing clauses.
+        "preference_source": excerpt(original, ("merit", "fördel", "önskvärd", "önskemål", "plus")) if errors else [],
+        "suspect_translation": excerpt(description, ("công đức", "phay và quay", "quay hoặc phay")) if errors else [],
         "original_salary": row.get("salary_text"), "translated_salary": fields.get("salary_text"),
         "errors": errors,
     }, ensure_ascii=False), flush=True)
@@ -183,10 +187,22 @@ def check_card_and_dialog(page, jid, row, revision):
         expect(dialog.locator(".description")).to_have_text(detail["description"])
     dialog.get_by_role("button", name="Xem bản dịch", exact=True).click()
     expect(dialog.get_by_role("heading", level=2)).to_have_text(title)
-    assert dialog.locator("a.primary-button").get_attribute("href") == row["apply_url"]
+    # The anonymous applicant must see the actual application policy. Do not
+    # mistake an intentional sign-in gate for a missing publisher link.
+    assert detail.get("apply_url") == row["apply_url"]
+    if detail.get("application_method") == "publisher":
+        apply = dialog.get_by_role("link", name=re.compile("Ứng tuyển trên trang đăng tin gốc"))
+        expect(apply).to_have_attribute("href", row["apply_url"], timeout=15000)
+        application_ui = "publisher_link_verified"
+    else:
+        sign_in = dialog.get_by_role("button", name="Đăng nhập để ứng tuyển", exact=True)
+        expect(sign_in).to_be_visible(timeout=15000)
+        expect(dialog.get_by_role("link", name=re.compile("Ứng tuyển trên trang đăng tin gốc"))).to_have_count(0)
+        application_ui = "anonymous_sign_in_gate_verified; publisher URL matched in detail API"
     print("EXACT BROWSER", json.dumps({"id": jid, "viewport": page.viewport_size,
         "card_title": card_title, "detail_title": title, "original_toggle": True,
-        "apply_url": row["apply_url"], "errors": errors}, ensure_ascii=False), flush=True)
+        "apply_url": row["apply_url"], "application_method": detail.get("application_method"),
+        "application_ui": application_ui, "errors": errors}, ensure_ascii=False), flush=True)
     dialog.get_by_role("button", name="Đóng", exact=True).click()
     expect(page.locator("select.language-choice")).to_have_value("vi")
     return errors
@@ -215,6 +231,7 @@ def main():
                 open_page(page, ORIGIN)
             page.locator("select.language-choice").select_option("vi")
             for jid in CASES:
+                errors = []
                 try:
                     url = f"{ORIGIN}/api/jobs/{jid}?lang=vi"
                     first = get(page, url)
@@ -243,8 +260,10 @@ def main():
                     else:
                         print("EXACT PASS", jid, flush=True)
                 except Exception as error:
-                    failures.append((jid, type(error).__name__ + ": " + str(error)[:500]))
-                    print("EXACT NOT VERIFIED", jid, failures[-1][1], flush=True)
+                    # Preserve semantic/API failures even if a later browser step fails.
+                    errors.append(type(error).__name__ + ": " + str(error)[:500])
+                    failures.append((jid, errors))
+                    print("EXACT NOT VERIFIED", jid, json.dumps(errors, ensure_ascii=False), flush=True)
         finally:
             context.close()
             browser.close()
