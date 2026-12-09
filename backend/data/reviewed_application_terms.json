@@ -1,0 +1,50 @@
+{
+  "month_start": {
+    "en": "Start in {month} or on a date agreed by both parties.",
+    "cs": "Termín nástupu: {month}, případně dle dohody.",
+    "de": "Arbeitsbeginn: {month} oder nach Vereinbarung.",
+    "es": "Inicio en {month} o en otra fecha de común acuerdo.",
+    "fr": "Prise de poste en {month} ou à une autre date convenue entre les parties.",
+    "ms": "Mula bekerja pada {month} atau pada tarikh yang dipersetujui bersama.",
+    "vi": "Bắt đầu làm việc vào {month} hoặc vào thời điểm hai bên thỏa thuận.",
+    "ja": "勤務開始は{month}、または双方の合意により決定します。",
+    "zh-Hans": "入职时间为{month}，也可由双方另行商定。",
+    "zh-Hant": "到職時間為{month}，也可由雙方另行商定。"
+  },
+  "summer_part_time": {
+    "en": "Summer {year}, from {start} to {end} (weeks {first}–{last}). Part-time, approximately {hours} hours in total over the period.",
+    "cs": "Léto {year}, {start} až {end} ({first}. až {last}. týden). Zkrácený úvazek, za celé období celkem přibližně {hours} hodin.",
+    "de": "Sommer {year}, vom {start} bis zum {end} (Kalenderwochen {first}–{last}). Teilzeit, insgesamt etwa {hours} Stunden in diesem Zeitraum.",
+    "es": "Verano de {year}, del {start} al {end} (semanas {first} a {last}). Jornada parcial, con unas {hours} horas en total durante el periodo.",
+    "fr": "Été {year}, du {start} au {end} (semaines {first} à {last}). Temps partiel, environ {hours} heures au total sur la période.",
+    "ms": "Musim panas {year}, dari {start} hingga {end} (minggu {first} hingga {last}). Kerja sambilan, kira-kira {hours} jam sepanjang tempoh tersebut.",
+    "vi": "Mùa hè năm {year}, từ ngày {start} đến ngày {end} (tuần {first}–{last}). Làm bán thời gian, tổng cộng khoảng {hours} giờ trong giai đoạn này.",
+    "ja": "{year}年夏、{start}から{end}まで（第{first}週～第{last}週）。パートタイムで、期間全体の勤務時間は約{hours}時間です。",
+    "zh-Hans": "{year}年夏季，{start}至{end}（第{first}周至第{last}周）。非全日制，整个期间合计约{hours}小时。",
+    "zh-Hant": "{year}年夏季，{start}至{end}（第{first}週至第{last}週）。部分工時，整段期間合計約{hours}小時。"
+  },
+  "rolling_recruitment": {
+    "en": "We recruit on a rolling basis, so the position may be filled before the application deadline.",
+    "cs": "Nábor probíhá průběžně, proto může být místo obsazeno ještě před uzávěrkou přihlášek.",
+    "de": "Wir stellen laufend ein. Die Stelle kann daher bereits vor Ablauf der Bewerbungsfrist besetzt werden.",
+    "es": "El proceso de selección es continuo, por lo que la plaza puede cubrirse antes de que venza el plazo de solicitud.",
+    "fr": "Le recrutement se fait au fil des candidatures. Le poste peut donc être pourvu avant la date limite de candidature.",
+    "ms": "Pengambilan pekerja dijalankan secara berterusan, jadi jawatan ini mungkin diisi sebelum tarikh tutup permohonan.",
+    "vi": "Chúng tôi tuyển dụng liên tục nên có thể tuyển đủ người trước hạn nộp hồ sơ.",
+    "ja": "随時採用を行っているため、応募締切前に採用が決まる場合があります。",
+    "zh-Hans": "我们持续开展招聘，因此该岗位可能在申请截止前就已招满。",
+    "zh-Hant": "我們持續辦理招募，因此這個職缺可能在申請截止前就已補實。"
+  },
+  "application_routes": {
+    "en": "To apply, email your CV to {email} or apply through {site}.",
+    "cs": "Životopis zašlete e-mailem na {email} nebo se přihlaste prostřednictvím webu {site}.",
+    "de": "Senden Sie Ihren Lebenslauf per E-Mail an {email} oder bewerben Sie sich über {site}.",
+    "es": "Envíe su currículum por correo electrónico a {email} o presente su candidatura a través de {site}.",
+    "fr": "Envoyez votre CV par courriel à {email} ou postulez sur {site}.",
+    "ms": "Untuk memohon, hantarkan CV anda melalui e-mel ke {email} atau mohon melalui {site}.",
+    "vi": "Để ứng tuyển, hãy gửi CV qua email đến {email} hoặc nộp hồ sơ qua {site}.",
+    "ja": "応募するには、{email}に履歴書をメールで送るか、{site}からお申し込みください。",
+    "zh-Hans": "请将简历发送至{email}，或通过{site}申请。",
+    "zh-Hant": "請將履歷寄至{email}，或透過{site}應徵。"
+  }
+}
