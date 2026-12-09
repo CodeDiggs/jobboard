@@ -1,4 +1,5 @@
 import { useLocale } from "./i18n/locale";
+import visaUI from "./i18n/visa_ui.json";
 import { useEffect, useRef, useState } from "react";
 import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, type Region } from "./api";
 import { useAuth } from "./context/auth";
@@ -136,7 +137,7 @@ export default function App() {
               <><p>{t("Log in to manage your account.")}</p><button className="primary-button" onClick={() => setAuth("login")}>{t("Log in")}</button></>}</section>)
           : !route.country ? <>
           <section className="directory-hero">
-            <div><h1>{t("International Job Board")}</h1><p>{t("Find job openings by country, territory, or region.")}</p></div>
+            <div><h1>{t("International Job Board")}</h1><p>{t("Find job openings by country, territory, or region.")}</p><p><a className="secondary-button" href="/boards/visas">{visaUI[language].directory}</a>{" "}<a className="secondary-button" href="/boards/visas/updates">{visaUI[language].updates}</a></p></div>
             <div className="globe" aria-hidden="true"><i /><b /></div>
           </section>
           <BannerSlot />
@@ -153,6 +154,7 @@ export default function App() {
           !country ? <div className="notice"><h1>{t("Country or territory not found")}</h1>
             <button className="secondary-button" onClick={() => navigate(null)}>{t("Browse all countries")}</button></div> : <>
           <header className="page-heading"><h1>{t("Jobs in {place}", { place: region?.name ?? label ?? "" })}</h1>
+            <p><a className="secondary-button" href={`/boards/visas/${country.code}`}>{visaUI[language].guide}</a></p>
             {listings.data && (!hasCollection || collection.data) && <p aria-live="polite">{(showAjiraPlex || partnerBoard) && "iJobBoard · "}{listingCount(displayedTotal)}</p>}
           </header>
           <BrowseFilters filters={filters} change={changeFilters} clear={clearFilters} />

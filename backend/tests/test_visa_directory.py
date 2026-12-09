@@ -1,0 +1,136 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from xml.etree import ElementTree as ET
+
+from agreed_client import agreed_client
+from app import create_app
+from utils.countries import COUNTRIES
+from utils.visa_monitor import (GUIDES, apply_failure, apply_success, empty_state,
+                                fingerprint, snapshot, load_state, save_state, CheckFailure, run_due)
+
+
+class VisaMonitorTests(unittest.TestCase):
+    def setUp(self):
+        self.state = empty_state()
+        self.source = GUIDES["GB"]["sources"][0]
+        self.claim = GUIDES["GB"]["claims"][0]
+        self.now = 1796774400
+        self.before = "a" * 64
+        self.after = "b" * 64
+        self.entry = dict(country="GB", source=self.source["id"], claim=self.claim["id"],
+                          before=self.before, after=self.after, affected="Fixture applicants",
+                          summary="Fixture change, never publish to production",
+                          heading="Fixture heading", url=self.source["url"], announced="2026-12-01",
+                          effective="2027-01-01", replacements={self.claim["id"]: {"en": "Fixture new rule"}},
+                          reviewed="2026-12-09")
+
+    def test_baseline_unknown_review_and_exact_approved_transition(self):
+        self.assertEqual(apply_success(self.state, "GB", self.source, {"digest": self.before, "fee": "135"}, self.now), "baseline")
+        self.assertEqual(self.state["updates"], {})
+        self.assertEqual(apply_success(self.state, "GB", self.source, self.after, self.now + 1, []), "review")
+        self.assertEqual(self.state["updates"], {})
+        self.assertEqual(apply_success(self.state, "GB", self.source, self.after, self.now + 2, [self.entry]), "published")
+        self.assertEqual(apply_success(self.state, "GB", self.source, self.after, self.now + 3, [self.entry]), "unchanged")
+        self.assertEqual(len(self.state["updates"]), 1)
+        self.assertEqual(self.state["overrides"][self.claim["id"]][-1]["text"], self.entry["replacements"][self.claim["id"]])
+
+    def test_formatting_edits_do_not_change_digest(self):
+        text = "Standard Visitor eligibility depends on the applicant and the purpose of their journey. Check the official conditions."
+        a = "<main><p>" + text + "</p></main>"
+        b = "<main><div class='new'><p>Standard Visitor  eligibility depends on the applicant and the purpose of their journey. \nCheck the official conditions.</p></div><nav>new menu</nav></main>"
+        self.assertEqual(fingerprint(a, "Standard Visitor"), fingerprint(b, "Standard Visitor"))
+        self.assertNotEqual(fingerprint(a, "Standard Visitor"), fingerprint(a.replace("journey", "stay"), "Standard Visitor"))
+
+    def test_isolated_official_fee_change_is_automatic(self):
+        body = ("<main><p>Standard Visitor information for people planning their journey. "
+                "A Standard Visitor visa costs £135 for up to 6 months.</p></main>")
+        before = snapshot(body, "Standard Visitor", "gb-visitor")
+        after = snapshot(body.replace("£135", "£140"), "Standard Visitor", "gb-visitor")
+        self.assertEqual(apply_success(self.state, "GB", self.source, before, self.now), "baseline")
+        self.assertEqual(apply_success(self.state, "GB", self.source, after, self.now + 1), "published")
+        self.assertEqual(apply_success(self.state, "GB", self.source, after, self.now + 2), "unchanged")
+        self.assertEqual(len(self.state["updates"]), 1)
+        item = next(iter(self.state["updates"].values()))
+        self.assertIsNone(item["effective"])
+        self.assertIn("£140", self.state["overrides"]["gb-entry"][-1]["text"]["en"])
+        self.assertIn("140 bảng Anh", self.state["overrides"]["gb-entry"][-1]["text"]["vi"])
+        ambiguous = snapshot(body.replace("£135", "£145").replace("journey", "stay"),
+                             "Standard Visitor", "gb-visitor")
+        self.assertEqual(apply_success(self.state, "GB", self.source, ambiguous, self.now + 3), "review")
+        self.assertEqual(len(self.state["updates"]), 1)
+
+    def test_failed_check_keeps_last_verified_guide_and_feed(self):
+        apply_success(self.state, "GB", self.source, {"digest": self.before, "fee": "135"}, self.now)
+        apply_success(self.state, "GB", self.source, self.after, self.now + 1, [self.entry])
+        row = self.state["sources"][self.source["id"]]
+        before = row["last_success"]
+        apply_failure(self.state, "GB", self.source, CheckFailure("HTTP 429", 7200), self.now + 2)
+        self.assertEqual(row["last_success"], before)
+        self.assertEqual(row["baseline"], self.after)
+        self.assertGreaterEqual(row["next_due"], self.now + 7202)
+        self.assertEqual(len(self.state["updates"]), 1)
+        self.assertEqual(self.state["overrides"][self.claim["id"]][-1]["text"], self.entry["replacements"][self.claim["id"]])
+
+    def test_persistent_baselines_and_daily_due_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "monitor.json"
+            calls = []
+            def fetch(session, source, cache):
+                calls.append(source["id"])
+                return self.before
+            run_due(path, clock=lambda: self.now, fetch=fetch)
+            self.assertEqual(len(calls), sum(len(guide["sources"]) for guide in GUIDES.values()))
+            state = load_state(path)
+            self.assertEqual(state["updates"], {})
+            run_due(path, clock=lambda: self.now + 30, fetch=fetch)
+            self.assertEqual(len(calls), len(state["sources"]))
+            save_state(path, state)
+            self.assertEqual(load_state(path), state)
+
+
+class VisaDirectoryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+                               "VISA_STATE_PATH": str(Path(self.temp.name) / "state.json")})
+        self.client = agreed_client(self.app)
+
+    def test_reconciles_country_directory_and_distinct_territory(self):
+        with patch("requests.Session.request", side_effect=AssertionError("Browsing must never contact authorities")):
+            data = self.client.get("/api/visa-directory").get_json()
+            self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
+            self.assertEqual(data["verified"], 2)
+            self.assertEqual(len(data["destinations"]), 250)
+            gb = self.client.get("/boards/visas/GB")
+            hk = self.client.get("/boards/visas/HK")
+            self.assertEqual(gb.status_code, 200)
+            self.assertIn(b"gov.uk/check-uk-visa", gb.data)
+            self.assertEqual(hk.status_code, 200)
+            self.assertIn(b"immd.gov.hk", hk.data)
+            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/VN").data)
+            self.assertIn(b"HK", self.client.get("/boards/visas?q=Hong+Kong").data)
+            self.assertEqual(self.client.get("/boards/visas/ZZ").status_code, 404)
+
+    def test_language_and_visitor_agreement(self):
+        anonymous = self.app.test_client()
+        self.assertEqual(anonymous.get("/boards/visas/GB").status_code, 303)
+        self.assertEqual(anonymous.get("/api/visa-directory").status_code, 428)
+        self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "HK"})
+        response = self.client.get("/boards/visas/HK")
+        self.assertEqual(response.headers["Content-Language"], "vi")
+        self.assertIn("Hướng dẫn thị thực".encode(), response.data)
+        self.assertIn("Hồng Kông".encode(), response.data)
+        self.assertIn(b"/terms", response.data)
+
+    def test_atom_is_public_and_initially_empty(self):
+        response = self.app.test_client().get("/visa-updates.atom?country=HK")
+        self.assertEqual(response.status_code, 200)
+        root = ET.fromstring(response.data)
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        self.assertEqual(root.findall("a:entry", ns), [])
+        self.assertIn(b"disclaims liability", response.data)
+        self.assertEqual(self.client.get("/boards/visas/updates?country=HK").status_code, 200)

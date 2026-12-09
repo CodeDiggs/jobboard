@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ labels[mode] if mode != 'guide' else labels.guide ~ ' · ' ~ country_name(code) }} · iJobBoard</title>
+  <link rel="stylesheet" href="/theme/palette.css">
+  <link rel="stylesheet" href="/theme/publisher.css">
+  <link rel="stylesheet" href="/theme/visa.css">
+  <link rel="alternate" type="application/atom+xml" title="{{ labels.updates }}" href="{{ url_for('visa.atom', country=country) }}">
+  <script src="/theme/appearance.js"></script>
+</head>
+<body>
+<header><div>
+  <a href="/">{{ t("International Job Board") }}</a>
+  <form action="{{ url_for('visa.choose_language') }}" method="post" class="visa-language">
+    <input type="hidden" name="mode" value="{{ mode }}">
+    <input type="hidden" name="q" value="{{ q }}">
+    <input type="hidden" name="code" value="{{ code or '' }}">
+    <input type="hidden" name="country" value="{{ country or '' }}">
+    <label>{{ t("Reading language") }}
+      <select name="lang"><option value="auto"{% if not choice %} selected{% endif %}>{{ t("Automatic ({name})", name=languages[automatic]) }}</option>
+      {% for key, name in languages.items() %}<option value="{{ key }}"{% if key == choice %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+    </label>
+    <button type="submit">{{ labels.apply }}</button>
+  </form>
+</div></header>
+<main>
+  <nav aria-label="{{ t('Breadcrumb') }}" class="visa-nav">
+    <a href="{{ url_for('visa.directory') }}">{{ labels.directory }}</a>
+    <a href="{{ url_for('visa.updates') }}">{{ labels.updates }}</a>
+    <a href="{{ url_for('visa.atom') }}">Atom</a>
+  </nav>
+  {% macro notice() %}
+  <aside class="visa-notice"><strong>{{ labels.notice }}</strong><p>{{ labels.disclaimer }}</p><a href="/terms">{{ labels.terms }}</a></aside>
+  {% endmacro %}
+  {% if mode == 'directory' %}
+  <h1>{{ labels.directory }}</h1>
+  <p>{{ labels.verified }}: {{ verified_count }} / {{ total }} · {{ labels.checking }}: {{ monitored_count }} / {{ total }}</p>
+  <form method="get" action="{{ url_for('visa.directory') }}" class="visa-filter">
+    <label>{{ labels.search }}<input type="search" name="q" value="{{ q }}" maxlength="100"></label>
+    <button type="submit">{{ labels.search }}</button>
+  </form>
+  {{ notice() }}
+  <ul class="visa-grid">
+    {% for destination in destinations %}
+    <li><a href="{{ url_for('visa.guide', code=destination.code) }}">{{ destination.name }} · {{ destination.code }}</a>
+      <small>{% if not destination.verified %}{{ labels.pending }}{% else %}{{ labels[ destination.status ] }}{% endif %}</small></li>
+    {% endfor %}
+  </ul>
+  {% elif mode == 'guide' %}
+  <h1>{{ labels.guide }} · {{ country_name(code) }}</h1>
+  <p><a href="/?country={{ code }}">{{ labels.jobs }}</a> · <a href="{{ url_for('visa.updates', country=code) }}">{{ labels.updates }}</a></p>
+  {{ notice() }}
+  {% if guide %}
+  <p>{{ labels.verified }}: <time>{{ claims | map(attribute='verified') | min }}</time></p>
+  <p>{{ labels[status.status] }} · {{ labels.lastCheck }}: {{ status.last_success or labels.never }}</p>
+  <p><a href="{{ guide.checker }}" rel="external noreferrer">{{ labels.checker }}</a>{% if guide.contact %} · <a href="{{ guide.contact }}" rel="external noreferrer">{{ labels.contact }}</a>{% endif %}</p>
+  {% if claims | selectattr('content_language', 'equalto', 'en') | list and language != 'en' %}<p>{{ labels.fallback }}</p>{% endif %}
+  {% for claim in claims %}
+  <article>
+    <h2>{{ labels['jobSearch' if claim.topic == 'search' else claim.topic] }}</h2>
+    <p lang="{{ claim.content_language }}">{{ claim.display }}</p>
+    <small>{{ labels.verified }}: {{ claim.verified }}</small>
+    {% for future in claim.upcoming %}
+    <p><strong>{{ labels.effective }}: {{ future.effective }}</strong></p>
+    <p lang="{{ future.content_language }}">{{ future.display }}</p>
+    {% endfor %}
+    <ul>{% for source in status.sources if source.id in claim.sources %}
+      <li><a href="{{ source.url }}" rel="external noreferrer" lang="en">{{ source.heading }}</a></li>
+    {% endfor %}</ul>
+  </article>
+  {% endfor %}
+  <section><h2>{{ labels.source }}</h2><ul>
+    {% for source in status.sources %}
+    <li><a href="{{ source.url }}" rel="external noreferrer" lang="en">{{ source.heading }}</a> ·
+    {{ labels['checking' if source.status == 'ok' else source.status or 'never'] }} · {{ labels.lastCheck }}: {{ source.last_success or labels.never }}</li>
+    {% endfor %}
+  </ul></section>
+  {% if code == "GB" %}<p lang="en">Official guidance: GOV.UK · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Summarized by iJobBoard; no government endorsement.</p>{% endif %}
+  {% else %}
+  <p role="status">{{ labels.pending }}. {{ labels.noSource }}</p>
+  <p><a href="mailto:support@ijoboard.com">iJobBoard support</a></p>
+  {% endif %}
+  {% else %}
+  <h1>{{ labels.updates }}</h1>
+  <form method="get" action="{{ url_for('visa.updates') }}" class="visa-filter">
+    <label>{{ labels.search }}<select name="country"><option value="">{{ labels.all }}</option>
+      {% for destination in destinations %}<option value="{{ destination.code }}"{% if destination.code == country %} selected{% endif %}>{{ destination.name }}</option>{% endfor %}
+    </select></label><button type="submit">{{ labels.search }}</button>
+  </form>
+  <p><a href="{{ url_for('visa.atom', country=country) }}">Atom · {{ country_name(country) if country else labels.all }}</a></p>
+  {{ notice() }}
+  {% for item in updates %}
+  <article id="{{ item.id }}">
+    <h2><a href="{{ url_for('visa.guide', code=item.country) }}">{{ country_name(item.country) }}</a></h2>
+    {% if language != 'en' %}<p>{{ labels.fallback }}</p>{% endif %}
+    <p lang="en">{{ item.summary }} · {{ item.affected }}</p>
+    <p>{{ labels.announced }}: {{ item.announced or labels.unknown }} · {{ labels.effective }}: {{ item.effective or labels.unknown }} · {{ labels.published }}: {{ item.published }}</p>
+    <p><a href="{{ item.url }}" rel="external noreferrer" lang="en">{{ item.heading }}</a></p>
+    {{ notice() }}
+  </article>
+  {% else %}<p>{{ labels.empty }}</p>{% endfor %}
+  {% endif %}
+</main>
+</body>
+</html>

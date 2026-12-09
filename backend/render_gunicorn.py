@@ -15,6 +15,9 @@ def post_worker_init(worker):
     from utils.live_board import LiveBoard
     app = worker.asgi
     worker.asgi = LiveBoard(app)
+    if os.environ.get("JOBBOARD_ENV") == "production" and not app.config.get("PUBLIC_PREVIEW"):
+        from utils.visa_monitor import run_loop as run_visa_monitor
+        Thread(target=run_visa_monitor, args=(app,), daemon=True, name="visa-monitor").start()
     if os.environ.get("JOBBOARD_REFRESH_OPEN", "").lower() == "true":
         from utils.hosted_refresh import run_refresh_loop
         from utils.platsbanken_stream import run_stream_loop
