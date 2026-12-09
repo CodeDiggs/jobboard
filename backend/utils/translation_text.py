@@ -10,6 +10,7 @@ from unicodedata import normalize
 
 from babel import Locale
 
+from utils.clinical_translation import clinical_statement
 from utils.countries import find_country
 from utils.source_policy import CATALOG
 from utils.employment_terms import TITLE_TAGS, qualified_title
@@ -321,6 +322,8 @@ def qualifier_name_preserved(detail, value):
 def care_description(field, target):
     if field.source != 'platsbanken':
         return None
+    if wording := clinical_statement(field.text, target, REVIEWED_TERMS):
+        return wording
     match = CARE_TRAINING.fullmatch(field.text) or CARE_LICENCE.fullmatch(field.text) or CARE_TEAM.fullmatch(field.text)
     if not match or 'sv' not in occupation_terms().get(occupation_key(match['role']), {}):
         return None

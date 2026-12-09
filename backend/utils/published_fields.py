@@ -154,8 +154,10 @@ VISA_SENTENCE_PATTERN = re.compile(
 # Match only at a sentence boundary so a negation or condition cannot be separated from its verb.
 SWEDISH_CLAUSE = re.compile(
     r"((?:^|(?<=[.!?\r\n]))[^\S\r\n]*(?:du (?:ska|måste) vara legitimerad\b|krav:\s*utbildning som\b|"
+    r"dina arbetsuppgifter (?:innefattar|omfattar) psykosocialt\b|arbetet innebär bland annat att du träffar patienter\b|"
+    r"du arbetar på ett professionellt sätt\b|(?:stor vikt läggs vid|vi lägger stor vikt vid) personlig lämplighet\b|"
     r"vi söker en [\w -]{1,60} med erfarenhet av\b|tillträde tidigast\b|urval kan (?:komma att )?ske löpande\b)"
-    r"[^.!?\r\n]{1,280}[.!?](?=\s|$))", re.I)
+    r"[^.!?\r\n]{0,280}[.!?](?=\s|$))", re.I)
 
 
 def reviewed_description_parts(text, source):
