@@ -185,6 +185,43 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(client.put("/api/me/resume").status_code, 503)
 
     @unittest.skipUnless(os.name == "posix", "Render uses POSIX file locking")
+    def test_indexed_publisher_retry_deadline_survives_worker_restart(self):
+        from utils import hosted_refresh
+        from utils.feed_common import PublisherRateLimit
+        from utils.import_jobs import publish_snapshot
+
+        app = create_app({"SQLALCHEMY_DATABASE_URI": self.database})
+        sources = {key: CATALOG[key] for key in ("eucareers", "dfatsg")}
+        old = {"id": "test", "country": "Belgium", "region": "Brussels", "title": "Policy officer",
+               "apply_url": "https://eu-careers.europa.eu/jobs_en"}
+        with app.app_context():
+            publish_snapshot("eucareers", [old], 1)
+            deadline_file = Path(db.engine.url.database).with_suffix(".eucareers-retry-at")
+        limit = PublisherRateLimit("eu-careers.europa.eu", "7200")
+
+        def collect(source):
+            if source == "eucareers":
+                raise limit
+            return []
+
+        with patch.object(hosted_refresh, "CATALOG", sources), patch("utils.import_jobs.source_rows", side_effect=collect) as fetch:
+            with self.assertLogs(app.logger, level="WARNING") as messages:
+                hosted_refresh.refresh_due(app, retry_after={})
+            self.assertIn("Publisher delayed eucareers", " ".join(messages.output))
+            self.assertEqual(int(deadline_file.read_text()), limit.retry_at)
+            self.assertEqual([c.args[0] for c in fetch.call_args_list], ["dfatsg", "eucareers"])
+            restarted = create_app({"SQLALCHEMY_DATABASE_URI": self.database})
+            hosted_refresh.refresh_due(restarted, retry_after={})
+            self.assertEqual(fetch.call_count, 2)
+            with restarted.app_context():
+                self.assertEqual(db.session.scalar(db.select(Job.title).where(Job.title == old["title"])), old["title"])
+            deadline_file.write_text("1")
+            fetch.side_effect = lambda source: [old]
+            hosted_refresh.refresh_due(restarted, retry_after={})
+            self.assertEqual(fetch.call_count, 3)
+            self.assertEqual(fetch.call_args.args, ("eucareers",))
+
+    @unittest.skipUnless(os.name == "posix", "Render uses POSIX file locking")
     def test_refresher_only_runs_due_open_sources_and_excludes_overlaps(self):
         import fcntl
         from utils.hosted_refresh import refresh_due
