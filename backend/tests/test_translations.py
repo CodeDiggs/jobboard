@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 from agreed_client import agreed_client
 from app import create_app
 from extensions import db
-from models import Job, JobDeadline, SolidOffer, SolidPlace, SourceRefresh
+from models import Job, JobDeadline, JobOrigin, SolidOffer, SolidPlace, SourceRefresh
 from utils import listing_translation as translation
 from utils.solid_jobs import WORKPLACE_REVIEW
 from utils.site_language import LANGUAGES, messages
@@ -48,6 +48,22 @@ def translator_response(url, *, params, headers, json, **options):
 
 
 class ReadingLanguageTests(unittest.TestCase):
+    def test_relief_counselor_has_the_same_occupation_on_card_and_detail(self):
+        title = "Kurator semestervikariat 2027, Umeå"
+        with self.app.app_context():
+            db.session.add(Job(id=81, title=title, country="Sweden", region="Västerbottens län",
+                               description="Vi söker en socionom som arbetar med patienter.",
+                               origin=JobOrigin(source="platsbanken", external_id="relief-fixture")))
+            db.session.commit()
+        with patch.object(translation, "translations_for", return_value={}), patch.object(translation, "local_translations", return_value={}):
+            card = self.client.get("/api/jobs?country=SE&page=1&lang=vi").json["jobs"][0]
+            detail = self.client.get("/api/jobs/81?lang=vi").json
+        self.assertEqual(card["title"], title)
+        self.assertNotIn("description", card)
+        for item in (card, detail):
+            self.assertEqual(item["translation"]["fields"]["title"],
+                             "Nhân viên công tác xã hội y tế · Thay nhân viên nghỉ phép năm 2027 · Umeå")
+
     def setUp(self):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
                                "TRANSLATOR_KEY": "fixture", "PUBLIC_PREVIEW": True})

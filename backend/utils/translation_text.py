@@ -16,7 +16,9 @@ from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
-from utils.swedish_assignments import assignment_heading, care_unit, location_label, regional_assignment, seasonal_assignment, swedish_countries, workplace_name
+from utils.swedish_assignments import (CARE_UNITS, assignment_heading, care_unit, clinical_social_work, location_label,
+                                      needs_relief_context, regional_assignment, relief_assignment, seasonal_assignment,
+                                      swedish_countries, workplace_name)
 
 # Latin letters and their combining marks stay within a word. Codes may touch
 # Chinese or Japanese text, but PLN at the start of Czech PLNĚNÍ is not a currency.
@@ -96,7 +98,7 @@ def title_parts(field, target):
     return role, suffix
 
 
-def listing_field(row, kind):
+def listing_field(row, kind, *, title_description=None):
     source = row.get('source') or ''
     hint = PUBLISHER_TITLE_LANGUAGES.get(source, '') if kind == 'title' else ''
     correction = None
@@ -119,7 +121,10 @@ def listing_field(row, kind):
         locations = [row, *row.get('locations', [])]
         if name and (name == company or any(name == place.get('region') for place in locations)):
             confirmed = name
-    return ListingField(kind, row[kind], hint, source, employer, confirmed)
+    domain = ''
+    if kind == 'title' and needs_relief_context(row) and clinical_social_work(title_description or row.get('description')):
+        domain = 'clinical'
+    return ListingField(kind, row[kind], hint, source, employer, confirmed, domain=domain)
 
 
 def occupation_key(text):
@@ -350,6 +355,36 @@ def structured_assignment_title(field, target):
     if role and assignment:
         return role + ' · ' + assignment + suffix
     return None
+
+
+def relief_title(field, target):
+    if field.source != 'platsbanken' or not (match := relief_assignment(field.text)):
+        return None
+    parts = match.groupdict()
+    unit = parts.get('unit')
+    if unit and unit.casefold() not in CARE_UNITS:
+        return None
+    role = match['role']
+    if role.casefold() == 'kurator':
+        if field.domain != 'clinical' and (not unit or unit.casefold() not in ('medicinkliniken', 'rehabkliniken', 'rehabiliteringskliniken', 'barnavdelningen')):
+            return None
+        translated = ui_text(target, 'Healthcare social worker')
+    else:
+        if 'sv' not in occupation_terms().get(occupation_key(role), {}):
+            return None
+        translated = occupation_title(field._replace(text=role, language='sv'), target)
+    if not translated:
+        return None
+    labels = [translated]
+    if unit:
+        labels.append(care_unit(unit, target))
+    if year := parts.get('year'):
+        labels.append(ui_text(target, 'Annual leave cover in {year}', year=year))
+    else:
+        labels.append(ui_text(target, 'Annual leave cover'))
+    if place := parts.get('place'):
+        labels.append(place)
+    return ' · '.join(labels)
 
 
 def czech_occupation_title(field, target):
@@ -594,7 +629,7 @@ def reviewed_occupation(field, target):
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
              or taiwan_accounting_title(field, target) or scientific_title(field, target)
              or lean_engineer_title(field, target) or tutoring_title(field, target)
-             or structured_assignment_title(field, target) or taiwan_structured_title(field, target)
+             or structured_assignment_title(field, target) or relief_title(field, target) or taiwan_structured_title(field, target)
              or assignment_heading(field.text, target))
     if value is None and (qualified := swedish_title_qualifier(field, target)):
         value = qualified.reviewed(target)

@@ -61,6 +61,13 @@ PROTECTED_CONTACT = re.compile(
 PROTECTED_CONTACT_IN_AD = re.compile(
     r"\bom du har skyddade personuppgifter ber vi dig (?:att )?kontakta (?:den )?kontaktpersonen "
     r"som (?:finns |är )?angiven i annonsen\b", re.I)
+PSYCHOSOCIAL_TERMS = {
+    'psychosocial treatment': re.compile(r'\bpsykosocialt behandlingsarbete\b', re.I),
+    'crisis counseling and supportive counseling': re.compile(r'\bkris-? och stödsamtal\b', re.I),
+    'other healthcare providers': re.compile(r'\bandra vårdgivare\b', re.I),
+}
+SOCIAL_WORK_PLACEMENT = re.compile(r"\bvi söker dig som har socionomexamen (?:alternativt|eller) "
+                                   r"(?:avslutad|genomförd) VFU (?:på|inom) socionomprogrammet\b", re.I)
 
 
 def employment_spans(text, kind, target, terms):
@@ -80,6 +87,15 @@ def employment_spans(text, kind, target, terms):
         return format_list(labels, locale=locale)
 
     locale = formatting_locale(target)
+    if kind == 'description':
+        if target not in ('zh-Hans', 'zh-Hant'):
+            for message, pattern in PSYCHOSOCIAL_TERMS.items():
+                for match in pattern.finditer(text):
+                    yield match, ui_text(target, message)
+        for match in SOCIAL_WORK_PLACEMENT.finditer(text):
+            # The sentence supplies its own final punctuation after the protected span.
+            label = ui_text(target, 'We are looking for someone with a degree in social work or who has completed the supervised placement in a social work degree program.')
+            yield match, label.rstrip('.。')
 
     for match in LICENCE.finditer(text):
         if grade_span := grades(match):

@@ -103,6 +103,8 @@ STRENGTH = {lang: re.compile(pattern, re.I) for lang, pattern in
 ALIASES = {
     'sv': {
         'specialist training in the care of children and adolescents': ('specialistutbildning inom barn och ungdomar',),
+        'previous work experience in healthcare': ('tidigare erfarenhet från arbete inom hälso- och sjukvården',
+                                                   'tidigare arbetslivserfarenhet inom hälso- och sjukvården'),
         'experience': ('erfarenhet',), 'previous experience': ('tidigare erfarenhet',),
         'work experience': ('arbetslivserfarenhet',), 'previous work experience': ('tidigare arbetslivserfarenhet',),
         'sales experience': ('säljerfarenhet', 'erfarenhet av försäljning'),

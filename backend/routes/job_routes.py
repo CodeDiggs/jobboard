@@ -14,6 +14,8 @@ from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
 from utils import forem, getonboard, himalayas, nav_feed, solid_jobs
 from utils.browse_filters import country_geography, matching_facts, requested_facts
 from utils.listing_translation import translate_listings
+from utils.swedish_assignments import needs_relief_context
+from utils.site_language import LANGUAGES
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
 from utils.listing_version import fresh_sources, listing_version
@@ -109,7 +111,13 @@ def listing_response(source=None):
         jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
         result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in jobs],
                   "total": total, "page": page, "pages": pages}
-        translate_listings(result["jobs"], request.args.get("lang"), summary=True)
+        language = request.args.get("lang")
+        context_ids = [row["id"] for row in result["jobs"] if needs_relief_context(row)] if language in LANGUAGES else []
+        # Only ambiguous relief occupations need publisher prose on the card translation path.
+        descriptions = {}
+        if context_ids:
+            descriptions = dict(db.session.execute(db.select(Job.id, Job.description).where(Job.id.in_(context_ids))).all())
+        translate_listings(result["jobs"], language, summary=True, title_descriptions=descriptions)
         market = country_code(country)
         if market and not facts and not region and source is None:
             remote = himalayas.visible_offers(market).with_only_columns(db.func.count(HimalayasOffer.guid))

@@ -11,6 +11,22 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_annual_leave_relief_uses_published_profession_and_scope(self):
+        from utils.site_language import ui_text
+
+        def title(source, language, description=''):
+            return fixed_translation(listing_field({'source': 'platsbanken', 'title': source,
+                                                     'description': description}, 'title'), language)
+
+        for lang in LANGUAGES:
+            self.assertEqual(title('Semestervikarie kurator till Medicinkliniken', lang),
+                             ' · '.join(ui_text(lang, key) for key in ('Healthcare social worker', 'Internal medicine department', 'Annual leave cover')))
+            self.assertIn(ui_text(lang, 'Annual leave cover in {year}', year='2028'),
+                          title('Dietist semestervikariat 2028, Luleå', lang))
+        self.assertIsNone(title('Kurator semestervikariat 2027, Umeå', 'vi', 'Utställningar på konstmuseet.'))
+        self.assertIsNone(title('Semestervikarie kurator till konstmuseet', 'vi'))
+        self.assertIsNone(title('Semestervikarie dietist eller kurator', 'vi'))
+
     def test_swedish_care_roles_and_units_preserve_scope(self):
         from utils.site_language import ui_text
         from utils.swedish_assignments import care_unit

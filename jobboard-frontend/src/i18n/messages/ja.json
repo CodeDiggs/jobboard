@@ -562,5 +562,14 @@
   "adult social services intake": "福祉サービスの成人相談窓口",
   "hospital inpatient ward": "入院病棟",
   "Permanent employment. Start date: {start}, or as agreed.": "無期雇用です。勤務開始は{start}、または双方が合意した日です。",
-  "specialist training in the care of children and adolescents": "小児・青少年のケアに関する専門研修"
+  "specialist training in the care of children and adolescents": "小児・青少年のケアに関する専門研修",
+  "Healthcare social worker": "医療ソーシャルワーカー",
+  "Internal medicine department": "内科",
+  "Annual leave cover": "休暇取得者の代替勤務",
+  "Annual leave cover in {year}": "{year}年の休暇取得者の代替勤務",
+  "psychosocial treatment": "心理社会的支援",
+  "crisis counseling and supportive counseling": "危機介入面接と支援面接",
+  "other healthcare providers": "他の医療提供機関",
+  "We are looking for someone with a degree in social work or who has completed the supervised placement in a social work degree program.": "社会福祉の学位を取得した方、または社会福祉の学位課程で指導を受けながら行う実習を修了した方を募集しています。",
+  "previous work experience in healthcare": "医療分野での実務経験"
 }
