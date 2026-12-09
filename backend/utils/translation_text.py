@@ -28,7 +28,13 @@ CODE_NOTATION = json.loads((CATALOGS / 'listingCodes.json').read_text(encoding='
 REVIEWED_TERMS = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'reviewed_translation_terms.json').read_text(encoding='utf-8'))
 LATIN_WORD = CODE_NOTATION['latinWord']
 CZECH_ROLE_ENDING = re.compile(rf"(?<![{LATIN_WORD}]){CODE_NOTATION['czechRoleEnding']}(?![{LATIN_WORD}])", re.I)
+# An employer can publish a link without a scheme or www. A slash and a
+# nonempty path distinguish these references from ordinary dotted words.
+BARE_WEB_PATH = re.compile(
+    r"(?<![\w@./-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,24}/"
+    r"(?:[^\s<>\"'()\[\]{},;]*[^\s<>\"'()\[\]{},;.!?:])")
 FACT = re.compile(
+    BARE_WEB_PATH.pattern + r"|"
     r"https?://[^\s<>]+|(?<![\w@])(?i:www\.)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?:/[^\s<>,;]*)?|[\w.%+\-]+@[\w.\-]+\.\w+"
     rf"|(?<![{LATIN_WORD}])(?:{CODE_NOTATION['code']})(?![{LATIN_WORD}])"
     r"|\d+(?:(?:[,.\-–/:]|[ \u00a0\u202f](?=\d{3}(?!\d)))\d+)*(?:\s?[%‰])?|[$€£¥₹₩₫]"
@@ -698,7 +704,7 @@ def same_wording(source, value):
 # Neural decoders occasionally repeat the same word dozens of times (including in
 # languages without spaces). Reject new repetition and leave the original available.
 REPETITION = re.compile(r"([^\W\d_]{2,12})(?:[ \t]*\1){3,}", re.I)
-TECHNICAL_CODE = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Z]{2,8}(?:&[A-Z]{1,6})+|QA/QC|HSE|QHSE|HSSE|5S)(?![A-Za-z0-9_])")
+TECHNICAL_CODE = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Z]{2,8}(?:&[A-Z]{1,6})+|QA/QC|HSE|QHSE|HSSE|IFO|5S)(?![A-Za-z0-9_])")
 
 
 @lru_cache(maxsize=1)

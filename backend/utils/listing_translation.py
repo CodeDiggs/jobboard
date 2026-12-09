@@ -26,7 +26,7 @@ from utils.qualification_terms import STRENGTH, qualification, qualification_sen
 from utils.site_language import CATALOGS, LANGUAGES, match_language
 from utils.specialist_terms import specialist_sentences
 from utils.swedish_assignments import location_label
-from utils.translation_text import (fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field,
+from utils.translation_text import (BARE_WEB_PATH, fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field,
                                     plausible_output, qualifier_name_preserved, same_wording, swedish_title_qualifier)
 
 TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
@@ -69,7 +69,8 @@ def mixed_language_sentences(line):
                 languages.add(guesses[0]["lang"])
     # When one numeric range or reference is rejected, other complete sentences
     # in the same employer paragraph can still be translated and cached independently.
-    separate_facts = len(line.strip()) >= 220 and any(c.isdigit() for c in line)
+    separate_facts = len(line.strip()) >= 220 and (
+        any(c.isdigit() for c in line) or BARE_WEB_PATH.search(line) or '(IFO)' in line)
     if (len(languages) < 2 and not separate_facts) or line[end:].strip():
         return []
     pieces[-1] += line[end:]

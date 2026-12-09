@@ -1054,5 +1054,53 @@
     "ja": "その他の同様の業務",
     "zh-Hans": "其他类似工作",
     "zh-Hant": "其他類似工作"
+  },
+  "employment_benefit_examples": {
+    "en": "Your employee benefits include, for example, {benefits}.",
+    "cs": "Mezi vaše zaměstnanecké výhody patří například {benefits}.",
+    "de": "Zu Ihren Zusatzleistungen gehören beispielsweise {benefits}.",
+    "es": "Entre sus prestaciones laborales se incluyen, por ejemplo, {benefits}.",
+    "fr": "Vous bénéficiez de plusieurs avantages, notamment {benefits}.",
+    "ms": "Faedah pekerjaan anda termasuk, sebagai contoh, {benefits}.",
+    "vi": "Bạn được hưởng nhiều phúc lợi, chẳng hạn như {benefits}.",
+    "ja": "福利厚生の例として、{benefits}があります。",
+    "zh-Hans": "您可享受多项员工福利，例如{benefits}。",
+    "zh-Hant": "您可享有多項員工福利，例如{benefits}。"
+  },
+  "extended_parental_leave": {
+    "en": "extended parental leave",
+    "cs": "prodloužená rodičovská dovolená",
+    "de": "verlängerte Elternzeit",
+    "es": "permiso parental ampliado",
+    "fr": "un congé parental prolongé",
+    "ms": "cuti ibu bapa yang dilanjutkan",
+    "vi": "thời gian nghỉ chăm con dài hơn",
+    "ja": "育児休業期間の延長",
+    "zh-Hans": "延长育儿假",
+    "zh-Hant": "延長育兒假"
+  },
+  "good_insurance_cover": {
+    "en": "good insurance coverage",
+    "cs": "dobré pojistné krytí",
+    "de": "ein guter Versicherungsschutz",
+    "es": "una buena cobertura de seguro",
+    "fr": "une bonne couverture d’assurance",
+    "ms": "perlindungan insurans yang baik",
+    "vi": "chế độ bảo hiểm tốt",
+    "ja": "手厚い保険保障",
+    "zh-Hans": "良好的保险保障",
+    "zh-Hant": "良好的保險保障"
+  },
+  "employ_more_than": {
+    "en": "We employ more than {count} people",
+    "cs": "Máme více než {count} zaměstnanců",
+    "de": "Wir beschäftigen mehr als {count} Menschen",
+    "es": "Contamos con más de {count} empleados",
+    "fr": "Nous employons plus de {count} personnes",
+    "ms": "Kami mempunyai lebih daripada {count} pekerja",
+    "vi": "Chúng tôi có hơn {count} nhân viên",
+    "ja": "職員数は{count}人を超えます",
+    "zh-Hans": "我们的员工超过{count}人",
+    "zh-Hant": "我們的員工超過{count}人"
   }
 }
