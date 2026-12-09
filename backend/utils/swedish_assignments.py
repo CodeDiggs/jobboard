@@ -29,11 +29,33 @@ COUNTY_NAMES = {
 }
 NON_NAMES = {'dig', 'mig', 'er', 'oss', 'dem', 'den', 'det', 'denna', 'detta', 'sommaren', 'vintern', 'hösten', 'våren'}
 CARE_UNITS = {
+    'medicinkliniken': 'Internal medicine department',
     'individ- och familjeomsorgen': 'Individual and family social services',
     'ifo:s vuxenmottagning': 'Adult intake, individual and family social services (IFO)',
     'rehabkliniken': 'Rehabilitation clinic', 'rehabiliteringskliniken': 'Rehabilitation clinic',
     'barnavdelningen': 'Pediatric ward',
 }
+RELIEF_PREFIX = re.compile(r"(?i:semestervikarie) (?P<role>[\w -]+?)(?: (?i:till) (?P<unit>[\w -]+))?")
+RELIEF_SUFFIX = re.compile(r"(?P<role>[\w -]+?) (?i:semestervikariat)(?: (?P<year>(?:19|20)\d{2}))?(?:, (?P<place>" + PLACE + r"))?")
+SOCIAL_WORK_TRAINING = re.compile(r'\b(?:socionom\w*|psykosocialt behandlingsarbete|hälso- och sjukvårdskurator)\b', re.I)
+PATIENT_CARE = re.compile(r'\b(?:patient(?:er|erna|en)?|sjukhus\w*|sjukvård\w*)\b', re.I)
+
+
+def relief_assignment(text):
+    if len(text) <= 190 and 'semestervikar' in text.casefold():
+        return RELIEF_PREFIX.fullmatch(text) or RELIEF_SUFFIX.fullmatch(text)
+    return None
+
+
+def needs_relief_context(row):
+    if row.get('source') != 'platsbanken':
+        return False
+    match = relief_assignment(row.get('title') or '')
+    return bool(match and match['role'].casefold() == 'kurator' and not match.groupdict().get('unit'))
+
+
+def clinical_social_work(text):
+    return bool(text and SOCIAL_WORK_TRAINING.search(text) and PATIENT_CARE.search(text))
 CARE_UNIT = re.compile(r"(?i:(?:till |på )?(?P<unit>" + '|'.join(map(re.escape, CARE_UNITS)) +
                        r"))(?: (?P<number>\d{1,3}))?"
                        rf"(?:(?: (?i:på) |, )(?P<name>Region {PLACE}|{PLACE}(?: kommun)?))?")

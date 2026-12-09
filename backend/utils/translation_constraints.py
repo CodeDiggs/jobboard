@@ -7,9 +7,9 @@ from unicodedata import category, name
 from babel.dates import format_date, format_skeleton, get_month_names
 
 from utils.site_language import formatting_locale, ui_text
-from utils.swedish_assignments import COUNTY_NAMES
+from utils.swedish_assignments import COUNTY_NAMES, clinical_social_work
 from utils.translation_text import REVIEWED_TERMS as TERMS, SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
-from utils.translation_work_terms import VIDEO, employment_spans
+from utils.translation_work_terms import PSYCHOSOCIAL_TERMS, VIDEO, employment_spans
 
 MONTHS = {v.casefold(): k for k, v in get_month_names("wide", locale="sv").items()}
 MONTH = "|".join(map(re.escape, MONTHS))
@@ -77,13 +77,18 @@ def source_domain(text):
         return "industry"
     if SOCIAL_SERVICES.search(text):
         return "social_services"
-    if CLINICAL.search(text):
+    if CLINICAL.search(text) or clinical_social_work(text):
         return "clinical"
     return ""
 
 
 def contextual_source(text, target, domain, kind):
     if kind == "description":
+        text = re.sub(r'\bdina arbetsuppgifter innefattar psykosocialt behandlingsarbete bestående av\b',
+                      'Du arbetar med psykosocialt behandlingsarbete genom', text, flags=re.I)
+        if target in ('zh-Hans', 'zh-Hant'):
+            text = PSYCHOSOCIAL_TERMS['crisis counseling and supportive counseling'].sub('krissamtal och stödjande samtal', text)
+            text = PSYCHOSOCIAL_TERMS['other healthcare providers'].sub('andra organisationer som tillhandahåller hälso- och sjukvård', text)
         text = COUNTY_RESIDENTS.sub(r"förbättra livskvaliteten för invånarna i \1 och skapa goda möjligheter för \2 att utvecklas", text)
         text = REGIONAL_GROWTH.sub(r"goda möjligheter för \1 att utvecklas", text)
         # An explicit headcount is the subject of these clauses. Keeping it in its own
@@ -209,6 +214,8 @@ def constrained_text(field, target):
     text = contextual_source(field.text, target, domain, field.kind)
     spans = []
     language = field.language
+    if field.kind == 'description' and any(pattern.search(field.text) for pattern in PSYCHOSOCIAL_TERMS.values()):
+        language = 'sv'
 
     def add(match, replacement, hint=""):
         nonlocal language
@@ -224,6 +231,9 @@ def constrained_text(field, target):
                     value = value[:1].upper() + value[1:]
                 add(match, value, 'sv')
     if target == 'vi' and field.kind == 'description':
+        if domain == 'clinical':
+            for match in re.finditer(r'\bkurator\b', text, re.I):
+                add(match, 'nhân viên công tác xã hội y tế', 'sv')
         for pattern, meaning in VI_DOMAIN_TERMS.get(domain, ()):
             for match in pattern.finditer(text):
                 value = meaning[:1].upper() + meaning[1:] if match.start() == 0 else meaning
@@ -308,7 +318,7 @@ def constrained_text(field, target):
                 add(m, m[0])
     for m in re.finditer(r"\blärarlegitimation\b", text, re.I):
         add(m, TERMS["teaching_licence"][target], "sv")
-    if not spans and text == field.text:
+    if not spans and text == field.text and language == field.language:
         return None
     parts, replacements, literal_slots, end = [], [], [], 0
     for left, right, replacement in sorted(spans, key=lambda s: (s[0], -s[1])):

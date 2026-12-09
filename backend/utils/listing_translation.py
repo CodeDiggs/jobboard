@@ -535,12 +535,13 @@ def machine_translations(fields, target, *, detail=False, reviewed=None):
     return accepted
 
 
-def translate_listings(listings, target, *, summary=False):
+def translate_listings(listings, target, *, summary=False, title_descriptions=None):
     """The canonical fields, source credits, application URLs, and export routes stay intact."""
     if target not in LANGUAGES or not listings:
         return listings
     display_fields = ("title", "salary_text") if summary else FIELDS
-    originals = [{key: listing_field(row, key) for key in display_fields
+    descriptions = title_descriptions or {}
+    originals = [{key: listing_field(row, key, title_description=descriptions.get(row.get('id'))) for key in display_fields
                   if isinstance(row.get(key), str) and row[key].strip()} for row in listings]
     all_fields = dict.fromkeys(field for row in originals for field in row.values())
     parts, titles, work = {}, {}, {}
