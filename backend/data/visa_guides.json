@@ -740,6 +740,35 @@
         "anchor": "fees and charges",
         "monitoring": "manual",
         "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "au-visitor-8503-law",
+        "url": "https://www.legislation.gov.au/F2026L01503/asmade/2026-11-13/text/original/epub/OEBPS/document_1/document_1.html",
+        "heading": "Federal Register — F2026L01503, section 2 and Schedule 1 items 1–6 (registered 13 November 2026)",
+        "anchor": "17101",
+        "required": [
+          "28 November 2026",
+          "8503",
+          "600.613"
+        ]
+      },
+      {
+        "id": "au-visitor-8503-explanation",
+        "url": "https://www.legislation.gov.au/F2026L01503/asmade/2026-11-13/es/original/epub/OEBPS/document_1/document_1.html",
+        "heading": "Federal Register — F2026L01503 explanatory statement; scope and transition rules",
+        "anchor": "condition 8503",
+        "required": [
+          "28 November 2026"
+        ]
+      },
+      {
+        "id": "au-regulations-register",
+        "url": "https://www.legislation.gov.au/F1996B03551",
+        "heading": "Federal Register — Migration Regulations 1994, version register (new compilations require substantive review)",
+        "anchor": "Migration Regulations 1994",
+        "required": [
+          "Latest version"
+        ]
       }
     ],
     "claims": [
@@ -747,13 +776,14 @@
         "id": "au-visit",
         "topic": "visit",
         "text": {
-          "en": "Most foreign passport holders need an Australian visa or travel authority before travel. Check the official Visa Finder for passport-specific eligibility, including ETA (601) and eVisitor (651). The offshore Tourist stream of subclass 600 usually permits a stay of three months but may allow six or twelve months depending on the grant. Applicants need a genuine temporary visit and adequate funds; paid work is not permitted. Eligible New Zealand citizens can receive a Special Category visa (444) at entry, with separate work and study rights. Check the actual grant, including the permitted length of each stay.",
-          "vi": "Phần lớn người mang hộ chiếu nước ngoài cần có thị thực hoặc giấy phép đi lại của Úc trước chuyến đi. Hãy tra Visa Finder chính thức theo hộ chiếu, bao gồm diện ETA (601) và eVisitor (651). Diện du lịch subclass 600 nộp ngoài Úc thường cho phép lưu trú ba tháng nhưng có thể được cấp sáu hoặc mười hai tháng tùy hồ sơ. Người nộp cần có mục đích lưu trú tạm thời thực sự và đủ tài chính; không được làm việc có lương. Công dân New Zealand đủ điều kiện có thể được cấp Special Category visa (444) khi nhập cảnh với quyền làm việc và học tập riêng. Hãy xem điều kiện được cấp, kể cả thời hạn của từng lần lưu trú."
+          "en": "Most foreign passport holders need an Australian visa or travel authority before travel. Check the official Visa Finder for passport-specific eligibility, including ETA (601) and eVisitor (651). The offshore Tourist stream of subclass 600 usually permits a stay of three months but may allow six or twelve months depending on the grant. Applicants need a genuine temporary visit and adequate funds; paid work is not permitted. Eligible New Zealand citizens can receive a Special Category visa (444) at entry, with separate work and study rights. Check the actual grant, including the permitted length of each stay. Applications for subclasses 600, 601 and 651 made from 28 November 2026 have mandatory No Further Stay condition 8503; see the job-seeking section before planning any later work or study.",
+          "vi": "Phần lớn người mang hộ chiếu nước ngoài cần có thị thực hoặc giấy phép đi lại của Úc trước chuyến đi. Hãy tra Visa Finder chính thức theo hộ chiếu, bao gồm diện ETA (601) và eVisitor (651). Diện du lịch subclass 600 nộp ngoài Úc thường cho phép lưu trú ba tháng nhưng có thể được cấp sáu hoặc mười hai tháng tùy hồ sơ. Người nộp cần có mục đích lưu trú tạm thời thực sự và đủ tài chính; không được làm việc có lương. Công dân New Zealand đủ điều kiện có thể được cấp Special Category visa (444) khi nhập cảnh với quyền làm việc và học tập riêng. Hãy xem điều kiện được cấp, kể cả thời hạn của từng lần lưu trú. Hồ sơ xin subclass 600, 601 và 651 nộp từ ngày 28/11/2026 bắt buộc có điều kiện No Further Stay 8503; hãy xem mục tìm việc trước khi dự định chuyển sang làm việc hoặc học tập."
         },
         "sources": [
           "au-visitor",
           "au-nz-entry",
-          "au-work-rights"
+          "au-work-rights",
+          "au-visitor-8503-law"
         ],
         "locators": {}
       },
@@ -774,13 +804,15 @@
         "id": "au-search",
         "topic": "search",
         "text": {
-          "en": "The subclass 600 Business Visitor stream expressly includes general employment inquiries. This is not an unrestricted job-seeker or work visa: verify that planned interviews or recruitment activities fit the granted conditions, and do not begin trial shifts or productive work without authorization. If offered a job, confirm eligibility for the relevant work visa and whether current visa conditions allow an onshore application. A job offer alone does not confer work rights.",
-          "vi": "Diện Business Visitor subclass 600 nêu rõ hoạt động tìm hiểu thông tin việc làm được phép. Đây không phải thị thực tìm việc hay lao động không hạn chế: hãy xác nhận hoạt động phỏng vấn hoặc tuyển dụng phù hợp với điều kiện thị thực đã cấp và không làm thử hoặc làm việc thực tế khi chưa có quyền lao động. Nếu nhận được lời mời làm việc, hãy kiểm tra điều kiện xin thị thực lao động phù hợp và xem thị thực hiện tại có cho phép nộp hồ sơ trong nước Úc hay không. Lời mời làm việc không tự tạo quyền lao động."
+          "en": "The subclass 600 Business Visitor stream permits general employment inquiries, not unrestricted job-seeking or productive work. Verify that interviews fit the visa conditions; an offer does not authorize work. Under F2026L01503, visitor visa applications lodged on or after 28 November 2026 for subclasses 600 (all streams), 601 and 651 must carry condition 8503 (No Further Stay). This generally prevents a valid application for another substantive visa while in Australia, except a protection visa, unless an applicable waiver is granted. The amendment does not retrospectively impose this condition on earlier applications; existing visa conditions still matter. Confirm your grant and plan to apply from outside Australia if required.",
+          "vi": "Diện Business Visitor subclass 600 cho phép tìm hiểu thông tin việc làm, không phải quyền tìm việc hoặc làm việc thực tế không hạn chế. Hãy xác nhận việc dự phỏng vấn phù hợp với điều kiện thị thực; lời mời làm việc không tạo quyền lao động. Theo văn bản F2026L01503, hồ sơ xin thị thực thăm viếng nộp từ ngày 28/11/2026 trở đi thuộc subclass 600 (tất cả các diện), 601 và 651 bắt buộc có điều kiện 8503 (No Further Stay — không được ở lại theo diện thị thực khác). Điều kiện này thường ngăn việc nộp hồ sơ hợp lệ xin thị thực thực chất khác khi còn ở Úc, trừ thị thực bảo hộ hoặc trường hợp được miễn điều kiện theo quy định. Sửa đổi không áp dụng hồi tố cho hồ sơ nộp trước đó; vẫn cần xem điều kiện thị thực hiện có. Hãy kiểm tra thị thực đã cấp và chuẩn bị nộp hồ sơ từ ngoài Úc nếu được yêu cầu."
         },
         "sources": [
           "au-business",
           "au-sid",
-          "au-work-rights"
+          "au-work-rights",
+          "au-visitor-8503-law",
+          "au-visitor-8503-explanation"
         ],
         "locators": {}
       },
@@ -837,6 +869,401 @@
           "au-student",
           "au-sid",
           "au-fees"
+        ],
+        "locators": {}
+      }
+    ],
+    "additional_attributions": [
+      {
+        "name": "Commonwealth of Australia — Federal Register of Legislation",
+        "license": "CC BY 4.0 International",
+        "url": "https://www.legislation.gov.au/terms-of-use"
+      }
+    ]
+  },
+  "CA": {
+    "verified": "2026-12-09",
+    "checker": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/check-visa-eta.html",
+    "contact": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc.html",
+    "attribution": {
+      "name": "Department of Justice Canada — Immigration and Refugee Protection Regulations (SOR/2002-227); IRCC official factual guidance",
+      "license": "Reproduction of Federal Law Order (federal legislation; not an official version)",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/si-97-5/"
+    },
+    "sources": [
+      {
+        "id": "ca-regulations",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/sor-2002-227/FullText.html",
+        "heading": "Justice Canada — consolidated Immigration and Refugee Protection Regulations; sections 7, 7.01, 7.1, 183, 186–188, 190, 199–203, 209.11 and Part 19",
+        "anchor": "Immigration and Refugee Protection Regulations",
+        "required": [
+          "Electronic travel authorization",
+          "Business visitors",
+          "Study Without a Permit"
+        ]
+      },
+      {
+        "id": "ca-stay",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/sor-2002-227/section-183.html",
+        "heading": "Justice Canada — IRPR section 183: general conditions and authorized stay",
+        "anchor": "Authorized period of stay"
+      },
+      {
+        "id": "ca-business",
+        "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-187.html",
+        "heading": "Justice Canada — IRPR section 187: business visitors",
+        "anchor": "Business visitors"
+      },
+      {
+        "id": "ca-inland",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit-inside/eligibility.html",
+        "heading": "IRCC — applying from inside Canada: requirements and exceptions",
+        "anchor": "Requirements to apply from within Canada"
+      },
+      {
+        "id": "ca-employer",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/employer-specific.html",
+        "heading": "IRCC — employer-specific work permit, LMIA and employer documents",
+        "anchor": "What you need to apply"
+      },
+      {
+        "id": "ca-transit",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/transit-visa.html",
+        "heading": "IRCC — Transit visa: stay and fee",
+        "anchor": "Transit visa",
+        "required": [
+          "48 hours"
+        ]
+      },
+      {
+        "id": "ca-study",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html",
+        "heading": "IRCC — study permit application, designated institution and documents",
+        "anchor": "Get your documents ready"
+      },
+      {
+        "id": "ca-fees",
+        "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
+        "heading": "IRCC — application fee list: temporary residents, work, study and biometrics",
+        "anchor": "Work permits",
+        "required": [
+          "Visitor visa",
+          "Study permit"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ca-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Foreign nationals generally need a temporary resident visa unless exempt. Visa-exempt travelers normally need an eTA when arriving by air; U.S. citizens and lawful permanent residents have distinct exemptions. Certain otherwise visa-required passports qualify for an eTA for air travel based on previous Canadian visa history or a valid U.S. nonimmigrant visa. Check the official tool for passport, residence, travel route and purpose. The usual authorized visitor stay is six months, but a border officer may set a different period. A travel document is not permission to work.",
+          "vi": "Người nước ngoài thường phải có thị thực tạm trú, trừ trường hợp được miễn. Người được miễn thị thực thường cần giấy phép đi lại điện tử eTA khi đến bằng đường hàng không; công dân và thường trú nhân hợp pháp của Hoa Kỳ có quy định miễn riêng. Người mang một số hộ chiếu vốn phải xin thị thực có thể đủ điều kiện xin eTA để đi máy bay nếu từng có thị thực Canada hoặc đang có thị thực không định cư Hoa Kỳ còn hiệu lực theo quy định. Hãy tra công cụ chính thức theo hộ chiếu, tình trạng cư trú, hành trình và mục đích. Thời hạn lưu trú của khách thường là sáu tháng, nhưng viên chức biên giới có thể ấn định thời hạn khác. Giấy tờ nhập cảnh không phải là giấy phép lao động."
+        },
+        "sources": [
+          "ca-regulations",
+          "ca-stay"
+        ],
+        "locators": {
+          "ca-regulations": {
+            "label": "IRPR sections 7, 7.01, 7.1 and 190 — entry documents and exemptions"
+          }
+        }
+      },
+      {
+        "id": "ca-business",
+        "topic": "business",
+        "text": {
+          "en": "Qualifying business visitors may attend meetings or conduct international business without entering the Canadian labour market. Their main business, profits and primary remuneration must generally remain outside Canada. Examples include buying Canadian goods or receiving certain training; providing local labour or direct retail sales may require work authorization. Business visitors generally plan a short stay; check actual authorized stay and travel-document requirements.",
+          "vi": "Khách công tác đủ điều kiện được dự họp hoặc thực hiện hoạt động kinh doanh quốc tế mà không tham gia thị trường lao động Canada. Hoạt động kinh doanh chính, lợi nhuận và nguồn thù lao chủ yếu thường phải ở ngoài Canada. Ví dụ gồm mua hàng hóa Canada hoặc tham gia một số hình thức đào tạo; làm việc cho thị trường địa phương hoặc bán lẻ trực tiếp có thể cần giấy phép lao động. Khách công tác thường lưu trú ngắn hạn; hãy kiểm tra thời hạn được cấp và giấy tờ nhập cảnh cần thiết."
+        },
+        "sources": [
+          "ca-business",
+          "ca-stay"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ca-search",
+        "topic": "search",
+        "text": {
+          "en": "A visitor status does not itself authorize job-seeking activities that amount to work. The cited regulations do not establish a general right to enter Canada primarily to seek employment. Confirm planned interviews with IRCC and disclose the actual purpose of travel; do not begin trial or productive work without authorization. The broad temporary policy for visitor-to-work-permit applications ended in August 2024. Most ordinary visitors cannot apply for a work permit from inside Canada unless they meet a separate qualifying category, such as those listed under section 199. A job offer does not give work rights.",
+          "vi": "Diện thăm viếng không tự cho phép các hoạt động tìm việc mang tính chất lao động. Các quy định được dẫn không xác lập quyền chung nhập cảnh Canada chủ yếu để tìm việc. Hãy xác nhận với IRCC về việc dự phỏng vấn và khai đúng mục đích chuyến đi; không làm thử hoặc thực hiện công việc khi chưa có quyền lao động. Chính sách tạm thời cho phép khách thăm viếng xin giấy phép lao động tại Canada đã kết thúc vào tháng 8/2024. Phần lớn khách thăm viếng thông thường không thể nộp hồ sơ xin giấy phép lao động trong Canada, trừ khi thuộc diện đủ điều kiện riêng, chẳng hạn các trường hợp tại Điều 199. Lời mời làm việc không tạo quyền lao động."
+        },
+        "sources": [
+          "ca-stay",
+          "ca-regulations",
+          "ca-inland"
+        ],
+        "locators": {
+          "ca-regulations": {
+            "label": "IRPR section 199 — work-permit applications after entry"
+          }
+        }
+      },
+      {
+        "id": "ca-transit",
+        "topic": "transit",
+        "text": {
+          "en": "For an international air connection of up to 48 hours, a visa-required passenger may need the free Canadian transit visa; an existing visitor visa, eTA or a specific transit exemption may instead apply. The itinerary, citizenship, airport, onward documents and whether you plan to enter Canada for a visit matter. Use the official eligibility checker before travel, particularly if you must leave the airport or your connection is longer.",
+          "vi": "Khi nối chuyến quốc tế bằng đường hàng không trong thời gian tối đa 48 giờ, người thuộc diện phải xin thị thực có thể cần thị thực quá cảnh Canada miễn lệ phí; cũng có thể dùng thị thực thăm viếng đang còn hiệu lực, eTA hoặc diện miễn quá cảnh cụ thể. Cần xét hành trình, quốc tịch, sân bay, giấy tờ đi tiếp và việc có dự định nhập cảnh Canada để thăm viếng hay không. Hãy dùng công cụ chính thức trước chuyến đi, nhất là khi phải ra khỏi sân bay hoặc thời gian nối chuyến dài hơn."
+        },
+        "sources": [
+          "ca-transit",
+          "ca-regulations"
+        ],
+        "locators": {
+          "ca-regulations": {
+            "label": "IRPR sections 35 and 190 — transit examination and exemptions"
+          }
+        }
+      },
+      {
+        "id": "ca-study",
+        "topic": "study",
+        "text": {
+          "en": "A course lasting no more than six months may be taken without a study permit if it ends within the authorized stay granted on entry. Longer study normally requires a study permit and an eligible school's acceptance letter, plus provincial or territorial attestation when required and other documents. The permit sets the authorized period. Eligible full-time study-permit holders in qualifying programs may work off campus up to 24 hours per week during regular academic sessions and full-time during scheduled breaks. Check all conditions and exceptions before working.",
+          "vi": "Có thể học khóa không quá sáu tháng mà không cần giấy phép học tập nếu hoàn tất khóa học trong thời hạn lưu trú được cấp khi nhập cảnh. Học dài hơn thường cần giấy phép học tập, thư chấp nhận của trường đủ điều kiện, giấy xác nhận của tỉnh hoặc vùng lãnh thổ nếu được yêu cầu và giấy tờ khác. Thời hạn được ghi trên giấy phép. Người có giấy phép học tập, học toàn thời gian trong chương trình đủ điều kiện, có thể làm việc ngoài trường tối đa 24 giờ mỗi tuần trong kỳ học và toàn thời gian trong kỳ nghỉ theo lịch. Hãy kiểm tra đầy đủ điều kiện và ngoại lệ trước khi làm việc."
+        },
+        "sources": [
+          "ca-regulations",
+          "ca-study"
+        ],
+        "locators": {
+          "ca-regulations": {
+            "label": "IRPR sections 186(v), 188 and Part 12 — study and authorized student work"
+          }
+        }
+      },
+      {
+        "id": "ca-work",
+        "topic": "work",
+        "text": {
+          "en": "People without an existing right to work generally need a permit unless a specific exemption applies. For an employer-specific permit, the employer normally supplies a genuine job offer and obtains a positive Labour Market Impact Assessment (LMIA) if required. In many LMIA-exempt cases the employer must submit the offer through the official system and pay the applicable compliance fee before the worker applies. Open permits exist only for eligible categories. Duration and employer, occupation or location conditions depend on the grant. Confirm employer compliance, eligibility and any entry visa or eTA separately. The listing alone is not evidence of sponsorship.",
+          "vi": "Người chưa có quyền làm việc thường cần giấy phép lao động, trừ trường hợp được miễn theo quy định. Đối với giấy phép gắn với doanh nghiệp cụ thể, doanh nghiệp thường phải cung cấp lời mời làm việc có thật và xin kết quả Đánh giá tác động thị trường lao động (LMIA) thuận lợi nếu được yêu cầu. Trong nhiều trường hợp miễn LMIA, doanh nghiệp phải gửi thông tin tuyển dụng qua hệ thống chính thức và đóng phí tuân thủ áp dụng trước khi người lao động nộp hồ sơ. Giấy phép lao động mở chỉ dành cho các diện đủ điều kiện. Thời hạn và điều kiện về doanh nghiệp, nghề hoặc địa điểm tùy giấy phép được cấp. Hãy xác minh việc tuân thủ của doanh nghiệp, điều kiện của mình và thị thực hoặc eTA nhập cảnh cần thiết. Tin tuyển dụng không phải bằng chứng có bảo lãnh."
+        },
+        "sources": [
+          "ca-regulations",
+          "ca-employer",
+          "ca-inland"
+        ],
+        "locators": {
+          "ca-regulations": {
+            "label": "IRPR sections 200, 203 and 209.11 — permits, LMIA and employer obligations"
+          }
+        }
+      },
+      {
+        "id": "ca-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Published standard Canadian-dollar processing fees include CAD 7 for an eTA, CAD 100 for a visitor visa, CAD 155 for a work permit and CAD 150 for a study permit. An eligible open work permit normally has an additional CAD 100 holder fee. A transit visa is free. Biometrics, exemptions, family caps, restoration charges and employer fees vary; use IRCC's current fee list before payment. Do not pay a recruiter for guaranteed visa approval.",
+          "vi": "Lệ phí xử lý hồ sơ thông thường được công bố bằng đô la Canada gồm 7 CAD cho eTA, 100 CAD cho thị thực thăm viếng, 155 CAD cho giấy phép lao động và 150 CAD cho giấy phép học tập. Giấy phép lao động mở đủ điều kiện thường có phụ phí 100 CAD. Thị thực quá cảnh miễn lệ phí. Phí sinh trắc học, các trường hợp miễn, mức trần phí gia đình, phí khôi phục tình trạng cư trú và phí của doanh nghiệp tùy trường hợp; hãy tra bảng phí hiện hành của IRCC trước khi thanh toán. Không trả tiền cho người tuyển dụng để đổi lấy lời bảo đảm được cấp thị thực."
+        },
+        "sources": [
+          "ca-regulations",
+          "ca-fees",
+          "ca-transit"
+        ],
+        "locators": {
+          "ca-regulations": {
+            "label": "IRPR Part 19, including sections 294.1, 296, 299, 300 and 303.2 — fees"
+          }
+        }
+      }
+    ]
+  },
+  "US": {
+    "verified": "2026-12-09",
+    "checker": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wizard.html",
+    "contact": "https://www.usembassy.gov/",
+    "attribution": {
+      "name": "U.S. Department of State, Bureau of Consular Affairs; U.S. Citizenship and Immigration Services",
+      "license": "State Department public-domain information policy",
+      "url": "https://travel.state.gov/content/travel/en/copyright-disclaimer.html"
+    },
+    "additional_attributions": [
+      {
+        "name": "U.S. Citizenship and Immigration Services",
+        "license": "USCIS website information policy",
+        "url": "https://www.uscis.gov/website-policies"
+      }
+    ],
+    "sources": [
+      {
+        "id": "us-visitor",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+        "heading": "State Department — Visitor Visa B-1/B-2; purpose and restrictions",
+        "anchor": "Visitor Visa"
+      },
+      {
+        "id": "us-vwp",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html",
+        "heading": "State Department — Visa Waiver Program: eligibility, ESTA and exceptions",
+        "anchor": "Visa Waiver Program"
+      },
+      {
+        "id": "us-stay",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html",
+        "heading": "State Department — admission and duration of stay, Form I-94",
+        "anchor": "Duration of Stay"
+      },
+      {
+        "id": "us-exemptions",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/citizens-of-canada-and-bermuda.html",
+        "heading": "State Department — Canadian and Bermudian citizens and visa exceptions",
+        "anchor": "Citizens of Canada and Bermuda"
+      },
+      {
+        "id": "us-restrictions",
+        "url": "https://travel.state.gov/en/newsroom/visas/2026/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html",
+        "heading": "State Department — Proclamation 10998, nationality-specific restrictions, January 1, 2026",
+        "anchor": "Presidential Proclamation 10998"
+      },
+      {
+        "id": "us-business",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/business/b-1-fact-sheet.html",
+        "heading": "State Department — B-1 permitted business activities",
+        "anchor": "Allowable Uses"
+      },
+      {
+        "id": "us-search",
+        "url": "https://www.uscis.gov/working-in-the-united-states/information-for-employers-and-employees/options-for-nonimmigrant-workers-following-termination-of-employment",
+        "heading": "USCIS — FAQ: looking for work in B-1 or B-2 status; change of status",
+        "anchor": "Can I look for a new job while in B-1 or B-2 status?"
+      },
+      {
+        "id": "us-transit",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/other-visa-categories/transit.html",
+        "heading": "State Department — Transit Visa C; immediate onward travel",
+        "anchor": "Transit Visa"
+      },
+      {
+        "id": "us-student",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+        "heading": "State Department — Student Visa F/M; SEVIS and I-20",
+        "anchor": "Student Visa"
+      },
+      {
+        "id": "us-student-work",
+        "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-6",
+        "heading": "USCIS Policy Manual, volume 2 part F chapter 6 — student employment",
+        "anchor": "On-Campus Employment"
+      },
+      {
+        "id": "us-worker",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+        "heading": "State Department — Temporary Worker Visas; petition, visa and admission",
+        "anchor": "Temporary Worker Visas"
+      },
+      {
+        "id": "us-fees",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+        "heading": "State Department — nonimmigrant visa processing and reciprocity fees",
+        "anchor": "Nonimmigrant Visa Services"
+      }
+    ],
+    "claims": [
+      {
+        "id": "us-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Visitors normally need B-2 or B-1/B-2 permission, or an applicable visa exemption. Eligible Visa Waiver Program passport holders can visit for up to 90 days with approved ESTA; travel history and dual nationality can affect eligibility. Canadian and Bermudian citizens have separate exemptions. For B-status admission, the date on the admission record (I-94) controls stay, not the visa expiry. Nationality- and document-specific restrictions under Proclamation 10998, effective January 1, 2026, can prevent visa issuance or entry, with limited exceptions. Check the official restriction notice and consulate before booking.",
+          "vi": "Khách thăm viếng thường cần thị thực B-2 hoặc B-1/B-2, hoặc thuộc diện miễn thị thực phù hợp. Người mang hộ chiếu đủ điều kiện theo chương trình miễn thị thực có thể lưu trú tối đa 90 ngày với ESTA được chấp thuận; lịch sử đi lại và quốc tịch kép có thể ảnh hưởng điều kiện. Công dân Canada và Bermuda có quy định miễn riêng. Đối với diện B, thời hạn lưu trú căn cứ vào hồ sơ nhập cảnh I-94, không phải ngày hết hạn thị thực. Tuyên cáo 10998 có hiệu lực từ ngày 01/01/2026 quy định hạn chế cấp thị thực hoặc nhập cảnh theo quốc tịch và giấy tờ đi lại, với một số ngoại lệ. Hãy tra thông báo chính thức và hỏi lãnh sự trước khi đặt vé."
+        },
+        "sources": [
+          "us-visitor",
+          "us-vwp",
+          "us-stay",
+          "us-exemptions",
+          "us-restrictions"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "us-business",
+        "topic": "business",
+        "text": {
+          "en": "B-1 status and qualifying business travel under the Visa Waiver Program allow activities such as business consultations, negotiations and professional meetings, not ordinary productive employment in the United States. A narrow exception may apply to certain specialist activities; verify that the planned activity fits the official B-1 guidance and your admission status. A business visa does not confer local work authorization.",
+          "vi": "Diện B-1 và chuyến công tác đủ điều kiện theo chương trình miễn thị thực cho phép các hoạt động như trao đổi với đối tác, đàm phán và dự họp chuyên môn, không cho phép làm việc thông thường tại Hoa Kỳ. Một số hoạt động chuyên biệt có ngoại lệ hẹp; hãy đối chiếu hoạt động dự kiến với hướng dẫn B-1 chính thức và tình trạng nhập cảnh của mình. Thị thực công tác không tạo quyền lao động tại địa phương."
+        },
+        "sources": [
+          "us-business",
+          "us-visitor",
+          "us-vwp"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "us-search",
+        "topic": "search",
+        "text": {
+          "en": "USCIS guidance on B-1/B-2 status states that looking for a job and attending interviews are permissible activities. This does not authorize starting a job and does not guarantee initial admission or a change of status. Accurately disclose the purpose of travel. Before ordinary employment begins, the required petition and status change must be approved and effective, or the applicant must leave and be admitted in the appropriate work-authorized classification. Visa Waiver Program visitors generally cannot extend or change status; do not assume the B-status procedure applies to them. Check nationality-specific restrictions and ask the consulate about your case.",
+          "vi": "Hướng dẫn của USCIS về diện B-1/B-2 xác nhận rằng tìm việc và dự phỏng vấn là hoạt động được phép. Điều này không cho phép bắt đầu làm việc, cũng không bảo đảm được nhập cảnh hoặc đổi diện cư trú. Hãy khai đúng mục đích chuyến đi. Trước khi bắt đầu công việc thông thường, hồ sơ bảo lãnh và thủ tục đổi diện cần thiết phải được chấp thuận và có hiệu lực, hoặc người nộp phải rời Hoa Kỳ rồi nhập cảnh theo diện được phép làm việc. Khách theo chương trình miễn thị thực thường không thể gia hạn hay đổi diện; không nên cho rằng thủ tục của diện B cũng áp dụng cho mình. Hãy kiểm tra hạn chế theo quốc tịch và hỏi lãnh sự về trường hợp cụ thể."
+        },
+        "sources": [
+          "us-search",
+          "us-vwp",
+          "us-restrictions"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "us-transit",
+        "topic": "transit",
+        "text": {
+          "en": "International travelers connecting through the United States generally require suitable entry permission even for transit. A C visa covers qualifying continuous onward travel, not a tourist visit or work. A valid B visa, an eligible ESTA/Visa Waiver admission or a nationality exemption may be sufficient in some cases. Canadian and Bermudian citizens generally have a transit visa exemption. The actual admission conditions and onward itinerary control the stay; check with the airline and consulate before flying.",
+          "vi": "Hành khách quốc tế nối chuyến qua Hoa Kỳ thường cần giấy phép nhập cảnh phù hợp ngay cả khi chỉ quá cảnh. Thị thực C dành cho hành trình đi tiếp liên tục đủ điều kiện, không phải để du lịch hoặc làm việc. Thị thực B còn hiệu lực, ESTA hoặc diện miễn thị thực đủ điều kiện hay miễn theo quốc tịch có thể phù hợp trong một số trường hợp. Công dân Canada và Bermuda thường được miễn thị thực quá cảnh. Thời hạn lưu trú tùy điều kiện nhập cảnh thực tế và hành trình đi tiếp; hãy xác nhận với hãng bay và lãnh sự trước khi khởi hành."
+        },
+        "sources": [
+          "us-transit",
+          "us-vwp",
+          "us-exemptions",
+          "us-stay"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "us-study",
+        "topic": "study",
+        "text": {
+          "en": "Full-time academic study usually requires F status; vocational study generally uses M status. An approved school provides Form I-20 after the required SEVIS registration. Admission and continuing status determine permitted stay. Eligible F-1 students may work on campus under the school's authorization and applicable limits, usually up to 20 hours a week during classes; off-campus employment needs specific authorization such as CPT or OPT. M-1 work is more restricted. Do not rely on a visitor visa for degree study or unrestricted employment. Verify any nationality restrictions before applying.",
+          "vi": "Học toàn thời gian theo chương trình học thuật thường cần diện F; học nghề thường dùng diện M. Trường được phê duyệt cung cấp mẫu I-20 sau khi đăng ký SEVIS theo quy định. Điều kiện nhập cảnh và việc duy trì tình trạng cư trú xác định thời hạn được ở lại. Sinh viên F-1 đủ điều kiện có thể làm trong trường theo sự cho phép của trường và giới hạn áp dụng, thường tối đa 20 giờ mỗi tuần trong kỳ học; làm ngoài trường cần quyền lao động riêng như CPT hoặc OPT. Việc làm của người diện M-1 bị hạn chế hơn. Không dùng thị thực thăm viếng để học chương trình cấp bằng hoặc làm việc không hạn chế. Hãy kiểm tra các hạn chế theo quốc tịch trước khi nộp hồ sơ."
+        },
+        "sources": [
+          "us-student",
+          "us-student-work",
+          "us-stay",
+          "us-restrictions"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "us-work",
+        "topic": "work",
+        "text": {
+          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category.",
+          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể."
+        },
+        "sources": [
+          "us-worker",
+          "us-search",
+          "us-stay",
+          "us-restrictions"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "us-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The State Department lists standard nonrefundable visa application processing charges of USD 185 for B, C-1 and F/M visas and USD 205 for many petition-based temporary worker visa classes. These are consular processing fees, not the total cost. ESTA, SEVIS, petition, reciprocity, bond or other category-specific charges can apply. Check the current official fee table and consulate instructions before paying; never pay for a guaranteed approval.",
+          "vi": "Bộ Ngoại giao Hoa Kỳ công bố lệ phí xử lý hồ sơ thị thực thông thường không hoàn lại là 185 USD cho diện B, C-1 và F/M, và 205 USD cho nhiều diện lao động tạm thời cần hồ sơ bảo lãnh. Đây là lệ phí lãnh sự xử lý hồ sơ, không phải tổng chi phí. Có thể phát sinh phí ESTA, SEVIS, hồ sơ bảo lãnh, phí tương hỗ, tiền bảo đảm hoặc khoản phí riêng theo diện. Hãy tra bảng phí chính thức hiện hành và hướng dẫn lãnh sự trước khi thanh toán; không trả tiền để đổi lấy lời bảo đảm được cấp thị thực."
+        },
+        "sources": [
+          "us-fees",
+          "us-student",
+          "us-worker"
         ],
         "locators": {}
       }
