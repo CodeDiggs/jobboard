@@ -34,7 +34,9 @@ def main():
             if coverage.ok:
                 data = coverage.json()
                 hk = next(d for d in data["destinations"] if d["code"] == "HK")
-                if data["verified"] >= 3 and any(s["id"] == "hk-fees-en" for s in hk["sources"]):
+                vn = next(d for d in data["destinations"] if d["code"] == "VN")
+                if (data["verified"] >= 5 and any(s["id"] == "hk-fees-en" for s in hk["sources"])
+                        and any(s["id"] == "vn-evisa-information" for s in vn["sources"])):
                     break
             time.sleep(10)
         else:
@@ -67,9 +69,15 @@ def main():
         expect(page.get_by_role("heading", level=1)).to_contain_text("Việt Nam")
         expect(page.locator('a[href*="470855-1793261114"]').first).to_be_visible()
         expect(page.locator(".visa-guest")).to_contain_text("Không cần tài khoản")
-        print("LIVE APPLICANT PATH: guest directory, agreement, search, GB/HK/VN guides, language persistence, header/vacancy links and filtered Atom passed", flush=True)
+        expect(page.locator('a[href*="evisa.xuatnhapcanh.gov.vn"]').first).to_be_visible()
+        for code, authority in (("NZ", "immigration.govt.nz"), ("AU", "immi.homeaffairs.gov.au")):
+            page.goto(ORIGIN + "/boards/visas/" + code, wait_until="domcontentloaded")
+            expect(page.locator(f'a[href*="{authority}"]').first).to_be_visible()
+            expect(page.locator("html")).to_have_attribute("lang", "vi")
+            expect(page.locator(".visa-guest")).to_contain_text("Không cần tài khoản")
+        print("LIVE APPLICANT PATH: guest directory, agreement, search, GB/HK/VN/NZ/AU guides, language persistence, header/vacancy links and filtered Atom passed", flush=True)
         # Independent production checker, not a synthetic test injection.
-        for attempt in range(12):
+        for attempt in range(36):
             response = page.request.get(ORIGIN + "/api/visa-directory", timeout=20000)
             assert response.ok, response.status
             data = response.json()
@@ -78,7 +86,7 @@ def main():
                 break
             time.sleep(10)
         assert data["total"] == 250
-        assert data["verified"] >= 3
+        assert data["verified"] >= 5
         print("PRODUCTION VISA COVERAGE", json.dumps({
             "total": data["total"], "verified": data["verified"], "published": data["published"],
             "sources": [{"code": d["code"], "status": d["status"], "last_success": d["last_success"],

@@ -62,6 +62,25 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(apply_success(self.state, "GB", self.source, ambiguous, self.now + 3), "review")
         self.assertEqual(len(self.state["updates"]), 1)
 
+    def test_reviewed_form_content_and_required_passages(self):
+        body = ("<body><main>Navigation shell</main><form><article>"
+                "<h2>Official exemptions</h2><p>Passport holders must meet the entry "
+                "conditions and immigration requirements listed for their country.</p>"
+                "</article><button>Submit</button></form></body>")
+        with self.assertRaises(ValueError):
+            snapshot(body, "Official exemptions")
+        before = snapshot(body, "Official exemptions", root_selector="body",
+                          keep_forms=True, required=["immigration requirements"])
+        self.assertEqual(before, snapshot(body.replace("Submit", "Continue"),
+                         "Official exemptions", root_selector="body", keep_forms=True,
+                         required=["immigration requirements"]))
+        self.assertNotEqual(before, snapshot(body.replace("Passport holders", "Residents"),
+                            "Official exemptions", root_selector="body", keep_forms=True,
+                            required=["immigration requirements"]))
+        with self.assertRaises(ValueError):
+            snapshot(body, "Official exemptions", root_selector="body",
+                     keep_forms=True, required=["Missing substantive passage"])
+
     def test_pdf_text_and_metadata_changes(self):
         from unittest.mock import Mock
         text = "Official permit requirements. Workers must obtain authorization before they begin employment in this country."
@@ -119,7 +138,8 @@ class VisaDirectoryTests(unittest.TestCase):
         with patch("requests.Session.request", side_effect=AssertionError("Browsing must never contact authorities")):
             data = self.client.get("/api/visa-directory").get_json()
             self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
-            self.assertEqual(data["verified"], 3)
+            self.assertEqual(data["verified"], len(GUIDES))
+            self.assertTrue({"GB", "HK", "VN", "NZ", "AU"} <= set(GUIDES))
             self.assertEqual(len(data["destinations"]), 250)
             gb = self.client.get("/boards/visas/GB")
             hk = self.client.get("/boards/visas/HK")
@@ -131,6 +151,20 @@ class VisaDirectoryTests(unittest.TestCase):
             vn = self.client.get("/boards/visas/VN")
             self.assertEqual(vn.status_code, 200)
             self.assertIn(b"393/2026", vn.data)
+            self.assertIn(b"evisa.xuatnhapcanh.gov.vn", vn.data)
+            for code, authority, license_url in (("NZ", b"immigration.govt.nz", b"creativecommons.org/licenses/by/3.0/nz/"),
+                                                  ("AU", b"immi.homeaffairs.gov.au", b"creativecommons.org/licenses/by/3.0/au/")):
+                page = self.client.get("/boards/visas/" + code)
+                self.assertEqual(page.status_code, 200)
+                self.assertIn(authority, page.data)
+                self.assertIn(license_url, page.data)
+                self.assertIn(b"No account or login required.", page.data)
+            for guide in GUIDES.values():
+                source_ids = {s["id"] for s in guide["sources"]}
+                self.assertEqual({c["topic"] for c in guide["claims"]}, {"visit", "business", "search", "transit", "study", "work", "fees"})
+                for claim in guide["claims"]:
+                    self.assertTrue(set(claim["sources"]) <= source_ids)
+                    self.assertTrue(claim["text"]["en"] and claim["text"]["vi"])
             self.assertIn(b"#page=22", vn.data)
             self.assertIn(b"No account or login required.", vn.data)
             self.assertIn(b"/eng/services/fee-tables/", hk.data)
