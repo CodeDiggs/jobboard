@@ -1,0 +1,28 @@
+name: Live visa directory smoke
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/routes/visa_directory.py'
+      - 'backend/utils/visa_monitor.py'
+      - 'backend/data/visa_*.json'
+      - 'backend/app/templates/visa_directory.html'
+      - 'jobboard-frontend/src/i18n/visa_ui.json'
+      - 'jobboard-frontend/src/App.tsx'
+      - '.github/workflows/visa-live-smoke.yml'
+      - 'jobboard-frontend/tests/live_visa_directory.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python jobboard-frontend/tests/live_visa_directory.py

@@ -29,7 +29,11 @@
     "study": "Study",
     "work": "Paid work and employer requirements",
     "fees": "Fees",
-    "disclaimer": "iJobBoard provides general information. Visa and work-permit rules can change and depend on your circumstances. Confirm your requirements with the official authority before paying fees, traveling, or starting work. For advice about your case, consult a qualified immigration professional. To the extent permitted by applicable law, CodeDiggs LLC disclaims liability for losses arising from reliance on this directory. Your non-waivable rights remain."
+    "disclaimer": "iJobBoard provides general information. Visa and work-permit rules can change and depend on your circumstances. Confirm your requirements with the official authority before paying fees, traveling, or starting work. For advice about your case, consult a qualified immigration professional. To the extent permitted by applicable law, CodeDiggs LLC disclaims liability for losses arising from reliance on this directory. Your non-waivable rights remain.",
+    "apply": "Apply",
+    "terms": "Terms of Use",
+    "contact": "Contact the authority",
+    "noSource": "No verified official source is recorded for this destination yet. Confirm with the responsible immigration authority before making plans."
   },
   "vi": {
     "directory": "Danh mục thị thực",
@@ -61,7 +65,11 @@
     "study": "Học tập",
     "work": "Làm việc có lương và yêu cầu đối với doanh nghiệp",
     "fees": "Lệ phí",
-    "disclaimer": "iJobBoard cung cấp thông tin chung. Quy định về thị thực và giấy phép lao động có thể thay đổi và tùy thuộc vào hoàn cảnh của quý vị. Hãy xác nhận yêu cầu với cơ quan có thẩm quyền trước khi đóng phí, đi lại hoặc bắt đầu làm việc. Nếu cần tư vấn cho trường hợp cụ thể, hãy liên hệ chuyên gia di trú có đủ chuyên môn. Trong phạm vi pháp luật hiện hành cho phép, CodeDiggs LLC miễn trừ trách nhiệm đối với thiệt hại phát sinh từ việc dựa vào danh mục này. Các quyền không thể từ bỏ theo luật vẫn được bảo đảm."
+    "disclaimer": "iJobBoard cung cấp thông tin chung. Quy định về thị thực và giấy phép lao động có thể thay đổi và tùy thuộc vào hoàn cảnh của quý vị. Hãy xác nhận yêu cầu với cơ quan có thẩm quyền trước khi đóng phí, đi lại hoặc bắt đầu làm việc. Nếu cần tư vấn cho trường hợp cụ thể, hãy liên hệ chuyên gia di trú có đủ chuyên môn. Trong phạm vi pháp luật hiện hành cho phép, CodeDiggs LLC miễn trừ trách nhiệm đối với thiệt hại phát sinh từ việc dựa vào danh mục này. Các quyền không thể từ bỏ theo luật vẫn được bảo đảm.",
+    "apply": "Áp dụng",
+    "terms": "Điều khoản sử dụng",
+    "contact": "Liên hệ cơ quan có thẩm quyền",
+    "noSource": "Chưa có nguồn chính thức đã được xác minh cho điểm đến này. Hãy xác nhận với cơ quan di trú có thẩm quyền trước khi lên kế hoạch."
   },
   "cs": {
     "directory": "Přehled víz",
@@ -93,7 +101,11 @@
     "study": "Studium",
     "work": "Placená práce a požadavky na zaměstnavatele",
     "fees": "Poplatky",
-    "disclaimer": "iJobBoard poskytuje obecné informace. Pravidla pro víza a pracovní povolení se mohou měnit a závisí na vaší situaci. Před placením poplatků, cestou či zahájením práce ověřte požadavky u příslušného úřadu. Individuální radu žádejte od kvalifikovaného imigračního odborníka. V rozsahu povoleném platným právem CodeDiggs LLC vylučuje odpovědnost za ztráty vzniklé spoléháním na tento přehled. Vaše práva, kterých se nelze vzdát, zůstávají zachována."
+    "disclaimer": "iJobBoard poskytuje obecné informace. Pravidla pro víza a pracovní povolení se mohou měnit a závisí na vaší situaci. Před placením poplatků, cestou či zahájením práce ověřte požadavky u příslušného úřadu. Individuální radu žádejte od kvalifikovaného imigračního odborníka. V rozsahu povoleném platným právem CodeDiggs LLC vylučuje odpovědnost za ztráty vzniklé spoléháním na tento přehled. Vaše práva, kterých se nelze vzdát, zůstávají zachována.",
+    "apply": "Použít",
+    "terms": "Podmínky používání",
+    "contact": "Kontaktovat úřad",
+    "noSource": "Pro tuto destinaci zatím není evidován ověřený oficiální zdroj. Před plánováním se obraťte na příslušný imigrační úřad."
   },
   "de": {
     "directory": "Visumverzeichnis",
@@ -125,7 +137,11 @@
     "study": "Studium",
     "work": "Erwerbstätigkeit und Arbeitgeberpflichten",
     "fees": "Gebühren",
-    "disclaimer": "iJobBoard bietet allgemeine Informationen. Visa- und Arbeitserlaubnisregeln können sich ändern und hängen von Ihrer Situation ab. Prüfen Sie die Anforderungen bei der zuständigen Behörde, bevor Sie Gebühren zahlen, reisen oder arbeiten. Für individuelle Beratung wenden Sie sich an eine qualifizierte Fachperson für Einwanderungsrecht. Soweit gesetzlich zulässig, schließt CodeDiggs LLC die Haftung für Verluste aus, die durch Vertrauen auf dieses Verzeichnis entstehen. Unverzichtbare Rechte bleiben bestehen."
+    "disclaimer": "iJobBoard bietet allgemeine Informationen. Visa- und Arbeitserlaubnisregeln können sich ändern und hängen von Ihrer Situation ab. Prüfen Sie die Anforderungen bei der zuständigen Behörde, bevor Sie Gebühren zahlen, reisen oder arbeiten. Für individuelle Beratung wenden Sie sich an eine qualifizierte Fachperson für Einwanderungsrecht. Soweit gesetzlich zulässig, schließt CodeDiggs LLC die Haftung für Verluste aus, die durch Vertrauen auf dieses Verzeichnis entstehen. Unverzichtbare Rechte bleiben bestehen.",
+    "apply": "Anwenden",
+    "terms": "Nutzungsbedingungen",
+    "contact": "Behörde kontaktieren",
+    "noSource": "Für dieses Ziel ist noch keine geprüfte offizielle Quelle erfasst. Fragen Sie vor der Planung bei der zuständigen Einwanderungsbehörde nach."
   },
   "es": {
     "directory": "Directorio de visados",
@@ -157,7 +173,11 @@
     "study": "Estudios",
     "work": "Trabajo remunerado y requisitos del empleador",
     "fees": "Tasas",
-    "disclaimer": "iJobBoard ofrece información general. Las normas de visados y permisos de trabajo pueden cambiar y dependen de sus circunstancias. Confirme los requisitos con la autoridad competente antes de pagar tasas, viajar o empezar a trabajar. Para asesoramiento individual, consulte a un profesional de inmigración cualificado. En la medida permitida por la ley aplicable, CodeDiggs LLC excluye la responsabilidad por pérdidas derivadas de confiar en este directorio. Se mantienen sus derechos irrenunciables."
+    "disclaimer": "iJobBoard ofrece información general. Las normas de visados y permisos de trabajo pueden cambiar y dependen de sus circunstancias. Confirme los requisitos con la autoridad competente antes de pagar tasas, viajar o empezar a trabajar. Para asesoramiento individual, consulte a un profesional de inmigración cualificado. En la medida permitida por la ley aplicable, CodeDiggs LLC excluye la responsabilidad por pérdidas derivadas de confiar en este directorio. Se mantienen sus derechos irrenunciables.",
+    "apply": "Aplicar",
+    "terms": "Condiciones de uso",
+    "contact": "Contactar con la autoridad",
+    "noSource": "Aún no se ha registrado una fuente oficial verificada para este destino. Consulte a la autoridad migratoria antes de hacer planes."
   },
   "fr": {
     "directory": "Répertoire des visas",
@@ -189,7 +209,11 @@
     "study": "Études",
     "work": "Travail rémunéré et obligations de l’employeur",
     "fees": "Frais",
-    "disclaimer": "iJobBoard fournit des informations générales. Les règles relatives aux visas et permis de travail peuvent changer et dépendent de votre situation. Confirmez les exigences auprès de l’autorité compétente avant de payer des frais, de voyager ou de commencer à travailler. Pour un conseil individuel, consultez un professionnel qualifié de l’immigration. Dans les limites du droit applicable, CodeDiggs LLC décline toute responsabilité pour les pertes résultant de l’utilisation de ce répertoire. Vos droits auxquels il est impossible de renoncer restent acquis."
+    "disclaimer": "iJobBoard fournit des informations générales. Les règles relatives aux visas et permis de travail peuvent changer et dépendent de votre situation. Confirmez les exigences auprès de l’autorité compétente avant de payer des frais, de voyager ou de commencer à travailler. Pour un conseil individuel, consultez un professionnel qualifié de l’immigration. Dans les limites du droit applicable, CodeDiggs LLC décline toute responsabilité pour les pertes résultant de l’utilisation de ce répertoire. Vos droits auxquels il est impossible de renoncer restent acquis.",
+    "apply": "Appliquer",
+    "terms": "Conditions d’utilisation",
+    "contact": "Contacter l’autorité",
+    "noSource": "Aucune source officielle vérifiée n’est encore enregistrée pour cette destination. Consultez l’autorité d’immigration compétente avant de préparer votre voyage."
   },
   "ms": {
     "directory": "Direktori visa",
@@ -221,7 +245,11 @@
     "study": "Pengajian",
     "work": "Kerja bergaji dan syarat majikan",
     "fees": "Yuran",
-    "disclaimer": "iJobBoard menyediakan maklumat umum. Peraturan visa dan permit kerja boleh berubah dan bergantung pada keadaan anda. Sahkan syarat dengan pihak berkuasa rasmi sebelum membayar yuran, melakukan perjalanan atau mula bekerja. Untuk nasihat kes anda, rujuk profesional imigresen yang berkelayakan. Setakat yang dibenarkan undang-undang berkenaan, CodeDiggs LLC menafikan liabiliti atas kerugian akibat bergantung pada direktori ini. Hak yang tidak boleh diketepikan kekal terpelihara."
+    "disclaimer": "iJobBoard menyediakan maklumat umum. Peraturan visa dan permit kerja boleh berubah dan bergantung pada keadaan anda. Sahkan syarat dengan pihak berkuasa rasmi sebelum membayar yuran, melakukan perjalanan atau mula bekerja. Untuk nasihat kes anda, rujuk profesional imigresen yang berkelayakan. Setakat yang dibenarkan undang-undang berkenaan, CodeDiggs LLC menafikan liabiliti atas kerugian akibat bergantung pada direktori ini. Hak yang tidak boleh diketepikan kekal terpelihara.",
+    "apply": "Guna",
+    "terms": "Terma penggunaan",
+    "contact": "Hubungi pihak berkuasa",
+    "noSource": "Belum ada sumber rasmi yang disahkan untuk destinasi ini. Sahkan dengan pihak berkuasa imigresen sebelum membuat rancangan."
   },
   "ja": {
     "directory": "ビザ一覧",
@@ -253,7 +281,11 @@
     "study": "就学",
     "work": "有給の就労と雇用主の要件",
     "fees": "手数料",
-    "disclaimer": "iJobBoardは一般的な情報を提供します。ビザや就労許可の規則は変更されることがあり、個々の状況によって異なります。料金の支払い、渡航、就労開始前に管轄当局へ要件を確認してください。個別の相談は資格を有する移民法の専門家にご相談ください。適用法で認められる範囲で、CodeDiggs LLCは本一覧に依拠したことによる損失について責任を負いません。放棄できない権利は維持されます。"
+    "disclaimer": "iJobBoardは一般的な情報を提供します。ビザや就労許可の規則は変更されることがあり、個々の状況によって異なります。料金の支払い、渡航、就労開始前に管轄当局へ要件を確認してください。個別の相談は資格を有する移民法の専門家にご相談ください。適用法で認められる範囲で、CodeDiggs LLCは本一覧に依拠したことによる損失について責任を負いません。放棄できない権利は維持されます。",
+    "apply": "適用",
+    "terms": "利用規約",
+    "contact": "管轄当局に問い合わせる",
+    "noSource": "この渡航先の公式情報源はまだ確認されていません。計画を立てる前に管轄の入国管理当局に確認してください。"
   },
   "zh-Hans": {
     "directory": "签证目录",
@@ -285,7 +317,11 @@
     "study": "学习",
     "work": "有薪工作和雇主要求",
     "fees": "费用",
-    "disclaimer": "iJobBoard 提供一般信息。签证及工作许可规定可能变化，并取决于您的具体情况。缴费、出行或开始工作前，请向主管机关确认要求。有关个人情况的建议，请咨询合格的移民专业人士。在适用法律允许的范围内，CodeDiggs LLC 不承担因依赖本目录而产生的损失责任。您不可放弃的权利不受影响。"
+    "disclaimer": "iJobBoard 提供一般信息。签证及工作许可规定可能变化，并取决于您的具体情况。缴费、出行或开始工作前，请向主管机关确认要求。有关个人情况的建议，请咨询合格的移民专业人士。在适用法律允许的范围内，CodeDiggs LLC 不承担因依赖本目录而产生的损失责任。您不可放弃的权利不受影响。",
+    "apply": "应用",
+    "terms": "使用条款",
+    "contact": "联系主管机关",
+    "noSource": "此目的地尚无已核实的官方来源记录。制定计划前，请向主管移民机关确认。"
   },
   "zh-Hant": {
     "directory": "簽證目錄",
@@ -317,6 +353,10 @@
     "study": "學習",
     "work": "有薪工作與僱主要求",
     "fees": "費用",
-    "disclaimer": "iJobBoard 提供一般資訊。簽證及工作許可規定可能變更，並取決於您的具體情況。繳費、出行或開始工作前，請向主管機關確認要求。個人情況的建議請諮詢合資格的移民專業人士。在適用法律允許的範圍內，CodeDiggs LLC 不承擔因依賴本目錄而產生的損失責任。您不可放棄的權利不受影響。"
+    "disclaimer": "iJobBoard 提供一般資訊。簽證及工作許可規定可能變更，並取決於您的具體情況。繳費、出行或開始工作前，請向主管機關確認要求。個人情況的建議請諮詢合資格的移民專業人士。在適用法律允許的範圍內，CodeDiggs LLC 不承擔因依賴本目錄而產生的損失責任。您不可放棄的權利不受影響。",
+    "apply": "套用",
+    "terms": "使用條款",
+    "contact": "聯絡主管機關",
+    "noSource": "此目的地尚無已核實的官方來源紀錄。規劃前請向主管入境機關確認。"
   }
 }

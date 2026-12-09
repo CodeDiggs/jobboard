@@ -9,7 +9,7 @@ from agreed_client import agreed_client
 from app import create_app
 from utils.countries import COUNTRIES
 from utils.visa_monitor import (GUIDES, apply_failure, apply_success, empty_state,
-                                fingerprint, load_state, save_state, CheckFailure, run_due)
+                                fingerprint, snapshot, load_state, save_state, CheckFailure, run_due)
 
 
 class VisaMonitorTests(unittest.TestCase):
@@ -24,18 +24,18 @@ class VisaMonitorTests(unittest.TestCase):
                           before=self.before, after=self.after, affected="Fixture applicants",
                           summary="Fixture change, never publish to production",
                           heading="Fixture heading", url=self.source["url"], announced="2026-12-01",
-                          effective="2027-01-01", replacement={"en": "Fixture new rule"},
+                          effective="2027-01-01", replacements={self.claim["id"]: {"en": "Fixture new rule"}},
                           reviewed="2026-12-09")
 
     def test_baseline_unknown_review_and_exact_approved_transition(self):
-        self.assertEqual(apply_success(self.state, "GB", self.source, self.before, self.now), "baseline")
+        self.assertEqual(apply_success(self.state, "GB", self.source, {"digest": self.before, "fee": "135"}, self.now), "baseline")
         self.assertEqual(self.state["updates"], {})
         self.assertEqual(apply_success(self.state, "GB", self.source, self.after, self.now + 1, []), "review")
         self.assertEqual(self.state["updates"], {})
         self.assertEqual(apply_success(self.state, "GB", self.source, self.after, self.now + 2, [self.entry]), "published")
         self.assertEqual(apply_success(self.state, "GB", self.source, self.after, self.now + 3, [self.entry]), "unchanged")
         self.assertEqual(len(self.state["updates"]), 1)
-        self.assertEqual(self.state["overrides"][self.claim["id"]], self.entry["replacement"])
+        self.assertEqual(self.state["overrides"][self.claim["id"]][-1]["text"], self.entry["replacements"][self.claim["id"]])
 
     def test_formatting_edits_do_not_change_digest(self):
         text = "Standard Visitor eligibility depends on the applicant and the purpose of their journey. Check the official conditions."
@@ -44,8 +44,26 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(fingerprint(a, "Standard Visitor"), fingerprint(b, "Standard Visitor"))
         self.assertNotEqual(fingerprint(a, "Standard Visitor"), fingerprint(a.replace("journey", "stay"), "Standard Visitor"))
 
+    def test_isolated_official_fee_change_is_automatic(self):
+        body = ("<main><p>Standard Visitor information for people planning their journey. "
+                "A Standard Visitor visa costs £135 for up to 6 months.</p></main>")
+        before = snapshot(body, "Standard Visitor", "gb-visitor")
+        after = snapshot(body.replace("£135", "£140"), "Standard Visitor", "gb-visitor")
+        self.assertEqual(apply_success(self.state, "GB", self.source, before, self.now), "baseline")
+        self.assertEqual(apply_success(self.state, "GB", self.source, after, self.now + 1), "published")
+        self.assertEqual(apply_success(self.state, "GB", self.source, after, self.now + 2), "unchanged")
+        self.assertEqual(len(self.state["updates"]), 1)
+        item = next(iter(self.state["updates"].values()))
+        self.assertIsNone(item["effective"])
+        self.assertIn("£140", self.state["overrides"]["gb-entry"][-1]["text"]["en"])
+        self.assertIn("140 bảng Anh", self.state["overrides"]["gb-entry"][-1]["text"]["vi"])
+        ambiguous = snapshot(body.replace("£135", "£145").replace("journey", "stay"),
+                             "Standard Visitor", "gb-visitor")
+        self.assertEqual(apply_success(self.state, "GB", self.source, ambiguous, self.now + 3), "review")
+        self.assertEqual(len(self.state["updates"]), 1)
+
     def test_failed_check_keeps_last_verified_guide_and_feed(self):
-        apply_success(self.state, "GB", self.source, self.before, self.now)
+        apply_success(self.state, "GB", self.source, {"digest": self.before, "fee": "135"}, self.now)
         apply_success(self.state, "GB", self.source, self.after, self.now + 1, [self.entry])
         row = self.state["sources"][self.source["id"]]
         before = row["last_success"]
@@ -54,7 +72,7 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(row["baseline"], self.after)
         self.assertGreaterEqual(row["next_due"], self.now + 7202)
         self.assertEqual(len(self.state["updates"]), 1)
-        self.assertEqual(self.state["overrides"][self.claim["id"]], self.entry["replacement"])
+        self.assertEqual(self.state["overrides"][self.claim["id"]][-1]["text"], self.entry["replacements"][self.claim["id"]])
 
     def test_persistent_baselines_and_daily_due_checks(self):
         with tempfile.TemporaryDirectory() as tmp:

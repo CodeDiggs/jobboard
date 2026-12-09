@@ -25,7 +25,7 @@ NOTICE = ("iJobBoard provides general information. Visa and work-permit rules ca
 AGENT = "iJobBoardVisaMonitor/1.0 (+https://ijoboard.com/terms; support@ijoboard.com)"
 DAY = 86400
 MAX_BYTES = 4_000_000
-LOG = logging.getLogger("visa-monitor")
+LOG = logging.getLogger("gunicorn.error.visa-monitor")
 
 
 def stamp(now):
@@ -36,7 +36,7 @@ def normalize(text):
     return " ".join(unicodedata.normalize("NFKC", text).split())
 
 
-def fingerprint(html, anchor):
+def snapshot(html, anchor, source_id=None):
     doc = BeautifulSoup(html, "html.parser")
     root = doc.select_one("main, [role=main], #content") or doc.body
     if root is None:
@@ -46,7 +46,24 @@ def fingerprint(html, anchor):
     text = normalize(root.get_text(" ", strip=True))
     if normalize(anchor).casefold() not in text.casefold() or len(text) < 80:
         raise ValueError("expected official passage not found")
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    result = {"digest": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+    if source_id == "gb-visitor":
+        # This scope is deliberately narrow. Only an isolated change to the
+        # explicit six-month standard visitor fee is unambiguous enough to
+        # publish without an editorial review. Never generalize to other fees.
+        pattern = r"A Standard Visitor visa costs £([0-9][0-9,]*(?:\.[0-9]{2})?) for up to 6 months\."
+        matches = list(re.finditer(pattern, text))
+        if len(matches) == 1:
+            match = matches[0]
+            amount = match.group(1)
+            canonical = text[:match.start(1)] + "[FEE]" + text[match.end(1):]
+            result["fee"] = amount
+            result["context"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    return result
+
+
+def fingerprint(html, anchor):
+    return snapshot(html, anchor)["digest"]
 
 
 class CheckFailure(Exception):
@@ -83,7 +100,7 @@ def get_bytes(session, url, *, robots=False):
             chunks.extend(block)
             if len(chunks) > MAX_BYTES:
                 raise CheckFailure("source exceeds size limit", DAY)
-        return bytes(chunks).decode(response.encoding or "utf-8", errors="replace")
+        return bytes(chunks)
 
 
 def fetch_source(session, source, robots_cache):
@@ -93,7 +110,7 @@ def fetch_source(session, source, robots_cache):
         try:
             robots = get_bytes(session, origin + "/robots.txt", robots=True)
             parser = RobotFileParser()
-            parser.parse((robots or "").splitlines())
+            parser.parse((robots or b"").decode("utf-8", errors="replace").splitlines())
             robots_cache[origin] = parser
         except (CheckFailure, requests.RequestException) as error:
             robots_cache[origin] = error
@@ -108,7 +125,7 @@ def fetch_source(session, source, robots_cache):
         delay = max(delay, rate.seconds / rate.requests)
     time.sleep(max(2, delay))
     try:
-        return fingerprint(get_bytes(session, source["url"]), source["anchor"])
+        return snapshot(get_bytes(session, source["url"]), source["anchor"], source["id"])
     except CheckFailure as error:
         if error.block_host:
             robots_cache[origin] = error
@@ -146,25 +163,68 @@ def approved_transition(transitions, code, source, before, after):
         if (entry.get("country"), entry.get("source"), entry.get("before"), entry.get("after")) != (
                 code, source["id"], before, after):
             continue
-        claim = next((c for c in GUIDES[code]["claims"] if c["id"] == entry.get("claim")), None)
-        if not claim or source["id"] not in claim["sources"]:
+        claims = {c["id"]: c for c in GUIDES[code]["claims"]}
+        replacements = entry.get("replacements")
+        if not isinstance(replacements, dict) or not replacements:
             continue
-        if not all(entry.get(k) for k in ("affected", "summary", "heading", "replacement", "reviewed")):
+        if any(key not in claims or source["id"] not in claims[key]["sources"]
+               or not isinstance(text, dict) or not text.get("en")
+               for key, text in replacements.items()):
+            continue
+        if not all(entry.get(k) for k in ("affected", "summary", "heading", "reviewed")):
             continue
         if entry.get("url") != source["url"] and not (
                 str(entry.get("url", "")).startswith(source["url"] + "#")):
             continue
-        if not entry.get("announced") and not entry.get("effective"):
-            continue
-        if not isinstance(entry["replacement"], dict) or not entry["replacement"].get("en"):
+        try:
+            from datetime import date
+            for key in ("announced", "effective", "reviewed"):
+                if entry.get(key):
+                    date.fromisoformat(entry[key])
+        except (ValueError, TypeError):
             continue
         return entry
     return None
 
 
-def apply_success(state, code, source, digest, now, transitions=None):
+def confirmed_fee_change(state, source, previous, observed, now):
+    if source["id"] != "gb-visitor" or not previous or not observed:
+        return None
+    old, new = previous.get("fee"), observed.get("fee")
+    if not old or not new or old == new or previous.get("context") != observed.get("context"):
+        return None
+    claim = next(c for c in GUIDES["GB"]["claims"] if c["id"] == "gb-entry")
+    versions = state["overrides"].get(claim["id"], [])
+    values = versions[-1]["text"] if versions else claim["text"]
+    if any(v["effective"] and v["effective"] > stamp(now)[:10] for v in versions):
+        return None
+    # Ensure the old fee matches the currently displayed claim in every
+    # available language; a mismatch needs a person to reconcile it.
+    replacements = {}
+    for language, value in values.items():
+        original = old.replace(",", ".") if language == "vi" else "£" + old
+        target = new.replace(",", ".") if language == "vi" else "£" + new
+        if language == "vi":
+            original += " bảng Anh"
+            target += " bảng Anh"
+        if value.count(original) != 1:
+            return None
+        replacements[language] = value.replace(original, target, 1)
+    return {
+        "country": "GB", "affected": "Applicants for the standard UK visitor visa for up to six months",
+        "summary": f"The published six-month Standard Visitor visa fee changed from £{old} to £{new}. The official overview does not establish the announcement or effective date.",
+        "heading": "If you have to apply for a Standard Visitor visa",
+        "url": source["url"], "announced": None, "effective": None,
+        "reviewed": stamp(now)[:10], "replacements": {claim["id"]: replacements},
+    }
+
+
+def apply_success(state, code, source, observed, now, transitions=None):
     if transitions is None:
         transitions = TRANSITIONS
+    if isinstance(observed, str):
+        observed = {"digest": observed}
+    digest = observed["digest"]
     row = state["sources"].setdefault(source["id"], {})
     row.update(country=code, url=source["url"], last_attempt=stamp(now),
                last_success=stamp(now), next_due=now + DAY, status="ok", failures=0)
@@ -172,12 +232,23 @@ def apply_success(state, code, source, digest, now, transitions=None):
     baseline = row.get("baseline")
     if baseline is None:
         row["baseline"] = digest
+        row["observation"] = observed
         row["baseline_at"] = stamp(now)
-        return "baseline"
+        # Do not silently trust a first observed price that conflicts with the
+        # editorial guide. It remains a baseline, but flagged for review.
+        if source["id"] == "gb-visitor" and observed.get("fee") != "135":
+            row["baseline_mismatch"] = True
+            row["status"] = "review"
+        return row["status"] if row["status"] == "review" else "baseline"
     if baseline == digest:
         row.pop("pending", None)
+        if row.get("baseline_mismatch"):
+            row["status"] = "review"
+            return "review"
         return "unchanged"
     entry = approved_transition(transitions, code, source, baseline, digest)
+    if entry is None and not row.get("baseline_mismatch"):
+        entry = confirmed_fee_change(state, source, row.get("observation"), observed, now)
     if entry is None:
         row["pending"] = digest
         row["status"] = "review"
@@ -188,10 +259,14 @@ def apply_success(state, code, source, digest, now, transitions=None):
         state["updates"][key] = {k: entry.get(k) for k in (
             "country", "affected", "summary", "heading", "url", "announced", "effective")}
         state["updates"][key]["published"] = stamp(now)
-        state["overrides"][entry["claim"]] = entry["replacement"]
-        # Verification is claim-specific, not an assertion that every rule was reviewed.
-        state["verified"][entry["claim"]] = entry["reviewed"]
+        for claim_id, values in entry["replacements"].items():
+            versions = state["overrides"].setdefault(claim_id, [])
+            versions.append({"text": values, "effective": entry.get("effective"),
+                             "reviewed": entry["reviewed"], "event": key})
+            state["verified"][claim_id] = entry["reviewed"]
     row["baseline"] = digest
+    row["observation"] = observed
+    row.pop("baseline_mismatch", None)
     row.pop("pending", None)
     return "published"
 
@@ -224,11 +299,13 @@ def run_due(path, *, clock=time.time, fetch=fetch_source):
                     if state["sources"].get(source["id"], {}).get("next_due", 0) > now:
                         continue
                     try:
-                        digest = fetch(session, source, cache)
-                        outcome = apply_success(state, code, source, digest, clock())
+                        observed = fetch(session, source, cache)
+                        outcome = apply_success(state, code, source, observed, clock())
                         if outcome == "review":
                             row = state["sources"][source["id"]]
-                            LOG.warning("visa review %s before=%s after=%s", source["id"], row["baseline"], digest)
+                            LOG.warning("visa review %s before=%s after=%s initial_mismatch=%s",
+                                        source["id"], row["baseline"], row.get("pending"),
+                                        row.get("baseline_mismatch", False))
                         else:
                             LOG.info("visa check %s %s", source["id"], outcome)
                     except (CheckFailure, requests.RequestException, ValueError) as error:

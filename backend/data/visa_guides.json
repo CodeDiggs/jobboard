@@ -134,7 +134,8 @@
           "gb-fees"
         ]
       }
-    ]
+    ],
+    "contact": "https://www.gov.uk/contact-ukvi-inside-outside-uk"
   },
   "HK": {
     "verified": "2026-12-09",
@@ -268,6 +269,7 @@
           "hk-work"
         ]
       }
-    ]
+    ],
+    "contact": "mailto:enquiry@immd.gov.hk"
   }
 }

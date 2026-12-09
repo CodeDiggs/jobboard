@@ -20,10 +20,10 @@
     <input type="hidden" name="code" value="{{ code or '' }}">
     <input type="hidden" name="country" value="{{ country or '' }}">
     <label>{{ t("Reading language") }}
-      <select name="lang"><option value="auto">{{ t("Automatic ({name})") | replace("{name}", languages[language]) }}</option>
-      {% for key, name in languages.items() %}<option value="{{ key }}"{% if key == language %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+      <select name="lang"><option value="auto"{% if not choice %} selected{% endif %}>{{ t("Automatic ({name})", name=languages[automatic]) }}</option>
+      {% for key, name in languages.items() %}<option value="{{ key }}"{% if key == choice %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
     </label>
-    <button type="submit">{{ t("Apply") }}</button>
+    <button type="submit">{{ labels.apply }}</button>
   </form>
 </div></header>
 <main>
@@ -33,7 +33,7 @@
     <a href="{{ url_for('visa.atom') }}">Atom</a>
   </nav>
   {% macro notice() %}
-  <aside class="visa-notice"><strong>{{ labels.notice }}</strong><p>{{ labels.disclaimer }}</p><a href="/terms">{{ t("Terms of Use") }}</a></aside>
+  <aside class="visa-notice"><strong>{{ labels.notice }}</strong><p>{{ labels.disclaimer }}</p><a href="/terms">{{ labels.terms }}</a></aside>
   {% endmacro %}
   {% if mode == 'directory' %}
   <h1>{{ labels.directory }}</h1>
@@ -56,13 +56,17 @@
   {% if guide %}
   <p>{{ labels.verified }}: <time>{{ claims | map(attribute='verified') | min }}</time></p>
   <p>{{ labels[status.status] }} · {{ labels.lastCheck }}: {{ status.last_success or labels.never }}</p>
-  <p><a href="{{ guide.checker }}" rel="external noreferrer">{{ labels.checker }}</a></p>
+  <p><a href="{{ guide.checker }}" rel="external noreferrer">{{ labels.checker }}</a>{% if guide.contact %} · <a href="{{ guide.contact }}" rel="external noreferrer">{{ labels.contact }}</a>{% endif %}</p>
   {% if claims | selectattr('content_language', 'equalto', 'en') | list and language != 'en' %}<p>{{ labels.fallback }}</p>{% endif %}
   {% for claim in claims %}
   <article>
     <h2>{{ labels['jobSearch' if claim.topic == 'search' else claim.topic] }}</h2>
     <p lang="{{ claim.content_language }}">{{ claim.display }}</p>
     <small>{{ labels.verified }}: {{ claim.verified }}</small>
+    {% for future in claim.upcoming %}
+    <p><strong>{{ labels.effective }}: {{ future.effective }}</strong></p>
+    <p lang="{{ future.content_language }}">{{ future.display }}</p>
+    {% endfor %}
     <ul>{% for source in status.sources if source.id in claim.sources %}
       <li><a href="{{ source.url }}" rel="external noreferrer" lang="en">{{ source.heading }}</a></li>
     {% endfor %}</ul>
@@ -74,8 +78,10 @@
     {{ labels['checking' if source.status == 'ok' else source.status or 'never'] }} · {{ labels.lastCheck }}: {{ source.last_success or labels.never }}</li>
     {% endfor %}
   </ul></section>
+  {% if code == "GB" %}<p lang="en">Official guidance: GOV.UK · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Summarized by iJobBoard; no government endorsement.</p>{% endif %}
   {% else %}
-  <p role="status">{{ labels.pending }}. {{ labels.checker }}: <a href="mailto:support@ijoboard.com">support@ijoboard.com</a></p>
+  <p role="status">{{ labels.pending }}. {{ labels.noSource }}</p>
+  <p><a href="mailto:support@ijoboard.com">iJobBoard support</a></p>
   {% endif %}
   {% else %}
   <h1>{{ labels.updates }}</h1>

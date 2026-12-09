@@ -35,15 +35,21 @@ baseline without a feed item. Failed checks retain the last known guidance.
 
 A source review log contains exact old/new fingerprints. Examine the changed
 official passage, distinguish dates, identify the affected traveler, and confirm
-that replacement text is correct. For a confirmed change affecting one claim,
-append an editorial record to visa_transitions.json:
-country, source, before, after, claim, affected, summary, heading, url,
-announced (or null), effective (or null), replacement (language-text map),
-reviewed (ISO date). URL must be the exact configured source or its fragment.
-The next successful matching check applies the replacement and emits exactly one
-notice. Unknown changes stay in review. Before supporting changes affecting
-multiple claims at once, extend the transition schema to atomically replace all
-affected claims. Do not auto-approve guesses or accept publisher obligations.
+that replacement text is correct. For a confirmed change, append an editorial
+record to visa_transitions.json:
+country, source, before, after, affected, summary, heading, url,
+announced (or null), effective (or null), replacements (claim ID to
+language-text map), reviewed (ISO date). URL must be the exact configured source
+or its fragment. The next successful matching check applies the replacements
+and emits exactly one notice. Future-dated changes are displayed separately
+from the current rule until effective. Unknown edits stay in review. The
+initial narrow automatic classifier confirms an isolated UK six-month
+Standard Visitor fee change only when all other normalized content is unchanged
+and the old amount matches the guide in every available language. The actual
+announcement/effective dates remain unknown when the official source does not
+establish them. The first successful fetch with a conflicting fee is flagged
+for review without inventing a historical event. Do not auto-approve guesses
+or accept publisher obligations.
 Any new source requires checking access/reuse terms, authority and anchor.
 
 ## Rollout criteria
@@ -54,4 +60,4 @@ counts must distinguish editorially verified, monitored successfully, pending an
 failed. The initial phase has no confirmed historical changes and no test notice
 in production. Remaining work: all destination guides, remaining guide translations,
 more targeted source extraction (including PDFs and structured official amendments),
-multi-claim updates, and confirmation of real scheduled production checks.
+and confirmation of real scheduled production checks.

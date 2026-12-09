@@ -54,7 +54,8 @@ def guide_status(code, state):
 
 
 def page(mode, *, code=None, q="", country=None):
-    language = reading_language().effective
+    reader = reading_language()
+    language = reader.effective
     labels = UI[language]
     try:
         state = read_public_state(current_app)
@@ -73,13 +74,22 @@ def page(mode, *, code=None, q="", country=None):
     claims = []
     if guide:
         for claim in guide["claims"]:
-            values = state["overrides"].get(claim["id"], claim["text"])
+            versions = state["overrides"].get(claim["id"], [])
+            today = datetime.now(timezone.utc).date().isoformat()
+            applicable = [v for v in versions if not v["effective"] or v["effective"] <= today]
+            upcoming = [v for v in versions if v["effective"] and v["effective"] > today]
+            current = applicable[-1] if applicable else {"text": claim["text"], "reviewed": guide["verified"]}
+            values = current["text"]
             claims.append(dict(claim, display=values.get(language, values["en"]),
                                content_language=language if language in values else "en",
-                               verified=state["verified"].get(claim["id"], guide["verified"])))
+                               verified=current["reviewed"],
+                               upcoming=[dict(v, display=v["text"].get(language, v["text"]["en"]),
+                                              content_language=language if language in v["text"] else "en")
+                                         for v in upcoming]))
     updates = records(state, country)
     response = Response(render_template("visa_directory.html", mode=mode, labels=labels, language=language,
-                         languages=LANGUAGES, t=lambda key: ui_text(language, key),
+                         languages=LANGUAGES, choice=reader.choice, automatic=reader.automatic,
+                         t=lambda key, **values: ui_text(language, key, **values),
                          destinations=destinations, code=code, q=q, country=country, guide=guide,
                          claims=claims, status=guide_status(code, state) if code else None,
                          updates=updates, country_name=lambda c: country_name(c, language),
