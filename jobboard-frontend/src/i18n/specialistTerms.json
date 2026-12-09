@@ -77,6 +77,18 @@
     {
       "source": "\\bgymnasielärare i svenska\\b",
       "meaning": "(?:giáo viên|giảng dạy).{0,45}(?:môn|tiếng) Thụy Điển"
+    },
+    {
+      "source": "\\b(?:Individual Placement and Support\\s*\\(IPS\\)|IPS\\s*\\(Individual Placement and Support\\))",
+      "term": "mô hình sắp xếp việc làm và hỗ trợ cá nhân (IPS)",
+      "meaning": "(?:sắp xếp việc làm và hỗ trợ cá nhân|hỗ trợ tìm (?:và duy trì )?việc làm (?:theo nhu cầu )?(?:của )?(?:từng người|cá nhân))[^.!?\\n]{0,80}\\bIPS\\b",
+      "employmentMethod": true
+    },
+    {
+      "source": "\\b(?:Supported Employment\\s*\\(SE\\)|SE\\s*\\(Supported Employment\\))",
+      "term": "mô hình việc làm có hỗ trợ (SE)",
+      "meaning": "(?:việc làm (?:có|được) hỗ trợ|hỗ trợ việc làm)[^.!?\\n]{0,60}\\bSE\\b",
+      "employmentMethod": true
     }
   ],
   "en": [
