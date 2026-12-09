@@ -27,6 +27,53 @@ class OccupationWordingTests(unittest.TestCase):
         self.assertIsNone(title('Semestervikarie kurator till konstmuseet', 'vi'))
         self.assertIsNone(title('Semestervikarie dietist eller kurator', 'vi'))
 
+    def test_clinical_counseling_preserves_people_actions_and_scope(self):
+        from utils.published_fields import reviewed_description_parts
+        from utils.translation_text import REVIEWED_TERMS as terms
+
+        def render(text, language):
+            field = listing_field({'source': 'platsbanken', 'description': text}, 'description')
+            return fixed_translation(field, language)
+
+        treatment = ('Dina arbetsuppgifter omfattar psykosocialt behandlingsarbete bestående av '
+                     'kris- och stödsamtal med patienter och närstående')
+        visit = 'Arbetet innebär bland annat att du träffar patienter och deras anhöriga för kris och stödsamtal.'
+        focus = 'Du arbetar på ett professionellt sätt där du ständigt har patienten i fokus.'
+        fit = 'Stor vikt läggs vid personlig lämplighet.'
+        advice = ', rådgivning och vägledning i sociala frågor'
+        partners = ' samt kontakter med andra vårdgivare och samarbetspartner'
+        for lang in LANGUAGES:
+            with self.subTest(lang=lang):
+                basic = render(treatment + '.', lang)
+                self.assertIn(terms['patients_and_loved_ones'][lang], basic)
+                self.assertNotIn(terms['social_advice_and_guidance'][lang], basic)
+                self.assertNotIn(terms['contact_care_providers_and_partners'][lang], basic)
+                self.assertIn(terms['social_advice_and_guidance'][lang], render(treatment + advice + '.', lang))
+                self.assertIn(terms['contact_care_providers_and_partners'][lang], render(treatment + partners + '.', lang))
+                self.assertIn(terms['patients_and_relatives'][lang], render(visit, lang))
+                self.assertIn(terms['patient_centered_work'][lang], render(focus, lang))
+                self.assertEqual(render(fit, lang), terms['importance_of_personal_fit'][lang])
+
+        self.assertIn('bệnh nhân và những người thân thiết với họ', render(treatment + advice + partners + '.', 'vi'))
+        self.assertIn('gặp gỡ bệnh nhân và người thân của họ', render(visit, 'vi'))
+        self.assertNotIn('người thân', render(visit.replace(' och deras anhöriga', ''), 'vi'))
+        self.assertIsNone(render(visit.replace(' och deras anhöriga', ' utan deras anhöriga'), 'vi'))
+        self.assertIsNone(render(visit.replace('patienter och', 'patienter eller'), 'vi'))
+        self.assertIsNone(render(focus.replace('ständigt', 'inte'), 'vi'))
+        para = 'En inledning. ' + visit + ' ' + focus + '\xa0' + fit
+        parts = reviewed_description_parts(para, 'platsbanken')
+        self.assertEqual(''.join(parts), para)
+        self.assertTrue({visit, focus, fit}.issubset(part.strip() for part in parts))
+
+        with Flask(__name__).app_context():
+            for lang in LANGUAGES:
+                source = visit + ' ' + focus
+                row = {'source': 'platsbanken', 'description': source}
+                listing_translation.translate_listings([row], lang)
+                self.assertTrue(row['translation']['complete'], lang)
+                self.assertIn(terms['patient_centered_work'][lang], row['translation']['fields']['description'])
+                self.assertEqual(row['description'], source)
+
     def test_swedish_care_roles_and_units_preserve_scope(self):
         from utils.site_language import ui_text
         from utils.swedish_assignments import care_unit
