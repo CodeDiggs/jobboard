@@ -1,6 +1,10 @@
 # Vacancy sources and permissions
 
-Reviewed December 8, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+Reviewed December 9, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+
+## EU Permanent Mission to the WTO in Geneva · December 9, 2026
+
+The Swiss country page showed three indexed notices before the WTO mission was added. The mission’s current index links to one funded traineeship in its Head of Delegation section in Geneva. Applicants submit the mission’s form, a Europass CV and a cover letter to its recruitment mailbox. The mission gives December 15 without an hour. The collector removes it at the start of December 15 in Geneva and checks the index every six hours for earlier withdrawals. The board uses selected EU-owned fields and links to the original instructions. [Mission vacancy index](https://www.eeas.europa.eu/vacancies/site/69_en) · [Official vacancy and application](https://www.eeas.europa.eu/delegations/world-trade-organization-wto/funded-traineeship-young-graduates-eu-permanent-mission-world-trade-organization_en) · [EEAS reuse notice](https://www.eeas.europa.eu/eeas/legal-notice_en)
 
 ## Gabon and Liberia · December 8, 2026 (UTC)
 
