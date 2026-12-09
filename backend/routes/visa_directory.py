@@ -1,0 +1,183 @@
+"""Local, read-only visa pages and a public standards-based subscription."""
+import json
+import unicodedata
+from datetime import datetime, timezone
+from xml.etree import ElementTree as ET
+
+from flask import Blueprint, Response, abort, current_app, redirect, render_template, request, url_for
+
+from utils.countries import COUNTRIES, find_country
+from utils.site_language import CATALOGS, COOKIE, LANGUAGES, formatting_locale, reading_language, ui_text
+from utils.visa_monitor import GUIDES, read_public_state
+
+visa = Blueprint("visa", __name__)
+UI = json.loads((CATALOGS / "visa_ui.json").read_text(encoding="utf-8"))
+ORIGIN = "https://ijoboard.com"
+ATOM = "http://www.w3.org/2005/Atom"
+ET.register_namespace("", ATOM)
+
+
+def country_name(code, language):
+    country = COUNTRIES[code]
+    return formatting_locale(language).territories.get(code, country.name)
+
+
+def search_key(text):
+    return "".join(c for c in unicodedata.normalize("NFKD", text.casefold().replace("đ", "d"))
+                   if c.isalnum())
+
+
+def selected_country(value):
+    country = find_country(value)
+    if not country:
+        abort(404)
+    return country.code
+
+
+def records(state, country=None):
+    return sorted((dict(item, id=key) for key, item in state["updates"].items()
+                   if not country or item["country"] == country),
+                  key=lambda item: (item["published"], item["id"]), reverse=True)
+
+
+def guide_status(code, state):
+    guide = GUIDES.get(code)
+    if not guide:
+        return {"status": "pending", "last_success": None, "sources": []}
+    sources = [dict(source, **{k: v for k, v in state["sources"].get(source["id"], {}).items()
+                             if k in ("last_success", "last_attempt", "status", "error")})
+               for source in guide["sources"]]
+    successes = [s.get("last_success") for s in sources]
+    statuses = {s.get("status", "never") for s in sources}
+    status = next((s for s in ("failed", "review", "never") if s in statuses), "checking")
+    return {"status": status, "last_success": min(successes) if all(successes) else None, "sources": sources}
+
+
+def page(mode, *, code=None, q="", country=None):
+    language = reading_language().effective
+    labels = UI[language]
+    try:
+        state = read_public_state(current_app)
+    except (OSError, ValueError):
+        current_app.logger.exception("Visa monitoring state unavailable")
+        abort(503)
+    destinations = []
+    for item in COUNTRIES.values():
+        name = country_name(item.code, language)
+        if q and not any(search_key(q) in search_key(n) for n in (name, item.code, *item.aliases)):
+            continue
+        destinations.append({"code": item.code, "name": name, "verified": item.code in GUIDES,
+                             **guide_status(item.code, state)})
+    destinations.sort(key=lambda item: item["name"].casefold())
+    guide = GUIDES.get(code)
+    claims = []
+    if guide:
+        for claim in guide["claims"]:
+            values = state["overrides"].get(claim["id"], claim["text"])
+            claims.append(dict(claim, display=values.get(language, values["en"]),
+                               content_language=language if language in values else "en",
+                               verified=state["verified"].get(claim["id"], guide["verified"])))
+    updates = records(state, country)
+    response = Response(render_template("visa_directory.html", mode=mode, labels=labels, language=language,
+                         languages=LANGUAGES, t=lambda key: ui_text(language, key),
+                         destinations=destinations, code=code, q=q, country=country, guide=guide,
+                         claims=claims, status=guide_status(code, state) if code else None,
+                         updates=updates, country_name=lambda c: country_name(c, language),
+                         verified_count=len(GUIDES), total=len(COUNTRIES),
+                         monitored_count=sum(guide_status(c, state)["status"] == "checking" for c in GUIDES),
+                         request=request), mimetype="text/html")
+    response.headers["Content-Language"] = language
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Content-Security-Policy"] = ("default-src 'none'; style-src 'self'; script-src 'self'; "
+                                                   "img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'")
+    response.vary.update(("Cookie", "Accept-Language", "CF-IPCountry"))
+    return response
+
+
+@visa.get("/boards/visas")
+def directory():
+    return page("directory", q=request.args.get("q", "")[:100])
+
+
+@visa.get("/boards/visas/updates")
+def updates():
+    value = request.args.get("country")
+    return page("updates", country=selected_country(value) if value else None)
+
+
+@visa.get("/boards/visas/<code>")
+def guide(code):
+    return page("guide", code=selected_country(code))
+
+
+@visa.post("/boards/visas/language")
+def choose_language():
+    language = request.form.get("lang")
+    if language != "auto" and language not in LANGUAGES:
+        abort(400)
+    mode = request.form.get("mode")
+    if mode == "guide":
+        target = url_for("visa.guide", code=selected_country(request.form.get("code")))
+    elif mode == "updates":
+        country = request.form.get("country")
+        target = url_for("visa.updates", country=selected_country(country) if country else None)
+    else:
+        target = url_for("visa.directory", q=request.form.get("q", "")[:100])
+    response = redirect(target, 303)
+    if language == "auto":
+        response.delete_cookie(COOKIE, samesite="Lax", secure=request.is_secure)
+    else:
+        response.set_cookie(COOKIE, language, max_age=31536000, samesite="Lax", secure=request.is_secure)
+    return response
+
+
+@visa.get("/api/visa-directory")
+def coverage():
+    state = read_public_state(current_app)
+    return {"total": len(COUNTRIES), "verified": len(GUIDES),
+            "destinations": [{"code": code, "name": c.name, "verified": code in GUIDES,
+                              **guide_status(code, state)} for code, c in sorted(COUNTRIES.items())],
+            "published": len(state["updates"])}
+
+
+@visa.get("/visa-updates.atom")
+def atom():
+    # A subscription reader cannot consent in a browser. Public, read-only feed
+    # contains no job listings, personal data or raw publisher content.
+    value = request.args.get("country")
+    country = selected_country(value) if value else None
+    items = records(read_public_state(current_app), country)
+    self_url = ORIGIN + url_for("visa.atom", country=country)
+    def add(node, name, text=None, **attrs):
+        element = ET.SubElement(node, f"{{{ATOM}}}{name}", attrs)
+        element.text = text
+        return element
+    root = ET.Element(f"{{{ATOM}}}feed", {"{http://www.w3.org/XML/1998/namespace}lang": "en"})
+    add(root, "id", self_url)
+    add(root, "title", "iJobBoard Visa Updates" + (" · " + country_name(country, "en") if country else ""))
+    add(root, "subtitle", UI["en"]["disclaimer"])
+    add(root, "updated", items[0]["published"] if items else "2026-12-09T00:00:00Z")
+    author = add(root, "author")
+    add(author, "name", "CodeDiggs LLC")
+    add(root, "link", href=self_url, rel="self", type="application/atom+xml")
+    add(root, "link", href=ORIGIN + url_for("visa.updates", country=country), rel="alternate")
+    add(root, "link", href=ORIGIN + "/terms", rel="license")
+    for item in items:
+        entry = add(root, "entry")
+        add(entry, "id", "urn:ijoboard:visa:" + item["id"])
+        add(entry, "title", country_name(item["country"], "en") + " — " + item["summary"])
+        add(entry, "updated", item["published"])
+        add(entry, "published", item["published"])
+        add(entry, "link", href=item["url"], rel="alternate")
+        add(entry, "category", term=item["country"])
+        add(entry, "summary", "\n".join((
+            item["summary"], "Affected: " + item["affected"],
+            "Announced: " + (item["announced"] or "Not established"),
+            "Effective: " + (item["effective"] or "Not established"),
+            "Official source: " + item["url"] + " (" + item["heading"] + ")",
+            UI["en"]["disclaimer"], "Terms: " + ORIGIN + "/terms")))
+    response = Response(ET.tostring(root, encoding="utf-8", xml_declaration=True),
+                        mimetype="application/atom+xml")
+    response.cache_control.public = True
+    response.cache_control.max_age = 300
+    return response

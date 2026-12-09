@@ -50,9 +50,10 @@ def fingerprint(html, anchor):
 
 
 class CheckFailure(Exception):
-    def __init__(self, message, delay=3600):
+    def __init__(self, message, delay=3600, block_host=False):
         super().__init__(message)
         self.delay = delay
+        self.block_host = block_host
 
 
 def get_bytes(session, url, *, robots=False):
@@ -73,7 +74,8 @@ def get_bytes(session, url, *, robots=False):
                     delay = max(delay, int(parsedate_to_datetime(retry).timestamp() - time.time()))
                 except (ValueError, TypeError, OverflowError):
                     pass
-            raise CheckFailure("HTTP " + str(response.status_code), delay)
+            raise CheckFailure("HTTP " + str(response.status_code), delay,
+                               block_host=response.status_code in (401, 403, 429, 503))
         if not robots and "html" not in response.headers.get("Content-Type", "").lower():
             raise CheckFailure("unexpected content type", DAY)
         chunks = bytearray()
@@ -105,7 +107,12 @@ def fetch_source(session, source, robots_cache):
     if rate and rate.requests:
         delay = max(delay, rate.seconds / rate.requests)
     time.sleep(max(2, delay))
-    return fingerprint(get_bytes(session, source["url"]), source["anchor"])
+    try:
+        return fingerprint(get_bytes(session, source["url"]), source["anchor"])
+    except CheckFailure as error:
+        if error.block_host:
+            robots_cache[origin] = error
+        raise
 
 
 def empty_state():

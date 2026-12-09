@@ -1,0 +1,11 @@
+main { max-width: 72rem; margin: auto; padding: 1rem; }
+.visa-nav, .visa-filter, .visa-language { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-block: .75rem; }
+.visa-language { margin-block: 0; }
+.visa-filter label, .visa-language label { display: grid; gap: .25rem; min-width: 0; max-width: 100%; }
+.visa-filter label { flex: 1 1 14rem; }
+.visa-filter input, .visa-filter select, .visa-language select { min-width: 0; max-width: 100%; padding: .6rem; font: inherit; }
+.visa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .7rem; list-style: none; padding: 0; }
+.visa-grid li { border: 1px solid currentColor; border-radius: .4rem; padding: .8rem; overflow-wrap: anywhere; }
+.visa-grid li small { display: block; margin-top: .4rem; }
+.visa-notice { border-inline-start: .25rem solid currentColor; padding: .75rem 1rem; margin-block: 1rem; }
+article p, article li, .visa-notice p { overflow-wrap: anywhere; line-height: 1.55; }
