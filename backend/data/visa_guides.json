@@ -673,55 +673,73 @@
         "id": "au-visitor",
         "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas",
         "heading": "Visitor visa (subclass 600), Tourist stream (apply outside Australia) — stay and conditions",
-        "anchor": "Tourist stream"
+        "anchor": "Tourist stream",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "au-business",
         "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/business-visitor-stream",
         "heading": "Visitor visa (subclass 600), Business Visitor stream — permitted activities",
-        "anchor": "Business Visitor stream"
+        "anchor": "Business Visitor stream",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "au-transit",
         "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771",
         "heading": "Transit visa (subclass 771) — stay and cost",
-        "anchor": "Transit visa"
+        "anchor": "Transit visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "au-transit-waiver",
         "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771/travellers-eligible-to-transit-without-visa",
         "heading": "Travellers eligible to transit without a visa — eligibility and connection",
-        "anchor": "transit without a visa"
+        "anchor": "transit without a visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "au-student",
         "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
         "heading": "Student visa (subclass 500) — course, stay and work conditions",
-        "anchor": "Student visa"
+        "anchor": "Student visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "au-sid",
         "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream",
         "heading": "Skills in Demand visa (subclass 482), Core Skills stream — nomination and eligibility",
-        "anchor": "Core Skills stream"
+        "anchor": "Core Skills stream",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "au-nz-entry",
         "url": "https://immi.homeaffairs.gov.au/entering-and-leaving-australia/new-zealand-citizens/entry-requirements",
         "heading": "New Zealand citizens — entry requirements and Special Category visa",
-        "anchor": "New Zealand citizens"
+        "anchor": "New Zealand citizens",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "au-work-rights",
         "url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/work-rights-and-exploitation/work-restrictions/",
         "heading": "Work restrictions — visa conditions and work rights",
-        "anchor": "work restrictions"
+        "anchor": "work restrictions",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "au-fees",
         "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/overview",
         "heading": "Fees and charges — current visa costs and estimator",
-        "anchor": "fees and charges"
+        "anchor": "fees and charges",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       }
     ],
     "claims": [

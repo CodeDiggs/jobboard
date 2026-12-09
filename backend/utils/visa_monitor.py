@@ -331,6 +331,11 @@ def run_due(path, *, clock=time.time, fetch=fetch_source):
             cache = {}
             for code, guide in GUIDES.items():
                 for source in guide["sources"]:
+                    # Explicit access denials are not transient outages. Retain
+                    # the editorial guide and historical observations, but do
+                    # not contact manually monitored sources until reviewed.
+                    if source.get("monitoring") == "manual":
+                        continue
                     now = clock()
                     if state["sources"].get(source["id"], {}).get("next_due", 0) > now:
                         continue
