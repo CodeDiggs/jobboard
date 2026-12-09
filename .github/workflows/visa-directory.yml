@@ -10,8 +10,8 @@ permissions:
   contents: read
 jobs:
   visa:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,3 +27,6 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_visa_directory.py'
       - working-directory: backend
         run: python -m unittest discover -s tests -p 'test_visitor_terms.py'
+      - run: python -m playwright install --with-deps chromium
+      - name: Exercise the guest visa directory against the branch build
+        run: python jobboard-frontend/tests/live_visa_directory.py --local

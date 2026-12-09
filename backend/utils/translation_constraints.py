@@ -7,9 +7,9 @@ from unicodedata import category, name
 from babel.dates import format_date, format_skeleton, get_month_names
 
 from utils.site_language import formatting_locale, ui_text
-from utils.swedish_assignments import COUNTY_NAMES
-from utils.translation_text import REVIEWED_TERMS as TERMS, SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
-from utils.translation_work_terms import VIDEO, employment_spans
+from utils.swedish_assignments import COUNTY_NAMES, clinical_social_work
+from utils.translation_text import BARE_WEB_PATH, REVIEWED_TERMS as TERMS, SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
+from utils.translation_work_terms import EMPLOYEE_NUMBER, PSYCHOSOCIAL_TERMS, VIDEO, employment_spans
 
 MONTHS = {v.casefold(): k for k, v in get_month_names("wide", locale="sv").items()}
 MONTH = "|".join(map(re.escape, MONTHS))
@@ -77,13 +77,24 @@ def source_domain(text):
         return "industry"
     if SOCIAL_SERVICES.search(text):
         return "social_services"
-    if CLINICAL.search(text):
+    if CLINICAL.search(text) or clinical_social_work(text):
         return "clinical"
     return ""
 
 
 def contextual_source(text, target, domain, kind):
     if kind == "description":
+        # Separate the employer's staff count from the number of occupations.
+        # Each qualifier stays with its original quantity through a translation pivot.
+        text = re.sub(rf"(?:^|(?<=[.!?])(?P<space>\s+))som största arbetsgivare med (?P<over>över )?(?P<count>{EMPLOYEE_NUMBER}) "
+                      r"(?:medarbetare|anställda) i (?P<roles>[0-9]{1,5}) olika yrkesroller, erbjuder vi\b",
+                      lambda m: f"{m['space'] or ''}Vi är den största arbetsgivaren. Vi har {m['over'] or ''}{m['count']} anställda. "
+                                f"Personalen arbetar i {m['roles']} olika yrken. Vi erbjuder", text, flags=re.I)
+        text = re.sub(r'\bdina arbetsuppgifter innefattar psykosocialt behandlingsarbete bestående av\b',
+                      'Du arbetar med psykosocialt behandlingsarbete genom', text, flags=re.I)
+        if target in ('zh-Hans', 'zh-Hant'):
+            text = PSYCHOSOCIAL_TERMS['crisis counseling and supportive counseling'].sub('krissamtal och stödjande samtal', text)
+            text = PSYCHOSOCIAL_TERMS['other healthcare providers'].sub('andra organisationer som tillhandahåller hälso- och sjukvård', text)
         text = COUNTY_RESIDENTS.sub(r"förbättra livskvaliteten för invånarna i \1 och skapa goda möjligheter för \2 att utvecklas", text)
         text = REGIONAL_GROWTH.sub(r"goda möjligheter för \1 att utvecklas", text)
         # An explicit headcount is the subject of these clauses. Keeping it in its own
@@ -111,7 +122,7 @@ def contextual_source(text, target, domain, kind):
         text = re.sub(r"\bsektionschef\b", "chef för avdelningen", text, flags=re.I)
     if kind == "description" and target == "ja":
         counts = {"två": "2", "tre": "3", "fyra": "4", "fem": "5", "sex": "6", "sju": "7", "åtta": "8", "nio": "9", "tio": "10"}
-        text = re.sub(r"\b(" + "|".join(counts) + r")(?=\s+(?:grupper|dagar|års erfarenhet|ledstjärnor(?:na)?|skolor)\b)",
+        text = re.sub(r"\b(" + "|".join(counts) + r")(?=\s+(?:grupper|verksamheter(?:na)?|dagar|års erfarenhet|ledstjärnor(?:na)?|skolor)\b)",
                       lambda m: counts[m[0].casefold()], text, flags=re.I)
         text = re.sub(r'\ben gång per vecka\b', '1 gång per vecka', text, flags=re.I)
     text = ASPIRATION.sub(r"\1framstående \2", text)
@@ -209,6 +220,8 @@ def constrained_text(field, target):
     text = contextual_source(field.text, target, domain, field.kind)
     spans = []
     language = field.language
+    if field.kind == 'description' and any(pattern.search(field.text) for pattern in PSYCHOSOCIAL_TERMS.values()):
+        language = 'sv'
 
     def add(match, replacement, hint=""):
         nonlocal language
@@ -224,6 +237,9 @@ def constrained_text(field, target):
                     value = value[:1].upper() + value[1:]
                 add(match, value, 'sv')
     if target == 'vi' and field.kind == 'description':
+        if domain == 'clinical':
+            for match in re.finditer(r'\bkurator\b', text, re.I):
+                add(match, 'nhân viên công tác xã hội y tế', 'sv')
         for pattern, meaning in VI_DOMAIN_TERMS.get(domain, ()):
             for match in pattern.finditer(text):
                 value = meaning[:1].upper() + meaning[1:] if match.start() == 0 else meaning
@@ -300,15 +316,15 @@ def constrained_text(field, target):
     # Protect the whole contact token through every pivot. The surrounding sentence
     # still goes to the model. Azure already protects simple numeric facts as HTML.
     for m in fact_matches(text):
-        if "@" in m[0] or "://" in m[0] or m[0].lower().startswith("www."):
+        if "@" in m[0] or "://" in m[0] or m[0].lower().startswith("www.") or BARE_WEB_PATH.fullmatch(m[0]):
             add(m, m[0])
     if field.kind == "description":
         for m in TECHNICAL_CODE.finditer(text):
-            if "&" in m[0] or "/" in m[0]:
+            if "&" in m[0] or "/" in m[0] or m[0] == "IFO":
                 add(m, m[0])
     for m in re.finditer(r"\blärarlegitimation\b", text, re.I):
         add(m, TERMS["teaching_licence"][target], "sv")
-    if not spans and text == field.text:
+    if not spans and text == field.text and language == field.language:
         return None
     parts, replacements, literal_slots, end = [], [], [], 0
     for left, right, replacement in sorted(spans, key=lambda s: (s[0], -s[1])):

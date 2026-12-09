@@ -61,6 +61,18 @@ PROTECTED_CONTACT = re.compile(
 PROTECTED_CONTACT_IN_AD = re.compile(
     r"\bom du har skyddade personuppgifter ber vi dig (?:att )?kontakta (?:den )?kontaktpersonen "
     r"som (?:finns |är )?angiven i annonsen\b", re.I)
+PSYCHOSOCIAL_TERMS = {
+    'psychosocial treatment': re.compile(r'\bpsykosocialt behandlingsarbete\b', re.I),
+    'crisis counseling and supportive counseling': re.compile(r'\bkris-? och stödsamtal\b', re.I),
+    'other healthcare providers': re.compile(r'\bandra vårdgivare\b', re.I),
+}
+BENEFITS = {'friskvårdsbidrag': 'wellness_allowance', 'utökad föräldraledighet': 'extended_parental_leave',
+            'ett bra försäkringsskydd': 'good_insurance_cover'}
+BENEFIT_EXAMPLES = re.compile(r'du har (?:flera (?:fina )?)?anställningsförmåner, till exempel (?P<items>[^.!?:;\n]+)\.', re.I)
+EMPLOYEE_NUMBER = r"(?:[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3}){1,3}|[0-9]{1,12})"
+EMPLOYER_HEADCOUNT = re.compile(rf"\bvi har över (?P<count>{EMPLOYEE_NUMBER}) (?:medarbetare|anställda)(?=[.!?]|$)", re.I)
+SOCIAL_WORK_PLACEMENT = re.compile(r"\bvi söker dig som har socionomexamen (?:alternativt|eller) "
+                                   r"(?:avslutad|genomförd) VFU (?:på|inom) socionomprogrammet\b", re.I)
 
 
 def employment_spans(text, kind, target, terms):
@@ -80,6 +92,23 @@ def employment_spans(text, kind, target, terms):
         return format_list(labels, locale=locale)
 
     locale = formatting_locale(target)
+    if kind == 'description':
+        if match := BENEFIT_EXAMPLES.fullmatch(text):
+            items = re.split(r', | och ', match['items'].casefold())
+            if all(item in BENEFITS for item in items):
+                labels = [term(BENEFITS[item]) for item in items]
+                yield match, term('employment_benefit_examples', benefits=format_list(labels, locale=locale))
+        for match in EMPLOYER_HEADCOUNT.finditer(text):
+            count = int(''.join(match['count'].split()))
+            yield match, term('employ_more_than', count=format_decimal(count, locale=locale))
+        if target not in ('zh-Hans', 'zh-Hant'):
+            for message, pattern in PSYCHOSOCIAL_TERMS.items():
+                for match in pattern.finditer(text):
+                    yield match, ui_text(target, message)
+        for match in SOCIAL_WORK_PLACEMENT.finditer(text):
+            # The sentence supplies its own final punctuation after the protected span.
+            label = ui_text(target, 'We are looking for someone with a degree in social work or who has completed the supervised placement in a social work degree program.')
+            yield match, label.rstrip('.。')
 
     for match in LICENCE.finditer(text):
         if grade_span := grades(match):

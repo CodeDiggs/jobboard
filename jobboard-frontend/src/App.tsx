@@ -52,7 +52,7 @@ export default function App() {
   const groups = useResource(getRegionGroups, country?.code ?? null, revision);
   const region = route.region ? (groups.data?.flatMap(group => group.regions).find(r => r.code === route.region)
     ?? { code: route.region, name: route.region }) : null;
-  const query = new URLSearchParams({ country: country?.code ?? "", lang: language, page: String(route.page) });
+  const query = new URLSearchParams({ country: country?.code ?? "", lang: language, page: String(route.page), page_size: "25" });
   benefitParams.forEach((value, key) => query.set(key, value));
   if (route.region) query.set("region", route.region);
   const listings = useResource(getJobPage, country ? query.toString() : null, revision);

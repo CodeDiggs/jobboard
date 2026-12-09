@@ -10,13 +10,17 @@ from unicodedata import normalize
 
 from babel import Locale
 
+from utils.clinical_translation import clinical_statement
 from utils.countries import find_country
+from utils.qualification_terms import experience_activities
 from utils.source_policy import CATALOG
 from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
-from utils.swedish_assignments import assignment_heading, care_unit, location_label, regional_assignment, seasonal_assignment, swedish_countries, workplace_name
+from utils.swedish_assignments import (CARE_UNITS, assignment_heading, care_unit, clinical_social_work, location_label,
+                                      needs_relief_context, regional_assignment, relief_assignment, seasonal_assignment,
+                                      swedish_countries, workplace_name)
 
 # Latin letters and their combining marks stay within a word. Codes may touch
 # Chinese or Japanese text, but PLN at the start of Czech PLNĚNÍ is not a currency.
@@ -24,7 +28,13 @@ CODE_NOTATION = json.loads((CATALOGS / 'listingCodes.json').read_text(encoding='
 REVIEWED_TERMS = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'reviewed_translation_terms.json').read_text(encoding='utf-8'))
 LATIN_WORD = CODE_NOTATION['latinWord']
 CZECH_ROLE_ENDING = re.compile(rf"(?<![{LATIN_WORD}]){CODE_NOTATION['czechRoleEnding']}(?![{LATIN_WORD}])", re.I)
+# An employer can publish a link without a scheme or www. A slash and a
+# nonempty path distinguish these references from ordinary dotted words.
+BARE_WEB_PATH = re.compile(
+    r"(?<![\w@./-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,24}/"
+    r"(?:[^\s<>\"'()\[\]{},;]*[^\s<>\"'()\[\]{},;.!?:])")
 FACT = re.compile(
+    BARE_WEB_PATH.pattern + r"|"
     r"https?://[^\s<>]+|(?<![\w@])(?i:www\.)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?:/[^\s<>,;]*)?|[\w.%+\-]+@[\w.\-]+\.\w+"
     rf"|(?<![{LATIN_WORD}])(?:{CODE_NOTATION['code']})(?![{LATIN_WORD}])"
     r"|\d+(?:(?:[,.\-–/:]|[ \u00a0\u202f](?=\d{3}(?!\d)))\d+)*(?:\s?[%‰])?|[$€£¥₹₩₫]"
@@ -96,7 +106,7 @@ def title_parts(field, target):
     return role, suffix
 
 
-def listing_field(row, kind):
+def listing_field(row, kind, *, title_description=None):
     source = row.get('source') or ''
     hint = PUBLISHER_TITLE_LANGUAGES.get(source, '') if kind == 'title' else ''
     correction = None
@@ -119,7 +129,10 @@ def listing_field(row, kind):
         locations = [row, *row.get('locations', [])]
         if name and (name == company or any(name == place.get('region') for place in locations)):
             confirmed = name
-    return ListingField(kind, row[kind], hint, source, employer, confirmed)
+    domain = ''
+    if kind == 'title' and needs_relief_context(row) and clinical_social_work(title_description or row.get('description')):
+        domain = 'clinical'
+    return ListingField(kind, row[kind], hint, source, employer, confirmed, domain=domain)
 
 
 def occupation_key(text):
@@ -271,6 +284,8 @@ class OccupationWithQualifier(NamedTuple):
         text = self.detail.rstrip('.!')
         message = INTERESTS.get(occupation_key(text))
         detail = ' '.join(text.split())
+        if re.fullmatch(r'(?:till|på) arbetsmarknadsenheten', detail, re.I):
+            return self.with_ending(REVIEWED_TERMS['employment_services_unit'][target], target)
         value = ui_text(target, message) if message else (care_unit(detail, target) or seasonal_assignment(detail, target))
         if self.workplace and self.confirmed:
             value = location_label(self.workplace, target)
@@ -316,6 +331,8 @@ def qualifier_name_preserved(detail, value):
 def care_description(field, target):
     if field.source != 'platsbanken':
         return None
+    if wording := clinical_statement(field.text, target, REVIEWED_TERMS):
+        return wording
     match = CARE_TRAINING.fullmatch(field.text) or CARE_LICENCE.fullmatch(field.text) or CARE_TEAM.fullmatch(field.text)
     if not match or 'sv' not in occupation_terms().get(occupation_key(match['role']), {}):
         return None
@@ -350,6 +367,36 @@ def structured_assignment_title(field, target):
     if role and assignment:
         return role + ' · ' + assignment + suffix
     return None
+
+
+def relief_title(field, target):
+    if field.source != 'platsbanken' or not (match := relief_assignment(field.text)):
+        return None
+    parts = match.groupdict()
+    unit = parts.get('unit')
+    if unit and unit.casefold() not in CARE_UNITS:
+        return None
+    role = match['role']
+    if role.casefold() == 'kurator':
+        if field.domain != 'clinical' and (not unit or unit.casefold() not in ('medicinkliniken', 'rehabkliniken', 'rehabiliteringskliniken', 'barnavdelningen')):
+            return None
+        translated = ui_text(target, 'Healthcare social worker')
+    else:
+        if 'sv' not in occupation_terms().get(occupation_key(role), {}):
+            return None
+        translated = occupation_title(field._replace(text=role, language='sv'), target)
+    if not translated:
+        return None
+    labels = [translated]
+    if unit:
+        labels.append(care_unit(unit, target))
+    if year := parts.get('year'):
+        labels.append(ui_text(target, 'Annual leave cover in {year}', year=year))
+    else:
+        labels.append(ui_text(target, 'Annual leave cover'))
+    if place := parts.get('place'):
+        labels.append(place)
+    return ' · '.join(labels)
 
 
 def czech_occupation_title(field, target):
@@ -594,7 +641,7 @@ def reviewed_occupation(field, target):
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
              or taiwan_accounting_title(field, target) or scientific_title(field, target)
              or lean_engineer_title(field, target) or tutoring_title(field, target)
-             or structured_assignment_title(field, target) or taiwan_structured_title(field, target)
+             or structured_assignment_title(field, target) or relief_title(field, target) or taiwan_structured_title(field, target)
              or assignment_heading(field.text, target))
     if value is None and (qualified := swedish_title_qualifier(field, target)):
         value = qualified.reviewed(target)
@@ -613,6 +660,8 @@ def fixed_translation(field, target):
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
+        if field.source == 'platsbanken' and (value := experience_activities(field.text, target, REVIEWED_TERMS)):
+            return value
         value = care_description(field, target) or published_description(field.text, target, field.source, field.employer)
         # Employers often repeat the vacancy headline on its own line in the description.
         if value is None and 'uppdrag' in field.text.casefold():
@@ -655,7 +704,7 @@ def same_wording(source, value):
 # Neural decoders occasionally repeat the same word dozens of times (including in
 # languages without spaces). Reject new repetition and leave the original available.
 REPETITION = re.compile(r"([^\W\d_]{2,12})(?:[ \t]*\1){3,}", re.I)
-TECHNICAL_CODE = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Z]{2,8}(?:&[A-Z]{1,6})+|QA/QC|HSE|QHSE|HSSE|5S)(?![A-Za-z0-9_])")
+TECHNICAL_CODE = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Z]{2,8}(?:&[A-Z]{1,6})+|QA/QC|HSE|QHSE|HSSE|IFO|5S)(?![A-Za-z0-9_])")
 
 
 @lru_cache(maxsize=1)

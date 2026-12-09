@@ -1,68 +1,269 @@
-"""Anonymous applicant-path checks; do not fabricate updates or access private data."""
-import json
-import time
-from xml.etree import ElementTree as ET
-from playwright.sync_api import sync_playwright, expect
+"""Exercise the same guest visa journey before and after deployment.
 
+--local uses the branch's built frontend and a fresh, isolated Flask database.
+The default mode reads production only, except for anonymous consent/language
+choices. It never creates accounts, injects notices or fetches official sources.
+"""
+import argparse
+import json
+import os
+import sys
+import tempfile
+import time
+from pathlib import Path
+from threading import Thread
+from unittest.mock import patch
+from xml.etree import ElementTree as ET
+
+from playwright.sync_api import expect, sync_playwright, TimeoutError as BrowserTimeout
+
+ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://ijoboard.com"
 NS = {"a": "http://www.w3.org/2005/Atom"}
+GUIDES = json.loads((ROOT / "backend/data/visa_guides.json").read_text(encoding="utf-8"))
+TRANSIENT = {502, 503, 504}
+
+
+def request_with_retry(call, *, attempts=3):
+    """Bounded retries for deployment/gateway transients, not assertion errors."""
+    for attempt in range(attempts):
+        try:
+            response = call()
+        except BrowserTimeout:
+            if attempt + 1 == attempts:
+                raise
+        else:
+            if response.status not in TRANSIENT or attempt + 1 == attempts:
+                return response
+            print(f"Transient HTTP {response.status}: {response.url}", flush=True)
+        time.sleep(2 * (attempt + 1))
+
+
+def open_page(page, url):
+    response = request_with_retry(
+        lambda: page.goto(url, wait_until="domcontentloaded", timeout=60000))
+    assert response is not None and response.ok, f"Navigation failed: {url}: {response.status if response else 'no response'}"
+    return response
+
+
+def follow(page, control):
+    # Wait for DOMContentLoaded, not the whole page's load event. The main
+    # board has independent listing requests and may maintain event streams.
+    with page.expect_navigation(wait_until="domcontentloaded", timeout=60000) as navigation:
+        control.click(no_wait_after=True, timeout=60000)
+    response = navigation.value
+    assert response is not None and response.ok, f"Link/form navigation failed: {page.url}: {response.status if response else 'no response'}"
+
+
+def coverage(context, origin):
+    response = request_with_retry(
+        lambda: context.request.get(origin + "/api/visa-directory", timeout=20000))
+    assert response.ok, f"Coverage endpoint: HTTP {response.status}"
+    return response.json()
+
+
+def expected_edition(data):
+    by_code = {d["code"]: d for d in data["destinations"]}
+    if not set(GUIDES) <= set(by_code):
+        return False
+    for code, guide in GUIDES.items():
+        destination = by_code[code]
+        if not destination["verified"]:
+            return False
+        received = {s["id"]: s for s in destination["sources"]}
+        for source in guide["sources"]:
+            item = received.get(source["id"])
+            if not item or item["url"] != source["url"] or item.get("monitoring") != source.get("monitoring"):
+                return False
+    return True
+
+
+def atom(context, origin, query=""):
+    response = request_with_retry(
+        lambda: context.request.get(origin + "/visa-updates.atom" + query, timeout=20000))
+    assert response.ok, f"Atom: HTTP {response.status}"
+    assert "application/atom+xml" in response.headers.get("content-type", "")
+    feed = ET.fromstring(response.body())
+    assert feed.tag == "{http://www.w3.org/2005/Atom}feed"
+    return feed
+
+
+def exercise_applicant(browser, origin, *, local=False):
+    context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        atom(context, origin)
+        open_page(page, origin + "/boards/visas")
+        if "/agreement" in page.url:
+            page.locator('input[name="agree"]').check()
+            follow(page, page.locator('button[value="accept"]'))
+        expect(page.locator(".visa-grid")).to_be_visible(timeout=60000)
+
+        # On production an older release can serve the same route during a
+        # deployment. Confirm actual source metadata before asserting features.
+        for attempt in range(30 if not local else 1):
+            data = coverage(context, origin)
+            if expected_edition(data):
+                break
+            if not local:
+                time.sleep(10)
+        else:
+            raise AssertionError("Expected visa content edition is not deployed")
+        open_page(page, origin + "/boards/visas")
+        expect(page.locator(".visa-guest")).to_be_visible()
+        assert page.locator('input[type="password"]').count() == 0
+        assert data["total"] == 250, data["total"]
+        expect(page.locator(".visa-grid li")).to_have_count(data["total"])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Mobile visa directory overflows"
+
+        page.get_by_role("searchbox").fill("Hong Kong")
+        follow(page, page.locator('.visa-filter button[type="submit"]'))
+        expect(page.locator(".visa-grid a[href='/boards/visas/HK']")).to_be_visible()
+        follow(page, page.locator(".visa-grid a[href='/boards/visas/HK']"))
+        expect(page.locator('a[href*="immd.gov.hk"]').first).to_be_visible()
+        expect(page.locator('a[href*="/eng/services/fee-tables/"]').first).to_be_visible()
+
+        page.locator('select[name="lang"]').select_option("vi")
+        follow(page, page.locator(".visa-language button"))
+        expect(page.locator("html")).to_have_attribute("lang", "vi")
+        expect(page.get_by_role("heading", level=1)).to_contain_text("Hướng dẫn thị thực")
+        expect(page.locator(".visa-guest")).to_contain_text("Không cần tài khoản")
+
+        follow(page, page.locator('a[href="/?country=HK"]'))
+        expect(page.locator('header a[href="/boards/visas"]')).to_be_visible(timeout=60000)
+        expect(page.locator('a[href="/boards/visas/HK"]')).to_be_visible(timeout=60000)
+        follow(page, page.locator('a[href="/boards/visas/HK"]'))
+        expect(page.locator("html")).to_have_attribute("lang", "vi")
+        follow(page, page.locator('a[href="/boards/visas/updates?country=HK"]'))
+        expect(page.get_by_role("heading", level=1)).to_contain_text("Cập nhật thị thực")
+        atom(context, origin, "?country=HK")
+
+        for code, guide in GUIDES.items():
+            open_page(page, origin + "/boards/visas/" + code)
+            expect(page.locator("html")).to_have_attribute("lang", "vi")
+            expect(page.locator(".visa-guest")).to_contain_text("Không cần tài khoản")
+            expect(page.locator('a[href="/terms"]').first).to_be_visible()
+            assert page.locator("input[type=password]").count() == 0
+            links = page.locator("a[href]").evaluate_all("(anchors) => anchors.map(a => a.getAttribute('href'))")
+            assert guide["checker"] in links, f"{code}: official eligibility checker missing"
+            for source in guide["sources"]:
+                assert source["url"] in links, f"{code}: source missing: {source['id']}"
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{code}: mobile guide overflows"
+        print("APPLICANT PATH PASSED: mobile guest directory, agreement, search, all guides, source links, language persistence, header/vacancy links and filtered Atom", flush=True)
+
+        if local:
+            assert data["published"] == 0, "Local fixture must not contain public notices"
+        else:
+            report_monitoring(context, origin)
+    finally:
+        context.close()
+
+
+def report_monitoring(context, origin):
+    # The public app and upstream monitoring coverage are different outcomes.
+    # Check real persisted attempts; never count a failed or manually reviewed
+    # source as monitored. Keep external failure details in the CI report.
+    for attempt in range(36):
+        data = coverage(context, origin)
+        rows = [(d["code"], s) for d in data["destinations"] if d["verified"] for s in d["sources"]]
+        outstanding = [(code, s["id"]) for code, s in rows
+                       if s.get("monitoring") != "manual" and not s.get("last_attempt")]
+        if not outstanding:
+            break
+        time.sleep(10)
+    for code, source in rows:
+        status = source.get("status", "never")
+        if source.get("monitoring") == "manual":
+            assert status == "manual", f"{source['id']}: manual source reported as automatic"
+        elif source.get("last_attempt"):
+            assert status in {"ok", "failed", "review"}, f"{source['id']}: invalid attempt status"
+            if status in {"ok", "review"}:
+                assert source.get("last_success"), f"{source['id']}: successful status missing timestamp"
+
+    successful = sum(s.get("status") == "ok" and bool(s.get("last_success")) for _, s in rows)
+    fully_monitored = sum(d["status"] == "checking" and bool(d["last_success"])
+                          for d in data["destinations"] if d["verified"])
+    print("PRODUCTION VISA COVERAGE", json.dumps({
+        "total": data["total"], "verified": data["verified"], "published": data["published"],
+        "fully_monitored_destinations": fully_monitored, "successful_sources": successful,
+        "source_count": len(rows),
+        "sources": [{"code": code, "id": s["id"], "status": s.get("status", "never"),
+                     "last_success": s.get("last_success"), "last_attempt": s.get("last_attempt"),
+                     "error": s.get("error"), "monitoring_reason": s.get("monitoring_reason")}
+                    for code, s in rows]}, ensure_ascii=False), flush=True)
+
+    issues = [(code, s) for code, s in rows if s.get("status") != "ok"]
+    lines = [
+        "## Visa monitoring coverage (separate from application regression)",
+        f"- Verified guides: {data['verified']}/{data['total']}",
+        f"- Fully monitored destinations: {fully_monitored}/{data['total']}",
+        f"- Successful sources: {successful}/{len(rows)}",
+        f"- Published notices: {data['published']}",
+    ]
+    if issues:
+        lines.append("\n**Monitoring coverage incomplete:**")
+        for code, source in issues:
+            line = f"- {code} / {source['id']}: {source.get('status', 'never')}"
+            lines.append(line)
+            print("::warning::" + line, flush=True)
+    else:
+        lines.append("\nAll configured sources completed successfully.")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n")
+    print("\n".join(lines), flush=True)
+    assert not outstanding, f"Scheduled checker did not attempt active sources: {outstanding}"
+
+
+def run_local():
+    # Same isolated application setup used by the existing translation browser
+    # regressions. Do not use production secrets, state, database or network.
+    sys.path.insert(0, str(ROOT / "backend"))
+    from cryptography.fernet import Fernet
+    from werkzeug.serving import make_server
+    from render_app import create_web_app
+    with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
+        "DATABASE_URL": "sqlite:///" + str(Path(folder) / "visa-browser.db"),
+        "JOBBOARD_ENV": "production",
+        "JOBBOARD_PUBLIC_PREVIEW": "false",
+        "JWT_SECRET_KEY": Fernet.generate_key().decode(),
+        "RESUME_ENCRYPTION_KEY": Fernet.generate_key().decode(),
+        "PUBLIC_APP_URL": "",
+        "RENDER_EXTERNAL_URL": "",
+    }):
+        app = create_web_app()
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False, TRANSLATOR_KEY="",
+                          VISA_STATE_PATH=str(Path(folder) / "visa-state.json"))
+        with patch("requests.Session.request", side_effect=AssertionError("Local visa browser must not contact an external authority")), sync_playwright() as playwright:
+            server = make_server("127.0.0.1", 0, app, threaded=True)
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                browser = playwright.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
+                try:
+                    exercise_applicant(browser, f"http://127.0.0.1:{server.server_port}", local=True)
+                finally:
+                    browser.close()
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
 
 
 def main():
-    with sync_playwright() as browser:
-        context = browser.chromium.launch().new_context(viewport={"width": 390, "height": 844})
-        page = context.new_page()
-        # Render deployment may overlap this push workflow. Poll only our own
-        # public Atom route until the feature is available.
-        for attempt in range(15):
-            atom = page.request.get(ORIGIN + "/visa-updates.atom", timeout=20000)
-            if atom.ok and "application/atom+xml" in atom.headers.get("content-type", ""):
-                break
-            time.sleep(10)
-        else:
-            raise AssertionError("Visa Atom route did not become available")
-        assert ET.fromstring(atom.body()).tag.endswith("feed")
-        page.goto(ORIGIN + "/boards/visas", wait_until="domcontentloaded")
-        if "/agreement" in page.url:
-            page.locator('input[name="agree"]').check()
-            page.locator('button[value="accept"]').click()
-        expect(page.locator(".visa-grid")).to_be_visible(timeout=60000)
-        page.locator('input[name="q"]').fill("Hong Kong")
-        page.locator('.visa-filter button[type="submit"]').click()
-        page.locator('a[href="/boards/visas/HK"]').click()
-        expect(page.locator('a[href*="immd.gov.hk"]').first).to_be_visible()
-        page.locator('select[name="lang"]').select_option("vi")
-        page.locator('.visa-language button').click()
-        expect(page.locator("html")).to_have_attribute("lang", "vi")
-        expect(page.get_by_role("heading", level=1)).to_contain_text("Hướng dẫn thị thực")
-        page.locator('a[href="/?country=HK"]').click()
-        expect(page.locator('a[href="/boards/visas/HK"]')).to_be_visible(timeout=60000)
-        page.locator('a[href="/boards/visas/HK"]').click()
-        expect(page.locator("html")).to_have_attribute("lang", "vi")
-        page.locator('a[href="/boards/visas/updates?country=HK"]').click()
-        expect(page.get_by_role("heading", level=1)).to_contain_text("Cập nhật thị thực")
-        assert ET.fromstring(page.request.get(ORIGIN + "/visa-updates.atom?country=HK").body()).tag.endswith("feed")
-        # Independent production checker, not a synthetic test injection.
-        for attempt in range(12):
-            response = page.request.get(ORIGIN + "/api/visa-directory", timeout=20000)
-            assert response.ok, response.status
-            data = response.json()
-            reviewed = [d for d in data["destinations"] if d["verified"]]
-            if all(s.get("last_attempt") for d in reviewed for s in d["sources"]):
-                break
-            time.sleep(10)
-        assert data["total"] == 250
-        assert data["verified"] >= 2
-        print("PRODUCTION VISA COVERAGE", json.dumps({
-            "total": data["total"], "verified": data["verified"], "published": data["published"],
-            "sources": [{"code": d["code"], "status": d["status"], "last_success": d["last_success"],
-                         "sources": [{"id": s["id"], "status": s.get("status", "never"),
-                                      "last_success": s.get("last_success"),
-                                      "last_attempt": s.get("last_attempt"), "error": s.get("error")}
-                                     for s in d["sources"]]} for d in reviewed]}, ensure_ascii=False), flush=True)
-        assert all(s.get("last_attempt") for d in reviewed for s in d["sources"]), "Scheduled run incomplete"
-        assert all(d["last_success"] for d in reviewed), "One or more official sources could not be checked"
-        context.close()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--local", action="store_true")
+    args = parser.parse_args()
+    if args.local:
+        run_local()
+    else:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            try:
+                exercise_applicant(browser, ORIGIN)
+            finally:
+                browser.close()
 
 
 if __name__ == "__main__":

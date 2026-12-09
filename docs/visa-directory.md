@@ -2,14 +2,14 @@
 
 Initial review: 2026-12-09. Canonical destination list: backend/utils/countries.py
 (ISO territories plus XK); no separate country roster. Initial editorial guides:
-GB and HK. Every other destination is explicitly pending, not an inferred visa rule.
+GB, HK and VN. Every other destination is explicitly pending, not an inferred visa rule.
 The guides contain English and Vietnamese summaries; the UI and liability notice
 use all ten existing reading languages. Other guide translations remain pending
 and are explicitly labelled as English fallback.
 
 ## Routes and data
 
-- /boards/visas — searchable destination directory, subject to visitor agreement.
+- /boards/visas — standalone searchable destination directory; available to guests after the existing anonymous visitor agreement. No account, registration, login, or JWT is required. The global job-board header links to it.
 - /boards/visas/<ISO> — guide or pending status, linked from each vacancy page.
 - /boards/visas/updates — confirmed changes, destination filter.
 - /visa-updates.atom?country=HK — public read-only subscription (no visitor
@@ -28,8 +28,7 @@ requests. A filesystem lock and atomic JSON replacement protect state across wor
 restarts. Sources are individually due every 24 hours, with backoff on failures.
 Respect robots.txt, crawl delay, request rate, Retry-After, access denial; do not
 follow unreviewed redirects or accept contracts. Verify returned content and anchor.
-HTML text fingerprints ignore markup/whitespace changes. PDF sources need a
-separate verified extraction adapter before onboarding. Broad page changes are
+HTML text fingerprints ignore markup/whitespace changes. Official text PDFs have a bounded text-extraction adapter (8 MB, 100 pages); invalid/encrypted/image-only PDFs fail safely. PDFs remain original citations, with article/page locators in claims. Static laws and notices do not by themselves detect future legislation at a different URL; additional official new-legislation monitors are still needed. Broad page changes are
 candidates, not legal determinations. The first successful check establishes a
 baseline without a feed item. Failed checks retain the last known guidance.
 
@@ -61,3 +60,25 @@ failed. The initial phase has no confirmed historical changes and no test notice
 in production. Remaining work: all destination guides, remaining guide translations,
 more targeted source extraction (including PDFs and structured official amendments),
 and confirmation of real scheduled production checks.
+
+## Follow-up 2026-12-09
+
+Production smoke run 48195125920 verified guest navigation and locale persistence; 13/15 source checks succeeded, while two legacy /en/ Hong Kong URLs served non-document content. Replaced those with directly verified /eng/ official sources under new IDs (no artificial change events). The Vietnam guide uses the March 2026 consolidated immigration law and Decree 393/2026/NĐ-CP (effective December 5, 2026); its sources are new baselines, not historical feed announcements. Confirm actual production reachability of the PDF and e-visa sources before claiming monitoring success. The source registry may retain retired HK source rows in persistent storage, but the directory counts only active sources.
+
+## Oceania coverage and source recovery — 2026-12-09
+
+Added New Zealand and Australia with seven source-linked English/Vietnamese topics each (mainland jurisdiction, not separate territories). NZ INZ/MBIE content is attributed under CC BY 3.0 NZ; Australian Home Affairs content under CC BY 3.0 AU. Government sources are paraphrased; attribution does not imply endorsement. Current verified editorial count: 5/250. Singapore ICA/MOM commercial reuse restrictions require separate review; no agreement, paid service or permission request has been accepted. Canada and other territories are pending.
+
+Production after PR #127: 19/21 active sources checked successfully (GB 8/8, HK 7/7, VN 4/6); both Hong Kong replacements established baselines. Vietnam exemption and e-visa landing-page validation failed. Retire those two source IDs, use a narrowly reviewed CMS extraction profile for the official exemption list, the Immigration Department's informational page and the Ministry of Public Security's fee procedure; keep the current evisa.gov.vn application checker. New IDs prevent replacement baselines from generating false historical events. NZ/AU monitoring has not yet been demonstrated; dynamic official pages may require a lawful authoritative alternative. The unchanged conservative approval policy applies to every new source.
+
+## Branch-first release gate — 2026-12-09
+
+All visa changes belong on a dedicated feature branch. The candidate must pass the frontend build, visa and visitor-agreement tests, a browser exercise against its own isolated local application, and any other applicable regression workflow before merging into main. Never push untested visa changes directly to main. Do not weaken assertions or disable notifications to make a failure disappear. The post-deployment browser smoke uses the same applicant-path exercise, verifies that the expected content edition is deployed, and separately reports the real monitoring state. Missing attempts, malformed status records and applicant-path failures remain test failures. A reported upstream access denial or failed source is a coverage deficiency, not an assertion that the application itself is broken or that monitoring is healthy.
+
+Australia's nine Home Affairs source checks were denied HTTP 403 on 2026-12-09. Those URLs remain in the verified guide, but are marked manual-only and excluded from unattended requests until a permitted authoritative source or explicit access approval is reviewed. Preserve the old checks and timestamps, do not bypass the restriction, and do not count manual-only sources as successfully monitored. VN exemption-list validation and fee-authority connectivity remain unresolved; their failure status and normal backoff are retained.
+
+## Permanent workstream and provenance — 2026-12-09
+
+Stable ID: `jobboard-visa-directory-2026-12-09`. Repository: `CodeDiggs/jobboard`. Permanent branch: `feature/visa-directory` (original pilot branch; do not replace, delete or force-push). The owner is John Giles; this conversation owns the Visa Directory, official-source research, monitor, public feed and tests. Publisher outreach and general translation streams are outside this assignment.
+
+The single canonical append-only [provenance ledger](visa-provenance.jsonl) is maintained on this branch. Each JSONL record carries all 12 required provenance fields, event and record dates, supporting immutable references, origin confidence, and adoption/evidence distinctions. Historical source evidence and unresolved findings are retained. Never change existing rows: append a linked correction or verification. Use UNKNOWN for missing attribution; authorization is not technical authorship and automation is a trigger. Work on this branch, run all applicable tests before merging a PR, verify the specific deployment separately, and append linked results. Preserve earlier branches and PRs as historical references; do not count multiple commits as multiple discoveries. The operational notes above are historical; use the latest provenance entries for current status.

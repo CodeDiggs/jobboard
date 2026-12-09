@@ -166,16 +166,16 @@
         "anchor": "General Employment Policy"
       },
       {
-        "id": "hk-employer",
-        "url": "https://www.immd.gov.hk/en/faq/visit-transit/dont-employ-illegal.html",
-        "heading": "Employers Should Inspect Documents of Job-Seekers",
+        "id": "hk-employer-en",
+        "url": "https://www.immd.gov.hk/eng/useful_information/dont-employ-illegal.html",
+        "heading": "Don't Employ Illegal Workers — For Employer, Q1, Q5 and Q9",
         "anchor": "lawfully employable"
       },
       {
-        "id": "hk-fees",
-        "url": "https://www.immd.gov.hk/en/services/hk-visas/fee-table.html",
-        "heading": "Fee Tables; entry permits",
-        "anchor": "Fee Tables"
+        "id": "hk-fees-en",
+        "url": "https://www.immd.gov.hk/eng/services/fee-tables/",
+        "heading": "Fee Tables — Visas, Extension of Limit of Stay & Other Services; Travel Documents, entry permits",
+        "anchor": "Ordinary visa"
       },
       {
         "id": "hk-residence",
@@ -253,7 +253,7 @@
         },
         "sources": [
           "hk-work",
-          "hk-employer",
+          "hk-employer-en",
           "hk-residence"
         ]
       },
@@ -261,15 +261,585 @@
         "id": "hk-fees",
         "topic": "fees",
         "text": {
-          "en": "The official fee table lists HK$330 for a single-entry permit outside the specified schemes; different fees apply to specified schemes, including application and issuance fees. Check the fee schedule and your scheme before paying.",
-          "vi": "Bảng phí chính thức công bố mức 330 đô la Hồng Kông cho giấy phép nhập cảnh một lần ngoài các chương trình được chỉ định; các chương trình được chỉ định có mức phí khác, gồm phí nộp hồ sơ và phí cấp giấy phép. Hãy kiểm tra bảng phí và diện hồ sơ trước khi thanh toán."
+          "en": "The official fee schedule lists HK$330 for an ordinary visa outside the specified schemes and HK$170 for a transit visa. For specified schemes, including GEP, the application fee is HK$600; the issuance fee is HK$1,300 for permission longer than 180 days or HK$600 for permission up to 180 days. Check the official fee table for your route and any other charges.",
+          "vi": "Bảng lệ phí chính thức quy định 330 đô la Hồng Kông cho thị thực thông thường ngoài các chương trình được chỉ định, và 170 đô la Hồng Kông cho thị thực quá cảnh. Với các chương trình được chỉ định, kể cả GEP, lệ phí nộp hồ sơ là 600 đô la Hồng Kông; lệ phí cấp thị thực là 1.300 đô la Hồng Kông nếu thời hạn trên 180 ngày, hoặc 600 đô la Hồng Kông nếu thời hạn tối đa 180 ngày. Hãy kiểm tra bảng lệ phí chính thức theo diện hồ sơ và các khoản phí khác nếu có."
         },
         "sources": [
-          "hk-fees",
+          "hk-fees-en",
           "hk-work"
         ]
       }
     ],
     "contact": "mailto:enquiry@immd.gov.hk"
+  },
+  "VN": {
+    "verified": "2026-12-09",
+    "checker": "https://evisa.gov.vn/",
+    "contact": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/danh-muc-mien-thi-thuc-cua-viet-nam-voi-cac-nuoc-cap-nhat-den-thang-112026--63578-596.html",
+    "sources": [
+      {
+        "id": "vn-entry-law",
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwD6FXySo8pZRuA8ugFdgFxCw6tShazHlaXW4mzBAojWDkd9XVmb5v3QsJvTWyyZR1xXN6X1FxDjQxVqe_h2BC6Q~~&file_name=2026_196_62%2FVBHN-VPQH.pdf",
+        "heading": "Luật nhập cảnh, xuất cảnh, quá cảnh, cư trú — 62/VBHN-VPQH (Công báo 196)",
+        "anchor": "THỊ THỰC",
+        "format": "pdf",
+        "language": "vi"
+      },
+      {
+        "id": "vn-exemptions-v2",
+        "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/danh-muc-mien-thi-thuc-cua-viet-nam-voi-cac-nuoc-cap-nhat-den-thang-112026--63578-596.html",
+        "heading": "Bộ Ngoại giao — Danh mục miễn thị thực, cập nhật tháng 11/2026, phần I và II",
+        "anchor": "MIỄN THỊ THỰC SONG PHƯƠNG",
+        "language": "vi",
+        "root_selector": "body",
+        "keep_forms": true,
+        "required": [
+          "MIỄN THỊ THỰC ĐƠN PHƯƠNG"
+        ]
+      },
+      {
+        "id": "vn-evisa-information",
+        "url": "https://evisa.xuatnhapcanh.gov.vn/trang-chu-ttdt/",
+        "heading": "Vietnam Immigration Department — e-visa general information and notes",
+        "anchor": "90 days",
+        "root_selector": "body",
+        "keep_forms": true,
+        "required": [
+          "refunded"
+        ]
+      },
+      {
+        "id": "vn-work-decree",
+        "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/10/30/470855-1793261114_v1_1793329896_signed.pdf",
+        "heading": "Nghị định 393/2026/NĐ-CP — Công báo 567, 30/10/2026",
+        "anchor": "393/2026/NĐ-CP",
+        "format": "pdf",
+        "language": "vi"
+      },
+      {
+        "id": "vn-work-guidance",
+        "url": "https://tphcm.chinhphu.vn/mo-rong-dien-mien-giay-phep-lao-dong-cho-nguoi-nuoc-ngoai-101261127224659276.htm",
+        "heading": "Cổng TTĐT Chính phủ — triển khai Nghị định 393/2026/NĐ-CP, 28/11/2026",
+        "anchor": "393/2026/NĐ-CP",
+        "language": "vi"
+      },
+      {
+        "id": "vn-work-gazette",
+        "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-393-2026-nd-cp-470855.htm",
+        "heading": "Công báo — Nghị định 393/2026/NĐ-CP, ngày ban hành và hiệu lực",
+        "anchor": "393/2026/NĐ-CP",
+        "language": "vi"
+      },
+      {
+        "id": "vn-evisa-fees",
+        "url": "https://dichvucong.bocongan.gov.vn/block/phieu-huong-dan/thu-tuc/26277",
+        "heading": "Bộ Công an — thủ tục cấp thị thực điện tử, lệ phí",
+        "anchor": "Cấp thị thực điện tử",
+        "language": "vi",
+        "root_selector": "body",
+        "keep_forms": true,
+        "required": [
+          "USD"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "vn-visit",
+        "topic": "visit",
+        "text": {
+          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work.",
+          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc."
+        },
+        "sources": [
+          "vn-exemptions-v2",
+          "vn-evisa-information",
+          "vn-entry-law"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=9",
+            "label": "Điều 8–9; thời hạn và ký hiệu thị thực (PDF trang 9–10)"
+          }
+        }
+      },
+      {
+        "id": "vn-business",
+        "topic": "business",
+        "text": {
+          "en": "For meetings with a Vietnamese legal entity, ask that organization to arrange the correct immigration category (such as DN1); the law provides DN1/DN2 business categories with visa validity of up to one year, subject to the individual grant. An exemption or business visa does not itself authorize employment. Service delivery, commercial presence and some short assignments fall under separate foreign-worker rules; confirm the applicable category before travel.",
+          "vi": "Khi sang Việt Nam làm việc với doanh nghiệp hoặc tổ chức có tư cách pháp nhân, hãy đề nghị đơn vị đó hỗ trợ xin đúng diện nhập cảnh (chẳng hạn DN1). Luật quy định thị thực DN1/DN2 có thời hạn tối đa một năm, tùy hồ sơ được cấp. Được miễn thị thực hoặc có thị thực công tác không mặc nhiên được quyền lao động. Việc cung cấp dịch vụ, thành lập hiện diện thương mại và một số công việc ngắn hạn thuộc quy định riêng đối với lao động nước ngoài; hãy xác nhận diện phù hợp trước khi đi."
+        },
+        "sources": [
+          "vn-entry-law",
+          "vn-work-decree"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=8",
+            "label": "Điều 8–9; DN1, DN2 (PDF trang 8–10)"
+          },
+          "vn-work-decree": {
+            "fragment": "#page=2",
+            "label": "Điều 2–3; các hình thức làm việc (PDF trang 2–3)"
+          }
+        }
+      },
+      {
+        "id": "vn-search",
+        "topic": "search",
+        "text": {
+          "en": "The immigration law requires activities to match the stated entry purpose. The cited rules do not provide a general job-seeker visa or expressly authorize interviews on every tourist status. Ask the Vietnamese Immigration Department or the consulate serving your residence whether your planned interviews are compatible with your status. Do not perform paid or unpaid trial work without the appropriate permission. If offered a job, obtain the required work permission or documented exemption and suitable immigration status before starting; an e-visa holder invited or sponsored in Vietnam may be eligible to apply for a new visa under the law.",
+          "vi": "Luật nhập cảnh yêu cầu hoạt động tại Việt Nam phù hợp với mục đích nhập cảnh. Các quy định được dẫn chưa xác định một diện thị thực tìm việc chung hoặc cho phép phỏng vấn tuyển dụng trên mọi diện du lịch. Hãy hỏi Cục Quản lý xuất nhập cảnh hoặc cơ quan lãnh sự Việt Nam phụ trách nơi quý vị cư trú xem việc dự phỏng vấn có phù hợp với diện nhập cảnh của mình không. Không làm thử, dù có lương hay không, khi chưa có giấy phép phù hợp. Nếu được tuyển, cần hoàn tất giấy phép lao động hoặc xác nhận thuộc diện miễn theo quy định, cùng tình trạng nhập cảnh phù hợp trước khi bắt đầu. Người có thị thực điện tử được mời hoặc bảo lãnh tại Việt Nam có thể được xem xét cấp thị thực mới theo luật."
+        },
+        "sources": [
+          "vn-entry-law",
+          "vn-evisa-information",
+          "vn-work-decree"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=30",
+            "label": "Điều 44 khoản 2 điểm b (PDF trang 30)"
+          },
+          "vn-work-decree": {
+            "fragment": "#page=22",
+            "label": "Điều 22–23; giấy phép lao động (PDF trang 22–23)"
+          }
+        }
+      },
+      {
+        "id": "vn-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Under Articles 23–26, international air or sea transit passengers who meet the document and onward-travel requirements may remain within the designated transit area without a Vietnamese visa. Leaving that area, collecting luggage landside or changing airports can require permission to enter. Check the onward ticket and visa for the next country and confirm the connection with the carrier before departure.",
+          "vi": "Theo Điều 23–26, hành khách quá cảnh quốc tế bằng đường hàng không hoặc đường biển đáp ứng điều kiện về giấy tờ và hành trình đi tiếp được ở trong khu vực quá cảnh quy định mà không cần thị thực Việt Nam. Nếu phải ra khỏi khu vực đó, nhận hành lý ở khu vực nhập cảnh hoặc đổi sân bay thì có thể cần giấy phép nhập cảnh. Hãy kiểm tra vé đi tiếp, thị thực của nước đến và xác nhận thủ tục nối chuyến với hãng vận chuyển trước khi khởi hành."
+        },
+        "sources": [
+          "vn-entry-law"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=19",
+            "label": "Điều 23–26; quá cảnh (PDF trang 19–20)"
+          }
+        }
+      },
+      {
+        "id": "vn-study",
+        "topic": "study",
+        "text": {
+          "en": "The DH visa is intended for study or internships and has a statutory maximum visa validity of one year; the institution should arrange the appropriate invitation or sponsorship and confirm residence and any separate internship/work requirements. Do not assume a student or visitor visa permits unrestricted employment.",
+          "vi": "Thị thực DH dành cho người đến học tập hoặc thực tập, có thời hạn tối đa một năm theo luật. Cơ sở giáo dục cần hỗ trợ thủ tục mời hoặc bảo lãnh phù hợp và xác nhận yêu cầu về cư trú, thực tập và lao động nếu có. Không nên cho rằng thị thực học tập hoặc thăm viếng cho phép làm việc không hạn chế."
+        },
+        "sources": [
+          "vn-entry-law",
+          "vn-work-decree"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=8",
+            "label": "Điều 8–9; DH (PDF trang 8–10)"
+          },
+          "vn-work-decree": {
+            "fragment": "#page=9",
+            "label": "Điều 8–9; diện học tập, thực tập đủ điều kiện (PDF trang 8–12)"
+          }
+        }
+      },
+      {
+        "id": "vn-work",
+        "topic": "work",
+        "text": {
+          "en": "Decree 393/2026/NĐ-CP took effect on 5 December 2026, replacing Decree 219/2025/NĐ-CP. Foreign workers normally require a work permit unless a specific exemption applies. The new decree broadens some qualifying exemptions and expert categories; check Articles 4 and 8 rather than assuming eligibility. For a standard new work permit, Article 23 requires the employer to lodge the application at least 10 working days and no more than 60 days before the intended start. Article 22 caps permits at two years; duration depends on the underlying assignment or contract. The employer must also follow exemption confirmation or notification procedures where applicable, document qualifications and obtain appropriate immigration status (normally LĐ1 or LĐ2). Ask the competent provincial authority or employer before accepting an offer. A job listing alone is not proof of sponsorship.",
+          "vi": "Nghị định 393/2026/NĐ-CP có hiệu lực từ ngày 05/12/2026, thay thế Nghị định 219/2025/NĐ-CP. Người lao động nước ngoài thường phải có giấy phép lao động, trừ trường hợp thuộc diện miễn theo quy định. Nghị định mới mở rộng một số diện miễn và tiêu chí chuyên gia; cần đối chiếu Điều 4 và Điều 8, không tự suy đoán mình đủ điều kiện. Theo Điều 23, khi xin giấy phép lao động mới theo thủ tục thông thường, doanh nghiệp phải nộp hồ sơ trước ngày dự kiến làm việc ít nhất 10 ngày làm việc nhưng không quá 60 ngày. Theo Điều 22, giấy phép có thời hạn tối đa hai năm, tùy thời hạn công việc hoặc hợp đồng. Doanh nghiệp cũng phải thực hiện thủ tục xác nhận miễn hoặc thông báo nếu áp dụng, chứng minh điều kiện chuyên môn và hoàn tất tình trạng nhập cảnh phù hợp (thường là LĐ1 hoặc LĐ2). Hãy xác nhận với cơ quan có thẩm quyền cấp tỉnh hoặc doanh nghiệp trước khi nhận việc. Tin tuyển dụng không đồng nghĩa với việc doanh nghiệp có bảo lãnh."
+        },
+        "sources": [
+          "vn-work-decree",
+          "vn-work-gazette",
+          "vn-work-guidance",
+          "vn-entry-law"
+        ],
+        "locators": {
+          "vn-work-decree": {
+            "fragment": "#page=22",
+            "label": "Điều 22–23 (PDF trang 22–23); xem thêm Điều 4, 5, 8–10 và 19–20"
+          },
+          "vn-entry-law": {
+            "fragment": "#page=9",
+            "label": "Điều 8; LĐ1 và LĐ2 (PDF trang 9)"
+          }
+        }
+      },
+      {
+        "id": "vn-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The Ministry of Public Security's official e-visa procedure lists US$25 for single entry and US$50 for multiple entry. The Immigration Department states that the application fee is non-refundable if an application is refused. Work-permit and other visa costs depend on the route and the competent authority; confirm current charges before payment.",
+          "vi": "Thủ tục cấp thị thực điện tử của Bộ Công an công bố lệ phí 25 USD cho thị thực một lần và 50 USD cho thị thực nhiều lần. Cục Quản lý xuất nhập cảnh lưu ý rằng lệ phí không được hoàn lại nếu hồ sơ bị từ chối. Chi phí giấy phép lao động và các loại thị thực khác tùy thủ tục và cơ quan có thẩm quyền; hãy xác nhận mức phí hiện hành trước khi thanh toán."
+        },
+        "sources": [
+          "vn-evisa-information",
+          "vn-evisa-fees"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "NZ": {
+    "verified": "2026-12-09",
+    "checker": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-tool-test/",
+    "contact": "https://www.immigration.govt.nz/contact-us/",
+    "attribution": {
+      "name": "Immigration New Zealand / Ministry of Business, Innovation and Employment (New Zealand Crown)",
+      "license": "CC BY 3.0 NZ",
+      "url": "https://creativecommons.org/licenses/by/3.0/nz/"
+    },
+    "sources": [
+      {
+        "id": "nz-visitor",
+        "url": "https://www.immigration.govt.nz/visas/visitor-visa/",
+        "heading": "Visitor Visa — stay, conditions and cost",
+        "anchor": "Visitor Visa"
+      },
+      {
+        "id": "nz-waiver",
+        "url": "https://www.immigration.govt.nz/visas/visa-waiver-visitor-visa/",
+        "heading": "Visa Waiver Visitor Visa — passport eligibility and stay",
+        "anchor": "Visa Waiver Visitor Visa"
+      },
+      {
+        "id": "nz-waiver-list",
+        "url": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/visa-waiver-countries-and-territories/",
+        "heading": "Visa waiver countries and territories — eligible passports",
+        "anchor": "Visa waiver countries and territories"
+      },
+      {
+        "id": "nz-nzeta",
+        "url": "https://www.immigration.govt.nz/visas/new-zealand-electronic-travel-authority-nzeta/",
+        "heading": "New Zealand Electronic Travel Authority (NZeTA) — eligibility and cost",
+        "anchor": "NZeTA"
+      },
+      {
+        "id": "nz-business",
+        "url": "https://www.immigration.govt.nz/visas/business-visitor-visa/",
+        "heading": "Business Visitor Visa — business activities and stay",
+        "anchor": "Business Visitor Visa"
+      },
+      {
+        "id": "nz-remote",
+        "url": "https://www.immigration.govt.nz/visit/checking-or-changing-the-conditions-of-your-visitor-visa-or-nzeta/working-remotely-in-new-zealand-on-a-visitor-visa/",
+        "heading": "Working remotely in New Zealand on a visitor visa — limitations",
+        "anchor": "Working remotely"
+      },
+      {
+        "id": "nz-transit",
+        "url": "https://www.immigration.govt.nz/visas/transit-visa/",
+        "heading": "Transit Visa — Auckland airport, time and conditions",
+        "anchor": "Transit Visa"
+      },
+      {
+        "id": "nz-student",
+        "url": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+        "heading": "Fee Paying Student Visa — enrolment, stay and conditions",
+        "anchor": "Fee Paying Student Visa"
+      },
+      {
+        "id": "nz-aewv",
+        "url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
+        "heading": "Accredited Employer Work Visa — employment, eligibility and cost",
+        "anchor": "Accredited Employer Work Visa"
+      },
+      {
+        "id": "nz-employer",
+        "url": "https://www.immigration.govt.nz/work/for-employers/hiring-people-from-overseas/hiring-people-from-overseas-not-in-new-zealand/",
+        "heading": "Hiring people from overseas — employer accreditation and job check",
+        "anchor": "Hiring people from overseas"
+      }
+    ],
+    "claims": [
+      {
+        "id": "nz-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Foreign visitors must check their passport and status before travelling. A Visitor Visa may permit up to six or nine months, depending on its conditions. Eligible visa-waiver travelers generally obtain an NZeTA before travel and may visit for up to three months; qualifying British passport holders who have the right to live permanently in the UK may be allowed six months. The passport list and individual entry conditions control. Australian citizens and permanent residents have distinct arrangements. Show funds and onward travel where required; a visitor grant does not confer ordinary local employment rights.",
+          "vi": "Người nước ngoài cần kiểm tra hộ chiếu và tình trạng cư trú trước khi đến New Zealand. Thị thực du lịch có thể cho phép lưu trú tối đa sáu hoặc chín tháng tùy điều kiện được cấp. Người đủ điều kiện miễn thị thực thường phải xin NZeTA trước chuyến đi và có thể lưu trú tối đa ba tháng; người mang hộ chiếu Anh có quyền cư trú lâu dài tại Anh và đáp ứng điều kiện có thể được lưu trú sáu tháng. Cần đối chiếu danh sách hộ chiếu và điều kiện nhập cảnh cụ thể. Công dân và thường trú nhân Úc có quy định riêng. Hãy chuẩn bị bằng chứng tài chính và hành trình đi tiếp khi được yêu cầu; diện du lịch không mặc nhiên cho phép làm việc tại địa phương."
+        },
+        "sources": [
+          "nz-visitor",
+          "nz-waiver",
+          "nz-waiver-list",
+          "nz-nzeta"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nz-business",
+        "topic": "business",
+        "text": {
+          "en": "The Business Visitor Visa permits qualifying short business visits, such as meetings, negotiations and consultations, for up to three months in a year. Some passport holders can use the visa-waiver/NZeTA arrangements instead. If the planned activity falls outside the permitted business activities or involves local employment, obtain the appropriate work authorization first.",
+          "vi": "Thị thực công tác cho phép thực hiện các hoạt động kinh doanh ngắn hạn đủ điều kiện, chẳng hạn như dự họp, đàm phán và tư vấn, tối đa ba tháng trong một năm. Người mang hộ chiếu đủ điều kiện có thể sử dụng diện miễn thị thực hoặc NZeTA. Nếu hoạt động dự kiến không thuộc phạm vi công tác được phép hoặc có việc làm tại New Zealand, cần có quyền lao động phù hợp trước khi thực hiện."
+        },
+        "sources": [
+          "nz-business",
+          "nz-waiver"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nz-search",
+        "topic": "search",
+        "text": {
+          "en": "The cited visitor rules do not establish a general entitlement to enter primarily to seek employment or attend every type of interview. Confirm the proposed activities with Immigration New Zealand and disclose the true travel purpose. Do not start local work or a trial shift without permission. Eligible visitor visa applications made on or after 27 January 2025 may permit remote work for overseas employers or clients, but not work for a New Zealand employer or business for reward or work requiring presence in New Zealand. Remote work may have tax consequences.",
+          "vi": "Các quy định du lịch được dẫn không xác lập quyền chung nhập cảnh chủ yếu để tìm việc hoặc tham dự mọi loại phỏng vấn. Hãy xác nhận hoạt động dự kiến với Cơ quan Di trú New Zealand và khai đúng mục đích chuyến đi. Không bắt đầu làm việc tại địa phương hoặc làm thử khi chưa được phép. Hồ sơ thị thực du lịch đủ điều kiện nộp từ ngày 27/01/2025 có thể cho phép làm việc từ xa cho doanh nghiệp hoặc khách hàng ở nước ngoài, nhưng không cho phép làm việc có thù lao cho doanh nghiệp New Zealand hay công việc đòi hỏi phải có mặt tại New Zealand. Làm việc từ xa có thể phát sinh nghĩa vụ thuế."
+        },
+        "sources": [
+          "nz-visitor",
+          "nz-business",
+          "nz-remote",
+          "nz-aewv"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nz-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Airside transit without entering New Zealand is available only at Auckland International Airport and for connections no longer than 24 hours. Passport, itinerary and any existing New Zealand visa determine whether an NZeTA, transit visa or another permission is needed. If you must leave the transit area or collect baggage after immigration, arrange entry permission instead. Confirm the connection with your airline.",
+          "vi": "Quá cảnh không qua cửa khẩu nhập cảnh chỉ áp dụng tại sân bay quốc tế Auckland với thời gian nối chuyến không quá 24 giờ. Hộ chiếu, hành trình và thị thực New Zealand hiện có quyết định việc cần NZeTA, thị thực quá cảnh hay giấy phép khác. Nếu phải ra khỏi khu vực quá cảnh hoặc nhận hành lý sau khi qua cửa khẩu, hãy chuẩn bị giấy phép nhập cảnh phù hợp. Xác nhận hành trình nối chuyến với hãng hàng không."
+        },
+        "sources": [
+          "nz-transit",
+          "nz-nzeta"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nz-study",
+        "topic": "study",
+        "text": {
+          "en": "Visitors can generally undertake short study of up to three months in a 12-month period, subject to visitor conditions. Longer study usually needs a student visa. The Fee Paying Student Visa requires an eligible offer of place and evidence of fees and living funds, and may be granted for up to four years. Eligible students may work up to 25 hours a week during study and full-time in permitted scheduled breaks; check the actual visa conditions rather than assuming these rights.",
+          "vi": "Khách du lịch thường được học khóa ngắn hạn tối đa ba tháng trong 12 tháng, tùy điều kiện thị thực. Học dài hơn thường cần thị thực du học. Diện Fee Paying Student Visa yêu cầu thư mời nhập học đủ điều kiện cùng bằng chứng học phí và sinh hoạt phí, và có thể được cấp tối đa bốn năm. Sinh viên đủ điều kiện có thể làm việc tối đa 25 giờ mỗi tuần trong thời gian học và toàn thời gian trong kỳ nghỉ được phép; hãy đối chiếu điều kiện thị thực thực tế."
+        },
+        "sources": [
+          "nz-visitor",
+          "nz-student"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nz-work",
+        "topic": "work",
+        "text": {
+          "en": "A common employer-supported route is the Accredited Employer Work Visa (AEWV). The applicant needs an offer of at least 30 hours a week from an accredited employer with the required approved job check, and must satisfy role-specific skill, qualification and any English-language requirements. The employer provides the employment documents and application link and must comply with recruitment and pay rules. A grant can last up to five years depending on the job and applicable maximum stay. Confirm whether a new authorization is needed before changing employer, role or location. A listing by itself does not establish accreditation or sponsorship.",
+          "vi": "Một diện lao động phổ biến có doanh nghiệp hỗ trợ là Accredited Employer Work Visa (AEWV). Người nộp hồ sơ cần có lời mời làm việc ít nhất 30 giờ mỗi tuần từ doanh nghiệp được công nhận và có phê duyệt vị trí tuyển dụng theo quy định, đồng thời đáp ứng yêu cầu tay nghề, bằng cấp và tiếng Anh nếu áp dụng. Doanh nghiệp cung cấp giấy tờ tuyển dụng, liên kết nộp hồ sơ và phải tuân thủ quy định tuyển dụng, tiền lương. Thị thực có thể được cấp tối đa năm năm tùy công việc và giới hạn lưu trú. Hãy kiểm tra có cần xin phép mới trước khi đổi doanh nghiệp, công việc hay địa điểm làm việc. Tin tuyển dụng không phải bằng chứng về việc doanh nghiệp đã được công nhận hoặc sẽ bảo lãnh."
+        },
+        "sources": [
+          "nz-aewv",
+          "nz-employer"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nz-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The official visa pages currently list starting costs of NZ$441 for a Visitor Visa, NZ$341 for a Business Visitor Visa, NZ$235 for a Transit Visa, NZ$850 for a Fee Paying Student Visa and NZ$1,540 for an AEWV. An NZeTA starts at NZ$17; additional visitor levies can apply. These are published starting amounts, not a quote for every applicant. Confirm country-specific fees and any levies before submitting.",
+          "vi": "Các trang thị thực chính thức hiện công bố mức phí từ 441 đô la New Zealand cho thị thực du lịch, 341 cho thị thực công tác, 235 cho thị thực quá cảnh, 850 cho thị thực du học tự túc và 1.540 cho AEWV. NZeTA có mức phí từ 17 đô la New Zealand; có thể phát sinh khoản thu đối với khách quốc tế. Đây là mức phí khởi điểm được công bố, không phải báo giá cho mọi hồ sơ. Hãy kiểm tra mức phí theo quốc gia nộp hồ sơ và các khoản thu trước khi nộp."
+        },
+        "sources": [
+          "nz-visitor",
+          "nz-business",
+          "nz-transit",
+          "nz-student",
+          "nz-aewv",
+          "nz-nzeta"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "AU": {
+    "verified": "2026-12-09",
+    "checker": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder",
+    "contact": "https://immi.homeaffairs.gov.au/help-support/contact-us/telephone",
+    "attribution": {
+      "name": "Australian Government Department of Home Affairs",
+      "license": "CC BY 3.0 AU",
+      "url": "https://creativecommons.org/licenses/by/3.0/au/"
+    },
+    "sources": [
+      {
+        "id": "au-visitor",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas",
+        "heading": "Visitor visa (subclass 600), Tourist stream (apply outside Australia) — stay and conditions",
+        "anchor": "Tourist stream",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "au-business",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/business-visitor-stream",
+        "heading": "Visitor visa (subclass 600), Business Visitor stream — permitted activities",
+        "anchor": "Business Visitor stream",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "au-transit",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771",
+        "heading": "Transit visa (subclass 771) — stay and cost",
+        "anchor": "Transit visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "au-transit-waiver",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771/travellers-eligible-to-transit-without-visa",
+        "heading": "Travellers eligible to transit without a visa — eligibility and connection",
+        "anchor": "transit without a visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "au-student",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+        "heading": "Student visa (subclass 500) — course, stay and work conditions",
+        "anchor": "Student visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "au-sid",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream",
+        "heading": "Skills in Demand visa (subclass 482), Core Skills stream — nomination and eligibility",
+        "anchor": "Core Skills stream",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "au-nz-entry",
+        "url": "https://immi.homeaffairs.gov.au/entering-and-leaving-australia/new-zealand-citizens/entry-requirements",
+        "heading": "New Zealand citizens — entry requirements and Special Category visa",
+        "anchor": "New Zealand citizens",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "au-work-rights",
+        "url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/work-rights-and-exploitation/work-restrictions/",
+        "heading": "Work restrictions — visa conditions and work rights",
+        "anchor": "work restrictions",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "au-fees",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/overview",
+        "heading": "Fees and charges — current visa costs and estimator",
+        "anchor": "fees and charges",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      }
+    ],
+    "claims": [
+      {
+        "id": "au-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Most foreign passport holders need an Australian visa or travel authority before travel. Check the official Visa Finder for passport-specific eligibility, including ETA (601) and eVisitor (651). The offshore Tourist stream of subclass 600 usually permits a stay of three months but may allow six or twelve months depending on the grant. Applicants need a genuine temporary visit and adequate funds; paid work is not permitted. Eligible New Zealand citizens can receive a Special Category visa (444) at entry, with separate work and study rights. Check the actual grant, including the permitted length of each stay.",
+          "vi": "Phần lớn người mang hộ chiếu nước ngoài cần có thị thực hoặc giấy phép đi lại của Úc trước chuyến đi. Hãy tra Visa Finder chính thức theo hộ chiếu, bao gồm diện ETA (601) và eVisitor (651). Diện du lịch subclass 600 nộp ngoài Úc thường cho phép lưu trú ba tháng nhưng có thể được cấp sáu hoặc mười hai tháng tùy hồ sơ. Người nộp cần có mục đích lưu trú tạm thời thực sự và đủ tài chính; không được làm việc có lương. Công dân New Zealand đủ điều kiện có thể được cấp Special Category visa (444) khi nhập cảnh với quyền làm việc và học tập riêng. Hãy xem điều kiện được cấp, kể cả thời hạn của từng lần lưu trú."
+        },
+        "sources": [
+          "au-visitor",
+          "au-nz-entry",
+          "au-work-rights"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "au-business",
+        "topic": "business",
+        "text": {
+          "en": "The Business Visitor stream of subclass 600 permits qualifying overseas applicants to visit for up to three months. Permitted activities include general business or employment inquiries, contract discussions and eligible conferences or trade fairs. It does not permit working for or providing services to an Australian business or selling directly to the public. This stream requires application and decision while outside Australia; arrange the proper work visa for productive employment.",
+          "vi": "Diện Business Visitor thuộc subclass 600 cho phép người nộp hồ sơ đủ điều kiện ở ngoài Úc đến công tác tối đa ba tháng. Hoạt động được phép gồm tìm hiểu thông tin kinh doanh hoặc việc làm, trao đổi hợp đồng, tham dự hội nghị hoặc hội chợ đủ điều kiện. Diện này không cho phép làm việc hoặc cung cấp dịch vụ cho doanh nghiệp Úc hay bán hàng trực tiếp cho công chúng. Phải nộp hồ sơ và ở ngoài Úc khi có quyết định; hãy xin thị thực lao động phù hợp nếu thực sự làm việc."
+        },
+        "sources": [
+          "au-business",
+          "au-work-rights"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "au-search",
+        "topic": "search",
+        "text": {
+          "en": "The subclass 600 Business Visitor stream expressly includes general employment inquiries. This is not an unrestricted job-seeker or work visa: verify that planned interviews or recruitment activities fit the granted conditions, and do not begin trial shifts or productive work without authorization. If offered a job, confirm eligibility for the relevant work visa and whether current visa conditions allow an onshore application. A job offer alone does not confer work rights.",
+          "vi": "Diện Business Visitor subclass 600 nêu rõ hoạt động tìm hiểu thông tin việc làm được phép. Đây không phải thị thực tìm việc hay lao động không hạn chế: hãy xác nhận hoạt động phỏng vấn hoặc tuyển dụng phù hợp với điều kiện thị thực đã cấp và không làm thử hoặc làm việc thực tế khi chưa có quyền lao động. Nếu nhận được lời mời làm việc, hãy kiểm tra điều kiện xin thị thực lao động phù hợp và xem thị thực hiện tại có cho phép nộp hồ sơ trong nước Úc hay không. Lời mời làm việc không tự tạo quyền lao động."
+        },
+        "sources": [
+          "au-business",
+          "au-sid",
+          "au-work-rights"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "au-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Subclass 771 is a free Transit visa for qualifying travelers who need to transit Australia for no more than 72 hours. A separate transit-without-visa arrangement is limited to eligible passport holders connecting by air within eight hours, with onward documents and no need to pass immigration. If baggage collection, an overnight stop or an airport change requires entering Australia, verify the appropriate visa before departure.",
+          "vi": "Subclass 771 là thị thực quá cảnh miễn lệ phí dành cho người đủ điều kiện cần quá cảnh Úc không quá 72 giờ. Diện quá cảnh không cần thị thực chỉ áp dụng cho người mang hộ chiếu đủ điều kiện nối chuyến hàng không trong vòng tám giờ, có giấy tờ đi tiếp và không cần qua cửa khẩu nhập cảnh. Nếu phải nhận hành lý, nghỉ qua đêm hoặc đổi sân bay và cần nhập cảnh Úc, hãy xác nhận loại thị thực phù hợp trước khi khởi hành."
+        },
+        "sources": [
+          "au-transit",
+          "au-transit-waiver"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "au-study",
+        "topic": "study",
+        "text": {
+          "en": "Visitors may generally study for up to three months. Subclass 500 is the usual visa for longer study and requires the appropriate enrolment confirmation and other eligibility evidence, including health insurance unless exempt. Stay can be up to six years depending on course and grant. Most eligible student visa holders can work up to 48 hours per fortnight during course sessions after the course begins, with different conditions for research master's and doctoral students. Check the grant for exact limits.",
+          "vi": "Khách du lịch thường có thể học tối đa ba tháng. Subclass 500 là diện thông thường để học dài hạn, cần giấy xác nhận ghi danh phù hợp và các bằng chứng đủ điều kiện khác, kể cả bảo hiểm y tế nếu không được miễn. Có thể lưu trú tối đa sáu năm tùy khóa học và quyết định cấp thị thực. Phần lớn người có thị thực du học đủ điều kiện được làm tối đa 48 giờ mỗi hai tuần khi đang trong kỳ học sau khi khóa học bắt đầu; học viên cao học nghiên cứu và nghiên cứu sinh tiến sĩ có điều kiện khác. Hãy xem giới hạn trong thị thực đã cấp."
+        },
+        "sources": [
+          "au-visitor",
+          "au-student"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "au-work",
+        "topic": "work",
+        "text": {
+          "en": "The Skills in Demand visa (subclass 482) Core Skills stream generally requires an approved sponsor to nominate a qualifying occupation, satisfy the applicable market salary and income threshold, and complete sponsorship requirements. The worker must meet relevant experience (generally at least one year), skills, English and other criteria. The grant can last up to four years, or up to five for eligible Hong Kong passport holders. Work generally must match the nominated occupation and sponsor or associated entity, subject to exceptions and visa conditions. Confirm sponsor status, nomination, and work rights before accepting or starting work; other immigration pathways may apply.",
+          "vi": "Diện Core Skills của Skills in Demand visa (subclass 482) thường yêu cầu doanh nghiệp bảo lãnh được phê duyệt đề cử nghề đủ điều kiện, đáp ứng mức lương thị trường và ngưỡng thu nhập áp dụng, đồng thời hoàn tất nghĩa vụ bảo lãnh. Người lao động phải đáp ứng yêu cầu kinh nghiệm liên quan (thường ít nhất một năm), tay nghề, tiếng Anh và các tiêu chí khác. Thị thực có thể có thời hạn tối đa bốn năm, hoặc tối đa năm năm đối với người mang hộ chiếu Hồng Kông đủ điều kiện. Công việc thường phải đúng nghề được đề cử và doanh nghiệp bảo lãnh hoặc đơn vị liên kết, tùy ngoại lệ và điều kiện thị thực. Hãy xác minh tình trạng bảo lãnh, đề cử và quyền lao động trước khi nhận hoặc bắt đầu làm việc; có thể có diện nhập cư khác phù hợp."
+        },
+        "sources": [
+          "au-sid",
+          "au-work-rights",
+          "au-nz-entry"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "au-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The offshore Tourist stream (subclass 600) lists a base application charge from A$250; concessions and applicant-specific charges can apply. Subclass 771 Transit is free. Student and employer-sponsored visa costs vary with the route and applicant circumstances and may include additional charges. Use the Department of Home Affairs visa pricing information and estimator for a current quote before paying.",
+          "vi": "Diện du lịch subclass 600 nộp ngoài Úc công bố lệ phí hồ sơ cơ bản từ 250 đô la Úc; có thể có ưu đãi hoặc khoản phí riêng theo từng người nộp. Thị thực quá cảnh subclass 771 miễn lệ phí. Chi phí thị thực du học và lao động có doanh nghiệp bảo lãnh tùy diện và hoàn cảnh hồ sơ, có thể phát sinh phụ phí. Hãy tra thông tin lệ phí và công cụ tính phí của Bộ Nội vụ Úc để biết mức phí hiện hành trước khi thanh toán."
+        },
+        "sources": [
+          "au-visitor",
+          "au-transit",
+          "au-student",
+          "au-sid",
+          "au-fees"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }

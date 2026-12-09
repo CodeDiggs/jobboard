@@ -32,6 +32,7 @@
     <a href="{{ url_for('visa.updates') }}">{{ labels.updates }}</a>
     <a href="{{ url_for('visa.atom') }}">Atom</a>
   </nav>
+  <p class="visa-guest">{{ labels.guest }}</p>
   {% macro notice() %}
   <aside class="visa-notice"><strong>{{ labels.notice }}</strong><p>{{ labels.disclaimer }}</p><a href="/terms">{{ labels.terms }}</a></aside>
   {% endmacro %}
@@ -68,17 +69,19 @@
     <p lang="{{ future.content_language }}">{{ future.display }}</p>
     {% endfor %}
     <ul>{% for source in status.sources if source.id in claim.sources %}
-      <li><a href="{{ source.url }}" rel="external noreferrer" lang="en">{{ source.heading }}</a></li>
+      {% set locator = claim.get('locators', {}).get(source.id, {}) %}
+      <li><a href="{{ source.url }}{{ locator.get('fragment', '') }}" rel="external noreferrer" lang="{{ source.get('language', 'en') }}">{{ locator.get('label', source.heading) }}</a></li>
     {% endfor %}</ul>
   </article>
   {% endfor %}
   <section><h2>{{ labels.source }}</h2><ul>
     {% for source in status.sources %}
-    <li><a href="{{ source.url }}" rel="external noreferrer" lang="en">{{ source.heading }}</a> ·
+    <li><a href="{{ source.url }}" rel="external noreferrer" lang="{{ source.get('language', 'en') }}">{{ source.heading }}</a> ·
     {{ labels['checking' if source.status == 'ok' else source.status or 'never'] }} · {{ labels.lastCheck }}: {{ source.last_success or labels.never }}</li>
     {% endfor %}
   </ul></section>
   {% if code == "GB" %}<p lang="en">Official guidance: GOV.UK · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Summarized by iJobBoard; no government endorsement.</p>{% endif %}
+          {% if guide.attribution %}<p lang="en">Official guidance: {{ guide.attribution.name }} · <a href="{{ guide.attribution.url }}">{{ guide.attribution.license }}</a>. Summarized by iJobBoard; no government endorsement.</p>{% endif %}
   {% else %}
   <p role="status">{{ labels.pending }}. {{ labels.noSource }}</p>
   <p><a href="mailto:support@ijoboard.com">iJobBoard support</a></p>

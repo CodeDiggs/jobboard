@@ -1,5 +1,6 @@
 """Conservative, persistent visa monitoring. Never infer law from a page diff."""
 import hashlib
+import io
 import json
 import logging
 import os
@@ -25,6 +26,8 @@ NOTICE = ("iJobBoard provides general information. Visa and work-permit rules ca
 AGENT = "iJobBoardVisaMonitor/1.0 (+https://ijoboard.com/terms; support@ijoboard.com)"
 DAY = 86400
 MAX_BYTES = 4_000_000
+MAX_PDF_BYTES = 8_000_000
+MAX_PDF_PAGES = 100
 LOG = logging.getLogger("gunicorn.error.visa-monitor")
 
 
@@ -36,15 +39,19 @@ def normalize(text):
     return " ".join(unicodedata.normalize("NFKC", text).split())
 
 
-def snapshot(html, anchor, source_id=None):
+def snapshot(html, anchor, source_id=None, *, root_selector=None, keep_forms=False, required=()):
     doc = BeautifulSoup(html, "html.parser")
-    root = doc.select_one("main, [role=main], #content") or doc.body
+    # Some official CMS pages wrap substantive text inside a form. Only
+    # explicitly reviewed sources may select a different root or keep it.
+    root = doc.select_one(root_selector) if root_selector else (doc.select_one("main, [role=main], #content") or doc.body)
     if root is None:
         raise ValueError("missing document content")
-    for node in root.select("script, style, noscript, nav, footer, header, form, [aria-hidden=true], .govuk-feedback"):
+    ignored = "script, style, noscript, nav, footer, header, [aria-hidden=true], .govuk-feedback"
+    ignored += ", input, button, textarea, select" if keep_forms else ", form"
+    for node in root.select(ignored):
         node.decompose()
     text = normalize(root.get_text(" ", strip=True))
-    if normalize(anchor).casefold() not in text.casefold() or len(text) < 80:
+    if len(text) < 80 or any(normalize(a).casefold() not in text.casefold() for a in (anchor, *required)):
         raise ValueError("expected official passage not found")
     result = {"digest": hashlib.sha256(text.encode("utf-8")).hexdigest()}
     if source_id == "gb-visitor":
@@ -62,6 +69,24 @@ def snapshot(html, anchor, source_id=None):
     return result
 
 
+def pdf_snapshot(data, anchor):
+    """Hash the normalized official text, not PDF layout, signatures or metadata."""
+    from pypdf import PdfReader
+    from pypdf.errors import PdfReadError
+    if not data.startswith(b"%PDF-"):
+        raise ValueError("expected a PDF document")
+    try:
+        reader = PdfReader(io.BytesIO(data))
+        if reader.is_encrypted or not 0 < len(reader.pages) <= MAX_PDF_PAGES:
+            raise ValueError("encrypted or oversized PDF")
+        text = normalize(" ".join(page.extract_text() or "" for page in reader.pages))
+    except (PdfReadError, OSError, UnicodeError) as error:
+        raise ValueError("PDF text extraction failed") from error
+    if len(text) < 80 or normalize(anchor).casefold() not in text.casefold():
+        raise ValueError("expected official PDF passage not found")
+    return {"digest": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+
+
 def fingerprint(html, anchor):
     return snapshot(html, anchor)["digest"]
 
@@ -73,7 +98,7 @@ class CheckFailure(Exception):
         self.block_host = block_host
 
 
-def get_bytes(session, url, *, robots=False):
+def get_bytes(session, url, *, robots=False, kind="html"):
     # The URLs are an editorial allowlist. Never follow an unreviewed redirect.
     if urlsplit(url).scheme != "https" or urlsplit(url).username:
         raise CheckFailure("not an approved HTTPS URL", DAY)
@@ -93,12 +118,16 @@ def get_bytes(session, url, *, robots=False):
                     pass
             raise CheckFailure("HTTP " + str(response.status_code), delay,
                                block_host=response.status_code in (401, 403, 429, 503))
-        if not robots and "html" not in response.headers.get("Content-Type", "").lower():
-            raise CheckFailure("unexpected content type", DAY)
+        content_type = response.headers.get("Content-Type", "").lower()
+        if not robots:
+            allowed = ("application/pdf", "application/octet-stream") if kind == "pdf" else ("html",)
+            if not any(value in content_type for value in allowed):
+                raise CheckFailure("unexpected content type", DAY)
         chunks = bytearray()
+        max_bytes = MAX_PDF_BYTES if kind == "pdf" else MAX_BYTES
         for block in response.iter_content(32768):
             chunks.extend(block)
-            if len(chunks) > MAX_BYTES:
+            if len(chunks) > max_bytes:
                 raise CheckFailure("source exceeds size limit", DAY)
         return bytes(chunks)
 
@@ -125,7 +154,14 @@ def fetch_source(session, source, robots_cache):
         delay = max(delay, rate.seconds / rate.requests)
     time.sleep(max(2, delay))
     try:
-        return snapshot(get_bytes(session, source["url"]), source["anchor"], source["id"])
+        kind = source.get("format", "html")
+        data = get_bytes(session, source["url"], kind=kind)
+        if kind == "pdf":
+            return pdf_snapshot(data, source["anchor"])
+        return snapshot(data, source["anchor"], source["id"],
+                        root_selector=source.get("root_selector"),
+                        keep_forms=source.get("keep_forms", False),
+                        required=source.get("required", ()))
     except CheckFailure as error:
         if error.block_host:
             robots_cache[origin] = error
@@ -291,10 +327,15 @@ def run_due(path, *, clock=time.time, fetch=fetch_source):
             return
         state = load_state(path)
         with requests.Session() as session:
-            session.headers.update({"User-Agent": AGENT, "Accept": "text/html, text/plain;q=0.9"})
+            session.headers.update({"User-Agent": AGENT, "Accept": "text/html, application/pdf;q=0.9, text/plain;q=0.8"})
             cache = {}
             for code, guide in GUIDES.items():
                 for source in guide["sources"]:
+                    # Explicit access denials are not transient outages. Retain
+                    # the editorial guide and historical observations, but do
+                    # not contact manually monitored sources until reviewed.
+                    if source.get("monitoring") == "manual":
+                        continue
                     now = clock()
                     if state["sources"].get(source["id"], {}).get("next_due", 0) > now:
                         continue

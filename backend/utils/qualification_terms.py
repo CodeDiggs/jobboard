@@ -4,7 +4,9 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 
-from utils.site_language import CATALOGS, ui_text
+from babel.lists import format_list
+
+from utils.site_language import CATALOGS, formatting_locale, ui_text
 
 
 REQUIRED = 'Required: {item}'
@@ -103,6 +105,8 @@ STRENGTH = {lang: re.compile(pattern, re.I) for lang, pattern in
 ALIASES = {
     'sv': {
         'specialist training in the care of children and adolescents': ('specialistutbildning inom barn och ungdomar',),
+        'previous work experience in healthcare': ('tidigare erfarenhet från arbete inom hälso- och sjukvården',
+                                                   'tidigare arbetslivserfarenhet inom hälso- och sjukvården'),
         'experience': ('erfarenhet',), 'previous experience': ('tidigare erfarenhet',),
         'work experience': ('arbetslivserfarenhet',), 'previous work experience': ('tidigare arbetslivserfarenhet',),
         'sales experience': ('säljerfarenhet', 'erfarenhet av försäljning'),
@@ -272,6 +276,36 @@ def _qualification(text):
         if reviewed_subject(item, language, 'en') is not None or safe_topic(item, language):
             return Qualification(language, strength, item, bullet, punctuation, note)
     return None
+
+
+ACTIVITIES = {
+    'arbetsgivarkontakter': 'employer_liaison', 'arbetsmarknadsinsatser': 'employment_support_measures',
+    'matchning': 'job_matching', 'samordning': 'coordination_activity', 'annat liknande arbete': 'similar_work',
+}
+EXPERIENCE_LIST = re.compile(r'(?P<bullet>(?:[•▪*–-][ \t]*)?)du har erfarenhet av (?P<activities>[^.!?:;\r\n]{1,200})(?P<end>\.?)', re.I)
+
+
+def experience_activities(text, target, terms):
+    match = EXPERIENCE_LIST.fullmatch(text)
+    if not match:
+        return None
+    # A final conjunction scopes the whole comma-separated list. Mixed conjunctions,
+    # exclusions and unrecognized subjects go through the ordinary translation path.
+    parts = re.split(r' (eller|och) ', match['activities'].casefold())
+    if len(parts) != 3:
+        return None
+    leading, conjunction, last = parts
+    topics = [word.strip() for word in leading.rstrip(',').split(',')] + [last.strip()]
+    if any(topic not in ACTIVITIES for topic in topics):
+        return None
+    if 'matchning' in topics and not {'arbetsgivarkontakter', 'arbetsmarknadsinsatser'}.intersection(topics):
+        return None
+    labels = [terms[ACTIVITIES[topic]][target] for topic in topics]
+    style = 'or' if conjunction == 'eller' else 'standard'
+    activities = format_list(labels, style=style, locale=formatting_locale(target))
+    statement = terms['experience_in_activities'][target].format(activities=activities)
+    ending = '。' if match['end'] and target in ('ja', 'zh-Hans', 'zh-Hant') else match['end']
+    return match['bullet'] + statement + ending
 
 
 def safe_topic(item, language):

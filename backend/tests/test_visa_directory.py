@@ -9,7 +9,7 @@ from agreed_client import agreed_client
 from app import create_app
 from utils.countries import COUNTRIES
 from utils.visa_monitor import (GUIDES, apply_failure, apply_success, empty_state,
-                                fingerprint, snapshot, load_state, save_state, CheckFailure, run_due)
+                                fingerprint, snapshot, pdf_snapshot, load_state, save_state, CheckFailure, run_due)
 
 
 class VisaMonitorTests(unittest.TestCase):
@@ -62,6 +62,41 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(apply_success(self.state, "GB", self.source, ambiguous, self.now + 3), "review")
         self.assertEqual(len(self.state["updates"]), 1)
 
+    def test_reviewed_form_content_and_required_passages(self):
+        body = ("<body><main>Navigation shell</main><form><article>"
+                "<h2>Official exemptions</h2><p>Passport holders must meet the entry "
+                "conditions and immigration requirements listed for their country.</p>"
+                "</article><button>Submit</button></form></body>")
+        with self.assertRaises(ValueError):
+            snapshot(body, "Official exemptions")
+        before = snapshot(body, "Official exemptions", root_selector="body",
+                          keep_forms=True, required=["immigration requirements"])
+        self.assertEqual(before, snapshot(body.replace("Submit", "Continue"),
+                         "Official exemptions", root_selector="body", keep_forms=True,
+                         required=["immigration requirements"]))
+        self.assertNotEqual(before, snapshot(body.replace("Passport holders", "Residents"),
+                            "Official exemptions", root_selector="body", keep_forms=True,
+                            required=["immigration requirements"]))
+        with self.assertRaises(ValueError):
+            snapshot(body, "Official exemptions", root_selector="body",
+                     keep_forms=True, required=["Missing substantive passage"])
+
+    def test_pdf_text_and_metadata_changes(self):
+        from unittest.mock import Mock
+        text = "Official permit requirements. Workers must obtain authorization before they begin employment in this country."
+        reader = Mock(is_encrypted=False, pages=[Mock()])
+        reader.pages[0].extract_text.return_value = text
+        with patch("pypdf.PdfReader", return_value=reader):
+            before = pdf_snapshot(b"%PDF-1.7 original", "Official permit")
+            reader.pages[0].extract_text.return_value = text.replace("Workers must", "Workers  must\n")
+            self.assertEqual(before, pdf_snapshot(b"%PDF-1.7 metadata changed", "Official permit"))
+            reader.pages[0].extract_text.return_value = text.replace("authorization", "a work permit")
+            self.assertNotEqual(before, pdf_snapshot(b"%PDF-1.7 amended", "Official permit"))
+            with self.assertRaises(ValueError):
+                pdf_snapshot(b"%PDF-1.7 unrelated", "Unrelated law")
+        with self.assertRaises(ValueError):
+            pdf_snapshot(b"<html>error</html>", "Official permit")
+
     def test_failed_check_keeps_last_verified_guide_and_feed(self):
         apply_success(self.state, "GB", self.source, {"digest": self.before, "fee": "135"}, self.now)
         apply_success(self.state, "GB", self.source, self.after, self.now + 1, [self.entry])
@@ -82,7 +117,14 @@ class VisaMonitorTests(unittest.TestCase):
                 calls.append(source["id"])
                 return self.before
             run_due(path, clock=lambda: self.now, fetch=fetch)
-            self.assertEqual(len(calls), sum(len(guide["sources"]) for guide in GUIDES.values()))
+            active_ids = {s["id"] for guide in GUIDES.values() for s in guide["sources"]
+                          if s.get("monitoring") != "manual"}
+            manual_ids = {s["id"] for guide in GUIDES.values() for s in guide["sources"]
+                          if s.get("monitoring") == "manual"}
+            self.assertEqual(set(calls), active_ids)
+            self.assertEqual(len(calls), len(active_ids))
+            self.assertTrue(manual_ids)
+            self.assertFalse(manual_ids.intersection(calls))
             state = load_state(path)
             self.assertEqual(state["updates"], {})
             run_due(path, clock=lambda: self.now + 30, fetch=fetch)
@@ -103,7 +145,8 @@ class VisaDirectoryTests(unittest.TestCase):
         with patch("requests.Session.request", side_effect=AssertionError("Browsing must never contact authorities")):
             data = self.client.get("/api/visa-directory").get_json()
             self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
-            self.assertEqual(data["verified"], 2)
+            self.assertEqual(data["verified"], len(GUIDES))
+            self.assertTrue({"GB", "HK", "VN", "NZ", "AU"} <= set(GUIDES))
             self.assertEqual(len(data["destinations"]), 250)
             gb = self.client.get("/boards/visas/GB")
             hk = self.client.get("/boards/visas/HK")
@@ -111,7 +154,28 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"gov.uk/check-uk-visa", gb.data)
             self.assertEqual(hk.status_code, 200)
             self.assertIn(b"immd.gov.hk", hk.data)
-            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/VN").data)
+            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/CA").data)
+            vn = self.client.get("/boards/visas/VN")
+            self.assertEqual(vn.status_code, 200)
+            self.assertIn(b"393/2026", vn.data)
+            self.assertIn(b"evisa.xuatnhapcanh.gov.vn", vn.data)
+            for code, authority, license_url in (("NZ", b"immigration.govt.nz", b"creativecommons.org/licenses/by/3.0/nz/"),
+                                                  ("AU", b"immi.homeaffairs.gov.au", b"creativecommons.org/licenses/by/3.0/au/")):
+                page = self.client.get("/boards/visas/" + code)
+                self.assertEqual(page.status_code, 200)
+                self.assertIn(authority, page.data)
+                self.assertIn(license_url, page.data)
+                self.assertIn(b"No account or login required.", page.data)
+            for guide in GUIDES.values():
+                source_ids = {s["id"] for s in guide["sources"]}
+                self.assertEqual({c["topic"] for c in guide["claims"]}, {"visit", "business", "search", "transit", "study", "work", "fees"})
+                for claim in guide["claims"]:
+                    self.assertTrue(set(claim["sources"]) <= source_ids)
+                    self.assertTrue(claim["text"]["en"] and claim["text"]["vi"])
+            self.assertIn(b"#page=22", vn.data)
+            self.assertIn(b"No account or login required.", vn.data)
+            self.assertIn(b"/eng/services/fee-tables/", hk.data)
+            self.assertIn(b"/eng/useful_information/dont-employ-illegal.html", hk.data)
             self.assertIn(b"HK", self.client.get("/boards/visas?q=Hong+Kong").data)
             self.assertEqual(self.client.get("/boards/visas/ZZ").status_code, 404)
 
@@ -125,6 +189,44 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn("Hướng dẫn thị thực".encode(), response.data)
         self.assertIn("Hồng Kông".encode(), response.data)
         self.assertIn(b"/terms", response.data)
+
+    def test_visitor_agreement_only_no_account(self):
+        # The real acceptance flow creates a receipt, not a user account or JWT.
+        from extensions import db
+        from models import User, VisitorAgreement
+        guest = self.app.test_client()
+        self.assertEqual(guest.get("/boards/visas").status_code, 303)
+        guest = agreed_client(self.app)
+        with self.app.app_context():
+            self.assertEqual(db.session.query(User).count(), 0)
+            self.assertGreaterEqual(db.session.query(VisitorAgreement).count(), 1)
+        for url in ("/boards/visas", "/boards/visas/HK", "/boards/visas/VN",
+                    "/boards/visas/updates", "/boards/visas?q=Hong+Kong"):
+            result = guest.get(url)
+            self.assertEqual(result.status_code, 200, url)
+            self.assertIn(b"No account or login required.", result.data)
+            self.assertNotIn(b'name="password"', result.data)
+        self.assertEqual(guest.get("/visa-updates.atom").status_code, 200)
+
+    def test_manual_sources_remain_visible_but_are_not_counted_as_monitored(self):
+        path = Path(self.temp.name) / "state.json"
+        state = empty_state()
+        source = GUIDES["AU"]["sources"][0]
+        now = 1796774400
+        apply_success(state, "AU", source, "a" * 64, now)
+        apply_failure(state, "AU", source, CheckFailure("HTTP 403"), now + 1)
+        save_state(path, state)
+        with patch("requests.Session.request", side_effect=AssertionError("Browsing must not fetch sources")):
+            data = self.client.get("/api/visa-directory").get_json()
+            au = next(d for d in data["destinations"] if d["code"] == "AU")
+            self.assertTrue(au["verified"])
+            self.assertEqual(au["status"], "manual")
+            self.assertTrue(all(s["status"] == "manual" for s in au["sources"]))
+            self.assertEqual(au["sources"][0]["last_success"], state["sources"][source["id"]]["last_success"])
+            self.assertEqual(data["published"], 0)
+            response = self.client.get("/boards/visas/AU")
+            self.assertEqual(response.status_code, 200)
+            self.assertIn(b"Automated access denied; manual verification required", response.data)
 
     def test_atom_is_public_and_initially_empty(self):
         response = self.app.test_client().get("/visa-updates.atom?country=HK")

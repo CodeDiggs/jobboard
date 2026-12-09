@@ -5,12 +5,13 @@ import re
 import subprocess
 import sys
 import tempfile
-from collections import Counter, OrderedDict
+from collections import Counter, OrderedDict, deque
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from hashlib import sha256
 from html import escape
 from pathlib import Path
-from threading import Lock
+from threading import Condition, Lock
 from time import monotonic
 
 import requests
@@ -26,7 +27,7 @@ from utils.qualification_terms import STRENGTH, qualification, qualification_sen
 from utils.site_language import CATALOGS, LANGUAGES, match_language
 from utils.specialist_terms import specialist_sentences
 from utils.swedish_assignments import location_label
-from utils.translation_text import (fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field,
+from utils.translation_text import (BARE_WEB_PATH, fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field,
                                     plausible_output, qualifier_name_preserved, same_wording, swedish_title_qualifier)
 
 TRANSLATE_URL = "https://api.cognitive.microsofttranslator.com/translate"
@@ -37,6 +38,8 @@ LOCAL_BATCH_FIELDS = 32
 LOCAL_DETAIL_FIELDS = 64
 LOCAL_BATCH_CHARS = 24000
 LOCAL_ATTEMPT_HISTORY = 4096
+LOCAL_WORK_SECONDS = 30
+LOCAL_BROWSE_WAIT_SECONDS = 5
 # Split long paragraphs at complete sentences. Leave punctuation, paragraph breaks,
 # qualifications and untranslatable sentences in the original text.
 SENTENCE_END = re.compile(r"(?:[.!?](?=\s|$)|[。！？])")
@@ -69,7 +72,8 @@ def mixed_language_sentences(line):
                 languages.add(guesses[0]["lang"])
     # When one numeric range or reference is rejected, other complete sentences
     # in the same employer paragraph can still be translated and cached independently.
-    separate_facts = len(line.strip()) >= 220 and any(c.isdigit() for c in line)
+    separate_facts = len(line.strip()) >= 220 and (
+        any(c.isdigit() for c in line) or BARE_WEB_PATH.search(line) or '(IFO)' in line)
     if (len(languages) < 2 and not separate_facts) or line[end:].strip():
         return []
     pieces[-1] += line[end:]
@@ -431,13 +435,13 @@ def memory_available():
     return True
 
 
-def run_local_fields(fields, target):
+def run_local_fields(fields, target, *, timeout):
     store = current_app.config.get('TRANSLATION_MODEL_DIR') or str(Path(tempfile.gettempdir()) / 'ijoboard-translation-v1')
     try:
         process = subprocess.run([sys.executable, '-m', 'utils.offline_translation', store], cwd=BACKEND,
                                  env={**os.environ, 'MALLOC_ARENA_MAX': '1', 'PYTHONDONTWRITEBYTECODE': '1'},
                                  input=json.dumps({'fields': fields, 'target': target}).encode(),
-                                 stdout=subprocess.PIPE, timeout=30, check=False)
+                                 stdout=subprocess.PIPE, timeout=timeout, check=False)
         output = process.stdout
         if process.returncode:
             current_app.logger.warning('Local listing translation exited with status %d', process.returncode)
@@ -457,11 +461,30 @@ def run_local_fields(fields, target):
     return result
 
 
-def local_translations(fields, target, *, field_limit=LOCAL_BATCH_FIELDS):
+class LocalTranslationQueue:
+    """Share the single model process in arrival order, within each reader's budget."""
+    def __init__(self):
+        self.tickets = deque()
+        self.changed = Condition()
+
+    @contextmanager
+    def turn(self, timeout):
+        ticket = object()
+        with self.changed:
+            self.tickets.append(ticket)
+        try:
+            with self.changed:
+                ready = self.changed.wait_for(lambda: self.tickets[0] is ticket, timeout)
+            yield ready
+        finally:
+            with self.changed:
+                self.tickets.remove(ticket)
+                self.changed.notify_all()
+
+
+def local_translations(fields, target, *, detail=False):
     if not fields or not current_app.config['LOCAL_TRANSLATION_ENABLED']:
         return {}
-    # One child across all languages. Native weights are released as soon as its batch finishes.
-    lock = current_app.extensions.setdefault('local_translation_lock', Lock())
     caches = current_app.extensions.setdefault('local_listing_translations', {})
     cache = caches.setdefault(target, TranslationCache())
     keys = {field: sha256(json.dumps(field, ensure_ascii=False).encode()).digest() for field in fields}
@@ -469,14 +492,21 @@ def local_translations(fields, target, *, field_limit=LOCAL_BATCH_FIELDS):
         result = cache.lookup(keys)
     if len(result) == len(keys):
         return result
-    if not lock.acquire(timeout=5):
-        with cache.lock:
-            return cache.lookup(keys)
-    try:
+    # A visible detail shares its existing model time budget between queueing
+    # and inference. A directory read can leave the queue after its short wait.
+    queue = current_app.extensions.setdefault('local_translation_queue', LocalTranslationQueue())
+    deadline = monotonic() + LOCAL_WORK_SECONDS
+    wait = LOCAL_WORK_SECONDS if detail else LOCAL_BROWSE_WAIT_SECONDS
+    with queue.turn(wait) as ready:
         with cache.lock:
             result = cache.lookup(keys)
-            pending = cache.choose_local_batch(keys, result, field_limit)
+            if not ready or len(result) == len(keys):
+                return result
+            pending = cache.choose_local_batch(keys, result, LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS)
         if pending and memory_available():
+            timeout = deadline - monotonic() if detail else LOCAL_WORK_SECONDS
+            if timeout <= 0:
+                return result
             with cache.lock:
                 # If the child stops before yielding any result, a batch
                 # smaller than the field cap must still change retry order.
@@ -485,15 +515,13 @@ def local_translations(fields, target, *, field_limit=LOCAL_BATCH_FIELDS):
                 advance = max(1, len(pending) // 4)
                 retry_order = pending[advance:] + pending[:advance]
                 cache.record_local_attempt(keys[field] for field in retry_order)
-            fresh = {field: value for field, value in run_local_fields(pending, target).items()
+            fresh = {field: value for field, value in run_local_fields(pending, target, timeout=timeout).items()
                      if safe_fragment_output(field, value, target)}
             with cache.lock:
                 for field, value in fresh.items():
                     cache.remember(keys[field], value)
             result.update(fresh)
         return result
-    finally:
-        lock.release()
 
 
 def machine_translations(fields, target, *, detail=False, reviewed=None):
@@ -528,19 +556,19 @@ def machine_translations(fields, target, *, detail=False, reviewed=None):
     pending = list(dict.fromkeys(unresolved.values()))
     # A single detail can contain dozens of short lines. Keep the directory cap
     # and the same character, memory and execution budgets on both routes.
-    options = {"field_limit": LOCAL_DETAIL_FIELDS} if detail and len(pending) > LOCAL_BATCH_FIELDS else {}
-    local = local_translations(pending, target, **options)
+    local = local_translations(pending, target, detail=detail)
     for field, item in unresolved.items():
         accept(field, item, local.get(item))
     return accepted
 
 
-def translate_listings(listings, target, *, summary=False):
+def translate_listings(listings, target, *, summary=False, title_descriptions=None):
     """The canonical fields, source credits, application URLs, and export routes stay intact."""
     if target not in LANGUAGES or not listings:
         return listings
     display_fields = ("title", "salary_text") if summary else FIELDS
-    originals = [{key: listing_field(row, key) for key in display_fields
+    descriptions = title_descriptions or {}
+    originals = [{key: listing_field(row, key, title_description=descriptions.get(row.get('id'))) for key in display_fields
                   if isinstance(row.get(key), str) and row[key].strip()} for row in listings]
     all_fields = dict.fromkeys(field for row in originals for field in row.values())
     parts, titles, work = {}, {}, {}
