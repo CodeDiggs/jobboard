@@ -1,5 +1,6 @@
 import json
 import unittest
+from contextlib import nullcontext
 from datetime import datetime
 from unittest.mock import MagicMock, patch
 from zoneinfo import ZoneInfo
@@ -149,6 +150,18 @@ class PublisherUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             queensland.parse_card(card("Education", "Wide Bay", "https://example.org/jobs/QLD-123"), "Education", 0)
 
+    def test_euskadi_guest_can_follow_the_original_application_without_signing_in(self):
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:", "PUBLIC_PREVIEW": False})
+        target = "https://www.visesa.euskadi.eus/empleo_publico/tecnicoa-del-area-juridica/webvis00-result/es/"
+        item = {"id": "legal", "title": "Técnico/a del área jurídica", "country": "Spain",
+                "region": "Álava", "apply_url": target}
+        with app.app_context():
+            publish_snapshot("euskadiope", [item], 1)
+        client = agreed_client(app)
+        jobs = client.get("/api/jobs?country=ES&page=1").get_json()["jobs"]
+        detail = client.get(f"/api/jobs/{jobs[0]['id']}").get_json()
+        self.assertEqual((detail["application_method"], detail["apply_url"]), ("publisher", target))
+
     def test_queensland_recovers_cards_after_a_broken_closing_list_tag(self):
         def tile(key):
             return (f'<li><h3><a href="/jobs/QLD-{key}"><span class="result-title">'
@@ -165,6 +178,40 @@ class PublisherUpdatesTests(unittest.TestCase):
             fetch.return_value.__enter__.return_value.content = body.replace("1–2 of 2", "1–3 of 3").encode()
             with self.assertRaisesRegex(ValueError, "pagination"):
                 list(queensland.agency_rows("15067", "Education", 0))
+
+    def test_queensland_paginates_outside_the_form_with_the_original_filters(self):
+        def page(number):
+            return (f'<h2 class="resultset-title">{number}–{number} of 2 matching jobs</h2>'
+                    '<a rel="license" href="https://creativecommons.org/licenses/by/3.0/au/"></a>'
+                    f'<li><h3><a href="/jobs/QLD-{number}"><span class="result-title">'
+                    '<strong>Teacher</strong>, Education</span></a></h3><ul class="location">'
+                    '<li class="locality">Wide Bay</li></ul><time class="date-closes" '
+                    'datetime="2099-02-26T23:59:59+10:00"></time></li>')
+
+        form = ('<form name="resultsform" action="jncustomsearch.searchAction">'
+                '<input name="in_multi02" type="hidden" value="15067 ~ 15146">'
+                '<input name="in_organid" type="hidden" value="14904"></form>')
+        navigation = ('<input type="hidden" name="in_pg" value="1">'
+                      '<div id="pagination"><ul><li class="next"><input type="submit" '
+                      'name="in_storeNextBut" value="Next"></li></ul></div>')
+
+        def response(html):
+            return nullcontext(MagicMock(content=html.encode()))
+
+        with patch.object(queensland, "fetch_response") as fetch, patch.object(queensland.time, "sleep"):
+            fetch.side_effect = [response(page(1) + form + navigation), response(page(2))]
+            self.assertEqual([row["id"] for row in queensland.agency_rows("15067 ~ 15146", "Education", 0)],
+                             ["QLD-1", "QLD-2"])
+            self.assertEqual(fetch.call_args.args, (queensland.NEXT,))
+            self.assertEqual(fetch.call_args.kwargs["params"],
+                             {"in_multi02": "15067 ~ 15146", "in_organid": "14904", "in_pg": "1",
+                              "in_storeNextBut": "Next"})
+            for bad in [form + navigation.replace('id="pagination"', 'id="synopsis"'),
+                        form + navigation.replace('value="1"', 'value="0"'),
+                        form.replace('value="14904"', 'value="0"') + navigation]:
+                fetch.side_effect = [response(page(1) + bad)]
+                with self.assertRaises(ValueError):
+                    list(queensland.agency_rows("15067 ~ 15146", "Education", 0))
 
     def test_hea_requires_an_explicit_workplace_on_the_candidate_booklet(self):
         with patch.object(irish_hea, "fetch_response") as fetch, patch.object(irish_hea, "PdfReader") as reader:

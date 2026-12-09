@@ -67,16 +67,18 @@ def singapore(soup, site):
         raise ValueError("Missing local recruitment section")
     section = section_after(heading, lambda n: n.name == "h3")
     summary = re.search(r"positions? currently open for recruitment:\s*(\d+)", " ".join(map(plain, section)), re.I)
-    titles = [n for n in section if n.name == "h2"]
+    # The mission leaves an empty heading in place when its advertised count is zero.
+    titles = [n for n in section if n.name == "h2" and plain(n)]
     if not summary or len(titles) != int(summary[1]):
         raise ValueError("Incomplete Singapore vacancy list")
     for title in titles:
         body = section_after(title, lambda n: n.name in ("h2", "h3"))
         closing = re.search(r"by (\d{1,2}:\d\d, \d{1,2} [A-Za-z]+ \d{4}) \(Singapore Time\)", " ".join(map(plain, body)), re.I)
         link = next((a for n in body for a in n.select("a[href]") if "online job application" in plain(a).lower()), None)
-        if closing and link:
-            key, _ = application(link)
-            yield key, plain(title), "Singapore", site, local_time(closing[1], "%H:%M, %d %B %Y", "Asia/Singapore")
+        if not closing or not link:
+            raise ValueError("Incomplete Singapore vacancy notice")
+        key, _ = application(link)
+        yield key, plain(title), "Singapore", site, local_time(closing[1], "%H:%M, %d %B %Y", "Asia/Singapore")
 
 
 def tonga(soup, site):
