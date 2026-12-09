@@ -343,9 +343,9 @@
         ]
       },
       {
-        "id": "vn-exemption-44-government",
-        "url": "https://www2.en.baochinhphu.vn/mien-thi-thuc-nhap-canh-viet-nam-cho-cong-dan-12-nuoc-102250307195144569.htm",
-        "heading": "Báo Chính phủ — Nghị quyết 44/NQ-CP, 45 ngày, 15/03/2025–14/03/2028",
+        "id": "vn-exemption-44-canonical",
+        "url": "https://baochinhphu.vn/mien-thi-thuc-nhap-canh-viet-nam-cho-cong-dan-12-nuoc-102250307195144569.htm",
+        "heading": "Báo Điện tử Chính phủ — Nghị quyết 44/NQ-CP, 45 ngày, 15/03/2025–14/03/2028",
         "anchor": "44/NQ-CP",
         "language": "vi",
         "required": [
@@ -354,14 +354,15 @@
         ]
       },
       {
-        "id": "vn-exemption-229-government",
-        "url": "https://cms.baochinhphu.vn/tu-15-8-2025-mien-thi-thuc-cho-cong-dan-12-nuoc-vao-viet-nam-du-lich-102250811085114891.htm",
-        "heading": "Báo Chính phủ — Nghị quyết 229/NQ-CP, miễn thị thực theo mục đích du lịch",
+        "id": "vn-exemption-229-canonical",
+        "url": "https://baochinhphu.vn/tu-15-8-2025-mien-thi-thuc-cho-cong-dan-12-nuoc-vao-viet-nam-du-lich-102250811085114891.htm",
+        "heading": "Báo Điện tử Chính phủ — Nghị quyết 229/NQ-CP, chương trình du lịch",
         "anchor": "229/NQ-CP",
         "language": "vi",
         "required": [
           "45 ngày",
-          "mục đích du lịch"
+          "mục đích du lịch",
+          "14/8/2028"
         ]
       },
       {
@@ -391,15 +392,15 @@
         "id": "vn-visit",
         "topic": "visit",
         "text": {
-          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work. Resolution 44/NQ-CP covers eligible citizens of its listed 12 countries for 45 days regardless of purpose, subject to entry conditions, through 14 March 2028; Resolution 229/NQ-CP covers a different list for tourism. Check the official texts; these examples are not the complete exemption list.",
-          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc. Nghị quyết 44/NQ-CP miễn thị thực 45 ngày cho công dân đủ điều kiện của 12 nước được liệt kê, không phân biệt mục đích nhập cảnh, đến hết ngày 14/03/2028 nếu đáp ứng điều kiện nhập cảnh; Nghị quyết 229/NQ-CP áp dụng cho một danh sách khác theo mục đích du lịch. Hãy tra văn bản chính thức; đây không phải toàn bộ danh mục miễn thị thực."
+          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work. Resolution 44/NQ-CP covers eligible citizens of its listed 12 countries for 45 days regardless of purpose, subject to entry conditions, through 14 March 2028; Resolution 229/NQ-CP covers a different list for tourism, for 45 days, from 15 August 2025 through 14 August 2028. Check the official texts; these examples are not the complete exemption list.",
+          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc. Nghị quyết 44/NQ-CP miễn thị thực 45 ngày cho công dân đủ điều kiện của 12 nước được liệt kê, không phân biệt mục đích nhập cảnh, đến hết ngày 14/03/2028 nếu đáp ứng điều kiện nhập cảnh; Nghị quyết 229/NQ-CP miễn thị thực 45 ngày cho một danh sách quốc tịch khác theo mục đích du lịch, từ 15/08/2025 đến hết ngày 14/08/2028. Hãy tra văn bản chính thức; đây không phải toàn bộ danh mục miễn thị thực."
         },
         "sources": [
           "vn-exemptions-v2",
           "vn-evisa-information",
           "vn-entry-law",
-          "vn-exemption-44-government",
-          "vn-exemption-229-government"
+          "vn-exemption-44-canonical",
+          "vn-exemption-229-canonical"
         ],
         "locators": {
           "vn-entry-law": {
@@ -1395,7 +1396,9 @@
         "anchor": "Short-Term Stay",
         "required": [
           "Certificate of Eligibility"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry until a permitted authoritative source or approval is verified."
       },
       {
         "id": "jp-exempt",
@@ -1404,7 +1407,9 @@
         "anchor": "Exemption of Visa (Short-Term Stay)",
         "required": [
           "Period of Stay"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry until a permitted authoritative source or approval is verified."
       },
       {
         "id": "jp-transit",
@@ -1413,17 +1418,9 @@
         "anchor": "Transit Information",
         "required": [
           "remain airside"
-        ]
-      },
-      {
-        "id": "jp-graduate",
-        "url": "https://www.moj.go.jp/isa/publications/materials/nyukan_nyukan84.html",
-        "heading": "Immigration Services Agency — continuing job search after graduation, sections 1–3",
-        "anchor": "卒業後１年目の就職活動",
-        "language": "ja",
-        "required": [
-          "特定活動"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry until a permitted authoritative source or approval is verified."
       },
       {
         "id": "jp-jfind",
@@ -1432,7 +1429,9 @@
         "anchor": "Future creation individual",
         "required": [
           "last 5 years"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry until a permitted authoritative source or approval is verified."
       },
       {
         "id": "jp-student",
@@ -1441,12 +1440,14 @@
         "anchor": "General visa: Student",
         "required": [
           "Certificate of Eligibility"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry until a permitted authoritative source or approval is verified."
       },
       {
         "id": "jp-student-work",
         "url": "https://www.moj.go.jp/isa/immigration/faq/kanri_qa.html",
-        "heading": "Immigration Services Agency — Q44, Q45 and Q65, graduate status and student work permission",
+        "heading": "Immigration Services Agency — Q40, Q44–Q46 and Q65: student work and graduate job search",
         "anchor": "Ｑ６５",
         "language": "ja",
         "required": [
@@ -1460,7 +1461,9 @@
         "anchor": "Work or Long-term stay",
         "required": [
           "Specified skilled worker"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry until a permitted authoritative source or approval is verified."
       },
       {
         "id": "jp-work-coe",
@@ -1469,7 +1472,9 @@
         "anchor": "Working visa",
         "required": [
           "Certificate of Eligibility"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry until a permitted authoritative source or approval is verified."
       },
       {
         "id": "jp-fees",
@@ -1480,7 +1485,9 @@
           "15,000 yen",
           "30,000 yen",
           "July 1, 2026"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry until a permitted authoritative source or approval is verified."
       }
     ],
     "claims": [
@@ -1520,11 +1527,14 @@
         },
         "sources": [
           "jp-overview",
-          "jp-graduate",
-          "jp-jfind",
-          "jp-student-work"
+          "jp-student-work",
+          "jp-jfind"
         ],
-        "locators": {}
+        "locators": {
+          "jp-student-work": {
+            "label": "Q44–Q46 — graduate job search and permission"
+          }
+        }
       },
       {
         "id": "jp-transit",
@@ -1549,10 +1559,13 @@
         },
         "sources": [
           "jp-student",
-          "jp-student-work",
-          "jp-graduate"
+          "jp-student-work"
         ],
-        "locators": {}
+        "locators": {
+          "jp-student-work": {
+            "label": "Q40, Q45 and Q65 — work while studying"
+          }
+        }
       },
       {
         "id": "jp-work",
@@ -1601,19 +1614,26 @@
     ],
     "sources": [
       {
-        "id": "ie-entry",
+        "id": "ie-entry-body",
         "url": "https://www.irishimmigration.ie/visa-non-visa-required-nationalities/",
         "heading": "ISD — visa-required nationalities and residence/document exemptions",
-        "anchor": "Visa & Non-Visa Required Nationalities"
+        "anchor": "You do not need an Irish visa",
+        "required": [
+          "Irish Residence Permit",
+          "Residence card of a family member"
+        ],
+        "root_selector": "body"
       },
       {
-        "id": "ie-visitor",
+        "id": "ie-visitor-body",
         "url": "https://www.irishimmigration.ie/coming-to-visit-ireland/frequently-asked-questions/",
         "heading": "ISD — short-stay C visa, purpose and Irish/UK waiver distinctions",
-        "anchor": "Frequently asked questions",
+        "anchor": "Do I need a visa to visit Ireland for up to 90 days",
         "required": [
-          "90 days"
-        ]
+          "Short Stay",
+          "EUFAM card"
+        ],
+        "root_selector": "body"
       },
       {
         "id": "ie-border",
@@ -1689,21 +1709,28 @@
         "anchor": "Critical Skills Occupations List"
       },
       {
-        "id": "ie-long-work",
+        "id": "ie-long-work-body",
         "url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/what-are-my-options-for-working-in-ireland/coming-to-work-for-more-than-90-days/",
         "heading": "ISD — work permission, contract and long-stay visa",
-        "anchor": "Coming to work for more than 90 days"
+        "anchor": "contract of employment",
+        "required": [
+          "long stay visa",
+          "relevant work permission"
+        ],
+        "root_selector": "body"
       },
       {
-        "id": "ie-fees",
+        "id": "ie-fees-body",
         "url": "https://www.irishimmigration.ie/preclearance-and-entry-visas-fees/",
         "heading": "ISD — visa fees and exemptions",
-        "anchor": "Preclearance and entry visas fees",
+        "anchor": "The fees for visas are",
         "required": [
-          "€60",
-          "€100",
-          "€25"
-        ]
+          "Single entry",
+          "Multi entry",
+          "Transit",
+          "cannot be refunded"
+        ],
+        "root_selector": "body"
       }
     ],
     "claims": [
@@ -1715,8 +1742,8 @@
           "vi": "Ireland có quy định nhập cảnh riêng, không thuộc khu vực thị thực Schengen. Hãy tra danh sách chính thức theo quốc tịch và giấy tờ, kể cả thẻ cư trú Ireland, thẻ cư trú thành viên gia đình công dân EU đủ điều kiện và các hạn chế về giấy thông hành. Người thuộc diện phải xin thị thực thường nộp hồ sơ thị thực C ngắn hạn trước chuyến đi. Viên chức biên giới quyết định thời hạn được lưu trú, thông thường không quá 90 ngày đối với chuyến thăm ngắn hạn. Thị thực Anh hoặc Schengen thông thường không thay thế thị thực Ireland; các chương trình thị thực Anh–Ireland và miễn thị thực ngắn hạn của Ireland có điều kiện riêng. Diện du lịch thông thường không tạo quyền lao động."
         },
         "sources": [
-          "ie-entry",
-          "ie-visitor",
+          "ie-entry-body",
+          "ie-visitor-body",
           "ie-border"
         ],
         "locators": {}
@@ -1742,10 +1769,10 @@
           "vi": "Giấy phép thăm viếng không phải giấy phép tìm việc hay lao động chung. Cơ quan Di trú Ireland có đề cập chương trình cho phép dự phỏng vấn việc làm chuyên môn cao dành cho người đủ điều kiện; hãy xác nhận trực tiếp với cơ quan này về thủ tục hiện hành, thư mời và tiêu chí trước khi lên kế hoạch đi phỏng vấn. Không bắt đầu làm thử có lương hoặc không lương theo diện du lịch thông thường. Phần lớn người xin việc từ nước ngoài cần có lời mời làm việc và giấy phép lao động phù hợp trước khi sang Ireland, cùng thị thực nhập cảnh nếu được yêu cầu. Không mặc nhiên cho rằng khách du lịch có thể đổi diện cư trú mà không rời Ireland."
         },
         "sources": [
-          "ie-visitor",
+          "ie-visitor-body",
           "ie-atypical",
           "ie-critical-list",
-          "ie-long-work"
+          "ie-long-work-body"
         ],
         "locators": {}
       },
@@ -1758,7 +1785,7 @@
         },
         "sources": [
           "ie-transit",
-          "ie-entry"
+          "ie-entry-body"
         ],
         "locators": {}
       },
@@ -1787,7 +1814,7 @@
           "ie-general-permit",
           "ie-critical-permit",
           "ie-critical-list",
-          "ie-long-work"
+          "ie-long-work-body"
         ],
         "locators": {}
       },
@@ -1799,9 +1826,285 @@
           "vi": "Lệ phí xử lý hồ sơ thị thực thông thường là 60 EUR cho thị thực một lần, 100 EUR cho thị thực nhiều lần và 25 EUR cho thị thực quá cảnh, tùy trường hợp miễn và phụ phí. Lệ phí thị thực thường không được hoàn lại khi hồ sơ bị từ chối hoặc rút lại. Giấy phép lao động thông thường cấp mới có phí 500 EUR nếu thời hạn tối đa sáu tháng hoặc 1.000 EUR cho thời hạn ban đầu dài hơn đến 24 tháng; phí xử lý giấy phép Critical Skills là 1.000 EUR. Phí giấy phép lao động có quy định hoàn tiền riêng. Nếu doanh nghiệp là bên nộp hồ sơ thì theo Điều 55 Luật Giấy phép lao động 2024, doanh nghiệp không được thu hồi phí hay chi phí xin giấy phép từ người lao động. Hãy kiểm tra mức phí chính thức hiện hành và lệ phí đăng ký cư trú riêng nếu có."
         },
         "sources": [
-          "ie-fees",
+          "ie-fees-body",
           "ie-general-permit",
           "ie-critical-permit"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "DE": {
+    "verified": "2026-12-09",
+    "checker": "https://www.auswaertiges-amt.de/en/visa-service/231148-231148?isLocal=false&isPreview=false",
+    "contact": "https://www.make-it-in-germany.com/en/visa-recognition/quick-check",
+    "attribution": {
+      "name": "Federal Ministry of Justice and Federal Office of Justice — Gesetze im Internet, German consolidated statutes",
+      "license": "Official legal text; download/reuse and deep-link information",
+      "url": "https://www.gesetze-im-internet.de/hinweise.html"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Union — EUR-Lex, consolidated EU legislation",
+        "license": "EU legal-document reuse policy; CC BY 4.0 for EU-owned consolidations",
+        "url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+      }
+    ],
+    "sources": [
+      {
+        "id": "de-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated HTML retrieval encountered a robot-verification challenge during review. Do not bypass; use the cited document for human verification pending an authorized machine-readable route."
+      },
+      {
+        "id": "de-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 2–3, 16 and 26",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated HTML retrieval encountered a robot-verification challenge during review. Do not bypass; use the cited document for human verification pending an authorized machine-readable route."
+      },
+      {
+        "id": "de-residence-entry",
+        "url": "https://www.gesetze-im-internet.de/aufenthv/__41.html",
+        "heading": "AufenthV § 41 — entry and post-entry application exceptions",
+        "anchor": "Vergünstigung für Angehörige bestimmter Staaten",
+        "language": "de",
+        "required": [
+          "Aufenthaltstitel",
+          "90 Tagen"
+        ]
+      },
+      {
+        "id": "de-visitor-work",
+        "url": "https://www.gesetze-im-internet.de/aufenthv/__17.html",
+        "heading": "AufenthV § 17 — short stay employment limitations",
+        "anchor": "Nichtbestehen der Befreiung bei Erwerbstätigkeit",
+        "language": "de",
+        "required": [
+          "Erwerbstätigkeit ausüben"
+        ]
+      },
+      {
+        "id": "de-business-law",
+        "url": "https://www.gesetze-im-internet.de/beschv_2013/__16.html",
+        "heading": "BeschV § 16 — qualifying business travelers",
+        "anchor": "Geschäftsreisende",
+        "language": "de",
+        "required": [
+          "90 Tage",
+          "180 Tagen"
+        ]
+      },
+      {
+        "id": "de-employment-regulation",
+        "url": "https://www.gesetze-im-internet.de/beschv_2013/BJNR149910013.html",
+        "heading": "BeschV — consolidated employment ordinance, § 30 and other exceptions",
+        "anchor": "Beschäftigungsaufenthalte ohne Aufenthaltstitel",
+        "language": "de",
+        "required": [
+          "§ 30",
+          "§§ 16 und 29"
+        ]
+      },
+      {
+        "id": "de-opportunity",
+        "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__20a.html",
+        "heading": "AufenthG § 20a — Chancenkarte, financial and permitted activity rules",
+        "anchor": "Chancenkarte",
+        "language": "de",
+        "required": [
+          "Probebeschäftigung",
+          "Lebensunterhalt"
+        ]
+      },
+      {
+        "id": "de-points",
+        "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__20b.html",
+        "heading": "AufenthG § 20b — opportunity card point criteria",
+        "anchor": "Punktevergabe für die Chancenkarte",
+        "language": "de",
+        "required": [
+          "Mindestpunktzahl"
+        ]
+      },
+      {
+        "id": "de-residence-act",
+        "url": "https://www.gesetze-im-internet.de/aufenthg_2004/BJNR195010004.html",
+        "heading": "AufenthG — consolidated residence act, including §§ 4a, 16b, 18, 18a, 18b, 18g, 20a, 20b and points annex",
+        "anchor": "Aufenthaltsgesetz",
+        "language": "de",
+        "required": [
+          "Mindestpunktzahl",
+          "Fachkräfte mit akademischer Ausbildung",
+          "Chancenkarte"
+        ]
+      },
+      {
+        "id": "de-study-law",
+        "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__16b.html",
+        "heading": "AufenthG § 16b — study permit, duration and employment",
+        "anchor": "Studium",
+        "language": "de",
+        "required": [
+          "Arbeitstagekonto",
+          "140"
+        ]
+      },
+      {
+        "id": "de-work-law",
+        "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__18.html",
+        "heading": "AufenthG § 18 — skilled-worker admission and offer",
+        "anchor": "Grundsatz der Fachkräfteeinwanderung",
+        "language": "de",
+        "required": [
+          "Arbeitsplatzangebot",
+          "Bundesagentur für Arbeit"
+        ]
+      },
+      {
+        "id": "de-work-rights",
+        "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__4a.html",
+        "heading": "AufenthG § 4a — work restrictions and employer checks",
+        "anchor": "Zugang zur Erwerbstätigkeit",
+        "language": "de",
+        "required": [
+          "Kopie des Aufenthaltstitels"
+        ]
+      },
+      {
+        "id": "de-blue-card",
+        "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__18g.html",
+        "heading": "AufenthG § 18g — EU Blue Card eligibility and statutory thresholds",
+        "anchor": "Blaue Karte EU",
+        "language": "de",
+        "required": [
+          "45,3 Prozent",
+          "50 Prozent"
+        ]
+      },
+      {
+        "id": "de-social-threshold-2026",
+        "url": "https://www.gesetze-im-internet.de/svbezgrv_2026/BJNR1160A0025.html",
+        "heading": "Social Insurance Calculation Parameters Regulation 2026, § 4 — pension assessment ceiling",
+        "anchor": "Beitragsbemessungsgrenzen in der Rentenversicherung",
+        "language": "de",
+        "required": [
+          "101 400 Euro"
+        ]
+      },
+      {
+        "id": "de-national-fees",
+        "url": "https://www.gesetze-im-internet.de/aufenthv/__46.html",
+        "heading": "AufenthV § 46 — national visa fee, Schengen cross-reference",
+        "anchor": "Gebühren für das Visum",
+        "language": "de",
+        "required": [
+          "nationalen Visums",
+          "75 Euro"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "de-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Germany participates in Schengen. Passport, residence documents and purpose determine whether a short-stay visa is needed. The normal short-stay limit is 90 days in a rolling 180-day period across the Schengen area, not a separate allowance in each member state; an issued visa may allow less. EU/EEA and Swiss free-movement rights and particular residence or family-member documents have separate rules. Use the German Foreign Office's current nationality list and the competent mission, since the linked EU legal consolidation is dated. Ordinary tourist permission is not authorization for local employment.",
+          "vi": "Đức thuộc khu vực Schengen. Hộ chiếu, giấy tờ cư trú và mục đích chuyến đi quyết định có cần thị thực ngắn hạn hay không. Giới hạn ngắn hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày liên tiếp nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước; thị thực được cấp có thể cho phép ít hơn. Công dân EU/EEA, Thụy Sĩ và người có một số giấy tờ cư trú hoặc giấy tờ thành viên gia đình có quy định riêng. Hãy tra danh sách quốc tịch hiện hành của Bộ Ngoại giao Đức và hỏi cơ quan đại diện có thẩm quyền, vì văn bản hợp nhất của EU được dẫn có ngày cập nhật cụ thể. Diện du lịch thông thường không cho phép làm việc tại Đức."
+        },
+        "sources": [
+          "de-eu-entry-list",
+          "de-eu-visa-code",
+          "de-residence-entry",
+          "de-visitor-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "de-business",
+        "topic": "business",
+        "text": {
+          "en": "Sections 16 and 30 of the Employment Ordinance and section 17 of the Residence Ordinance distinguish qualifying short business activities from ordinary employment. A person normally based abroad may qualify to attend meetings, negotiate or oversee contracts for a foreign employer, within the applicable 90-in-180-day limit. This exception does not exempt every traveler from visa requirements or allow unrestricted local work. Confirm that the activity and travel document meet the exact provisions before undertaking an assignment.",
+          "vi": "Điều 16 và 30 của Quy định về việc làm cùng Điều 17 của Quy định cư trú phân biệt hoạt động công tác ngắn hạn đủ điều kiện với việc làm thông thường. Người có nơi cư trú thường xuyên ở nước ngoài có thể đủ điều kiện dự họp, đàm phán hoặc giám sát hợp đồng cho doanh nghiệp nước ngoài trong giới hạn 90 ngày trên 180 ngày áp dụng. Ngoại lệ này không miễn thị thực cho mọi người đi công tác và không cho phép làm việc không hạn chế tại Đức. Hãy xác nhận hoạt động và giấy tờ đi lại đáp ứng đúng quy định trước khi nhận công việc."
+        },
+        "sources": [
+          "de-business-law",
+          "de-employment-regulation",
+          "de-visitor-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "de-search",
+        "topic": "search",
+        "text": {
+          "en": "Germany's Opportunity Card (Chancenkarte) under sections 20a–20b is a distinct route to seek qualified employment or recognition of qualifications. Eligible recognized skilled workers can qualify directly; others need qualifying education/training, language evidence and the statutory points threshold (currently six). Applicants must demonstrate financial support. The initial search card lasts at most one year and authorizes employment averaging no more than 20 hours weekly plus qualifying trials of up to two weeks per employer. Obtain the appropriate work residence title after finding a job, unless an eligible follow-up card applies. Do not assume a tourist grant permits trial employment.",
+          "vi": "Thẻ Cơ hội (Chancenkarte) của Đức theo Điều 20a–20b là diện riêng để tìm việc phù hợp chuyên môn hoặc thực hiện thủ tục công nhận bằng cấp, tay nghề. Người lao động có trình độ được công nhận và đáp ứng điều kiện có thể đủ tiêu chuẩn trực tiếp; những người khác phải đáp ứng yêu cầu về đào tạo, chứng minh năng lực ngôn ngữ và đạt số điểm theo luật (hiện là sáu điểm). Người nộp phải chứng minh khả năng tự trang trải chi phí. Thẻ tìm việc ban đầu có thời hạn tối đa một năm, cho phép làm việc trung bình không quá 20 giờ mỗi tuần và làm thử đủ điều kiện tối đa hai tuần tại mỗi doanh nghiệp. Sau khi tìm được việc, cần xin tư cách cư trú lao động phù hợp, trừ trường hợp đủ điều kiện cấp thẻ nối tiếp. Không mặc nhiên cho rằng diện du lịch cho phép làm thử."
+        },
+        "sources": [
+          "de-opportunity",
+          "de-points",
+          "de-residence-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "de-transit",
+        "topic": "transit",
+        "text": {
+          "en": "An airport transit visa (category A) may be required for certain passports even if the traveler stays within the international transit area. Germany has additional nationality-specific requirements and exceptions, including certain visas and residence documents. If a connection requires entry into Schengen (for example collecting bags after border control or traveling onward to another Schengen airport), an airport transit visa alone is insufficient. Confirm the actual itinerary, airport facilities, nationality and documents with the German mission and airline before departure.",
+          "vi": "Một số người mang hộ chiếu nhất định phải có thị thực quá cảnh sân bay loại A dù vẫn ở trong khu vực quá cảnh quốc tế. Đức có yêu cầu và ngoại lệ riêng theo quốc tịch, kể cả một số thị thực và giấy tờ cư trú. Nếu hành trình nối chuyến cần nhập cảnh Schengen (chẳng hạn nhận hành lý sau khi qua cửa khẩu hoặc bay tiếp đến sân bay khác trong Schengen), chỉ có thị thực quá cảnh sân bay là không đủ. Hãy xác nhận hành trình thực tế, điều kiện tại sân bay, quốc tịch và giấy tờ với cơ quan đại diện Đức cùng hãng hàng không trước khi khởi hành."
+        },
+        "sources": [
+          "de-eu-visa-code",
+          "de-eu-entry-list"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "de-study",
+        "topic": "study",
+        "text": {
+          "en": "Section 16b normally requires acceptance by an eligible higher-education institution and compliance with the relevant funding and language requirements. Study residence permits are generally issued initially for two years and can be renewed if conditions remain met. The law allows qualifying student employment through a 140-working-day annual account, including half-day and weekly calculation options; student assistant jobs may be treated differently. Check the actual conditions and current calculation rules. Ordinary short-stay permission is not a substitute for a long-term study title.",
+          "vi": "Điều 16b thường yêu cầu được cơ sở giáo dục đại học đủ điều kiện tiếp nhận và đáp ứng yêu cầu về tài chính, ngôn ngữ. Giấy phép cư trú học tập thường được cấp ban đầu hai năm và có thể gia hạn nếu vẫn đủ điều kiện. Luật cho phép sinh viên đủ điều kiện làm việc theo hạn mức 140 ngày công mỗi năm, có cách tính nửa ngày hoặc theo tuần; công việc trợ giảng hay công việc sinh viên theo quy định có thể được tính khác. Hãy xem điều kiện giấy phép thực tế và quy tắc tính hiện hành. Diện ngắn hạn thông thường không thay thế tư cách cư trú học tập dài hạn."
+        },
+        "sources": [
+          "de-study-law",
+          "de-residence-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "de-work",
+        "topic": "work",
+        "text": {
+          "en": "EU/EEA and Swiss citizens generally have separate free-movement rights. Other applicants usually need a suitable national visa before moving and a work-authorized residence title; section 41 of the Residence Ordinance allows specified nationalities to apply after entering, but does not automatically grant work permission. Sections 18, 18a and 18b cover skilled workers with recognized vocational or academic qualifications and a genuine skilled job offer. Approval from the Federal Employment Agency may be required; regulated professions may require licensing. Employers must check the employee's authorization, retain required evidence and notify the authority of qualifying early termination. The EU Blue Card has separate offer and salary rules: for 2026 the statutory formula of 50% of the EUR 101,400 pension ceiling gives EUR 50,700 annually; the qualifying lower 45.3% threshold is EUR 45,934.20, subject to the applicable criteria and approvals. Confirm the applicable year's threshold before applying.",
+          "vi": "Công dân EU/EEA và Thụy Sĩ thường có quyền tự do di chuyển theo quy định riêng. Những người khác thường cần thị thực quốc gia phù hợp trước khi sang Đức và tư cách cư trú cho phép lao động; Điều 41 của Quy định cư trú cho phép một số quốc tịch nộp hồ sơ sau khi nhập cảnh nhưng không tự tạo quyền làm việc. Điều 18, 18a và 18b quy định diện lao động có trình độ với bằng nghề hoặc bằng đại học được công nhận và lời mời làm việc thật phù hợp chuyên môn. Có thể cần sự đồng ý của Cơ quan Việc làm Liên bang; nghề thuộc diện quản lý có thể cần giấy phép hành nghề. Doanh nghiệp phải kiểm tra quyền lao động, lưu giấy tờ theo quy định và thông báo cơ quan có thẩm quyền khi việc làm thuộc diện phải thông báo chấm dứt sớm. Thẻ Xanh EU có tiêu chí riêng về lời mời và mức lương: năm 2026, công thức 50% của mức trần đóng bảo hiểm hưu trí 101.400 EUR cho kết quả 50.700 EUR mỗi năm; ngưỡng thấp hơn 45,3% là 45.934,20 EUR cho người đủ điều kiện, tùy tiêu chí và phê duyệt áp dụng. Hãy xác nhận ngưỡng lương của năm nộp hồ sơ."
+        },
+        "sources": [
+          "de-residence-entry",
+          "de-residence-act",
+          "de-work-law",
+          "de-work-rights",
+          "de-blue-card",
+          "de-social-threshold-2026"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "de-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The usual adult Schengen short-stay processing fee under the Visa Code is EUR 90; the usual German national D visa fee under section 46 of the Residence Ordinance is EUR 75. Reduced charges, waivers, higher charges under specific EU measures and separate service or residence-permit fees may apply. Check the responsible German mission's current fee schedule for your passport and visa category before payment. Neither an appointment nor a paid fee guarantees approval.",
+          "vi": "Lệ phí xử lý hồ sơ ngắn hạn Schengen thông thường đối với người lớn theo Bộ luật Thị thực EU là 90 EUR; lệ phí thị thực quốc gia D thông thường của Đức theo Điều 46 Quy định cư trú là 75 EUR. Có thể có mức giảm, miễn phí, mức cao hơn theo biện pháp cụ thể của EU và phí dịch vụ hoặc giấy phép cư trú riêng. Hãy tra biểu phí hiện hành tại cơ quan đại diện Đức phụ trách hồ sơ theo hộ chiếu và loại thị thực trước khi thanh toán. Có lịch hẹn hoặc đã đóng phí không bảo đảm hồ sơ được chấp thuận."
+        },
+        "sources": [
+          "de-national-fees",
+          "de-eu-visa-code"
         ],
         "locators": {}
       }
