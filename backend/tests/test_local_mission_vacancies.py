@@ -42,6 +42,16 @@ class LocalMissionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 jobs(incomplete)
 
+    def test_singapore_accepts_publisher_zero_with_a_blank_heading(self):
+        header = "<h3>Employment Opportunities - Locally Engaged Staff</h3>"
+        subtotal = "<p>Position currently open for recruitment: 0</p>"
+        footer = "<h3>Frequently Asked Questions (FAQs)</h3><h2>Job application closed</h2>"
+        self.assertEqual(list(dfat.singapore(soup(header + subtotal + "<h2>&nbsp;</h2>" + footer), "")), [])
+        for content in (subtotal + "<h2>Research Officer</h2>", subtotal.replace("0", "1") + "<h2></h2>",
+                        subtotal.replace("0", "1") + "<h2>Research Officer</h2>"):
+            with self.subTest(content=content), self.assertRaisesRegex(ValueError, "Incomplete Singapore"):
+                list(dfat.singapore(soup(header + content + footer), ""))
+
     def test_embassy_tables_only_advertised_dfat_roles_in_the_named_city(self):
         key = "d5a7bda2-0282-4717-811f-ed7c8938e044"
         heading = "<h3>Status of current selection exercises</h3><p>Current selection exercises in Hanoi</p>"

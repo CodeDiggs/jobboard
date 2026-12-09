@@ -2,6 +2,16 @@
 
 Reviewed December 9, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## Refresh audit and Montserrat · December 9, 2026
+
+Between December 8 at 12:55 UTC and December 9 at 12:55 UTC, production published 725 complete snapshots across 42 of the 45 enabled indexed feeds in the common scheduler. Thirteen feeds had at least one failed attempt. Ten of those also published successfully. Open Data Euskadi, Queensland Education and the Australian High Commission in Singapore had no successful snapshot during that window. Three Peace Corps feeds were paused. These counts exclude website collections, publisher-hosted widgets and directory referrals.
+
+Website collections have individual refresh rules. ACER checks for changes every 15 minutes. Work in Belize rechecks on a visitor request once its 15-minute cache expires. Widget publishers control their own updates. Ordinary directory links leave individual listing availability with the publisher.
+
+The Government of Montserrat portal advertised two local vacancies, Medical Technologist and Marine Data Manager. Its linking terms require the linking site to defend it against claims. CodeDiggs declined those terms and requested a written fee-free waiver. Zoho confirmed delivery. Montserrat retains its separate CaribbeanJobs referral while a publisher response is pending. [Medical Technologist](https://gomjobs.com/job.php?v=674) · [Marine Data Manager](https://gomjobs.com/job.php?v=676) · [Portal terms](https://gomjobs.com/)
+
+NAV acknowledged the production HTTP 401 and said it would consult a developer. It invited a follow-up on December 11 if the issue remains open. The Svalbard collection had zero cards at the December 9 check.
+
 ## Slovenia and Guinea-Bissau · December 9, 2026
 
 ACER’s original-English website collection selects staff vacancies whose current recruitment search and individual requisition both name Ljubljana, Slovenia. At review, the employer listed an IT Operations & Digital Workplace Team Leader closing December 23 at 14:00 Ljubljana time and an Energy Infrastructure Policy Officer closing January 8 at 14:00 Ljubljana time. Both selection notices describe five-year posts and their eligibility rules. The collection refreshes every 15 minutes, omits an opening removed from the agency list or its recruitment search, and expires each card at the earlier published deadline. Each card credits ACER and links to the notice and employer portal. Titles remain in English under ACER’s translation conditions. Public jobs API exports are disabled for this collection. [Vacancies](https://www.acer.europa.eu/the-agency/careers/vacancies) · [Reuse and translation conditions](https://www.acer.europa.eu/legal-notice)
