@@ -970,5 +970,89 @@
     "ja": "選考では、職務に対する人物面での適性を重視します。",
     "zh-Hans": "我们在选拔时非常重视应聘者的个人素质是否适合该岗位。",
     "zh-Hant": "我們在甄選時相當重視應徵者的個人特質是否適合這份工作。"
+  },
+  "employment_services_unit": {
+    "en": "Employment services unit",
+    "cs": "Oddělení služeb zaměstnanosti",
+    "de": "Fachstelle für Beschäftigungsförderung",
+    "es": "Unidad de empleo",
+    "fr": "Service de l’emploi",
+    "ms": "Unit perkhidmatan pekerjaan",
+    "vi": "Bộ phận việc làm",
+    "ja": "就労支援部門",
+    "zh-Hans": "就业服务部门",
+    "zh-Hant": "就業服務部門"
+  },
+  "experience_in_activities": {
+    "en": "You have experience in {activities}",
+    "cs": "Máte zkušenosti v těchto oblastech: {activities}",
+    "de": "Sie haben Erfahrung in folgenden Bereichen: {activities}",
+    "es": "Tiene experiencia en las siguientes áreas: {activities}",
+    "fr": "Vous avez de l’expérience dans les domaines suivants : {activities}",
+    "ms": "Anda mempunyai pengalaman dalam bidang berikut: {activities}",
+    "vi": "Bạn có kinh nghiệm về {activities}",
+    "ja": "次の分野での経験があること：{activities}",
+    "zh-Hans": "您在以下方面有经验：{activities}",
+    "zh-Hant": "您在以下方面有經驗：{activities}"
+  },
+  "employer_liaison": {
+    "en": "liaising with employers",
+    "cs": "spolupráce se zaměstnavateli",
+    "de": "Arbeitgeberkontakte",
+    "es": "contacto con empleadores",
+    "fr": "relations avec les employeurs",
+    "ms": "hubungan dengan majikan",
+    "vi": "liên hệ với nhà tuyển dụng",
+    "ja": "雇用主との連絡調整",
+    "zh-Hans": "与用人单位联络",
+    "zh-Hant": "與雇主聯繫"
+  },
+  "employment_support_measures": {
+    "en": "employment support measures",
+    "cs": "opatření na podporu zaměstnanosti",
+    "de": "Maßnahmen zur Beschäftigungsförderung",
+    "es": "medidas de apoyo al empleo",
+    "fr": "mesures de soutien à l’emploi",
+    "ms": "langkah sokongan pekerjaan",
+    "vi": "các hoạt động hỗ trợ việc làm",
+    "ja": "就労支援施策",
+    "zh-Hans": "就业扶持措施",
+    "zh-Hant": "就業支持措施"
+  },
+  "job_matching": {
+    "en": "job matching",
+    "cs": "zprostředkování vhodného zaměstnání",
+    "de": "Vermittlung passender Arbeitsstellen",
+    "es": "vinculación de candidatos con puestos de trabajo",
+    "fr": "mise en relation des candidats avec les employeurs",
+    "ms": "pemadanan pekerjaan",
+    "vi": "kết nối người tìm việc với nhà tuyển dụng",
+    "ja": "求職者と求人のマッチング",
+    "zh-Hans": "岗位匹配",
+    "zh-Hant": "就業媒合"
+  },
+  "coordination_activity": {
+    "en": "coordination",
+    "cs": "koordinace",
+    "de": "Koordination",
+    "es": "coordinación",
+    "fr": "coordination",
+    "ms": "penyelarasan",
+    "vi": "điều phối công việc",
+    "ja": "調整業務",
+    "zh-Hans": "协调工作",
+    "zh-Hant": "協調工作"
+  },
+  "similar_work": {
+    "en": "other similar work",
+    "cs": "jiná podobná práce",
+    "de": "andere vergleichbare Tätigkeiten",
+    "es": "otro trabajo similar",
+    "fr": "autres activités similaires",
+    "ms": "kerja lain yang seumpamanya",
+    "vi": "công việc tương tự",
+    "ja": "その他の同様の業務",
+    "zh-Hans": "其他类似工作",
+    "zh-Hant": "其他類似工作"
   }
 }
