@@ -61,7 +61,8 @@ def source_editions():
 def stored_country_names():
     # Resolve the spellings actually used in existing databases, including ISO codes
     # and Unicode names that SQLite's built-in lower() cannot case-fold.
-    return db.session.scalars(db.union(db.select(Job.country), db.select(JobPlace.country))).all()
+    names = db.union_all(db.select(Job.country).distinct(), db.select(JobPlace.country).distinct())
+    return set(db.session.scalars(names))
 
 
 def matching_country_names(country):
@@ -87,7 +88,10 @@ def listing_response(source=None):
             if terms:
                 filters.append(db.or_(*(model.region.icontains(t, autoescape=True) for t in terms)))
             return db.and_(*filters)
-        query = query.where(db.or_(place_match(Job), Job.places.any(place_match(JobPlace))))
+        # Look up candidate IDs by workplace before applying publication and expiry rules.
+        primary = db.select(Job.id).where(place_match(Job))
+        additional = db.select(JobPlace.job_id).where(place_match(JobPlace))
+        query = query.where(Job.id.in_(db.union_all(primary, additional)))
     if source:
         query = query.where(JobOrigin.source == source)
     featured = Job.placement.has(Placement.plan.in_(("featured", "spotlight")))

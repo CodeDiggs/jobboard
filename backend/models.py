@@ -174,6 +174,7 @@ class JobDeadline(db.Model):
     expires_at = db.Column(db.BigInteger, nullable=False)
 
 
+job_location_index = db.Index("ix_job_country_region", Job.country, Job.region)
 deadline_index = db.Index("ix_job_deadline_expires_at", JobDeadline.expires_at)
 
 
