@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/theme/palette.css">
+  <link rel="stylesheet" href="/theme/publisher.css">
+  <title>ACER · Ljubljana</title>
+</head>
+<body data-theme="{{ theme }}">
+<main>
+  <p><a href="{{ index }}" target="_blank" rel="noopener">{{ t("Source") }} · ACER</a> · {{ t("Original text") }}</p>
+  {% for job in jobs %}
+  <article>
+    <p class="company" lang="en" translate="no">{{ job.location }} · {{ job.reference }}</p>
+    <h2 lang="en" translate="no"><a href="{{ job.notice }}" target="_blank" rel="noopener">{{ job.title }}</a></h2>
+    <p>{{ t("Applications close {date}. See the official announcement for eligibility and duties.", date=format_deadline(job.deadline)) }}</p>
+    <p><a href="{{ job.apply }}" target="_blank" rel="noopener">{{ t("Apply on original site") }} · ACER</a></p>
+    <small>{{ t("Source") }} · <a href="{{ index }}" target="_blank" rel="noopener" lang="en" translate="no">European Union Agency for the Cooperation of Energy Regulators (ACER)</a> · <time datetime="{{ accessed }}">{{ accessed }}</time></small>
+  </article>
+  {% else %}<p>{{ t("No current listings") if available else t("Job listings could not be loaded.") }}</p>{% endfor %}
+</main>
+</body>
+</html>
