@@ -189,6 +189,53 @@ class OccupationWordingTests(unittest.TestCase):
                                + "Guyana, Suriname and CARICOM"}, "title")
         self.assertIn("phụ trách Guyana, Suriname và Cộng đồng Caribe (CARICOM)", fixed_translation(field, "vi"))
 
+    def test_funded_placements_at_international_organizations_on_cards_and_details(self):
+        prefix = "Funded traineeship for young graduates at the EU "
+        wto = prefix + "Permanent Mission to the World Trade Organization"
+        un = prefix.replace("traineeship", "traineeships") + (
+            "Delegation to the United Nations and other international organisations in Geneva - Multiple sections")
+        # Independent checks for the opportunity, accreditation, permanent status and sections.
+        terms = {
+            "cs": ("Financovaná stáž", "Stálá mise", "při Světové obchodní organizaci", "Více oddělení"),
+            "de": ("Gefördertes Praktikum", "Ständige Vertretung", "bei der Welthandelsorganisation", "Mehrere Abteilungen"),
+            "es": ("prácticas con financiación", "Misión Permanente", "ante la Organización Mundial del Comercio", "Varios departamentos"),
+            "fr": ("Stage financé", "Mission permanente", "auprès de l’Organisation mondiale du commerce", "Plusieurs services"),
+            "ms": ("latihan amali yang dibiayai", "Perwakilan Tetap", "Pertubuhan Perdagangan Dunia", "Beberapa bahagian"),
+            "vi": ("Chương trình thực tập có tài trợ", "Phái đoàn thường trực", "bên cạnh Tổ chức Thương mại Thế giới", "tại nhiều bộ phận"),
+            "ja": ("助成金付きインターンシップ", "常駐代表部", "世界貿易機関", "複数の部署"),
+            "zh-Hans": ("实习岗位（提供资助）", "欧盟常驻", "世界贸易组织", "多个部门"),
+            "zh-Hant": ("提供補助的應屆畢業生實習職缺", "歐盟常駐", "世界貿易組織", "多個部門"),
+        }
+        self.assertEqual(set(terms), set(LANGUAGES) - {"en"})
+        with Flask(__name__).app_context():
+            for language in LANGUAGES:
+                for summary in (True, False):
+                    for source, original in (("eeaswto", wto), ("eeasungeneva", un)):
+                        row = {"source": source, "title": original}
+                        with self.subTest(source=source, language=language, summary=summary):
+                            listing_translation.translate_listings([row], language, summary=summary)
+                            self.assertEqual(row["title"], original)
+                            outcome = row["translation"]
+                            self.assertTrue(outcome["complete"] and outcome["reviewed"])
+                            if language == "en":
+                                self.assertNotIn("title", outcome["fields"])
+                                continue
+                            heading = outcome["fields"]["title"]
+                            if original == wto:
+                                for term in terms[language][:3]:
+                                    self.assertIn(term, heading)
+                            else:
+                                self.assertIn(terms[language][3], heading)
+                                self.assertNotIn(terms[language][1], heading)
+        field = listing_field({"source": "eeaswto", "title": wto}, "title")
+        variant = wto.replace("Permanent Mission", "Delegation").replace("Organization", "Organisation")
+        self.assertEqual(fixed_translation(field._replace(text=variant), "vi"),
+                         "Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp – "
+                         "Phái đoàn Liên minh châu Âu bên cạnh Tổ chức Thương mại Thế giới")
+        for text in (wto.replace("Funded", "Unfunded"), wto + " Foundation", wto + " - Applications closed"):
+            self.assertIsNone(fixed_translation(field._replace(text=text), "vi"))
+        self.assertIsNone(fixed_translation(field._replace(source="platsbanken"), "vi"))
+
     def test_tutor_headlines_keep_subject_location_and_published_frequency(self):
         for title, expected in (
             ("Allakando läxhjälp Upplands Väsby, privatlärare, Matematik", "Gia sư môn Toán tại Upplands Väsby · Allakando"),

@@ -1,0 +1,110 @@
+{
+  "cs": {
+    "singular": "Financovaná stáž pro čerstvé absolventy",
+    "plural": "Financované stáže pro čerstvé absolventy",
+    "delegation": "Delegace Evropské unie {host}",
+    "permanent": "Stálá mise Evropské unie {host}",
+    "wto": "při Světové obchodní organizaci",
+    "un_geneva": "při Organizaci spojených národů a dalších mezinárodních organizacích v Ženevě",
+    "title": "{placement} – {mission}",
+    "multiple": "{placement} – {mission} · Více oddělení",
+    "section": "Oddělení pro politické záležitosti, tisk a informace",
+    "notice": "Oznámení o volném místě v ESVČ"
+  },
+  "de": {
+    "singular": "Gefördertes Praktikum für junge Hochschulabsolventinnen und -absolventen",
+    "plural": "Geförderte Praktika für junge Hochschulabsolventinnen und -absolventen",
+    "delegation": "Delegation der Europäischen Union {host}",
+    "permanent": "Ständige Vertretung der Europäischen Union {host}",
+    "wto": "bei der Welthandelsorganisation",
+    "un_geneva": "bei den Vereinten Nationen und anderen internationalen Organisationen in Genf",
+    "title": "{placement} – {mission}",
+    "multiple": "{placement} – {mission} · Mehrere Abteilungen",
+    "section": "Abteilung für Politik, Presse und Information",
+    "notice": "Stellenausschreibung des EAD"
+  },
+  "es": {
+    "singular": "Plaza de prácticas con financiación para personas recién graduadas",
+    "plural": "Plazas de prácticas con financiación para personas recién graduadas",
+    "delegation": "Delegación de la Unión Europea {host}",
+    "permanent": "Misión Permanente de la Unión Europea {host}",
+    "wto": "ante la Organización Mundial del Comercio",
+    "un_geneva": "ante las Naciones Unidas y otras organizaciones internacionales en Ginebra",
+    "title": "{placement} – {mission}",
+    "multiple": "{placement} – {mission} · Varios departamentos",
+    "section": "Sección de Política, Prensa e Información",
+    "notice": "Convocatoria del SEAE"
+  },
+  "fr": {
+    "singular": "Stage financé pour jeunes diplômés",
+    "plural": "Stages financés pour jeunes diplômés",
+    "delegation": "Délégation de l’Union européenne {host}",
+    "permanent": "Mission permanente de l’Union européenne {host}",
+    "wto": "auprès de l’Organisation mondiale du commerce",
+    "un_geneva": "auprès des Nations unies et des autres organisations internationales à Genève",
+    "title": "{placement} – {mission}",
+    "multiple": "{placement} – {mission} · Plusieurs services",
+    "section": "Section politique, presse et information",
+    "notice": "Avis de recrutement du SEAE"
+  },
+  "ms": {
+    "singular": "Penempatan latihan amali yang dibiayai untuk graduan baharu",
+    "plural": "Beberapa penempatan latihan amali yang dibiayai untuk graduan baharu",
+    "delegation": "Delegasi Kesatuan Eropah {host}",
+    "permanent": "Perwakilan Tetap Kesatuan Eropah {host}",
+    "wto": "ke Pertubuhan Perdagangan Dunia",
+    "un_geneva": "ke Pertubuhan Bangsa-Bangsa Bersatu dan organisasi antarabangsa lain di Geneva",
+    "title": "{placement} – {mission}",
+    "multiple": "{placement} – {mission} · Beberapa bahagian",
+    "section": "Bahagian Politik, Akhbar dan Maklumat",
+    "notice": "Iklan kekosongan jawatan EEAS"
+  },
+  "vi": {
+    "singular": "Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp",
+    "plural": "Các vị trí thực tập có tài trợ dành cho người mới tốt nghiệp",
+    "delegation": "Phái đoàn Liên minh châu Âu {host}",
+    "permanent": "Phái đoàn thường trực của Liên minh châu Âu {host}",
+    "wto": "bên cạnh Tổ chức Thương mại Thế giới",
+    "un_geneva": "bên cạnh Liên Hợp Quốc và các tổ chức quốc tế khác tại Geneva",
+    "title": "{placement} – {mission}",
+    "multiple": "{placement} tại nhiều bộ phận của {mission}",
+    "section": "Ban Chính trị, Báo chí và Thông tin",
+    "notice": "Thông báo tuyển dụng của EEAS"
+  },
+  "ja": {
+    "singular": "新卒者向け助成金付きインターンシップ",
+    "plural": "新卒者向け助成金付きインターンシップ（複数枠）",
+    "delegation": "{host}における欧州連合代表部",
+    "permanent": "{host}における欧州連合常駐代表部",
+    "wto": "世界貿易機関",
+    "un_geneva": "ジュネーブの国連およびその他の国際機関",
+    "title": "{mission}の{placement}",
+    "multiple": "{mission}の複数の部署で募集する{placement}",
+    "section": "政治・報道・広報部門",
+    "notice": "欧州対外行動庁の募集案内"
+  },
+  "zh-Hans": {
+    "singular": "面向应届毕业生的实习岗位（提供资助）",
+    "plural": "面向应届毕业生的多个实习岗位（提供资助）",
+    "delegation": "欧盟驻{host}代表团",
+    "permanent": "欧盟常驻{host}代表团",
+    "wto": "世界贸易组织",
+    "un_geneva": "日内瓦联合国及其他国际组织",
+    "title": "{mission} – {placement}",
+    "multiple": "{mission}多个部门招聘 – {placement}",
+    "section": "政治、新闻和信息处",
+    "notice": "欧洲对外行动署招聘公告"
+  },
+  "zh-Hant": {
+    "singular": "提供補助的應屆畢業生實習職缺",
+    "plural": "多個提供補助的應屆畢業生實習職缺",
+    "delegation": "歐盟駐{host}代表團",
+    "permanent": "歐盟常駐{host}代表團",
+    "wto": "世界貿易組織",
+    "un_geneva": "日內瓦聯合國及其他國際組織",
+    "title": "{mission} – {placement}",
+    "multiple": "{mission}多個部門招募 – {placement}",
+    "section": "政治、新聞及資訊處",
+    "notice": "歐洲對外事務部招募公告"
+  }
+}
