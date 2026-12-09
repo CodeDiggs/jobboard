@@ -515,10 +515,10 @@ def local_translations(fields, target, *, detail=False):
         result = cache.lookup(keys)
     if len(result) == len(keys):
         return result
-    # A visible detail shares its existing model time budget between queueing
-    # and inference. A directory read can leave the queue after its short wait.
+    # Waiting does not translate any text. Bound admission and inference
+    # separately so a cold detail that gets its turn can finish the same work
+    # as an isolated reader. Directory reads still give up their place early.
     queue = current_app.extensions.setdefault('local_translation_queue', LocalTranslationQueue())
-    deadline = monotonic() + LOCAL_WORK_SECONDS
     wait = LOCAL_WORK_SECONDS if detail else LOCAL_BROWSE_WAIT_SECONDS
     with queue.turn(wait) as ready:
         with cache.lock:
@@ -527,9 +527,6 @@ def local_translations(fields, target, *, detail=False):
                 return result
             pending = cache.choose_local_batch(keys, result, LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS)
         if pending and memory_available():
-            timeout = deadline - monotonic() if detail else LOCAL_WORK_SECONDS
-            if timeout <= 0:
-                return result
             with cache.lock:
                 # If the child stops before yielding any result, a batch
                 # smaller than the field cap must still change retry order.
@@ -538,7 +535,7 @@ def local_translations(fields, target, *, detail=False):
                 advance = max(1, len(pending) // 4)
                 retry_order = pending[advance:] + pending[:advance]
                 cache.record_local_attempt(keys[field] for field in retry_order)
-            fresh = {field: value for field, value in run_local_fields(pending, target, timeout=timeout).items()
+            fresh = {field: value for field, value in run_local_fields(pending, target, timeout=LOCAL_WORK_SECONDS).items()
                      if safe_fragment_output(field, value, target)}
             with cache.lock:
                 for field, value in fresh.items():

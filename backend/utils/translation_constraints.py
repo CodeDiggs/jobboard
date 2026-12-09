@@ -7,6 +7,7 @@ from unicodedata import category, name
 from babel.dates import format_date, format_skeleton, get_month_names
 
 from utils.site_language import formatting_locale, ui_text
+from utils.municipal_translation import clarify_workplace_senses
 from utils.swedish_assignments import COUNTY_NAMES, clinical_social_work
 from utils.translation_text import BARE_WEB_PATH, REVIEWED_TERMS as TERMS, SWEDISH_TEACHER, TEACHER_SUBJECTS, TECHNICAL_CODE, fact_matches
 from utils.translation_work_terms import EMPLOYEE_NUMBER, PSYCHOSOCIAL_TERMS, VIDEO, employment_spans
@@ -218,6 +219,8 @@ def constrained_text(field, target):
         return None
     domain = field.domain or source_domain(field.text)
     text = contextual_source(field.text, target, domain, field.kind)
+    if field.source == 'platsbanken' and field.kind == 'description':
+        text = clarify_workplace_senses(text)
     spans = []
     language = field.language
     if field.kind == 'description' and any(pattern.search(field.text) for pattern in PSYCHOSOCIAL_TERMS.values()):

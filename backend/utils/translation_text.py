@@ -11,6 +11,7 @@ from unicodedata import normalize
 from babel import Locale
 
 from utils.clinical_translation import clinical_statement
+from utils.municipal_translation import workplace_sentence
 from utils.countries import find_country
 from utils.qualification_terms import experience_activities
 from utils.source_policy import CATALOG
@@ -699,8 +700,11 @@ def fixed_translation(field, target):
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
-        if field.source == 'platsbanken' and (value := experience_activities(field.text, target, REVIEWED_TERMS)):
-            return value
+        if field.source == 'platsbanken':
+            value = (experience_activities(field.text, target, REVIEWED_TERMS)
+                     or workplace_sentence(field.text, target, REVIEWED_TERMS))
+            if value is not None:
+                return value
         value = care_description(field, target) or published_description(field.text, target, field.source, field.employer)
         # Employers often repeat the vacancy headline on its own line in the description.
         if value is None and 'uppdrag' in field.text.casefold():

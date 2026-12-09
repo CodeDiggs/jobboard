@@ -488,7 +488,7 @@ else:
             self.assertEqual(french.result(), {field: values['fr']})
             self.assertEqual(same.result(), first.result())
             self.assertEqual([call.args[1] for call in worker.call_args_list], ['vi', 'fr'])
-            self.assertLess(worker.call_args.kwargs['timeout'], 3)
+            self.assertEqual([call.kwargs['timeout'] for call in worker.call_args_list], [3, 3])
 
     def test_timeout_keeps_only_eligible_valid_english_steps_for_the_same_input(self):
         plain = ListingField('description', 'Vi erbjuder 20 platser.', 'sv', 'platsbanken')

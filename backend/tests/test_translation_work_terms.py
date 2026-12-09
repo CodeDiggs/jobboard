@@ -5,10 +5,91 @@ from flask import Flask
 from utils.listing_translation import translate_listings
 from utils.site_language import LANGUAGES
 from utils.translation_constraints import constrained_text
-from utils.translation_text import ListingField, facts_preserved
+from utils.translation_text import ListingField, facts_preserved, fixed_translation
 
 
 class EmploymentTermsTests(unittest.TestCase):
+    def test_municipal_job_and_public_services_remain_distinct_through_details(self):
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        social = ('Tjänsten är placerad på socialförvaltningen som arbetar för att erbjuda invånarna i Gnesta kommun '
+                  'en god och tillgänglig service utifrån individens egna behov.')
+        education = ('Tjänsten är placerad på Utbildningsförvaltningen som är en av Mjölby kommuns sex förvaltningar '
+                     'och ansvarar för förskola, grundskola, gymnasieskola, anpassad grund- och gymnasieskola och vuxenutbildning.')
+        original = social + ' ' + education
+        with app.app_context():
+            for lang in LANGUAGES:
+                row = {'description': original, 'source': 'platsbanken'}
+                translate_listings([row], lang)
+                self.assertTrue(row['translation']['complete'], lang)
+                self.assertEqual(row['description'], original)
+                text = row['translation']['fields']['description']
+                self.assertIn('Gnesta', text)
+                self.assertIn('Mjölby', text)
+                if lang == 'vi':
+                    for part in ('Vị trí này thuộc bộ phận phụ trách dịch vụ xã hội.', 'các dịch vụ có chất lượng',
+                                 'Vị trí này thuộc bộ phận phụ trách giáo dục.', 'một trong sáu', 'giáo dục người lớn'):
+                        self.assertIn(part, text)
+                elif lang == 'en':
+                    self.assertIn('This position is in the social services department.', text)
+                    self.assertIn('adapted compulsory and upper secondary schools, and adult education', text)
+
+        field = ListingField('description', social.replace('på socialförvaltningen', 'inom utbildningsförvaltningen')
+                             .replace('Gnesta', 'Upplands-Bro'), 'sv', 'platsbanken')
+        self.assertIn('education department', fixed_translation(field, 'en'))
+        self.assertIn('Upplands-Bro', fixed_translation(field, 'vi'))
+        for source in ('Den digitala tjänsten är placerad på socialförvaltningen.', 'Tjänsten är placerad i säkerhetsklass.',
+                       social.replace('är placerad', 'är inte placerad')):
+            other = field._replace(text=source)
+            self.assertIsNone(fixed_translation(other, 'vi'))
+            self.assertIsNone(constrained_text(other, 'vi'))
+        self.assertIsNone(fixed_translation(field._replace(source='unknown'), 'vi'))
+
+    def test_welfare_divisions_retain_grouping_order_and_optional_acronym(self):
+        items = ['funktionsnedsättning', 'hemtjänst och hälso- och sjukvård i hemmet',
+                 'individ- och familjeomsorg', 'vård- och omsorgsboenden']
+        def listing(services):
+            text = 'Sektor välfärd består av de fyra verksamheterna ' + ', '.join(services[:-1]) + ' samt ' + services[-1] + '.'
+            return ListingField('description', text, 'sv', 'platsbanken')
+        for lang in LANGUAGES:
+            for acronym in ('', ' (IFO)'):
+                ordered = [items[2] + acronym, items[1], items[3], items[0]]
+                text = fixed_translation(listing(ordered), lang)
+                self.assertTrue(text, lang)
+                self.assertEqual('IFO' in text, bool(acronym))
+                if lang == 'vi':
+                    terms = ['dịch vụ xã hội cho cá nhân và gia đình', 'hỗ trợ sinh hoạt và chăm sóc sức khỏe tại nhà',
+                             'chăm sóc tại các cơ sở nội trú', 'hỗ trợ người khuyết tật']
+                    self.assertEqual(sorted(terms, key=text.index), terms)
+        for altered in ([*items[:3], items[0]], [*items[:3], 'förskola'], items[:3]):
+            self.assertIsNone(fixed_translation(listing(altered), 'en'))
+
+    def test_applicant_profiles_keep_confidence_listening_and_employer_perspective(self):
+        person = 'Du är en trygg och engagerad person som har lätt för att skapa förtroendefulla relationer.'
+        lead = ('För att lyckas i rollen tror vi att du är en trygg och engagerad ledare som har lätt för att skapa '
+                'förtroende och bygga starka samarbeten.')
+        listen = ('Du är lyhörd, tålmodig och uthållig och har förmåga att motivera människor även när utvecklingen tar tid.')
+        row = {'description': ' '.join((person, lead, listen)), 'source': 'platsbanken'}
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        with app.app_context():
+            for lang in LANGUAGES:
+                translate_listings([row], lang)
+                self.assertTrue(row['translation']['complete'], lang)
+                if lang == 'vi':
+                    result = row['translation']['fields']['description']
+                    for expected in ('Bạn tự tin, tận tâm', 'Theo chúng tôi', 'lãnh đạo tự tin', 'dễ tạo được niềm tin',
+                                     'Bạn biết lắng nghe', 'động viên người khác'):
+                        self.assertIn(expected, result)
+        field = ListingField('description', person.replace('person', 'ledare'), 'sv', 'platsbanken')
+        self.assertIn('leader', fixed_translation(field, 'en'))
+        other = field._replace(text='Du är en trygg och engagerad ledare med lång erfarenhet.')
+        self.assertIn('självsäker', constrained_text(other, 'en').text)
+        for source in ('Vi erbjuder en trygg och säker verksamhet.', 'Du är en trygg och van förare.',
+                       person.replace('har lätt', 'inte har lätt')):
+            self.assertIsNone(fixed_translation(field._replace(text=source), 'vi'))
+        self.assertIsNone(constrained_text(field._replace(text='Vi erbjuder en trygg och säker verksamhet.'), 'vi'))
+
     def test_swedish_titles_share_the_card_and_detail_translation(self):
         app = Flask(__name__)
         app.config.update(LOCAL_TRANSLATION_ENABLED=False)
