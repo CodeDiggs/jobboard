@@ -177,6 +177,9 @@ SWEDISH_CLAUSE = re.compile(
     r"((?:^|(?<=[.!?\r\n]))[^\S\r\n]*(?:du (?:ska|måste) vara legitimerad\b|krav:\s*utbildning som\b|"
     r"dina arbetsuppgifter (?:innefattar|omfattar) psykosocialt\b|arbetet innebär bland annat att du träffar patienter\b|"
     r"du arbetar på ett professionellt sätt\b|(?:stor vikt läggs vid|vi lägger stor vikt vid) personlig lämplighet\b|"
+    r"tjänsten är placerad (?:på|inom|vid) (?:social|utbildnings)förvaltningen\b|sektor välfärd består av\b|"
+    r"(?:för att lyckas i rollen tror vi att )?du är en trygg och engagerad (?:person|ledare)\b|"
+    r"du är lyhörd, tålmodig och uthållig\b|"
     r"vi söker en [\w -]{1,60} med erfarenhet av\b|tillträde tidigast\b|vi rekryterar löpande\b|urval kan (?:komma att )?ske löpande\b)"
     r"[^.!?\r\n]{0,280}[.!?](?=\s|$))", re.I)
 

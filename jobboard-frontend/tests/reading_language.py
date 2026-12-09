@@ -681,6 +681,35 @@ def exercise_shift_schedule(browser, origin):
     print("Passed shift rotations, alternate weekends and negative conditions on mobile", flush=True)
 
 
+def exercise_device_machine_tool_code(browser, origin):
+    source = "Vi provar Cnc-maskiner inför leverans."
+    translated = "Chúng tôi chạy thử máy CNC trước khi giao hàng."
+    for candidate in (translated, translated.replace(" CNC", ""), translated.replace("CNC", "CNC CNC")):
+        context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
+        try:
+            page = context.new_page()
+            page.add_init_script("""
+                window.cncInputs = [];
+                Object.defineProperty(window, 'LanguageDetector', {value: {availability: async () => 'available',
+                  create: async () => ({detect: async () => [{detectedLanguage: 'sv', confidence: 1}]})}});
+                Object.defineProperty(window, 'Translator', {value: {availability: async () => 'available',
+                  create: async () => ({translate: async text => {window.cncInputs.push(text);
+                    return """ + json.dumps(candidate) + """;}, destroy() {}})}});
+            """)
+            page.goto(origin + "/?country=SE&region=%C3%96rebro+l%C3%A4n")
+            card = page.locator("article.job-card").first
+            expect(card.locator(".job-title")).to_have_text("Nhân viên vận hành máy CNC")
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            page.wait_for_function("text => window.cncInputs.includes(text)", arg=source)
+            expect(dialog.locator(".description")).to_have_text(translated if candidate == translated else source)
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(dialog.locator(".description")).to_have_text(source)
+        finally:
+            context.close()
+    print("Passed publisher CNC capitalization, missing codes and duplicate codes in the browser translator", flush=True)
+
+
 def exercise_device_pay_periods(browser, origin, cases=None):
     # Unknown-format salary strings from different languages; the device
     # model must not silently substitute, swap or invent a payment interval.
@@ -1151,9 +1180,13 @@ def run():
                             Job(id=38, title="Onbekende functie bij de dienst", country=COUNTRIES["BQ"].name, region="",
                                 description="Het Nederlanderschap.",
                                 origin=JobOrigin(source="rcnbq", external_id="38", active=True)),
+                            Job(id=39, title="Cnc-operatör", country=COUNTRIES["SE"].name, region="Örebro län",
+                                description="Vi provar Cnc-maskiner inför leverans.",
+                                origin=JobOrigin(source="platsbanken", external_id="39", active=True)),
                         ])
                         db.session.commit()
                     exercise_dutch_language_qualifiers(browser, origin)
+                    exercise_device_machine_tool_code(browser, origin)
                     for width in (390, 1366):
                         exercise_partial_title_and_description(browser, origin, width)
                     exercise_device_pay_periods(browser, origin, (
