@@ -27,7 +27,8 @@ def main():
             page.locator('input[name="agree"]').check()
             page.locator('button[value="accept"]').click()
         expect(page.locator(".visa-grid")).to_be_visible(timeout=60000)
-        page.locator('input[name="q"]').fill("Hong Kong")
+        expect(page.locator('.visa-grid li')).to_have_count(250)
+        page.get_by_role('searchbox').fill("Hong Kong")
         page.locator('.visa-filter button[type="submit"]').click()
         page.locator('a[href="/boards/visas/HK"]').click()
         expect(page.locator('a[href*="immd.gov.hk"]').first).to_be_visible()
@@ -42,6 +43,10 @@ def main():
         page.locator('a[href="/boards/visas/updates?country=HK"]').click()
         expect(page.get_by_role("heading", level=1)).to_contain_text("Cập nhật thị thực")
         assert ET.fromstring(page.request.get(ORIGIN + "/visa-updates.atom?country=HK").body()).tag.endswith("feed")
+        page.goto(ORIGIN + "/boards/visas/GB", wait_until="domcontentloaded")
+        expect(page.locator('a[href*="gov.uk/check-uk-visa"]').first).to_be_visible()
+        expect(page.locator('a[href="/terms"]').first).to_be_visible()
+        print("LIVE APPLICANT PATH: directory, agreement, search, GB/HK guides, language persistence, vacancy link and filtered Atom passed", flush=True)
         # Independent production checker, not a synthetic test injection.
         for attempt in range(12):
             response = page.request.get(ORIGIN + "/api/visa-directory", timeout=20000)
