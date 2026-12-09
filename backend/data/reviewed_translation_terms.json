@@ -1102,5 +1102,65 @@
     "ja": "職員数は{count}人を超えます",
     "zh-Hans": "我们的员工超过{count}人",
     "zh-Hant": "我們的員工超過{count}人"
+  },
+  "healthcare_staffing": {
+    "en": "{employer} is recruiting for the position of {role} with one of its clients in {county} County. This is {assignment} in {specialty}.",
+    "cs": "{employer} hledá posilu pro {assignment} u jednoho ze svých klientů v kraji {county}. Pozice: {role}. Obor: {specialty}.",
+    "de": "{employer} sucht für {assignment} bei einem Kunden in der Provinz {county} eine Fachkraft im Bereich {specialty}. Gesuchte Position: {role}.",
+    "es": "{employer} busca cubrir el puesto de {role} para {assignment} en uno de los centros sanitarios a los que presta servicios en la provincia de {county}. El área de trabajo es {specialty}.",
+    "fr": "{employer} propose {assignment} en {specialty} auprès de l’un de ses établissements clients dans le comté de {county}. Poste à pourvoir : {role}.",
+    "ms": "{employer} sedang mencari calon bagi jawatan {role} untuk {assignment} di salah sebuah institusi kesihatan yang menjadi pelanggannya di wilayah {county}. Bidang tugasnya ialah {specialty}.",
+    "vi": "{employer} đang tuyển {role} {assignment} tại một cơ sở đối tác chuyên về {specialty} ở tỉnh {county}.",
+    "ja": "{employer}では、{county}県にある取引先の医療機関で{assignment}勤務し、{specialty}を担当する{role}を募集しています。",
+    "zh-Hans": "{employer}正在招聘{role}，{assignment}在位于{county}省的一家客户医疗机构从事{specialty}工作。",
+    "zh-Hant": "{employer}正在招募{role}，{assignment}在位於{county}省的一家客戶醫療機構從事{specialty}工作。"
+  },
+  "staffing_summer": {
+    "en": "a summer assignment",
+    "cs": "letní výpomoc",
+    "de": "einen Sommereinsatz",
+    "es": "un trabajo de verano",
+    "fr": "une mission d’été",
+    "ms": "tugasan musim panas",
+    "vi": "làm việc trong mùa hè",
+    "ja": "夏季に",
+    "zh-Hans": "夏季将",
+    "zh-Hant": "夏季將"
+  },
+  "staffing_placement": {
+    "en": "a staffing assignment",
+    "cs": "personální výpomoc",
+    "de": "einen Personaleinsatz",
+    "es": "una asignación de personal",
+    "fr": "une mission de renfort",
+    "ms": "penempatan tenaga kerja",
+    "vi": "làm việc theo đợt",
+    "ja": "派遣スタッフとして",
+    "zh-Hans": "将以派驻人员身份",
+    "zh-Hant": "將以派駐人員身分"
+  },
+  "intensive_care": {
+    "en": "intensive care",
+    "cs": "intenzivní péče",
+    "de": "Intensivmedizin",
+    "es": "cuidados intensivos",
+    "fr": "soins intensifs",
+    "ms": "rawatan rapi",
+    "vi": "hồi sức tích cực",
+    "ja": "集中治療",
+    "zh-Hans": "重症监护",
+    "zh-Hant": "重症照護"
+  },
+  "imaging_and_physiology": {
+    "en": "diagnostic imaging and clinical physiology",
+    "cs": "zobrazovací a funkční diagnostika",
+    "de": "Bildgebung und Funktionsdiagnostik",
+    "es": "diagnóstico por imagen y exploraciones funcionales",
+    "fr": "imagerie diagnostique et explorations fonctionnelles",
+    "ms": "pengimejan diagnostik dan ujian fungsi fisiologi",
+    "vi": "chẩn đoán hình ảnh và thăm dò chức năng",
+    "ja": "画像診断と生理機能検査",
+    "zh-Hans": "影像诊断和生理功能检查",
+    "zh-Hant": "影像診斷與生理功能檢查"
   }
 }

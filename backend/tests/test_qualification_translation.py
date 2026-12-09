@@ -67,6 +67,76 @@ class QualificationTranslationTests(unittest.TestCase):
         self.assertEqual([value[a:b] for a, b in result["original_description_ranges"]], ["En okänd arbetsuppgift."])
         self.assertEqual(row["description"], original)
 
+    def test_swedish_assignment_headings_in_complete_descriptions(self):
+        from utils.published_fields import APPLICATION_TERMS, description_heading
+
+        headings = APPLICATION_TERMS["assignment_heading"]
+        self.assertEqual(set(headings), set(LANGUAGES))
+        self.assertEqual(headings["de"], "Informationen zum Einsatz")
+        self.assertEqual(headings["fr"], "Détails de la mission")
+        self.assertEqual(headings["vi"], "Thông tin về đợt làm việc")
+        original = "Uppdraget\nOm uppdraget:\nVillkor"
+        for lang in LANGUAGES:
+            with self.subTest(lang=lang):
+                ending = "：" if lang in ("ja", "zh-Hans", "zh-Hant") else "\u00a0:" if lang == "fr" else ":"
+                self.assertEqual(description_heading(" OM   UPPDRAGET ：", lang, "platsbanken"), headings[lang] + ending)
+                row = {"source": "platsbanken", "description": original}
+                with patch.object(listing_translation, "translations_for", return_value={}):
+                    listing_translation.translate_listings([row], lang)
+                result = row["translation"]
+                self.assertTrue(result["complete"])
+                self.assertEqual(result["fields"]["description"].splitlines(),
+                                 [headings[lang], headings[lang] + ending, APPLICATION_TERMS["conditions_heading"][lang]])
+                self.assertEqual(row["description"], original)
+        for text in ("Uppdraget kan tillsättas tidigare.", "Villkor för undantag", "Om uppdraget: nattarbete"):
+            self.assertIsNone(description_heading(text, "vi", "platsbanken"))
+        self.assertIsNone(description_heading("Uppdraget", "de", "usajobs"))
+
+    def test_swedish_staffing_agency_recruits_for_a_client_workplace(self):
+        from utils.listing_translation import description_units
+        from utils.translation_text import REVIEWED_TERMS, staffing_introduction
+
+        frame = "{name} söker en {role} till ett {kind} hos en av våra kunder inom {service} i {county} län."
+        jobs = [
+            ("Valora Bemanning", "intensivvårdssjuksköterska", "bemanningsuppdrag", "intensivvård",
+             "Stockholms", "Stockholm", "staffing_placement", "intensive_care"),
+            ("Nord Vård", "röntgensjuksköterska", "sommaruppdrag", "bild- och funktionsmedicin",
+             "Hallands", "Halland", "staffing_summer", "imaging_and_physiology"),
+        ]
+        for name, role, kind, service, county, place, assignment, specialty in jobs:
+            original = frame.format(name=name, role=role, kind=kind, service=service, county=county)
+            row = {"source": "platsbanken", "company": name.lower() + " AB",
+                   "title": role.capitalize() + " – uppdrag i " + county + " län",
+                   "description": "Uppdraget\n" + original}
+            for lang in LANGUAGES:
+                with self.subTest(role=role, lang=lang):
+                    card = row.copy()
+                    listing_translation.translate_listings([card], lang, summary=True)
+                    detail = row.copy()
+                    listing_translation.translate_listings([detail], lang)
+                    result = detail["translation"]
+                    self.assertTrue(result["complete"])
+                    self.assertEqual(result["fields"]["title"], card["translation"]["fields"]["title"])
+                    self.assertIn(place, result["fields"]["title"])
+                    value = result["fields"]["description"].splitlines()[1]
+                    for term in (name, place, REVIEWED_TERMS[assignment][lang], REVIEWED_TERMS[specialty][lang]):
+                        self.assertIn(term, value)
+                    self.assertTrue(facts_preserved(original, value))
+                    if role == "intensivvårdssjuksköterska" and lang == "vi":
+                        self.assertEqual(result["fields"]["title"], "Điều dưỡng hồi sức tích cực · Đợt công tác tại tỉnh Stockholm")
+                        self.assertIn("tại một cơ sở đối tác chuyên về hồi sức tích cực", value)
+                    if lang == "ja":
+                        self.assertIn("取引先の医療機関", value)
+                        self.assertIn("集中治療担当看護師" if role == "intensivvårdssjuksköterska" else "診療放射線技師", value)
+                    self.assertEqual(detail["description"], row["description"])
+
+            field = next(f for _, f in description_units(listing_field(row, "description"), "vi") if f and f.text == original)
+            for before, after in ((" söker en ", " söker inte en "), (role, "okänd titel"),
+                                  (county, "Okänt"), (name, "Annan Arbetsgivare"), ("våra kunder", "våra patienter")):
+                self.assertIsNone(staffing_introduction(field._replace(text=original.replace(before, after)), "vi"))
+            foreign = dict(row, source="usajobs", description=original)
+            self.assertIsNone(fixed_translation(listing_field(foreign, "description"), "vi"))
+
     def test_dense_cjk_paragraphs_can_complete_independent_sentences(self):
         # One line below the old 480-character limit, but beyond the model's
         # CJK-character limit. Only split at actual sentence boundaries.

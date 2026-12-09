@@ -961,6 +961,20 @@
     "zh-Hans": "司机",
     "zh-Hant": "司機"
   },
+  "Intensive care nurse": {
+    "cs": "Sestra pro intenzivní péči",
+    "de": "Pflegefachkraft für Intensivpflege",
+    "es": "Profesional de enfermería de cuidados intensivos",
+    "fr": "Infirmier en soins intensifs",
+    "ms": "Jururawat rawatan rapi",
+    "vi": "Điều dưỡng hồi sức tích cực",
+    "ja": "集中治療担当看護師",
+    "zh-Hans": "重症监护护士",
+    "zh-Hant": "加護病房護理師",
+    "aliases": {
+      "sv": ["Intensivvårdssjuksköterska"]
+    }
+  },
   "Radiographer": {
     "cs": "Radiologický asistent",
     "de": "Medizinischer Technologe für Radiologie",

@@ -579,6 +579,62 @@ else:
             self.assertIsNone(offline_translation.source_language('heading', '', 'French surrounding prose'))
             self.assertEqual(offline_translation.source_language('independent English sentence', '', 'Swedish surrounding prose'), 'en')
 
+    def test_swedish_month_only_starts_and_total_assignment_hours(self):
+        start = ListingField('description', 'Start: Januari 2027 eller enligt överenskommelse.', 'sv', 'platsbanken')
+        schedule = start._replace(text='Sommaren 2027, 28 juni–22 augusti (v. 26–33), deltid (cirka 160 timmar under perioden).')
+        for language in LANGUAGES:
+            for field in (start, schedule):
+                with self.subTest(language=language, field=field.text):
+                    value = fixed_translation(field, language)
+                    self.assertIsNotNone(value)
+                    self.assertTrue(reviewed_facts_match(field, language, value))
+                    self.assertFalse(reviewed_facts_match(field, language, value.replace('2027', '2028')))
+            rendered = fixed_translation(schedule, language)
+            for fact in ('28', '22', '26', '33', '160'):
+                self.assertIn(fact, rendered)
+        self.assertEqual(fixed_translation(start, 'vi'), 'Bắt đầu làm việc vào tháng 1 năm 2027 hoặc vào thời điểm hai bên thỏa thuận.')
+        self.assertIn('tháng 2 năm 2028', fixed_translation(start._replace(
+            text='Tillträde: februari 2028 eller enligt överenskommelse'), 'vi'))
+        self.assertEqual(fixed_translation(schedule, 'vi'), 'Mùa hè năm 2027, từ ngày 28 tháng 6 đến ngày 22 tháng 8 '
+                         '(tuần 26–33). Làm bán thời gian, tổng cộng khoảng 160 giờ trong giai đoạn này.')
+        self.assertIn('khoảng 90 giờ', fixed_translation(schedule._replace(text=schedule.text.replace('160', '90')), 'vi'))
+        for before, after in (('cirka ', ''), ('deltid', 'heltid'), ('under perioden', 'i veckan'),
+                              ('28 juni', '31 juni'), ('26–33', '33–26')):
+            self.assertIsNone(fixed_translation(schedule._replace(text=schedule.text.replace(before, after)), 'vi'))
+        self.assertIsNone(fixed_translation(start._replace(text=start.text.replace('eller', 'endast')), 'vi'))
+        holiday = start._replace(text='24 december 2026–1 januari 2027 (v. 52–53), cirka 54 timmar över jul och nyår.')
+        for language in LANGUAGES:
+            value = fixed_translation(holiday, language)
+            self.assertTrue(value and reviewed_facts_match(holiday, language, value))
+            self.assertTrue(all(n in value for n in ('2026', '2027', '52', '53', '54')))
+        self.assertEqual(fixed_translation(holiday, 'vi'),
+                         'Từ ngày 24 tháng 12 năm 2026 đến ngày 1 tháng 1 năm 2027 (tuần 52–53), '
+                         'tổng cộng khoảng 54 giờ trong dịp Giáng sinh và Tết Dương lịch.')
+        self.assertIsNone(fixed_translation(holiday._replace(text=holiday.text.replace('timmar över', 'timmar per vecka över')), 'vi'))
+        self.assertEqual(fixed_translation(start._replace(text='Villkor'), 'vi'), 'Điều kiện')
+        self.assertIsNone(fixed_translation(start._replace(text='Villkor för undantag'), 'vi'))
+
+    def test_swedish_rolling_recruitment_keeps_both_application_routes(self):
+        first = 'Vi rekryterar löpande, så uppdraget kan tillsättas före sista ansökningsdag.'
+        email, site = 'Team+HR@example.org', 'jobs.example.org'
+        apply = f'Ansök genom att mejla ditt CV till {email} eller via {site}.'
+        original = first + ' ' + apply
+        for language in LANGUAGES:
+            row = {'source': 'platsbanken', 'description': original}
+            listing_translation.translate_listings([row], language)
+            result = row['translation']
+            self.assertTrue(result['complete'] and result['reviewed'], (language, result))
+            value = result['fields']['description']
+            self.assertTrue(email in value and site in value)
+            self.assertEqual(row['description'], original)
+        self.assertIn('hoặc nộp hồ sơ qua jobs.example.org', fixed_translation(
+            ListingField('description', apply, 'sv', 'platsbanken'), 'vi'))
+        url = 'https://jobs.example.org/Jobs/Role-7?lang=sv'
+        self.assertIn('qua ' + url + '.', fixed_translation(
+            ListingField('description', apply.replace(site, url), 'sv', 'platsbanken'), 'vi'))
+        for text in (first.replace('kan', 'kan inte'), apply.replace('eller', 'och'), apply + ' Endast internt.'):
+            self.assertIsNone(fixed_translation(ListingField('description', text, 'sv', 'platsbanken'), 'vi'))
+
     def test_swedish_deadlines_and_ranges_use_published_calendar_dates(self):
         deadline = ListingField('description', 'Sista ansökningsdag: 8 januari 2027', '', 'platsbanken')
         period = deadline._replace(text='Uppdragsperiod: 1 februari 2027 – 31 januari 2028')

@@ -341,6 +341,49 @@
         "required": [
           "USD"
         ]
+      },
+      {
+        "id": "vn-exemption-44-government",
+        "url": "https://www2.en.baochinhphu.vn/mien-thi-thuc-nhap-canh-viet-nam-cho-cong-dan-12-nuoc-102250307195144569.htm",
+        "heading": "Báo Chính phủ — Nghị quyết 44/NQ-CP, 45 ngày, 15/03/2025–14/03/2028",
+        "anchor": "44/NQ-CP",
+        "language": "vi",
+        "required": [
+          "45 ngày",
+          "14/3/2028"
+        ]
+      },
+      {
+        "id": "vn-exemption-229-government",
+        "url": "https://cms.baochinhphu.vn/tu-15-8-2025-mien-thi-thuc-cho-cong-dan-12-nuoc-vao-viet-nam-du-lich-102250811085114891.htm",
+        "heading": "Báo Chính phủ — Nghị quyết 229/NQ-CP, miễn thị thực theo mục đích du lịch",
+        "anchor": "229/NQ-CP",
+        "language": "vi",
+        "required": [
+          "45 ngày",
+          "mục đích du lịch"
+        ]
+      },
+      {
+        "id": "vn-fees-28-gazette",
+        "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-28-2026-tt-btc-469231.htm",
+        "heading": "Công báo — Thông tư 28/2026/TT-BTC (hiệu lực 01/04/2026); tải văn bản và biểu phí chính thức",
+        "anchor": "28/2026/TT-BTC",
+        "language": "vi",
+        "required": [
+          "01/04/2026"
+        ]
+      },
+      {
+        "id": "vn-fees-81-gazette",
+        "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-81-2026-tt-btc-469925.htm",
+        "heading": "Công báo — Thông tư 81/2026/TT-BTC (hiệu lực 01/07/2026); sửa đổi mục I, ABTC",
+        "anchor": "81/2026/TT-BTC",
+        "language": "vi",
+        "required": [
+          "01/07/2026",
+          "28/2026/TT-BTC"
+        ]
       }
     ],
     "claims": [
@@ -348,13 +391,15 @@
         "id": "vn-visit",
         "topic": "visit",
         "text": {
-          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work.",
-          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc."
+          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work. Resolution 44/NQ-CP covers eligible citizens of its listed 12 countries for 45 days regardless of purpose, subject to entry conditions, through 14 March 2028; Resolution 229/NQ-CP covers a different list for tourism. Check the official texts; these examples are not the complete exemption list.",
+          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc. Nghị quyết 44/NQ-CP miễn thị thực 45 ngày cho công dân đủ điều kiện của 12 nước được liệt kê, không phân biệt mục đích nhập cảnh, đến hết ngày 14/03/2028 nếu đáp ứng điều kiện nhập cảnh; Nghị quyết 229/NQ-CP áp dụng cho một danh sách khác theo mục đích du lịch. Hãy tra văn bản chính thức; đây không phải toàn bộ danh mục miễn thị thực."
         },
         "sources": [
           "vn-exemptions-v2",
           "vn-evisa-information",
-          "vn-entry-law"
+          "vn-entry-law",
+          "vn-exemption-44-government",
+          "vn-exemption-229-government"
         ],
         "locators": {
           "vn-entry-law": {
@@ -475,12 +520,14 @@
         "id": "vn-fees",
         "topic": "fees",
         "text": {
-          "en": "The Ministry of Public Security's official e-visa procedure lists US$25 for single entry and US$50 for multiple entry. The Immigration Department states that the application fee is non-refundable if an application is refused. Work-permit and other visa costs depend on the route and the competent authority; confirm current charges before payment.",
-          "vi": "Thủ tục cấp thị thực điện tử của Bộ Công an công bố lệ phí 25 USD cho thị thực một lần và 50 USD cho thị thực nhiều lần. Cục Quản lý xuất nhập cảnh lưu ý rằng lệ phí không được hoàn lại nếu hồ sơ bị từ chối. Chi phí giấy phép lao động và các loại thị thực khác tùy thủ tục và cơ quan có thẩm quyền; hãy xác nhận mức phí hiện hành trước khi thanh toán."
+          "en": "For e-visas valid up to 90 days, the Ministry of Finance's fee schedule in Circular 28/2026/TT-BTC, effective 1 April 2026, sets the standard fee at US$25 for single entry and US$50 for multiple entry. Circular 81/2026/TT-BTC amends the APEC business travel card fee, not these visa rows. The Immigration Department states the fee is non-refundable if refused. Check the actual charge and applicable exemptions directly before paying; work permits and other categories have separate charges.",
+          "vi": "Đối với thị thực điện tử có thời hạn tối đa 90 ngày, biểu phí của Bộ Tài chính tại Thông tư 28/2026/TT-BTC, có hiệu lực từ 01/04/2026, quy định mức thông thường là 25 USD cho thị thực một lần và 50 USD cho thị thực nhiều lần. Thông tư 81/2026/TT-BTC sửa đổi lệ phí thẻ đi lại doanh nhân APEC, không sửa các mức phí thị thực này. Cục Quản lý xuất nhập cảnh lưu ý không hoàn phí khi hồ sơ bị từ chối. Hãy xác nhận trực tiếp khoản phí thực tế và diện miễn nếu có trước khi thanh toán; giấy phép lao động và diện khác có phí riêng."
         },
         "sources": [
           "vn-evisa-information",
-          "vn-evisa-fees"
+          "vn-evisa-fees",
+          "vn-fees-28-gazette",
+          "vn-fees-81-gazette"
         ],
         "locators": {}
       }
@@ -1319,6 +1366,442 @@
           "us-fees",
           "us-student",
           "us-worker"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "JP": {
+    "verified": "2026-12-09",
+    "checker": "https://www.mofa.go.jp/j_info/visit/visa/",
+    "contact": "https://www.mofa.go.jp/j_info/visit/visa/faq.html",
+    "attribution": {
+      "name": "Ministry of Foreign Affairs of Japan",
+      "license": "Public Data License (PDL 1.0); MOFA legal notices",
+      "url": "https://www.mofa.go.jp/about/legalmatters.html"
+    },
+    "additional_attributions": [
+      {
+        "name": "Immigration Services Agency of Japan",
+        "license": "Public Data License (PDL 1.0); agency copyright and linking information",
+        "url": "https://www.moj.go.jp/isa/copyright/index.html"
+      }
+    ],
+    "sources": [
+      {
+        "id": "jp-overview",
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/",
+        "heading": "MOFA — visa procedure, short-term stay and work/long-term stay",
+        "anchor": "Short-Term Stay",
+        "required": [
+          "Certificate of Eligibility"
+        ]
+      },
+      {
+        "id": "jp-exempt",
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html",
+        "heading": "MOFA — exemption of visa, passport notes and periods of stay",
+        "anchor": "Exemption of Visa (Short-Term Stay)",
+        "required": [
+          "Period of Stay"
+        ]
+      },
+      {
+        "id": "jp-transit",
+        "url": "https://www.au.emb-japan.go.jp/itpr_en/visa_transit_en.html",
+        "heading": "Embassy of Japan in Australia — transit information, 1 July 2026",
+        "anchor": "Transit Information",
+        "required": [
+          "remain airside"
+        ]
+      },
+      {
+        "id": "jp-graduate",
+        "url": "https://www.moj.go.jp/isa/publications/materials/nyukan_nyukan84.html",
+        "heading": "Immigration Services Agency — continuing job search after graduation, sections 1–3",
+        "anchor": "卒業後１年目の就職活動",
+        "language": "ja",
+        "required": [
+          "特定活動"
+        ]
+      },
+      {
+        "id": "jp-jfind",
+        "url": "https://www.mofa.go.jp/ca/fna/page22e_001037.html",
+        "heading": "MOFA — Designated Activities (Future Creation Individual, J-Find), eligibility and period of stay",
+        "anchor": "Future creation individual",
+        "required": [
+          "last 5 years"
+        ]
+      },
+      {
+        "id": "jp-student",
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa6.html",
+        "heading": "MOFA — student visa, residence period and COE",
+        "anchor": "General visa: Student",
+        "required": [
+          "Certificate of Eligibility"
+        ]
+      },
+      {
+        "id": "jp-student-work",
+        "url": "https://www.moj.go.jp/isa/immigration/faq/kanri_qa.html",
+        "heading": "Immigration Services Agency — Q44, Q45 and Q65, graduate status and student work permission",
+        "anchor": "Ｑ６５",
+        "language": "ja",
+        "required": [
+          "２８時間"
+        ]
+      },
+      {
+        "id": "jp-work",
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/long/",
+        "heading": "MOFA — work and long-term stay categories",
+        "anchor": "Work or Long-term stay",
+        "required": [
+          "Specified skilled worker"
+        ]
+      },
+      {
+        "id": "jp-work-coe",
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html",
+        "heading": "MOFA — working visa documents, Certificate of Eligibility and duration",
+        "anchor": "Working visa",
+        "required": [
+          "Certificate of Eligibility"
+        ]
+      },
+      {
+        "id": "jp-fees",
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/procedure/pagewe_000001_00391.html",
+        "heading": "MOFA — visa issuance fees for applications accepted on or after 1 July 2026",
+        "anchor": "Visa Fees",
+        "required": [
+          "15,000 yen",
+          "30,000 yen",
+          "July 1, 2026"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "jp-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Check the official passport-specific exemption list. Most eligible exempt visitors receive up to 90 days on landing; Indonesia and Thailand have shorter 15-day periods and Brunei and Qatar 30-day periods, with passport and registration conditions where applicable. Certain bilateral arrangements permit an application to extend to six months. Other travelers need an appropriate visa before travel. Japan's e-visa is limited to eligible single-entry tourism applications; residence location also matters. Temporary visitors cannot undertake paid employment.",
+          "vi": "Hãy tra danh sách miễn thị thực chính thức theo hộ chiếu. Phần lớn khách đủ điều kiện được miễn thị thực có thể được cấp thời hạn lưu trú tối đa 90 ngày khi nhập cảnh; Indonesia và Thái Lan có thời hạn 15 ngày, Brunei và Qatar 30 ngày, kèm điều kiện về hộ chiếu và đăng ký nếu áp dụng. Một số thỏa thuận song phương cho phép xin gia hạn đến sáu tháng. Những người khác cần xin thị thực phù hợp trước chuyến đi. Thị thực điện tử của Nhật Bản chỉ dành cho hồ sơ du lịch một lần đủ điều kiện; nơi cư trú của người nộp cũng ảnh hưởng đến điều kiện. Khách lưu trú ngắn hạn không được làm việc có thù lao."
+        },
+        "sources": [
+          "jp-overview",
+          "jp-exempt"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "jp-business",
+        "topic": "business",
+        "text": {
+          "en": "Temporary Visitor status can cover a short business trip, including meetings and other non-remunerated business activities, generally up to 90 days subject to passport eligibility and the actual grant. Apply through the competent Japanese mission if a visa is required, using documents appropriate to business rather than tourism. Paid work requires the appropriate residence status. Ask the mission about assignments that go beyond ordinary short business activities.",
+          "vi": "Tư cách lưu trú ngắn hạn có thể áp dụng cho chuyến công tác như dự họp và các hoạt động kinh doanh không có thù lao, thường tối đa 90 ngày tùy hộ chiếu và thời hạn được cấp. Nếu cần thị thực, hãy nộp hồ sơ đúng diện công tác tại cơ quan đại diện Nhật Bản có thẩm quyền, không dùng hồ sơ du lịch thay thế. Công việc có thù lao cần tư cách lưu trú cho phép làm việc. Hãy hỏi cơ quan đại diện về những công việc vượt ngoài phạm vi công tác ngắn hạn thông thường."
+        },
+        "sources": [
+          "jp-overview",
+          "jp-exempt",
+          "jp-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "jp-search",
+        "topic": "search",
+        "text": {
+          "en": "Do not assume Temporary Visitor admission authorizes a stay principally to seek work or to begin trial employment. Confirm intended interviews and travel purpose with the Japanese mission. Eligible graduates of Japanese institutions who were already seeking work may apply for Designated Activities, typically six months with one renewal; special approved local-government programmes can allow a second year. J-Find is a separate route for qualified recent graduates of eligible overseas universities, aged at least 18, with the required savings and activities; it may extend to two years subject to approval. Confirm the route, school recommendation and other criteria before changing status, and obtain work permission before starting any job.",
+          "vi": "Không nên mặc nhiên cho rằng diện lưu trú ngắn hạn cho phép ở Nhật chủ yếu để tìm việc hay bắt đầu làm thử. Hãy xác nhận việc dự phỏng vấn và mục đích chuyến đi với cơ quan đại diện Nhật Bản. Người tốt nghiệp cơ sở giáo dục tại Nhật đủ điều kiện và đã tìm việc từ trước khi tốt nghiệp có thể xin tư cách Hoạt động đặc định, thường là sáu tháng và được gia hạn một lần; chương trình hỗ trợ việc làm của chính quyền địa phương đủ điều kiện có thể cho phép ở thêm năm thứ hai. J-Find là diện riêng dành cho người từ 18 tuổi trở lên mới tốt nghiệp trường đại học nước ngoài thuộc danh sách đủ điều kiện, đáp ứng yêu cầu về tiền tiết kiệm và hoạt động dự kiến; có thể được gia hạn tối đa hai năm nếu được chấp thuận. Hãy kiểm tra diện phù hợp, thư giới thiệu của trường và các tiêu chí khác trước khi đổi tư cách lưu trú, đồng thời có quyền lao động trước khi bắt đầu việc làm."
+        },
+        "sources": [
+          "jp-overview",
+          "jp-graduate",
+          "jp-jfind",
+          "jp-student-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "jp-transit",
+        "topic": "transit",
+        "text": {
+          "en": "An international connection that remains inside the secure transit area without entering Japan does not require a Japanese visa. If baggage collection, an airport change or overnight connection requires immigration clearance, check passport-based exemptions or obtain the appropriate permission before travel. Japanese diplomatic missions publish updated transit application arrangements; the Australian mission's guidance dated 1 July 2026 directs visa-required travelers entering Japan during transit to the short-term visa route. Confirm the specific procedure and fees with the mission serving your residence and the airline.",
+          "vi": "Nối chuyến quốc tế trong khu vực quá cảnh an ninh mà không nhập cảnh Nhật Bản thì không cần thị thực Nhật Bản. Nếu phải nhận hành lý, đổi sân bay hoặc nghỉ qua đêm và qua cửa khẩu nhập cảnh, hãy kiểm tra diện miễn theo hộ chiếu hoặc xin giấy phép phù hợp trước chuyến đi. Các cơ quan đại diện Nhật Bản công bố thủ tục quá cảnh cập nhật; hướng dẫn ngày 01/07/2026 của Đại sứ quán Nhật Bản tại Úc chỉ dẫn người thuộc diện phải xin thị thực và cần nhập cảnh khi quá cảnh sang diện thị thực ngắn hạn. Hãy xác nhận thủ tục cụ thể và lệ phí với cơ quan đại diện phụ trách nơi cư trú cùng hãng hàng không."
+        },
+        "sources": [
+          "jp-transit",
+          "jp-exempt",
+          "jp-overview"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "jp-study",
+        "topic": "study",
+        "text": {
+          "en": "Longer study generally requires Student status, with an eligible school and normally a Certificate of Eligibility (COE). The granted period is individually determined, up to four years and three months for the standard Student category. Student status alone does not authorize employment; with the relevant permission for activities outside status, qualifying enrolled students may work up to 28 hours weekly and up to eight hours per day during designated long school breaks, subject to restrictions. Graduate job-search and work statuses are separate.",
+          "vi": "Học dài hạn thường cần tư cách lưu trú Du học, theo học tại cơ sở đủ điều kiện và thông thường cần Giấy chứng nhận tư cách lưu trú (COE). Thời hạn được ấn định riêng, tối đa bốn năm ba tháng đối với diện Du học thông thường. Tư cách Du học không tự cho phép làm việc; sinh viên đang theo học đủ điều kiện và được cấp phép hoạt động ngoài tư cách lưu trú có thể làm tối đa 28 giờ mỗi tuần và tối đa tám giờ mỗi ngày trong kỳ nghỉ dài theo quy định của trường, tùy các hạn chế áp dụng. Diện tìm việc sau tốt nghiệp và diện lao động là các tư cách riêng."
+        },
+        "sources": [
+          "jp-student",
+          "jp-student-work",
+          "jp-graduate"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "jp-work",
+        "topic": "work",
+        "text": {
+          "en": "A worker must have a residence status authorizing the specific job or a relevant additional permission. Japan has distinct occupation-based routes, including Engineer/Specialist in Humanities/International Services, Instructor, Specified Skilled Worker and others. The Japanese employer or other eligible proxy normally helps obtain a COE from the Immigration Services Agency before visa application overseas; a COE does not guarantee approval. The standard working-visa categories listed by MOFA may have periods of three months, one, three or five years; other categories differ. Qualifications and job duties must fit the route, and certain nationalities face pre-entry tuberculosis screening. Verify the contract, appropriate status and any employer obligations; a vacancy alone is not sponsorship.",
+          "vi": "Người lao động phải có tư cách lưu trú cho phép thực hiện công việc cụ thể hoặc giấy phép bổ sung phù hợp. Nhật Bản có nhiều diện theo nghề, chẳng hạn Kỹ thuật/Tri thức nhân văn/Nghiệp vụ quốc tế, Giáo dục, Kỹ năng đặc định và các diện khác. Doanh nghiệp Nhật Bản hoặc người đại diện đủ điều kiện thường hỗ trợ xin COE từ Cục Quản lý xuất nhập cảnh và lưu trú trước khi nộp hồ sơ xin thị thực ở nước ngoài; COE không bảo đảm hồ sơ được chấp thuận. Những diện lao động thông thường được Bộ Ngoại giao liệt kê có thể có thời hạn ba tháng, một năm, ba năm hoặc năm năm; các diện khác có quy định riêng. Bằng cấp và nhiệm vụ công việc phải phù hợp với diện xin cấp; một số quốc tịch phải thực hiện sàng lọc lao trước khi nhập cảnh. Hãy kiểm tra hợp đồng, tư cách lưu trú phù hợp và nghĩa vụ của doanh nghiệp; tin tuyển dụng không đồng nghĩa có bảo lãnh."
+        },
+        "sources": [
+          "jp-work",
+          "jp-work-coe",
+          "jp-overview"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "jp-fees",
+        "topic": "fees",
+        "text": {
+          "en": "For applications accepted from 1 July 2026, MOFA's revised standard visa issuance fees are approximately JPY 15,000 for single entry and JPY 30,000 for multiple entry. Payment is normally in local currency at the issuing mission. Nationality and purpose can affect the fee or exemption; approved application agencies may charge separately. No issuance fee is due if the visa is not issued. Check the mission's current amounts and transit arrangements, rather than older pre-July fee tables.",
+          "vi": "Đối với hồ sơ được tiếp nhận từ ngày 01/07/2026, mức lệ phí cấp thị thực thông thường theo biểu phí sửa đổi của Bộ Ngoại giao là khoảng 15.000 yên cho thị thực một lần và 30.000 yên cho thị thực nhiều lần. Thông thường thanh toán bằng tiền địa phương tại cơ quan cấp thị thực. Quốc tịch và mục đích chuyến đi có thể ảnh hưởng mức phí hoặc diện miễn; đơn vị tiếp nhận hồ sơ được chấp thuận có thể thu phí dịch vụ riêng. Không phải đóng lệ phí cấp thị thực nếu không được cấp. Hãy tra mức phí hiện hành và thủ tục quá cảnh tại cơ quan đại diện, không dựa vào bảng phí trước tháng 7/2026."
+        },
+        "sources": [
+          "jp-fees",
+          "jp-transit"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "IE": {
+    "verified": "2026-12-09",
+    "checker": "https://www.irishimmigration.ie/visa-non-visa-required-nationalities/",
+    "contact": "https://www.irishimmigration.ie/about-irish-visas/",
+    "attribution": {
+      "name": "Immigration Service Delivery — Department of Justice, Home Affairs and Migration (Ireland); original summaries of publicly available factual guidance",
+      "license": "Irish public sector information framework; see national PSI guidance",
+      "url": "https://data.gov.ie/pages/re-useofpublicsectorinformation"
+    },
+    "additional_attributions": [
+      {
+        "name": "Department of Enterprise, Tourism and Employment (Ireland)",
+        "license": "Re-use of Public Sector Information (PSI) terms",
+        "url": "https://enterprise.gov.ie/en/re-use-of-public-service-info/"
+      }
+    ],
+    "sources": [
+      {
+        "id": "ie-entry",
+        "url": "https://www.irishimmigration.ie/visa-non-visa-required-nationalities/",
+        "heading": "ISD — visa-required nationalities and residence/document exemptions",
+        "anchor": "Visa & Non-Visa Required Nationalities"
+      },
+      {
+        "id": "ie-visitor",
+        "url": "https://www.irishimmigration.ie/coming-to-visit-ireland/frequently-asked-questions/",
+        "heading": "ISD — short-stay C visa, purpose and Irish/UK waiver distinctions",
+        "anchor": "Frequently asked questions",
+        "required": [
+          "90 days"
+        ]
+      },
+      {
+        "id": "ie-border",
+        "url": "https://www.irishimmigration.ie/at-the-border/entry-for-non-eu-non-eea-non-swiss-and-non-uk-nationals/",
+        "heading": "ISD — entry documents and permitted stay",
+        "anchor": "What happens if you are allowed to enter?"
+      },
+      {
+        "id": "ie-business",
+        "url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/what-are-my-options-for-working-in-ireland/coming-to-work-for-less-than-90-days/short-stay-business-visa/",
+        "heading": "ISD — short-stay business, 14-day work conditions",
+        "anchor": "Short stay business visa",
+        "required": [
+          "14 days or less"
+        ]
+      },
+      {
+        "id": "ie-atypical",
+        "url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/what-are-my-work-visa-options/applying-for-a-long-stay-employment-visa/atypical-working-scheme/",
+        "heading": "ISD — Atypical Working Scheme and highly skilled interview initiative reference",
+        "anchor": "Atypical Working Scheme",
+        "required": [
+          "Highly Skilled Job interview authorisation initiative"
+        ]
+      },
+      {
+        "id": "ie-transit",
+        "url": "https://www.irishimmigration.ie/at-the-border/transit-including-transfer-visa-advice/",
+        "heading": "ISD — transit and transfer visa requirements",
+        "anchor": "Transit Visa Required Countries"
+      },
+      {
+        "id": "ie-study",
+        "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/",
+        "heading": "ISD — study routes and registration",
+        "anchor": "Coming to study in Ireland",
+        "required": [
+          "90 days"
+        ]
+      },
+      {
+        "id": "ie-stamps",
+        "url": "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/",
+        "heading": "ISD — immigration permission and Stamp 2 working limits",
+        "anchor": "Stamp 2",
+        "required": [
+          "20 hours per week",
+          "40 hours per week"
+        ]
+      },
+      {
+        "id": "ie-general-permit",
+        "url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/",
+        "heading": "DETE — General Employment Permit, eligibility, employer, fees and duration",
+        "anchor": "General Employment Permit",
+        "required": [
+          "€36,605"
+        ]
+      },
+      {
+        "id": "ie-critical-permit",
+        "url": "https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/",
+        "heading": "DETE — Critical Skills Employment Permit, remuneration, employer and fee criteria",
+        "anchor": "Critical Skills Employment Permit",
+        "required": [
+          "€40,904"
+        ]
+      },
+      {
+        "id": "ie-critical-list",
+        "url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/highly-skilled-eligible-occupations-list/critical%20skills%20occupations%20list.html",
+        "heading": "DETE — Critical Skills Occupations List, effective 13 May 2026",
+        "anchor": "Critical Skills Occupations List"
+      },
+      {
+        "id": "ie-long-work",
+        "url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/what-are-my-options-for-working-in-ireland/coming-to-work-for-more-than-90-days/",
+        "heading": "ISD — work permission, contract and long-stay visa",
+        "anchor": "Coming to work for more than 90 days"
+      },
+      {
+        "id": "ie-fees",
+        "url": "https://www.irishimmigration.ie/preclearance-and-entry-visas-fees/",
+        "heading": "ISD — visa fees and exemptions",
+        "anchor": "Preclearance and entry visas fees",
+        "required": [
+          "€60",
+          "€100",
+          "€25"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "ie-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Ireland has its own entry rules outside the Schengen visa area. Check the official nationality and document list, including Irish residence permits, qualifying EU family residence cards and any travel-document restrictions. Visa-required visitors generally apply for a short-stay C visa before travel. The border officer decides the permitted stay, normally no more than 90 days for a short visit. A UK or Schengen visa is not generally an Irish visa; specific British-Irish and Irish short-stay waiver schemes have separate eligibility. Ordinary tourism permission does not confer work rights.",
+          "vi": "Ireland có quy định nhập cảnh riêng, không thuộc khu vực thị thực Schengen. Hãy tra danh sách chính thức theo quốc tịch và giấy tờ, kể cả thẻ cư trú Ireland, thẻ cư trú thành viên gia đình công dân EU đủ điều kiện và các hạn chế về giấy thông hành. Người thuộc diện phải xin thị thực thường nộp hồ sơ thị thực C ngắn hạn trước chuyến đi. Viên chức biên giới quyết định thời hạn được lưu trú, thông thường không quá 90 ngày đối với chuyến thăm ngắn hạn. Thị thực Anh hoặc Schengen thông thường không thay thế thị thực Ireland; các chương trình thị thực Anh–Ireland và miễn thị thực ngắn hạn của Ireland có điều kiện riêng. Diện du lịch thông thường không tạo quyền lao động."
+        },
+        "sources": [
+          "ie-entry",
+          "ie-visitor",
+          "ie-border"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ie-business",
+        "topic": "business",
+        "text": {
+          "en": "The short-stay C business route permits business meetings, contract discussions and qualifying work completed within a single 14-day period, with a stay of up to 90 days. This is a specific exception, not permission for continuous or repeated employment. Work of 15 days or longer generally needs separate work permission; the Atypical Working Scheme covers some qualifying short specialized assignments. Check the exact conditions and whether an entry visa is needed before travel.",
+          "vi": "Diện thị thực C công tác ngắn hạn cho phép dự họp, trao đổi hợp đồng và một số công việc đủ điều kiện được hoàn tất trong một khoảng thời gian 14 ngày liên tục, với thời hạn lưu trú tối đa 90 ngày. Đây là ngoại lệ cụ thể, không phải quyền làm việc liên tục hoặc nhiều đợt. Công việc từ 15 ngày trở lên thường cần giấy phép lao động riêng; chương trình Atypical Working Scheme áp dụng cho một số công việc chuyên môn ngắn hạn đủ điều kiện. Hãy kiểm tra điều kiện cụ thể và xem có cần thị thực nhập cảnh trước chuyến đi không."
+        },
+        "sources": [
+          "ie-business",
+          "ie-atypical"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ie-search",
+        "topic": "search",
+        "text": {
+          "en": "A visitor grant is not a general job-seeker or work permit. Immigration Service Delivery refers to a separate Highly Skilled Job Interview Authorisation initiative for qualifying applicants; confirm its current procedure, invitation and eligibility directly with ISD before planning an interview trip. Do not start paid or unpaid trial work on ordinary tourist permission. Most workers applying from abroad need a job offer and appropriate employment permission before moving to Ireland, plus an entry visa if required. Do not assume that a tourist may switch status without leaving.",
+          "vi": "Giấy phép thăm viếng không phải giấy phép tìm việc hay lao động chung. Cơ quan Di trú Ireland có đề cập chương trình cho phép dự phỏng vấn việc làm chuyên môn cao dành cho người đủ điều kiện; hãy xác nhận trực tiếp với cơ quan này về thủ tục hiện hành, thư mời và tiêu chí trước khi lên kế hoạch đi phỏng vấn. Không bắt đầu làm thử có lương hoặc không lương theo diện du lịch thông thường. Phần lớn người xin việc từ nước ngoài cần có lời mời làm việc và giấy phép lao động phù hợp trước khi sang Ireland, cùng thị thực nhập cảnh nếu được yêu cầu. Không mặc nhiên cho rằng khách du lịch có thể đổi diện cư trú mà không rời Ireland."
+        },
+        "sources": [
+          "ie-visitor",
+          "ie-atypical",
+          "ie-critical-list",
+          "ie-long-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ie-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Consult the official transit-required nationality list even for an airside transfer. A transit visa applies only to qualifying transfers that do not require admission. Leaving the terminal, collecting checked bags, some terminal changes or an overnight connection may require border control and a suitable entry visa instead. Specific itinerary and passport exceptions exist. Confirm the connection with the carrier and ISD before flying.",
+          "vi": "Hãy tra danh sách quốc tịch phải xin thị thực quá cảnh chính thức, kể cả khi nối chuyến trong khu vực quá cảnh. Thị thực quá cảnh chỉ áp dụng cho hành trình đủ điều kiện không cần nhập cảnh. Ra khỏi nhà ga, nhận hành lý ký gửi, một số trường hợp đổi nhà ga hoặc nối chuyến qua đêm có thể phải qua cửa khẩu và cần thị thực nhập cảnh phù hợp. Có ngoại lệ theo hành trình và hộ chiếu. Hãy xác nhận chuyến nối với hãng hàng không và cơ quan di trú trước khi bay."
+        },
+        "sources": [
+          "ie-transit",
+          "ie-entry"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ie-study",
+        "topic": "study",
+        "text": {
+          "en": "Eligible international students may need a C study visa for courses up to 90 days or a D visa for longer study, plus immigration registration for a stay beyond 90 days. Obtain an eligible enrolment letter and meet fee and financial requirements. Stamp 2 is a distinct study permission; eligible holders may work up to 20 hours per week during term and 40 hours during permitted holidays, subject to conditions. Other student permissions such as Stamp 2A do not grant the same rights. Confirm the course and permission before working.",
+          "vi": "Du học sinh đủ điều kiện có thể cần thị thực C học tập cho khóa học tối đa 90 ngày hoặc thị thực D cho khóa dài hơn, cùng thủ tục đăng ký cư trú khi ở quá 90 ngày. Cần thư xác nhận ghi danh đủ điều kiện và đáp ứng yêu cầu về học phí, tài chính. Stamp 2 là giấy phép học tập riêng; người đủ điều kiện có thể làm tối đa 20 giờ mỗi tuần trong kỳ học và 40 giờ trong kỳ nghỉ được phép, tùy điều kiện. Các diện học tập khác như Stamp 2A không có cùng quyền lao động. Hãy xác minh khóa học và giấy phép trước khi đi làm."
+        },
+        "sources": [
+          "ie-study",
+          "ie-stamps",
+          "ie-border"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ie-work",
+        "topic": "work",
+        "text": {
+          "en": "Workers outside the EEA, Switzerland and UK generally require an employment permit unless they have another applicable right to work. A General Employment Permit normally requires a genuine eligible job offer, required qualifications and remuneration, and employer compliance; labour-market advertising is usually required unless exempt. Its usual minimum annual remuneration is EUR 36,605, with specific lower thresholds and other exceptions. A Critical Skills permit ordinarily requires a qualifying two-year offer, occupation/qualification criteria and the applicable remuneration threshold (for example EUR 40,904 for specified degree-qualified critical occupations, with graduate and other exceptions). Employers or workers may apply where permitted; the permit is not entry or residence permission. Obtain any required D visa and register after arrival. Confirm current thresholds and occupation lists before relying on a listing.",
+          "vi": "Người lao động ngoài EEA, Thụy Sỹ và Anh thường cần giấy phép lao động nếu không có quyền lao động theo diện khác. Giấy phép lao động thông thường (General Employment Permit) thường yêu cầu lời mời làm việc thật cho nghề đủ điều kiện, bằng cấp hoặc tay nghề, mức thù lao và việc tuân thủ quy định của doanh nghiệp; thông thường phải đăng tuyển kiểm tra nhu cầu thị trường lao động, trừ diện miễn. Mức thù lao tối thiểu hằng năm thông thường là 36.605 EUR, có mức thấp hơn cho một số diện và ngoại lệ khác. Giấy phép Critical Skills thường yêu cầu lời mời làm việc đủ điều kiện trong hai năm, đáp ứng tiêu chí nghề nghiệp, bằng cấp và mức thù lao áp dụng (chẳng hạn 40.904 EUR mỗi năm đối với một số nghề kỹ năng trọng yếu yêu cầu bằng cấp, có ngoại lệ cho người mới tốt nghiệp và diện khác). Doanh nghiệp hoặc người lao động có thể nộp hồ sơ nếu được phép; giấy phép lao động không thay thế giấy phép nhập cảnh hoặc cư trú. Xin thị thực D nếu cần và đăng ký sau khi đến. Hãy tra ngưỡng thù lao và danh sách nghề hiện hành trước khi dựa vào tin tuyển dụng."
+        },
+        "sources": [
+          "ie-general-permit",
+          "ie-critical-permit",
+          "ie-critical-list",
+          "ie-long-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ie-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Standard visa application processing fees are EUR 60 for single entry, EUR 100 for multiple entry and EUR 25 for transit, subject to exemptions and additional charges. Visa fees are generally non-refundable on refusal or withdrawal. A new General Employment Permit costs EUR 500 for up to six months or EUR 1,000 for the longer initial period up to 24 months; the Critical Skills processing fee is EUR 1,000. Permit fees have separate refund rules. Where the employer is the applicant, it cannot recover permit application fees or expenses from the worker under section 55 of the Employment Permits Act 2024. Confirm the current official amounts and any separate registration fees.",
+          "vi": "Lệ phí xử lý hồ sơ thị thực thông thường là 60 EUR cho thị thực một lần, 100 EUR cho thị thực nhiều lần và 25 EUR cho thị thực quá cảnh, tùy trường hợp miễn và phụ phí. Lệ phí thị thực thường không được hoàn lại khi hồ sơ bị từ chối hoặc rút lại. Giấy phép lao động thông thường cấp mới có phí 500 EUR nếu thời hạn tối đa sáu tháng hoặc 1.000 EUR cho thời hạn ban đầu dài hơn đến 24 tháng; phí xử lý giấy phép Critical Skills là 1.000 EUR. Phí giấy phép lao động có quy định hoàn tiền riêng. Nếu doanh nghiệp là bên nộp hồ sơ thì theo Điều 55 Luật Giấy phép lao động 2024, doanh nghiệp không được thu hồi phí hay chi phí xin giấy phép từ người lao động. Hãy kiểm tra mức phí chính thức hiện hành và lệ phí đăng ký cư trú riêng nếu có."
+        },
+        "sources": [
+          "ie-fees",
+          "ie-general-permit",
+          "ie-critical-permit"
         ],
         "locators": {}
       }
