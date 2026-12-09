@@ -18,7 +18,7 @@ from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
-from utils.swedish_assignments import (CARE_UNITS, assignment_heading, care_unit, clinical_social_work, location_label,
+from utils.swedish_assignments import (CARE_UNITS, COUNTY_NAMES, assignment_heading, care_unit, clinical_social_work, location_label,
                                       needs_relief_context, regional_assignment, relief_assignment, seasonal_assignment,
                                       swedish_countries, workplace_name)
 
@@ -53,6 +53,11 @@ INTERESTS = {'med mekaniskt intresse': 'Interest in mechanics', 'med intresse f�
              'med tekniskt intresse': 'Interest in technology', 'med intresse för teknik': 'Interest in technology',
              'med intresse för elektronik': 'Interest in electronics', 'med intresse för elteknik': 'Interest in electrical engineering'}
 CARE_TRAINING = re.compile(r"krav:\s*utbildning som (?P<role>[\w -]+)\.", re.I)
+STAFFING_CLIENT = 'hos en av våra kunder inom'
+STAFFING_INTRO = re.compile(
+    r'(?P<name>[^\r\n]{1,100}?) söker en (?P<role>[\w -]{1,80}) till ett '
+    rf'(?P<kind>sommaruppdrag|bemanningsuppdrag) {STAFFING_CLIENT} '
+    r'(?P<service>intensivvård|bild- och funktionsmedicin) i (?P<county>[\w -]+) län\.', re.I)
 CARE_LICENCE = re.compile(r"du (?:ska|måste) vara legitimerad (?P<role>[\w -]+?)"
                           r"(?P<preferred>, gärna med erfarenhet av yrket och patientgrupperna)?\.", re.I)
 SPECIALTIES = {'barnsjukvård': 'pediatric care', 'rehabilitering': 'rehabilitation'}
@@ -119,7 +124,8 @@ def listing_field(row, kind, *, title_description=None):
     employer_specific = ((correction and 'employer' in correction) or
                          (kind == 'title' and source == 'platsbanken' and company == 'Allakando AB'
                           and row[kind].startswith('Allakando läxhjälp')) or
-                         (kind == 'description' and company in EMPLOYER_PASSAGES.get(source, {})))
+                         (kind == 'description' and (company in EMPLOYER_PASSAGES.get(source, {}) or
+                          (source == 'platsbanken' and STAFFING_CLIENT in (row.get(kind) or '').casefold()))))
     employer = company if employer_specific else ''
     confirmed = ''
     if kind == 'title' and re.search(r'\bsökes till\b', row[kind], re.I):
@@ -328,9 +334,32 @@ def qualifier_name_preserved(detail, value):
     return not name or re.search(rf'(?<![{LATIN_WORD}]){re.escape(name[1])}(?![{LATIN_WORD}])', value) is not None
 
 
+def staffing_introduction(field, target):
+    if not field.employer or not (match := STAFFING_INTRO.fullmatch(field.text)):
+        return None
+    # An agency may omit its legal suffix in its own prose. Preserve the spelling
+    # it publishes and translate only a claim that matches the listing's employer.
+    name = match['name']
+    if name.casefold().removesuffix(' ab') != field.employer.casefold().removesuffix(' ab'):
+        return None
+    county = COUNTY_NAMES.get(match['county'])
+    role = occupation_title(field._replace(kind='title', text=match['role'], language='sv'), target)
+    if not county or not role:
+        return None
+    if target in ('cs', 'en', 'es', 'fr', 'ms', 'vi') and not role.split()[0].isupper():
+        role = role[:1].lower() + role[1:]
+    kind = 'staffing_summer' if match['kind'].casefold() == 'sommaruppdrag' else 'staffing_placement'
+    service = 'intensive_care' if match['service'].casefold() == 'intensivvård' else 'imaging_and_physiology'
+    return REVIEWED_TERMS['healthcare_staffing'][target].format(
+        employer=name, role=role, county=county, assignment=REVIEWED_TERMS[kind][target],
+        specialty=REVIEWED_TERMS[service][target])
+
+
 def care_description(field, target):
     if field.source != 'platsbanken':
         return None
+    if intro := staffing_introduction(field, target):
+        return intro
     if wording := clinical_statement(field.text, target, REVIEWED_TERMS):
         return wording
     match = CARE_TRAINING.fullmatch(field.text) or CARE_LICENCE.fullmatch(field.text) or CARE_TEAM.fullmatch(field.text)
