@@ -9,6 +9,15 @@ DEPARTMENT = r"(?P<department>socialförvaltningen|utbildningsförvaltningen)"
 POSITION = re.compile(rf"tjänsten är placerad (?:på|inom|vid) {DEPARTMENT}\b", re.I)
 # Municipal names are copied with their publisher spelling, including hyphens and accents.
 PLACE = r"(?P<place>(?-i:[A-ZÅÄÖÉ][^\W\d_]*(?:[- ][A-ZÅÄÖÉ][^\W\d_]*){0,3}))"
+MUNICIPAL_QUESTION = re.compile(rf"vill du (?:jobba|arbeta) i {PLACE} kommun\?", re.I)
+JOB_INVITATION = re.compile(r'då har vi (?:jobbet|tjänsten) (?:som )?du söker[!.]', re.I)
+NAME = r"[A-ZÀ-ÖØ-Þ][^\W\d_]*(?:[-’'][^\W\d_]+)*"
+WORKSITE = rf"{NAME}(?: {NAME}){{0,3}}"
+SITE_HIRING = re.compile(rf'(?i:just nu söker vi|vi söker nu) (?i:en|ett) (?P<role>[\w -]{{2,65}}?) '
+                         rf'(?i:till) (?P<site>{WORKSITE}) (?i:i) (?P<town>{WORKSITE})\.')
+SITE_TITLE = re.compile(rf'(?P<role>[\w -]{{2,65}}?) (?i:sökes till) (?P<site>{WORKSITE})[.!]?')
+INDUSTRY_HIRING = re.compile(r'vi söker nu (?P<role>[\w -]{2,65}) till en etablerad industriverksamhet\.', re.I)
+CONTACT_PHONE = re.compile(rf'(?P<person>{NAME}(?: {NAME}){{1,3}}), (?i:telefon)\s*:?\s+(?P<phone>\+?\d[\d ()–-]{{5,25}}\d)')
 RESIDENTS = re.compile(rf" som arbetar för att erbjuda invånarna i {PLACE} kommun en god och tillgänglig service "
                        r"utifrån individens egna behov", re.I)
 EDUCATION = re.compile(rf" som är en av {PLACE} kommuns sex förvaltningar och ansvarar för förskola, grundskola, "
@@ -44,6 +53,12 @@ def clarify_workplace_senses(text):
 
 
 def workplace_sentence(text, target, terms):
+    if JOB_INVITATION.fullmatch(text):
+        return terms['job_you_are_looking_for'][target]
+    if place := MUNICIPAL_QUESTION.fullmatch(text):
+        return terms['work_in_municipality'][target].format(place=place['place'])
+    if contact := CONTACT_PHONE.fullmatch(text):
+        return terms['telephone_after_name'][target].format(**contact.groupdict())
     if not text.endswith('.'):
         return None
     body = text[:-1]
