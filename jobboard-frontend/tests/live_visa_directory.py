@@ -10,6 +10,7 @@ import os
 import sys
 import tempfile
 import time
+from uuid import uuid4
 from pathlib import Path
 from threading import Thread
 from unittest.mock import patch
@@ -18,6 +19,10 @@ from xml.etree import ElementTree as ET
 from playwright.sync_api import expect, sync_playwright, TimeoutError as BrowserTimeout
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "backend"))
+from utils.visa_release import release_edition
+
+EXPECTED_EDITION = release_edition()
 ORIGIN = "https://ijoboard.com"
 NS = {"a": "http://www.w3.org/2005/Atom"}
 GUIDES = json.loads((ROOT / "backend/data/visa_guides.json").read_text(encoding="utf-8"))
@@ -78,19 +83,68 @@ def expected_edition(data):
     return True
 
 
+def parse_atom(response):
+    assert response.ok, f"Atom: HTTP {response.status}"
+    assert "application/atom+xml" in response.headers.get("content-type", ""), "Invalid Atom content type"
+    feed = ET.fromstring(response.body())
+    assert feed.tag == "{http://www.w3.org/2005/Atom}feed", "Invalid Atom root"
+    return feed
+
+
+def wait_for_deployment(context, origin, *, attempts=31, interval=10, consecutive=2):
+    """Wait for the actual visa edition, not just the first HTTP 200.
+
+    Read-only, cache-busted public probes precede consent/navigation. Handle
+    expected gateway transients and older valid editions within a bounded
+    readiness window. Do not retry broken XML or an unexpected HTTP status.
+    The final browser assertions and monitoring checks remain mandatory.
+    """
+    stable = 0
+    last = "no probe completed"
+    for attempt in range(attempts):
+        url = origin + "/visa-updates.atom?__visa_probe=" + uuid4().hex
+        try:
+            response = context.request.get(url, timeout=10000, headers={"Cache-Control": "no-cache"})
+        except BrowserTimeout:
+            stable = 0
+            last = "request timed out"
+        else:
+            if response.status in TRANSIENT:
+                stable = 0
+                last = f"HTTP {response.status}"
+            else:
+                # An incorrect feed or non-transient error is a real failure.
+                parse_atom(response)
+                current = response.headers.get("x-visa-edition")
+                if current == EXPECTED_EDITION:
+                    assert "no-store" in response.headers.get("cache-control", ""), "Probe response can be cached"
+                    stable += 1
+                    if stable >= consecutive:
+                        print(f"VISA RELEASE READY: {EXPECTED_EDITION} ({stable} consecutive probes)", flush=True)
+                        return
+                    last = f"expected edition, {stable}/{consecutive} successful probes"
+                else:
+                    stable = 0
+                    last = "older or different visa edition"
+        print(f"VISA RELEASE WAIT {attempt + 1}/{attempts}: {last}", flush=True)
+        if attempt + 1 < attempts:
+            time.sleep(interval)
+    raise AssertionError(f"Visa release readiness deadline exceeded: {last}; expected {EXPECTED_EDITION}")
+
+
 def atom(context, origin, query=""):
     response = request_with_retry(
         lambda: context.request.get(origin + "/visa-updates.atom" + query, timeout=20000))
-    assert response.ok, f"Atom: HTTP {response.status}"
-    assert "application/atom+xml" in response.headers.get("content-type", "")
-    feed = ET.fromstring(response.body())
-    assert feed.tag == "{http://www.w3.org/2005/Atom}feed"
-    return feed
+    return parse_atom(response)
 
 
 def exercise_applicant(browser, origin, *, local=False):
     context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
     try:
+        if local:
+            wait_for_deployment(context, origin, attempts=1, interval=0, consecutive=1)
+        else:
+            wait_for_deployment(context, origin)
         page = context.new_page()
         atom(context, origin)
         open_page(page, origin + "/boards/visas")

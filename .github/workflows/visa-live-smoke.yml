@@ -5,6 +5,9 @@ on:
     paths:
       - 'backend/routes/visa_directory.py'
       - 'backend/utils/visa_monitor.py'
+      - 'backend/utils/visa_release.py'
+      - 'jobboard-frontend/public/theme/visa.css'
+      - 'jobboard-frontend/src/components/TopNav.tsx'
       - 'backend/data/visa_*.json'
       - 'backend/app/templates/visa_directory.html'
       - 'jobboard-frontend/src/i18n/visa_ui.json'
@@ -17,7 +20,7 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

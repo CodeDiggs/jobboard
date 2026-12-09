@@ -9,12 +9,14 @@ from flask import Blueprint, Response, abort, current_app, redirect, request, ur
 from utils.countries import COUNTRIES, find_country
 from utils.site_language import CATALOGS, COOKIE, LANGUAGES, formatting_locale, reading_language, ui_text
 from utils.visa_monitor import GUIDES, read_public_state
+from utils.visa_release import release_edition
 
 visa = Blueprint("visa", __name__)
 UI = json.loads((CATALOGS / "visa_ui.json").read_text(encoding="utf-8"))
 ORIGIN = "https://ijoboard.com"
 ATOM = "http://www.w3.org/2005/Atom"
 ET.register_namespace("", ATOM)
+VISA_EDITION = release_edition()
 
 
 def country_name(code, language):
@@ -192,6 +194,11 @@ def atom():
             UI["en"]["disclaimer"], "Terms: " + ORIGIN + "/terms")))
     response = Response(ET.tostring(root, encoding="utf-8", xml_declaration=True),
                         mimetype="application/atom+xml")
-    response.cache_control.public = True
-    response.cache_control.max_age = 300
+    response.headers["X-Visa-Edition"] = VISA_EDITION
+    if "__visa_probe" in request.args:
+        # A deployment probe must observe the origin, not an old cached feed.
+        response.cache_control.no_store = True
+    else:
+        response.cache_control.public = True
+        response.cache_control.max_age = 300
     return response

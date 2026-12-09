@@ -1087,6 +1087,11 @@
         "name": "U.S. Citizenship and Immigration Services",
         "license": "USCIS website information policy",
         "url": "https://www.uscis.gov/website-policies"
+      },
+      {
+        "name": "U.S. Government Publishing Office — Federal Register",
+        "license": "U.S. government works/public domain notice",
+        "url": "https://www.govinfo.gov/about/policies"
       }
     ],
     "sources": [
@@ -1094,37 +1099,49 @@
         "id": "us-visitor",
         "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
         "heading": "State Department — Visitor Visa B-1/B-2; purpose and restrictions",
-        "anchor": "Visitor Visa"
+        "anchor": "Visitor Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "us-vwp",
         "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html",
         "heading": "State Department — Visa Waiver Program: eligibility, ESTA and exceptions",
-        "anchor": "Visa Waiver Program"
+        "anchor": "Visa Waiver Program",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "us-stay",
         "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html",
         "heading": "State Department — admission and duration of stay, Form I-94",
-        "anchor": "Duration of Stay"
+        "anchor": "Duration of Stay",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "us-exemptions",
         "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/citizens-of-canada-and-bermuda.html",
         "heading": "State Department — Canadian and Bermudian citizens and visa exceptions",
-        "anchor": "Citizens of Canada and Bermuda"
+        "anchor": "Citizens of Canada and Bermuda",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "us-restrictions",
         "url": "https://travel.state.gov/en/newsroom/visas/2026/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html",
         "heading": "State Department — Proclamation 10998, nationality-specific restrictions, January 1, 2026",
-        "anchor": "Presidential Proclamation 10998"
+        "anchor": "Presidential Proclamation 10998",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "us-business",
         "url": "https://travel.state.gov/content/travel/en/us-visas/business/b-1-fact-sheet.html",
         "heading": "State Department — B-1 permitted business activities",
-        "anchor": "Allowable Uses"
+        "anchor": "Allowable Uses",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "us-search",
@@ -1136,13 +1153,17 @@
         "id": "us-transit",
         "url": "https://travel.state.gov/content/travel/en/us-visas/other-visa-categories/transit.html",
         "heading": "State Department — Transit Visa C; immediate onward travel",
-        "anchor": "Transit Visa"
+        "anchor": "Transit Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "us-student",
         "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
         "heading": "State Department — Student Visa F/M; SEVIS and I-20",
-        "anchor": "Student Visa"
+        "anchor": "Student Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "us-student-work",
@@ -1154,13 +1175,27 @@
         "id": "us-worker",
         "url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
         "heading": "State Department — Temporary Worker Visas; petition, visa and admission",
-        "anchor": "Temporary Worker Visas"
+        "anchor": "Temporary Worker Visas",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
       },
       {
         "id": "us-fees",
         "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
         "heading": "State Department — nonimmigrant visa processing and reciprocity fees",
-        "anchor": "Nonimmigrant Visa Services"
+        "anchor": "Nonimmigrant Visa Services",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated access denied (HTTP 403, 2026-12-09); do not retry without a permitted authoritative source or access approval."
+      },
+      {
+        "id": "us-proclamation-10998-gpo",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
+        "heading": "Government Publishing Office — Federal Register, Proclamation 10998 of December 16, 2025; scope and effective date",
+        "anchor": "Proclamation 10998 of December 16, 2025",
+        "required": [
+          "Sec. 10. Effective Date",
+          "January 1, 2026"
+        ]
       }
     ],
     "claims": [
@@ -1176,9 +1211,14 @@
           "us-vwp",
           "us-stay",
           "us-exemptions",
-          "us-restrictions"
+          "us-restrictions",
+          "us-proclamation-10998-gpo"
         ],
-        "locators": {}
+        "locators": {
+          "us-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
       },
       {
         "id": "us-business",
@@ -1204,9 +1244,14 @@
         "sources": [
           "us-search",
           "us-vwp",
-          "us-restrictions"
+          "us-restrictions",
+          "us-proclamation-10998-gpo"
         ],
-        "locators": {}
+        "locators": {
+          "us-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
       },
       {
         "id": "us-transit",
@@ -1234,9 +1279,14 @@
           "us-student",
           "us-student-work",
           "us-stay",
-          "us-restrictions"
+          "us-restrictions",
+          "us-proclamation-10998-gpo"
         ],
-        "locators": {}
+        "locators": {
+          "us-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
       },
       {
         "id": "us-work",
@@ -1249,9 +1299,14 @@
           "us-worker",
           "us-search",
           "us-stay",
-          "us-restrictions"
+          "us-restrictions",
+          "us-proclamation-10998-gpo"
         ],
-        "locators": {}
+        "locators": {
+          "us-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
       },
       {
         "id": "us-fees",
