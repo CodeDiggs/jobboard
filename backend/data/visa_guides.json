@@ -166,16 +166,16 @@
         "anchor": "General Employment Policy"
       },
       {
-        "id": "hk-employer",
-        "url": "https://www.immd.gov.hk/en/faq/visit-transit/dont-employ-illegal.html",
-        "heading": "Employers Should Inspect Documents of Job-Seekers",
+        "id": "hk-employer-en",
+        "url": "https://www.immd.gov.hk/eng/useful_information/dont-employ-illegal.html",
+        "heading": "Don't Employ Illegal Workers — For Employer, Q1, Q5 and Q9",
         "anchor": "lawfully employable"
       },
       {
-        "id": "hk-fees",
-        "url": "https://www.immd.gov.hk/en/services/hk-visas/fee-table.html",
-        "heading": "Fee Tables; entry permits",
-        "anchor": "Fee Tables"
+        "id": "hk-fees-en",
+        "url": "https://www.immd.gov.hk/eng/services/fee-tables/",
+        "heading": "Fee Tables — Visas, Extension of Limit of Stay & Other Services; Travel Documents, entry permits",
+        "anchor": "Ordinary visa"
       },
       {
         "id": "hk-residence",
@@ -253,7 +253,7 @@
         },
         "sources": [
           "hk-work",
-          "hk-employer",
+          "hk-employer-en",
           "hk-residence"
         ]
       },
@@ -261,15 +261,206 @@
         "id": "hk-fees",
         "topic": "fees",
         "text": {
-          "en": "The official fee table lists HK$330 for a single-entry permit outside the specified schemes; different fees apply to specified schemes, including application and issuance fees. Check the fee schedule and your scheme before paying.",
-          "vi": "Bảng phí chính thức công bố mức 330 đô la Hồng Kông cho giấy phép nhập cảnh một lần ngoài các chương trình được chỉ định; các chương trình được chỉ định có mức phí khác, gồm phí nộp hồ sơ và phí cấp giấy phép. Hãy kiểm tra bảng phí và diện hồ sơ trước khi thanh toán."
+          "en": "The official fee schedule lists HK$330 for an ordinary visa outside the specified schemes and HK$170 for a transit visa. For specified schemes, including GEP, the application fee is HK$600; the issuance fee is HK$1,300 for permission longer than 180 days or HK$600 for permission up to 180 days. Check the official fee table for your route and any other charges.",
+          "vi": "Bảng lệ phí chính thức quy định 330 đô la Hồng Kông cho thị thực thông thường ngoài các chương trình được chỉ định, và 170 đô la Hồng Kông cho thị thực quá cảnh. Với các chương trình được chỉ định, kể cả GEP, lệ phí nộp hồ sơ là 600 đô la Hồng Kông; lệ phí cấp thị thực là 1.300 đô la Hồng Kông nếu thời hạn trên 180 ngày, hoặc 600 đô la Hồng Kông nếu thời hạn tối đa 180 ngày. Hãy kiểm tra bảng lệ phí chính thức theo diện hồ sơ và các khoản phí khác nếu có."
         },
         "sources": [
-          "hk-fees",
+          "hk-fees-en",
           "hk-work"
         ]
       }
     ],
     "contact": "mailto:enquiry@immd.gov.hk"
+  },
+  "VN": {
+    "verified": "2026-12-09",
+    "checker": "https://evisa.gov.vn/",
+    "contact": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/danh-muc-mien-thi-thuc-cua-viet-nam-voi-cac-nuoc-cap-nhat-den-thang-112026--63578-596.html",
+    "sources": [
+      {
+        "id": "vn-entry-law",
+        "url": "https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwD6FXySo8pZRuA8ugFdgFxCw6tShazHlaXW4mzBAojWDkd9XVmb5v3QsJvTWyyZR1xXN6X1FxDjQxVqe_h2BC6Q~~&file_name=2026_196_62%2FVBHN-VPQH.pdf",
+        "heading": "Luật nhập cảnh, xuất cảnh, quá cảnh, cư trú — 62/VBHN-VPQH (Công báo 196)",
+        "anchor": "THỊ THỰC",
+        "format": "pdf",
+        "language": "vi"
+      },
+      {
+        "id": "vn-exemptions",
+        "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/danh-muc-mien-thi-thuc-cua-viet-nam-voi-cac-nuoc-cap-nhat-den-thang-112026--63578-596.html",
+        "heading": "Bộ Ngoại giao — Danh mục miễn thị thực, cập nhật tháng 11/2026, phần I và II",
+        "anchor": "MIỄN THỊ THỰC",
+        "language": "vi"
+      },
+      {
+        "id": "vn-evisa",
+        "url": "https://evisa.gov.vn/",
+        "heading": "Vietnam Immigration Department — National Electronic Visa system, General and Notes",
+        "anchor": "Viet Nam e-Visa"
+      },
+      {
+        "id": "vn-work-decree",
+        "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/10/30/470855-1793261114_v1_1793329896_signed.pdf",
+        "heading": "Nghị định 393/2026/NĐ-CP — Công báo 567, 30/10/2026",
+        "anchor": "393/2026/NĐ-CP",
+        "format": "pdf",
+        "language": "vi"
+      },
+      {
+        "id": "vn-work-guidance",
+        "url": "https://tphcm.chinhphu.vn/mo-rong-dien-mien-giay-phep-lao-dong-cho-nguoi-nuoc-ngoai-101261127224659276.htm",
+        "heading": "Cổng TTĐT Chính phủ — triển khai Nghị định 393/2026/NĐ-CP, 28/11/2026",
+        "anchor": "393/2026/NĐ-CP",
+        "language": "vi"
+      },
+      {
+        "id": "vn-work-gazette",
+        "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-393-2026-nd-cp-470855.htm",
+        "heading": "Công báo — Nghị định 393/2026/NĐ-CP, ngày ban hành và hiệu lực",
+        "anchor": "393/2026/NĐ-CP",
+        "language": "vi"
+      }
+    ],
+    "claims": [
+      {
+        "id": "vn-visit",
+        "topic": "visit",
+        "text": {
+          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work.",
+          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc."
+        },
+        "sources": [
+          "vn-exemptions",
+          "vn-evisa",
+          "vn-entry-law"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=9",
+            "label": "Điều 8–9; thời hạn và ký hiệu thị thực (PDF trang 9–10)"
+          }
+        }
+      },
+      {
+        "id": "vn-business",
+        "topic": "business",
+        "text": {
+          "en": "For meetings with a Vietnamese legal entity, ask that organization to arrange the correct immigration category (such as DN1); the law provides DN1/DN2 business categories with visa validity of up to one year, subject to the individual grant. An exemption or business visa does not itself authorize employment. Service delivery, commercial presence and some short assignments fall under separate foreign-worker rules; confirm the applicable category before travel.",
+          "vi": "Khi sang Việt Nam làm việc với doanh nghiệp hoặc tổ chức có tư cách pháp nhân, hãy đề nghị đơn vị đó hỗ trợ xin đúng diện nhập cảnh (chẳng hạn DN1). Luật quy định thị thực DN1/DN2 có thời hạn tối đa một năm, tùy hồ sơ được cấp. Được miễn thị thực hoặc có thị thực công tác không mặc nhiên được quyền lao động. Việc cung cấp dịch vụ, thành lập hiện diện thương mại và một số công việc ngắn hạn thuộc quy định riêng đối với lao động nước ngoài; hãy xác nhận diện phù hợp trước khi đi."
+        },
+        "sources": [
+          "vn-entry-law",
+          "vn-work-decree"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=8",
+            "label": "Điều 8–9; DN1, DN2 (PDF trang 8–10)"
+          },
+          "vn-work-decree": {
+            "fragment": "#page=2",
+            "label": "Điều 2–3; các hình thức làm việc (PDF trang 2–3)"
+          }
+        }
+      },
+      {
+        "id": "vn-search",
+        "topic": "search",
+        "text": {
+          "en": "The immigration law requires activities to match the stated entry purpose. The cited rules do not provide a general job-seeker visa or expressly authorize interviews on every tourist status. Ask the Vietnamese Immigration Department or the consulate serving your residence whether your planned interviews are compatible with your status. Do not perform paid or unpaid trial work without the appropriate permission. If offered a job, obtain the required work permission or documented exemption and suitable immigration status before starting; an e-visa holder invited or sponsored in Vietnam may be eligible to apply for a new visa under the law.",
+          "vi": "Luật nhập cảnh yêu cầu hoạt động tại Việt Nam phù hợp với mục đích nhập cảnh. Các quy định được dẫn chưa xác định một diện thị thực tìm việc chung hoặc cho phép phỏng vấn tuyển dụng trên mọi diện du lịch. Hãy hỏi Cục Quản lý xuất nhập cảnh hoặc cơ quan lãnh sự Việt Nam phụ trách nơi quý vị cư trú xem việc dự phỏng vấn có phù hợp với diện nhập cảnh của mình không. Không làm thử, dù có lương hay không, khi chưa có giấy phép phù hợp. Nếu được tuyển, cần hoàn tất giấy phép lao động hoặc xác nhận thuộc diện miễn theo quy định, cùng tình trạng nhập cảnh phù hợp trước khi bắt đầu. Người có thị thực điện tử được mời hoặc bảo lãnh tại Việt Nam có thể được xem xét cấp thị thực mới theo luật."
+        },
+        "sources": [
+          "vn-entry-law",
+          "vn-evisa",
+          "vn-work-decree"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=30",
+            "label": "Điều 44 khoản 2 điểm b (PDF trang 30)"
+          },
+          "vn-work-decree": {
+            "fragment": "#page=22",
+            "label": "Điều 22–23; giấy phép lao động (PDF trang 22–23)"
+          }
+        }
+      },
+      {
+        "id": "vn-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Under Articles 23–26, international air or sea transit passengers who meet the document and onward-travel requirements may remain within the designated transit area without a Vietnamese visa. Leaving that area, collecting luggage landside or changing airports can require permission to enter. Check the onward ticket and visa for the next country and confirm the connection with the carrier before departure.",
+          "vi": "Theo Điều 23–26, hành khách quá cảnh quốc tế bằng đường hàng không hoặc đường biển đáp ứng điều kiện về giấy tờ và hành trình đi tiếp được ở trong khu vực quá cảnh quy định mà không cần thị thực Việt Nam. Nếu phải ra khỏi khu vực đó, nhận hành lý ở khu vực nhập cảnh hoặc đổi sân bay thì có thể cần giấy phép nhập cảnh. Hãy kiểm tra vé đi tiếp, thị thực của nước đến và xác nhận thủ tục nối chuyến với hãng vận chuyển trước khi khởi hành."
+        },
+        "sources": [
+          "vn-entry-law"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=19",
+            "label": "Điều 23–26; quá cảnh (PDF trang 19–20)"
+          }
+        }
+      },
+      {
+        "id": "vn-study",
+        "topic": "study",
+        "text": {
+          "en": "The DH visa is intended for study or internships and has a statutory maximum visa validity of one year; the institution should arrange the appropriate invitation or sponsorship and confirm residence and any separate internship/work requirements. Do not assume a student or visitor visa permits unrestricted employment.",
+          "vi": "Thị thực DH dành cho người đến học tập hoặc thực tập, có thời hạn tối đa một năm theo luật. Cơ sở giáo dục cần hỗ trợ thủ tục mời hoặc bảo lãnh phù hợp và xác nhận yêu cầu về cư trú, thực tập và lao động nếu có. Không nên cho rằng thị thực học tập hoặc thăm viếng cho phép làm việc không hạn chế."
+        },
+        "sources": [
+          "vn-entry-law",
+          "vn-work-decree"
+        ],
+        "locators": {
+          "vn-entry-law": {
+            "fragment": "#page=8",
+            "label": "Điều 8–9; DH (PDF trang 8–10)"
+          },
+          "vn-work-decree": {
+            "fragment": "#page=9",
+            "label": "Điều 8–9; diện học tập, thực tập đủ điều kiện (PDF trang 8–12)"
+          }
+        }
+      },
+      {
+        "id": "vn-work",
+        "topic": "work",
+        "text": {
+          "en": "Decree 393/2026/NĐ-CP took effect on 5 December 2026, replacing Decree 219/2025/NĐ-CP. Foreign workers normally require a work permit unless a specific exemption applies. The new decree broadens some qualifying exemptions and expert categories; check Articles 4 and 8 rather than assuming eligibility. For a standard new work permit, Article 23 requires the employer to lodge the application at least 10 working days and no more than 60 days before the intended start. Article 22 caps permits at two years; duration depends on the underlying assignment or contract. The employer must also follow exemption confirmation or notification procedures where applicable, document qualifications and obtain appropriate immigration status (normally LĐ1 or LĐ2). Ask the competent provincial authority or employer before accepting an offer. A job listing alone is not proof of sponsorship.",
+          "vi": "Nghị định 393/2026/NĐ-CP có hiệu lực từ ngày 05/12/2026, thay thế Nghị định 219/2025/NĐ-CP. Người lao động nước ngoài thường phải có giấy phép lao động, trừ trường hợp thuộc diện miễn theo quy định. Nghị định mới mở rộng một số diện miễn và tiêu chí chuyên gia; cần đối chiếu Điều 4 và Điều 8, không tự suy đoán mình đủ điều kiện. Theo Điều 23, khi xin giấy phép lao động mới theo thủ tục thông thường, doanh nghiệp phải nộp hồ sơ trước ngày dự kiến làm việc ít nhất 10 ngày làm việc nhưng không quá 60 ngày. Theo Điều 22, giấy phép có thời hạn tối đa hai năm, tùy thời hạn công việc hoặc hợp đồng. Doanh nghiệp cũng phải thực hiện thủ tục xác nhận miễn hoặc thông báo nếu áp dụng, chứng minh điều kiện chuyên môn và hoàn tất tình trạng nhập cảnh phù hợp (thường là LĐ1 hoặc LĐ2). Hãy xác nhận với cơ quan có thẩm quyền cấp tỉnh hoặc doanh nghiệp trước khi nhận việc. Tin tuyển dụng không đồng nghĩa với việc doanh nghiệp có bảo lãnh."
+        },
+        "sources": [
+          "vn-work-decree",
+          "vn-work-gazette",
+          "vn-work-guidance",
+          "vn-entry-law"
+        ],
+        "locators": {
+          "vn-work-decree": {
+            "fragment": "#page=22",
+            "label": "Điều 22–23 (PDF trang 22–23); xem thêm Điều 4, 5, 8–10 và 19–20"
+          },
+          "vn-entry-law": {
+            "fragment": "#page=9",
+            "label": "Điều 8; LĐ1 và LĐ2 (PDF trang 9)"
+          }
+        }
+      },
+      {
+        "id": "vn-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The Immigration Department's e-visa portal lists US$25 for single entry and US$50 for multiple entry; the application fee is not refunded if the application is refused. Work-permit and other visa costs depend on the route and the competent authority; no nationwide work-permit fee is asserted here. Confirm the current charges directly before payment.",
+          "vi": "Cổng thị thực điện tử của Cục Quản lý xuất nhập cảnh công bố lệ phí 25 đô la Mỹ đối với thị thực một lần và 50 đô la Mỹ đối với thị thực nhiều lần; lệ phí nộp hồ sơ không được hoàn lại nếu hồ sơ bị từ chối. Chi phí giấy phép lao động và các diện thị thực khác tùy thủ tục và cơ quan có thẩm quyền; hướng dẫn này không xác định một mức phí giấy phép lao động chung trên cả nước. Hãy kiểm tra trực tiếp mức phí hiện hành trước khi thanh toán."
+        },
+        "sources": [
+          "vn-evisa"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }

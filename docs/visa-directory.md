@@ -2,14 +2,14 @@
 
 Initial review: 2026-12-09. Canonical destination list: backend/utils/countries.py
 (ISO territories plus XK); no separate country roster. Initial editorial guides:
-GB and HK. Every other destination is explicitly pending, not an inferred visa rule.
+GB, HK and VN. Every other destination is explicitly pending, not an inferred visa rule.
 The guides contain English and Vietnamese summaries; the UI and liability notice
 use all ten existing reading languages. Other guide translations remain pending
 and are explicitly labelled as English fallback.
 
 ## Routes and data
 
-- /boards/visas — searchable destination directory, subject to visitor agreement.
+- /boards/visas — standalone searchable destination directory; available to guests after the existing anonymous visitor agreement. No account, registration, login, or JWT is required. The global job-board header links to it.
 - /boards/visas/<ISO> — guide or pending status, linked from each vacancy page.
 - /boards/visas/updates — confirmed changes, destination filter.
 - /visa-updates.atom?country=HK — public read-only subscription (no visitor
@@ -28,8 +28,7 @@ requests. A filesystem lock and atomic JSON replacement protect state across wor
 restarts. Sources are individually due every 24 hours, with backoff on failures.
 Respect robots.txt, crawl delay, request rate, Retry-After, access denial; do not
 follow unreviewed redirects or accept contracts. Verify returned content and anchor.
-HTML text fingerprints ignore markup/whitespace changes. PDF sources need a
-separate verified extraction adapter before onboarding. Broad page changes are
+HTML text fingerprints ignore markup/whitespace changes. Official text PDFs have a bounded text-extraction adapter (8 MB, 100 pages); invalid/encrypted/image-only PDFs fail safely. PDFs remain original citations, with article/page locators in claims. Static laws and notices do not by themselves detect future legislation at a different URL; additional official new-legislation monitors are still needed. Broad page changes are
 candidates, not legal determinations. The first successful check establishes a
 baseline without a feed item. Failed checks retain the last known guidance.
 
@@ -61,3 +60,7 @@ failed. The initial phase has no confirmed historical changes and no test notice
 in production. Remaining work: all destination guides, remaining guide translations,
 more targeted source extraction (including PDFs and structured official amendments),
 and confirmation of real scheduled production checks.
+
+## Follow-up 2026-12-09
+
+Production smoke run 48195125920 verified guest navigation and locale persistence; 13/15 source checks succeeded, while two legacy /en/ Hong Kong URLs served non-document content. Replaced those with directly verified /eng/ official sources under new IDs (no artificial change events). The Vietnam guide uses the March 2026 consolidated immigration law and Decree 393/2026/NĐ-CP (effective December 5, 2026); its sources are new baselines, not historical feed announcements. Confirm actual production reachability of the PDF and e-visa sources before claiming monitoring success. The source registry may retain retired HK source rows in persistent storage, but the directory counts only active sources.

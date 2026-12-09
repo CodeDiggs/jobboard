@@ -27,17 +27,21 @@ def main():
             page.locator('input[name="agree"]').check()
             page.locator('button[value="accept"]').click()
         expect(page.locator(".visa-grid")).to_be_visible(timeout=60000)
+        expect(page.locator(".visa-guest")).to_be_visible()
+        assert page.locator('input[type="password"]').count() == 0
         expect(page.locator('.visa-grid li')).to_have_count(250)
         page.get_by_role('searchbox').fill("Hong Kong")
         page.locator('.visa-filter button[type="submit"]').click()
         page.locator('a[href="/boards/visas/HK"]').click()
         expect(page.locator('a[href*="immd.gov.hk"]').first).to_be_visible()
+        expect(page.locator('a[href*="/eng/services/fee-tables/"]').first).to_be_visible()
         page.locator('select[name="lang"]').select_option("vi")
         page.locator('.visa-language button').click()
         expect(page.locator("html")).to_have_attribute("lang", "vi")
         expect(page.get_by_role("heading", level=1)).to_contain_text("Hướng dẫn thị thực")
         page.locator('a[href="/?country=HK"]').click()
         expect(page.locator('a[href="/boards/visas/HK"]')).to_be_visible(timeout=60000)
+        expect(page.locator('header a[href="/boards/visas"]')).to_be_visible()
         page.locator('a[href="/boards/visas/HK"]').click()
         expect(page.locator("html")).to_have_attribute("lang", "vi")
         page.locator('a[href="/boards/visas/updates?country=HK"]').click()
@@ -47,6 +51,10 @@ def main():
         expect(page.locator('a[href*="gov.uk/check-uk-visa"]').first).to_be_visible()
         expect(page.locator('a[href="/terms"]').first).to_be_visible()
         print("LIVE APPLICANT PATH: directory, agreement, search, GB/HK guides, language persistence, vacancy link and filtered Atom passed", flush=True)
+        page.goto(ORIGIN + "/boards/visas/VN", wait_until="domcontentloaded")
+        expect(page.get_by_role("heading", level=1)).to_contain_text("Việt Nam")
+        expect(page.locator('a[href*="470855-1793261114"]').first).to_be_visible()
+        expect(page.locator(".visa-guest")).to_contain_text("Không cần tài khoản")
         # Independent production checker, not a synthetic test injection.
         for attempt in range(12):
             response = page.request.get(ORIGIN + "/api/visa-directory", timeout=20000)
@@ -57,7 +65,7 @@ def main():
                 break
             time.sleep(10)
         assert data["total"] == 250
-        assert data["verified"] >= 2
+        assert data["verified"] >= 3
         print("PRODUCTION VISA COVERAGE", json.dumps({
             "total": data["total"], "verified": data["verified"], "published": data["published"],
             "sources": [{"code": d["code"], "status": d["status"], "last_success": d["last_success"],

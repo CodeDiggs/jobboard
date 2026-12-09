@@ -9,7 +9,7 @@ from agreed_client import agreed_client
 from app import create_app
 from utils.countries import COUNTRIES
 from utils.visa_monitor import (GUIDES, apply_failure, apply_success, empty_state,
-                                fingerprint, snapshot, load_state, save_state, CheckFailure, run_due)
+                                fingerprint, snapshot, pdf_snapshot, load_state, save_state, CheckFailure, run_due)
 
 
 class VisaMonitorTests(unittest.TestCase):
@@ -62,6 +62,22 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(apply_success(self.state, "GB", self.source, ambiguous, self.now + 3), "review")
         self.assertEqual(len(self.state["updates"]), 1)
 
+    def test_pdf_text_and_metadata_changes(self):
+        from unittest.mock import Mock
+        text = "Official permit requirements. Workers must obtain authorization before they begin employment in this country."
+        reader = Mock(is_encrypted=False, pages=[Mock()])
+        reader.pages[0].extract_text.return_value = text
+        with patch("pypdf.PdfReader", return_value=reader):
+            before = pdf_snapshot(b"%PDF-1.7 original", "Official permit")
+            reader.pages[0].extract_text.return_value = text.replace("Workers must", "Workers  must\n")
+            self.assertEqual(before, pdf_snapshot(b"%PDF-1.7 metadata changed", "Official permit"))
+            reader.pages[0].extract_text.return_value = text.replace("authorization", "a work permit")
+            self.assertNotEqual(before, pdf_snapshot(b"%PDF-1.7 amended", "Official permit"))
+            with self.assertRaises(ValueError):
+                pdf_snapshot(b"%PDF-1.7 unrelated", "Unrelated law")
+        with self.assertRaises(ValueError):
+            pdf_snapshot(b"<html>error</html>", "Official permit")
+
     def test_failed_check_keeps_last_verified_guide_and_feed(self):
         apply_success(self.state, "GB", self.source, {"digest": self.before, "fee": "135"}, self.now)
         apply_success(self.state, "GB", self.source, self.after, self.now + 1, [self.entry])
@@ -103,7 +119,7 @@ class VisaDirectoryTests(unittest.TestCase):
         with patch("requests.Session.request", side_effect=AssertionError("Browsing must never contact authorities")):
             data = self.client.get("/api/visa-directory").get_json()
             self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
-            self.assertEqual(data["verified"], 2)
+            self.assertEqual(data["verified"], 3)
             self.assertEqual(len(data["destinations"]), 250)
             gb = self.client.get("/boards/visas/GB")
             hk = self.client.get("/boards/visas/HK")
@@ -111,7 +127,14 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"gov.uk/check-uk-visa", gb.data)
             self.assertEqual(hk.status_code, 200)
             self.assertIn(b"immd.gov.hk", hk.data)
-            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/VN").data)
+            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/CA").data)
+            vn = self.client.get("/boards/visas/VN")
+            self.assertEqual(vn.status_code, 200)
+            self.assertIn(b"393/2026", vn.data)
+            self.assertIn(b"#page=22", vn.data)
+            self.assertIn(b"No account or login required.", vn.data)
+            self.assertIn(b"/eng/services/fee-tables/", hk.data)
+            self.assertIn(b"/eng/useful_information/dont-employ-illegal.html", hk.data)
             self.assertIn(b"HK", self.client.get("/boards/visas?q=Hong+Kong").data)
             self.assertEqual(self.client.get("/boards/visas/ZZ").status_code, 404)
 
@@ -125,6 +148,24 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn("Hướng dẫn thị thực".encode(), response.data)
         self.assertIn("Hồng Kông".encode(), response.data)
         self.assertIn(b"/terms", response.data)
+
+    def test_visitor_agreement_only_no_account(self):
+        # The real acceptance flow creates a receipt, not a user account or JWT.
+        from extensions import db
+        from models import User, VisitorAgreement
+        guest = self.app.test_client()
+        self.assertEqual(guest.get("/boards/visas").status_code, 303)
+        guest = agreed_client(self.app)
+        with self.app.app_context():
+            self.assertEqual(db.session.query(User).count(), 0)
+            self.assertGreaterEqual(db.session.query(VisitorAgreement).count(), 1)
+        for url in ("/boards/visas", "/boards/visas/HK", "/boards/visas/VN",
+                    "/boards/visas/updates", "/boards/visas?q=Hong+Kong"):
+            result = guest.get(url)
+            self.assertEqual(result.status_code, 200, url)
+            self.assertIn(b"No account or login required.", result.data)
+            self.assertNotIn(b'name="password"', result.data)
+        self.assertEqual(guest.get("/visa-updates.atom").status_code, 200)
 
     def test_atom_is_public_and_initially_empty(self):
         response = self.app.test_client().get("/visa-updates.atom?country=HK")
