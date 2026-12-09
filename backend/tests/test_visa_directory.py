@@ -246,6 +246,32 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertIn(b"Automated access denied; manual verification required", response.data)
 
+    def test_us_access_denials_preserved_and_legal_source_candidate(self):
+        data = self.client.get("/api/visa-directory").get_json()
+        us = next(d for d in data["destinations"] if d["code"] == "US")
+        denied = [s for s in us["sources"] if s["url"].startswith("https://travel.state.gov/")]
+        self.assertEqual(len(denied), 10)
+        self.assertTrue(all(s["status"] == "manual" for s in denied))
+        alternative = next(s for s in us["sources"] if s["id"] == "us-proclamation-10998-gpo")
+        self.assertNotEqual(alternative.get("monitoring"), "manual")
+        self.assertEqual(alternative.get("status", "never"), "never")
+        self.assertIn(b"govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
+                      self.client.get("/boards/visas/US").data)
+
+    def test_atom_probe_reports_exact_edition_without_caching(self):
+        from utils.visa_release import release_edition
+        guest = self.app.test_client()
+        normal = guest.get("/visa-updates.atom")
+        probe = guest.get("/visa-updates.atom?__visa_probe=fixture")
+        self.assertEqual(normal.status_code, 200)
+        self.assertEqual(probe.status_code, 200)
+        self.assertEqual(normal.headers["X-Visa-Edition"], release_edition())
+        self.assertEqual(probe.headers["X-Visa-Edition"], release_edition())
+        self.assertTrue(normal.cache_control.public)
+        self.assertEqual(normal.cache_control.max_age, 300)
+        self.assertTrue(probe.cache_control.no_store)
+        self.assertEqual(normal.data, probe.data)
+
     def test_atom_is_public_and_initially_empty(self):
         response = self.app.test_client().get("/visa-updates.atom?country=HK")
         self.assertEqual(response.status_code, 200)
