@@ -10,6 +10,8 @@ After [PR #152](https://github.com/CodeDiggs/jobboard/pull/152), the production 
 
 Website collections have individual refresh rules. ACER checks for changes every 15 minutes. Work in Belize rechecks on a visitor request once its 15-minute cache expires. Widget publishers control their own updates. Ordinary directory links leave individual listing availability with the publisher.
 
+At 13:29 UTC the production worker published Singapore’s confirmed empty commission snapshot. For the 24 hours ending December 9 at 13:30 UTC, all 45 enabled indexed sources published at least once, with 730 successful publications and 183 failed attempts across 13 sources. The counts include successful empty snapshots. They do not measure compliance with every polling interval. [PR #153](https://github.com/CodeDiggs/jobboard/pull/153) also preserves each affected indexed publisher’s rate-limit deadline across worker restarts.
+
 The Government of Montserrat portal advertised two local vacancies, Medical Technologist and Marine Data Manager. Its linking terms require the linking site to defend it against claims. CodeDiggs declined those terms and requested a written fee-free waiver. Zoho confirmed delivery. Montserrat retains its separate CaribbeanJobs referral while a publisher response is pending. [Medical Technologist](https://gomjobs.com/job.php?v=674) · [Marine Data Manager](https://gomjobs.com/job.php?v=676) · [Portal terms](https://gomjobs.com/)
 
 NAV acknowledged the production HTTP 401 and said it would consult a developer. It invited a follow-up on December 11 if the issue remains open. The Svalbard collection had zero cards at the December 9 check.
