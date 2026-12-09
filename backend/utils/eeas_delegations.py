@@ -109,11 +109,18 @@ def detail(soup, code, url, now, *, office=None):
         return None
     location = plain(article.select_one(".field--name-field-location-text .field__item"))
     country = COUNTRIES[code].name
-    # The Geneva mission's reviewed intake uses section-specific addresses on its original notice.
-    if namespace == "un-geneva":
-        contact = article.find("a", href=re.compile(r"^mailto:delegation-geneva-[\w.-]+@eeas\.europa\.eu$", re.I))
-        if not funded or not contact or location.casefold() not in {"geneva", "geneva, switzerland"}:
+    if namespace in {"un-geneva", "world-trade-organization-wto"}:
+        mailbox = (r"^mailto:delegation-geneva-[\w.-]+@eeas\.europa\.eu$" if namespace == "un-geneva"
+                   else r"^mailto:delegation-geneva-internship-wto@eeas\.europa\.eu$")
+        if not funded or location.casefold() not in {"geneva", "geneva, switzerland"}:
             return None
+        if not article.find("a", href=re.compile(mailbox, re.I)):
+            return None
+        if namespace == "world-trade-organization-wto":
+            forms = (urljoin(url, link["href"]) for link in article.select("a[href]")
+                     if "application form" in plain(link).casefold())
+            if not any(form.startswith(HOST + "/sites/default/files/") for form in forms):
+                return None
     country_only = location.casefold() in {"", country.casefold()}
     city_in_notice = country_only and re.search(r"\bLOCATION\s*:\s*" + re.escape(city) + r"\b", notice, re.I)
     if city.casefold() not in location.casefold() and not city_in_notice:
