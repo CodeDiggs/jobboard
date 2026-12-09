@@ -242,6 +242,46 @@ def exercise_vietnamese(browser, origin):
         context.close()
 
 
+def exercise_slow_listing_refresh(browser, origin):
+    context = agreed_context(browser, origin, locale="en-US")
+    try:
+        page = context.new_page()
+        page.add_init_script("""
+            window.EventSource = class {
+                constructor() { window.testStream = this; }
+                close() {}
+            };
+            const fetchFromSite = window.fetch.bind(window);
+            window.jobReads = [];
+            window.fetch = async (input, init) => {
+                const url = new URL(input, location.href);
+                if (url.pathname !== "/api/jobs") return fetchFromSite(input, init);
+                const first = window.jobReads.length === 0;
+                await new Promise(release => window.jobReads.push({release, signal: init.signal}));
+                const jobs = first ? [{id: 301, title: "Fixture vacancy", country: "Czechia"}] : [];
+                return Response.json({jobs, total: jobs.length, page: 1, pages: 1});
+            };
+        """)
+        page.route("**/api/listing-version", lambda route: route.fulfill(json={"revision": "ready"}))
+        page.goto(origin)
+        page.locator('a.country-card[href*="country=CZ"]').click()
+        page.wait_for_function("window.jobReads.length > 0")
+        for revision in ("one", "two", "three"):
+            page.evaluate("""async revision => {
+                window.testStream.onmessage({data: revision});
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            }""", revision)
+        assert page.evaluate("window.jobReads.length === 1 && !window.jobReads[0].signal.aborted")
+        page.evaluate("window.jobReads[0].release()")
+        page.wait_for_function("window.jobReads.length === 2")
+        expect(page.get_by_role("heading", name="Fixture vacancy")).to_have_count(1)
+        page.evaluate("window.jobReads[1].release()")
+        expect(page.locator("article.job-card")).to_have_count(0)
+        assert page.evaluate("window.jobReads.length") == 2
+    finally:
+        context.close()
+
+
 def exercise_refresh_translation_progress(browser, origin):
     context = agreed_context(browser, origin, locale="zh-CN", viewport={"width": 1366, "height": 850})
     try:
@@ -1048,6 +1088,7 @@ def run():
                         exercise_localized_forms(browser, origin)
                     exercise_localized_country_in_workplace(browser, origin)
                     exercise_detail_carry(browser, origin)
+                    exercise_slow_listing_refresh(browser, origin)
                     exercise_refresh_translation_progress(browser, origin)
                     exercise_vietnamese(browser, origin)
                     exercise_location_language(browser, origin)

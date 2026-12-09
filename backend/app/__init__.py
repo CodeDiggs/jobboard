@@ -58,9 +58,10 @@ def create_app(config=None):
     app.cli.add_command(source_coverage)
     app.cli.add_command(setup_billing_portal)
     with app.app_context():
-        from models import deadline_index
+        from models import deadline_index, job_location_index
         db.create_all()
         # create_all skips indexes on tables created by older releases.
         deadline_index.create(db.engine, checkfirst=True)
+        job_location_index.create(db.engine, checkfirst=True)
         upgrade_usajobs_places()
     return app
