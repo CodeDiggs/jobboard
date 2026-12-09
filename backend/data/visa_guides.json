@@ -1,0 +1,273 @@
+{
+  "GB": {
+    "verified": "2026-12-09",
+    "checker": "https://www.gov.uk/check-uk-visa",
+    "sources": [
+      {
+        "id": "gb-visitor",
+        "url": "https://www.gov.uk/standard-visitor",
+        "heading": "Overview; Check if you need a visa; If you have to apply",
+        "anchor": "Standard Visitor"
+      },
+      {
+        "id": "gb-business",
+        "url": "https://www.gov.uk/standard-visitor/visit-on-business",
+        "heading": "Visit on business",
+        "anchor": "attend interviews"
+      },
+      {
+        "id": "gb-switch",
+        "url": "https://www.gov.uk/skilled-worker-visa/switch-to-this-visa",
+        "heading": "Who cannot apply to switch to this visa",
+        "anchor": "Who cannot apply to switch"
+      },
+      {
+        "id": "gb-transit",
+        "url": "https://www.gov.uk/transit-visa",
+        "heading": "Overview; If you're going through UK border control",
+        "anchor": "48 hours"
+      },
+      {
+        "id": "gb-study",
+        "url": "https://www.gov.uk/standard-visitor/visit-to-study",
+        "heading": "If you're visiting to study at an accredited institution",
+        "anchor": "accredited institution"
+      },
+      {
+        "id": "gb-work",
+        "url": "https://www.gov.uk/skilled-worker-visa",
+        "heading": "Your job; How long you can stay",
+        "anchor": "certificate of sponsorship"
+      },
+      {
+        "id": "gb-fees",
+        "url": "https://www.gov.uk/skilled-worker-visa/how-much-it-costs",
+        "heading": "Application fees",
+        "anchor": "Application fees"
+      },
+      {
+        "id": "gb-check",
+        "url": "https://www.gov.uk/check-uk-visa",
+        "heading": "Check if you need a UK visa",
+        "anchor": "Check if you need a UK visa"
+      }
+    ],
+    "claims": [
+      {
+        "id": "gb-entry",
+        "topic": "visit",
+        "text": {
+          "en": "For people entering as Standard Visitors, the usual maximum stay is six months. Passport nationality and immigration status determine whether a visitor visa, electronic travel authorisation (ETA), or neither is required. Show funds and an intention to leave; entry is not guaranteed. The standard six-month visitor visa fee is £135. Use the official checker before booking.",
+          "vi": "Người nhập cảnh theo diện Standard Visitor thường được ở tối đa 6 tháng. Tùy quốc tịch ghi trên hộ chiếu và tình trạng cư trú, quý vị có thể cần thị thực thăm viếng, giấy phép du lịch điện tử (ETA), hoặc không cần cả hai. Phải chứng minh khả năng tài chính và ý định rời Anh; việc nhập cảnh không được bảo đảm. Phí thị thực thăm viếng thông thường tối đa 6 tháng là 135 bảng Anh. Hãy kiểm tra yêu cầu chính thức trước khi đặt vé."
+        },
+        "sources": [
+          "gb-visitor",
+          "gb-check"
+        ]
+      },
+      {
+        "id": "gb-business",
+        "topic": "business",
+        "text": {
+          "en": "Standard Visitors may attend meetings, negotiate contracts and undertake specified business activities. Ordinary paid or unpaid UK employment is not permitted; limited permitted paid engagements have separate conditions.",
+          "vi": "Người nhập cảnh theo diện Standard Visitor được dự họp, thương lượng hợp đồng và thực hiện một số hoạt động công tác được phép. Không được làm việc thông thường tại Anh, dù có lương hay không; một số hoạt động chuyên môn có thù lao được phép theo điều kiện riêng."
+        },
+        "sources": [
+          "gb-business",
+          "gb-visitor"
+        ]
+      },
+      {
+        "id": "gb-search",
+        "topic": "search",
+        "text": {
+          "en": "Genuine visitors may attend job interviews. A visitor cannot switch to the Skilled Worker visa from within the UK; if hired under that route, leave and obtain the appropriate permission before beginning work. An interview or job offer is not work authorization.",
+          "vi": "Khách nhập cảnh đúng mục đích thăm viếng được dự phỏng vấn tuyển dụng. Không thể chuyển từ diện thăm viếng sang thị thực Skilled Worker ngay tại Anh. Nếu được tuyển theo diện này, cần rời Anh và xin giấy phép phù hợp trước khi bắt đầu làm việc. Buổi phỏng vấn hoặc thư mời nhận việc không phải là giấy phép lao động."
+        },
+        "sources": [
+          "gb-business",
+          "gb-switch"
+        ]
+      },
+      {
+        "id": "gb-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Transit requirements depend on nationality, existing visas and whether border control is crossed. A Direct Airside Transit visa may be needed when remaining airside; a Visitor in Transit visa covers eligible connections through border control of up to 48 hours. Use the official checker for exemptions.",
+          "vi": "Yêu cầu quá cảnh tùy quốc tịch, thị thực đang có và việc có qua cửa kiểm soát nhập cảnh hay không. Có thể cần thị thực quá cảnh tại khu vực quốc tế nếu không nhập cảnh; diện Visitor in Transit áp dụng cho trường hợp đủ điều kiện đi qua cửa kiểm soát nhập cảnh và rời Anh trong vòng 48 giờ. Hãy dùng công cụ chính thức để kiểm tra các trường hợp miễn."
+        },
+        "sources": [
+          "gb-transit",
+          "gb-check"
+        ]
+      },
+      {
+        "id": "gb-study",
+        "topic": "study",
+        "text": {
+          "en": "Visitors can generally study for up to six months at an accredited institution subject to the visitor rules. Longer courses generally require a Student visa or, for qualifying English courses of up to 11 months, a short-term study visa. Check the particular course and status.",
+          "vi": "Khách thăm viếng thường được học tối đa 6 tháng tại cơ sở được công nhận, nếu đáp ứng điều kiện của diện thăm viếng. Khóa học dài hơn thường cần thị thực Student, hoặc thị thực học ngắn hạn đối với khóa tiếng Anh đủ điều kiện tối đa 11 tháng. Hãy kiểm tra theo khóa học và tình trạng cư trú cụ thể."
+        },
+        "sources": [
+          "gb-study"
+        ]
+      },
+      {
+        "id": "gb-work",
+        "topic": "work",
+        "text": {
+          "en": "Applicants without an existing right to work need suitable permission. The Skilled Worker route generally requires a confirmed offer from a Home Office-approved employer, a certificate of sponsorship, an eligible occupation and the applicable salary and English requirements. Permission can last up to five years; a change of employer or role can require an update. Other routes exist; a vacancy is not evidence of offered sponsorship.",
+          "vi": "Người chưa có quyền làm việc cần xin giấy phép phù hợp. Diện Skilled Worker thường yêu cầu thư mời nhận việc đã được xác nhận từ doanh nghiệp được Bộ Nội vụ Anh chấp thuận, giấy chứng nhận bảo lãnh, nghề đủ điều kiện và đáp ứng yêu cầu về mức lương cũng như tiếng Anh. Thời hạn có thể đến 5 năm; đổi công việc hoặc doanh nghiệp có thể phải cập nhật thị thực. Còn có các diện khác; tin tuyển dụng không đồng nghĩa với việc doanh nghiệp có bảo lãnh."
+        },
+        "sources": [
+          "gb-work"
+        ]
+      },
+      {
+        "id": "gb-fees",
+        "topic": "fees",
+        "text": {
+          "en": "For standard Skilled Worker applications from outside the UK, the listed fee is £819 for up to three years or £1,618 for longer; other rates and exceptions apply. The usual health surcharge is £1,035 per year. Check the official fee page for your circumstances.",
+          "vi": "Đối với hồ sơ Skilled Worker thông thường nộp từ ngoài Anh, phí công bố là 819 bảng Anh cho thời hạn tối đa 3 năm hoặc 1.618 bảng Anh cho thời hạn dài hơn; các mức phí và ngoại lệ khác cũng được áp dụng. Phụ phí y tế thông thường là 1.035 bảng Anh mỗi năm. Hãy kiểm tra trang phí chính thức theo trường hợp của mình."
+        },
+        "sources": [
+          "gb-fees"
+        ]
+      }
+    ]
+  },
+  "HK": {
+    "verified": "2026-12-09",
+    "checker": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+    "sources": [
+      {
+        "id": "hk-entry",
+        "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+        "heading": "Part I; Part II; nationality table and remarks",
+        "anchor": "Visit Visa / Entry Permit Requirements"
+      },
+      {
+        "id": "hk-business",
+        "url": "https://www.immd.gov.hk/eng/services/visas/permissible-activities.html",
+        "heading": "General; Business-related activities; facilitation schemes",
+        "anchor": "Business-related activities"
+      },
+      {
+        "id": "hk-study",
+        "url": "https://www.immd.gov.hk/eng/services/visas/study.html",
+        "heading": "Entry for Study; application instructions",
+        "anchor": "Students"
+      },
+      {
+        "id": "hk-work",
+        "url": "https://www.immd.gov.hk/eng/services/visas/GEP.html",
+        "heading": "Eligibility Criteria; supporting documents; Extension of Stay",
+        "anchor": "General Employment Policy"
+      },
+      {
+        "id": "hk-employer",
+        "url": "https://www.immd.gov.hk/en/faq/visit-transit/dont-employ-illegal.html",
+        "heading": "Employers Should Inspect Documents of Job-Seekers",
+        "anchor": "lawfully employable"
+      },
+      {
+        "id": "hk-fees",
+        "url": "https://www.immd.gov.hk/en/services/hk-visas/fee-table.html",
+        "heading": "Fee Tables; entry permits",
+        "anchor": "Fee Tables"
+      },
+      {
+        "id": "hk-residence",
+        "url": "https://www.immd.gov.hk/eng/services/visas/overseas-chinese-entry-arrangement.html",
+        "heading": "Entry arrangements for Mainland, Macao, Taiwan and overseas Chinese residents",
+        "anchor": "Entry Arrangements"
+      }
+    ],
+    "claims": [
+      {
+        "id": "hk-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Hong Kong SAR has its own immigration rules. Rights of abode or landing and certain travel documents carry exemptions. Other visitors must use the official passport-specific table: for example, ordinary Canadian passport holders may visit visa-free for 90 days and British citizens for 180 days; other passports require advance permission or registration. Have sufficient funds and, where required, onward travel. Mainland, Macao and Taiwan residents have separate arrangements.",
+          "vi": "Hồng Kông có quy định nhập cảnh riêng. Người có quyền cư trú, quyền nhập cảnh hoặc một số giấy tờ đi lại nhất định được miễn theo quy định. Khách khác cần tra bảng theo hộ chiếu: chẳng hạn, người có hộ chiếu phổ thông Canada được thăm viếng miễn thị thực 90 ngày, công dân Anh 180 ngày; hộ chiếu khác có thể cần giấy phép hoặc đăng ký trước. Cần có đủ tiền và vé đi tiếp nếu được yêu cầu. Người cư trú tại Trung Quốc đại lục, Ma Cao và Đài Loan có quy định riêng."
+        },
+        "sources": [
+          "hk-entry",
+          "hk-residence"
+        ]
+      },
+      {
+        "id": "hk-business",
+        "topic": "business",
+        "text": {
+          "en": "Visitors may conduct specified business activities, such as attending short meetings, concluding contracts and attending trade fairs without direct sales. Narrow facilitation schemes cover certain invited short-term activities. Ordinary employment, joining or establishing a business and enrollment as a student are prohibited on visitor conditions.",
+          "vi": "Khách thăm viếng được thực hiện một số hoạt động công tác, chẳng hạn dự các cuộc họp ngắn, ký hợp đồng và tham dự hội chợ mà không bán hàng trực tiếp. Một số chương trình tạo thuận lợi áp dụng cho hoạt động ngắn hạn theo lời mời đủ điều kiện. Không được làm việc thông thường, thành lập hoặc tham gia kinh doanh hay nhập học khi đang ở diện thăm viếng."
+        },
+        "sources": [
+          "hk-business",
+          "hk-entry"
+        ]
+      },
+      {
+        "id": "hk-search",
+        "topic": "search",
+        "text": {
+          "en": "The published visitor activity list does not expressly resolve ordinary job interviews. Confirm this purpose directly with the Immigration Department before travel; do not assume job-seeking is permitted. Visitors may not take paid or unpaid employment and changes of status after arrival are normally not allowed except in unusual circumstances.",
+          "vi": "Danh mục hoạt động dành cho khách thăm viếng chưa nêu rõ việc dự phỏng vấn tuyển dụng thông thường. Hãy xác nhận mục đích này trực tiếp với Sở Di trú Hồng Kông trước khi đi; không tự suy đoán rằng được phép tìm việc. Khách thăm viếng không được làm việc có lương hoặc không lương và thông thường không được đổi tình trạng nhập cảnh sau khi đến, trừ trường hợp đặc biệt."
+        },
+        "sources": [
+          "hk-business",
+          "hk-entry"
+        ]
+      },
+      {
+        "id": "hk-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Check the visa table's remarks for your passport even for an airside connection. Certain nationals require a visa even if they remain in the international transit area. Do not assume that a visa for mainland China covers Hong Kong.",
+          "vi": "Ngay cả khi chỉ nối chuyến trong khu vực quốc tế, hãy kiểm tra ghi chú trong bảng thị thực theo hộ chiếu. Công dân một số nước vẫn phải có thị thực dù không ra khỏi khu vực quá cảnh. Không nên cho rằng thị thực Trung Quốc đại lục cũng có hiệu lực tại Hồng Kông."
+        },
+        "sources": [
+          "hk-entry"
+        ]
+      },
+      {
+        "id": "hk-study",
+        "topic": "study",
+        "text": {
+          "en": "People without an existing status allowing study should apply for the appropriate study visa or entry permit; admission requirements and local sponsorship depend on the programme and residence status. Apply through the Immigration Department's study instructions rather than assuming visitor entry permits school enrollment.",
+          "vi": "Người chưa có tình trạng cư trú cho phép học tập cần xin thị thực hoặc giấy phép nhập cảnh để học phù hợp. Điều kiện nhập học và bảo lãnh tại địa phương tùy chương trình và tình trạng cư trú. Hãy làm theo hướng dẫn học tập của Sở Di trú, không nên cho rằng diện thăm viếng cho phép nhập học."
+        },
+        "sources": [
+          "hk-study",
+          "hk-entry"
+        ]
+      },
+      {
+        "id": "hk-work",
+        "topic": "work",
+        "text": {
+          "en": "For qualifying professionals who lack a right to work, the General Employment Policy (GEP) generally requires a genuine vacancy, a confirmed relevant job offer, suitable qualifications or experience and market-level remuneration. Employers submit the contract and business evidence, and must check employment eligibility. Initial GEP permission is generally the shorter of 36 months and the employment contract. Mainland residents and other excluded groups must use their applicable route; see official criteria.",
+          "vi": "Đối với chuyên gia đủ điều kiện nhưng chưa có quyền làm việc, Chính sách Việc làm Chung (GEP) thường yêu cầu vị trí tuyển dụng có thật, thư mời nhận việc phù hợp đã được xác nhận, bằng cấp hoặc kinh nghiệm thích hợp và mức đãi ngộ tương đương thị trường. Doanh nghiệp nộp hợp đồng cùng giấy tờ chứng minh hoạt động và phải kiểm tra quyền làm việc. Thời hạn GEP ban đầu thường là 36 tháng hoặc thời hạn hợp đồng nếu ngắn hơn. Người cư trú tại Trung Quốc đại lục và các nhóm không thuộc diện này cần chọn diện phù hợp theo tiêu chí chính thức."
+        },
+        "sources": [
+          "hk-work",
+          "hk-employer",
+          "hk-residence"
+        ]
+      },
+      {
+        "id": "hk-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The official fee table lists HK$330 for a single-entry permit outside the specified schemes; different fees apply to specified schemes, including application and issuance fees. Check the fee schedule and your scheme before paying.",
+          "vi": "Bảng phí chính thức công bố mức 330 đô la Hồng Kông cho giấy phép nhập cảnh một lần ngoài các chương trình được chỉ định; các chương trình được chỉ định có mức phí khác, gồm phí nộp hồ sơ và phí cấp giấy phép. Hãy kiểm tra bảng phí và diện hồ sơ trước khi thanh toán."
+        },
+        "sources": [
+          "hk-fees",
+          "hk-work"
+        ]
+      }
+    ]
+  }
+}

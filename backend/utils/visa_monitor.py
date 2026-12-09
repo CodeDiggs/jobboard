@@ -1,0 +1,258 @@
+"""Conservative, persistent visa monitoring. Never infer law from a page diff."""
+import hashlib
+import json
+import logging
+import os
+import re
+import time
+import unicodedata
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
+
+import requests
+from bs4 import BeautifulSoup
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+GUIDES = json.loads((DATA / "visa_guides.json").read_text(encoding="utf-8"))
+TRANSITIONS = json.loads((DATA / "visa_transitions.json").read_text(encoding="utf-8"))
+NOTICE = ("iJobBoard provides general information. Visa and work-permit rules can change and depend on your "
+          "circumstances. Confirm your requirements with the official authority before paying fees, traveling, "
+          "or starting work. For advice about your case, consult a qualified immigration professional. "
+          "To the extent permitted by applicable law, CodeDiggs LLC disclaims liability for losses arising "
+          "from reliance on this directory. Your non-waivable rights remain.")
+AGENT = "iJobBoardVisaMonitor/1.0 (+https://ijoboard.com/terms; support@ijoboard.com)"
+DAY = 86400
+MAX_BYTES = 4_000_000
+LOG = logging.getLogger("visa-monitor")
+
+
+def stamp(now):
+    return datetime.fromtimestamp(now, timezone.utc).isoformat()
+
+
+def normalize(text):
+    return " ".join(unicodedata.normalize("NFKC", text).split())
+
+
+def fingerprint(html, anchor):
+    doc = BeautifulSoup(html, "html.parser")
+    root = doc.select_one("main, [role=main], #content") or doc.body
+    if root is None:
+        raise ValueError("missing document content")
+    for node in root.select("script, style, noscript, nav, footer, header, form, [aria-hidden=true], .govuk-feedback"):
+        node.decompose()
+    text = normalize(root.get_text(" ", strip=True))
+    if normalize(anchor).casefold() not in text.casefold() or len(text) < 80:
+        raise ValueError("expected official passage not found")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+class CheckFailure(Exception):
+    def __init__(self, message, delay=3600):
+        super().__init__(message)
+        self.delay = delay
+
+
+def get_bytes(session, url, *, robots=False):
+    # The URLs are an editorial allowlist. Never follow an unreviewed redirect.
+    if urlsplit(url).scheme != "https" or urlsplit(url).username:
+        raise CheckFailure("not an approved HTTPS URL", DAY)
+    with session.get(url, timeout=(10, 25), stream=True, allow_redirects=False) as response:
+        if robots and response.status_code in (404, 410):
+            return None
+        if response.status_code != 200:
+            delay = DAY if response.status_code in (401, 403) or 300 <= response.status_code < 400 else 3600
+            retry = response.headers.get("Retry-After", "")
+            if retry.isdigit():
+                delay = max(delay, int(retry))
+            elif retry:
+                from email.utils import parsedate_to_datetime
+                try:
+                    delay = max(delay, int(parsedate_to_datetime(retry).timestamp() - time.time()))
+                except (ValueError, TypeError, OverflowError):
+                    pass
+            raise CheckFailure("HTTP " + str(response.status_code), delay)
+        if not robots and "html" not in response.headers.get("Content-Type", "").lower():
+            raise CheckFailure("unexpected content type", DAY)
+        chunks = bytearray()
+        for block in response.iter_content(32768):
+            chunks.extend(block)
+            if len(chunks) > MAX_BYTES:
+                raise CheckFailure("source exceeds size limit", DAY)
+        return bytes(chunks).decode(response.encoding or "utf-8", errors="replace")
+
+
+def fetch_source(session, source, robots_cache):
+    parts = urlsplit(source["url"])
+    origin = parts.scheme + "://" + parts.netloc
+    if origin not in robots_cache:
+        try:
+            robots = get_bytes(session, origin + "/robots.txt", robots=True)
+            parser = RobotFileParser()
+            parser.parse((robots or "").splitlines())
+            robots_cache[origin] = parser
+        except (CheckFailure, requests.RequestException) as error:
+            robots_cache[origin] = error
+    parser = robots_cache[origin]
+    if isinstance(parser, Exception):
+        raise parser
+    if not parser.can_fetch(AGENT, source["url"]):
+        raise CheckFailure("robots.txt disallows access", DAY)
+    delay = parser.crawl_delay(AGENT) or 0
+    rate = parser.request_rate(AGENT)
+    if rate and rate.requests:
+        delay = max(delay, rate.seconds / rate.requests)
+    time.sleep(max(2, delay))
+    return fingerprint(get_bytes(session, source["url"]), source["anchor"])
+
+
+def empty_state():
+    return {"sources": {}, "updates": {}, "overrides": {}, "verified": {}}
+
+
+def load_state(path):
+    try:
+        state = json.loads(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return empty_state()
+    if not all(isinstance(state.get(k), dict) for k in empty_state()):
+        raise ValueError("invalid visa state")
+    return state
+
+
+def save_state(path, state):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w", encoding="utf-8") as handle:
+        json.dump(state, handle, ensure_ascii=False, sort_keys=True)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, path)
+
+
+def approved_transition(transitions, code, source, before, after):
+    """Match an explicitly reviewed exact transition; do not publish guessed edits."""
+    for entry in transitions:
+        if (entry.get("country"), entry.get("source"), entry.get("before"), entry.get("after")) != (
+                code, source["id"], before, after):
+            continue
+        claim = next((c for c in GUIDES[code]["claims"] if c["id"] == entry.get("claim")), None)
+        if not claim or source["id"] not in claim["sources"]:
+            continue
+        if not all(entry.get(k) for k in ("affected", "summary", "heading", "replacement", "reviewed")):
+            continue
+        if entry.get("url") != source["url"] and not (
+                str(entry.get("url", "")).startswith(source["url"] + "#")):
+            continue
+        if not entry.get("announced") and not entry.get("effective"):
+            continue
+        if not isinstance(entry["replacement"], dict) or not entry["replacement"].get("en"):
+            continue
+        return entry
+    return None
+
+
+def apply_success(state, code, source, digest, now, transitions=None):
+    if transitions is None:
+        transitions = TRANSITIONS
+    row = state["sources"].setdefault(source["id"], {})
+    row.update(country=code, url=source["url"], last_attempt=stamp(now),
+               last_success=stamp(now), next_due=now + DAY, status="ok", failures=0)
+    row.pop("error", None)
+    baseline = row.get("baseline")
+    if baseline is None:
+        row["baseline"] = digest
+        row["baseline_at"] = stamp(now)
+        return "baseline"
+    if baseline == digest:
+        row.pop("pending", None)
+        return "unchanged"
+    entry = approved_transition(transitions, code, source, baseline, digest)
+    if entry is None:
+        row["pending"] = digest
+        row["status"] = "review"
+        return "review"
+    # Stable ID: rechecks, retries and concurrent reads cannot duplicate a notice.
+    key = hashlib.sha256(f'{code}/{source["id"]}/{baseline}/{digest}'.encode()).hexdigest()
+    if key not in state["updates"]:
+        state["updates"][key] = {k: entry.get(k) for k in (
+            "country", "affected", "summary", "heading", "url", "announced", "effective")}
+        state["updates"][key]["published"] = stamp(now)
+        state["overrides"][entry["claim"]] = entry["replacement"]
+        # Verification is claim-specific, not an assertion that every rule was reviewed.
+        state["verified"][entry["claim"]] = entry["reviewed"]
+    row["baseline"] = digest
+    row.pop("pending", None)
+    return "published"
+
+
+def apply_failure(state, code, source, error, now):
+    row = state["sources"].setdefault(source["id"], {})
+    failures = row.get("failures", 0) + 1
+    delay = max(getattr(error, "delay", 3600), min(DAY, 3600 * 2 ** min(failures - 1, 5)))
+    row.update(country=code, url=source["url"], last_attempt=stamp(now), status="failed",
+               error=str(error)[:200], failures=failures, next_due=now + delay)
+    # Do not erase baseline, last success, pending review, public summaries or notices.
+
+
+def run_due(path, *, clock=time.time, fetch=fetch_source):
+    import fcntl
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.with_suffix(".lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        state = load_state(path)
+        with requests.Session() as session:
+            session.headers.update({"User-Agent": AGENT, "Accept": "text/html, text/plain;q=0.9"})
+            cache = {}
+            for code, guide in GUIDES.items():
+                for source in guide["sources"]:
+                    now = clock()
+                    if state["sources"].get(source["id"], {}).get("next_due", 0) > now:
+                        continue
+                    try:
+                        digest = fetch(session, source, cache)
+                        outcome = apply_success(state, code, source, digest, clock())
+                        if outcome == "review":
+                            row = state["sources"][source["id"]]
+                            LOG.warning("visa review %s before=%s after=%s", source["id"], row["baseline"], digest)
+                        else:
+                            LOG.info("visa check %s %s", source["id"], outcome)
+                    except (CheckFailure, requests.RequestException, ValueError) as error:
+                        apply_failure(state, code, source, error, clock())
+                        LOG.warning("visa check %s failed: %s", source["id"], str(error)[:200])
+                    save_state(path, state)
+
+
+def state_path(app):
+    from extensions import db
+    if app.config.get("VISA_STATE_PATH"):
+        return Path(app.config["VISA_STATE_PATH"])
+    with app.app_context():
+        filename = db.engine.url.database
+    if not filename or filename == ":memory:" or app.config.get("PUBLIC_PREVIEW"):
+        return None
+    return Path(filename).parent / "visa-monitor-v1.json"
+
+
+def read_public_state(app):
+    path = state_path(app)
+    return load_state(path) if path else empty_state()
+
+
+def run_loop(app):
+    path = state_path(app)
+    if path is None:
+        return
+    while True:
+        try:
+            run_due(path)
+        except Exception:
+            LOG.exception("visa monitoring cycle failed; existing verified guidance retained")
+        time.sleep(300)
