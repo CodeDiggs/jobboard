@@ -146,7 +146,7 @@ class VisaDirectoryTests(unittest.TestCase):
             data = self.client.get("/api/visa-directory").get_json()
             self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
             self.assertEqual(data["verified"], len(GUIDES))
-            self.assertTrue({"GB", "HK", "VN", "NZ", "AU"} <= set(GUIDES))
+            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US"} <= set(GUIDES))
             self.assertEqual(len(data["destinations"]), 250)
             gb = self.client.get("/boards/visas/GB")
             hk = self.client.get("/boards/visas/HK")
@@ -154,7 +154,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"gov.uk/check-uk-visa", gb.data)
             self.assertEqual(hk.status_code, 200)
             self.assertIn(b"immd.gov.hk", hk.data)
-            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/CA").data)
+            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/JP").data)
             vn = self.client.get("/boards/visas/VN")
             self.assertEqual(vn.status_code, 200)
             self.assertIn(b"393/2026", vn.data)
@@ -166,6 +166,19 @@ class VisaDirectoryTests(unittest.TestCase):
                 self.assertIn(authority, page.data)
                 self.assertIn(license_url, page.data)
                 self.assertIn(b"No account or login required.", page.data)
+            for code, authority, distinctive in (
+                    ("CA", b"laws-lois.justice.gc.ca", b"24 hours"),
+                    ("US", b"travel.state.gov", b"10998")):
+                response = self.client.get("/boards/visas/" + code)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(authority, response.data)
+                self.assertIn(distinctive, response.data)
+                self.assertIn(b"No account or login required.", response.data)
+            au_page = self.client.get("/boards/visas/AU")
+            self.assertIn(b"28 November 2026", au_page.data)
+            self.assertIn(b"8503", au_page.data)
+            self.assertIn(b"F2026L01503", au_page.data)
+            self.assertIn(b"legislation.gov.au/terms-of-use", au_page.data)
             for guide in GUIDES.values():
                 source_ids = {s["id"] for s in guide["sources"]}
                 self.assertEqual({c["topic"] for c in guide["claims"]}, {"visit", "business", "search", "transit", "study", "work", "fees"})
@@ -221,7 +234,12 @@ class VisaDirectoryTests(unittest.TestCase):
             au = next(d for d in data["destinations"] if d["code"] == "AU")
             self.assertTrue(au["verified"])
             self.assertEqual(au["status"], "manual")
-            self.assertTrue(all(s["status"] == "manual" for s in au["sources"]))
+            manual = [s for s in au["sources"] if s.get("monitoring") == "manual"]
+            automatic = [s for s in au["sources"] if s.get("monitoring") != "manual"]
+            self.assertEqual(len(manual), 9)
+            self.assertTrue(all(s["status"] == "manual" for s in manual))
+            self.assertTrue(automatic)
+            self.assertTrue(all(s.get("status", "never") == "never" for s in automatic))
             self.assertEqual(au["sources"][0]["last_success"], state["sources"][source["id"]]["last_success"])
             self.assertEqual(data["published"], 0)
             response = self.client.get("/boards/visas/AU")

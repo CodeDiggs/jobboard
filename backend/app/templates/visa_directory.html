@@ -82,6 +82,7 @@
   </ul></section>
   {% if code == "GB" %}<p lang="en">Official guidance: GOV.UK · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Summarized by iJobBoard; no government endorsement.</p>{% endif %}
           {% if guide.attribution %}<p lang="en">Official guidance: {{ guide.attribution.name }} · <a href="{{ guide.attribution.url }}">{{ guide.attribution.license }}</a>. Summarized by iJobBoard; no government endorsement.</p>{% endif %}
+  {% for credit in guide.get("additional_attributions", []) %}<p lang="en">Official guidance: {{ credit.name }} · <a href="{{ credit.url }}">{{ credit.license }}</a>. Summarized by iJobBoard; no government endorsement.</p>{% endfor %}
   {% else %}
   <p role="status">{{ labels.pending }}. {{ labels.noSource }}</p>
   <p><a href="mailto:support@ijoboard.com">iJobBoard support</a></p>
