@@ -192,12 +192,14 @@ class TranslationInputTests(unittest.TestCase):
 
     def test_detail_can_attempt_more_short_units_with_the_same_byte_budget(self):
         items = [ListingField('description', 'A unique sentence ' + str(i), 'en') for i in range(75)]
-        with patch.object(listing, 'translations_for', return_value={}), \
-             patch.object(listing, 'local_translations', return_value={}) as local:
+        with patch.dict(self.ctx.app.config, LOCAL_TRANSLATION_ENABLED=True), \
+             patch.object(listing, 'translations_for', return_value={}), \
+             patch.object(listing, 'memory_available', return_value=True), \
+             patch.object(listing, 'run_local_fields', return_value={}) as worker:
             listing.machine_translations(items, 'vi', detail=True)
-            self.assertEqual(local.call_args.kwargs, {'field_limit': listing.LOCAL_DETAIL_FIELDS})
+            self.assertEqual(len(worker.call_args.args[0]), listing.LOCAL_DETAIL_FIELDS)
             listing.machine_translations(items, 'vi')
-            self.assertFalse(local.call_args.kwargs)
+            self.assertEqual(len(worker.call_args.args[0]), listing.LOCAL_BATCH_FIELDS)
         items = [item._replace(text='a' * 999 + item.text) for item in items]
         keys = {item: i for i, item in enumerate(items)}
         batch = listing.TranslationCache().choose_local_batch(keys, {}, listing.LOCAL_DETAIL_FIELDS)

@@ -1,12 +1,14 @@
 import gzip
 import hashlib
 import io
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
 import unittest
 from unittest.mock import MagicMock, patch
 
-from flask import Flask
+from flask import Flask, current_app
 
 from scripts.audit_listing_languages import review_status, reviewed_facts_match
 from utils import listing_translation, offline_translation, translation_models
@@ -324,7 +326,7 @@ class OfflineListingTests(unittest.TestCase):
         self.assertEqual(translated['missing'], ['description'])
         self.assertEqual(translated['fields']['description'], 'Intro. 很遗憾，我们无法提供搬迁协助或签证担保。\n\nOther conditions.')
         self.assertIn(original, row['description'])
-        def translate_rest(fields, _target):
+        def translate_rest(fields, _target, *, detail):
             return {field: {'Intro.': '岗位介绍。', 'Other conditions.': '其他条件。'}[field.text] for field in fields}
         with patch.object(listing_translation, 'local_translations', side_effect=translate_rest):
             listing_translation.translate_listings([row], 'zh-Hans')
@@ -337,7 +339,7 @@ class OfflineListingTests(unittest.TestCase):
                   for i in range(listing_translation.LOCAL_BATCH_FIELDS + 3)]
         # The mock child returns only one completed field, like a native
         # translation child cut off by its CPU or wall-time budget.
-        def run(pending, target):
+        def run(pending, target, *, timeout):
             self.assertEqual(target, 'vi')
             return {pending[0]: 'Đã dịch đoạn văn'}
         with patch.object(listing_translation, 'run_local_fields', side_effect=run) as native, \
@@ -451,8 +453,58 @@ else:
         self.assertNotIn(keys[-1], cache.attempts)
         self.assertEqual(cache.lookup({'field': keys[-1]}), {'field': 'accepted'})
 
+    def test_cold_details_share_one_worker_and_waiters_reuse_the_result(self):
+        app = current_app._get_current_object()
+        field = ListingField('description', 'The employer provides training.', 'en')
+        values = {'vi': 'Nhà tuyển dụng tổ chức đào tạo.', 'fr': 'L’employeur propose une formation.'}
+        first_running, release = Event(), Event()
+        def translate(_fields, target, *, timeout):
+            if target == 'vi':
+                first_running.set()
+                self.assertTrue(release.wait(3))
+            return {field: values[target]}
+        def read(target, detail):
+            with app.app_context():
+                return listing_translation.local_translations([field], target, detail=detail)
+        with patch.object(listing_translation, 'LOCAL_BROWSE_WAIT_SECONDS', 0.05), \
+                patch.object(listing_translation, 'LOCAL_WORK_SECONDS', 3), \
+                patch.object(listing_translation, 'memory_available', return_value=True), \
+                patch.object(listing_translation, 'run_local_fields', side_effect=translate) as worker, \
+                ThreadPoolExecutor(max_workers=4) as pool:
+            first = pool.submit(read, 'vi', True)
+            try:
+                self.assertTrue(first_running.wait(2))
+                french = pool.submit(read, 'fr', True)
+                same = pool.submit(read, 'vi', True)
+                directory = pool.submit(read, 'es', False)
+                self.assertEqual(directory.result(timeout=2), {})
+                self.assertFalse(french.done())
+                self.assertFalse(same.done())
+            finally:
+                release.set()
+            self.assertEqual(first.result(), {field: values['vi']})
+            self.assertEqual(french.result(), {field: values['fr']})
+            self.assertEqual(same.result(), first.result())
+            self.assertEqual([call.args[1] for call in worker.call_args_list], ['vi', 'fr'])
+            self.assertLess(worker.call_args.kwargs['timeout'], 3)
+
+    def test_expired_detail_leaves_the_queue_and_does_not_start_a_child(self):
+        queue = listing_translation.LocalTranslationQueue()
+        current_app.extensions['local_translation_queue'] = queue
+        fields = [ListingField('description', 'The employer provides training.', 'en')]
+        with patch.object(listing_translation, 'LOCAL_WORK_SECONDS', 0.05), \
+                patch.object(listing_translation, 'memory_available', return_value=True), \
+                patch.object(listing_translation, 'run_local_fields', return_value={}) as worker:
+            with queue.turn(0) as owner:
+                self.assertTrue(owner)
+                self.assertEqual(listing_translation.local_translations(fields, 'vi', detail=True), {})
+                worker.assert_not_called()
+            listing_translation.local_translations(fields, 'fr', detail=True)
+            self.assertEqual(worker.call_count, 1)
+            self.assertGreater(worker.call_args.kwargs['timeout'], 0)
+
     def test_native_batch_uses_publisher_language_per_field_and_caches_by_text(self):
-        def run(fields, target):
+        def run(fields, target, *, timeout):
             self.assertEqual(target, 'zh-Hans')
             return {field: '译文' for field in fields if field.language == 'cs'}
         with patch.object(listing_translation, 'run_local_fields', side_effect=run) as native, \
@@ -473,7 +525,7 @@ else:
         original = '  Opening.\r\n\r\n  Pay EUR 40.00. \r\n🍀 Other tasks.\nDone.'
         row = {'title': 'Vacancy Notice: Driver', 'description': original}
         terms = {'Opening.': '🙂 招聘简介。', 'Done.': '完毕。'}
-        def translate(fields, _target):
+        def translate(fields, _target, *, detail):
             return {field: terms[field.text] for field in fields if field.text in terms}
         with patch.object(listing_translation, 'local_translations', side_effect=translate):
             listing_translation.translate_listings([row], 'zh-Hans')
