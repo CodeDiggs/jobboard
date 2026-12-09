@@ -71,14 +71,17 @@ function salaryPeriodsPreserved(source: string, value: string) {
   const clauses = payClauseSignatures(source);
   return clauses.length < 2 || JSON.stringify(clauses) === JSON.stringify(payClauseSignatures(value));
 }
-const code = `(?<![${word}])(?:${listingCodes.code})(?![${word}])`;
+const code = `(?<![${word}])(?:${listingCodes.code}|${listingCodes.caseInsensitiveCode})(?![${word}])`;
+const caseInsensitiveCode = new RegExp(`^(?:${listingCodes.caseInsensitiveCode})$`, "u");
 const facts = new RegExp(String.raw`https?://[^\s<>]+|[\w.%+-]+@[\w.-]+\.\w+|${code}|\d+(?:[.,/:–-]\d+)*|[%‰$€£¥₹₩₫]`, "gu");
 const czechRoleEnding = new RegExp(`(?<![${word}])${listingCodes.czechRoleEnding}(?![${word}])`, "giu");
 
 function listedFacts(text: string) {
   const endings = text.includes("CE") && text.includes("/")
     ? new Set(Array.from(text.matchAll(czechRoleEnding), match => match.index + match[0].length - 2)) : undefined;
-  return JSON.stringify(Array.from(text.matchAll(facts)).filter(match => !endings?.has(match.index)).map(match => match[0]).sort());
+  return JSON.stringify(Array.from(text.matchAll(facts))
+    .filter(match => !endings?.has(match.index))
+    .map(([value]) => caseInsensitiveCode.test(value) ? value.toUpperCase() : value).sort());
 }
 
 export async function deviceText(text: string, target: string, sourceHint?: string, salary = false, revision?: string | null): Promise<string | undefined> {

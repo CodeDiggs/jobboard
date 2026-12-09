@@ -9,6 +9,21 @@ from utils.translation_text import ListingField, facts_preserved, fixed_translat
 
 
 class EmploymentTermsTests(unittest.TestCase):
+    def test_machine_tool_code_keeps_its_identity_across_publisher_capitalization(self):
+        from scripts.audit_listing_languages import review_status
+        from utils.translation_text import fact_counts
+
+        for title in ('Cnc-operatör', 'CNC-operatör', 'cnc-operatörer'):
+            field = ListingField('title', title, 'sv', 'platsbanken')
+            for target in LANGUAGES:
+                self.assertEqual(review_status(field, target), 'reviewed', (title, target))
+        self.assertEqual(fact_counts('Cnc-operatör'), {'Cnc': 1})
+        self.assertTrue(facts_preserved('Cnc-operatör', 'CNC工作機械オペレーター'))
+        for source, value in [('Cnc-operatör', 'Nhân viên vận hành máy'), ('Cnc / CNC', 'CNC'),
+                              ('McNcson', 'CNC'), ('Cnc-20', 'CNC-21'), ('Cnc och EUR', 'CNC och eur'),
+                              ('https://example.org/Cnc', 'https://example.org/CNC')]:
+            self.assertFalse(facts_preserved(source, value))
+
     def test_municipal_job_and_public_services_remain_distinct_through_details(self):
         app = Flask(__name__)
         app.config.update(LOCAL_TRANSLATION_ENABLED=False)
