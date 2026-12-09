@@ -243,6 +243,8 @@ def constrained_text(field, target):
                     value = value[:1].upper() + value[1:]
                 add(match, value, 'sv')
     if target == 'vi' and field.kind == 'description':
+        for match in re.finditer(r'(?<=som )cnc-operatör(?:er)?(?= arbetar (?:du|ni|man)\b)', text, re.I):
+            add(match, 'nhân viên vận hành máy CNC', 'sv')
         for match, wording in employment_method_spans(text):
             add(match, wording, 'sv' if SWEDISH_METHOD_CONTEXT.search(text) else '')
         if domain == 'clinical':

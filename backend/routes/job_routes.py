@@ -14,7 +14,7 @@ from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
 from utils import forem, getonboard, himalayas, nav_feed, solid_jobs
 from utils.browse_filters import country_geography, matching_facts, requested_facts
 from utils.listing_translation import translate_listings
-from utils.swedish_assignments import needs_relief_context
+from utils.translation_text import needs_title_description
 from utils.site_language import LANGUAGES
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
@@ -116,8 +116,9 @@ def listing_response(source=None):
         result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in jobs],
                   "total": total, "page": page, "pages": pages}
         language = request.args.get("lang")
-        context_ids = [row["id"] for row in result["jobs"] if needs_relief_context(row)] if language in LANGUAGES else []
-        # Only ambiguous relief occupations need publisher prose on the card translation path.
+        context_ids = [row["id"] for row in result["jobs"] if needs_title_description(row)] if language in LANGUAGES else []
+        # Some occupational senses and named workplaces need corroboration from
+        # the original description. Keep that prose out of the card response.
         descriptions = {}
         if context_ids:
             descriptions = dict(db.session.execute(db.select(Job.id, Job.description).where(Job.id.in_(context_ids))).all())

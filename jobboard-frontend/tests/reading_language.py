@@ -317,6 +317,7 @@ def exercise_refresh_translation_progress(browser, origin):
                 page.evaluate("window.dispatchEvent(new Event('online'))")
             expect(page.get_by_role("button", name=expected, exact=True)).to_be_visible()
     finally:
+        page.unroute_all(behavior="wait")
         context.close()
     print("Passed translation retention across listing refreshes and invalidation on changed originals or policy", flush=True)
 
@@ -679,6 +680,37 @@ def exercise_shift_schedule(browser, origin):
         finally:
             context.close()
     print("Passed shift rotations, alternate weekends and negative conditions on mobile", flush=True)
+
+
+def exercise_named_workplace_and_machine_tasks(browser, origin):
+    context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
+    try:
+        page = context.new_page()
+        with page.expect_response(lambda r: "/api/jobs?" in r.url and "region=Dalum" in r.url and "lang=vi" in r.url) as result:
+            page.goto(origin + "/?country=SE&region=Dalum")
+        rows = result.value.json()["jobs"]
+        assert len(rows) == 2
+        assert all(not row.get("description") and row["translation"]["complete"] for row in rows)
+        for row in rows:
+            title = row["translation"]["fields"]["title"]
+            card = page.locator("article.job-card").filter(has=page.get_by_role("button", name=title, exact=True))
+            card.get_by_role("button", name="Xem chi tiết").click()
+            dialog = page.get_by_role("dialog")
+            expect(dialog.get_by_role("heading")).to_have_text(title)
+            description = dialog.locator(".description")
+            if row["id"] == 40:
+                expect(description).to_contain_text("Parkgården ở Dalum")
+                expect(description).to_contain_text("đang tuyển phụ tá điều dưỡng")
+            else:
+                expect(description).to_contain_text("gia công CNC")
+                expect(description).to_contain_text("đo kiểm kích thước")
+            expect(dialog.locator(".listing-language small")).to_have_text("Bản dịch đã được rà soát")
+            dialog.get_by_role("button", name="Xem bản gốc").click()
+            expect(dialog.get_by_role("heading")).to_have_text(row["title"])
+            dialog.get_by_role("button", name="Đóng", exact=True).click()
+    finally:
+        context.close()
+    print("Passed corroborated facility names and CNC duties across original and Vietnamese cards and details", flush=True)
 
 
 def exercise_device_machine_tool_code(browser, origin):
@@ -1183,10 +1215,17 @@ def run():
                             Job(id=39, title="Cnc-operatör", country=COUNTRIES["SE"].name, region="Örebro län",
                                 description="Vi provar Cnc-maskiner inför leverans.",
                                 origin=JobOrigin(source="platsbanken", external_id="39", active=True)),
+                            Job(id=40, title="Undersköterska sökes till Parkgården", country=COUNTRIES["SE"].name, region="Dalum",
+                                description="Just nu söker vi en undersköterska till Parkgården i Dalum.",
+                                origin=JobOrigin(source="platsbanken", external_id="40", active=True)),
+                            Job(id=41, title="Cnc-operatör", country=COUNTRIES["SE"].name, region="Dalum",
+                                description="Arbetet omfattar bland annat CNC-bearbetning och kontrollmätning.",
+                                origin=JobOrigin(source="platsbanken", external_id="41", active=True)),
                         ])
                         db.session.commit()
                     exercise_dutch_language_qualifiers(browser, origin)
                     exercise_device_machine_tool_code(browser, origin)
+                    exercise_named_workplace_and_machine_tasks(browser, origin)
                     for width in (390, 1366):
                         exercise_partial_title_and_description(browser, origin, width)
                     exercise_device_pay_periods(browser, origin, (

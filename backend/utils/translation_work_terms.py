@@ -73,6 +73,10 @@ EMPLOYEE_NUMBER = r"(?:[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3}){1,3}|[0-9]{1,12})"
 EMPLOYER_HEADCOUNT = re.compile(rf"\bvi har över (?P<count>{EMPLOYEE_NUMBER}) (?:medarbetare|anställda)(?=[.!?]|$)", re.I)
 SOCIAL_WORK_PLACEMENT = re.compile(r"\bvi söker dig som har socionomexamen (?:alternativt|eller) "
                                    r"(?:avslutad|genomförd) VFU (?:på|inom) socionomprogrammet\b", re.I)
+CNC_DUTIES = re.compile(r'arbetet (?:innefattar|omfattar) bland annat (?P<tasks>[^.!?;\n]{1,260})\.', re.I)
+MACHINING_TASKS = {'cnc-bearbetning': 'cnc_machining', 'verktygsbyten': 'machine_tool_changes',
+                  'enklare justeringar': 'minor_machine_adjustments', 'kontrollmätning': 'dimensional_checks',
+                  'löpande kontroll av detaljer': 'ongoing_parts_inspection'}
 
 
 def employment_spans(text, kind, target, terms):
@@ -93,6 +97,11 @@ def employment_spans(text, kind, target, terms):
 
     locale = formatting_locale(target)
     if kind == 'description':
+        if match := CNC_DUTIES.fullmatch(text):
+            tasks = re.split(r',\s*|\s+och\s+', match['tasks'].casefold())
+            if 'cnc-bearbetning' in tasks and all(task in MACHINING_TASKS for task in tasks):
+                wording = format_list([term(MACHINING_TASKS[task]) for task in tasks], locale=locale)
+                yield match, term('machining_tasks_include', tasks=wording)
         if match := BENEFIT_EXAMPLES.fullmatch(text):
             items = re.split(r', | och ', match['items'].casefold())
             if all(item in BENEFITS for item in items):

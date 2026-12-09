@@ -9,9 +9,10 @@ from typing import NamedTuple
 from unicodedata import normalize
 
 from babel import Locale
+from babel.dates import get_month_names
 
 from utils.clinical_translation import clinical_statement
-from utils.municipal_translation import workplace_sentence
+from utils.municipal_translation import INDUSTRY_HIRING, SITE_HIRING, SITE_TITLE, workplace_sentence
 from utils.countries import find_country
 from utils.qualification_terms import experience_activities
 from utils.source_policy import CATALOG
@@ -113,11 +114,20 @@ def title_parts(field, target):
     return role, suffix
 
 
+def needs_title_description(row):
+    return (needs_relief_context(row) or
+            (row.get('source') == 'platsbanken' and SITE_TITLE.fullmatch(row.get('title') or '') is not None))
+
+
 def listing_field(row, kind, *, title_description=None):
     source = row.get('source') or ''
     hint = PUBLISHER_TITLE_LANGUAGES.get(source, '') if kind == 'title' else ''
     correction = None
     if kind == 'title':
+        if source == 'platsbanken' and ' | ' in row[kind]:
+            role, _, remainder = row[kind].partition(' | ')
+            if remainder.strip() and set(occupation_terms().get(occupation_key(role), ())) == {'sv'}:
+                hint = 'sv'
         titles = reviewed_titles().get(source, {})
         correction = titles.get(row[kind])
         if correction is None and titles and (plan := qualified_title(row[kind], source)):
@@ -137,6 +147,13 @@ def listing_field(row, kind, *, title_description=None):
         locations = [row, *row.get('locations', [])]
         if name and (name == company or any(name == place.get('region') for place in locations)):
             confirmed = name
+        elif source == 'platsbanken' and name and (title := SITE_TITLE.fullmatch(row[kind])):
+            description = title_description or row.get('description') or ''
+            for sentence in re.split(r'(?<=[.!?])\s+|[\r\n]+', description):
+                ad = SITE_HIRING.fullmatch(sentence.strip())
+                if ad and ad['site'] == name and occupation_key(ad['role']) == occupation_key(title['role']):
+                    confirmed = name
+                    break
     domain = ''
     if kind == 'title' and needs_relief_context(row) and clinical_social_work(title_description or row.get('description')):
         domain = 'clinical'
@@ -702,6 +719,15 @@ def fixed_translation(field, target):
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
         if field.source == 'platsbanken':
+            site = SITE_HIRING.fullmatch(field.text)
+            ad = site or INDUSTRY_HIRING.fullmatch(field.text)
+            if ad:
+                role = occupation_title(field._replace(kind='title', text=ad['role'], language='sv'), target)
+                if role is not None:
+                    key = 'named_workplace_hiring' if site else 'industrial_workplace_hiring'
+                    if target == 'vi' and role.split()[0].istitle():
+                        role = role[:1].lower() + role[1:]
+                    return REVIEWED_TERMS[key][target].format(**{**ad.groupdict(), 'role': role})
             value = (experience_activities(field.text, target, REVIEWED_TERMS)
                      or workplace_sentence(field.text, target, REVIEWED_TERMS))
             if value is not None:
@@ -736,9 +762,39 @@ def fact_counts(text, *, normalize_typography=False):
     return Counter(values)
 
 
-def facts_preserved(source, value):
+def _literal_facts_preserved(source, value):
     return (fact_counts(source, normalize_typography=True) == fact_counts(value, normalize_typography=True)
             and re.findall(r'\d+', source) == re.findall(r'\d+', value))
+
+
+NAMED_MONTHS = {name.casefold(): number for language in ('sv', 'en')
+                for number, name in get_month_names('wide', locale=language).items()}
+NAMED_DATE = re.compile(r'(?<![\w/-])(?P<day>\d{1,2})\s+(?P<month>' + '|'.join(NAMED_MONTHS) +
+                        r')\s+(?P<year>\d{4})(?![\w/-])', re.I)
+VI_DATE = re.compile(r'(?<![\w/-])(?P<day>\d{1,2})\s+tháng\s+(?P<month>\d{1,2})\s+năm\s+(?P<year>\d{4})(?![\w/-])', re.I)
+
+
+def facts_preserved(source, value):
+    if _literal_facts_preserved(source, value):
+        return True
+    # A written month can legitimately add a digit in Vietnamese. Compare
+    # calendar dates in order and retain the exact fact checks on each side.
+    if 'tháng' not in value.casefold() or not (targets := list(VI_DATE.finditer(value))):
+        return False
+    originals = list(NAMED_DATE.finditer(source))
+    if len(originals) != len(targets):
+        return False
+    left = right = 0
+    for a, b in zip(originals, targets):
+        try:
+            original = date(int(a['year']), NAMED_MONTHS[a['month'].casefold()], int(a['day']))
+            rendered = date(int(b['year']), int(b['month']), int(b['day']))
+        except ValueError:
+            return False
+        if original != rendered or not _literal_facts_preserved(source[left:a.start()], value[right:b.start()]):
+            return False
+        left, right = a.end(), b.end()
+    return _literal_facts_preserved(source[left:], value[right:])
 
 
 def same_wording(source, value):
