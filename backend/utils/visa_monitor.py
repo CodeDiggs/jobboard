@@ -193,11 +193,18 @@ def save_state(path, state):
     os.replace(temporary, path)
 
 
-def approved_transition(transitions, code, source, before, after):
+def approved_transition(transitions, code, source, before, after, *, previous_event=None, repeated=False):
     """Match an explicitly reviewed exact transition; do not publish guessed edits."""
     for entry in transitions:
         if (entry.get("country"), entry.get("source"), entry.get("before"), entry.get("after")) != (
                 code, source["id"], before, after):
+            continue
+        # An editorial approval belongs to the reviewed occurrence. A dated
+        # approval for A -> B must not silently authorize a later A -> B.
+        predecessor = entry.get("previous_event")
+        if predecessor is not None and predecessor != previous_event:
+            continue
+        if repeated and (not previous_event or predecessor != previous_event):
             continue
         claims = {c["id"]: c for c in GUIDES[code]["claims"]}
         replacements = entry.get("replacements")
@@ -255,6 +262,26 @@ def confirmed_fee_change(state, source, previous, observed, now):
     }
 
 
+def previous_source_event(state, source, row):
+    """Preserve old IDs; infer a legacy GB predecessor only from its own claim."""
+    if row.get("last_event"):
+        return row["last_event"]
+    if source["id"] == "gb-visitor":
+        versions = state["overrides"].get("gb-entry", [])
+        if versions:
+            event = versions[-1].get("event")
+            item = state["updates"].get(event, {})
+            if item.get("country") == "GB" and item.get("url") == source["url"]:
+                return event
+    return None
+
+
+def defer_review(row, digest):
+    row["pending"] = digest
+    row["status"] = "review"
+    return "review"
+
+
 def apply_success(state, code, source, observed, now, transitions=None):
     if transitions is None:
         transitions = TRANSITIONS
@@ -282,24 +309,36 @@ def apply_success(state, code, source, observed, now, transitions=None):
             row["status"] = "review"
             return "review"
         return "unchanged"
-    entry = approved_transition(transitions, code, source, baseline, digest)
+    # Preserve the historical ID of a first edge. For a genuine later
+    # recurrence, include its confirmed predecessor, so a reversal followed
+    # by the same change cannot leave the public claim stale.
+    edge = hashlib.sha256(f'{code}/{source["id"]}/{baseline}/{digest}'.encode()).hexdigest()
+    repeated = edge in state["updates"]
+    predecessor = previous_source_event(state, source, row)
+    entry = approved_transition(transitions, code, source, baseline, digest,
+                                previous_event=predecessor, repeated=repeated)
     if entry is None and not row.get("baseline_mismatch"):
         entry = confirmed_fee_change(state, source, row.get("observation"), observed, now)
     if entry is None:
-        row["pending"] = digest
-        row["status"] = "review"
-        return "review"
-    # Stable ID: rechecks, retries and concurrent reads cannot duplicate a notice.
-    key = hashlib.sha256(f'{code}/{source["id"]}/{baseline}/{digest}'.encode()).hexdigest()
-    if key not in state["updates"]:
-        state["updates"][key] = {k: entry.get(k) for k in (
-            "country", "affected", "summary", "heading", "url", "announced", "effective")}
-        state["updates"][key]["published"] = stamp(now)
-        for claim_id, values in entry["replacements"].items():
-            versions = state["overrides"].setdefault(claim_id, [])
-            versions.append({"text": values, "effective": entry.get("effective"),
-                             "reviewed": entry["reviewed"], "event": key})
-            state["verified"][claim_id] = entry["reviewed"]
+        return defer_review(row, digest)
+    if repeated and not predecessor:
+        # A legacy state without a reliable occurrence predecessor cannot
+        # distinguish a repeat from an inconsistent prior write.
+        return defer_review(row, digest)
+    key = hashlib.sha256(f"{edge}/{predecessor}".encode()).hexdigest() if repeated else edge
+    if key in state["updates"]:
+        # Do not advance the baseline without applying its corresponding
+        # guide replacement. An impossible collision is a review case.
+        return defer_review(row, digest)
+    state["updates"][key] = {k: entry.get(k) for k in (
+        "country", "affected", "summary", "heading", "url", "announced", "effective")}
+    state["updates"][key]["published"] = stamp(now)
+    for claim_id, values in entry["replacements"].items():
+        versions = state["overrides"].setdefault(claim_id, [])
+        versions.append({"text": values, "effective": entry.get("effective"),
+                         "reviewed": entry["reviewed"], "event": key})
+        state["verified"][claim_id] = entry["reviewed"]
+    row["last_event"] = key
     row["baseline"] = digest
     row["observation"] = observed
     row.pop("baseline_mismatch", None)
@@ -344,9 +383,10 @@ def run_due(path, *, clock=time.time, fetch=fetch_source):
                         outcome = apply_success(state, code, source, observed, clock())
                         if outcome == "review":
                             row = state["sources"][source["id"]]
-                            LOG.warning("visa review %s before=%s after=%s initial_mismatch=%s",
+                            LOG.warning("visa review %s before=%s after=%s initial_mismatch=%s previous_event=%s",
                                         source["id"], row["baseline"], row.get("pending"),
-                                        row.get("baseline_mismatch", False))
+                                        row.get("baseline_mismatch", False),
+                                        previous_source_event(state, source, row))
                         else:
                             LOG.info("visa check %s %s", source["id"], outcome)
                     except (CheckFailure, requests.RequestException, ValueError) as error:
