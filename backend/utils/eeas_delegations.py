@@ -29,6 +29,7 @@ OFFICES = {
     "MY": ("malaysia", "Kuala Lumpur", "Asia/Kuala_Lumpur"),
     "NO": ("norway", "Oslo", "Europe/Oslo"),
     "NZ": ("aotearoa-new-zealand", "Wellington", "Pacific/Auckland"),
+    "US": ("united-states-america", "Washington, D.C.", "America/New_York"),
 }
 CATEGORY = ".field--name-field-category .field__item"
 STATUS = {"new_opportunity", "expiring_soon"}
@@ -64,6 +65,9 @@ def closing_time(article, code, timezone_name):
         text = plain(element)
         if not any(d.casefold() in text.casefold() for d in dates):
             continue
+        if re.search(r"\bby noon\s*\(EST\)", text, re.I):
+            candidates.append(day.replace(hour=12, tzinfo=timezone(timedelta(hours=-5))).timestamp())
+            continue
         clock = re.search(CLOCK, text)
         if not clock:
             continue
@@ -82,6 +86,26 @@ def closing_time(article, code, timezone_name):
             candidates.append(local.replace(tzinfo=zone).timestamp())
     # The CMS inserts a generic noon UTC even for date-only notices.
     return int(min(candidates)) if candidates else int(day.replace(tzinfo=zone).timestamp())
+
+
+def washington_office(article, location):
+    city = r"Washington,?\s+D\.?\s*C\.?"
+    paragraphs = [plain(p) for p in article.select("p,li")]
+    office = any(re.search(r"EU Delegation to the United States of America\s*,\s*" + city, p, re.I)
+                 for p in paragraphs)
+    role = any(re.search(r"\bThe post of .+?\(Local Agent Job Profile .+?\) in the Delegation[’']s .+? Section\b",
+                         p, re.I) for p in paragraphs)
+    apply = any(re.search(r"send your completed application to eeasjobs-[\w.-]+@eeas\.europa\.eu(?=\s|$)", p, re.I)
+                for p in paragraphs)
+    if location and not re.fullmatch(city + r"(?:,?\s+(?:USA|United States(?: of America)?))?", location, re.I):
+        return False
+    for p in paragraphs:
+        station = re.search(r"\b(?:location|duty station|place of (?:work|employment))\s*:\s*(.+)", p, re.I)
+        if station:
+            value = station[1].rstrip(".").strip()
+            if value.casefold() != "in person" and not re.match(city + r"(?:\W|$)", value, re.I):
+                return False
+    return office and role and apply
 
 
 def detail(soup, code, url, now, *, office=None):
@@ -109,6 +133,10 @@ def detail(soup, code, url, now, *, office=None):
         return None
     location = plain(article.select_one(".field--name-field-location-text .field__item"))
     country = COUNTRIES[code].name
+    if code == "US":
+        if category != "Local Agent" or not washington_office(article, location):
+            return None
+        location = city
     if namespace in {"un-geneva", "world-trade-organization-wto"}:
         mailbox = (r"^mailto:delegation-geneva-[\w.-]+@eeas\.europa\.eu$" if namespace == "un-geneva"
                    else r"^mailto:delegation-geneva-internship-wto@eeas\.europa\.eu$")

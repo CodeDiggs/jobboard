@@ -99,11 +99,19 @@ def agency_rows(code, agency, now):
         if last == total:
             return
         form = soup.select_one('form[name="resultsform"]')
-        if not form or urljoin(SEARCH, form.get("action", "")) != NEXT or not form.select_one('[name="in_storeNextBut"]'):
+        # Employer markup can also end the form before the portal's pagination.
+        # The portal supplies the navigation control and the form supplies the filters.
+        controls = soup.select('#pagination > ul > li.next > input[type="submit"][name="in_storeNextBut"][value="Next"]')
+        if not form or urljoin(SEARCH, form.get("action", "")) != NEXT or len(controls) != 1:
             raise ValueError("Missing Queensland next-page form")
         params = {i["name"]: i.get("value", "") for i in form.select('input[type="hidden"][name]')}
         if params.get("in_multi02") != code or params.get("in_organid") != "14904":
             raise ValueError("Queensland next page changed the agency filter")
+        # The next offset follows the results list and can be outside the form too.
+        offsets = soup.select('input[type="hidden"][name="in_pg"]')
+        if len(offsets) != 1 or offsets[0].get("value") != str(last):
+            raise ValueError("Queensland next-page offset disagrees with the results summary")
+        params["in_pg"] = str(last)
         params["in_storeNextBut"] = "Next"
         url = NEXT
         time.sleep(.3)

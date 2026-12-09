@@ -11,16 +11,19 @@ class Term:
     source: re.Pattern
     text: str | None
     meaning: re.Pattern
+    employment_method: bool
 
 
 GLOSSARIES = {
-    language: tuple(Term(re.compile(entry['source'], re.I), entry.get('term'), re.compile(entry['meaning'], re.I))
+    language: tuple(Term(re.compile(entry['source'], re.I), entry.get('term'), re.compile(entry['meaning'], re.I),
+                         entry.get('employmentMethod', False))
                     for entry in entries)
     for language, entries in json.loads((CATALOGS / 'specialistTerms.json').read_text(encoding='utf-8')).items()
 }
 PATTERNS = {language: re.compile('|'.join(term.source.pattern for term in terms), re.I)
             for language, terms in GLOSSARIES.items()}
 METHODS = re.compile('|'.join(term.source.pattern for term in GLOSSARIES['vi'] if term.text), re.I)
+EMPLOYMENT_METHODS = tuple(term for term in GLOSSARIES['vi'] if term.employment_method)
 SENTENCE_BREAK = re.compile(r'(?<=[.!?])(?=[ \t]+[A-ZÅÄÖ])')
 # A frame applies to the entire sentence. Missing conditions and different obligations must remain visible.
 SWEDISH_FRAMES = {
@@ -66,6 +69,17 @@ def specialist_sentences(text, target):
 def specialist_meaning_preserved(source, value, target):
     return all(not term.source.search(source) or term.meaning.search(value)
                for term in GLOSSARIES.get(target, ()))
+
+
+def employment_method_spans(text):
+    # An expanded name identifies the method. IPS alone can be a display type,
+    # and ordinary supported employment need not refer to the named model.
+    named = [(match, term.text) for term in EMPLOYMENT_METHODS for match in term.source.finditer(text)]
+    yield from named
+    if named:
+        for match in re.finditer(r'\bSupported Employment\b', text):
+            if all(match.end() <= other.start() or match.start() >= other.end() for other, _ in named):
+                yield match, 'mô hình việc làm có hỗ trợ'
 
 
 def reviewed_specialist_sentence(text, target):

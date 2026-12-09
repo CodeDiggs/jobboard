@@ -1,6 +1,8 @@
 import gzip
 import hashlib
 import io
+import json
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -486,7 +488,59 @@ else:
             self.assertEqual(french.result(), {field: values['fr']})
             self.assertEqual(same.result(), first.result())
             self.assertEqual([call.args[1] for call in worker.call_args_list], ['vi', 'fr'])
-            self.assertLess(worker.call_args.kwargs['timeout'], 3)
+            self.assertEqual([call.kwargs['timeout'] for call in worker.call_args_list], [3, 3])
+
+    def test_timeout_keeps_only_eligible_valid_english_steps_for_the_same_input(self):
+        plain = ListingField('description', 'Vi erbjuder 20 platser.', 'sv', 'platsbanken')
+        fields = [plain, plain._replace(text='Vi erbjuder 12 platser.'), plain._replace(source='nav'),
+                  plain._replace(text='Skriv till a@example.org.'), plain._replace(detection_text=plain.text),
+                  plain._replace(text='Kontakta vårt kontor.'), plain._replace(kind='title')]
+        events = [(0, 'We offer 20 places.', 'pivot'), (1, 'We offer 11 places.', 'pivot'),
+                  (2, 'We offer 20 places.', 'pivot'), (3, 'Write to a@example.org.', 'pivot'),
+                  (4, 'We offer 20 places.', 'pivot'), (5, 'Contact a@example.org.', 'pivot'),
+                  (6, 'We offer 20 places.', 'pivot')]
+        partial = ('\n'.join(json.dumps(event) for event in events) + '\n[0,').encode()
+        with patch.object(listing_translation.subprocess, 'run',
+                          side_effect=subprocess.TimeoutExpired('translator', 3, output=partial)) as process:
+            self.assertEqual(listing_translation.run_local_fields(fields, 'fr', timeout=3), {})
+            self.assertEqual(json.loads(process.call_args.kwargs['input'])['pivots'],
+                             {'0': None, '1': None, '5': None})
+        # Indices are local to each model call. A different source context must miss.
+        next_fields = [plain._replace(context='En annan verksamhet.'), fields[1], fields[5], plain]
+        with patch.object(listing_translation.subprocess, 'run') as process:
+            process.return_value = subprocess.CompletedProcess([], 0, stdout=b'[3, "20 places in target"]\n')
+            result = listing_translation.run_local_fields(next_fields, 'vi', timeout=3)
+            self.assertEqual(json.loads(process.call_args.kwargs['input'])['pivots'],
+                             {'0': None, '1': None, '2': None, '3': 'We offer 20 places.'})
+            self.assertEqual(result, {plain: '20 places in target'})
+
+    def test_shared_english_step_precedes_target_wording_and_native_language_passthrough(self):
+        original = ListingField('description', 'Vi följer upp elever med låg närvaro.', 'sv', 'platsbanken', domain='school')
+        english = 'We follow up with students with low attendance.'
+        calls, pivots, result = [], {0: None}, {}
+
+        def leg(pair, batch, store, literals):
+            values = {'sv-en': english, 'en-fr': 'Nous assurons le suivi des élèves peu assidus.',
+                      'en-vi': 'Chúng tôi theo dõi những học sinh thường xuyên vắng học.'}
+            for index, text in batch.items():
+                calls.append((pair, text))
+                yield index, values[pair]
+
+        with patch.object(offline_translation, 'leg', side_effect=leg), \
+                patch.object(offline_translation, 'source_language', side_effect=lambda text, hint, context: hint):
+            for lang in ('fr', 'vi', 'en'):
+                offline_translation.translate([original], lang, Path('.'), result.__setitem__,
+                                              pivots=pivots, emit_pivot=pivots.__setitem__)
+                self.assertEqual(pivots[0], english)
+                if lang == 'vi':
+                    self.assertEqual(result[0], 'Chúng tôi theo dõi những học sinh thường xuyên vắng học.')
+            self.assertEqual(result[0], english)
+            self.assertEqual(calls, [('sv-en', original.text), ('en-fr', english),
+                                     ('en-vi', 'We follow up with pupils with low attendance at school.')])
+            french = original._replace(text='Nous assurons le suivi des élèves peu assidus.', language='fr')
+            offline_translation.translate([french], 'fr', Path('.'), result.__setitem__, pivots=pivots)
+            self.assertEqual(result[0], french.text)
+            self.assertEqual(len(calls), 3)
 
     def test_expired_detail_leaves_the_queue_and_does_not_start_a_child(self):
         queue = listing_translation.LocalTranslationQueue()

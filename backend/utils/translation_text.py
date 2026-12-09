@@ -11,6 +11,7 @@ from unicodedata import normalize
 from babel import Locale
 
 from utils.clinical_translation import clinical_statement
+from utils.municipal_translation import workplace_sentence
 from utils.countries import find_country
 from utils.qualification_terms import experience_activities
 from utils.source_policy import CATALOG
@@ -27,6 +28,7 @@ from utils.swedish_assignments import (CARE_UNITS, COUNTY_NAMES, assignment_head
 CODE_NOTATION = json.loads((CATALOGS / 'listingCodes.json').read_text(encoding='utf-8'))
 REVIEWED_TERMS = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'reviewed_translation_terms.json').read_text(encoding='utf-8'))
 LATIN_WORD = CODE_NOTATION['latinWord']
+CASE_INSENSITIVE_CODE = re.compile(CODE_NOTATION['caseInsensitiveCode'])
 CZECH_ROLE_ENDING = re.compile(rf"(?<![{LATIN_WORD}]){CODE_NOTATION['czechRoleEnding']}(?![{LATIN_WORD}])", re.I)
 # An employer can publish a link without a scheme or www. A slash and a
 # nonempty path distinguish these references from ordinary dotted words.
@@ -36,7 +38,7 @@ BARE_WEB_PATH = re.compile(
 FACT = re.compile(
     BARE_WEB_PATH.pattern + r"|"
     r"https?://[^\s<>]+|(?<![\w@])(?i:www\.)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?:/[^\s<>,;]*)?|[\w.%+\-]+@[\w.\-]+\.\w+"
-    rf"|(?<![{LATIN_WORD}])(?:{CODE_NOTATION['code']})(?![{LATIN_WORD}])"
+    rf"|(?<![{LATIN_WORD}])(?:{CODE_NOTATION['code']}|{CASE_INSENSITIVE_CODE.pattern})(?![{LATIN_WORD}])"
     r"|\d+(?:(?:[,.\-–/:]|[ \u00a0\u202f](?=\d{3}(?!\d)))\d+)*(?:\s?[%‰])?|[$€£¥₹₩₫]"
 )
 NOTICE = re.compile(r"(?:vacancy (?:notice|announcement)|job (?:opening|vacancy))\s*[:：]\s*(\S.*)", re.I)
@@ -699,8 +701,11 @@ def fixed_translation(field, target):
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
-        if field.source == 'platsbanken' and (value := experience_activities(field.text, target, REVIEWED_TERMS)):
-            return value
+        if field.source == 'platsbanken':
+            value = (experience_activities(field.text, target, REVIEWED_TERMS)
+                     or workplace_sentence(field.text, target, REVIEWED_TERMS))
+            if value is not None:
+                return value
         value = care_description(field, target) or published_description(field.text, target, field.source, field.employer)
         # Employers often repeat the vacancy headline on its own line in the description.
         if value is None and 'uppdrag' in field.text.casefold():
@@ -720,18 +725,19 @@ def fact_matches(text):
     return matches
 
 
-def fact_counts(text, *, normalize_percent=False):
+def fact_counts(text, *, normalize_typography=False):
     values = (match[0] for match in fact_matches(text))
-    if normalize_percent:
-        # Spacing before a percentage sign is typographic. Keep the amount,
-        # sign, order and every other part of a protected fact exact.
+    if normalize_typography:
+        # Compare semantic facts across languages. For provider HTML markers,
+        # the default still requires the verbatim original token.
+        values = (value.upper() if CASE_INSENSITIVE_CODE.fullmatch(value) else value for value in values)
         values = (re.sub(r"(?<=\d)[ \u00a0\u202f]+(?=[%‰]$)", "", value)
                   if value[0].isdigit() else value for value in values)
     return Counter(values)
 
 
 def facts_preserved(source, value):
-    return (fact_counts(source, normalize_percent=True) == fact_counts(value, normalize_percent=True)
+    return (fact_counts(source, normalize_typography=True) == fact_counts(value, normalize_typography=True)
             and re.findall(r'\d+', source) == re.findall(r'\d+', value))
 
 

@@ -435,12 +435,25 @@ def memory_available():
     return True
 
 
+def local_cache_key(field):
+    return sha256(json.dumps(field, ensure_ascii=False).encode()).digest()
+
+
 def run_local_fields(fields, target, *, timeout):
     store = current_app.config.get('TRANSLATION_MODEL_DIR') or str(Path(tempfile.gettempdir()) / 'ijoboard-translation-v1')
+    # Only share the English step for unmodified, contact-free public descriptions.
+    # Each reader still runs the destination model and its original-field checks.
+    pivot_keys = {i: local_cache_key(f) for i, f in enumerate(fields)
+                  if f.kind == 'description' and not f.detection_text and not f.literal_slots
+                  and translation_progress.eligible(f)}
+    pivot_cache = current_app.extensions.setdefault('local_english_pivots', TranslationCache())
+    with pivot_cache.lock:
+        known = pivot_cache.lookup(pivot_keys, CACHE_TTL)
+    payload = {'fields': fields, 'target': target, 'pivots': {i: known.get(i) for i in pivot_keys}}
     try:
         process = subprocess.run([sys.executable, '-m', 'utils.offline_translation', store], cwd=BACKEND,
                                  env={**os.environ, 'MALLOC_ARENA_MAX': '1', 'PYTHONDONTWRITEBYTECODE': '1'},
-                                 input=json.dumps({'fields': fields, 'target': target}).encode(),
+                                 input=json.dumps(payload).encode(),
                                  stdout=subprocess.PIPE, timeout=timeout, check=False)
         output = process.stdout
         if process.returncode:
@@ -451,13 +464,23 @@ def run_local_fields(fields, target, *, timeout):
     except OSError:
         return {}
     result = {}
+    fresh_pivots = {}
     for line in output.splitlines():
         try:
-            index, value = json.loads(line)
-            if type(index) is int and 0 <= index < len(fields) and isinstance(value, str) and value:
+            index, value, *tag = json.loads(line)
+            if type(index) is not int or not 0 <= index < len(fields) or not isinstance(value, str) or not value:
+                continue
+            if not tag:
                 result[fields[index]] = value
+            elif (tag == ['pivot'] and index in pivot_keys and len(value.encode()) <= translation_progress.MAX_VALUE_BYTES
+                  and not translation_progress.CONTACT.search(value) and not same_wording(fields[index].text, value)
+                  and plausible_output(fields[index].text, value, 'en')):
+                fresh_pivots[pivot_keys[index]] = value
         except (ValueError, TypeError, UnicodeError):
             continue
+    with pivot_cache.lock:
+        for key, value in fresh_pivots.items():
+            pivot_cache.remember(key, value)
     return result
 
 
@@ -487,15 +510,15 @@ def local_translations(fields, target, *, detail=False):
         return {}
     caches = current_app.extensions.setdefault('local_listing_translations', {})
     cache = caches.setdefault(target, TranslationCache())
-    keys = {field: sha256(json.dumps(field, ensure_ascii=False).encode()).digest() for field in fields}
+    keys = {field: local_cache_key(field) for field in fields}
     with cache.lock:
         result = cache.lookup(keys)
     if len(result) == len(keys):
         return result
-    # A visible detail shares its existing model time budget between queueing
-    # and inference. A directory read can leave the queue after its short wait.
+    # Waiting does not translate any text. Bound admission and inference
+    # separately so a cold detail that gets its turn can finish the same work
+    # as an isolated reader. Directory reads still give up their place early.
     queue = current_app.extensions.setdefault('local_translation_queue', LocalTranslationQueue())
-    deadline = monotonic() + LOCAL_WORK_SECONDS
     wait = LOCAL_WORK_SECONDS if detail else LOCAL_BROWSE_WAIT_SECONDS
     with queue.turn(wait) as ready:
         with cache.lock:
@@ -504,9 +527,6 @@ def local_translations(fields, target, *, detail=False):
                 return result
             pending = cache.choose_local_batch(keys, result, LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS)
         if pending and memory_available():
-            timeout = deadline - monotonic() if detail else LOCAL_WORK_SECONDS
-            if timeout <= 0:
-                return result
             with cache.lock:
                 # If the child stops before yielding any result, a batch
                 # smaller than the field cap must still change retry order.
@@ -515,7 +535,7 @@ def local_translations(fields, target, *, detail=False):
                 advance = max(1, len(pending) // 4)
                 retry_order = pending[advance:] + pending[:advance]
                 cache.record_local_attempt(keys[field] for field in retry_order)
-            fresh = {field: value for field, value in run_local_fields(pending, target, timeout=timeout).items()
+            fresh = {field: value for field, value in run_local_fields(pending, target, timeout=LOCAL_WORK_SECONDS).items()
                      if safe_fragment_output(field, value, target)}
             with cache.lock:
                 for field, value in fresh.items():

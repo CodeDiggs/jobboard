@@ -146,7 +146,7 @@ class VisaDirectoryTests(unittest.TestCase):
             data = self.client.get("/api/visa-directory").get_json()
             self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
             self.assertEqual(data["verified"], len(GUIDES))
-            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE"} <= set(GUIDES))
+            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE", "DE"} <= set(GUIDES))
             self.assertEqual(len(data["destinations"]), 250)
             gb = self.client.get("/boards/visas/GB")
             hk = self.client.get("/boards/visas/HK")
@@ -154,7 +154,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"gov.uk/check-uk-visa", gb.data)
             self.assertEqual(hk.status_code, 200)
             self.assertIn(b"immd.gov.hk", hk.data)
-            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/DE").data)
+            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/BR").data)
             vn = self.client.get("/boards/visas/VN")
             self.assertEqual(vn.status_code, 200)
             self.assertIn(b"393/2026", vn.data)
@@ -174,6 +174,13 @@ class VisaDirectoryTests(unittest.TestCase):
                 self.assertIn(authority, response.data)
                 self.assertIn(distinctive, response.data)
                 self.assertIn(b"No account or login required.", response.data)
+            de = self.client.get("/boards/visas/DE")
+            self.assertEqual(de.status_code, 200)
+            self.assertIn(b"Chancenkarte", de.data)
+            self.assertIn(b"EUR 50,700", de.data)
+            self.assertIn(b"EUR 45,934.20", de.data)
+            self.assertIn(b"gesetze-im-internet.de/hinweise.html", de.data)
+            self.assertIn(b"No account or login required.", de.data)
             jp = self.client.get("/boards/visas/JP")
             self.assertEqual(jp.status_code, 200)
             self.assertIn(b"JPY 15,000", jp.data)
@@ -270,6 +277,28 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual(alternative.get("status", "never"), "never")
         self.assertIn(b"govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
                       self.client.get("/boards/visas/US").data)
+
+    def test_reviewed_source_replacements_and_denials(self):
+        data = self.client.get("/api/visa-directory").get_json()
+        by_code = {d["code"]: d for d in data["destinations"]}
+        jp = by_code["JP"]["sources"]
+        self.assertEqual(sum(s.get("monitoring") == "manual" for s in jp), 8)
+        self.assertNotIn("jp-graduate", {s["id"] for s in jp})
+        self.assertIn("jp-student-work", {s["id"] for s in jp})
+        for s in by_code["IE"]["sources"]:
+            if s["id"].endswith("-body"):
+                self.assertEqual(s["root_selector"], "body")
+                self.assertGreaterEqual(len(s["required"]), 2)
+        self.assertEqual(sum(s["id"].endswith("-body") for s in by_code["IE"]["sources"]), 4)
+        vn = {s["id"]: s for s in by_code["VN"]["sources"]}
+        for key in ("vn-exemption-44-canonical", "vn-exemption-229-canonical"):
+            self.assertTrue(vn[key]["url"].startswith("https://baochinhphu.vn/"))
+        self.assertNotIn("vn-exemption-44-government", vn)
+        self.assertNotIn("vn-exemption-229-government", vn)
+        self.assertIn("vn-exemptions-v2", vn)
+        de = by_code["DE"]["sources"]
+        self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 2)
+        self.assertTrue(all(s["status"] == "manual" for s in de if s.get("monitoring") == "manual"))
 
     def test_atom_probe_reports_exact_edition_without_caching(self):
         from utils.visa_release import release_edition

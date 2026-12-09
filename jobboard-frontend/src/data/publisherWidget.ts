@@ -4,13 +4,17 @@ import type { Language } from "../i18n/locale";
 export type PublisherCollection = {
   name: string;
   url: string;
-  publisher: "unvacancies.org" | "Humanitaires Jobs" | "Jobee" | "Work in Belize";
+  publisher: "unvacancies.org" | "Humanitaires Jobs" | "Jobee" | "Work in Belize" | "ACER";
   location: string;
 };
 
 export function publisherCollection(country?: Country): PublisherCollection | undefined {
   if (!country) return;
   for (const board of country.boards) {
+    if (board.referral_only) continue;
+    if (country.code === "SI" && board.url === "https://acer.europa.eu/the-agency/careers/vacancies") {
+      return { ...board, publisher: "ACER", location: country.code };
+    }
     if (country.code === "BZ" && board.url === "https://www.workinbelize.com/") {
       return { ...board, publisher: "Work in Belize", location: country.code };
     }
@@ -31,6 +35,7 @@ export function humanitairesInterfaceLanguage(language: Language): "en" | "fr" |
 }
 
 export function widgetUrl({ publisher, location }: PublisherCollection, theme: "light" | "dark", language: Language) {
+  if (publisher === "ACER") return "/boards/acer?" + new URLSearchParams({ lang: language, theme });
   if (publisher === "Humanitaires Jobs") {
     const query = new URLSearchParams({
       pays: location, langue: humanitairesInterfaceLanguage(language),

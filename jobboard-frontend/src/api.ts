@@ -46,7 +46,7 @@ export interface Job {
 
 export type Country = { name: string; code: string; count: number; aliases: string[];
   continents?: string[]; hemispheres?: string[];
-  has_domestic_source: boolean; boards: { name: string; url: string }[] };
+  has_domestic_source: boolean; boards: { name: string; url: string; referral_only?: boolean }[] };
 export type Region = { name: string; code: string };
 export type RegionGroup = { name: string | null; regions: Region[] };
 

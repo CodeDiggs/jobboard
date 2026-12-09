@@ -42,6 +42,16 @@ class LocalMissionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 jobs(incomplete)
 
+    def test_singapore_accepts_publisher_zero_with_a_blank_heading(self):
+        header = "<h3>Employment Opportunities - Locally Engaged Staff</h3>"
+        subtotal = "<p>Position currently open for recruitment: 0</p>"
+        footer = "<h3>Frequently Asked Questions (FAQs)</h3><h2>Job application closed</h2>"
+        self.assertEqual(list(dfat.singapore(soup(header + subtotal + "<h2>&nbsp;</h2>" + footer), "")), [])
+        for content in (subtotal + "<h2>Research Officer</h2>", subtotal.replace("0", "1") + "<h2></h2>",
+                        subtotal.replace("0", "1") + "<h2>Research Officer</h2>"):
+            with self.subTest(content=content), self.assertRaisesRegex(ValueError, "Incomplete Singapore"):
+                list(dfat.singapore(soup(header + content + footer), ""))
+
     def test_embassy_tables_only_advertised_dfat_roles_in_the_named_city(self):
         key = "d5a7bda2-0282-4717-811f-ed7c8938e044"
         heading = "<h3>Status of current selection exercises</h3><p>Current selection exercises in Hanoi</p>"
@@ -129,6 +139,29 @@ class LocalMissionTests(unittest.TestCase):
             for changed in (article.replace(mailbox, "delegation-geneva-other"),
                             article.replace("/sites/default/files/", "https://example.org/sites/default/files/")):
                 self.assertEqual(collect(notice=changed), [])
+
+    def test_washington_local_agent_requires_the_hiring_office_and_original_apply_route(self):
+        url = eeas.HOST + "/delegations/united-states-america/office-role_en"
+        cutoff = int(datetime(2026, 12, 17, 17, tzinfo=timezone.utc).timestamp())
+        article = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-102">'
+                   '<article class="node--type-vacancy node--view-mode-full"><h1>Secretary</h1>'
+                   '<div class="field--name-field-category"><div class="field__item">Local Agent</div></div>'
+                   '<div class="field--name-field-deadline"><time datetime="2026-12-17">17.12.2026</time></div>'
+                   '<p>The EU Delegation to the United States of America, Washington D.C. works with others.</p>'
+                   '<p>The post of Secretary (Local Agent Job Profile of Secretary) in the Delegation’s Trade Section.</p>'
+                   '<p>Work location: In person</p>'
+                   '<p>Send your completed application to eeasjobs-123@eeas.europa.eu by noon (EST) '
+                   'Thursday 17 December 2026.</p></article></body></html>')
+        job = eeas.detail(soup(article), "US", url, cutoff - 1)
+        self.assertEqual((job["region"], job["apply_url"], job["expires_at"]), ("Washington, D.C.", url, cutoff))
+        for changed in (article.replace("America, Washington D.C.", "America, New York"),
+                        article.replace("in the Delegation’s Trade", "working with the Delegation’s Trade"),
+                        article.replace("@eeas.europa.eu", "@example.org"),
+                        article.replace("</article>", "<p>Duty station: New York</p></article>"),
+                        article.replace("</article>", '<div class="field--name-field-location-text">'
+                                                      '<div class="field__item">Paris</div></div></article>')):
+            self.assertIsNone(eeas.detail(soup(changed), "US", url, cutoff - 1))
+        self.assertIsNone(eeas.detail(soup(article), "US", url, cutoff))
 
     def test_guyana_funded_placement_requires_matching_country_and_host(self):
         url = eeas.HOST + "/delegations/guyana/example_en"
