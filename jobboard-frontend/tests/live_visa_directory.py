@@ -27,6 +27,19 @@ def main():
             page.locator('input[name="agree"]').check()
             page.locator('button[value="accept"]').click()
         expect(page.locator(".visa-grid")).to_be_visible(timeout=60000)
+        # Existing routes can answer before Render finishes the new deploy.
+        # Check the exact content edition through the anonymous receipt.
+        for attempt in range(30):
+            coverage = page.request.get(ORIGIN + "/api/visa-directory", timeout=20000)
+            if coverage.ok:
+                data = coverage.json()
+                hk = next(d for d in data["destinations"] if d["code"] == "HK")
+                if data["verified"] >= 3 and any(s["id"] == "hk-fees-en" for s in hk["sources"]):
+                    break
+            time.sleep(10)
+        else:
+            raise AssertionError("New visa content edition did not deploy")
+        page.reload(wait_until="domcontentloaded")
         expect(page.locator(".visa-guest")).to_be_visible()
         assert page.locator('input[type="password"]').count() == 0
         expect(page.locator('.visa-grid li')).to_have_count(250)
@@ -50,11 +63,11 @@ def main():
         page.goto(ORIGIN + "/boards/visas/GB", wait_until="domcontentloaded")
         expect(page.locator('a[href*="gov.uk/check-uk-visa"]').first).to_be_visible()
         expect(page.locator('a[href="/terms"]').first).to_be_visible()
-        print("LIVE APPLICANT PATH: directory, agreement, search, GB/HK guides, language persistence, vacancy link and filtered Atom passed", flush=True)
         page.goto(ORIGIN + "/boards/visas/VN", wait_until="domcontentloaded")
         expect(page.get_by_role("heading", level=1)).to_contain_text("Việt Nam")
         expect(page.locator('a[href*="470855-1793261114"]').first).to_be_visible()
         expect(page.locator(".visa-guest")).to_contain_text("Không cần tài khoản")
+        print("LIVE APPLICANT PATH: guest directory, agreement, search, GB/HK/VN guides, language persistence, header/vacancy links and filtered Atom passed", flush=True)
         # Independent production checker, not a synthetic test injection.
         for attempt in range(12):
             response = page.request.get(ORIGIN + "/api/visa-directory", timeout=20000)
