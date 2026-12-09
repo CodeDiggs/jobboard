@@ -8,7 +8,7 @@ from pathlib import Path
 from string import Formatter
 from unicodedata import normalize
 
-from babel.dates import format_date
+from babel.dates import format_date, format_skeleton
 from babel.numbers import format_decimal
 
 from utils.countries import find_country
@@ -100,7 +100,20 @@ SWEDISH_LANGUAGES = {"svenska": "sv", "engelska": "en", "tyska": "de", "franska"
 LANGUAGE_LINE = re.compile(r"Språk: (\w+)(?: (och|eller) (\w+))?\.?", re.IGNORECASE)
 SWEDISH_MONTHS = {month: n for n, month in enumerate(
     "januari februari mars april maj juni juli augusti september oktober november december".split(), 1)}
-SWEDISH_DATE = r"[0-9]{1,2} (?:" + "|".join(SWEDISH_MONTHS) + r") [0-9]{4}"
+MONTH_NAME = "(?:" + "|".join(SWEDISH_MONTHS) + ")"
+SWEDISH_DATE = rf"[0-9]{{1,2}} {MONTH_NAME} [0-9]{{4}}"
+MONTH_START = re.compile(rf"(?:start|tillträde):\s*(?P<month>{MONTH_NAME}) (?P<year>[0-9]{{4}}) eller enligt överenskommelse\.?", re.I)
+SWEDISH_WEEKS = r"\(v\. (?P<first>\d{1,2})\s*[–-]\s*(?P<last>\d{1,2})\)"
+APPROX_HOURS = r"(?:cirka|ca\.?) (?P<hours>\d{1,4}) timmar"
+SUMMER_PART_TIME = re.compile(
+    rf"sommaren (?P<year>[0-9]{{4}}), (?P<start_day>\d{{1,2}}) (?P<start_month>{MONTH_NAME})\s*[–-]\s*"
+    rf"(?P<end_day>\d{{1,2}}) (?P<end_month>{MONTH_NAME}) {SWEDISH_WEEKS}, deltid \({APPROX_HOURS} under perioden\)\.?", re.I)
+HOLIDAY_HOURS = re.compile(
+    rf"(?P<start_day>\d{{1,2}}) (?P<start_month>{MONTH_NAME}) (?P<start_year>[0-9]{{4}})\s*[–-]\s*"
+    rf"(?P<end_day>\d{{1,2}}) (?P<end_month>{MONTH_NAME}) (?P<end_year>[0-9]{{4}}) {SWEDISH_WEEKS}, "
+    rf"{APPROX_HOURS} över jul och nyår\.?", re.I)
+APPLICATION_TERMS = json.loads(
+    (Path(__file__).resolve().parents[1] / "data" / "reviewed_application_terms.json").read_text(encoding="utf-8"))
 CONTRACT_DATES = re.compile(rf"tillträde tidigast (?P<start>{SWEDISH_DATE}|{DATE})\s+eller enligt överenskommelse "
                             rf"till och med (?P<end>{SWEDISH_DATE}|{DATE})"
                             r"(?P<extension> med (?:eventuell )?möjlighet till förlängning)?\.", re.I)
@@ -125,6 +138,9 @@ EMPLOYER_PASSAGES = json.loads(
     (Path(__file__).resolve().parents[1] / "data" / "reviewed_employer_passages.json").read_text(encoding="utf-8"))
 CONTACT_NAME = r"(?P<contact>[^\W\d_]+(?:[ '\-][^\W\d_]+){1,6})"
 CONTACT_EMAIL = r"(?P<email>[\w.%+\-]+@[\w.\-]+\.\w+)"
+EARLY_FILL = re.compile(r"vi rekryterar löpande, så (?:uppdraget|tjänsten) kan tillsättas före sista ansökningsdag\.?", re.I)
+EMAIL_OR_SITE = re.compile(rf"ansök genom att mejla ditt cv till {CONTACT_EMAIL} eller via "
+                           r"""(?P<site>(?:https?://)?(?:[a-z0-9-]+\.)+[a-z]{2,24}(?:/[^\s<>"'()]*?)?)\.?""", re.I)
 ENGLISH_WORK_LOCATION = re.compile(r"Location: (?P<locality>[^\W\d_][\w ’'.,-]{0,100}), (?P<country>[^\W\d_][\w ’'-]+)")
 # Union names, a representative's name and an email address are already usable
 # in their published spelling. Match only a whole attribution line.
@@ -156,7 +172,7 @@ SWEDISH_CLAUSE = re.compile(
     r"((?:^|(?<=[.!?\r\n]))[^\S\r\n]*(?:du (?:ska|måste) vara legitimerad\b|krav:\s*utbildning som\b|"
     r"dina arbetsuppgifter (?:innefattar|omfattar) psykosocialt\b|arbetet innebär bland annat att du träffar patienter\b|"
     r"du arbetar på ett professionellt sätt\b|(?:stor vikt läggs vid|vi lägger stor vikt vid) personlig lämplighet\b|"
-    r"vi söker en [\w -]{1,60} med erfarenhet av\b|tillträde tidigast\b|urval kan (?:komma att )?ske löpande\b)"
+    r"vi söker en [\w -]{1,60} med erfarenhet av\b|tillträde tidigast\b|vi rekryterar löpande\b|urval kan (?:komma att )?ske löpande\b)"
     r"[^.!?\r\n]{0,280}[.!?](?=\s|$))", re.I)
 
 
@@ -287,6 +303,32 @@ def swedish_language_notice(text, target):
 
 
 def swedish_date_notice(text, target):
+    if match := MONTH_START.fullmatch(text):
+        year = int(match["year"])
+        if year < 1:
+            return None
+        month = date(year, SWEDISH_MONTHS[match["month"].lower()], 1)
+        label = format_skeleton("yMMMM", month, locale=formatting_locale(target))
+        return APPLICATION_TERMS["month_start"][target].format(month=label)
+    if match := SUMMER_PART_TIME.fullmatch(text) or HOLIDAY_HOURS.fullmatch(text):
+        summer = match.re is SUMMER_PART_TIME
+        start_year, end_year = (match["year"], match["year"]) if summer else (match["start_year"], match["end_year"])
+        try:
+            start = date(int(start_year), SWEDISH_MONTHS[match["start_month"].lower()], int(match["start_day"]))
+            end = date(int(end_year), SWEDISH_MONTHS[match["end_month"].lower()], int(match["end_day"]))
+        except ValueError:
+            return None
+        first, last = int(match["first"]), int(match["last"])
+        if end < start or not (1 <= first <= 53 and 1 <= last <= 53) or (start.year == end.year and last < first):
+            return None
+        locale = formatting_locale(target)
+        if summer:
+            start_label, end_label = (format_skeleton("MMMMd", day, locale=locale) for day in (start, end))
+        else:
+            date_format = "d 'tháng' M 'năm' y" if target == "vi" else "long"
+            start_label, end_label = (format_date(day, format=date_format, locale=locale) for day in (start, end))
+        return APPLICATION_TERMS["summer_part_time" if summer else "holiday_hours"][target].format(
+            year=start.year, start=start_label, end=end_label, first=match["first"], last=match["last"], hours=match["hours"])
     if match := ROLLING_SELECTION.fullmatch(text):
         key = ('Applications may be assessed as they arrive, so please apply today!' if match['prompt'].casefold().endswith('idag')
                else 'Applications may be assessed as they arrive, so please apply promptly!')
@@ -362,6 +404,12 @@ def published_description(text, target, source, employer=""):
     if source == "rcnbq" and text.removesuffix(".").casefold() in {"het nederlanderschap", "nederlandse nationaliteit"}:
         return ui_text(target, "Dutch nationality is required.")
     if source == "platsbanken":
+        if text.casefold() == "villkor":
+            return APPLICATION_TERMS["conditions_heading"][target]
+        if EARLY_FILL.fullmatch(text):
+            return APPLICATION_TERMS["rolling_recruitment"][target]
+        if routes := EMAIL_OR_SITE.fullmatch(text):
+            return APPLICATION_TERMS["application_routes"][target].format(**routes.groupdict())
         if (place := ENGLISH_WORK_LOCATION.fullmatch(text)) and (country := find_country(place["country"])):
             if target == "en":
                 return text
