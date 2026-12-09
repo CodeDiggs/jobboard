@@ -67,6 +67,31 @@ class QualificationTranslationTests(unittest.TestCase):
         self.assertEqual([value[a:b] for a, b in result["original_description_ranges"]], ["En okänd arbetsuppgift."])
         self.assertEqual(row["description"], original)
 
+    def test_swedish_assignment_headings_in_complete_descriptions(self):
+        from utils.published_fields import APPLICATION_TERMS, description_heading
+
+        headings = APPLICATION_TERMS["assignment_heading"]
+        self.assertEqual(set(headings), set(LANGUAGES))
+        self.assertEqual(headings["de"], "Informationen zum Einsatz")
+        self.assertEqual(headings["fr"], "Détails de la mission")
+        self.assertEqual(headings["vi"], "Thông tin về đợt làm việc")
+        original = "Uppdraget\nOm uppdraget:\nVillkor"
+        for lang in LANGUAGES:
+            with self.subTest(lang=lang):
+                ending = "：" if lang in ("ja", "zh-Hans", "zh-Hant") else "\u00a0:" if lang == "fr" else ":"
+                self.assertEqual(description_heading(" OM   UPPDRAGET ：", lang, "platsbanken"), headings[lang] + ending)
+                row = {"source": "platsbanken", "description": original}
+                with patch.object(listing_translation, "translations_for", return_value={}):
+                    listing_translation.translate_listings([row], lang)
+                result = row["translation"]
+                self.assertTrue(result["complete"])
+                self.assertEqual(result["fields"]["description"].splitlines(),
+                                 [headings[lang], headings[lang] + ending, APPLICATION_TERMS["conditions_heading"][lang]])
+                self.assertEqual(row["description"], original)
+        for text in ("Uppdraget kan tillsättas tidigare.", "Villkor för undantag", "Om uppdraget: nattarbete"):
+            self.assertIsNone(description_heading(text, "vi", "platsbanken"))
+        self.assertIsNone(description_heading("Uppdraget", "de", "usajobs"))
+
     def test_dense_cjk_paragraphs_can_complete_independent_sentences(self):
         # One line below the old 480-character limit, but beyond the model's
         # CJK-character limit. Only split at actual sentence boundaries.

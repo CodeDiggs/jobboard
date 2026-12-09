@@ -95,6 +95,11 @@ SWEDISH_PAY = {
 SWEDISH_GROSS = re.compile(r"Lön: fr\.o\.m\. (?P<amount>[0-9][0-9., ]* SEK) brutto, beroende på yrkeserfarenhet och kvalifikation")
 SWEDISH_HEADINGS = {"kvalifikationer": "Qualifications", "meriterande": "Preferred qualifications",
                    "krav": "Required qualifications", "arbetsbeskrivning": "Job description"}
+SWEDISH_APPLICATION_HEADINGS = {
+    "uppdraget": "assignment_heading",
+    "om uppdraget": "assignment_heading",
+    "villkor": "conditions_heading",
+}
 SWEDISH_LANGUAGES = {"svenska": "sv", "engelska": "en", "tyska": "de", "franska": "fr", "finska": "fi",
                      "danska": "da", "norska": "no", "spanska": "es", "vietnamesiska": "vi", "arabiska": "ar"}
 LANGUAGE_LINE = re.compile(r"Språk: (\w+)(?: (och|eller) (\w+))?\.?", re.IGNORECASE)
@@ -376,6 +381,9 @@ def description_heading(text, target, source=""):
     body = text.rstrip()
     punctuation = body[-1:] if body[-1:] in (":", "：") else ""
     key = " ".join(normalize("NFC", (body[:-1] if punctuation else body)).casefold().split())
+    ending = ("：" if target in ("ja", "zh-Hans", "zh-Hant") else "\u00a0:" if target == "fr" else ":") if punctuation else ""
+    if source == "platsbanken" and (term := SWEDISH_APPLICATION_HEADINGS.get(key)):
+        return APPLICATION_TERMS[term][target] + ending
     candidates = DESCRIPTION_HEADINGS.get(key, ())
     if source == "platsbanken" and key in SWEDISH_HEADINGS:
         candidates = (("sv", SWEDISH_HEADINGS[key]),)
@@ -384,7 +392,6 @@ def description_heading(text, target, source=""):
     if any(language == target for language, _ in candidates):
         return text
     message = candidates[0][1]
-    ending = ("：" if target in ("ja", "zh-Hans", "zh-Hant") else "\u00a0:" if target == "fr" else ":") if punctuation else ""
     return ui_text(target, message) + ending
 
 
@@ -404,8 +411,6 @@ def published_description(text, target, source, employer=""):
     if source == "rcnbq" and text.removesuffix(".").casefold() in {"het nederlanderschap", "nederlandse nationaliteit"}:
         return ui_text(target, "Dutch nationality is required.")
     if source == "platsbanken":
-        if text.casefold() == "villkor":
-            return APPLICATION_TERMS["conditions_heading"][target]
         if EARLY_FILL.fullmatch(text):
             return APPLICATION_TERMS["rolling_recruitment"][target]
         if routes := EMAIL_OR_SITE.fullmatch(text):
