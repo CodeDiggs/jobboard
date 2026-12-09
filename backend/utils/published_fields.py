@@ -180,6 +180,8 @@ SWEDISH_CLAUSE = re.compile(
     r"tjänsten är placerad (?:på|inom|vid) (?:social|utbildnings)förvaltningen\b|sektor välfärd består av\b|"
     r"(?:för att lyckas i rollen tror vi att )?du är en trygg och engagerad (?:person|ledare)\b|"
     r"du är lyhörd, tålmodig och uthållig\b|"
+    r"(?:just nu söker vi|vi söker nu)\b|vill du (?:jobba|arbeta) i\b|"
+    r"arbetet (?:innefattar|omfattar) bland annat\b|"
     r"vi söker en [\w -]{1,60} med erfarenhet av\b|tillträde tidigast\b|vi rekryterar löpande\b|urval kan (?:komma att )?ske löpande\b)"
     r"[^.!?\r\n]{0,280}[.!?](?=\s|$))", re.I)
 

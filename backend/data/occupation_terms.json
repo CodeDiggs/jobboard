@@ -972,7 +972,9 @@
     "zh-Hans": "重症监护护士",
     "zh-Hant": "加護病房護理師",
     "aliases": {
-      "sv": ["Intensivvårdssjuksköterska"]
+      "sv": [
+        "Intensivvårdssjuksköterska"
+      ]
     }
   },
   "Radiographer": {
@@ -1346,6 +1348,54 @@
     "aliases": {
       "sv": [
         "arbetshandledare"
+      ]
+    }
+  },
+  "Project manager": {
+    "cs": "Projektový manažer",
+    "de": "Projektleiter",
+    "es": "Responsable de proyectos",
+    "fr": "Chef de projet",
+    "ms": "Pengurus projek",
+    "vi": "Quản lý dự án",
+    "ja": "プロジェクトマネージャー",
+    "zh-Hans": "项目经理",
+    "zh-Hant": "專案經理",
+    "aliases": {
+      "sv": [
+        "Projektledare"
+      ]
+    }
+  },
+  "Employment adviser": {
+    "cs": "Poradce pro zaměstnanost",
+    "de": "Arbeitsberater",
+    "es": "Profesional de orientación laboral",
+    "fr": "Conseiller en emploi",
+    "ms": "Penasihat pekerjaan",
+    "vi": "Chuyên viên tư vấn việc làm",
+    "ja": "就労相談員",
+    "zh-Hans": "就业顾问",
+    "zh-Hant": "就業顧問",
+    "aliases": {
+      "sv": [
+        "Arbetskonsulent"
+      ]
+    }
+  },
+  "Employment coach": {
+    "cs": "Kouč pro pracovní uplatnění",
+    "de": "Jobcoach",
+    "es": "Profesional de acompañamiento laboral",
+    "fr": "Accompagnateur en insertion professionnelle",
+    "ms": "Pembimbing kerjaya",
+    "vi": "Chuyên viên hỗ trợ tìm việc",
+    "ja": "就労支援コーチ",
+    "zh-Hans": "就业辅导员",
+    "zh-Hant": "就業輔導員",
+    "aliases": {
+      "sv": [
+        "Arbetsmarknadscoach"
       ]
     }
   }

@@ -5,10 +5,114 @@ from flask import Flask
 from utils.listing_translation import translate_listings
 from utils.site_language import LANGUAGES
 from utils.translation_constraints import constrained_text
-from utils.translation_text import ListingField, facts_preserved, fixed_translation
+from utils.translation_text import ListingField, facts_preserved, fixed_translation, listing_field, needs_title_description
 
 
 class EmploymentTermsTests(unittest.TestCase):
+    def test_role_and_named_facility_are_confirmed_on_the_card_and_in_the_description(self):
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        for site, town in [('Parkgården', 'Dalum'), ('Sjögläntan', 'Åmål')]:
+            title = f'Undersköterska sökes till {site}'
+            paragraph = f'Just nu söker vi en undersköterska till {site} i {town}.'
+            row = {'id': 1, 'source': 'platsbanken', 'title': title, 'region': 'Västra Götalands län'}
+            self.assertTrue(needs_title_description(row))
+            with app.app_context():
+                for lang in LANGUAGES:
+                    card, detail = row.copy(), dict(row, description=paragraph)
+                    translate_listings([card], lang, summary=True, title_descriptions={1: paragraph})
+                    translate_listings([detail], lang)
+                    rendered = detail['translation']['fields']
+                    self.assertTrue(card['translation']['complete'] and detail['translation']['complete'], lang)
+                    self.assertEqual(card['translation']['fields']['title'], rendered['title'])
+                    self.assertIn(site, rendered['title'])
+                    self.assertIn(site, rendered['description'])
+                    self.assertIn(town, rendered['description'])
+                    if lang == 'vi':
+                        self.assertIn('đang tuyển phụ tá điều dưỡng', rendered['description'])
+                    self.assertNotIn('description', card['translation']['fields'])
+            for other in (paragraph.replace(site, 'En annan plats'), paragraph.replace('undersköterska', 'lärare'),
+                          'Om det blir aktuellt: ' + paragraph, paragraph.replace('söker vi', 'söker vi inte')):
+                self.assertFalse(listing_field(row, 'title', title_description=other).context)
+            self.assertFalse(needs_title_description(dict(row, source='local')))
+
+    def test_short_swedish_fields_keep_names_contact_numbers_and_a_distinct_job_title(self):
+        for lang in LANGUAGES:
+            field = ListingField('description', 'Vill du jobba i Mjölby Kommun?', '', 'platsbanken')
+            self.assertIn('Mjölby', fixed_translation(field, lang))
+            other = field._replace(text='Vill du arbeta i Upplands-Bro kommun?')
+            self.assertIn('Upplands-Bro', fixed_translation(other, lang))
+            contact = field._replace(text='Åsa Öberg, telefon 010-123 45 67')
+            value = fixed_translation(contact, lang)
+            self.assertIn('Åsa Öberg', value)
+            self.assertTrue(facts_preserved(contact.text, value))
+            self.assertIsNone(fixed_translation(field._replace(text='Vill du inte jobba i Mjölby kommun?'), lang))
+        row = {'source': 'platsbanken', 'title': 'Projektledare | Karlstad'}
+        self.assertEqual(listing_field(row, 'title').language, 'sv')
+        self.assertNotEqual(listing_field(dict(row, title='Project manager | Karlstad'), 'title').language, 'sv')
+        self.assertNotEqual(listing_field(dict(row, source='nav'), 'title').language, 'sv')
+        for role, translation in [('Arbetsmarknadscoach', 'Chuyên viên hỗ trợ tìm việc'),
+                                  ('Arbetskonsulent', 'Chuyên viên tư vấn việc làm')]:
+            field = listing_field(dict(row, title=role), 'title')
+            self.assertEqual(fixed_translation(field, 'vi'), translation)
+
+    def test_machining_tasks_and_recruiting_sentence_keep_the_occupational_meanings(self):
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        text = ('Vi söker nu CNC-operatörer till en etablerad industriverksamhet. '
+                'Arbetet innefattar bland annat CNC-bearbetning, verktygsbyten, enklare justeringar, '
+                'kontrollmätning och löpande kontroll av detaljer.')
+        with app.app_context():
+            for lang in LANGUAGES:
+                row = {'source': 'platsbanken', 'description': text}
+                translate_listings([row], lang)
+                self.assertTrue(row['translation']['complete'], lang)
+                value = row['translation']['fields']['description']
+                self.assertTrue(facts_preserved(text, value))
+                if lang == 'vi':
+                    for part in ('nhân viên vận hành máy CNC', 'gia công CNC', 'thay dụng cụ cắt', 'đo kiểm kích thước'):
+                        self.assertIn(part, value)
+        for altered in ('Arbetet innefattar bland annat truckkörning och kontrollmätning.',
+                        'Arbetet innefattar bland annat CNC-bearbetning och konstruktion.'):
+            plan = constrained_text(ListingField('description', altered, 'sv', 'platsbanken'), 'vi')
+            self.assertTrue(plan is None or not plan.entirely_known)
+
+    def test_industrial_experience_preserves_the_process_and_requirement_strength(self):
+        from utils.qualification_terms import PREFERRED, qualification
+
+        first = 'Erfarenhet av både fräsning och svarvning och att arbeta med korta ställtider är meriterande.'
+        second = ('Det är meriterande om du har tidigare erfarenhet av CNC-maskiner, svarvning eller fräsning, '
+                  'alternativt en teknisk utbildning eller erfarenhet från industrin.')
+        for source, expected in [(first, ('cả về phay lẫn tiện', 'thời gian chuẩn bị máy ngắn')),
+                                 (second, ('máy CNC, tiện hoặc phay', 'đào tạo kỹ thuật', 'hay có kinh nghiệm'))]:
+            claim = qualification(source)
+            self.assertEqual(claim.message, PREFERRED)
+            value = claim.render(source, 'vi')
+            self.assertTrue(facts_preserved(source, value))
+            for phrase in ('Ưu tiên', *expected):
+                self.assertIn(phrase, value)
+        for topic in ('erfarenhet av produktutveckling', 'erfarenhet av försäljning'):
+            claim = qualification(f'Har du {topic} ser vi det som meriterande.')
+            self.assertEqual((claim.item, claim.message), (topic, PREFERRED))
+        alternatives = ('Har du erfarenhet av produktutveckling, internationella projekt eller '
+                        'etablerade projektstyrningsmetoder och verktyg ser vi det som meriterande.')
+        value = qualification(alternatives).render(alternatives, 'vi')
+        self.assertIn('các dự án quốc tế hoặc các phương pháp và công cụ quản lý dự án đã được áp dụng', value)
+        self.assertIsNone(qualification('Har du inte erfarenhet av produktutveckling ser vi det som meriterande.'))
+        self.assertIsNone(qualification('Har du erfarenhet av svarvning ser vi det inte som meriterande.'))
+
+    def test_localized_full_dates_preserve_every_calendar_and_adjacent_fact(self):
+        for month in ('juli', 'July'):
+            source = f'20 CNC: 1 {month} 2026, 2 december 2026, 40 SEK.'
+            good = '20 CNC: ngày 1 tháng 7 năm 2026, ngày 2 tháng 12 năm 2026, 40 SEK.'
+            self.assertTrue(facts_preserved(source, good))
+            for bad in (good.replace('tháng 7', 'tháng 8'), good.replace('2 tháng', '32 tháng'),
+                        good.replace('CNC', ''), good.replace('40 SEK', '400 SEK'),
+                        good.replace('20 CNC: ', '').replace(', ngày 2', ', 20 CNC ngày 2'),
+                        good.replace('ngày 2 tháng 12 năm 2026, ', '')):
+                self.assertFalse(facts_preserved(source, bad))
+        self.assertFalse(facts_preserved('31 februari 2026', '31 tháng 2 năm 2026'))
+
     def test_named_employment_methods_preserve_the_kind_of_placement_and_alternatives(self):
         from utils.specialist_terms import reviewed_specialist_sentence, specialist_meaning_preserved
 
