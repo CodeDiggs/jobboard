@@ -331,15 +331,15 @@
         "language": "vi"
       },
       {
-        "id": "vn-evisa-fees",
-        "url": "https://dichvucong.bocongan.gov.vn/block/phieu-huong-dan/thu-tuc/26277",
-        "heading": "Bộ Công an — thủ tục cấp thị thực điện tử, lệ phí",
-        "anchor": "Cấp thị thực điện tử",
+        "id": "vn-fees-28-government-table",
+        "url": "https://xaydungchinhsach.chinhphu.vn/muc-thu-le-phi-cap-ho-chieu-giay-thong-hanh-giay-phep-xuat-canh-tem-ab-119260401102312629.htm",
+        "heading": "Báo Điện tử Chính phủ — biểu phí theo Thông tư 28/2026/TT-BTC, mục phí thị thực người nước ngoài",
+        "anchor": "Phí cấp thị thực và các giấy tờ khác",
         "language": "vi",
-        "root_selector": "body",
-        "keep_forms": true,
         "required": [
-          "USD"
+          "Cấp thị thực có giá trị một lần",
+          "Loại có giá trị không quá 90 ngày",
+          "28/2026/TT-BTC"
         ]
       },
       {
@@ -526,7 +526,7 @@
         },
         "sources": [
           "vn-evisa-information",
-          "vn-evisa-fees",
+          "vn-fees-28-government-table",
           "vn-fees-28-gazette",
           "vn-fees-81-gazette"
         ],
@@ -2105,6 +2105,264 @@
         "sources": [
           "de-national-fees",
           "de-eu-visa-code"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "NL": {
+    "verified": "2026-12-09",
+    "checker": "https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-required",
+    "contact": "https://ind.nl/en/service-and-contact",
+    "attribution": {
+      "name": "Immigration and Naturalisation Service (IND), Netherlands",
+      "license": "IND Proclaimer — reuse with source acknowledgement",
+      "url": "https://ind.nl/en/proclaimer"
+    },
+    "additional_attributions": [
+      {
+        "name": "NetherlandsWorldwide, Ministry of Foreign Affairs",
+        "license": "CC0, except specifically excluded material",
+        "url": "https://www.netherlandsworldwide.nl/about-the-website"
+      },
+      {
+        "name": "Government.nl, Government of the Netherlands",
+        "license": "CC0, except specifically excluded material",
+        "url": "https://www.government.nl/service/copyright"
+      }
+    ],
+    "sources": [
+      {
+        "id": "nl-short-stay",
+        "url": "https://ind.nl/en/short-stay/short-stay-holiday-or-business-visa",
+        "heading": "IND — short stay: eligibility, funds, business and employment",
+        "anchor": "Short stay, holiday or business visa",
+        "required": [
+          "Extra requirements for business visit",
+          "Working in the Netherlands during a short stay"
+        ]
+      },
+      {
+        "id": "nl-entry-types",
+        "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/types-of-visa",
+        "heading": "NetherlandsWorldwide — Schengen, transit and distinct Caribbean visas",
+        "anchor": "What kind of visas are there for the Netherlands?",
+        "required": [
+          "90 days in any 180-day period",
+          "Short-stay Caribbean visa"
+        ]
+      },
+      {
+        "id": "nl-work-permits",
+        "url": "https://www.government.nl/documents/question-and-answer/foreign-citizens-working-in-the-netherlands/what-permits-do-foreign-workers-need",
+        "heading": "Government.nl — work permits, short assignments and employer duties",
+        "anchor": "What permits do foreign workers need?",
+        "required": [
+          "Types of work permit",
+          "Criteria for granting work permits"
+        ]
+      },
+      {
+        "id": "nl-transit",
+        "url": "https://www.netherlandsworldwide.nl/transiting-airport-netherlands/international-transit-zone-schiphol",
+        "heading": "NetherlandsWorldwide — permission to leave Schiphol transit zone",
+        "anchor": "Leaving the international transit zone",
+        "required": [
+          "I have an airport transit visa",
+          "passport control"
+        ]
+      },
+      {
+        "id": "nl-orientation",
+        "url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year",
+        "heading": "IND — orientation year eligibility, designated overseas institution and work rights",
+        "anchor": "Residence permit for orientation year",
+        "required": [
+          "Designated foreign educational institution",
+          "Working with the residence permit",
+          "Validity of residence permit"
+        ]
+      },
+      {
+        "id": "nl-student",
+        "url": "https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education",
+        "heading": "IND — higher-education permit, study progress and student employment",
+        "anchor": "Student residence permit for university or higher professional education",
+        "required": [
+          "Working as an employee",
+          "Working as a self-employed person"
+        ]
+      },
+      {
+        "id": "nl-skilled",
+        "url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant",
+        "heading": "IND — highly skilled migrant, recognized sponsor and employment",
+        "anchor": "Highly skilled migrant",
+        "required": [
+          "sponsor recognised by the IND",
+          "Legal obligations",
+          "Unemployment and finding a new job"
+        ]
+      },
+      {
+        "id": "nl-blue-card",
+        "url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit",
+        "heading": "IND — EU Blue Card, sponsor recognition and requirements",
+        "anchor": "European Blue Card residence permit",
+        "required": [
+          "Recognition is not required",
+          "Legal obligations"
+        ]
+      },
+      {
+        "id": "nl-single-permit",
+        "url": "https://ind.nl/en/residence-permits/work/single-permit-gvva",
+        "heading": "IND — combined residence/work permit, employer requirements and authorized work",
+        "anchor": "Single Permit: GVVA",
+        "required": [
+          "Requirements for single permit for paid employment",
+          "Working with the single permit"
+        ]
+      },
+      {
+        "id": "nl-income",
+        "url": "https://ind.nl/en/required-amounts-income-requirements",
+        "heading": "IND — current residence-permit financial and salary criteria",
+        "anchor": "Required amounts income requirements",
+        "required": [
+          "Highly skilled migrants",
+          "Reduced salary criterion",
+          "Application for a residence permit for study"
+        ]
+      },
+      {
+        "id": "nl-fees",
+        "url": "https://ind.nl/en/fees-costs-of-an-application",
+        "heading": "IND — residence permit fee schedule and exceptions",
+        "anchor": "Fees: costs of an application",
+        "required": [
+          "Highly skilled migrant",
+          "Looking for a job after study",
+          "Study (all education levels)"
+        ]
+      },
+      {
+        "id": "nl-consular-fees",
+        "url": "https://www.netherlandsworldwide.nl/consular-fees/vietnam",
+        "heading": "NetherlandsWorldwide — 2026 Dutch consular fees for applications in Vietnam (standard Schengen tariff example)",
+        "anchor": "Consular fees in Vietnam",
+        "required": [
+          "Schengen visa normal fee",
+          "Airport transit visa"
+        ]
+      },
+      {
+        "id": "nl-visa-fees",
+        "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-costs",
+        "heading": "NetherlandsWorldwide — short-stay visa exemptions and third-party service fees",
+        "anchor": "How much does a visa for the Netherlands cost?",
+        "required": [
+          "Visa fee exemptions",
+          "Service costs"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "nl-visit",
+        "topic": "visit",
+        "text": {
+          "en": "This guide covers the European Netherlands; the Dutch Caribbean has separate entry rules. Passport nationality, residence documents, itinerary and purpose determine entry requirements. A short-stay Schengen visa or exemption normally permits at most 90 days in a rolling 180-day period across Schengen, subject to the grant and border decision. Check the official eligibility tool and carry the necessary supporting documents. The IND's ordinary holiday/family-visit funding example is EUR 55 per person per day or a qualifying guarantee. Short-stay permission does not automatically authorize employment.",
+          "vi": "Hướng dẫn này áp dụng cho phần lãnh thổ Hà Lan tại châu Âu; các lãnh thổ Caribe thuộc Vương quốc Hà Lan có quy định nhập cảnh riêng. Quốc tịch ghi trên hộ chiếu, giấy tờ cư trú, hành trình và mục đích chuyến đi quyết định yêu cầu nhập cảnh. Thị thực Schengen ngắn hạn hoặc diện miễn thị thực thường cho phép lưu trú tối đa 90 ngày trong bất kỳ khoảng 180 ngày liên tiếp nào trên toàn khu vực Schengen, tùy thời hạn được cấp và quyết định tại cửa khẩu. Hãy dùng công cụ kiểm tra chính thức và mang giấy tờ chứng minh cần thiết. Theo IND, mức tài chính thông thường đối với khách du lịch hoặc thăm thân là 55 EUR mỗi người mỗi ngày hoặc có người bảo đảm đủ điều kiện. Diện ngắn hạn không tự tạo quyền lao động."
+        },
+        "sources": [
+          "nl-short-stay",
+          "nl-entry-types"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nl-business",
+        "topic": "business",
+        "text": {
+          "en": "Short business travel may include meetings, contract negotiations, trade fairs or conferences. Provide an appropriate invitation or evidence of the business purpose if required. Specific short assignments by workers based abroad may be exempt from a work permit, but a visit visa is not general work authorization. If the activity amounts to employment, providing services or unpaid work, check whether the employer must obtain a TWV work permit or another authorization before starting.",
+          "vi": "Chuyến công tác ngắn hạn có thể gồm dự họp, đàm phán hợp đồng, dự hội chợ thương mại hoặc hội nghị. Hãy chuẩn bị thư mời hoặc bằng chứng về mục đích công tác nếu được yêu cầu. Một số công việc ngắn hạn cụ thể của người thường làm việc ở nước ngoài có thể được miễn giấy phép lao động, nhưng thị thực thăm viếng không phải giấy phép lao động chung. Nếu hoạt động là việc làm, cung cấp dịch vụ hoặc làm việc không lương, hãy kiểm tra xem doanh nghiệp có cần xin giấy phép TWV hoặc quyền lao động khác trước khi bắt đầu hay không."
+        },
+        "sources": [
+          "nl-short-stay",
+          "nl-work-permits"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nl-search",
+        "topic": "search",
+        "text": {
+          "en": "The orientation-year residence permit is a distinct route for eligible recent graduates and researchers. Qualifying education or research must generally have been completed within three years; designated foreign institutions and postgraduate qualifications have additional ranking, language and diploma-evaluation criteria. The permit lasts one year, cannot be extended for the same qualification, and permits employment without a TWV, including internships and self-employment. A person who finds a job must qualify for the next residence route to stay afterward. An ordinary visitor does not automatically qualify for this permit or trial work. The IND also distinguishes limited job-search periods for existing eligible work-permit holders who lose employment; confirm the actual permit conditions.",
+          "vi": "Giấy phép cư trú theo diện năm định hướng nghề nghiệp (orientation year/zoekjaar) là diện riêng dành cho người mới tốt nghiệp hoặc nghiên cứu viên đủ điều kiện. Việc học tập hoặc nghiên cứu đủ điều kiện thường phải hoàn tất trong vòng ba năm; bằng sau đại học và trường nước ngoài thuộc danh sách quy định còn phải đáp ứng các tiêu chí về xếp hạng, ngôn ngữ và thẩm định bằng cấp. Giấy phép có thời hạn một năm, không thể gia hạn cho cùng một bằng cấp, và cho phép làm việc không cần TWV, kể cả thực tập và tự làm chủ. Người tìm được việc cần đủ điều kiện theo diện cư trú tiếp theo nếu muốn ở lại sau đó. Khách thăm viếng thông thường không mặc nhiên đủ điều kiện theo diện này hoặc được làm thử. IND cũng có thời hạn tìm việc riêng cho một số người đang có giấy phép lao động và bị mất việc; hãy xem điều kiện giấy phép thực tế."
+        },
+        "sources": [
+          "nl-orientation",
+          "nl-short-stay",
+          "nl-skilled",
+          "nl-single-permit"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nl-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Some travelers need an airport transit visa even when staying in the international zone. Use the official NetherlandsWorldwide nationality/itinerary checker. An airport transit visa does not permit crossing the border at Schiphol. Collecting baggage landside or traveling onward to another Schengen airport may require permission to enter Schengen rather than an airport transit visa. Verify the full itinerary and available exemptions before departure.",
+          "vi": "Một số hành khách cần thị thực quá cảnh sân bay ngay cả khi không rời khu vực quá cảnh quốc tế. Hãy dùng công cụ kiểm tra theo quốc tịch và hành trình của NetherlandsWorldwide. Thị thực quá cảnh sân bay không cho phép qua cửa khẩu tại Schiphol. Nếu phải nhận hành lý ở khu vực sau cửa khẩu hoặc bay tiếp đến một sân bay khác trong Schengen, có thể cần giấy phép nhập cảnh Schengen thay vì thị thực quá cảnh sân bay. Hãy xác nhận toàn bộ hành trình và các diện miễn trước khi khởi hành."
+        },
+        "sources": [
+          "nl-entry-types",
+          "nl-transit"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nl-study",
+        "topic": "study",
+        "text": {
+          "en": "For higher education, the recognized sponsoring institution submits the residence application and MVV entry visa application if required. The accredited full-time programme, financial requirements and study progress (normally at least half of annual credits) matter. The permit is generally valid for the course plus three months, up to five years. For employee work, the employer must obtain a TWV and the student chooses either up to 16 hours weekly or full-time in June, July and August. Qualifying self-employment and curricular internships have separate rules. Verify the current financial requirements and residence endorsement before working.",
+          "vi": "Đối với bậc đại học và giáo dục nghề nghiệp bậc cao, cơ sở giáo dục được công nhận là đơn vị bảo lãnh sẽ nộp hồ sơ cư trú và hồ sơ thị thực nhập cảnh MVV nếu cần. Chương trình học toàn thời gian được công nhận, điều kiện tài chính và tiến độ học tập (thông thường ít nhất một nửa số tín chỉ hằng năm) đều quan trọng. Giấy phép thường có thời hạn bằng thời gian khóa học cộng thêm ba tháng, tối đa năm năm. Khi làm việc theo hợp đồng lao động, doanh nghiệp phải xin TWV và sinh viên chọn làm tối đa 16 giờ mỗi tuần hoặc toàn thời gian trong tháng 6, 7 và 8. Tự làm chủ đủ điều kiện và thực tập thuộc chương trình học có quy định riêng. Hãy kiểm tra yêu cầu tài chính hiện hành và nội dung ghi trên giấy phép trước khi làm việc."
+        },
+        "sources": [
+          "nl-student",
+          "nl-income",
+          "nl-work-permits"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nl-work",
+        "topic": "work",
+        "text": {
+          "en": "EU/EEA and Swiss nationals generally do not require a Dutch work permit. Other workers may need TWV for short work, a combined GVVA residence/work permit for longer ordinary employment, or a specialist residence route. The highly skilled migrant route normally requires a recognized IND sponsor, employment contract and market-rate pay. The 2026 gross monthly income thresholds excluding holiday pay are EUR 5,942 for age 30 or older, EUR 4,357 below 30 and EUR 3,122 where the reduced criterion applies; exceptions exist. The EU Blue Card is separate: employer recognition is not compulsory, and its 2026 standard and qualifying reduced thresholds are EUR 5,942 and EUR 4,754. The rules for the application date, age, qualifications and employer changes matter. Employers have reporting and recordkeeping obligations and must obtain applicable permission before work starts. Check the IND's current thresholds and actual work rights; a vacancy does not establish sponsorship.",
+          "vi": "Công dân EU/EEA và Thụy Sĩ thường không cần giấy phép lao động Hà Lan. Những người khác có thể cần TWV cho công việc ngắn hạn, giấy phép GVVA kết hợp cư trú và lao động cho việc làm thông thường dài hạn, hoặc diện cư trú chuyên biệt. Diện lao động trình độ cao thường yêu cầu doanh nghiệp bảo lãnh được IND công nhận, hợp đồng lao động và mức lương phù hợp thị trường. Ngưỡng thu nhập gộp hằng tháng năm 2026, chưa tính tiền nghỉ phép, là 5.942 EUR cho người từ 30 tuổi trở lên, 4.357 EUR cho người dưới 30 tuổi và 3.122 EUR nếu đủ điều kiện áp dụng mức giảm; có ngoại lệ. Thẻ Xanh EU là diện riêng: doanh nghiệp không bắt buộc phải được công nhận là đơn vị bảo lãnh, với ngưỡng thông thường và mức giảm đủ điều kiện năm 2026 lần lượt là 5.942 và 4.754 EUR. Cần xét ngày nộp hồ sơ, độ tuổi, trình độ và việc đổi doanh nghiệp. Doanh nghiệp có nghĩa vụ thông báo, lưu hồ sơ và phải có giấy phép phù hợp trước khi người lao động bắt đầu làm việc. Hãy tra ngưỡng IND hiện hành và quyền lao động thực tế; tin tuyển dụng không đồng nghĩa có bảo lãnh."
+        },
+        "sources": [
+          "nl-work-permits",
+          "nl-skilled",
+          "nl-blue-card",
+          "nl-single-permit",
+          "nl-income"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "nl-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The Dutch consular schedule lists a standard adult Schengen application fee of EUR 90 in 2026. The IND lists standard initial residence-permit charges of EUR 254 for study and orientation year and EUR 423 for highly skilled migrants, EU Blue Card and ordinary paid employment including GVVA. Fees depend on route, nationality and exemptions; visa service centers may charge separately. Official transit fee listings differ, so confirm the amount directly with the mission serving your residence. Check the current fee schedule before payment; a payment does not guarantee approval.",
+          "vi": "Biểu phí lãnh sự Hà Lan năm 2026 công bố lệ phí xin thị thực Schengen thông thường cho người lớn là 90 EUR. IND công bố lệ phí hồ sơ cư trú ban đầu thông thường là 254 EUR cho diện học tập và năm định hướng nghề nghiệp, 423 EUR cho diện lao động trình độ cao, Thẻ Xanh EU và lao động thông thường gồm GVVA. Mức phí tùy diện hồ sơ, quốc tịch và trường hợp miễn; trung tâm tiếp nhận thị thực có thể thu phí dịch vụ riêng. Các bảng phí quá cảnh chính thức có mức không thống nhất, nên hãy xác nhận trực tiếp với cơ quan đại diện phụ trách nơi cư trú. Hãy kiểm tra biểu phí hiện hành trước khi thanh toán; việc đóng phí không bảo đảm được cấp phép."
+        },
+        "sources": [
+          "nl-fees",
+          "nl-consular-fees",
+          "nl-visa-fees"
         ],
         "locators": {}
       }

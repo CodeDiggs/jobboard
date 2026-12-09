@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from time import sleep
 from urllib.parse import urlencode, urlparse, parse_qs
 
 from playwright.sync_api import expect, sync_playwright
@@ -12,7 +13,7 @@ from live_reading_language import ROOT, ORIGIN, read_public, open_page, open_det
 CASES = {
     161061: (31829574, ("quản lý dự án", "Karlstad"), ("ưu tiên", "phát triển sản phẩm", "các dự án quốc tế", "hoặc"), ("meriterande", "produktutveckling", "internationella projekt")),
     137331: (31803206, ("phụ tá điều dưỡng", "Parkgården"), ("phụ tá điều dưỡng", "Parkgården", "Dalum"), ("Just nu söker vi en undersköterska", "Parkgården", "Dalum")),
-    162470: (31830340, (), ("Bạn có muốn làm việc tại địa phương Mjölby không?",), ("Vill du jobba i Mjölby Kommun?",)),
+    162470: (31830340, (), ("Bạn có muốn làm việc tại địa phương Mjölby không?", "Điều kiện ưu tiên:"), ("Vill du jobba i Mjölby Kommun?", "Vi ser det som meriterande om du har:")),
     162566: (31830441, (), ("ưu tiên", "cả về phay lẫn tiện", "gia công CNC", "thay dụng cụ cắt", "đo kiểm kích thước", "kiểm tra chi tiết trong quá trình gia công"), ("fräsning", "svarvning", "kontrollmätning")),
     156184: (31823528, (), ("ưu tiên", "tiện hoặc phay", "đào tạo kỹ thuật", "nhân viên vận hành máy CNC"), ("svarvning eller fräsning", "teknisk utbildning")),
 }
@@ -45,6 +46,34 @@ def expected_revision():
 
 def get(page, url):
     return read_public(lambda: page.request.get(url, timeout=120000))
+
+
+def wait_for_deployed_revision(page, revision):
+    # Main can advance before deployment; stale translations are not evidence.
+    # Retain the first matching response for that vacancy's first-read check.
+    active = list(CASES)
+    for attempt in range(12):
+        if not active:
+            break
+        jid = active[0]
+        try:
+            response = page.request.get(f"{ORIGIN}/api/jobs/{jid}?lang=vi", timeout=30000)
+            if response.ok:
+                row = response.json()
+                actual = (row.get("translation") or {}).get("revision")
+                print("DEPLOYED REVISION", actual, "expected", revision, flush=True)
+                if actual == revision:
+                    return jid, row
+            else:
+                print("DEPLOYMENT PROBE HTTP", response.status, "id", jid, flush=True)
+                if response.status == 404:
+                    active.pop(0)
+                    continue
+        except Exception as error:
+            print("DEPLOYMENT PROBE", type(error).__name__, flush=True)
+        if attempt < 11:
+            sleep(20)
+    raise AssertionError("Expected translator revision not observed; deployment verification blocked")
 
 
 def excerpt(text, markers):
@@ -230,17 +259,21 @@ def main():
                 assert receipt.value.status == 303
                 open_page(page, ORIGIN)
             page.locator("select.language-choice").select_option("vi")
+            ready_id, ready_row = wait_for_deployed_revision(page, revision)
             for jid in CASES:
                 errors = []
                 try:
                     url = f"{ORIGIN}/api/jobs/{jid}?lang=vi"
-                    first = get(page, url)
-                    if first.status == 404:
-                        failures.append((jid, "listing unavailable (404); not verified"))
-                        print("EXACT UNAVAILABLE", jid, flush=True)
-                        continue
-                    assert first.ok, f"first detail: HTTP {first.status}"
-                    row = first.json()
+                    if jid == ready_id:
+                        row = ready_row
+                    else:
+                        first = get(page, url)
+                        if first.status == 404:
+                            failures.append((jid, "listing unavailable (404); not verified"))
+                            print("EXACT UNAVAILABLE", jid, flush=True)
+                            continue
+                        assert first.ok, f"first detail: HTTP {first.status}"
+                        row = first.json()
                     errors = detail_check(row, jid, "first", revision)
                     second = get(page, url)
                     assert second.ok, f"retry: HTTP {second.status}"
