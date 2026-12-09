@@ -35,6 +35,30 @@
     "zh-Hans": "我们持续开展招聘，因此该岗位可能在申请截止前就已招满。",
     "zh-Hant": "我們持續辦理招募，因此這個職缺可能在申請截止前就已補實。"
   },
+  "holiday_hours": {
+    "en": "From {start} to {end} (weeks {first}–{last}), approximately {hours} hours over Christmas and New Year.",
+    "cs": "Od {start} do {end} ({first}. až {last}. týden), přes Vánoce a Nový rok celkem přibližně {hours} hodin.",
+    "de": "Vom {start} bis zum {end} (Kalenderwochen {first}–{last}), insgesamt etwa {hours} Stunden über Weihnachten und Neujahr.",
+    "es": "Del {start} al {end} (semanas {first} a {last}), con unas {hours} horas en total durante Navidad y Año Nuevo.",
+    "fr": "Du {start} au {end} (semaines {first} à {last}), environ {hours} heures au total pendant les fêtes de Noël et du Nouvel An.",
+    "ms": "Dari {start} hingga {end} (minggu {first} hingga {last}), kira-kira {hours} jam sepanjang tempoh Krismas dan Tahun Baharu.",
+    "vi": "Từ ngày {start} đến ngày {end} (tuần {first}–{last}), tổng cộng khoảng {hours} giờ trong dịp Giáng sinh và Tết Dương lịch.",
+    "ja": "{start}から{end}まで（第{first}週～第{last}週）。クリスマスから年始にかけて、勤務時間は合計約{hours}時間です。",
+    "zh-Hans": "{start}至{end}（第{first}周至第{last}周），圣诞节和元旦期间合计约{hours}小时。",
+    "zh-Hant": "{start}至{end}（第{first}週至第{last}週），聖誕節及元旦期間合計約{hours}小時。"
+  },
+  "conditions_heading": {
+    "en": "Conditions",
+    "cs": "Podmínky",
+    "de": "Bedingungen",
+    "es": "Condiciones",
+    "fr": "Conditions",
+    "ms": "Syarat",
+    "vi": "Điều kiện",
+    "ja": "条件",
+    "zh-Hans": "条件",
+    "zh-Hant": "條件"
+  },
   "application_routes": {
     "en": "To apply, email your CV to {email} or apply through {site}.",
     "cs": "Životopis zašlete e-mailem na {email} nebo se přihlaste prostřednictvím webu {site}.",

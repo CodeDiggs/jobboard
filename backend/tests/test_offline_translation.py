@@ -602,6 +602,17 @@ else:
                               ('28 juni', '31 juni'), ('26–33', '33–26')):
             self.assertIsNone(fixed_translation(schedule._replace(text=schedule.text.replace(before, after)), 'vi'))
         self.assertIsNone(fixed_translation(start._replace(text=start.text.replace('eller', 'endast')), 'vi'))
+        holiday = start._replace(text='24 december 2026–1 januari 2027 (v. 52–53), cirka 54 timmar över jul och nyår.')
+        for language in LANGUAGES:
+            value = fixed_translation(holiday, language)
+            self.assertTrue(value and reviewed_facts_match(holiday, language, value))
+            self.assertTrue(all(n in value for n in ('2026', '2027', '52', '53', '54')))
+        self.assertEqual(fixed_translation(holiday, 'vi'),
+                         'Từ ngày 24 tháng 12 năm 2026 đến ngày 1 tháng 1 năm 2027 (tuần 52–53), '
+                         'tổng cộng khoảng 54 giờ trong dịp Giáng sinh và Tết Dương lịch.')
+        self.assertIsNone(fixed_translation(holiday._replace(text=holiday.text.replace('timmar över', 'timmar per vecka över')), 'vi'))
+        self.assertEqual(fixed_translation(start._replace(text='Villkor'), 'vi'), 'Điều kiện')
+        self.assertIsNone(fixed_translation(start._replace(text='Villkor för undantag'), 'vi'))
 
     def test_swedish_rolling_recruitment_keeps_both_application_routes(self):
         first = 'Vi rekryterar löpande, så uppdraget kan tillsättas före sista ansökningsdag.'
