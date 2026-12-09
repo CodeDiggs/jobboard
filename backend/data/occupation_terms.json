@@ -1302,5 +1302,37 @@
         "Dietist"
       ]
     }
+  },
+  "Work placement coordinator": {
+    "cs": "Koordinátor pracovních stáží",
+    "de": "Koordinator für Praktikumsplätze",
+    "es": "Coordinador de prácticas laborales",
+    "fr": "Coordinateur des stages professionnels",
+    "ms": "Penyelaras penempatan latihan kerja",
+    "vi": "Điều phối viên thực tập",
+    "ja": "就業実習コーディネーター",
+    "zh-Hans": "实习岗位协调员",
+    "zh-Hant": "實習職缺協調員",
+    "aliases": {
+      "sv": [
+        "praktiksamordnare"
+      ]
+    }
+  },
+  "Work instructor": {
+    "cs": "Instruktor pracovních činností",
+    "de": "Arbeitsanleiter",
+    "es": "Instructor de actividades laborales",
+    "fr": "Encadrant d’activités professionnelles",
+    "ms": "Pembimbing kerja",
+    "vi": "Nhân viên hướng dẫn công việc",
+    "ja": "作業指導員",
+    "zh-Hans": "工作指导员",
+    "zh-Hant": "工作指導員",
+    "aliases": {
+      "sv": [
+        "arbetshandledare"
+      ]
+    }
   }
 }

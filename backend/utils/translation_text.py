@@ -12,6 +12,7 @@ from babel import Locale
 
 from utils.clinical_translation import clinical_statement
 from utils.countries import find_country
+from utils.qualification_terms import experience_activities
 from utils.source_policy import CATALOG
 from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
@@ -277,6 +278,8 @@ class OccupationWithQualifier(NamedTuple):
         text = self.detail.rstrip('.!')
         message = INTERESTS.get(occupation_key(text))
         detail = ' '.join(text.split())
+        if re.fullmatch(r'(?:till|på) arbetsmarknadsenheten', detail, re.I):
+            return self.with_ending(REVIEWED_TERMS['employment_services_unit'][target], target)
         value = ui_text(target, message) if message else (care_unit(detail, target) or seasonal_assignment(detail, target))
         if self.workplace and self.confirmed:
             value = location_label(self.workplace, target)
@@ -651,6 +654,8 @@ def fixed_translation(field, target):
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
+        if field.source == 'platsbanken' and (value := experience_activities(field.text, target, REVIEWED_TERMS)):
+            return value
         value = care_description(field, target) or published_description(field.text, target, field.source, field.employer)
         # Employers often repeat the vacancy headline on its own line in the description.
         if value is None and 'uppdrag' in field.text.casefold():

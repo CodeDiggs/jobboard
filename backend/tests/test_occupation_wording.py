@@ -27,6 +27,37 @@ class OccupationWordingTests(unittest.TestCase):
         self.assertIsNone(title('Semestervikarie kurator till konstmuseet', 'vi'))
         self.assertIsNone(title('Semestervikarie dietist eller kurator', 'vi'))
 
+    def test_placement_roles_and_experience_keep_alternatives(self):
+        from utils.translation_text import REVIEWED_TERMS as terms
+
+        def translated(kind, text, lang='vi'):
+            return fixed_translation(listing_field({'source': 'platsbanken', kind: text}, kind), lang)
+
+        coordinator = 'Praktiksamordnare till arbetsmarknadsenheten'
+        instructor = 'Arbetshandledare på arbetsmarknadsenheten'
+        source = '• Du har erfarenhet av arbetsgivarkontakter, arbetsmarknadsinsatser, matchning, samordning eller annat liknande arbete.'
+        for lang in LANGUAGES:
+            for role, heading in [('Praktiksamordnare', coordinator), ('Arbetshandledare', instructor)]:
+                self.assertEqual(translated('title', heading, lang),
+                                 translated('title', role, lang) + ' · ' + terms['employment_services_unit'][lang])
+            result = translated('description', source, lang)
+            self.assertTrue(result.startswith('• '), lang)
+            for activity in ('employer_liaison', 'employment_support_measures', 'job_matching', 'coordination_activity', 'similar_work'):
+                self.assertIn(terms[activity][lang], result)
+        self.assertEqual(translated('title', coordinator), 'Điều phối viên thực tập · Bộ phận việc làm')
+        self.assertIn('hoặc công việc tương tự', translated('description', source))
+        self.assertIn('và công việc tương tự', translated('description', source.replace(' eller ', ' och ')))
+        self.assertIsNone(translated('description', source.replace('samordning', 'ledning av byggprojekt')))
+        self.assertIsNone(translated('description', source.replace('Du har', 'Du behöver inte ha')))
+        self.assertIsNone(translated('description', 'Du har erfarenhet av matchning eller samordning.'))
+        self.assertIsNone(translated('title', coordinator + ' eller annan enhet'))
+        with Flask(__name__).app_context():
+            row = {'source': 'platsbanken', 'title': coordinator, 'description': source}
+            listing_translation.translate_listings([row], 'vi')
+            self.assertTrue(row['translation']['complete'])
+            self.assertEqual(row['description'], source)
+            self.assertIn('hoặc công việc tương tự', row['translation']['fields']['description'])
+
     def test_clinical_counseling_preserves_people_actions_and_scope(self):
         from utils.published_fields import reviewed_description_parts
         from utils.translation_text import REVIEWED_TERMS as terms
