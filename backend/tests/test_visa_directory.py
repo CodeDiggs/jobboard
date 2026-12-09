@@ -62,6 +62,71 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(apply_success(self.state, "GB", self.source, ambiguous, self.now + 3), "review")
         self.assertEqual(len(self.state["updates"]), 1)
 
+    def test_repeated_automatic_fee_change_is_a_new_occurrence(self):
+        body = ("<main><p>Standard Visitor information for people planning their journey. "
+                "A Standard Visitor visa costs £135 for up to 6 months.</p></main>")
+        low = snapshot(body, "Standard Visitor", "gb-visitor")
+        high = snapshot(body.replace("£135", "£140"), "Standard Visitor", "gb-visitor")
+        self.assertEqual(apply_success(self.state, "GB", self.source, low, self.now), "baseline")
+        for index, observation in enumerate((high, low, high, low, high), 1):
+            self.assertEqual(apply_success(self.state, "GB", self.source, observation,
+                                           self.now + index * 2), "published")
+            self.assertEqual(apply_success(self.state, "GB", self.source, observation,
+                                           self.now + index * 2 + 1), "unchanged")
+            self.assertEqual(len(self.state["updates"]), index)
+            text = self.state["overrides"]["gb-entry"][-1]["text"]
+            self.assertIn("£" + observation["fee"], text["en"])
+            self.assertIn(observation["fee"] + " bảng Anh", text["vi"])
+        self.assertEqual(len({v["event"] for v in self.state["overrides"]["gb-entry"]}), 5)
+
+    def test_legacy_gb_event_ids_survive_restart_and_recurrence(self):
+        body = ("<main><p>Standard Visitor information for people planning their journey. "
+                "A Standard Visitor visa costs £135 for up to 6 months.</p></main>")
+        low = snapshot(body, "Standard Visitor", "gb-visitor")
+        high = snapshot(body.replace("£135", "£140"), "Standard Visitor", "gb-visitor")
+        apply_success(self.state, "GB", self.source, low, self.now)
+        apply_success(self.state, "GB", self.source, high, self.now + 1)
+        apply_success(self.state, "GB", self.source, low, self.now + 2)
+        original = set(self.state["updates"])
+        self.state["sources"][self.source["id"]].pop("last_event")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "state.json"
+            save_state(path, self.state)
+            restored = load_state(path)
+            self.assertEqual(apply_success(restored, "GB", self.source, high, self.now + 3), "published")
+            self.assertTrue(original < set(restored["updates"]))
+            self.assertEqual(len(restored["updates"]), 3)
+            save_state(path, restored)
+            again = load_state(path)
+            self.assertEqual(apply_success(again, "GB", self.source, high, self.now + 4), "unchanged")
+            self.assertEqual(len(again["updates"]), 3)
+
+    def test_repeated_editorial_transition_requires_fresh_occurrence_approval(self):
+        entry = dict(self.entry, effective=None)
+        back = dict(entry, before=self.after, after=self.before, summary="Fixture restored rule",
+                    replacements={self.claim["id"]: self.claim["text"]})
+        apply_success(self.state, "GB", self.source, {"digest": self.before, "fee": "135"}, self.now)
+        self.assertEqual(apply_success(self.state, "GB", self.source, self.after,
+                                       self.now + 1, [entry]), "published")
+        self.assertEqual(apply_success(self.state, "GB", self.source, self.before,
+                                       self.now + 2, [back]), "published")
+        row = self.state["sources"][self.source["id"]]
+        self.assertEqual(apply_success(self.state, "GB", self.source, self.after,
+                                       self.now + 3, [entry, back]), "review")
+        self.assertEqual(row["baseline"], self.before)
+        self.assertEqual(len(self.state["updates"]), 2)
+        wrong = dict(entry, previous_event="not-current")
+        self.assertEqual(apply_success(self.state, "GB", self.source, self.after,
+                                       self.now + 4, [entry, wrong]), "review")
+        fresh = dict(entry, previous_event=row["last_event"], summary="Fixture new occurrence")
+        self.assertEqual(apply_success(self.state, "GB", self.source, self.after,
+                                       self.now + 5, [entry, fresh]), "published")
+        self.assertEqual(apply_success(self.state, "GB", self.source, self.after,
+                                       self.now + 6, [entry, fresh]), "unchanged")
+        self.assertEqual(len(self.state["updates"]), 3)
+        self.assertEqual(self.state["overrides"][self.claim["id"]][-1]["text"],
+                         fresh["replacements"][self.claim["id"]])
+
     def test_reviewed_form_content_and_required_passages(self):
         body = ("<body><main>Navigation shell</main><form><article>"
                 "<h2>Official exemptions</h2><p>Passport holders must meet the entry "
@@ -146,7 +211,7 @@ class VisaDirectoryTests(unittest.TestCase):
             data = self.client.get("/api/visa-directory").get_json()
             self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
             self.assertEqual(data["verified"], len(GUIDES))
-            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE", "DE"} <= set(GUIDES))
+            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE", "DE", "NL"} <= set(GUIDES))
             self.assertEqual(len(data["destinations"]), 250)
             gb = self.client.get("/boards/visas/GB")
             hk = self.client.get("/boards/visas/HK")
@@ -174,6 +239,14 @@ class VisaDirectoryTests(unittest.TestCase):
                 self.assertIn(authority, response.data)
                 self.assertIn(distinctive, response.data)
                 self.assertIn(b"No account or login required.", response.data)
+            nl = self.client.get("/boards/visas/NL")
+            self.assertEqual(nl.status_code, 200)
+            self.assertIn(b"orientation-year", nl.data)
+            self.assertIn(b"EUR 5,942", nl.data)
+            self.assertIn(b"16 hours weekly", nl.data)
+            self.assertIn(b"ind.nl/en/proclaimer", nl.data)
+            self.assertIn(b"No account or login required.", nl.data)
+            self.assertIn(b"119260401102312629.htm", vn.data)
             de = self.client.get("/boards/visas/DE")
             self.assertEqual(de.status_code, 200)
             self.assertIn(b"Chancenkarte", de.data)
@@ -296,6 +369,8 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertNotIn("vn-exemption-44-government", vn)
         self.assertNotIn("vn-exemption-229-government", vn)
         self.assertIn("vn-exemptions-v2", vn)
+        self.assertNotIn("vn-evisa-fees", vn)
+        self.assertIn("vn-fees-28-government-table", vn)
         de = by_code["DE"]["sources"]
         self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 2)
         self.assertTrue(all(s["status"] == "manual" for s in de if s.get("monitoring") == "manual"))
