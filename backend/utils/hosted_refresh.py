@@ -45,7 +45,6 @@ def refresh_due(app, *, group=None, retry_after=None):
         if (group == "frequent" and not app.config.get("PUBLIC_PREVIEW")
                 and website.get("access") == "website" and not website.get("publisher_check_paused")):
             sources.append(getonboard.SOURCE)
-        cooldown = database_file.with_suffix(".getonboard-retry-at")
         for source in sorted(sources, key=lambda s: (s not in upgrades, s not in {"jinji", "usajobs"}, s)):
             if group and (group == "frequent") != (source in FREQUENT):
                 continue
@@ -55,11 +54,12 @@ def refresh_due(app, *, group=None, retry_after=None):
                 continue
             if retry_after is not None and retry_after.get(source, 0) > time.monotonic():
                 continue
+            cooldown = database_file.with_suffix(f".{source}-retry-at")
             try:
+                if cooldown.is_file() and int(cooldown.read_text()) > time.time():
+                    continue
                 with app.app_context():
                     if source == getonboard.SOURCE:
-                        if cooldown.is_file() and int(cooldown.read_text()) > time.time():
-                            continue
                         getonboard.refresh()
                     else:
                         refresh_source(source)
@@ -67,14 +67,16 @@ def refresh_due(app, *, group=None, retry_after=None):
                     # The hour's edition may still be collecting at the publisher.
                     retry_after[source] = time.monotonic() + 15 * 60
                 continue
-            except PublisherRateLimit as error:
-                if source == getonboard.SOURCE:
-                    pending = cooldown.with_suffix(".getonboard-retry-at.tmp")
-                    pending.write_text(str(error.retry_at))
+            except (PublisherRateLimit, click.ClickException) as error:
+                # Indexed imports wrap collection errors for the Flask CLI.
+                delay = error.__cause__ if isinstance(error, click.ClickException) else error
+                if isinstance(delay, PublisherRateLimit):
+                    pending = cooldown.with_name(cooldown.name + ".tmp")
+                    pending.write_text(str(delay.retry_at))
                     pending.replace(cooldown)
-                app.logger.warning("Publisher delayed %s until %s", source, error.retry_at)
-            except click.ClickException as error:
-                app.logger.warning("Could not refresh %s: %s", source, error.format_message())
+                    app.logger.warning("Publisher delayed %s until %s", source, delay.retry_at)
+                else:
+                    app.logger.warning("Could not refresh %s: %s", source, error.format_message())
             except Exception:
                 app.logger.exception("Unexpected error refreshing %s", source)
             if retry_after is not None:
