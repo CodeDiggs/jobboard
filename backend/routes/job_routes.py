@@ -223,17 +223,22 @@ def directory_boards():
         for row in csv.DictReader(file):
             country = row["country_code"]
             url = row["website"]
-            if row["status"] in ("Directory link", "Existing catalogue") and row["measured_rank"]:
+            referral_only = row["status"] == "Directory referral only"
+            if (referral_only or row["status"] in ("Directory link", "Existing catalogue")) and row["measured_rank"]:
                 measured_ranks.setdefault(country, {})[url.rstrip("/")] = int(row["measured_rank"])
-            if row["status"] != "Directory link":
+            if not referral_only and row["status"] != "Directory link":
                 continue
             dest = urlsplit(url)
             if (dest.scheme != "https" or not dest.hostname or dest.username or dest.password
                     or dest.hostname.removeprefix("www.") in suppressed_hosts):
                 continue
             boards = local_boards.setdefault(country, [])
-            if all(board["url"].rstrip("/") != url.rstrip("/") for board in boards):
-                boards.append({"name": row["publisher_or_board"], "url": url})
+            entry = next((board for board in boards if board["url"].rstrip("/") == url.rstrip("/")), None)
+            if entry is None:
+                entry = {"name": row["publisher_or_board"], "url": url}
+                boards.append(entry)
+            if referral_only:
+                entry["referral_only"] = True
     for country, ranks in measured_ranks.items():
         local_boards.get(country, []).sort(key=lambda board: ranks.get(board["url"].rstrip("/"), float("inf")))
     return local_boards

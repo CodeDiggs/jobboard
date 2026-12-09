@@ -11,6 +11,7 @@ export type PublisherCollection = {
 export function publisherCollection(country?: Country): PublisherCollection | undefined {
   if (!country) return;
   for (const board of country.boards) {
+    if (board.referral_only) continue;
     if (country.code === "BZ" && board.url === "https://www.workinbelize.com/") {
       return { ...board, publisher: "Work in Belize", location: country.code };
     }
