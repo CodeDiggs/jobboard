@@ -111,10 +111,12 @@ def pivot_batches(items):
         yield batch
 
 
-def translate(fields, target, store, emit):
+def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
     destination = MODEL_LANG.get(target, target)
+    pivots = {} if pivots is None else pivots
     groups = defaultdict(dict)
     literal_maps = {i: field.literal_slots for i, field in enumerate(fields) if field.literal_slots}
+    cached_english = {}
     notices = set()
     suffixes = {}
     for index, field in enumerate(fields):
@@ -140,6 +142,9 @@ def translate(fields, target, store, emit):
         if notice:
             notices.add(index)
         suffixes[index] = suffix
+        if pivots.get(index):
+            cached_english[index] = pivots[index]
+            continue
         text = notice[1] if notice else body
         groups[language][index] = title_case(text) if field.kind == 'title' else text
 
@@ -172,16 +177,27 @@ def translate(fields, target, store, emit):
         for index, value in leg('en-' + destination, intermediate, store, literal_maps):
             finish(index, value)
 
+    def to_english(source, batch):
+        for index, value in leg(source + '-en', batch, store, literal_maps):
+            if emit_pivot and index in pivots:
+                emit_pivot(index, value)
+            yield index, value
+
     english = groups.pop('en', {})
+    if destination == 'en':
+        for index, value in cached_english.items():
+            finish(index, value)
+    else:
+        english.update(cached_english)
     for source, items in groups.items():
         if source + '-en' not in manifest():
             continue
         if destination == 'en':
-            for index, value in leg(source + '-en', items, store, literal_maps):
+            for index, value in to_english(source, items):
                 finish(index, value)
             continue
         for batch in pivot_batches(items):
-            intermediate = dict(leg(source + '-en', batch, store, literal_maps))
+            intermediate = dict(to_english(source, batch))
             if english:
                 intermediate.update(english)
                 english = {}
@@ -197,8 +213,11 @@ def run():
         resource.setrlimit(resource.RLIMIT_CPU, (12, 14))
         os.nice(4)
     payload = json.load(sys.stdin)
+    pivots = {int(index): value for index, value in payload.get('pivots', {}).items()}
     translate([ListingField(*item) for item in payload['fields']], payload['target'], Path(sys.argv[1]),
-              lambda index, value: print(json.dumps([index, value], ensure_ascii=False), flush=True))
+              lambda index, value: print(json.dumps([index, value], ensure_ascii=False), flush=True),
+              pivots=pivots,
+              emit_pivot=lambda index, value: print(json.dumps([index, value, 'pivot'], ensure_ascii=False), flush=True))
 
 
 if __name__ == '__main__':
