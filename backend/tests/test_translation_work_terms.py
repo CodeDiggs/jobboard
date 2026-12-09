@@ -9,6 +9,35 @@ from utils.translation_text import ListingField, facts_preserved, fixed_translat
 
 
 class EmploymentTermsTests(unittest.TestCase):
+    def test_named_employment_methods_preserve_the_kind_of_placement_and_alternatives(self):
+        from utils.specialist_terms import reviewed_specialist_sentence, specialist_meaning_preserved
+
+        ips = 'Individual Placement and Support (IPS)'
+        inverse = 'IPS (Individual Placement and Support)'
+        wording = 'mô hình sắp xếp việc làm và hỗ trợ cá nhân (IPS)'
+        se = 'mô hình việc làm có hỗ trợ'
+        for source in (ips, inverse):
+            self.assertEqual(reviewed_specialist_sentence('Kunskap om ' + source + '.', 'vi'), 'Kiến thức về ' + wording + '.')
+            self.assertTrue(specialist_meaning_preserved(source, wording, 'vi'))
+            self.assertFalse(specialist_meaning_preserved(source, 'Vị trí và Hỗ trợ Cá nhân (IPS)', 'vi'))
+        cases = (
+            ('Vi arbetar med Supported Employment (SE) och ' + ips + '.', (se + ' (SE)', wording)),
+            ('Kunskap om ' + inverse + ' eller Case Management.', (wording,)),
+            ('Erfarenhet av att arbeta med Supported Employment eller ' + inverse, (se, wording)),
+        )
+        for source, names in cases:
+            field = ListingField('description', source, '', 'platsbanken')
+            plan = constrained_text(field, 'vi')
+            self.assertEqual(plan.replacements, names)
+            if 'eller' in source:
+                self.assertIn('eller', plan.text)
+        field = ListingField('description', 'Experience of ' + inverse + ' is preferred.', 'en')
+        self.assertEqual(constrained_text(field, 'vi').language, 'en')
+        self.assertEqual(reviewed_specialist_sentence('Du behöver inte ha erfarenhet av ' + ips + '.', 'vi'),
+                         'Bạn không cần có kinh nghiệm về ' + wording + '.')
+        for source in ('En skärm med IPS-panel.', 'We offer supported employment and workplace training.', 'SE (Stockholm)'):
+            self.assertIsNone(constrained_text(field._replace(text=source), 'vi'))
+
     def test_machine_tool_code_keeps_its_identity_across_publisher_capitalization(self):
         from scripts.audit_listing_languages import review_status
         from utils.translation_text import fact_counts
