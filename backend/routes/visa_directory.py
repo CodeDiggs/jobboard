@@ -47,9 +47,12 @@ def guide_status(code, state):
     sources = [dict(source, **{k: v for k, v in state["sources"].get(source["id"], {}).items()
                              if k in ("last_success", "last_attempt", "status", "error")})
                for source in guide["sources"]]
+    for source in sources:
+        if source.get("monitoring") == "manual":
+            source["status"] = "manual"
     successes = [s.get("last_success") for s in sources]
     statuses = {s.get("status", "never") for s in sources}
-    status = next((s for s in ("failed", "review", "never") if s in statuses), "checking")
+    status = next((s for s in ("failed", "review", "manual", "never") if s in statuses), "checking")
     return {"status": status, "last_success": min(successes) if all(successes) else None, "sources": sources}
 
 

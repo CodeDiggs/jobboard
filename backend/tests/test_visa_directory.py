@@ -117,7 +117,14 @@ class VisaMonitorTests(unittest.TestCase):
                 calls.append(source["id"])
                 return self.before
             run_due(path, clock=lambda: self.now, fetch=fetch)
-            self.assertEqual(len(calls), sum(len(guide["sources"]) for guide in GUIDES.values()))
+            active_ids = {s["id"] for guide in GUIDES.values() for s in guide["sources"]
+                          if s.get("monitoring") != "manual"}
+            manual_ids = {s["id"] for guide in GUIDES.values() for s in guide["sources"]
+                          if s.get("monitoring") == "manual"}
+            self.assertEqual(set(calls), active_ids)
+            self.assertEqual(len(calls), len(active_ids))
+            self.assertTrue(manual_ids)
+            self.assertFalse(manual_ids.intersection(calls))
             state = load_state(path)
             self.assertEqual(state["updates"], {})
             run_due(path, clock=lambda: self.now + 30, fetch=fetch)
@@ -200,6 +207,26 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"No account or login required.", result.data)
             self.assertNotIn(b'name="password"', result.data)
         self.assertEqual(guest.get("/visa-updates.atom").status_code, 200)
+
+    def test_manual_sources_remain_visible_but_are_not_counted_as_monitored(self):
+        path = Path(self.temp.name) / "state.json"
+        state = empty_state()
+        source = GUIDES["AU"]["sources"][0]
+        now = 1796774400
+        apply_success(state, "AU", source, "a" * 64, now)
+        apply_failure(state, "AU", source, CheckFailure("HTTP 403"), now + 1)
+        save_state(path, state)
+        with patch("requests.Session.request", side_effect=AssertionError("Browsing must not fetch sources")):
+            data = self.client.get("/api/visa-directory").get_json()
+            au = next(d for d in data["destinations"] if d["code"] == "AU")
+            self.assertTrue(au["verified"])
+            self.assertEqual(au["status"], "manual")
+            self.assertTrue(all(s["status"] == "manual" for s in au["sources"]))
+            self.assertEqual(au["sources"][0]["last_success"], state["sources"][source["id"]]["last_success"])
+            self.assertEqual(data["published"], 0)
+            response = self.client.get("/boards/visas/AU")
+            self.assertEqual(response.status_code, 200)
+            self.assertIn(b"Automated access denied; manual verification required", response.data)
 
     def test_atom_is_public_and_initially_empty(self):
         response = self.app.test_client().get("/visa-updates.atom?country=HK")
