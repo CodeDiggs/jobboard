@@ -80,7 +80,7 @@ class QualificationTranslationTests(unittest.TestCase):
         self.assertTrue(all(listing_translation.cjk_count(unit) <= 150 for unit in units))
         self.assertGreater(len(units), 1)
         row = {"description": original}
-        def translate(fields, _target):
+        def translate(fields, _target, *, detail):
             return {field: "Thực hiện bảo trì thiết bị, kiểm tra chất lượng và ghi chép sản xuất."
                     for field in fields if field.text == "工作內容包含設備維護、品質檢查及生產紀錄。"}
         with patch.object(listing_translation, "local_translations", side_effect=translate):

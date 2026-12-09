@@ -5,12 +5,13 @@ import re
 import subprocess
 import sys
 import tempfile
-from collections import Counter, OrderedDict
+from collections import Counter, OrderedDict, deque
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from hashlib import sha256
 from html import escape
 from pathlib import Path
-from threading import Lock
+from threading import Condition, Lock
 from time import monotonic
 
 import requests
@@ -37,6 +38,8 @@ LOCAL_BATCH_FIELDS = 32
 LOCAL_DETAIL_FIELDS = 64
 LOCAL_BATCH_CHARS = 24000
 LOCAL_ATTEMPT_HISTORY = 4096
+LOCAL_WORK_SECONDS = 30
+LOCAL_BROWSE_WAIT_SECONDS = 5
 # Split long paragraphs at complete sentences. Leave punctuation, paragraph breaks,
 # qualifications and untranslatable sentences in the original text.
 SENTENCE_END = re.compile(r"(?:[.!?](?=\s|$)|[。！？])")
@@ -432,13 +435,13 @@ def memory_available():
     return True
 
 
-def run_local_fields(fields, target):
+def run_local_fields(fields, target, *, timeout):
     store = current_app.config.get('TRANSLATION_MODEL_DIR') or str(Path(tempfile.gettempdir()) / 'ijoboard-translation-v1')
     try:
         process = subprocess.run([sys.executable, '-m', 'utils.offline_translation', store], cwd=BACKEND,
                                  env={**os.environ, 'MALLOC_ARENA_MAX': '1', 'PYTHONDONTWRITEBYTECODE': '1'},
                                  input=json.dumps({'fields': fields, 'target': target}).encode(),
-                                 stdout=subprocess.PIPE, timeout=30, check=False)
+                                 stdout=subprocess.PIPE, timeout=timeout, check=False)
         output = process.stdout
         if process.returncode:
             current_app.logger.warning('Local listing translation exited with status %d', process.returncode)
@@ -458,11 +461,30 @@ def run_local_fields(fields, target):
     return result
 
 
-def local_translations(fields, target, *, field_limit=LOCAL_BATCH_FIELDS):
+class LocalTranslationQueue:
+    """Share the single model process in arrival order, within each reader's budget."""
+    def __init__(self):
+        self.tickets = deque()
+        self.changed = Condition()
+
+    @contextmanager
+    def turn(self, timeout):
+        ticket = object()
+        with self.changed:
+            self.tickets.append(ticket)
+        try:
+            with self.changed:
+                ready = self.changed.wait_for(lambda: self.tickets[0] is ticket, timeout)
+            yield ready
+        finally:
+            with self.changed:
+                self.tickets.remove(ticket)
+                self.changed.notify_all()
+
+
+def local_translations(fields, target, *, detail=False):
     if not fields or not current_app.config['LOCAL_TRANSLATION_ENABLED']:
         return {}
-    # One child across all languages. Native weights are released as soon as its batch finishes.
-    lock = current_app.extensions.setdefault('local_translation_lock', Lock())
     caches = current_app.extensions.setdefault('local_listing_translations', {})
     cache = caches.setdefault(target, TranslationCache())
     keys = {field: sha256(json.dumps(field, ensure_ascii=False).encode()).digest() for field in fields}
@@ -470,14 +492,21 @@ def local_translations(fields, target, *, field_limit=LOCAL_BATCH_FIELDS):
         result = cache.lookup(keys)
     if len(result) == len(keys):
         return result
-    if not lock.acquire(timeout=5):
-        with cache.lock:
-            return cache.lookup(keys)
-    try:
+    # A visible detail shares its existing model time budget between queueing
+    # and inference. A directory read can leave the queue after its short wait.
+    queue = current_app.extensions.setdefault('local_translation_queue', LocalTranslationQueue())
+    deadline = monotonic() + LOCAL_WORK_SECONDS
+    wait = LOCAL_WORK_SECONDS if detail else LOCAL_BROWSE_WAIT_SECONDS
+    with queue.turn(wait) as ready:
         with cache.lock:
             result = cache.lookup(keys)
-            pending = cache.choose_local_batch(keys, result, field_limit)
+            if not ready or len(result) == len(keys):
+                return result
+            pending = cache.choose_local_batch(keys, result, LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS)
         if pending and memory_available():
+            timeout = deadline - monotonic() if detail else LOCAL_WORK_SECONDS
+            if timeout <= 0:
+                return result
             with cache.lock:
                 # If the child stops before yielding any result, a batch
                 # smaller than the field cap must still change retry order.
@@ -486,15 +515,13 @@ def local_translations(fields, target, *, field_limit=LOCAL_BATCH_FIELDS):
                 advance = max(1, len(pending) // 4)
                 retry_order = pending[advance:] + pending[:advance]
                 cache.record_local_attempt(keys[field] for field in retry_order)
-            fresh = {field: value for field, value in run_local_fields(pending, target).items()
+            fresh = {field: value for field, value in run_local_fields(pending, target, timeout=timeout).items()
                      if safe_fragment_output(field, value, target)}
             with cache.lock:
                 for field, value in fresh.items():
                     cache.remember(keys[field], value)
             result.update(fresh)
         return result
-    finally:
-        lock.release()
 
 
 def machine_translations(fields, target, *, detail=False, reviewed=None):
@@ -529,8 +556,7 @@ def machine_translations(fields, target, *, detail=False, reviewed=None):
     pending = list(dict.fromkeys(unresolved.values()))
     # A single detail can contain dozens of short lines. Keep the directory cap
     # and the same character, memory and execution budgets on both routes.
-    options = {"field_limit": LOCAL_DETAIL_FIELDS} if detail and len(pending) > LOCAL_BATCH_FIELDS else {}
-    local = local_translations(pending, target, **options)
+    local = local_translations(pending, target, detail=detail)
     for field, item in unresolved.items():
         accept(field, item, local.get(item))
     return accepted
