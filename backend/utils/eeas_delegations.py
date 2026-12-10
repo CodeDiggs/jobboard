@@ -20,6 +20,7 @@ OFFICES = {
     "BB": ("barbados", "Bridgetown", "America/Barbados"),
     "CH": ("switzerland", "Bern", "Europe/Zurich"),
     "CU": ("cuba", "Habana", "America/Havana"),
+    "CV": ("cabo-verde", "", "Atlantic/Cape_Verde"),
     "GY": ("guyana", "Georgetown", "America/Guyana"),
     "IS": ("iceland", "Reykjavík", "Atlantic/Reykjavik"),
     "JO": ("jordan", "Amman", "Asia/Amman"),
@@ -108,6 +109,29 @@ def washington_office(article, location):
     return office and role and apply
 
 
+def cabo_verde_traineeship(article, title, location, url):
+    # This office names the host country without a city. Related cards are outside the notice body.
+    if location.casefold() != "cabo verde" or not re.search(r"\bat the .+?section of the EU Delegation to Cabo Verde\b", title, re.I):
+        return False
+    body = article.select_one(".field--name-field-text")
+    text = plain(body)
+    if (not re.search(r"\bfunded traineeships? for young graduates at the EU Delegation to Cabo Verde\b", text, re.I)
+            or "monthly grant" not in text.casefold()
+            or re.search(r"\b(?:location|duty station|place of (?:work|employment))\s*:", text, re.I)):
+        return False
+    mailbox = re.compile(r"^mailto:delegation-cabo-verde-[\w.-]+@eeas\.europa\.eu$", re.I)
+    if not any(link.find_parent("p") and "submit their application" in plain(link.find_parent("p")).casefold()
+               for link in body.find_all("a", href=mailbox)):
+        return False
+    for link in body.select("a[href]"):
+        if "application form" in plain(link).casefold():
+            form = urlsplit(urljoin(url, link["href"]))
+            if (form.scheme == "https" and form.netloc == urlsplit(HOST).netloc
+                    and form.path.startswith("/sites/default/files/") and form.path.lower().endswith(".docx")):
+                return True
+    return False
+
+
 def detail(soup, code, url, now, *, office=None):
     namespace, city, timezone_name = office or OFFICES[code]
     article = soup.select_one("article.node--type-vacancy.node--view-mode-full")
@@ -128,10 +152,14 @@ def detail(soup, code, url, now, *, office=None):
     if restricted(notice):
         return None
     heading = re.sub(r"^eeas vacancy:\s*", "", title.casefold())
+    location = plain(article.select_one(".field--name-field-location-text .field__item"))
     funded = category == "Trainee" and heading.startswith("funded traineeship") and "monthly grant" in notice.casefold()
+    if code == "CV":
+        if category != "Trainee" or not cabo_verde_traineeship(article, title, location, url):
+            return None
+        funded = True
     if not title or (category != "Local Agent" and not funded):
         return None
-    location = plain(article.select_one(".field--name-field-location-text .field__item"))
     country = COUNTRIES[code].name
     if code == "US":
         if category != "Local Agent" or not washington_office(article, location):
