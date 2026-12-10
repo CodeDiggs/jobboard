@@ -211,7 +211,7 @@ class VisaDirectoryTests(unittest.TestCase):
             data = self.client.get("/api/visa-directory").get_json()
             self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
             self.assertEqual(data["verified"], len(GUIDES))
-            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE", "DE", "NL"} <= set(GUIDES))
+            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE", "DE", "NL", "SE"} <= set(GUIDES))
             self.assertEqual(len(data["destinations"]), 250)
             gb = self.client.get("/boards/visas/GB")
             hk = self.client.get("/boards/visas/HK")
@@ -239,6 +239,13 @@ class VisaDirectoryTests(unittest.TestCase):
                 self.assertIn(authority, response.data)
                 self.assertIn(distinctive, response.data)
                 self.assertIn(b"No account or login required.", response.data)
+            se = self.client.get("/boards/visas/SE")
+            self.assertEqual(se.status_code, 200)
+            for expected in (b"SEK 34,470", b"SEK 28,725", b"15 hours per week",
+                             b"11 June 2026", b"1 December 2026", b"at most nine months",
+                             b"migrationsverket.se/en/about-the-swedish-migration-agency/about-the-website.html",
+                             b"No account or login required."):
+                self.assertIn(expected, se.data)
             nl = self.client.get("/boards/visas/NL")
             self.assertEqual(nl.status_code, 200)
             self.assertIn(b"orientation-year", nl.data)
@@ -363,6 +370,15 @@ class VisaDirectoryTests(unittest.TestCase):
                 self.assertEqual(s["root_selector"], "body")
                 self.assertGreaterEqual(len(s["required"]), 2)
         self.assertEqual(sum(s["id"].endswith("-body") for s in by_code["IE"]["sources"]), 4)
+        nl = {s["id"]: s for s in by_code["NL"]["sources"]}
+        for original in ("nl-entry-types", "nl-work-permits", "nl-transit",
+                         "nl-consular-fees", "nl-visa-fees"):
+            self.assertNotIn(original, nl)
+            profile = nl[original + "-body"]
+            self.assertEqual(profile["root_selector"], "body")
+            self.assertTrue(profile["keep_forms"])
+            self.assertGreaterEqual(len(profile["required"]), 2)
+        self.assertEqual(len(nl), 13)
         vn = {s["id"]: s for s in by_code["VN"]["sources"]}
         for key in ("vn-exemption-44-canonical", "vn-exemption-229-canonical"):
             self.assertTrue(vn[key]["url"].startswith("https://baochinhphu.vn/"))
