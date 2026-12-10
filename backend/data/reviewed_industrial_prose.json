@@ -1,0 +1,82 @@
+{
+  "en": {
+    "opening": "As a CNC operator, you work in production using {machines}.",
+    "our_machines": "our CNC-controlled machines",
+    "machines": "CNC-controlled machines",
+    "duties": "You are responsible for setting up, adjusting and operating the machines and ensuring that production runs at the required quality and efficiency.",
+    "seeking": "We are looking for someone with experience in CNC machining.",
+    "qualities": "You are practically minded, meticulous and enjoy a role working closely with machinery, parts and production."
+  },
+  "cs": {
+    "opening": "Jako operátor CNC pracujete ve výrobě s {machines}.",
+    "our_machines": "našimi CNC řízenými stroji",
+    "machines": "CNC řízenými stroji",
+    "duties": "Odpovídáte za přípravu, seřizování a obsluhu strojů a za zajištění plynulého chodu výroby v požadované kvalitě a efektivitě.",
+    "seeking": "Hledáme uchazeče se zkušenostmi s CNC obráběním.",
+    "qualities": "Jste prakticky založení, pečliví a vyhovuje vám práce v úzkém kontaktu se stroji, díly a výrobou."
+  },
+  "de": {
+    "opening": "Als CNC-Maschinenbediener arbeiten Sie in der Fertigung mit {machines}.",
+    "our_machines": "unseren CNC-gesteuerten Maschinen",
+    "machines": "CNC-gesteuerten Maschinen",
+    "duties": "Sie sind für das Einrichten, Einstellen und Bedienen der Maschinen verantwortlich und stellen sicher, dass die Produktion mit der erforderlichen Qualität und Effizienz läuft.",
+    "seeking": "Wir suchen eine Person mit Erfahrung in der CNC-Bearbeitung.",
+    "qualities": "Sie sind praktisch veranlagt, sorgfältig und arbeiten gerne in einer Funktion, die engen Kontakt zu Maschinen, Werkstücken und der Fertigung bietet."
+  },
+  "es": {
+    "opening": "Como operador de CNC, trabaja en producción con {machines}.",
+    "our_machines": "nuestras máquinas controladas por CNC",
+    "machines": "máquinas controladas por CNC",
+    "duties": "Es responsable de preparar, ajustar y manejar las máquinas, así como de garantizar que la producción se desarrolle con la calidad y la eficiencia requeridas.",
+    "seeking": "Buscamos una persona con experiencia en mecanizado CNC.",
+    "qualities": "Tiene una orientación práctica, es meticuloso y disfruta de un puesto en contacto directo con las máquinas, las piezas y la producción."
+  },
+  "fr": {
+    "opening": "En tant qu’opérateur CNC, vous travaillez en production avec {machines}.",
+    "our_machines": "nos machines à commande CNC",
+    "machines": "des machines à commande CNC",
+    "duties": "Vous êtes responsable de la préparation, du réglage et de la conduite des machines, ainsi que du bon déroulement de la production avec la qualité et l’efficacité requises.",
+    "seeking": "Nous recherchons une personne ayant de l’expérience en usinage CNC.",
+    "qualities": "Vous avez l’esprit pratique, êtes méticuleux et appréciez un poste au contact direct des machines, des pièces et de la production."
+  },
+  "ms": {
+    "opening": "Sebagai operator CNC, anda bekerja dalam pengeluaran menggunakan {machines}.",
+    "our_machines": "mesin kawalan CNC kami",
+    "machines": "mesin kawalan CNC",
+    "duties": "Anda bertanggungjawab menyediakan, melaras dan mengendalikan mesin serta memastikan pengeluaran berjalan dengan kualiti dan kecekapan yang diperlukan.",
+    "seeking": "Kami mencari seseorang yang mempunyai pengalaman dalam pemesinan CNC.",
+    "qualities": "Anda mempunyai kemahiran praktikal, teliti dan menyukai tugas yang melibatkan kerja secara langsung dengan mesin, komponen dan pengeluaran."
+  },
+  "vi": {
+    "opening": "Là nhân viên vận hành máy CNC, bạn làm việc trong bộ phận sản xuất với {machines}.",
+    "our_machines": "các máy điều khiển bằng CNC của chúng tôi",
+    "machines": "các máy điều khiển bằng CNC",
+    "duties": "Bạn chịu trách nhiệm chuẩn bị, điều chỉnh và vận hành máy, đồng thời bảo đảm quá trình sản xuất diễn ra với chất lượng và hiệu suất phù hợp.",
+    "seeking": "Chúng tôi đang tìm ứng viên có kinh nghiệm gia công CNC.",
+    "qualities": "Bạn có thiên hướng làm việc thực tế, cẩn thận và thích công việc gắn liền với máy móc, chi tiết gia công và hoạt động sản xuất."
+  },
+  "ja": {
+    "opening": "CNCオペレーターとして、{machines}を使用して製造業務に従事します。",
+    "our_machines": "当社のCNC制御工作機械",
+    "machines": "CNC制御工作機械",
+    "duties": "機械の段取り、調整、運転を担当し、必要な品質と効率を確保しながら生産が円滑に進むようにします。",
+    "seeking": "CNC加工の経験をお持ちの方を募集しています。",
+    "qualities": "実務的で丁寧な作業を得意とし、機械、加工部品、生産現場に密接に関わる仕事を好む方を求めています。"
+  },
+  "zh-Hans": {
+    "opening": "作为CNC操作员，您在生产中使用{machines}开展工作。",
+    "our_machines": "我们的CNC数控机床",
+    "machines": "CNC数控机床",
+    "duties": "您负责机床的准备、调整和操作，并确保生产以所需的质量和效率顺畅进行。",
+    "seeking": "我们正在招聘具有CNC加工经验的人员。",
+    "qualities": "您动手能力强、做事细致，并喜欢与机器、工件和生产密切相关的工作。"
+  },
+  "zh-Hant": {
+    "opening": "身為CNC操作員，您在生產中使用{machines}工作。",
+    "our_machines": "本公司的CNC數控工具機",
+    "machines": "CNC數控工具機",
+    "duties": "您負責工具機的準備、調整及操作，並確保生產以所需的品質和效率順暢進行。",
+    "seeking": "我們正在招募具有CNC加工經驗的人員。",
+    "qualities": "您具備實作能力、做事細心，並喜歡與機器、工件及生產密切相關的工作。"
+  }
+}
