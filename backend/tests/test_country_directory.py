@@ -51,14 +51,20 @@ class CountryDirectoryTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/jobs?country=AM&page=1").json["total"], 0)
         self.assertEqual([b["name"] for b in directory["MX"]["boards"][:3]], ["Indeed", "Computrabajo", "OCC"])
         self.assertEqual(directory["DE"]["boards"][0]["name"], "Bundesagentur für Arbeit Jobsuche")
-        for code, slug in (("AL", "albania"), ("FM", "micronesia"), ("GE", "georgia"), ("GN", "guinea")):
+        country_referrals = (
+            ("AL", "albania"), ("BF", "burkina-faso"), ("FM", "micronesia"),
+            ("GE", "georgia"), ("GN", "guinea"), ("LK", "sri-lanka"),
+        )
+        for code, slug in country_referrals:
             with self.subTest(country=code):
                 country = directory[code]
                 partner = [b for b in country["boards"] if "unvacancies.org" in b["url"]]
                 self.assertEqual(len(partner), 1)
                 self.assertEqual(partner[0]["url"].split("?")[0], f"https://unvacancies.org/jobs/location/{slug}")
                 self.assertIs(partner[0]["referral_only"], True)
-                self.assertEqual((country["count"], country["has_domestic_source"]), (0, False))
+                self.assertEqual(country["count"], 0)
+                self.assertEqual(country["has_domestic_source"], code == "LK")
+        self.assertFalse(any("suli.gl" in board["url"] for board in directory["GL"]["boards"]))
         self.assertFalse(any("debswana" in board["url"] for board in directory["BW"]["boards"]))
         for row in directory.values():
             urls = [board["url"].rstrip("/") for board in row["boards"]]

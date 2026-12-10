@@ -1,6 +1,7 @@
 """Vacancy facts from the Dutch government's published recruitment sitemap."""
 import json
 import logging
+import math
 import re
 import sqlite3
 import time
@@ -20,12 +21,15 @@ from flask import has_app_context
 
 from extensions import db
 from utils.countries import COUNTRIES
-from utils.feed_common import AGENT, fetch_response
+from utils.feed_common import AGENT, PublisherHTTPError, fetch_response
+from utils.notice_documents import page, plain
 
 SITE = "https://www.werkenvoornederland.nl"
 SITEMAP = SITE + "/sitemap-vacatures.xml"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ZONE = ZoneInfo("Europe/Amsterdam")
+INTERNSHIP_TERMS = "https://www.sso3w.nl/onze-diensten/stages"
+EMBASSIES = {"MZ": "Maputo", "UG": "Kampala"}
 HTTP = local()
 LOGGER = logging.getLogger(__name__)
 NOTICE = re.compile(re.escape(SITE) + r"/vacatures/[^/?#]+$")
@@ -111,6 +115,81 @@ def has_sint_maarten_base(html, towns):
     return bool(explicit_base or island_ministry)
 
 
+def embassy_internship(html, data, url, market, towns):
+    city = EMBASSIES[market]
+    if (towns != [city] or data.get("employmentType") != "INTERN"
+            or (data["hiringOrganization"].get("name") or "").strip() != "Ministerie van Buitenlandse Zaken"):
+        return None
+    ref = re.search(r"-(BZ-\d{4}-\d+)$", url)
+    title = data["title"].strip().casefold()
+    if not ref or not re.fullmatch(r"stage bij de nederlandse ambassade (?:te|in) " + city.casefold(), title):
+        return None
+    body = BeautifulSoup(html, "html.parser")
+    duties = plain(body.select_one("#dit_ga_je_doen_anchor")).casefold()
+    office = plain(body.select_one("#hier_kom_je_te_werken_anchor")).casefold()
+    if not duties or not office:
+        raise ValueError("Missing Dutch embassy workplace evidence")
+    if (not re.search(r"nederlandse ambassade (?:te|in) " + city.casefold() + r"\b", duties)
+            or not re.search(r"\b" + ("mozambique" if market == "MZ" else "(?:uganda|oeganda)") + r"\b", duties + " " + office)):
+        return None
+    pay = data.get("baseSalary") or {}
+    value = pay.get("value") or {}
+    amount = value.get("value")
+    if (pay.get("currency") != "EUR" or value.get("unitText") != "MONTH"
+            or type(amount) not in (float, int) or amount <= 0 or not math.isfinite(amount)):
+        return None
+    apply = body.select_one('button[data-govan-action="apply-external"][onclick]')
+    if not apply or not body.find("a", href=INTERNSHIP_TERMS):
+        return None
+    destination = re.fullmatch(
+        r"applyExternClick\('(https://minbuza\.career\.emply\.com/apply/([a-z0-9-]+)/[a-zA-Z0-9]+/(?:nl|en))'\)",
+        apply["onclick"])
+    if not destination or city.casefold() not in destination[2].split("-"):
+        return None
+    return {"id": ref[1], "country": COUNTRIES[market].name, "region": city, "locations": [],
+            "form_url": destination[1], "salary_text": f"EUR {amount:g} per month (internship allowance)",
+            "description": "Paid embassy internship. Applicants must have Dutch nationality and remain "
+                           "enrolled at a recognized educational institution throughout the internship. "
+                           "See the employer’s notice for the specific course and language requirements."}
+
+
+def fetch_embassy_internships():
+    manifest = inventory()
+    postings = []
+    identifiers = set()
+    now = datetime.now(ZONE)
+    for url in manifest:
+        slug = unquote(url.rsplit("/", 1)[-1]).casefold().split("-")
+        for market, city in EMBASSIES.items():
+            if city.casefold() not in slug:
+                continue
+            verified, job = download(url, market=market)
+            if not verified:
+                raise ValueError(f"Incomplete {city} embassy vacancy check")
+            if not job or job.pop("opens") > now.date().isoformat() or now.timestamp() >= job["expires_at"]:
+                continue
+            try:
+                form = page(job.pop("form_url"))
+            except PublisherHTTPError as error:
+                if error.status in (404, 410):
+                    continue
+                raise
+            expected = f'Solliciteren voor "{job["title"]}"'.casefold()
+            if not any(plain(heading).casefold() == expected for heading in form.select("h1")):
+                continue
+            if job["id"] in identifiers:
+                raise ValueError("Repeated Dutch embassy internship reference")
+            identifiers.add(job["id"])
+            postings.append(job)
+    if postings:
+        conditions = plain(page(INTERNSHIP_TERMS)).casefold()
+        if ("géén nederlandse nationaliteit" not in conditions
+                or "niet bij een nederlandse vertegenwoordiging in het buitenland" not in conditions
+                or "gedurende de gehele stageperiode ingeschreven" not in conditions):
+            raise ValueError("Dutch Foreign Ministry internship eligibility needs review")
+    return postings
+
+
 def listing(html, url, *, market="NL"):
     if re.search(r"alle rechten voorbehouden|all rights reserved|(?:deze vacature|deze tekst) mag niet worden overgenomen", html, re.I):
         return None
@@ -118,7 +197,7 @@ def listing(html, url, *, market="NL"):
     canonical = head.select_one('link[rel="canonical"][href]')
     if not canonical or canonical["href"] != url:
         if market != "NL":
-            raise ValueError("Missing canonical Dutch Caribbean vacancy")
+            raise ValueError("Missing canonical Dutch government vacancy")
         return None
     for script in head.select('script[type="application/ld+json"]'):
         data = json.loads(script.get_text(), strict=False)
@@ -140,10 +219,17 @@ def listing(html, url, *, market="NL"):
             city = (address.get("addressLocality") or "").strip()
             if address.get("addressCountry") in address_countries and city and city not in towns:
                 towns.append(city)
-        if not towns or data.get("jobLocationType") == "TELECOMMUTE":
+        if not towns or "TELECOMMUTE" in (data.get("jobLocationType") or []):
             return None
         country = "Netherlands"
-        if market != "NL":
+        fields = {}
+        if market in EMBASSIES:
+            if isinstance(places, list) and len(places) != 1:
+                return None
+            fields = embassy_internship(html, data, url, market, towns)
+            if not fields:
+                return None
+        elif market != "NL":
             verifies_base = {"CW": has_curacao_base, "SX": has_sint_maarten_base}[market]
             if not verifies_base(html, towns):
                 return None
@@ -151,9 +237,9 @@ def listing(html, url, *, market="NL"):
             towns = ["Philipsburg" if market == "SX" and "philipsburg" in {t.casefold() for t in towns} else ""]
         return {"id": ref, "title": title, "company": company, "country": country, "region": towns[0],
                 "locations": [(country, town) for town in towns[1:]], "apply_url": url,
-                "opens": opens.isoformat(), "expires_at": int(closes.timestamp())}
+                "opens": opens.isoformat(), "expires_at": int(closes.timestamp()), **fields}
     if market != "NL":
-        raise ValueError("Missing job posting on Dutch Caribbean vacancy")
+        raise ValueError("Missing job posting on Dutch government vacancy")
     return None
 
 

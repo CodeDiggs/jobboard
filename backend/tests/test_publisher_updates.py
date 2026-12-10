@@ -1,4 +1,5 @@
 import json
+import time
 import unittest
 from contextlib import nullcontext
 from datetime import datetime
@@ -134,6 +135,64 @@ class PublisherUpdatesTests(unittest.TestCase):
             download.side_effect = [(True, None), (False, None)]
             with self.assertRaisesRegex(ValueError, "Incomplete Curaçao"):
                 list(source_rows("werkencw"))
+
+    def test_dutch_embassy_internship_requires_matching_workplace_allowance_terms_and_form(self):
+        title = "Stage bij de Nederlandse Ambassade te Maputo"
+        url = werken_nederland.SITE + "/vacatures/stage-maputo-BZ-2026-7025"
+        ats = "https://minbuza.career.emply.com/apply/stage-maputo/ab123/nl"
+        data = {"@type": "JobPosting", "title": title, "employmentType": "INTERN",
+                "identifier": {"value": "3093"}, "hiringOrganization": {"name": "Ministerie van Buitenlandse Zaken"},
+                "datePosted": "2026-01-01", "validThrough": "2099-01-16",
+                "jobLocation": {"address": {"addressLocality": "Maputo", "addressCountry": "NL"}},
+                "baseSalary": {"currency": "EUR", "value": {"unitText": "MONTH", "value": 800}}}
+        html = f"""<link rel="canonical" href="{url}"><script type="application/ld+json">{json.dumps(data)}</script>
+            <section id="dit_ga_je_doen_anchor">De Nederlandse ambassade te Maputo zoekt een stagiair.</section>
+            <section id="hier_kom_je_te_werken_anchor">De ambassade in Mozambique.</section>
+            <a href="{werken_nederland.INTERNSHIP_TERMS}">Voorwaarden en vergoedingen</a>
+            <button data-govan-action="apply-external" onclick="applyExternClick('{ats}')">Solliciteren</button>"""
+        job = werken_nederland.listing(html, url, market="MZ")
+        self.assertEqual((job["id"], job["region"], job["salary_text"]),
+                         ("BZ-2026-7025", "Maputo", "EUR 800 per month (internship allowance)"))
+        for old, new in (('"addressLocality": "Maputo"', '"addressLocality": "Kampala"'),
+                         ("ambassade te Maputo zoekt", "ambassade te Kampala zoekt"),
+                         ("in Mozambique.", "in Nederland."), ('"value": 800', '"value": 0'),
+                         (ats, ats.replace("stage-maputo", "stage-kampala")),
+                         (ats, ats.replace("minbuza.", "third-party.")),
+                         (werken_nederland.INTERNSHIP_TERMS, "https://example.com/"),
+                         ('"INTERN"', '"FULL_TIME"'), ('"INTERN"', '"INTERN", "jobLocationType": "TELECOMMUTE"')):
+            with self.subTest(new=new):
+                self.assertIsNone(werken_nederland.listing(html.replace(old, new), url, market="MZ"))
+        form = BeautifulSoup(f'<h1>Solliciteren voor "{title}"</h1>', "html.parser")
+        terms = BeautifulSoup("<p>Géén Nederlandse nationaliteit: niet bij een Nederlandse vertegenwoordiging "
+                              "in het buitenland. Gedurende de gehele stageperiode ingeschreven.</p>", "html.parser")
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        with patch.object(werken_nederland, "inventory", return_value={url: "today"}), \
+                patch.object(werken_nederland, "download", side_effect=lambda *a, **kw: (True, job.copy())), \
+                patch.object(werken_nederland, "page", side_effect=[form, terms]) as pages:
+            rows = source_rows("werkenstages")
+            self.assertEqual([call.args[0] for call in pages.call_args_list], [ats, werken_nederland.INTERNSHIP_TERMS])
+        self.assertNotIn("form_url", rows[0])
+        with app.app_context():
+            publish_snapshot("werkenstages", rows, time.time_ns())
+        client = agreed_client(app)
+        first, = client.get("/api/jobs?country=MZ&page=1").json["jobs"]
+        detail = client.get(f"/api/jobs/{first['id']}").json
+        self.assertEqual((detail["country"], detail["application_method"], detail["apply_url"]),
+                         ("Mozambique", "publisher", url))
+        self.assertIn("Dutch nationality", detail["description"])
+        with patch.object(werken_nederland, "inventory", return_value={url: "today"}), \
+                patch.object(werken_nederland, "download", return_value=(True, job.copy())), \
+                patch.object(werken_nederland, "page", return_value=BeautifulSoup("<h1>Closed</h1>", "html.parser")):
+            withdrawn = source_rows("werkenstages")
+        self.assertEqual(withdrawn, [])
+        with app.app_context():
+            publish_snapshot("werkenstages", withdrawn, time.time_ns())
+        self.assertEqual(client.get("/api/jobs?country=MZ&page=1").json["total"], 0)
+        expired = {**job, "expires_at": 1}
+        with patch.object(werken_nederland, "inventory", return_value={url: "today"}), \
+                patch.object(werken_nederland, "download", return_value=(True, expired)), \
+                patch.object(werken_nederland, "page", side_effect=AssertionError("Expired posting fetched")):
+            self.assertEqual(source_rows("werkenstages"), [])
 
     def test_queensland_workplace_agency_and_portal_links(self):
         def card(org, location, link):

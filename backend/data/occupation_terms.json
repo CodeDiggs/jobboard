@@ -1417,5 +1417,21 @@
         "Bike mechanic"
       ]
     }
+  },
+  "Multi-organ transplant surgeon": {
+    "cs": "Chirurg pro transplantace více orgánů",
+    "de": "Chirurg für Multiorgantransplantationen",
+    "es": "Cirujano de trasplante multiorgánico",
+    "fr": "Chirurgien spécialisé en transplantation multiorgane",
+    "ms": "Pakar bedah pemindahan pelbagai organ",
+    "vi": "Bác sĩ phẫu thuật ghép đa tạng",
+    "ja": "多臓器移植外科医",
+    "zh-Hans": "多器官移植外科医生",
+    "zh-Hant": "多器官移植外科醫師",
+    "aliases": {
+      "en": [
+        "Multi organ transplant surgeon"
+      ]
+    }
   }
 }

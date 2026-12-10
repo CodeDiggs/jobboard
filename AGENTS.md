@@ -7,3 +7,5 @@ Make changes and test on the assigned branch. Use a pull request to integrate te
 Record significant work in the stream’s existing provenance register, including origin, authority, evidence, verification and adoption. Give each action a stable ID. Append corrections that reference the original record. A shared GitHub identity or an automated run does not establish personal authorship.
 
 Publisher coordination uses `coordination/publisher-coverage`. Its [stream record](docs/permission-contacts.md#publisher-coverage-coordination) identifies the scope and evidence register. Keep correspondence in the authorized mailbox and record only decisions, rights and delivery or reply status in the shared ledger.
+
+Project oversight uses `coordination/project-oversight`. The coordinator maintains the [methodology handoff log](docs/project-coordination.md) and links significant updates in [issue #160](https://github.com/CodeDiggs/jobboard/issues/160). The methodology researcher owns the case study and its research register on `research/ai-methodology`.

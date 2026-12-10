@@ -11,6 +11,47 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_recruitment_wanted_requires_known_role_and_corroborated_location(self):
+        from utils.translation_text import recruitment_wanted_title
+
+        examples = (
+            ("Multi-organ transplant surgeon wanted in Abu Dhabi", "Abu Dhabi",
+             "United Arab Emirates", "Tuyển bác sĩ phẫu thuật ghép đa tạng tại Abu Dhabi"),
+            # Independent occupational fixture; not a claim of an active vacancy.
+            ("Bicycle mechanic wanted in Oslo", "Oslo, Norway", "Norway",
+             "Tuyển thợ sửa xe đạp tại Oslo"),
+        )
+        with Flask(__name__).app_context():
+            for original, region, country, expected in examples:
+                for lang in LANGUAGES:
+                    for summary in (True, False):
+                        row = {"source": "platsbanken", "title": original, "company": "Example employer",
+                               "country": country, "region": region}
+                        field = listing_field(row, "title")
+                        rendered = recruitment_wanted_title(field, lang)
+                        self.assertIsNotNone(rendered, (lang, original))
+                        self.assertTrue(facts_preserved(original, rendered))
+                        self.assertIn(field.context, rendered)
+                        if lang == "en":
+                            self.assertEqual(rendered, original)
+                        if lang == "vi":
+                            self.assertEqual(rendered, expected)
+                        listing_translation.translate_listings([row], lang, summary=summary)
+                        self.assertEqual(row["title"], original)
+                        self.assertEqual(row["translation"]["fields"].get("title", original), rendered)
+                        self.assertTrue(row["translation"]["complete"])
+        for original, region in (
+            ("Multi-organ transplant surgeon wanted by police", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon wanted in connection with an investigation", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon not wanted in Abu Dhabi", "Abu Dhabi"),
+            ("Unknown occupation wanted in Abu Dhabi", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon wanted in Dubai", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon wanted in Abu Dhabi for questioning", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon wanted in Abu Dhabi", ""),
+        ):
+            field = listing_field({"title": original, "source": "platsbanken", "region": region}, "title")
+            self.assertIsNone(recruitment_wanted_title(field, "vi"), original)
+
     def test_known_occupation_and_corroborated_employer_label(self):
         from utils.translation_text import named_employer_title
 

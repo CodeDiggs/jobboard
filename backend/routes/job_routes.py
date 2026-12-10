@@ -18,6 +18,7 @@ from utils.translation_text import needs_title_description
 from utils.site_language import LANGUAGES
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
+from utils.partner_availability import available_collections
 from utils.listing_version import fresh_sources, listing_version
 from utils.mission_editions import MISSION_SOURCES
 from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
@@ -249,8 +250,9 @@ def directory_rows(facts=()):
     counts = country_counts(facts)
     approvals = grants()
     local_boards = directory_boards()
+    collections = {} if facts else available_collections(current_app)
     return [{"name": c.name, "code": c.code, "aliases": c.aliases, "count": counts.get(c.name, 0),
-                     **country_geography(c.code), "boards": local_boards.get(c.code, []),
+                     "available_collection": collections.get(c.code), **country_geography(c.code), "boards": local_boards.get(c.code, []),
                      "has_domestic_source": bool(market_sources(c.code, approvals)[0])}
                     for c in sorted(COUNTRIES.values(), key=lambda c: c.name)]
 

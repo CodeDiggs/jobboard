@@ -1474,5 +1474,17 @@
     "ja": "加工中の部品の継続的な検査",
     "zh-Hans": "在加工过程中持续检查零件",
     "zh-Hant": "在加工過程中持續檢查零件"
+  },
+  "recruitment_wanted_in": {
+    "en": "Hiring: {role} in {place}",
+    "cs": "Nábor: {role} – {place}",
+    "de": "Gesucht: {role} in {place}",
+    "es": "Se busca: {role} en {place}",
+    "fr": "Recrutement : {role} à {place}",
+    "ms": "Pengambilan pekerja: {role} di {place}",
+    "vi": "Tuyển {role} tại {place}",
+    "ja": "{place}で{role}を募集",
+    "zh-Hans": "在{place}招聘{role}",
+    "zh-Hant": "在{place}招募{role}"
   }
 }

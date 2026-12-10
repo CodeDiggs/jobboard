@@ -54,8 +54,8 @@ class PlatsbankenTests(unittest.TestCase):
         self.assertNotIn("apply_url", job)
         self.assertEqual((job["company"], job["salary"], job["salary_text"]), ("Exempel AB", None, "Lön enligt avtal"))
         detail = self.client.get(f"/api/jobs/{job['id']}").json
-        self.assertEqual((detail["source"], detail["description"], detail["apply_url"]),
-                         ("platsbanken", "En svensk beskrivning.", AD_URL + "1"))
+        self.assertEqual((detail["source"], detail["description"], detail["application_method"], detail["apply_url"]),
+                         ("platsbanken", "En svensk beskrivning.", "publisher", AD_URL + "1"))
         self.assertEqual(normalize_ad(ad(9, workplace_address={"country_code": "199"}))["region"], "")
         self.assertIsNone(normalize_ad(ad(9, workplace_address={"country": "Finland"})))
         self.assertIsNone(normalize_ad({"id": "4", "removed": True}))

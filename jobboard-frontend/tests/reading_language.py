@@ -206,6 +206,45 @@ def exercise_all_reading_languages(browser, origin):
         context.close()
 
 
+def exercise_populated_directory(browser, origin):
+    for width in (1280, 390):
+        context = agreed_context(browser, origin, locale="en-US", viewport={"width": width, "height": 850})
+        try:
+            page = context.new_page()
+            def directory(route):
+                rows = [{"code": code, "name": COUNTRIES[code].name, "aliases": [code], "count": count,
+                         "boards": boards, "available_collection": credit, "has_domestic_source": False}
+                        for code, count, boards, credit in (
+                            ("GH", 0, [], "unvacancies.org"), ("BZ", 0, [], "Work in Belize"),
+                            ("UG", 1, [], None), ("GL", 0, [], None),
+                            ("IR", 0, [{"name": "Humanitaires Jobs", "url": "https://humanitairejobs.org/en/country/iran/"}], None))]
+                if "visa=" in route.request.url:
+                    for row in rows:
+                        row.update(count=0, available_collection=None)
+                route.fulfill(json=rows)
+            page.route("**/api/countries?view=directory*", directory)
+            page.goto(origin)
+            cards = page.locator("a.country-card")
+            expect(cards).to_have_count(3)
+            expect(cards.filter(has_text="Work in Belize")).to_have_count(1)
+            expect(cards.filter(has_text="unvacancies.org")).to_have_count(1)
+            if width == 390:
+                page.get_by_role("button", name="Locations").click()
+            menu = page.get_by_role("navigation", name="Locations").filter(visible=True)
+            expect(menu.get_by_role("link")).to_have_count(3)
+            if width == 390:
+                page.get_by_role("button", name="Close locations").click()
+            page.get_by_role("searchbox").fill("Greenland")
+            expect(cards).to_have_count(0)
+            page.get_by_role("button", name="Clear filters").last.click()
+            expect(cards).to_have_count(3)
+            page.locator('select[name="visa"]').select_option("sponsored")
+            expect(cards).to_have_count(0)
+        finally:
+            context.close()
+    print("Passed populated-country navigation, search, reset and benefits on desktop and mobile", flush=True)
+
+
 def exercise_vietnamese(browser, origin):
     context = agreed_context(browser, origin, locale="vi-VN", viewport={"width": 390, "height": 844})
     try:
@@ -1088,6 +1127,9 @@ def run():
         app.config.update(TRANSLATOR_KEY="fixture", LOCAL_TRANSLATION_ENABLED=False, PUBLIC_PREVIEW=True)
         with app.app_context():
             db.session.add_all([
+                # These markets exercise search aliases in the populated-country directory.
+                *(Job(id=1001 + index, title="Local vacancy", country=COUNTRIES[code].name, region="")
+                  for index, code in enumerate(("DE", "IN", "AO"))),
                 Job(id=1, title="Mechanik motorových vozidel", country="Czechia", region="Praha",
                     description="Praxe alespoň 3 roky.", apply_url="https://example.org/apply"),
                 Job(id=2, title="Servisní technik", country="Czechia", region="Brno"),
@@ -1151,6 +1193,7 @@ def run():
                     exercise_detail_carry(browser, origin)
                     exercise_slow_listing_refresh(browser, origin)
                     exercise_refresh_translation_progress(browser, origin)
+                    exercise_populated_directory(browser, origin)
                     exercise_vietnamese(browser, origin)
                     exercise_location_language(browser, origin)
                     app.config["TRANSLATOR_KEY"] = ""
