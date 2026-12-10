@@ -197,11 +197,22 @@ def check_card(page, jid, row, value, revision, width):
         expect(pay).to_have_text(row["salary_text"])
         dialog.get_by_role("button", name=tr("vi", "Show translation"), exact=True).click()
         expect(pay).to_have_text(value)
-        expect(dialog.get_by_role("button", name=tr("vi", "Log in to apply"), exact=True)).to_be_visible()
+        login = dialog.get_by_role("button", name=tr("vi", "Log in to apply"), exact=True)
+        publisher = dialog.get_by_role("link", name=tr("vi", "Apply on original site"))
+        method = actual.get("application_method")
+        emit("PAY APPLY OBSERVED", id=jid, method=method,
+             publisher_link=publisher.count() == 1, login_control=login.count() == 1)
+        if method == "publisher":
+            expect(publisher).to_have_attribute("href", actual["apply_url"])
+            expect(login).to_have_count(0)
+        else:
+            expect(login).to_be_visible()
+            expect(publisher).to_have_count(0)
         dialog.get_by_role("button", name=tr("vi", "Close"), exact=True).click()
         assert_language(page, "vi")
         emit("PAY BROWSER", id=jid, width=width, country=country, value=value,
-             original_restored=True, anonymous_gate=True, apply_url=row["apply_url"])
+             original_restored=True, application_method=method, guest_route_verified=True,
+             apply_url=row["apply_url"])
         return
     raise AssertionError("exact salary card not found in bounded market pages; not verified")
 

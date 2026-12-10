@@ -30,7 +30,15 @@ def canonical(url):
 
 
 def prepare(page):
-    open_page(page, ORIGIN)
+    for attempt in range(4):
+        try:
+            open_page(page, ORIGIN)
+            break
+        except AssertionError as error:
+            if attempt == 3 or not re.search(r"HTTP (502|503|504)$", str(error)):
+                raise
+            print("STARTUP RETRY", str(error), flush=True)
+            sleep(20)
     if page.locator('form[action="/agreement"]').count():
         terms_dir = BACKEND / "data" / "visitor_terms" / "2026-12-08"
         texts = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in terms_dir.glob("*.json")}
