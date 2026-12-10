@@ -694,6 +694,59 @@ def eeas_traineeship_title(field, target):
     return (words["notice"] + ": " if match["notice"] else "") + heading
 
 
+# A vacancy title can name a hiring unit after the occupation. Do not treat
+# "Section" as a document subdivision in that grammatical context. Resolve
+# only reviewed institutional names and recognized roles, not an arbitrary
+# string ending in Section. The same vocabulary works across publishers.
+INSTITUTIONAL_SECTION_TITLE = re.compile(
+    r"(?P<role>[^,()\r\n]{1,80}?)\s*"
+    r"(?:\((?P<specialty>[A-Za-z][A-Za-z -]{0,40})\))?"
+    r"(?P<relation>,\s*|\s+in\s+(?:the\s+)?|\s+[-–—]\s+)"
+    r"(?P<unit>[^()\r\n]{1,100}?)(?:\s+\((?P<acronym>[A-Z][A-Z0-9]{1,10})\))?\s+Section",
+    re.I)
+INSTITUTIONAL_UNITS_VI = {
+    "global issues and innovation": "Ban Các vấn đề toàn cầu và Đổi mới",
+    "trade and agriculture": "Ban Thương mại và Nông nghiệp",
+    "political, press and information": "Ban Chính trị, Báo chí và Thông tin",
+}
+POLICY_SPECIALTIES_VI = {"energy": "năng lượng"}
+
+
+def institutional_section_title(field, target):
+    if field.kind != 'title' or target not in ('en', 'vi'):
+        return None
+    match = INSTITUTIONAL_SECTION_TITLE.fullmatch(field.text.strip())
+    if not match:
+        return None
+    unit = INSTITUTIONAL_UNITS_VI.get(occupation_key(match['unit'].replace('&', ' and ')))
+    if not unit:
+        return None
+    role = occupation_key(match['role'])
+    # Secretary here is the administrative position in a named hiring unit,
+    # not a secretary of state. Elsewhere the usual occupation rules apply.
+    candidates = {'Thư ký'} if role == 'secretary' else {
+        terms['vi'] for terms in occupation_terms().get(role, {}).get('en', ())
+    }
+    if len(candidates) != 1:
+        return None
+    wording = candidates.pop()
+    if match['specialty']:
+        specialty = POLICY_SPECIALTIES_VI.get(occupation_key(match['specialty']))
+        if role not in ('policy officer', 'senior policy officer') or not specialty:
+            return None
+        wording += ' ' + specialty
+    acronym = match['acronym']
+    if acronym:
+        if not re.fullmatch(r'[A-Z][A-Z0-9]{1,10}', acronym):
+            return None
+        unit += f' ({acronym})'
+    if target == 'en':
+        return field.text
+    join = ' tại ' if match['relation'].strip().casefold().startswith('in ') else ', '
+    value = wording + join + unit
+    return value if facts_preserved(field.text, value) else None
+
+
 def reviewed_occupation(field, target):
     value = (czech_occupation_title(field, target) or occupation_title(field, target) or hiring_title(field, target)
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
@@ -708,7 +761,8 @@ def reviewed_occupation(field, target):
 
 def fixed_translation(field, target):
     if field.kind == 'title':
-        value = eeas_traineeship_title(field, target) or reviewed_occupation(field, target)
+        value = (eeas_traineeship_title(field, target) or institutional_section_title(field, target)
+                 or reviewed_occupation(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)
             role = reviewed_occupation(role_field, target)
