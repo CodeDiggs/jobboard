@@ -1221,6 +1221,15 @@ def run():
                             Job(id=41, title="Cnc-operatör", country=COUNTRIES["SE"].name, region="Dalum",
                                 description="Arbetet omfattar bland annat CNC-bearbetning och kontrollmätning.",
                                 origin=JobOrigin(source="platsbanken", external_id="41", active=True)),
+                            Job(id=42, title="Driver", country=COUNTRIES["NO"].name, region="Oslo",
+                                origin=JobOrigin(source="platsbanken", external_id="42", active=True,
+                                    salary_text="5000 EUR plus bonus")),
+                            Job(id=43, title="Accountant", country=COUNTRIES["SE"].name, region="Stockholm",
+                                origin=JobOrigin(source="platsbanken", external_id="43", active=True,
+                                    salary_text="200 NOK; 40000 NOK pr month")),
+                            Job(id=44, title="Electrician", country=COUNTRIES["DK"].name, region="Odense",
+                                origin=JobOrigin(source="platsbanken", external_id="44", active=True,
+                                    salary_text="30 EUR; 5000 EUR per month")),
                         ])
                         db.session.commit()
                     exercise_dutch_language_qualifiers(browser, origin)
@@ -1233,6 +1242,12 @@ def run():
                          "30 USD mỗi tháng; 5000 USD mỗi giờ", "30 USD mỗi giờ; 5000 USD mỗi tháng"),
                         ("FR", "Thợ điện", "40 EUR par heure; 4000 EUR par mois",
                          "40 EUR mỗi tháng; 4000 EUR mỗi giờ", "40 EUR mỗi giờ; 4000 EUR mỗi tháng"),
+                        ("NO", "Tài xế", "5000 EUR plus bonus",
+                         "5000 EUR hằng tháng cộng tiền thưởng", "5000 EUR cộng tiền thưởng"),
+                        ("SE", "Kế toán viên", "200 NOK; 40000 NOK pr month",
+                         "200 NOK hằng tháng; 40000 NOK", "200 NOK; 40000 NOK hằng tháng"),
+                        ("DK", "Thợ điện", "30 EUR; 5000 EUR per month",
+                         "30 EUR hằng tháng; 5000 EUR hằng tháng", "30 EUR; 5000 EUR hằng tháng"),
                     ))
                 finally:
                     browser.close()
