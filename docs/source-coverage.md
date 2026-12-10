@@ -14,6 +14,20 @@ The credited Ghana widget led to IMF requisition 26-R10112, Resident Advisor (Fi
 
 After reconciling Zoho Inbox, Sent and Drafts and the older business Gmail, we found no earlier inquiry to 108.Jobs. Its official contact page identifies the publisher's support desk. Zoho confirmed delivery of the first fee-free permissions inquiry at 03:46 UTC. The ledger tracks each requested use separately. The existing Laos referral carries no new vacancy rights. [Publisher contact](https://employer.108.jobs/about-us) · [Outreach register](publisher-outreach.csv)
 
+[PR #183](https://github.com/CodeDiggs/jobboard/pull/183) deployed at 03:56:05 UTC on [fe07658](https://github.com/CodeDiggs/jobboard/commit/fe0765857b4e187506139f2c611b633ded9499f9). At 03:57 UTC the 250-country register, country-specific jobs APIs and current first-party website collections reconciled to the following mutually exclusive market counts. Belgium includes Le Forem. Poland had two indexed records and 2,763 SOLID.Jobs website-only listings, so it appears under indexed. Belize had seven website-only vacancies and Slovenia two.
+
+| Strongest current applicant route | Visible markets | Hidden markets |
+| --- | ---: | ---: |
+| Indexed vacancy | 75 | 0 |
+| Website-only vacancy | 12 | 0 |
+| Publisher widget with a verified opening | 37 | 0 |
+| Configured widget without a verified current opening | 0 | 49 |
+| Directory referrals only | 0 | 75 |
+| No route | 0 | 2 |
+| **Total** | **124** | **126** |
+
+The production browser showed 124 cards in Vietnamese. At widths of 1,280 and 390 pixels, the country cards and visible location menu linked to exactly the same 124 country codes as the deployed API. A Greenland search returned zero cards. Clearing the search restored all 124. Belize and Slovenia showed their publisher names, and Ghana linked to the credited widget. The location menu previously showed only 85 markets with built-in counts. The new rule admits 39 additional markets to that menu. At 03:52 UTC the latest NAV production feed check still returned HTTP 401. Its existing support thread invites a December 11 follow-up if the error persists. No new publisher terms await John's decision. [Public job directory](https://ijoboard.com/) · [Publisher coordination](https://github.com/CodeDiggs/jobboard/issues/160)
+
 ## Dutch embassy internships in Mozambique and Uganda · December 10, 2026
 
 At 03:00 UTC Mozambique and Uganda each had zero indexed vacancies and zero website-only listings. Mozambique had two directory links and Uganda had five. In both markets one of those publishers also supplied a working country-specific widget.
