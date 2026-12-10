@@ -3,6 +3,7 @@ import json
 import re
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 
 from babel.lists import format_list
 
@@ -71,8 +72,9 @@ NO_EXPERIENCE = (
 )
 HEADINGS = tuple((lang, message, re.compile(pattern, re.I)) for lang, message, pattern in (
     ('sv', 'Required qualifications', r'kvalifikationskrav|de krav vi har är'),
-    ('sv', 'Preferred experience', r'det är meriterande om du (?:(?:också|även) )?har erfarenhet av'),
-    ('sv', 'Preferred qualifications', r'följande är meriterande|det är meriterande (?:med|om du(?: (?:(?:också|även) )?har)?)'),
+    ('sv', 'Preferred experience', r'(?:det är meriterande|vi ser (?:det|detta) som meriterande) om du (?:(?:också|även) )?har erfarenhet av'),
+    ('sv', 'Preferred qualifications', r'följande är meriterande|det är meriterande (?:med|om du(?: (?:(?:också|även) )?har)?)'
+                                       r'|vi ser (?:det|detta) som meriterande om du(?: (?:(?:också|även) )?har)?'),
     ('fr', 'Required qualifications', r'qualifications requises|conditions obligatoires|exigences obligatoires'),
     ('fr', 'Preferred qualifications', r'qualifications souhaitées|qualifications appréciées'),
     ('de', 'Required qualifications', r'Anforderungen|zwingende Voraussetzungen'),
@@ -89,7 +91,7 @@ SIGNAL = re.compile(r'krav|krävs|behövs|behöver ingen|meriterande|ett plus|en
                     r'|erforderlich|voraussetzung|anforderungen|erwünscht|wünschenswert|notwendig|von vorteil'
                     r'|výhodou|podmínkou|nutn|povinn|požadován|vítané', re.I)
 EMPLOYER_PREFERENCE = re.compile(r'(?:har du (?P<inverted>.+?),? (?:så )?ser vi (?:det|detta) som meriterande'
-                                 r'|det är meriterande om du har (?P<direct>.+))', re.I)
+                                 r'|(?:det är meriterande|vi ser (?:det|detta) som meriterande) om du har (?P<direct>.+))', re.I)
 BREAK = re.compile(r'(?<=[.!?])(?i:(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bt\.ex\.)(?<!\bbl\.a\.)(?<!\bdvs\.)(?<!\bvs\.))'
                    r'(?=[ \t]+[A-ZÅÄÖÉ])')
 BULLET = re.compile(r'^(?:(?:[•▪*–-]|🚗|✅)[ \t\xa0]*)')
@@ -173,8 +175,8 @@ def reviewed_subject(text, language, target):
     key = ' '.join(text.casefold().split())
     if message := WORDS.get(language, {}).get(key):
         return ui_text(target, message)
-    if language == 'sv' and target == 'vi':
-        if wording := technical_experience_vi(key):
+    if language == 'sv':
+        if wording := technical_experience(key, target):
             return wording
     if language == 'sv' and (match := SWEDISH_CEFR.fullmatch(text)):
         message = ('spoken and written Swedish at CEFR level {level} or higher' if match['spoken']
@@ -183,7 +185,8 @@ def reviewed_subject(text, language, target):
     return licence_subject(text, language, target)
 
 
-METAL_CUTTING = {'fräsning': 'phay', 'svarvning': 'tiện'}
+MACHINING_TERMS = json.loads((Path(__file__).resolve().parents[1] / 'data' /
+                               'reviewed_machining_experience.json').read_text(encoding='utf-8'))
 MACHINING_EXPERIENCE = re.compile(r'erfarenhet av både (fräsning|svarvning) och (fräsning|svarvning)'
                                   r'( och att arbeta med korta ställtider)?')
 CNC_ALTERNATIVES = re.compile(r'(tidigare )?erfarenhet av cnc-maskiner, (fräsning|svarvning) eller (fräsning|svarvning)'
@@ -195,23 +198,33 @@ PROJECT_EXPERIENCE = re.compile(rf'erfarenhet av (?P<items>(?:{PROJECT_TOPIC})(?
                                 rf'(?: (?P<join>eller|och) (?P<last>{PROJECT_TOPIC}))?')
 
 
-def technical_experience_vi(text):
-    # In machining, svarvning is lathe turning. Preserve both/either and the
-    # scope of the alternatives rather than treating "turning" as rotation.
-    if match := MACHINING_EXPERIENCE.fullmatch(text):
-        if match[1] != match[2]:
-            skills = f'kinh nghiệm cả về {METAL_CUTTING[match[1]]} lẫn {METAL_CUTTING[match[2]]}'
-            return skills + (' và kinh nghiệm làm việc với thời gian chuẩn bị máy ngắn' if match[3] else '')
+def technical_experience(text, target):
+    # In this machining context, svarvning is lathe turning. Use reviewed
+    # process vocabulary in every language, and preserve both/either, prior
+    # experience and the alternative training/industry qualification.
+    terms = MACHINING_TERMS.get(target)
+    if not terms:
+        return None
+    cutting = {'fräsning': terms['milling'], 'svarvning': terms['turning']}
+    if (match := MACHINING_EXPERIENCE.fullmatch(text)) and match[1] != match[2]:
+        skills = terms['both'].format(first=cutting[match[1]], second=cutting[match[2]])
+        return skills + (terms['short_setup'] if match[3] else '')
     if (match := CNC_ALTERNATIVES.fullmatch(text)) and match[2] != match[3]:
-        skills = f'kinh nghiệm làm việc với máy CNC, {METAL_CUTTING[match[2]]} hoặc {METAL_CUTTING[match[3]]}'
-        return ('đã có ' if match[1] else '') + skills + (', hoặc đã qua đào tạo kỹ thuật hay có kinh nghiệm làm việc trong ngành công nghiệp' if match[4] else '')
-    if match := PROJECT_EXPERIENCE.fullmatch(text):
+        frame = terms['prior_alternatives'] if match[1] else terms['alternatives']
+        skills = frame.format(first=cutting[match[2]], second=cutting[match[3]])
+        return skills + (terms['other_qualifications'] if match[4] else '')
+    # The reviewed project-management expressions are currently Vietnamese.
+    if target == 'vi' and (match := PROJECT_EXPERIENCE.fullmatch(text)):
         items = [PROJECT_TOPICS_VI[topic] for topic in match['items'].split(', ')]
         if match['last']:
             items.append(PROJECT_TOPICS_VI[match['last']])
             return 'kinh nghiệm về ' + format_list(items, style='or' if match['join'] == 'eller' else 'standard', locale='vi')
         return 'kinh nghiệm về ' + ', '.join(items)
     return None
+
+
+def technical_experience_vi(text):
+    return technical_experience(text, 'vi')
 
 
 def licence_subject(text, language, target):

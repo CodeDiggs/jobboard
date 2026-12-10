@@ -13,6 +13,7 @@ from babel.numbers import format_decimal
 
 from utils.countries import find_country
 from utils.employment_terms import employment_line
+from utils.industrial_translation import industrial_statement, industrial_parts
 from utils.qualification_terms import licence_bullet, qualification
 from utils.specialist_terms import reviewed_specialist_sentence
 from utils.site_language import formatting_locale, ui_text
@@ -191,6 +192,7 @@ def reviewed_description_parts(text, source):
         return None
     blocks = VISA_SENTENCE_PATTERN.split(text) if "visa sponsorship" in text and text not in VISA_SENTENCES else [text]
     parts = [piece for block in blocks for piece in SWEDISH_CLAUSE.split(block) if piece]
+    parts = [piece for block in parts for piece in industrial_parts(block)]
     return parts if len(parts) > 1 else None
 
 
@@ -408,6 +410,8 @@ def published_description(text, target, source, employer=""):
     if value := employment_line(text, target):
         return value
     if value := reviewed_specialist_sentence(text, target):
+        return value
+    if source == 'platsbanken' and (value := industrial_statement(text, target)) is not None:
         return value
     if (claim := qualification(text)) and (value := claim.render(text, target)) is not None:
         return value

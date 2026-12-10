@@ -54,8 +54,8 @@ class PlatsbankenTests(unittest.TestCase):
         self.assertNotIn("apply_url", job)
         self.assertEqual((job["company"], job["salary"], job["salary_text"]), ("Exempel AB", None, "Lön enligt avtal"))
         detail = self.client.get(f"/api/jobs/{job['id']}").json
-        self.assertEqual((detail["source"], detail["description"], detail["apply_url"]),
-                         ("platsbanken", "En svensk beskrivning.", AD_URL + "1"))
+        self.assertEqual((detail["source"], detail["description"], detail["application_method"], detail["apply_url"]),
+                         ("platsbanken", "En svensk beskrivning.", "publisher", AD_URL + "1"))
         self.assertEqual(normalize_ad(ad(9, workplace_address={"country_code": "199"}))["region"], "")
         self.assertIsNone(normalize_ad(ad(9, workplace_address={"country": "Finland"})))
         self.assertIsNone(normalize_ad({"id": "4", "removed": True}))
@@ -112,6 +112,26 @@ class PlatsbankenTests(unittest.TestCase):
                          {"application_deadline": None}, {"employer": {}},
                          {"application_details": {"url": "https://www.topcv.vn/job/test"}}):
             self.assertIsNone(normalize_ad({**record, **excluded}))
+
+    def test_onsite_city_needs_independent_workplace_and_country_evidence(self):
+        address = {"country_concept_id": "5HZv_9h6_oEx", "country": "Förenade arabemiraten"}
+        description = "Employment at a specialist hospital in Abu Dhabi. Abu Dhabi, the UAE’s capital, has a large clinic."
+        record = ad(35, workplace_address=address, headline="Specialist wanted in Abu Dhabi",
+                    workplace_model={"concept_id": "ZxwM_gtz_n61"}, description={"text": description},
+                    application_deadline="2099-01-01T23:59:59")
+        result = normalize_ad(record)
+        self.assertEqual((result["country"], result["region"]), ("United Arab Emirates", "Abu Dhabi"))
+        second = {**record, "headline": "Museum educator in Copenhagen",
+                  "workplace_address": {"country_concept_id": "Co3h_1xq_Cwb", "country": "Danmark"},
+                  "description": {"text": "The role is based in Copenhagen. Copenhagen, the capital of Denmark, is our home."}}
+        self.assertEqual(normalize_ad(second)["region"], "Copenhagen")
+        for change in ({"workplace_model": {}}, {"workplace_model": {"concept_id": "L4T8_Z9y_DkN"}},
+                       {"headline": "Specialist wanted in Dubai"}, {"removed": True}, {"application_deadline": None},
+                       {"workplace_address": {**address, "city": "Dubai"}}, {"workplace_address": second["workplace_address"]},
+                       {"description": {"text": description.replace("Employment at a specialist hospital", "Interviews")}},
+                       {"description": {"text": "Fully remote. " + description}}):
+            with self.subTest(change=change):
+                self.assertIsNone(normalize_ad({**record, **change}))
 
     def test_search_windows_preserve_boundary_seconds_across_countries(self):
         from unittest.mock import MagicMock

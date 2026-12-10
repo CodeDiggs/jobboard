@@ -128,8 +128,10 @@ def pay_clause_signatures(text):
     for clause in re.split(r"[;；\r\n|]+", text):
         periods = pay_period_sequence(clause)
         numbers = tuple(re.findall(r"\d+", clause))
-        if periods and numbers:
-            result.append((numbers, periods))
+        if numbers:
+            # An amount with no stated period is itself significant. Retain
+            # that empty period set instead of dropping the clause.
+            result.append((numbers, tuple(dict.fromkeys(periods))))
     return result
 
 
@@ -137,12 +139,13 @@ def pay_period_preserved(source, value):
     original, translated = pay_period_sequence(source), pay_period_sequence(value)
     if set(original) != set(translated):
         return False
-    if len(set(original)) <= 1:
-        return True
     # Facts are also checked by the providers. Equal sets alone cannot
-    # distinguish "30 hourly; 5000 monthly" from swapped payment intervals.
-    if original != translated:
+    # distinguish a period moved between two explicitly separated amounts.
+    # Multiple occurrences of the same unit within a single clause are fine.
+    if len(set(original)) > 1 and original != translated:
         return False
+    if not original:
+        return True
     clauses = pay_clause_signatures(source)
     return len(clauses) < 2 or clauses == pay_clause_signatures(value)
 

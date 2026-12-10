@@ -58,16 +58,17 @@ function payPeriodSequence(text: string) {
 
 function payClauseSignatures(text: string) {
   return text.split(/[;；\r\n|]+/u).map(clause => ({
-    numbers: clause.match(/\p{Nd}+/gu) ?? [], periods: payPeriodSequence(clause),
-  })).filter(clause => clause.numbers.length && clause.periods.length);
+    numbers: clause.match(/\p{Nd}+/gu) ?? [], periods: [...new Set(payPeriodSequence(clause))],
+  })).filter(clause => clause.numbers.length);
 }
 
 function salaryPeriodsPreserved(source: string, value: string) {
   const original = payPeriodSequence(source), translated = payPeriodSequence(value);
   const kinds = [...new Set(original)].sort();
   if (kinds.join(",") !== [...new Set(translated)].sort().join(",")) return false;
-  if (kinds.length <= 1) return true;
-  if (original.join(",") !== translated.join(",")) return false;
+  // Keep explicitly separated numeric clauses with no period as well.
+  if (kinds.length > 1 && original.join(",") !== translated.join(",")) return false;
+  if (!kinds.length) return true;
   const clauses = payClauseSignatures(source);
   return clauses.length < 2 || JSON.stringify(clauses) === JSON.stringify(payClauseSignatures(value));
 }

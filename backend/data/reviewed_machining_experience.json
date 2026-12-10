@@ -1,0 +1,92 @@
+{
+  "en": {
+    "milling": "milling",
+    "turning": "turning",
+    "both": "experience in both {first} and {second}",
+    "short_setup": " and in working with short setup times",
+    "alternatives": "experience with CNC machines, {first} or {second}",
+    "prior_alternatives": "previous experience with CNC machines, {first} or {second}",
+    "other_qualifications": ", or technical training or industry experience"
+  },
+  "cs": {
+    "milling": "frézováním",
+    "turning": "soustružením",
+    "both": "zkušenosti s {first} i {second}",
+    "short_setup": " a s prací s krátkými časy seřízení",
+    "alternatives": "zkušenosti s CNC stroji, {first} nebo {second}",
+    "prior_alternatives": "předchozí zkušenosti s CNC stroji, {first} nebo {second}",
+    "other_qualifications": ", případně technické vzdělání nebo zkušenosti z průmyslu"
+  },
+  "de": {
+    "milling": "Fräsen",
+    "turning": "Drehen",
+    "both": "Erfahrung sowohl im {first} als auch im {second}",
+    "short_setup": " sowie im Arbeiten mit kurzen Rüstzeiten",
+    "alternatives": "Erfahrung mit CNC-Maschinen, {first} oder {second}",
+    "prior_alternatives": "bisherige Erfahrung mit CNC-Maschinen, {first} oder {second}",
+    "other_qualifications": ", alternativ eine technische Ausbildung oder Erfahrung in der Industrie"
+  },
+  "es": {
+    "milling": "fresado",
+    "turning": "torneado",
+    "both": "experiencia tanto en {first} como en {second}",
+    "short_setup": " y en el trabajo con tiempos de preparación cortos",
+    "alternatives": "experiencia con máquinas CNC, {first} o {second}",
+    "prior_alternatives": "experiencia previa con máquinas CNC, {first} o {second}",
+    "other_qualifications": ", o bien formación técnica o experiencia en la industria"
+  },
+  "fr": {
+    "milling": "fraisage",
+    "turning": "tournage",
+    "both": "expérience à la fois en {first} et en {second}",
+    "short_setup": " ainsi que dans le travail avec des temps de réglage courts",
+    "alternatives": "expérience avec les machines CNC, en {first} ou en {second}",
+    "prior_alternatives": "expérience préalable avec les machines CNC, en {first} ou en {second}",
+    "other_qualifications": ", ou une formation technique ou une expérience dans l’industrie"
+  },
+  "ms": {
+    "milling": "operasi kisar",
+    "turning": "operasi larik",
+    "both": "pengalaman dalam kedua-dua {first} dan {second}",
+    "short_setup": " serta bekerja dengan masa persediaan mesin yang singkat",
+    "alternatives": "pengalaman menggunakan mesin CNC, {first} atau {second}",
+    "prior_alternatives": "pengalaman terdahulu menggunakan mesin CNC, {first} atau {second}",
+    "other_qualifications": ", atau latihan teknikal atau pengalaman dalam industri"
+  },
+  "vi": {
+    "milling": "phay",
+    "turning": "tiện",
+    "both": "kinh nghiệm cả về {first} lẫn {second}",
+    "short_setup": " và kinh nghiệm làm việc với thời gian chuẩn bị máy ngắn",
+    "alternatives": "kinh nghiệm làm việc với máy CNC, {first} hoặc {second}",
+    "prior_alternatives": "đã có kinh nghiệm làm việc với máy CNC, {first} hoặc {second}",
+    "other_qualifications": ", hoặc đã qua đào tạo kỹ thuật hay có kinh nghiệm làm việc trong ngành công nghiệp"
+  },
+  "ja": {
+    "milling": "フライス加工",
+    "turning": "旋削加工",
+    "both": "{first}と{second}の両方の経験",
+    "short_setup": "、および短い段取り時間での作業経験",
+    "alternatives": "CNC工作機械、{first}または{second}の経験",
+    "prior_alternatives": "これまでのCNC工作機械、{first}または{second}の経験",
+    "other_qualifications": "、または技術系の教育を受けた経験もしくは産業分野での経験"
+  },
+  "zh-Hans": {
+    "milling": "铣削",
+    "turning": "车削",
+    "both": "同时具备{first}和{second}的经验",
+    "short_setup": "以及在较短的机床准备时间内工作的经验",
+    "alternatives": "具备使用CNC机床、{first}或{second}的经验",
+    "prior_alternatives": "具备以往使用CNC机床、{first}或{second}的经验",
+    "other_qualifications": "，或接受过技术培训或具有工业领域工作经验"
+  },
+  "zh-Hant": {
+    "milling": "銑削",
+    "turning": "車削",
+    "both": "同時具備{first}與{second}的經驗",
+    "short_setup": "以及在較短的機台整備時間內工作的經驗",
+    "alternatives": "具備使用CNC工具機、{first}或{second}的經驗",
+    "prior_alternatives": "具備以往使用CNC工具機、{first}或{second}的經驗",
+    "other_qualifications": "，或接受過技術訓練或具有工業領域的工作經驗"
+  }
+}

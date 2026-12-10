@@ -1,0 +1,66 @@
+{
+  "units": {
+    "global issues and innovation": {
+      "en": "Global Issues and Innovation Section",
+      "cs": "Oddělení globálních otázek a inovací",
+      "de": "Abteilung Globale Fragen und Innovation",
+      "es": "Sección de Asuntos Globales e Innovación",
+      "fr": "Section des enjeux mondiaux et de l’innovation",
+      "ms": "Bahagian Isu Global dan Inovasi",
+      "vi": "Ban Các vấn đề toàn cầu và Đổi mới",
+      "ja": "グローバル課題・イノベーション課",
+      "zh-Hans": "全球议题与创新科",
+      "zh-Hant": "全球議題與創新組"
+    },
+    "trade and agriculture": {
+      "en": "Trade and Agriculture Section",
+      "cs": "Oddělení obchodu a zemědělství",
+      "de": "Abteilung Handel und Landwirtschaft",
+      "es": "Sección de Comercio y Agricultura",
+      "fr": "Section du commerce et de l’agriculture",
+      "ms": "Bahagian Perdagangan dan Pertanian",
+      "vi": "Ban Thương mại và Nông nghiệp",
+      "ja": "貿易・農業課",
+      "zh-Hans": "贸易与农业科",
+      "zh-Hant": "貿易與農業組"
+    },
+    "political, press and information": {
+      "en": "Political, Press and Information Section",
+      "cs": "Oddělení pro politické, tiskové a informační záležitosti",
+      "de": "Abteilung Politik, Presse und Information",
+      "es": "Sección de Política, Prensa e Información",
+      "fr": "Section politique, presse et information",
+      "ms": "Bahagian Politik, Akhbar dan Maklumat",
+      "vi": "Ban Chính trị, Báo chí và Thông tin",
+      "ja": "政治・報道・広報課",
+      "zh-Hans": "政治、新闻与信息科",
+      "zh-Hant": "政治、新聞與資訊組"
+    }
+  },
+  "secretary": {
+    "en": "Secretary",
+    "cs": "Sekretář/sekretářka",
+    "de": "Sekretariatskraft",
+    "es": "Secretario/a",
+    "fr": "Secrétaire",
+    "ms": "Setiausaha",
+    "vi": "Thư ký",
+    "ja": "秘書",
+    "zh-Hans": "秘书",
+    "zh-Hant": "秘書"
+  },
+  "specialties": {
+    "energy": {
+      "en": "{role} (Energy)",
+      "cs": "{role} (energetika)",
+      "de": "{role} (Energie)",
+      "es": "{role} (energía)",
+      "fr": "{role} (énergie)",
+      "ms": "{role} (tenaga)",
+      "vi": "{role} năng lượng",
+      "ja": "{role}（エネルギー）",
+      "zh-Hans": "{role}（能源）",
+      "zh-Hant": "{role}（能源）"
+    }
+  }
+}

@@ -18,7 +18,7 @@ from utils.qualification_terms import experience_activities
 from utils.source_policy import CATALOG
 from utils.employment_terms import TITLE_TAGS, qualified_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
-from utils.site_language import CATALOGS, ui_text
+from utils.site_language import CATALOGS, LANGUAGES, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
 from utils.swedish_assignments import (CARE_UNITS, COUNTY_NAMES, assignment_heading, care_unit, clinical_social_work, location_label,
                                       needs_relief_context, regional_assignment, relief_assignment, seasonal_assignment,
@@ -694,6 +694,65 @@ def eeas_traineeship_title(field, target):
     return (words["notice"] + ": " if match["notice"] else "") + heading
 
 
+# A vacancy title can name a hiring unit after the occupation. Do not treat
+# "Section" as a document subdivision in that grammatical context. Resolve
+# only reviewed institutional names and recognized roles, not an arbitrary
+# string ending in Section. The same vocabulary works across publishers.
+INSTITUTIONAL_SECTION_TITLE = re.compile(
+    r"(?P<role>[^,()\r\n]{1,80}?)\s*"
+    r"(?:\((?P<specialty>[A-Za-z][A-Za-z -]{0,40})\))?"
+    r"(?P<relation>,\s*|\s+in\s+(?:the\s+)?|\s+[-–—]\s+)"
+    r"(?P<unit>[^()\r\n]{1,100}?)(?:\s+\((?P<acronym>[A-Z][A-Z0-9]{1,10})\))?\s+Section",
+    re.I)
+# Reviewed department and specialty vocabulary is independent of the role.
+# Keep the source acronym literally; translating GIN as a word is not valid.
+INSTITUTIONAL_TERMS = json.loads((Path(__file__).resolve().parents[1] / 'data' /
+                                  'reviewed_institutional_terms.json').read_text(encoding='utf-8'))
+
+
+def institutional_section_title(field, target):
+    if field.kind != 'title' or target not in LANGUAGES:
+        return None
+    match = INSTITUTIONAL_SECTION_TITLE.fullmatch(field.text.strip())
+    if not match:
+        return None
+    unit_key = occupation_key(match['unit'].replace('&', ' and '))
+    units = INSTITUTIONAL_TERMS['units']
+    if unit_key not in units:
+        return None
+    role = occupation_key(match['role'])
+    # Secretary here is the administrative position in a named hiring unit,
+    # not a secretary of state. Elsewhere the usual occupation rules apply.
+    candidates = ({INSTITUTIONAL_TERMS['secretary'][target]} if role == 'secretary' else
+                  {terms[target] for terms in occupation_terms().get(role, {}).get('en', ()) if target in terms})
+    if len(candidates) != 1:
+        return None
+    wording = candidates.pop()
+    unit = units[unit_key][target]
+    if match['specialty']:
+        specialty = INSTITUTIONAL_TERMS['specialties'].get(occupation_key(match['specialty']))
+        if role not in ('policy officer', 'senior policy officer') or not specialty:
+            return None
+        value = specialty[target].format(role=wording)
+        wording = value
+    acronym = match['acronym']
+    if acronym:
+        if not re.fullmatch(r'[A-Z][A-Z0-9]{1,10}', acronym):
+            return None
+        unit += f' ({acronym})'
+    if target == 'en':
+        return field.text
+    # In Vietnamese an explicit "in" is natural as "tại". Other locales use
+    # an unambiguous title separator between the occupation and named unit;
+    # this avoids attributing the role itself to the section's name.
+    if target == 'vi':
+        join = ' tại ' if match['relation'].strip().casefold().startswith('in ') else ', '
+    else:
+        join = ' — '
+    value = wording + join + unit
+    return value if facts_preserved(field.text, value) else None
+
+
 def reviewed_occupation(field, target):
     value = (czech_occupation_title(field, target) or occupation_title(field, target) or hiring_title(field, target)
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
@@ -708,7 +767,8 @@ def reviewed_occupation(field, target):
 
 def fixed_translation(field, target):
     if field.kind == 'title':
-        value = eeas_traineeship_title(field, target) or reviewed_occupation(field, target)
+        value = (eeas_traineeship_title(field, target) or institutional_section_title(field, target)
+                 or reviewed_occupation(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)
             role = reviewed_occupation(role_field, target)

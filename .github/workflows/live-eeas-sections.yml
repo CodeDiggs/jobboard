@@ -1,0 +1,33 @@
+name: Institutional title live audit
+on:
+  pull_request:
+    paths:
+      - 'jobboard-frontend/tests/live_eeas_sections.py'
+      - '.github/workflows/live-eeas-sections.yml'
+      - 'backend/utils/translation_text.py'
+  push:
+    branches: [main]
+    paths:
+      - 'jobboard-frontend/tests/live_eeas_sections.py'
+      - '.github/workflows/live-eeas-sections.yml'
+      - 'backend/utils/translation_text.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-eeas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Observe current public baseline (not candidate release)
+        if: github.event_name == 'pull_request'
+        run: python jobboard-frontend/tests/live_eeas_sections.py --baseline
+      - name: Verify actual deployed candidate revision
+        if: github.event_name != 'pull_request'
+        run: python jobboard-frontend/tests/live_eeas_sections.py
