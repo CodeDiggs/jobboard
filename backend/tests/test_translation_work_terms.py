@@ -77,6 +77,53 @@ class EmploymentTermsTests(unittest.TestCase):
             plan = constrained_text(ListingField('description', altered, 'sv', 'platsbanken'), 'vi')
             self.assertTrue(plan is None or not plan.entirely_known)
 
+    def test_industrial_prose_is_complete_without_a_model_and_preserves_unknown_text(self):
+        from utils.industrial_translation import industrial_statement, industrial_parts
+
+        originals = (
+            'Som CNC-operatör arbetar du i produktionen med våra CNC-styrda maskiner.',
+            'Du ansvarar för att rigga, justera och köra maskinerna samt säkerställa att produktionen flyter på med rätt kvalitet och effektivitet.',
+            'Vi söker dig som har erfarenhet av CNC-bearbetning.',
+            'Du är praktiskt lagd, noggrann och trivs i en roll där du får arbeta nära maskiner, detaljer och produktion.',
+        )
+        source = ' '.join(originals[:2]) + '\n\n' + ' '.join(originals[2:])
+        self.assertEqual(''.join(industrial_parts(source)), source)
+        self.assertEqual([p.strip() for p in industrial_parts(source) if p.strip()], list(originals))
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        with app.app_context():
+            for lang in LANGUAGES:
+                expected = [industrial_statement(sentence, lang) for sentence in originals]
+                self.assertTrue(all(expected), lang)
+                for raw, translated in zip(originals, expected):
+                    self.assertTrue(facts_preserved(raw, translated), (lang, raw, translated))
+                row = {'source': 'platsbanken', 'description': source}
+                translate_listings([row], lang)
+                self.assertEqual(row['description'], source)
+                t = row['translation']
+                self.assertTrue(t['complete'], (lang, t))
+                self.assertFalse(t.get('missing'), lang)
+                self.assertFalse(t.get('original_description_ranges'), lang)
+                for value in expected:
+                    self.assertIn(value, t['fields']['description'], lang)
+        self.assertEqual(industrial_statement(originals[2], 'zh-Hans'), '我们正在招聘具有CNC加工经验的人员。')
+        self.assertIn('我们的CNC数控机床', industrial_statement(originals[0], 'zh-Hans'))
+        other = originals[0].replace('Som ', 'I rollen som ').replace('våra ', '')
+        self.assertIn('CNC数控机床', industrial_statement(other, 'zh-Hans'))
+        self.assertNotIn('我们的', industrial_statement(other, 'zh-Hans'))
+        self.assertEqual(industrial_statement(originals[2].replace('dig som har', 'en person med'), 'zh-Hans'),
+                         industrial_statement(originals[2], 'zh-Hans'))
+        unknown = (
+            originals[0].replace('CNC-styrda maskiner', 'manuella maskiner'),
+            originals[1].replace('rigga, justera och köra', 'rigga, reparera och köra'),
+            originals[2].replace('har erfarenhet', 'inte har erfarenhet'),
+            originals[3].replace('noggrann och trivs', 'noggrann men trivs'),
+            'Du kan arbeta med CNC-styrda maskiner vid behov.',
+        )
+        for sentence in unknown:
+            self.assertIsNone(industrial_statement(sentence, 'zh-Hans'), sentence)
+            self.assertEqual(''.join(industrial_parts(sentence)), sentence)
+
     def test_industrial_experience_preserves_the_process_and_requirement_strength(self):
         from utils.qualification_terms import PREFERRED, qualification
 

@@ -2,13 +2,14 @@
 import hashlib
 import json
 import re
+from time import sleep
 from urllib.parse import parse_qs, urlencode, urlparse
 
 from playwright.sync_api import expect, sync_playwright
 
 from live_reading_language import ROOT, ORIGIN, open_page, read_public, publisher_check
-from live_eeas_sections import CASES, REGION, canonical, prepare
-from live_exact_translation import excerpt, title_of
+from live_eeas_sections import CASES, REGION, canonical, prepare, wait_for_revision
+from live_exact_translation import excerpt, title_of, expected_revision
 
 LANGUAGES = json.loads((ROOT / "languages.json").read_text(encoding="utf-8"))
 CATALOGS = {
@@ -37,6 +38,50 @@ MARKERS = {
     "zh-Hant": ("銑", "車削", "車床", "優先"),
 }
 SOURCE_MARKERS = ("fräsning", "svarvning", "meriterande", "kontrollmätning")
+# Independent release expectations for the observed institutional and CNC
+# defects. These are test assertions, not data supplied to the translator.
+EXPECTED_ENERGY = {
+    "en": ORIGINALS[162672],
+    "cs": "Pracovník pro tvorbu politik (energetika) — Oddělení globálních otázek a inovací (GIN)",
+    "de": "Referent für Politikentwicklung (Energie) — Abteilung Globale Fragen und Innovation (GIN)",
+    "es": "Especialista en políticas (energía) — Sección de Asuntos Globales e Innovación (GIN)",
+    "fr": "Chargé de mission en politiques publiques (énergie) — Section des enjeux mondiaux et de l’innovation (GIN)",
+    "ms": "Pegawai dasar (tenaga) — Bahagian Isu Global dan Inovasi (GIN)",
+    "vi": "Chuyên viên chính sách năng lượng, Ban Các vấn đề toàn cầu và Đổi mới (GIN)",
+    "ja": "政策担当官（エネルギー） — グローバル課題・イノベーション課 (GIN)",
+    "zh-Hans": "政策专员（能源） — 全球议题与创新科 (GIN)",
+    "zh-Hant": "政策專員（能源） — 全球議題與創新組 (GIN)",
+}
+EXPECTED_SECRETARY = {
+    "en": ORIGINALS[162671],
+    "cs": "Sekretář/sekretářka — Oddělení obchodu a zemědělství",
+    "de": "Sekretariatskraft — Abteilung Handel und Landwirtschaft",
+    "es": "Secretario/a — Sección de Comercio y Agricultura",
+    "fr": "Secrétaire — Section du commerce et de l’agriculture",
+    "ms": "Setiausaha — Bahagian Perdagangan dan Pertanian",
+    "vi": "Thư ký tại Ban Thương mại và Nông nghiệp",
+    "ja": "秘書 — 貿易・農業課",
+    "zh-Hans": "秘书 — 贸易与农业科",
+    "zh-Hant": "秘書 — 貿易與農業組",
+}
+EXPECTED_MACHINING = {
+    "en": ("both milling and turning", "setup times"),
+    "cs": ("frézováním i soustružením", "seřízení"),
+    "de": ("sowohl im Fräsen als auch im Drehen", "Rüstzeiten"),
+    "es": ("tanto en fresado como en torneado", "tiempos de preparación"),
+    "fr": ("à la fois en fraisage et en tournage", "temps de réglage"),
+    "ms": ("kedua-dua operasi kisar dan operasi larik", "persediaan mesin"),
+    "vi": ("cả về phay lẫn tiện", "thời gian chuẩn bị máy"),
+    "ja": ("フライス加工と旋削加工の両方", "段取り時間"),
+    "zh-Hans": ("同时具备铣削和车削", "机床准备时间"),
+    "zh-Hant": ("同時具備銑削與車削", "機台整備時間"),
+}
+EXPECTED_CHINESE_PROSE = (
+    "作为CNC操作员，您在生产中使用我们的CNC数控机床开展工作。",
+    "您负责机床的准备、调整和操作，并确保生产以所需的质量和效率顺畅进行。",
+    "我们正在招聘具有CNC加工经验的人员。",
+    "您动手能力强、做事细致，并喜欢与机器、工件和生产密切相关的工作。",
+)
 
 
 def tr(lang, message):
@@ -122,7 +167,7 @@ def detail_response(response, lang, jid):
     return parsed.path == f"/api/jobs/{jid}" and parse_qs(parsed.query).get("lang") == [lang]
 
 
-def verify_eeas(page, row, lang):
+def verify_eeas(page, row, lang, revision):
     jid = row["id"]
     case = EEAS[jid]
     assert row["source"] == "eeasus" and row["title"] == ORIGINALS[jid], "source/title differs"
@@ -166,11 +211,12 @@ def verify_eeas(page, row, lang):
         assert shown == detail["title"], "English source title changed"
     else:
         assert shown != detail["title"] and toggled, "title remains original"
-    if lang == "vi":
-        assert shown == case["vi"], "previously verified Vietnamese rule regressed"
+    expected = EXPECTED_ENERGY[lang] if jid == 162672 else EXPECTED_SECRETARY[lang]
+    assert translation.get("revision") == revision, "title belongs to a different deployment"
+    assert shown == expected, f"reviewed institutional wording differs: {shown!r}"
 
 
-def check_eeas(page, lang, errors):
+def check_eeas(page, lang, errors, revision):
     # Bounded regional pages only, no scanning the global job index.
     seen = set()
     for number in range(1, 4):
@@ -187,7 +233,7 @@ def check_eeas(page, lang, errors):
                 continue
             seen.add(jid)
             try:
-                verify_eeas(page, row, lang)
+                verify_eeas(page, row, lang, revision)
             except Exception as error:
                 errors.append((lang, f"EEAS {jid}", type(error).__name__ + ": " + str(error)[:400]))
                 close = page.get_by_role("dialog").get_by_role("button", name=tr(lang, "Close"), exact=True)
@@ -206,7 +252,7 @@ def digest(text):
     return hashlib.sha256((text or "").encode()).hexdigest()
 
 
-def check_cnc(page, lang, source_state, errors):
+def check_cnc(page, lang, source_state, errors, revision):
     # Serial exact reads; retry only incomplete fields. Compare the original
     # against one official JobTech record, not against a different employer.
     url = f"{ORIGIN}/api/jobs/{CNC_ID}?lang={lang}"
@@ -244,6 +290,7 @@ def check_cnc(page, lang, source_state, errors):
              translated_excerpt=excerpt(shown, MARKERS[lang] + ("CNC",)),
              observed_markers=[marker for marker in MARKERS[lang] if marker.casefold() in shown.casefold()])
         assert translation.get("language") == lang, "unexpected CNC reading language"
+        assert translation.get("revision") == revision, "CNC detail belongs to a different deployment"
         if complete:
             break
         if attempt == 0:
@@ -253,20 +300,38 @@ def check_cnc(page, lang, source_state, errors):
         errors.append((lang, "CNC", "incomplete description after retry"))
     if source_state["publisher"].get("status") != "matched":
         errors.append((lang, "CNC", "official source not matched"))
-    # Markers locate evidence for independent language reading; they are not
-    # a proof of qualification, conjunction or technical sense.
+    for phrase in EXPECTED_MACHINING[lang]:
+        if phrase.casefold() not in shown.casefold():
+            errors.append((lang, "CNC", "missing reviewed machining phrase: " + phrase))
+    if lang == "zh-Hans":
+        for phrase in EXPECTED_CHINESE_PROSE:
+            if phrase not in shown:
+                errors.append((lang, "CNC", "missing reviewed Chinese clause: " + phrase))
+    # These targeted assertions are not an exhaustive semantic review of the vacancy.
 
 
 def main():
     errors = []
     source_state = {}
+    revision = expected_revision()
+    emit('LANG EXPECTED REVISION', revision=revision)
     with sync_playwright() as p:
         browser = p.chromium.launch()
         context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
             page.route("https://humanitairejobs.org/widget/**", lambda route: route.abort())
-            prepare(page)
+            # The homepage may be temporarily unavailable during a new deploy.
+            for attempt in range(4):
+                try:
+                    prepare(page)
+                    break
+                except AssertionError as error:
+                    if not re.search(r"HTTP (502|503|504)$", str(error)) or attempt == 3:
+                        raise
+                    emit("LANG STARTUP RETRY", error=str(error))
+                    sleep(20)
+            wait_for_revision(page, revision)
             expect(picker(page)).to_be_visible(timeout=60000)
             assert set(picker(page).locator("option").evaluate_all(
                 "options => options.map(option => option.value)")) == {"auto", *LANGUAGES}
@@ -274,8 +339,8 @@ def main():
                 for label, test in (
                     ("home", lambda: check_home(page, lang)),
                     ("widget", lambda: check_widget(page, lang)),
-                    ("EEAS", lambda: check_eeas(page, lang, errors)),
-                    ("CNC", lambda: check_cnc(page, lang, source_state, errors)),
+                    ("EEAS", lambda: check_eeas(page, lang, errors, revision)),
+                    ("CNC", lambda: check_cnc(page, lang, source_state, errors, revision)),
                 ):
                     try:
                         if label in ("widget", "EEAS"):
