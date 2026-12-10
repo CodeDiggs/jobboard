@@ -28,11 +28,10 @@ const vietnameseCountryNames: Record<string, string[]> = {
   NZ: ["Tân Tây Lan"], CZ: ["Cộng hòa Séc"], KR: ["Hàn Quốc", "Đại Hàn Dân Quốc"],
 };
 
-export function filterCountries(countries: Country[], input: string, withListings = false, language = "en") {
+export function filterCountries(countries: Country[], input: string, language = "en") {
   const query = searchKey(input);
-  const candidates = withListings ? countries.filter(c => c.count > 0) : countries;
   const collator = new Intl.Collator(language, { sensitivity: "base" });
-  const sorted = [...candidates].sort((a, b) => collator.compare(countryName(a.name, a.code, language), countryName(b.name, b.code, language)));
+  const sorted = [...countries].sort((a, b) => collator.compare(countryName(a.name, a.code, language), countryName(b.name, b.code, language)));
   if (!query) return sorted;
   const localNames = (c: Country) => [countryName(c.name, c.code, language), ...(language === "vi" ? vietnameseCountryNames[c.code] ?? [] : [])];
   const allNames = (c: Country) => [...localNames(c), c.code, c.name, ...c.aliases];

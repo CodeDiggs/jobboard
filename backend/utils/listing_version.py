@@ -3,12 +3,14 @@ import hashlib
 import json
 import time
 
+from flask import current_app
 from sqlalchemy.exc import IntegrityError
 
 from extensions import db
 from models import GetOnBoardOffer, HimalayasOffer, JobDeadline, ListingRevision, NavOffer, SolidOffer, SourceRefresh
 from utils.forem import version as forem_version
 from utils.mission_editions import DAY, MISSION_SOURCES
+from utils.partner_availability import available_collections
 from utils.source_policy import CATALOG, authorized, grant_digest, grants
 
 
@@ -48,4 +50,5 @@ def listing_version():
     fresh = sorted(db.session.scalars(fresh_sources(MISSION_SOURCES | {"getonboard"})))
     # A policy withdrawal changes the directory even when cached offers have not expired.
     remote_policy = CATALOG["himalayas"]["access"]
-    return hashlib.sha256(json.dumps([*revisions, active, forem_version(), fresh, remote_policy]).encode()).hexdigest()[:24]
+    return hashlib.sha256(json.dumps([*revisions, active, forem_version(), fresh, remote_policy,
+                                      sorted(available_collections(current_app).items())]).encode()).hexdigest()[:24]
