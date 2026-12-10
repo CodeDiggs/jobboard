@@ -9,7 +9,7 @@ from babel.numbers import parse_decimal
 from playwright.sync_api import expect, sync_playwright
 
 from live_reading_language import ORIGIN, read_public, open_page, publisher_check
-from live_eeas_sections import prepare
+from live_eeas_sections import prepare, wait_for_revision
 from live_exact_translation import BACKEND, expected_revision
 from live_multilingual_audit import LANGUAGES, tr, picker, assert_language, digest, emit
 
@@ -223,6 +223,8 @@ def main():
                     if attempt == 3 or not re.search(r"HTTP (502|503|504)$", str(error)):
                         raise
                     sleep(20)
+            # Do not count observations during rollout as semantic failures.
+            wait_for_revision(page, revision)
             # Serial exact requests only; the real visitor agreement is honored.
             for lang in ("vi", *[code for code in LANGUAGES if code != "vi"]):
                 for jid in (PAY if lang == "vi" else (137479, 148864, 137433)):
