@@ -86,16 +86,28 @@ def check_widget(page, lang):
     # Do not load or inspect a publisher-controlled frame or its vacancy text.
     open_page(page, ORIGIN + "/?country=KM")
     assert_language(page, lang)
+    frame_language = lang if lang in ("fr", "es") else "en"
     language_name = page.evaluate(
-        "lang => new Intl.DisplayNames(lang, {type:'language'}).of('en')", lang)
-    notice = page.get_by_test_id("publisher-original-language")
-    expect(notice).to_contain_text(tr(lang, "Publisher interface language: {language}.").replace(
-        "{language}", language_name), timeout=60000)
-    expect(notice).to_contain_text(tr(lang, "This collection is supplied by the publisher. Listing text may be in its original language."))
-    frame = page.locator('iframe.publisher-widget[src*="humanitairejobs.org"]')
-    expect(frame).to_have_attribute("src", re.compile(r"langue=en"))
-    emit("LANG WIDGET", language=lang, notice=notice.inner_text(), frame_language="en",
-         restricted_text_not_read=True)
+        "([lang, frame]) => new Intl.DisplayNames(lang, {type:'language'}).of(frame)",
+        [lang, frame_language])
+    section = page.locator("section.publisher-collection").filter(
+        has=page.locator('iframe.publisher-widget[src*="humanitairejobs.org"]'))
+    notice = section.get_by_test_id("publisher-original-language")
+    frame = section.locator('iframe.publisher-widget[src*="humanitairejobs.org"]')
+    for width, height in ((390, 844), (1366, 850)):
+        page.set_viewport_size({"width": width, "height": height})
+        expect(notice).to_be_visible(timeout=60000)
+        expect(notice).to_contain_text(tr(lang, "Publisher interface language: {language}.").replace(
+            "{language}", language_name), timeout=60000)
+        expect(notice).to_contain_text(tr(lang, "This collection is supplied by the publisher. Listing text may be in its original language."))
+        expect(frame).to_have_attribute("src", re.compile(r"(?:\?|&)langue=" + frame_language + r"(?:&|$)"))
+        query = parse_qs(urlparse(frame.get_attribute("src")).query)
+        assert query.get("pays") == ["COM"] and query.get("langue") == [frame_language], "publisher locale or market changed"
+        source = section.locator('a[href="https://humanitairejobs.org/en/country/comoros/"]')
+        expect(source).to_be_visible()
+        emit("LANG WIDGET", language=lang, width=width, notice=notice.inner_text(),
+             frame_language=frame_language, country="COM", source_url=source.get_attribute("href"),
+             restricted_text_not_read=True)
 
 
 def listing_response(response, lang, number):
@@ -224,6 +236,9 @@ def check_cnc(page, lang, source_state, errors):
              original_title=row["title"], title=title_of(row), revision=translation.get("revision"),
              publisher=source_state["publisher"], original_sha256=identity[1],
              missing=missing, original_description_ranges=ranges, complete=complete,
+             original_range_excerpt=[{"range": [a, b],
+                 "text": shown[a:b][:400] if not re.search(r"@|https?://|(?<!\w)\+?\d(?:[ .()-]*\d){6,}(?!\w)", shown[a:b])
+                 else "[contact-bearing excerpt omitted]"} for a, b in ranges],
              original_salary=row.get("salary_text"), translated_salary=fields.get("salary_text"),
              source_excerpt=excerpt(original, SOURCE_MARKERS),
              translated_excerpt=excerpt(shown, MARKERS[lang] + ("CNC",)),

@@ -91,6 +91,38 @@ class EmploymentTermsTests(unittest.TestCase):
             self.assertTrue(facts_preserved(source, value))
             for phrase in ('Ưu tiên', *expected):
                 self.assertIn(phrase, value)
+        # Independent process names and connectors for the two original employers.
+        terms = {
+            'en': ('milling', 'turning', 'both milling and turning', 'turning or milling', 'setup times'),
+            'cs': ('frézováním', 'soustružením', 'frézováním i soustružením', 'soustružením nebo frézováním', 'seřízení'),
+            'de': ('Fräsen', 'Drehen', 'sowohl im Fräsen als auch im Drehen', 'Drehen oder Fräsen', 'Rüstzeiten'),
+            'es': ('fresado', 'torneado', 'tanto en fresado como en torneado', 'torneado o fresado', 'preparación'),
+            'fr': ('fraisage', 'tournage', 'à la fois en fraisage et en tournage', 'tournage ou en fraisage', 'réglage'),
+            'ms': ('operasi kisar', 'operasi larik', 'kedua-dua operasi kisar dan operasi larik', 'operasi larik atau operasi kisar', 'persediaan mesin'),
+            'vi': ('phay', 'tiện', 'cả về phay lẫn tiện', 'tiện hoặc phay', 'chuẩn bị máy'),
+            'ja': ('フライス加工', '旋削加工', 'フライス加工と旋削加工の両方', '旋削加工またはフライス加工', '段取り時間'),
+            'zh-Hans': ('铣削', '车削', '同时具备铣削和车削', '车削或铣削', '机床准备时间'),
+            'zh-Hant': ('銑削', '車削', '同時具備銑削與車削', '車削或銑削', '機台整備時間'),
+        }
+        from utils.qualification_terms import technical_experience, MACHINING_TERMS
+        self.assertEqual(set(terms), set(LANGUAGES))
+        for lang, (mill, turn, both, either, setup) in terms.items():
+            value = qualification(first).render(first, lang)
+            self.assertIn(both, value, lang)
+            self.assertIn(setup, value, lang)
+            self.assertTrue(facts_preserved(first, value), lang)
+            alternate = qualification(second).render(second, lang)
+            self.assertIn(either, alternate, lang)
+            self.assertIn(MACHINING_TERMS[lang]['other_qualifications'], alternate, lang)
+            self.assertTrue(facts_preserved(second, alternate), lang)
+            reversed_pair = technical_experience('erfarenhet av både svarvning och fräsning', lang)
+            self.assertLess(reversed_pair.index(turn), reversed_pair.index(mill), lang)
+            self.assertNotIn(setup, reversed_pair, lang)
+            for unknown in ('erfarenhet av både fräsning och fräsning',
+                            'erfarenhet av både fräsning och svarvning men inte på cnc-maskiner',
+                            'erfarenhet av cnc-maskiner, svarvning och fräsning',
+                            'erfarenhet av cnc-maskiner, svarvning eller fräsning, men inte teknisk utbildning'):
+                self.assertIsNone(technical_experience(unknown, lang), (lang, unknown))
         for topic in ('erfarenhet av produktutveckling', 'erfarenhet av försäljning'):
             claim = qualification(f'Har du {topic} ser vi det som meriterande.')
             self.assertEqual((claim.item, claim.message), (topic, PREFERRED))
