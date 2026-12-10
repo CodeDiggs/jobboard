@@ -174,6 +174,55 @@ class OccupationWordingTests(unittest.TestCase):
         ):
             self.assertIsNone(fixed_translation(listing_field({"source": source, "title": title}, "title"), "vi"))
 
+    def test_named_hiring_sections_keep_role_specialty_and_department_distinct(self):
+        from utils.translation_text import institutional_section_title
+
+        examples = (
+            # Both original titles are published EEAS Washington notices.
+            ('eeasus', 'Policy Officer (Energy), Global Issues & Innovation (GIN) Section',
+             'Chuyên viên chính sách năng lượng, Ban Các vấn đề toàn cầu và Đổi mới (GIN)'),
+            ('eeasus', 'Secretary in the Trade & Agriculture Section',
+             'Thư ký tại Ban Thương mại và Nông nghiệp'),
+            # Compositional regression fixtures: change the role, join and
+            # source without changing the known institutional meaning.
+            ('eeasnz', 'Senior Policy Officer (Energy) – Global Issues and Innovation (GIN) Section',
+             'Chuyên viên chính sách cấp cao năng lượng, Ban Các vấn đề toàn cầu và Đổi mới (GIN)'),
+            ('eeascu', 'Secretary in the Political, Press and Information Section',
+             'Thư ký tại Ban Chính trị, Báo chí và Thông tin'),
+            ('local', 'Secretary in the Trade and Agriculture Section',
+             'Thư ký tại Ban Thương mại và Nông nghiệp'),
+        )
+        with Flask(__name__).app_context():
+            for source, original, expected in examples:
+                field = listing_field({'source': source, 'title': original}, 'title')
+                self.assertEqual(institutional_section_title(field, 'vi'), expected, original)
+                self.assertEqual(institutional_section_title(field, 'en'), original)
+                self.assertTrue(facts_preserved(original, expected))
+                for lang in LANGUAGES:
+                    if lang not in ('vi', 'en'):
+                        self.assertIsNone(institutional_section_title(field, lang))
+                for summary in (True, False):
+                    row = {'source': source, 'title': original}
+                    listing_translation.translate_listings([row], 'vi', summary=summary)
+                    self.assertEqual(row['title'], original)
+                    translation = row['translation']
+                    self.assertEqual(translation['fields']['title'], expected)
+                    self.assertTrue(translation['complete'] and translation['reviewed'])
+        for original in (
+            'Policy Officer (Climate), Global Issues & Innovation (GIN) Section',
+            'Secretary in the Unreviewed Section',
+            'Secretary in Section 2 of the handbook',
+            'Secretary in the Trade & Agriculture Section 2',
+            'Secretary in the Trade & Agriculture Section (temporary)',
+            'Policy Officer (Energy), Global Issues & Innovation (gin) Section',
+            'Read the Trade & Agriculture Section',
+            'Secretary or Policy Officer in the Trade & Agriculture Section',
+        ):
+            field = listing_field({'source': 'eeasus', 'title': original}, 'title')
+            self.assertIsNone(institutional_section_title(field, 'vi'), original)
+        self.assertIsNone(institutional_section_title(
+            listing_field({'source': 'eeasus', 'description': examples[1][1]}, 'description'), 'vi'))
+
     def test_eeas_plural_placements_distinguish_missions_and_departments(self):
         opening = "Funded traineeships for young graduates at the EU Delegation to "
         intro = "Các vị trí thực tập có tài trợ dành cho người mới tốt nghiệp"
