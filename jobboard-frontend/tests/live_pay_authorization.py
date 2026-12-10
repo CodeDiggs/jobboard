@@ -2,6 +2,7 @@
 import json
 import re
 from time import sleep
+from decimal import Decimal
 from urllib.parse import urlencode, urlparse, parse_qs
 
 from babel.numbers import parse_decimal
@@ -54,6 +55,13 @@ NUM = re.compile(r"\d+(?:[ \u00a0\u202f.,]\d+)*")
 LOCALES = {"zh-Hans": "zh_Hans", "zh-Hant": "zh_Hant"}
 
 
+def published_numbers(value):
+    # The audited source disclosures use spaces for grouping and a comma for
+    # cents, even in the English-language monthly-cap sentence.
+    return [Decimal(re.sub(r"[ \u00a0\u202f]", "", m[0]).replace(",", "."))
+            for m in NUM.finditer(value)]
+
+
 def numbers(value, locale):
     return [parse_decimal(m[0], locale=LOCALES.get(locale, locale)) for m in NUM.finditer(value)]
 
@@ -99,8 +107,9 @@ def check_pay(page, jid, lang, revision, identities):
          publisher=comparison, source_url=row["apply_url"], kind=kind, original=original, translated=value,
          missing=t.get("missing"), source_sha=identities[jid][0][1])
     assert "salary_text" not in (t.get("missing") or []), "salary remains incomplete"
-    source_locale = "en" if kind == "separate_cap" else "nb" if kind == "unspecified" else "sv"
-    assert numbers(original, source_locale) == numbers(value, lang), "amount or order changed"
+    original_amounts = published_numbers(original)
+    target_amounts = published_numbers(value) if value == original else numbers(value, lang)
+    assert original_amounts == target_amounts, "amount or order changed"
     currency = "EUR" if kind.startswith("monthly") else "NOK"
     assert currency in value, "currency changed"
     assert not OTHER_PERIOD.search(value), "invented hourly/daily/weekly period"
@@ -108,8 +117,12 @@ def check_pay(page, jid, lang, revision, identities):
     assert monthly == (kind.startswith("monthly") or kind == "separate_cap"), "monthly period changed"
     assert yearly == (kind == "annual"), "annual period changed"
     if kind == "monthly_optional":
+        assert "eventuella erfarenhetstillägg" in original, "source allowance condition changed"
         assert find(OPTIONAL[lang], value), "optional allowance no longer conditional"
+    if kind == "monthly_base":
+        assert "eventuella" not in original, "source now includes an optional allowance"
     if kind == "separate_cap":
+        assert re.search(r"up to .+ NOK pr month\.", original), "source cap wording changed"
         amounts = list(NUM.finditer(value))
         assert len(amounts) == 3, "expected range plus separate cap"
         assert not find(MONTH[lang], value[:amounts[1].end()]), "monthly period assigned to earlier range"
