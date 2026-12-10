@@ -4,11 +4,30 @@ on:
     paths:
       - 'jobboard-frontend/tests/live_pay_authorization.py'
       - '.github/workflows/live-pay-authorization.yml'
+      - 'jobboard-frontend/src/i18n/payPeriods.json'
+  push:
+    branches: [main]
+    paths:
+      - 'jobboard-frontend/tests/live_pay_authorization.py'
+      - '.github/workflows/live-pay-authorization.yml'
+      - 'jobboard-frontend/src/i18n/payPeriods.json'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  pay-authorization-syntax:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile jobboard-frontend/tests/live_pay_authorization.py
+      - run: echo "Candidate salary guards run in translation regression; exact deployed checks run after integration."
   pay-authorization-live:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:

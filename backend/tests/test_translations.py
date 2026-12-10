@@ -272,6 +272,59 @@ class ReadingLanguageTests(unittest.TestCase):
         self.assertTrue(translation.pay_period_preserved("30 PLN za godzinę", "30 PLN mỗi giờ"))
         self.assertTrue(translation.pay_period_preserved("30 SEK timlön", "30 SEK mỗi giờ"))
 
+    def test_pay_period_aliases_and_single_period_clause_scope(self):
+        examples = {
+            "en": ("5000 EUR pr month", "5000 EUR annually"),
+            "cs": ("5000 EUR měsíční maximum", "Roční mzda 5000 EUR"),
+            "de": ("Festes Monatsgehalt: 5000 EUR", "Jahresgehalt 5000 EUR"),
+            "es": ("Sueldo mensual 5000 EUR", "Sueldo anual 5000 EUR"),
+            "fr": ("Rémunération mensuelle 5000 EUR", "Rémunération annuelle 5000 EUR"),
+            "ms": ("Gaji bulanan 5000 EUR", "Gaji tahunan 5000 EUR"),
+            "vi": ("Lương hằng tháng 5000 EUR", "Lương hằng năm 5000 EUR"),
+            "ja": ("月額 5000 EUR", "年額 5000 EUR"),
+            "zh-Hans": ("月薪 5000 EUR", "年薪 5000 EUR"),
+            "zh-Hant": ("月薪 5000 EUR", "年薪 5000 EUR"),
+        }
+        self.assertEqual(examples.keys(), LANGUAGES.keys())
+        for language, (monthly, annual) in examples.items():
+            with self.subTest(language=language):
+                self.assertEqual(translation.pay_periods(monthly), {"monthly"})
+                self.assertEqual(translation.pay_periods(annual), {"yearly"})
+                self.assertTrue(translation.pay_period_preserved("5000 EUR per month", monthly))
+                self.assertTrue(translation.pay_period_preserved("5000 EUR per year", annual))
+                self.assertFalse(translation.pay_period_preserved("5000 EUR", monthly))
+                self.assertFalse(translation.pay_period_preserved("5000 EUR", annual))
+                self.assertFalse(translation.pay_period_preserved("5000 EUR per hour", monthly))
+                source = "200 EUR; 5000 EUR pr month"
+                self.assertTrue(translation.pay_period_preserved(source, "200 EUR; " + monthly))
+                self.assertFalse(translation.pay_period_preserved(source, monthly.replace("5000", "200") + "; 5000 EUR"))
+                self.assertFalse(translation.pay_period_preserved(source, monthly.replace("5000", "200") + "; " + monthly))
+        self.assertTrue(translation.pay_period_preserved("5000 EUR per school year", "5000 EUR hằng năm học"))
+        self.assertFalse(translation.pay_period_preserved("5000 EUR per school year", "5000 EUR hằng năm"))
+        self.assertTrue(translation.pay_period_preserved("5000 EUR monthly", "Lương hằng tháng 5000 EUR mỗi tháng"))
+        self.assertTrue(translation.pay_period_preserved("200 EUR; 5000 EUR monthly",
+                                                         "200 EUR; Lương hằng tháng 5000 EUR mỗi tháng"))
+        self.assertFalse(translation.pay_period_preserved("200 EUR; 5000 EUR monthly",
+                                                          "200 EUR và 5000 EUR mỗi tháng"))
+        sources = {
+            "5000 EUR plus bonus": ("5000 EUR cộng tiền thưởng", "5000 EUR hằng tháng cộng tiền thưởng"),
+            "200 NOK; 40000 NOK pr month": ("200 NOK; 40000 NOK hằng tháng", "200 NOK hằng tháng; 40000 NOK"),
+            "30 EUR; 5000 EUR per month": ("30 EUR; 5000 EUR hằng tháng", "30 EUR hằng tháng; 5000 EUR hằng tháng"),
+        }
+        with self.app.app_context(), patch.object(translation, "local_translations", return_value={}):
+            for summary in (True, False):
+                for correct in (False, True):
+                    outputs = {source: values[0 if correct else 1] for source, values in sources.items()}
+                    with patch.object(translation, "translations_for", return_value=outputs):
+                        rows = translation.translate_listings([{"salary_text": s} for s in sources], "vi", summary=summary)
+                        for row in rows:
+                            if correct:
+                                self.assertTrue(row["translation"]["complete"], row)
+                                self.assertEqual(row["translation"]["fields"]["salary_text"], outputs[row["salary_text"]])
+                            else:
+                                self.assertEqual(row["translation"]["missing"], ["salary_text"])
+                                self.assertNotIn("salary_text", row["translation"]["fields"])
+
     def test_multiple_pay_intervals_keep_order_and_amount_clause(self):
         source = "30 USD per hour; 5000 USD per month"
         examples = {
