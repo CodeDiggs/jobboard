@@ -71,8 +71,9 @@ NO_EXPERIENCE = (
 )
 HEADINGS = tuple((lang, message, re.compile(pattern, re.I)) for lang, message, pattern in (
     ('sv', 'Required qualifications', r'kvalifikationskrav|de krav vi har är'),
-    ('sv', 'Preferred experience', r'det är meriterande om du (?:(?:också|även) )?har erfarenhet av'),
-    ('sv', 'Preferred qualifications', r'följande är meriterande|det är meriterande (?:med|om du(?: (?:(?:också|även) )?har)?)'),
+    ('sv', 'Preferred experience', r'(?:det är meriterande|vi ser (?:det|detta) som meriterande) om du (?:(?:också|även) )?har erfarenhet av'),
+    ('sv', 'Preferred qualifications', r'följande är meriterande|det är meriterande (?:med|om du(?: (?:(?:också|även) )?har)?)'
+                                       r'|vi ser (?:det|detta) som meriterande om du(?: (?:(?:också|även) )?har)?'),
     ('fr', 'Required qualifications', r'qualifications requises|conditions obligatoires|exigences obligatoires'),
     ('fr', 'Preferred qualifications', r'qualifications souhaitées|qualifications appréciées'),
     ('de', 'Required qualifications', r'Anforderungen|zwingende Voraussetzungen'),
@@ -89,7 +90,7 @@ SIGNAL = re.compile(r'krav|krävs|behövs|behöver ingen|meriterande|ett plus|en
                     r'|erforderlich|voraussetzung|anforderungen|erwünscht|wünschenswert|notwendig|von vorteil'
                     r'|výhodou|podmínkou|nutn|povinn|požadován|vítané', re.I)
 EMPLOYER_PREFERENCE = re.compile(r'(?:har du (?P<inverted>.+?),? (?:så )?ser vi (?:det|detta) som meriterande'
-                                 r'|det är meriterande om du har (?P<direct>.+))', re.I)
+                                 r'|(?:det är meriterande|vi ser (?:det|detta) som meriterande) om du har (?P<direct>.+))', re.I)
 BREAK = re.compile(r'(?<=[.!?])(?i:(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bt\.ex\.)(?<!\bbl\.a\.)(?<!\bdvs\.)(?<!\bvs\.))'
                    r'(?=[ \t]+[A-ZÅÄÖÉ])')
 BULLET = re.compile(r'^(?:(?:[•▪*–-]|🚗|✅)[ \t\xa0]*)')

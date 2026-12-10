@@ -101,6 +101,55 @@ class EmploymentTermsTests(unittest.TestCase):
         self.assertIsNone(qualification('Har du inte erfarenhet av produktutveckling ser vi det som meriterande.'))
         self.assertIsNone(qualification('Har du erfarenhet av svarvning ser vi det inte som meriterande.'))
 
+    def test_employer_preference_headings_are_not_moral_merit_or_requirements(self):
+        from utils.qualification_terms import PREFERRED, qualification
+        from utils.site_language import ui_text
+
+        headings = (
+            ('Vi ser det som meriterande om du har:', 'Preferred qualifications'),
+            ('Vi ser detta som meriterande om du:', 'Preferred qualifications'),
+            ('Vi ser det som meriterande om du även har:', 'Preferred qualifications'),
+            ('Vi ser det som meriterande om du har erfarenhet av:', 'Preferred experience'),
+        )
+        for source, message in headings:
+            claim = qualification(source)
+            self.assertIsNotNone(claim, source)
+            self.assertEqual((claim.language, claim.message, claim.item), ('sv', message, ''))
+            for lang in LANGUAGES:
+                punctuation = '：' if lang in ('ja', 'zh-Hans', 'zh-Hant') else '\u00a0:' if lang == 'fr' else ':'
+                field = ListingField('description', source, 'sv', 'platsbanken')
+                self.assertEqual(fixed_translation(field, lang), ui_text(lang, message) + punctuation)
+        self.assertEqual(fixed_translation(ListingField('description', headings[0][0], 'sv', 'platsbanken'), 'vi'),
+                         'Điều kiện ưu tiên:')
+        inline = 'Vi ser det som meriterande om du har erfarenhet av försäljning.'
+        claim = qualification(inline)
+        self.assertEqual((claim.message, claim.item), (PREFERRED, 'erfarenhet av försäljning'))
+        self.assertTrue(claim.render(inline, 'vi').startswith('Ưu tiên:'))
+        other = qualification('Vi ser det som meriterande om du har tidigare erfarenhet från industrimiljöer eller industrimaskiner.')
+        self.assertEqual((other.message, other.item), (PREFERRED, 'tidigare erfarenhet från industrimiljöer eller industrimaskiner'))
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        with app.app_context():
+            original = 'Kvalifikationskrav:\n• B-körkort\n' + headings[0][0] + '\u00a0\n• C-körkort'
+            for lang in LANGUAGES:
+                row = {'source': 'platsbanken', 'description': original}
+                translate_listings([row], lang)
+                value = row['translation']['fields']['description']
+                self.assertTrue(row['translation']['complete'], lang)
+                self.assertTrue(facts_preserved(original, value), lang)
+                preferred = value.index(ui_text(lang, 'Preferred qualifications'))
+                self.assertLess(value.index(ui_text(lang, 'Required qualifications')), preferred, lang)
+                self.assertIn('B', value[:preferred], lang)
+                self.assertIn('C', value[preferred:], lang)
+        for source in (
+            'Vi ser det inte som meriterande om du har:',
+            'Vi ser det som meriterande om du inte har:',
+            'Vi ser det som meriterande om du har erfarenhet av försäljning, men det är ett krav.',
+            'Vi ser det som meriterande om du har erfarenhet av försäljning eller inte.',
+            'Vi ser det som mycket meriterande om du har:',
+        ):
+            self.assertIsNone(qualification(source), source)
+
     def test_localized_full_dates_preserve_every_calendar_and_adjacent_fact(self):
         for month in ('juli', 'July'):
             source = f'20 CNC: 1 {month} 2026, 2 december 2026, 40 SEK.'
