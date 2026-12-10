@@ -1,0 +1,38 @@
+{
+  "email": {
+    "en": "Email",
+    "cs": "E-mail",
+    "de": "E-Mail",
+    "es": "Correo electrónico",
+    "fr": "Courriel",
+    "ms": "E-mel",
+    "vi": "Email",
+    "ja": "メール",
+    "zh-Hans": "电子邮箱",
+    "zh-Hant": "電子郵件"
+  },
+  "wellness": {
+    "en": "Generous wellness allowance",
+    "cs": "Štědrý příspěvek na zdraví a pohybové aktivity",
+    "de": "Großzügiger Zuschuss für Gesundheit und Bewegung",
+    "es": "Generosa ayuda para actividades de bienestar",
+    "fr": "Allocation généreuse pour les activités de bien-être",
+    "ms": "Elaun kesejahteraan yang lumayan",
+    "vi": "Khoản hỗ trợ rộng rãi cho hoạt động chăm sóc sức khỏe",
+    "ja": "充実した健康増進活動への補助",
+    "zh-Hans": "丰厚的健康促进活动补贴",
+    "zh-Hant": "優厚的健康促進活動補助"
+  },
+  "insurance": {
+    "en": "Insurance package",
+    "cs": "Balíček pojištění",
+    "de": "Versicherungspaket",
+    "es": "Paquete de seguros",
+    "fr": "Ensemble de garanties d’assurance",
+    "ms": "Pakej insurans",
+    "vi": "Gói bảo hiểm",
+    "ja": "保険パッケージ",
+    "zh-Hans": "保险组合",
+    "zh-Hant": "保險方案"
+  }
+}

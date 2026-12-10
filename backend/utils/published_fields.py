@@ -14,6 +14,7 @@ from babel.numbers import format_decimal
 from utils.countries import find_country
 from utils.employment_terms import employment_line
 from utils.industrial_translation import industrial_statement, industrial_parts
+from utils.english_listing_translation import english_short_statement
 from utils.qualification_terms import licence_bullet, qualification
 from utils.specialist_terms import reviewed_specialist_sentence
 from utils.site_language import formatting_locale, ui_text
@@ -408,6 +409,8 @@ def published_description(text, target, source, employer=""):
     if value := employer_passage(text, target, source, employer):
         return value
     if value := employment_line(text, target):
+        return value
+    if value := english_short_statement(text, target):
         return value
     if value := reviewed_specialist_sentence(text, target):
         return value

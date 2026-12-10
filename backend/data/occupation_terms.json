@@ -1398,5 +1398,24 @@
         "Arbetsmarknadscoach"
       ]
     }
+  },
+  "Bicycle mechanic": {
+    "cs": "Mechanik jízdních kol",
+    "de": "Fahrradmechaniker",
+    "es": "Mecánico de bicicletas",
+    "fr": "Mécanicien de cycles",
+    "ms": "Mekanik basikal",
+    "vi": "Thợ sửa xe đạp",
+    "ja": "自転車整備士",
+    "zh-Hans": "自行车维修技师",
+    "zh-Hant": "自行車維修技師",
+    "aliases": {
+      "sv": [
+        "Cykelmekaniker"
+      ],
+      "en": [
+        "Bike mechanic"
+      ]
+    }
   }
 }

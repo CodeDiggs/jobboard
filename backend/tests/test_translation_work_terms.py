@@ -9,6 +9,41 @@ from utils.translation_text import ListingField, facts_preserved, fixed_translat
 
 
 class EmploymentTermsTests(unittest.TestCase):
+    def test_english_contact_and_benefit_labels_remain_complete_and_scoped(self):
+        from utils.english_listing_translation import english_short_statement
+        from utils.site_language import ui_text
+
+        source = "What’s In It for You\n🏃‍♀️ Generous wellness allowance\n🤒 Insurance package\nEmail: hiring@example.org"
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        with app.app_context():
+            for lang in LANGUAGES:
+                row = {'source': 'platsbanken', 'description': source}
+                translate_listings([row], lang)
+                t = row['translation']
+                self.assertTrue(t['complete'], (lang, t))
+                self.assertFalse(t.get('missing'))
+                self.assertFalse(t.get('original_description_ranges'))
+                value = t['fields'].get('description', source)
+                self.assertTrue(facts_preserved(source, value))
+                self.assertIn("hiring@example.org", value)
+                self.assertIn("🏃‍♀️", value)
+                self.assertIn("🤒", value)
+                if lang == 'en':
+                    self.assertEqual(value, source)
+                else:
+                    self.assertIn(ui_text(lang, "What we offer"), value)
+                for line in source.splitlines()[1:]:
+                    self.assertIn(english_short_statement(line, lang), value)
+        self.assertEqual(english_short_statement("Email: other@example.org", 'zh-Hans'),
+                         "电子邮箱: other@example.org")
+        self.assertEqual(english_short_statement("🤒 Insurance package.", 'vi'), "🤒 Gói bảo hiểm.")
+        for unknown in ("No insurance package", "Insurance package subject to approval",
+                        "Generous wellness allowance only after one year",
+                        "Email: hiring@example.org or apply online",
+                        "Email: hiring@example.org\nNo other applications"):
+            self.assertIsNone(english_short_statement(unknown, 'vi'), unknown)
+
     def test_role_and_named_facility_are_confirmed_on_the_card_and_in_the_description(self):
         app = Flask(__name__)
         app.config.update(LOCAL_TRANSLATION_ENABLED=False)

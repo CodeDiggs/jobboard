@@ -6,9 +6,10 @@ from pathlib import Path
 
 from babel import Locale
 
-from utils.countries import COUNTRIES
+from utils.countries import COUNTRIES, find_country
 
 REMOTE_MODEL = "L4T8_Z9y_DkN"
+ONSITE_MODEL = "ZxwM_gtz_n61"
 FULLY_REMOTE = re.compile(
     r"\b(?:fully remote|(?:100\s*%|helt)\s*(?:remote|på distans)|work from anywhere|"
     r"arbeta varifrån du vill)\b", re.I)
@@ -18,6 +19,29 @@ LOCATION = re.compile(
     r"placerad[et]? (?:i|på)|arbeta(?:r)? (?:i|på)|jobba(?:r)? (?:i|på)|"
     r"arbejdssted|arbeidssted|work location|workplace|location|plats)\b"
     r"\s*[:–-]?\s*([^\n.;|!?]{1,75})", re.I)
+CAPITAL = re.compile(
+    r"(?:^|(?<=[.!?\n]))[ \t]*(?P<city>[^\W\d_]+(?:[ '’\-][^\W\d_]+){0,5}),\s+"
+    r"(?:the\s+)?(?:(?P<possessive>[^,.;:!?\n]{2,65}?)['’]s\s+capital\b|"
+    r"capital(?:\s+city)?\s+of\s+(?:the\s+)?(?P<country>[^,.;:!?\n]{2,65})(?=[,.;:!?\n]|$))", re.I)
+
+
+def onsite_capital(address, code, title, description):
+    for claim in CAPITAL.finditer(description):
+        country = find_country(claim["possessive"] or claim["country"])
+        city = claim["city"]
+        if not country or country.code != code:
+            continue
+        if address.get("city") and address["city"].strip().casefold() != city.casefold():
+            continue
+        city_term = re.escape(city)
+        if not re.search(r"\b(?:in|i|på)\s+" + city_term + r"[.!]?$", title.strip(), re.I):
+            continue
+        # Distinguish the advertised worksite from a mention of travel or interviews.
+        workplace = (r"\b(?:based in|located in|work(?:ing)? in|"
+                     r"employment at [^\n.;!?]{1,75}?\bin)\s+" + city_term + r"(?!\w)")
+        if re.search(workplace, description, re.I):
+            return city
+    return None
 
 
 @lru_cache(maxsize=1)
@@ -51,6 +75,11 @@ def overseas_place(address, ad):
         return None
     # The native feed sometimes codes the language market or a recruiter's
     # address as the country. Require corroboration from the vacancy itself.
-    if not name.search(title) and not any(name.search(match[1]) for match in LOCATION.finditer(description)):
-        return None
-    return COUNTRIES[code].name, address.get("region") or address.get("city") or ""
+    region = address.get("region") or address.get("city") or ""
+    if name.search(title) or any(name.search(match[1]) for match in LOCATION.finditer(description)):
+        return COUNTRIES[code].name, region
+    if model.get("concept_id") == ONSITE_MODEL:
+        city = onsite_capital(address, code, title, description)
+        if city:
+            return COUNTRIES[code].name, region or city
+    return None

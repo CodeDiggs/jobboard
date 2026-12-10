@@ -9,7 +9,7 @@ from time import monotonic, sleep
 from playwright.sync_api import sync_playwright
 
 from live_reading_language import ORIGIN, read_public, publisher_check
-from live_eeas_sections import prepare
+from live_eeas_sections import prepare, wait_for_revision
 from live_exact_translation import expected_revision
 from live_multilingual_audit import LANGUAGES, digest, emit
 from live_pay_authorization import check_identity, AUTH_SOURCES, REVIEWED_AUTH, published_numbers, numbers
@@ -24,6 +24,9 @@ CONTACT = re.compile(r"@|https?://|(?<!\w)\+?\d(?:[ .()-]*\d){6,}(?!\w)", re.I)
 
 
 def bounded(value, limit=400):
+    # Reveal only the known label, never the email/phone/address itself.
+    if re.fullmatch(r"(?i:Email):[ \t]*[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}", value.strip()):
+        return "Email: [address omitted]"
     if CONTACT.search(value):
         return "[contact-bearing excerpt omitted]"
     return value[:limit]
@@ -92,6 +95,7 @@ def main():
                     if attempt == 3 or not re.search(r"HTTP (502|503|504)$", str(error)):
                         raise
                     sleep(20)
+            wait_for_revision(page, revision)
             # Serial reads, limited to exact IDs. No new publisher requests
             # beyond the one official-source comparison per listing.
             for jid in CASES:

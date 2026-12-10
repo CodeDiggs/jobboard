@@ -119,6 +119,26 @@ def needs_title_description(row):
             (row.get('source') == 'platsbanken' and SITE_TITLE.fullmatch(row.get('title') or '') is not None))
 
 
+# Separate a known English occupation from a corroborated employer label.
+# A trailing country word may be part of the published employer label, so
+# retain that whole label verbatim, never infer a workplace from it.
+EMPLOYER_TITLE = re.compile(r"(?P<role>[^()\r\n]{1,100}?)\s+[-–—]\s+(?P<label>[^()\r\n]{1,120})")
+
+
+def named_employer_parts(text, company):
+    if not company or not (match := EMPLOYER_TITLE.fullmatch(text.strip())):
+        return None
+    name = company.strip()
+    label = match['label']
+    if not name or not (label == name or
+                        (label.startswith(name + ' ') and find_country(label[len(name):].strip()))):
+        return None
+    candidates = occupation_terms().get(occupation_key(match['role']), {}).get('en', ())
+    if len(candidates) != 1:
+        return None
+    return match
+
+
 def listing_field(row, kind, *, title_description=None):
     source = row.get('source') or ''
     hint = PUBLISHER_TITLE_LANGUAGES.get(source, '') if kind == 'title' else ''
@@ -134,6 +154,7 @@ def listing_field(row, kind, *, title_description=None):
             correction = titles.get(plan.role)
     company = row.get('company') or ''
     employer_specific = ((correction and 'employer' in correction) or
+                         (kind == 'title' and named_employer_parts(row[kind], company) is not None) or
                          (kind == 'title' and source == 'platsbanken' and company == 'Allakando AB'
                           and row[kind].startswith('Allakando läxhjälp')) or
                          (kind == 'description' and (company in EMPLOYER_PASSAGES.get(source, {}) or
@@ -753,6 +774,19 @@ def institutional_section_title(field, target):
     return value if facts_preserved(field.text, value) else None
 
 
+def named_employer_title(field, target):
+    match = named_employer_parts(field.text, field.employer)
+    if not match:
+        return None
+    if target == 'en':
+        return field.text
+    role = occupation_title(field._replace(text=match['role'], language='en', employer=''), target)
+    if role is None:
+        return None
+    value = role + ' – ' + match['label']
+    return value if facts_preserved(field.text, value) else None
+
+
 def reviewed_occupation(field, target):
     value = (czech_occupation_title(field, target) or occupation_title(field, target) or hiring_title(field, target)
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
@@ -768,7 +802,7 @@ def reviewed_occupation(field, target):
 def fixed_translation(field, target):
     if field.kind == 'title':
         value = (eeas_traineeship_title(field, target) or institutional_section_title(field, target)
-                 or reviewed_occupation(field, target))
+                 or named_employer_title(field, target) or reviewed_occupation(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)
             role = reviewed_occupation(role_field, target)
