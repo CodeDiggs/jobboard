@@ -39,7 +39,6 @@ export default function App() {
   const main = useRef<HTMLElement>(null);
   const [route, setRoute] = useState(readBrowseLocation);
   const [search, setSearch] = useState("");
-  const [withListings, setWithListings] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { revision, streaming } = useListingUpdates();
   const { filters } = route;
@@ -82,7 +81,6 @@ export default function App() {
   }
   function clearFilters() {
     setSearch("");
-    setWithListings(false);
     changeFilters(emptyFilters);
   }
   function desk(view: "employer" | "account") {
@@ -94,7 +92,8 @@ export default function App() {
   function chooseRegion(value: Region | null) {
     navigate(country?.code ?? null, value?.code);
   }
-  const menu = <LeftNav countries={directory.data?.filter(item => inGeography(item, filters))} regions={groups.data} country={country} region={region}
+  const marketsWithOpenings = directory.data?.filter(item => item.count > 0 || (!hasBenefits && item.available_collection));
+  const menu = <LeftNav countries={marketsWithOpenings?.filter(item => inGeography(item, filters))} regions={groups.data} country={country} region={region}
     onCountry={navigate} onRegion={chooseRegion} regionsFailed={groups.failed} retryRegions={groups.retry} />;
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
   const hasCollection = !hasBenefits && (country?.code === "BE" || country?.code === "PL");
@@ -145,9 +144,9 @@ export default function App() {
             <h2 id="countries-heading" className="section-heading">{t("Browse by country")}</h2>
             <BrowseFilters filters={filters} geography change={changeFilters} clear={clearFilters} />
             {directory.failed ? <Retry message={t("The country directory could not be loaded.")} onRetry={directory.retry} /> :
-              !directory.data ? <p className="muted" role="status">{t("Loading countries…")}</p> :
-              <CountryDirectory filters={filters} clear={clearFilters} countries={directory.data} onCountry={navigate}
-                search={search} onSearch={setSearch} withListings={withListings} onWithListings={setWithListings} />}
+              !marketsWithOpenings ? <p className="muted" role="status">{t("Loading countries…")}</p> :
+              <CountryDirectory filters={filters} clear={clearFilters} countries={marketsWithOpenings} onCountry={navigate}
+                search={search} onSearch={setSearch} />}
           </section>
         </> : directory.failed ? <Retry message={t("The country directory could not be loaded.")} onRetry={directory.retry} /> :
           !directory.data ? <p className="notice" role="status">{t("Loading country…")}</p> :
@@ -155,7 +154,7 @@ export default function App() {
             <button className="secondary-button" onClick={() => navigate(null)}>{t("Browse all countries")}</button></div> : <>
           <header className="page-heading"><h1>{t("Jobs in {place}", { place: region?.name ?? label ?? "" })}</h1>
             <p><a className="secondary-button" href={`/boards/visas/${country.code}`}>{visaUI[language].guide}</a></p>
-            {listings.data && (!hasCollection || collection.data) && <p aria-live="polite">{(showAjiraPlex || partnerBoard) && "iJobBoard · "}{listingCount(displayedTotal)}</p>}
+            {listings.data && (!hasCollection || collection.data) && (displayedTotal > 0 || !country.available_collection || region || hasBenefits) && <p aria-live="polite">{(showAjiraPlex || partnerBoard) && "iJobBoard · "}{listingCount(displayedTotal)}</p>}
           </header>
           <BrowseFilters filters={filters} change={changeFilters} clear={clearFilters} />
           {!region && country.boards.length > 0 &&

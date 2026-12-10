@@ -110,6 +110,20 @@ def current_jobs():
     return [job for job in jobs if job["expires"] > now]
 
 
+def has_current_jobs(app):
+    checked, jobs = app.extensions.get("workinbelize", (None, []))
+    now = datetime.now(timezone.utc)
+    return (checked is not None and time.monotonic() - checked < REFRESH_SECONDS
+            and any(job["expires"] > now for job in jobs))
+
+
+def run_loop(app):
+    with app.app_context():
+        while True:
+            current_jobs()
+            time.sleep(REFRESH_SECONDS)
+
+
 @workinbelize.get("/boards/work-in-belize")
 def vacancies():
     if current_app.config.get("PUBLIC_PREVIEW"):

@@ -34,9 +34,9 @@ export default function LeftNav({ countries, regions, country, region, onCountry
         group.name ? <details key={group.name} className="nav-group">
           <summary>{group.name}</summary><div>{group.regions.map(regionButton)}</div>
         </details> : <div className="nav-flat" key="regions">{group.regions.map(regionButton)}</div>)}
-    </> : countries?.some(item => item.count > 0) && <>
+    </> : countries && countries.length > 0 && <>
       <h3 className="nav-section">{t("With listings")}</h3>
-      {filterCountries(countries, "", true, language).map(item =>
+      {filterCountries(countries, "", language).map(item =>
         <CountryLink key={item.code} code={item.code} className="nav-item" onChoose={onCountry}>
           <span className="nav-flag" aria-hidden="true">{countryFlag(item.code)}</span>{countryName(item.name, item.code, language)}
         </CountryLink>)}

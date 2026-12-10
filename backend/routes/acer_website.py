@@ -146,6 +146,12 @@ def snapshot(app):
         _lock.release()
 
 
+def has_current_jobs(app):
+    _, valid_until, jobs = app.extensions.get("acer_vacancies", (None, 0, None))
+    now = datetime.now(timezone.utc)
+    return time.monotonic() < valid_until and any(job["deadline"] > now for job in jobs or ())
+
+
 def run_loop(app):
     app.extensions["acer_background_refresh"] = True
     while True:
