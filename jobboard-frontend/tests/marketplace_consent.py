@@ -160,7 +160,7 @@ def exercise(browser, origin, app):
         context.close()
 
 
-def run():
+def run_browser_case(exercise_case):
     with TemporaryDirectory() as folder, patch.dict(os.environ, {
         "DATABASE_URL": "sqlite:///" + str(Path(folder) / "marketplace.db"), "JOBBOARD_ENV": "production",
         "JOBBOARD_PUBLIC_PREVIEW": "false", "JWT_SECRET_KEY": secrets.token_urlsafe(48),
@@ -173,11 +173,15 @@ def run():
             try:
                 browser = playwright.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
                 try:
-                    exercise(browser, f"http://127.0.0.1:{server.server_port}", app)
+                    exercise_case(browser, f"http://127.0.0.1:{server.server_port}", app)
                 finally:
                     browser.close()
             finally:
                 server.shutdown()
+
+
+def run():
+    run_browser_case(exercise)
     print("Passed version-specific consent, employer dashboard refresh and download, "
           "immutable submission, withdrawal and two-employer isolation.")
 
