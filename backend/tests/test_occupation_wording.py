@@ -11,6 +11,81 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_recruitment_wanted_requires_known_role_and_corroborated_location(self):
+        from utils.translation_text import recruitment_wanted_title
+
+        examples = (
+            ("Multi-organ transplant surgeon wanted in Abu Dhabi", "Abu Dhabi",
+             "United Arab Emirates", "Tuyển bác sĩ phẫu thuật ghép đa tạng tại Abu Dhabi"),
+            # Independent occupational fixture; not a claim of an active vacancy.
+            ("Bicycle mechanic wanted in Oslo", "Oslo, Norway", "Norway",
+             "Tuyển thợ sửa xe đạp tại Oslo"),
+        )
+        with Flask(__name__).app_context():
+            for original, region, country, expected in examples:
+                for lang in LANGUAGES:
+                    for summary in (True, False):
+                        row = {"source": "platsbanken", "title": original, "company": "Example employer",
+                               "country": country, "region": region}
+                        field = listing_field(row, "title")
+                        rendered = recruitment_wanted_title(field, lang)
+                        self.assertIsNotNone(rendered, (lang, original))
+                        self.assertTrue(facts_preserved(original, rendered))
+                        self.assertIn(field.context, rendered)
+                        if lang == "en":
+                            self.assertEqual(rendered, original)
+                        if lang == "vi":
+                            self.assertEqual(rendered, expected)
+                        listing_translation.translate_listings([row], lang, summary=summary)
+                        self.assertEqual(row["title"], original)
+                        self.assertEqual(row["translation"]["fields"].get("title", original), rendered)
+                        self.assertTrue(row["translation"]["complete"])
+        for original, region in (
+            ("Multi-organ transplant surgeon wanted by police", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon wanted in connection with an investigation", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon not wanted in Abu Dhabi", "Abu Dhabi"),
+            ("Unknown occupation wanted in Abu Dhabi", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon wanted in Dubai", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon wanted in Abu Dhabi for questioning", "Abu Dhabi"),
+            ("Multi-organ transplant surgeon wanted in Abu Dhabi", ""),
+        ):
+            field = listing_field({"title": original, "source": "platsbanken", "region": region}, "title")
+            self.assertIsNone(recruitment_wanted_title(field, "vi"), original)
+
+    def test_known_occupation_and_corroborated_employer_label(self):
+        from utils.translation_text import named_employer_title
+
+        examples = (
+            ('Bicycle Mechanic - Bike Brothers Norway', 'Bike Brothers', 'Thợ sửa xe đạp – Bike Brothers Norway'),
+            ('Maintenance technician – Example Workshop', 'Example Workshop', 'Kỹ thuật viên bảo trì – Example Workshop'),
+            ('Bike mechanic - Example Cycles Sweden', 'Example Cycles', 'Thợ sửa xe đạp – Example Cycles Sweden'),
+        )
+        with Flask(__name__).app_context():
+            for original, company, vi in examples:
+                for lang in LANGUAGES:
+                    field = listing_field({'source': 'platsbanken', 'title': original, 'company': company}, 'title')
+                    value = named_employer_title(field, lang)
+                    self.assertIsNotNone(value, (lang, original))
+                    self.assertTrue(facts_preserved(original, value))
+                    if lang == 'en':
+                        self.assertEqual(value, original)
+                    if lang == 'vi':
+                        self.assertEqual(value, vi)
+                    for summary in (True, False):
+                        row = {'source': 'platsbanken', 'title': original, 'company': company}
+                        listing_translation.translate_listings([row], lang, summary=summary)
+                        self.assertEqual(row['title'], original)
+                        self.assertTrue(row['translation']['complete'], (lang, row))
+                        self.assertEqual(row['translation']['fields'].get('title', original), value)
+        for original, company in (
+            ('Bicycle Mechanic - Bike Brothers Norway', 'Another Employer'),
+            ('Bicycle Mechanic - Bike Brothers Norway (temporary)', 'Bike Brothers'),
+            ('Bicycle Mechanic - Bike Brothers without experience', 'Bike Brothers'),
+            ('Unrecognized occupation - Bike Brothers Norway', 'Bike Brothers'),
+        ):
+            field = listing_field({'source': 'platsbanken', 'title': original, 'company': company}, 'title')
+            self.assertIsNone(named_employer_title(field, 'vi'), original)
+
     def test_annual_leave_relief_uses_published_profession_and_scope(self):
         from utils.site_language import ui_text
 
@@ -199,8 +274,20 @@ class OccupationWordingTests(unittest.TestCase):
                 self.assertEqual(institutional_section_title(field, 'en'), original)
                 self.assertTrue(facts_preserved(original, expected))
                 for lang in LANGUAGES:
-                    if lang not in ('vi', 'en'):
-                        self.assertIsNone(institutional_section_title(field, lang))
+                    rendered = institutional_section_title(field, lang)
+                    self.assertIsNotNone(rendered, (lang, original))
+                    self.assertTrue(facts_preserved(original, rendered), (lang, rendered))
+                    if '(GIN)' in original:
+                        self.assertEqual(rendered.count('(GIN)'), 1, (lang, rendered))
+                    if lang != 'en':
+                        self.assertNotIn('Policy Officer', rendered)
+                        self.assertNotIn('Trade & Agriculture Section', rendered)
+                    for summary in (True, False):
+                        multilingual = {'source': source, 'title': original}
+                        listing_translation.translate_listings([multilingual], lang, summary=summary)
+                        self.assertEqual(multilingual['title'], original)
+                        self.assertEqual(multilingual['translation']['fields'].get('title', original), rendered)
+                        self.assertTrue(multilingual['translation']['complete'])
                 for summary in (True, False):
                     row = {'source': source, 'title': original}
                     listing_translation.translate_listings([row], 'vi', summary=summary)
@@ -222,6 +309,32 @@ class OccupationWordingTests(unittest.TestCase):
             self.assertIsNone(institutional_section_title(field, 'vi'), original)
         self.assertIsNone(institutional_section_title(
             listing_field({'source': 'eeasus', 'description': examples[1][1]}, 'description'), 'vi'))
+
+    def test_institutional_hiring_titles_have_reviewed_all_language_senses(self):
+        from utils.translation_text import institutional_section_title
+
+        original = 'Policy Officer (Energy), Global Issues & Innovation (GIN) Section'
+        terms = {
+            'cs': ('Pracovník pro tvorbu politik', 'energetika', 'Oddělení globálních otázek'),
+            'de': ('Referent für Politikentwicklung', 'Energie', 'Abteilung Globale Fragen'),
+            'es': ('Especialista en políticas', 'energía', 'Sección de Asuntos Globales'),
+            'fr': ('Chargé de mission en politiques publiques', 'énergie', 'Section des enjeux mondiaux'),
+            'ms': ('Pegawai dasar', 'tenaga', 'Bahagian Isu Global'),
+            'vi': ('Chuyên viên chính sách', 'năng lượng', 'Ban Các vấn đề toàn cầu'),
+            'ja': ('政策担当官', 'エネルギー', 'グローバル課題'),
+            'zh-Hans': ('政策专员', '能源', '全球议题'),
+            'zh-Hant': ('政策專員', '能源', '全球議題'),
+        }
+        field = listing_field({'source': 'eeasus', 'title': original}, 'title')
+        for lang, (role, specialty, unit) in terms.items():
+            value = institutional_section_title(field, lang)
+            for part in (role, specialty, unit, '(GIN)'):
+                self.assertIn(part, value, lang)
+            self.assertLess(value.index(role), value.index(unit), lang)
+            self.assertNotIn('Policy Officer', value, lang)
+            self.assertNotIn('(金)', value, lang)
+            self.assertIsNone(institutional_section_title(
+                field._replace(text='Policy Officer (Energy), Section 2 of the handbook'), lang))
 
     def test_eeas_plural_placements_distinguish_missions_and_departments(self):
         opening = "Funded traineeships for young graduates at the EU Delegation to "

@@ -181,6 +181,44 @@ class LocalMissionTests(unittest.TestCase):
             self.assertIsNone(eeas.detail(soup(outside), "GY", url, deadline - 1))
         self.assertIsNone(eeas.detail(soup(html), "GY", url, deadline))
 
+    def test_cabo_verde_uses_the_funded_host_notice_and_one_application_for_both_intakes(self):
+        path = "/delegations/cabo-verde/trainee_en"
+        url = eeas.HOST + path
+        cutoff = int(datetime(2027, 1, 15, 1, tzinfo=timezone.utc).timestamp())
+        index = ('<h1>Vacancies</h1><div class="view-filterpage-vacancies"><div class="node--type-vacancy">'
+                 f'<h3 class="card-title"><a href="{path}">Trainee</a></h3><span class="vacancy new_opportunity"></span>'
+                 '<div class="field--name-field-category"><div class="field__item">Trainee</div></div></div></div>')
+        article = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-123">'
+                   '<article class="node--type-vacancy node--view-mode-full"><span class="vacancy new_opportunity"></span>'
+                   '<h1>Trainee at the Policy section of the EU Delegation to Cabo Verde</h1>'
+                   '<div class="field--name-field-category"><div class="field__item">Trainee</div></div>'
+                   '<div class="field--name-field-location-text"><div class="field__item">Cabo Verde</div></div>'
+                   '<div class="field--name-field-deadline"><time datetime="2027-01-15">15.01.2027</time></div>'
+                   '<div class="field--name-field-text"><p>Funded traineeships for young graduates at the EU Delegation to Cabo Verde.</p>'
+                   '<p>April or October intake. The trainee receives a monthly grant.</p>'
+                   '<p>Candidates must submit their application by email to <a href="mailto:delegation-cabo-verde-test@eeas.europa.eu">the office</a>.</p>'
+                   '<a href="/sites/default/files/2026/documents/form.docx">Application form for funded traineeships</a>'
+                   '</div></article></body></html>')
+        with patch.object(eeas, "page", side_effect=[soup(index), soup(article)]) as pages, patch.object(eeas.time, "time", return_value=cutoff - 1):
+            job, = eeas.fetch_delegation("eeascv")
+        self.assertEqual([call.args[0] for call in pages.call_args_list], [eeas.CATALOG["eeascv"]["site"], url])
+        self.assertEqual((job["id"], job["region"], job["country"], job["expires_at"], job["apply_url"]),
+                         ("123", "", "Cabo Verde", cutoff, url))
+        for changed in (article.replace(">Cabo Verde<", ">Brussels<"), article.replace("section of", "applicants from"),
+                        article.replace("graduates at", "graduates from"), article.replace("monthly grant", "certificate"),
+                        article.replace("April or October intake", "Duty station: Brussels"),
+                        article.replace("mailto:delegation-cabo-verde-", "mailto:delegation-geneva-"),
+                        article.replace("submit their application", "request information"),
+                        article.replace("/sites/default/files/", "https://example.org/sites/default/files/"),
+                        article.replace("form.docx", "form.jpg"), article.replace("new_opportunity", "expired"),
+                        article.replace("field--name-field-text", "related-vacancies")):
+            with self.subTest(changed=changed):
+                self.assertIsNone(eeas.detail(soup(changed), "CV", url, cutoff - 1))
+        self.assertIsNone(eeas.detail(soup(article), "CV", url, cutoff))
+        empty = '<h1>Vacancies</h1><div class="view-filterpage-vacancies"><div class="view-empty"></div></div>'
+        with patch.object(eeas, "page", return_value=soup(empty)):
+            self.assertEqual(list(eeas.fetch_delegation("eeascv")), [])
+
     def test_macedonian_traineeship_needs_host_evidence_when_the_city_is_missing(self):
         url = eeas.HOST + "/delegations/north-macedonia/example_en"
         html = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-470067">'

@@ -9,6 +9,89 @@ from utils.translation_text import ListingField, facts_preserved, fixed_translat
 
 
 class EmploymentTermsTests(unittest.TestCase):
+    def test_embassy_internship_compensation_recipient_and_eligibility(self):
+        from utils.internship_translation import TERMS, embassy_internship_title, internship_allowance, internship_summary
+
+        description = ("Paid embassy internship. Applicants must have Dutch nationality and remain "
+                       "enrolled at a recognized educational institution throughout the internship. "
+                       "See the employer’s notice for the specific course and language requirements.")
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        self.assertEqual(set(TERMS), set(LANGUAGES))
+        with app.app_context():
+            for city in ("Kampala", "Maputo", "Example City"):
+                for lang in LANGUAGES:
+                    for summary in (True, False):
+                        original = {"title": f"Stage bij de Nederlandse Ambassade te {city}",
+                                    "source": "werkenstages", "description": description,
+                                    "salary_text": "EUR 800 per month (internship allowance)"}
+                        row = original.copy()
+                        translate_listings([row], lang, summary=summary)
+                        t = row["translation"]
+                        self.assertTrue(t["complete"], (lang, city, t))
+                        self.assertTrue(t["reviewed"], (lang, city, t))
+                        for key in ("title", "description", "salary_text"):
+                            self.assertEqual(row[key], original[key])
+                        fields = t["fields"]
+                        self.assertIn(city, fields.get("title", row["title"]))
+                        self.assertTrue(facts_preserved(row["salary_text"], fields.get("salary_text", row["salary_text"])))
+                        if lang == "vi":
+                            self.assertEqual(fields["title"], f"Thực tập tại Đại sứ quán Hà Lan ở {city}")
+                            self.assertEqual(fields["salary_text"], "Thực tập sinh nhận phụ cấp 800 EUR mỗi tháng.")
+                            if not summary:
+                                self.assertIn("Kỳ thực tập có phụ cấp tại đại sứ quán.", fields["description"])
+                                self.assertIn("phải có quốc tịch Hà Lan", fields["description"])
+                                self.assertIn("trong suốt thời gian thực tập", fields["description"])
+                                self.assertIn("xem thông báo của nhà tuyển dụng", fields["description"])
+        self.assertEqual(internship_allowance("USD 650 per month (internship allowance)", "vi"),
+                         "Thực tập sinh nhận phụ cấp 650 USD mỗi tháng.")
+        self.assertEqual(internship_allowance("EUR 812.5 per month (internship allowance)", "vi"),
+                         "Thực tập sinh nhận phụ cấp 812.5 EUR mỗi tháng.")
+        self.assertEqual(internship_summary("Paid embassy internship.", "vi", "other"),
+                         "Kỳ thực tập có phụ cấp tại đại sứ quán.")
+        for text in ("EUR 800 per month (internship fee)", "EUR 800 per year (internship allowance)",
+                     "EUR 800 per month (internship allowance) if eligible", "EUR 0 per month (internship allowance)"):
+            self.assertIsNone(internship_allowance(text, "vi"))
+        self.assertIsNone(internship_summary(description, "vi", "other"))
+        self.assertIsNone(internship_summary("Unpaid embassy internship.", "vi", "werkenstages"))
+        self.assertIsNone(internship_summary(description.replace("must", "need not"), "vi", "werkenstages"))
+        self.assertIsNone(embassy_internship_title("Stage bij de Nederlandse Ambassade te Kampala (unpaid)", "vi", "werkenstages"))
+
+    def test_english_contact_and_benefit_labels_remain_complete_and_scoped(self):
+        from utils.english_listing_translation import english_short_statement
+        from utils.site_language import ui_text
+
+        source = "What’s In It for You\n🏃‍♀️ Generous wellness allowance\n🤒 Insurance package\nEmail: hiring@example.org"
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        with app.app_context():
+            for lang in LANGUAGES:
+                row = {'source': 'platsbanken', 'description': source}
+                translate_listings([row], lang)
+                t = row['translation']
+                self.assertTrue(t['complete'], (lang, t))
+                self.assertFalse(t.get('missing'))
+                self.assertFalse(t.get('original_description_ranges'))
+                value = t['fields'].get('description', source)
+                self.assertTrue(facts_preserved(source, value))
+                self.assertIn("hiring@example.org", value)
+                self.assertIn("🏃‍♀️", value)
+                self.assertIn("🤒", value)
+                if lang == 'en':
+                    self.assertEqual(value, source)
+                else:
+                    self.assertIn(ui_text(lang, "What we offer"), value)
+                for line in source.splitlines()[1:]:
+                    self.assertIn(english_short_statement(line, lang), value)
+        self.assertEqual(english_short_statement("Email: other@example.org", 'zh-Hans'),
+                         "电子邮箱: other@example.org")
+        self.assertEqual(english_short_statement("🤒 Insurance package.", 'vi'), "🤒 Gói bảo hiểm.")
+        for unknown in ("No insurance package", "Insurance package subject to approval",
+                        "Generous wellness allowance only after one year",
+                        "Email: hiring@example.org or apply online",
+                        "Email: hiring@example.org\nNo other applications"):
+            self.assertIsNone(english_short_statement(unknown, 'vi'), unknown)
+
     def test_role_and_named_facility_are_confirmed_on_the_card_and_in_the_description(self):
         app = Flask(__name__)
         app.config.update(LOCAL_TRANSLATION_ENABLED=False)
@@ -77,6 +160,53 @@ class EmploymentTermsTests(unittest.TestCase):
             plan = constrained_text(ListingField('description', altered, 'sv', 'platsbanken'), 'vi')
             self.assertTrue(plan is None or not plan.entirely_known)
 
+    def test_industrial_prose_is_complete_without_a_model_and_preserves_unknown_text(self):
+        from utils.industrial_translation import industrial_statement, industrial_parts
+
+        originals = (
+            'Som CNC-operatör arbetar du i produktionen med våra CNC-styrda maskiner.',
+            'Du ansvarar för att rigga, justera och köra maskinerna samt säkerställa att produktionen flyter på med rätt kvalitet och effektivitet.',
+            'Vi söker dig som har erfarenhet av CNC-bearbetning.',
+            'Du är praktiskt lagd, noggrann och trivs i en roll där du får arbeta nära maskiner, detaljer och produktion.',
+        )
+        source = ' '.join(originals[:2]) + '\n\n' + ' '.join(originals[2:])
+        self.assertEqual(''.join(industrial_parts(source)), source)
+        self.assertEqual([p.strip() for p in industrial_parts(source) if p.strip()], list(originals))
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        with app.app_context():
+            for lang in LANGUAGES:
+                expected = [industrial_statement(sentence, lang) for sentence in originals]
+                self.assertTrue(all(expected), lang)
+                for raw, translated in zip(originals, expected):
+                    self.assertTrue(facts_preserved(raw, translated), (lang, raw, translated))
+                row = {'source': 'platsbanken', 'description': source}
+                translate_listings([row], lang)
+                self.assertEqual(row['description'], source)
+                t = row['translation']
+                self.assertTrue(t['complete'], (lang, t))
+                self.assertFalse(t.get('missing'), lang)
+                self.assertFalse(t.get('original_description_ranges'), lang)
+                for value in expected:
+                    self.assertIn(value, t['fields']['description'], lang)
+        self.assertEqual(industrial_statement(originals[2], 'zh-Hans'), '我们正在招聘具有CNC加工经验的人员。')
+        self.assertIn('我们的CNC数控机床', industrial_statement(originals[0], 'zh-Hans'))
+        other = originals[0].replace('Som ', 'I rollen som ').replace('våra ', '')
+        self.assertIn('CNC数控机床', industrial_statement(other, 'zh-Hans'))
+        self.assertNotIn('我们的', industrial_statement(other, 'zh-Hans'))
+        self.assertEqual(industrial_statement(originals[2].replace('dig som har', 'en person med'), 'zh-Hans'),
+                         industrial_statement(originals[2], 'zh-Hans'))
+        unknown = (
+            originals[0].replace('CNC-styrda maskiner', 'manuella maskiner'),
+            originals[1].replace('rigga, justera och köra', 'rigga, reparera och köra'),
+            originals[2].replace('har erfarenhet', 'inte har erfarenhet'),
+            originals[3].replace('noggrann och trivs', 'noggrann men trivs'),
+            'Du kan arbeta med CNC-styrda maskiner vid behov.',
+        )
+        for sentence in unknown:
+            self.assertIsNone(industrial_statement(sentence, 'zh-Hans'), sentence)
+            self.assertEqual(''.join(industrial_parts(sentence)), sentence)
+
     def test_industrial_experience_preserves_the_process_and_requirement_strength(self):
         from utils.qualification_terms import PREFERRED, qualification
 
@@ -91,6 +221,38 @@ class EmploymentTermsTests(unittest.TestCase):
             self.assertTrue(facts_preserved(source, value))
             for phrase in ('Ưu tiên', *expected):
                 self.assertIn(phrase, value)
+        # Independent process names and connectors for the two original employers.
+        terms = {
+            'en': ('milling', 'turning', 'both milling and turning', 'turning or milling', 'setup times'),
+            'cs': ('frézováním', 'soustružením', 'frézováním i soustružením', 'soustružením nebo frézováním', 'seřízení'),
+            'de': ('Fräsen', 'Drehen', 'sowohl im Fräsen als auch im Drehen', 'Drehen oder Fräsen', 'Rüstzeiten'),
+            'es': ('fresado', 'torneado', 'tanto en fresado como en torneado', 'torneado o fresado', 'preparación'),
+            'fr': ('fraisage', 'tournage', 'à la fois en fraisage et en tournage', 'tournage ou en fraisage', 'réglage'),
+            'ms': ('operasi kisar', 'operasi larik', 'kedua-dua operasi kisar dan operasi larik', 'operasi larik atau operasi kisar', 'persediaan mesin'),
+            'vi': ('phay', 'tiện', 'cả về phay lẫn tiện', 'tiện hoặc phay', 'chuẩn bị máy'),
+            'ja': ('フライス加工', '旋削加工', 'フライス加工と旋削加工の両方', '旋削加工またはフライス加工', '段取り時間'),
+            'zh-Hans': ('铣削', '车削', '同时具备铣削和车削', '车削或铣削', '机床准备时间'),
+            'zh-Hant': ('銑削', '車削', '同時具備銑削與車削', '車削或銑削', '機台整備時間'),
+        }
+        from utils.qualification_terms import technical_experience, MACHINING_TERMS
+        self.assertEqual(set(terms), set(LANGUAGES))
+        for lang, (mill, turn, both, either, setup) in terms.items():
+            value = qualification(first).render(first, lang)
+            self.assertIn(both, value, lang)
+            self.assertIn(setup, value, lang)
+            self.assertTrue(facts_preserved(first, value), lang)
+            alternate = qualification(second).render(second, lang)
+            self.assertIn(either, alternate, lang)
+            self.assertIn(MACHINING_TERMS[lang]['other_qualifications'], alternate, lang)
+            self.assertTrue(facts_preserved(second, alternate), lang)
+            reversed_pair = technical_experience('erfarenhet av både svarvning och fräsning', lang)
+            self.assertLess(reversed_pair.index(turn), reversed_pair.index(mill), lang)
+            self.assertNotIn(setup, reversed_pair, lang)
+            for unknown in ('erfarenhet av både fräsning och fräsning',
+                            'erfarenhet av både fräsning och svarvning men inte på cnc-maskiner',
+                            'erfarenhet av cnc-maskiner, svarvning och fräsning',
+                            'erfarenhet av cnc-maskiner, svarvning eller fräsning, men inte teknisk utbildning'):
+                self.assertIsNone(technical_experience(unknown, lang), (lang, unknown))
         for topic in ('erfarenhet av produktutveckling', 'erfarenhet av försäljning'):
             claim = qualification(f'Har du {topic} ser vi det som meriterande.')
             self.assertEqual((claim.item, claim.message), (topic, PREFERRED))

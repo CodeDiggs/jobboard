@@ -1,6 +1,6 @@
 import { useLocale } from "../i18n/locale";
 import { useEffect, useState, type FormEvent } from "react";
-import type { Country } from "../api";
+import { ApiError, type Country } from "../api";
 import { useAuth } from "../context/auth";
 import { countryName } from "../data/locations";
 import { useResource } from "../hooks/useResource";
@@ -46,13 +46,20 @@ function Candidates({ order }: { order: Placement }) {
   const { t, language, feedback } = useLocale();
   const records = useResource(getCandidates, order.id);
   const [error, setError] = useState("");
+  async function download(id: string, filename: string) {
+    setError("");
+    try {
+      await downloadPdf("/placements/" + order.id + "/applications/" + id + "/resume", filename);
+    } catch (e) {
+      setError(errorText(e));
+      if (e instanceof ApiError && e.status === 404) records.retry();
+    }
+  }
   return <section className="candidates"><h3>{t("Applicants for {title}", { title: order.title })}</h3>
     {records.failed ? <button className="text-button" onClick={records.retry}>{t("Retry")}</button> : !records.data ? <p>{t("Loading applicants…")}</p>
       : !records.data.length ? <p className="muted">{t("No applications yet.")}</p> : <ul>{records.data.map(a => <li key={a.id}>
         <strong>{a.name}</strong> · <a href={"mailto:" + a.email}>{a.email}</a> · {date(a.created_at, language)}
-        <button className="detail-link" onClick={() => {
-          setError(""); void downloadPdf("/placements/" + order.id + "/applications/" + a.id + "/resume", a.filename).catch(e => setError(errorText(e)));
-        }}>{t("Download {filename}", { filename: a.filename })}</button>
+        <button className="detail-link" onClick={() => void download(a.id, a.filename)}>{t("Download {filename}", { filename: a.filename })}</button>
       </li>)}</ul>}
     {error && <p className="error-text" role="alert">{feedback(error)}</p>}
   </section>;

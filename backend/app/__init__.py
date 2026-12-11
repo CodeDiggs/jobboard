@@ -1,8 +1,10 @@
 from pathlib import Path
 
 from flask import Blueprint, Flask
+from sqlalchemy.engine import make_url
 
 from extensions import db, init_extensions
+from utils.local_database import copy_legacy_agreements, private_database
 
 
 def create_app(config=None):
@@ -14,8 +16,16 @@ def create_app(config=None):
         app.config.update(config)
     app.config.setdefault("LOCAL_TRANSLATION_ENABLED", not app.testing)
     if not app.config["SQLALCHEMY_DATABASE_URI"]:
-        from utils.local_database import private_database
         app.config["SQLALCHEMY_DATABASE_URI"] = private_database(app.instance_path)
+    catalog = make_url(app.config["SQLALCHEMY_DATABASE_URI"])
+    receipts = catalog
+    if (app.config["JOBBOARD_ENV"] == "production" and not app.config.get("PUBLIC_PREVIEW")
+            and catalog.get_backend_name() == "sqlite" and Path(catalog.database or "").is_absolute()):
+        receipts = catalog.set(database=catalog.database + ".agreements.sqlite3")
+    app.config["SQLALCHEMY_BINDS"] = {
+        **(app.config.get("SQLALCHEMY_BINDS") or {}),
+        "agreements": {**(app.config.get("SQLALCHEMY_ENGINE_OPTIONS") or {}), "url": receipts},
+    }
     init_extensions(app)
 
     from routes.aggregate_routes import aggregate_bp
@@ -62,6 +72,8 @@ def create_app(config=None):
     with app.app_context():
         from models import deadline_index, job_location_index
         db.create_all()
+        if receipts != catalog:
+            copy_legacy_agreements(Path(catalog.database), Path(receipts.database))
         # create_all skips indexes on tables created by older releases.
         deadline_index.create(db.engine, checkfirst=True)
         job_location_index.create(db.engine, checkfirst=True)

@@ -17,8 +17,9 @@ from utils.countries import find_country
 from utils.qualification_terms import experience_activities
 from utils.source_policy import CATALOG
 from utils.employment_terms import TITLE_TAGS, qualified_title
+from utils.internship_translation import embassy_internship_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
-from utils.site_language import CATALOGS, ui_text
+from utils.site_language import CATALOGS, LANGUAGES, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
 from utils.swedish_assignments import (CARE_UNITS, COUNTY_NAMES, assignment_heading, care_unit, clinical_social_work, location_label,
                                       needs_relief_context, regional_assignment, relief_assignment, seasonal_assignment,
@@ -119,6 +120,45 @@ def needs_title_description(row):
             (row.get('source') == 'platsbanken' and SITE_TITLE.fullmatch(row.get('title') or '') is not None))
 
 
+# Separate a known English occupation from a corroborated employer label.
+# A trailing country word may be part of the published employer label, so
+# retain that whole label verbatim, never infer a workplace from it.
+EMPLOYER_TITLE = re.compile(r"(?P<role>[^()\r\n]{1,100}?)\s+[-–—]\s+(?P<label>[^()\r\n]{1,120})")
+
+
+def named_employer_parts(text, company):
+    if not company or not (match := EMPLOYER_TITLE.fullmatch(text.strip())):
+        return None
+    name = company.strip()
+    label = match['label']
+    if not name or not (label == name or
+                        (label.startswith(name + ' ') and find_country(label[len(name):].strip()))):
+        return None
+    candidates = occupation_terms().get(occupation_key(match['role']), {}).get('en', ())
+    if len(candidates) != 1:
+        return None
+    return match
+
+
+# In a vacancy, "known occupation wanted in corroborated place" expresses
+# recruitment, not a police notice. Do not match wanted-by, criminal,
+# negative, conditional, unknown-role, or uncorroborated-place wording.
+RECRUITMENT_WANTED = re.compile(
+    r"(?P<role>[^()\r\n]{1,100}?)\s+wanted in\s+(?P<place>[^\W\d_][\w'’ -]{0,79}?)(?P<end>[.!]?)",
+    re.I)
+
+
+def recruitment_place(row):
+    match = RECRUITMENT_WANTED.fullmatch((row.get("title") or "").strip())
+    if not match or len(occupation_terms().get(occupation_key(match["role"]), {}).get("en", ())) != 1:
+        return ""
+    place = match["place"]
+    names = [part.strip() for location in (row, *row.get("locations", []))
+             for value in (location.get("region"), location.get("country"))
+             if isinstance(value, str) for part in value.split(",")]
+    return place if any(occupation_key(place) == occupation_key(name) for name in names) else ""
+
+
 def listing_field(row, kind, *, title_description=None):
     source = row.get('source') or ''
     hint = PUBLISHER_TITLE_LANGUAGES.get(source, '') if kind == 'title' else ''
@@ -134,6 +174,7 @@ def listing_field(row, kind, *, title_description=None):
             correction = titles.get(plan.role)
     company = row.get('company') or ''
     employer_specific = ((correction and 'employer' in correction) or
+                         (kind == 'title' and named_employer_parts(row[kind], company) is not None) or
                          (kind == 'title' and source == 'platsbanken' and company == 'Allakando AB'
                           and row[kind].startswith('Allakando läxhjälp')) or
                          (kind == 'description' and (company in EMPLOYER_PASSAGES.get(source, {}) or
@@ -154,6 +195,8 @@ def listing_field(row, kind, *, title_description=None):
                 if ad and ad['site'] == name and occupation_key(ad['role']) == occupation_key(title['role']):
                     confirmed = name
                     break
+    if kind == 'title' and not confirmed:
+        confirmed = recruitment_place(row)
     domain = ''
     if kind == 'title' and needs_relief_context(row) and clinical_social_work(title_description or row.get('description')):
         domain = 'clinical'
@@ -704,37 +747,37 @@ INSTITUTIONAL_SECTION_TITLE = re.compile(
     r"(?P<relation>,\s*|\s+in\s+(?:the\s+)?|\s+[-–—]\s+)"
     r"(?P<unit>[^()\r\n]{1,100}?)(?:\s+\((?P<acronym>[A-Z][A-Z0-9]{1,10})\))?\s+Section",
     re.I)
-INSTITUTIONAL_UNITS_VI = {
-    "global issues and innovation": "Ban Các vấn đề toàn cầu và Đổi mới",
-    "trade and agriculture": "Ban Thương mại và Nông nghiệp",
-    "political, press and information": "Ban Chính trị, Báo chí và Thông tin",
-}
-POLICY_SPECIALTIES_VI = {"energy": "năng lượng"}
+# Reviewed department and specialty vocabulary is independent of the role.
+# Keep the source acronym literally; translating GIN as a word is not valid.
+INSTITUTIONAL_TERMS = json.loads((Path(__file__).resolve().parents[1] / 'data' /
+                                  'reviewed_institutional_terms.json').read_text(encoding='utf-8'))
 
 
 def institutional_section_title(field, target):
-    if field.kind != 'title' or target not in ('en', 'vi'):
+    if field.kind != 'title' or target not in LANGUAGES:
         return None
     match = INSTITUTIONAL_SECTION_TITLE.fullmatch(field.text.strip())
     if not match:
         return None
-    unit = INSTITUTIONAL_UNITS_VI.get(occupation_key(match['unit'].replace('&', ' and ')))
-    if not unit:
+    unit_key = occupation_key(match['unit'].replace('&', ' and '))
+    units = INSTITUTIONAL_TERMS['units']
+    if unit_key not in units:
         return None
     role = occupation_key(match['role'])
     # Secretary here is the administrative position in a named hiring unit,
     # not a secretary of state. Elsewhere the usual occupation rules apply.
-    candidates = {'Thư ký'} if role == 'secretary' else {
-        terms['vi'] for terms in occupation_terms().get(role, {}).get('en', ())
-    }
+    candidates = ({INSTITUTIONAL_TERMS['secretary'][target]} if role == 'secretary' else
+                  {terms[target] for terms in occupation_terms().get(role, {}).get('en', ()) if target in terms})
     if len(candidates) != 1:
         return None
     wording = candidates.pop()
+    unit = units[unit_key][target]
     if match['specialty']:
-        specialty = POLICY_SPECIALTIES_VI.get(occupation_key(match['specialty']))
+        specialty = INSTITUTIONAL_TERMS['specialties'].get(occupation_key(match['specialty']))
         if role not in ('policy officer', 'senior policy officer') or not specialty:
             return None
-        wording += ' ' + specialty
+        value = specialty[target].format(role=wording)
+        wording = value
     acronym = match['acronym']
     if acronym:
         if not re.fullmatch(r'[A-Z][A-Z0-9]{1,10}', acronym):
@@ -742,8 +785,48 @@ def institutional_section_title(field, target):
         unit += f' ({acronym})'
     if target == 'en':
         return field.text
-    join = ' tại ' if match['relation'].strip().casefold().startswith('in ') else ', '
+    # In Vietnamese an explicit "in" is natural as "tại". Other locales use
+    # an unambiguous title separator between the occupation and named unit;
+    # this avoids attributing the role itself to the section's name.
+    if target == 'vi':
+        join = ' tại ' if match['relation'].strip().casefold().startswith('in ') else ', '
+    else:
+        join = ' — '
     value = wording + join + unit
+    return value if facts_preserved(field.text, value) else None
+
+
+def named_employer_title(field, target):
+    match = named_employer_parts(field.text, field.employer)
+    if not match:
+        return None
+    if target == 'en':
+        return field.text
+    role = occupation_title(field._replace(text=match['role'], language='en', employer=''), target)
+    if role is None:
+        return None
+    value = role + ' – ' + match['label']
+    return value if facts_preserved(field.text, value) else None
+
+
+def recruitment_wanted_title(field, target):
+    match = RECRUITMENT_WANTED.fullmatch(field.text.strip())
+    if field.kind != "title" or not match or not field.context or match["place"] != field.context:
+        return None
+    candidates = occupation_terms().get(occupation_key(match["role"]), {}).get("en", ())
+    if len(candidates) != 1:
+        return None
+    if target == "en":
+        return field.text
+    role = occupation_title(field._replace(text=match["role"], language="en", context=""), target)
+    if role is None:
+        return None
+    if target == "vi":
+        role = role[:1].lower() + role[1:]
+    ending = match["end"]
+    if target in ("ja", "zh-Hans", "zh-Hant"):
+        ending = {".": "。", "!": "！"}.get(ending, ending)
+    value = REVIEWED_TERMS["recruitment_wanted_in"][target].format(role=role, place=match["place"]) + ending
     return value if facts_preserved(field.text, value) else None
 
 
@@ -761,7 +844,9 @@ def reviewed_occupation(field, target):
 
 def fixed_translation(field, target):
     if field.kind == 'title':
-        value = (eeas_traineeship_title(field, target) or institutional_section_title(field, target)
+        value = (embassy_internship_title(field.text, target, field.source)
+                 or eeas_traineeship_title(field, target) or institutional_section_title(field, target)
+                 or named_employer_title(field, target) or recruitment_wanted_title(field, target)
                  or reviewed_occupation(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)

@@ -12,15 +12,15 @@
     "other": "週給|周薪|週薪|每周|每週|/\\s*(?:wk|week|tuần)(?![A-Za-z])"
   },
   "monthly": {
-    "latin": "monthly|(?:per|a) month|za měsíc|měsíčně|měsíční mzda|pro Monat|je Monat|monatlich|Monatslohn|por mes|al mes|mensual|par mois|mensuel(?:le)?|sebulan|(?:setiap|per) bulan|(?:mỗi|theo) tháng|månadslön|per månad|i månaden|za miesiąc|miesięcznie|per maand|maandloon",
-    "other": "月給|月薪|每月|/\\s*(?:mo|month|tháng)(?![A-Za-z])"
+    "latin": "monthly|(?:per|pr|a) month|za měsíc|měsíčně|měsíční (?:mzda|plat|maximum|odměna)|pro Monat|je Monat|monatlich(?:e[rmns]?)?|Monatslohn|Monatsgehalt|por mes|al mes|mensual|par mois|mensuel(?:le)?|sebulan|bulanan|(?:setiap|per) bulan|(?:mỗi|theo|hằng|hàng) tháng|månadslön|per månad|i månaden|za miesiąc|miesięcznie|per maand|maandloon",
+    "other": "月給|月額|月薪|每月|/\\s*(?:mo|month|tháng)(?![A-Za-z])"
   },
   "yearly": {
-    "latin": "yearly|annual(?:ly)?|(?:per|a) year|per annum|za rok|ročně|roční mzda|pro Jahr|je Jahr|jährlich|Jahresgehalt|por año(?! escolar)|al año|anual|par an|annuel(?:le)?|setahun|(?:setiap|per) tahun(?! persekolahan)|(?:mỗi|theo) năm(?! học)|årslön|per år|rocznie|per jaar|jaarloon",
+    "latin": "yearly|annual(?:ly)?|(?:per|a) year|per annum|za rok|ročně|roční mzda|pro Jahr|je Jahr|jährlich|Jahresgehalt|por año(?! escolar)|al año|anual|par an|annuel(?:le)?|setahun|tahunan|(?:setiap|per) tahun(?! persekolahan)|(?:mỗi|theo|hằng|hàng) năm(?! học)|årslön|per år|rocznie|per jaar|jaarloon",
     "other": "年俸|年収|年薪|年額|每年|/\\s*(?:yr|year|năm)(?![A-Za-z])"
   },
   "school_year": {
-    "latin": "per school year|za školní rok|pro Schuljahr|por año escolar|par année scolaire|bagi setiap tahun persekolahan|mỗi năm học",
+    "latin": "per school year|za školní rok|pro Schuljahr|por año escolar|par année scolaire|bagi setiap tahun persekolahan|(?:mỗi|hằng|hàng) năm học",
     "other": "学年あたり|每学年|每學年"
   },
   "piece": {

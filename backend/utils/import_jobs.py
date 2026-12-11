@@ -23,7 +23,7 @@ from utils.edmonton import fetch_edmonton
 from utils.helsinki import fetch_helsinki
 from utils.irish_hea import fetch_irish_hea
 from utils.queensland import fetch_queensland
-from utils.werken_nederland import fetch_island, fetch_werken_nederland
+from utils.werken_nederland import fetch_embassy_internships, fetch_island, fetch_werken_nederland
 from utils.caribbean_netherlands import fetch_rcn
 from utils.dfat_vacancies import fetch_dfat
 from utils.eeas_delegations import fetch_delegation
@@ -31,6 +31,7 @@ from utils.peace_corps_jobs import fetch_peace_corps
 from utils.icmr import fetch_icmr
 from utils.teaching_vacancies import fetch_teaching_vacancies
 from utils.eu_careers import fetch_eu_careers
+from utils.enest_vacancies import fetch_enest
 from utils.cariere import fetch_cariere
 from utils.karriere_nrw import fetch_karriere_nrw
 from utils.chile import fetch_chile
@@ -207,7 +208,7 @@ def source_rows(source, publish_progress=None):
     require_permission(source)
     if CATALOG[source].get("publisher_check_paused"):
         raise ValueError(f"{source}: awaiting a supported publisher feed")
-    collectors = {"dfat": fetch_dfat, "peacecorps": fetch_peace_corps, "eeas": fetch_delegation}
+    collectors = {"dfat": fetch_dfat, "peacecorps": fetch_peace_corps, "eeas": fetch_delegation, "enest": fetch_enest}
     collector = CATALOG[source].get("collector")
     if collector in collectors:
         return collectors[collector](source)
@@ -215,7 +216,7 @@ def source_rows(source, publish_progress=None):
         return fetch_werken_nederland(publish_progress)
     if source in {"werkencw", "werkensx"}:
         return fetch_island(CATALOG[source]["markets"][0])
-    feeds = {"irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "rcnbq": fetch_rcn,
+    feeds = {"werkenstages": fetch_embassy_internships, "irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "rcnbq": fetch_rcn,
              "platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
              "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "frdiplomatie": fetch_diplomatic_jobs, "edmonton": fetch_edmonton,
