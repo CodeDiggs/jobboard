@@ -67,6 +67,15 @@ class CountryDirectoryTests(unittest.TestCase):
                 self.assertEqual(country["has_domestic_source"], code == "LK")
         self.assertFalse(any("suli.gl" in board["url"] for board in directory["GL"]["boards"]))
         self.assertFalse(any("debswana" in board["url"] for board in directory["BW"]["boards"]))
+        guernsey = directory["GG"]
+        self.assertIn({"name": "States of Guernsey Careers", "url": "https://www.gov.gg/careers",
+                       "referral_only": True}, guernsey["boards"])
+        self.assertEqual((guernsey["count"], guernsey["available_collection"]), (0, None))
+        mali = directory["ML"]
+        self.assertIn({"name": "unvacancies.org · Bamako", "url": "https://unvacancies.org/jobs/location/bamako"}, mali["boards"])
+        self.assertIn({"name": "unvacancies.org · Mali", "referral_only": True,
+                       "url": "https://unvacancies.org/jobs/location/mali?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit"}, mali["boards"])
+        self.assertEqual((mali["count"], mali["available_collection"]), (0, None))
         for row in directory.values():
             urls = [board["url"].rstrip("/") for board in row["boards"]]
             self.assertEqual(len(urls), len(set(urls)))
