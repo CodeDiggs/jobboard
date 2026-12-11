@@ -57,9 +57,11 @@ export const listingEventsUrl = apiBase + "/api/listing-events";
 
 export class ApiError extends Error {
   readonly status: number;
-  constructor(message: string, status: number) {
+  readonly code?: string;
+  constructor(message: string, status: number, code?: string) {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -70,7 +72,7 @@ export async function apiResponse(path: string, options?: RequestInit): Promise<
   }
   if (!response.ok) {
     const error = await response.json().catch(() => null);
-    throw new ApiError(error?.message ?? error?.msg ?? "The service could not complete this request.", response.status);
+    throw new ApiError(error?.message ?? error?.msg ?? "The service could not complete this request.", response.status, error?.code);
   }
   return response;
 }

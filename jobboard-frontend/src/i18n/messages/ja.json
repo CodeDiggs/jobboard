@@ -363,6 +363,7 @@
   "Your name": "お名前",
   "Your profile résumé changed. Reopen the application to review the current file.": "プロフィールの履歴書が更新されました。応募画面を開き直して現在のファイルを確認してください。",
   "Your résumé changed. Reload and retry.": "履歴書が更新されました。再読み込みしてからお試しください。",
+  "Your résumé changed. Review the current file.": "履歴書が更新されました。現在のファイルを確認してください。",
   "You’re signed in as a job seeker. Use an employer account to post a listing or sponsor a banner.": "求職者としてログインしています。求人掲載やバナー広告の出稿には雇用主アカウントを使用してください。",
   "active": "掲載中",
   "closed": "終了",

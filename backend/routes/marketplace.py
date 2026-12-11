@@ -7,6 +7,7 @@ import stripe
 from flask import Blueprint, abort, current_app, jsonify, request
 from flask_jwt_extended import get_jwt_identity, jwt_required
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import undefer
 from werkzeug.exceptions import HTTPException
 
 from extensions import db
@@ -222,6 +223,15 @@ def resume_info(record):
     return dict(filename=record.filename, updated_at=record.updated_at, version=record.version) if record else None
 
 
+def profile_document(owner_id):
+    # Read the filename, version and PDF in one database snapshot, including on PostgreSQL.
+    return db.session.get(ApplicantResume, owner_id, options=[undefer(ApplicantResume.document)])
+
+
+def resume_changed(message, status):
+    return jsonify(code="resume_changed", message=message), status
+
+
 @market.route("/me/resume", methods=["GET", "PUT", "DELETE"])
 @account("seeker")
 def my_resume(user):
@@ -238,7 +248,7 @@ def my_resume(user):
             db.session.commit()
         except IntegrityError:
             db.session.rollback()
-            abort(409, "Your résumé changed. Reload and retry.")
+            return resume_changed("Your résumé changed. Review the current file.", 409)
     elif request.method == "DELETE" and record:
         db.session.delete(record)
         db.session.commit()
@@ -249,10 +259,15 @@ def my_resume(user):
 @market.get("/me/resume/download")
 @account("seeker")
 def my_resume_file(user):
-    record = db.session.get(ApplicantResume, user.id)
+    record = profile_document(user.id)
+    if "If-Match" in request.headers:
+        if not record:
+            return resume_changed("Upload a résumé first.", 412)
+        if not request.if_match.contains(record.version):
+            return resume_changed("Your résumé changed. Review the current file.", 412)
     if not record:
         abort(404, "Upload a résumé first.")
-    return resumes.download(record)
+    return resumes.download(record, etag=record.version)
 
 
 @market.post("/jobs/<int:job_id>/applications")
@@ -270,11 +285,11 @@ def apply_job(user, job_id):
     order = db.session.scalar(db.select(Placement).where(*eligible))
     if publisher_only(order.country):
         abort(409, "Direct applications for this job are paused during the Japan launch review.")
-    resume = db.session.get(ApplicantResume, user.id)
+    resume = profile_document(user.id)
     if not resume:
-        abort(409, "Upload a résumé before applying.")
+        return resume_changed("Upload a résumé before applying.", 409)
     if data.get("resume_version") != resume.version:
-        abort(409, "Your profile résumé changed. Reopen the application to review the current file.")
+        return resume_changed("Your résumé changed. Review the current file.", 409)
     submission = JobApplication(id=str(uuid4()), placement_id=order.id, applicant_id=user.id,
         name=name, email=user.email, filename=resume.filename, document=resume.document, created_at=now)
     db.session.add(submission)
