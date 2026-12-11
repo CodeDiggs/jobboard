@@ -23,6 +23,13 @@ Use `support@ijoboard.com` for new correspondence through Zoho Mail and as the r
 
 On December 8, 2026 (00:30–00:32 UTC, December 7 US Eastern), Zoho marked individual notices to Himalayas, the Hong Kong Civil Service Bureau, Expertini Vietnam, Wok i Kik, BA Jobsuche technical support, Kyūjin Box and TopCV as delivered. Each notice explained the specific restriction and invited the publisher to contact iJobBoard if it could offer suitable fee-free terms. TopCV and Wok i Kik sent automatic receipts. The [publisher outreach register](publisher-outreach.csv) records each decision and delivery.
 
+### Sint Maarten and Trinidad and Tobago
+
+Zoho confirmed delivery of both initial inquiries at 08:30 US Eastern on December 11. Each publisher has a separate entry in the [outreach register](publisher-outreach.csv). The Inbox check showed no acknowledgment or written grant.
+
+- Sint Maarten’s National Employment Services Center prohibits automated extraction and unauthorized commercial use. Its business desk was asked about an approved partner feed or widget, employer permissions, fees and liability. The existing country directory link is the only NESC route on iJobBoard. [NESC terms](https://nesc.sx/terms-and-conditions/) · [Business desk](https://nesc.sx/business-contact/)
+- Trinidad and Tobago’s EmployTT requires prior written permission for public or commercial display. The published ttconnect desk received the request for iGovTT. The request covers temporary factual storage, display, translations, embedding, public API distribution and withdrawals. The government portal is recorded as a research lead. [EmployTT terms](https://employtt.gov.tt/terms) · [Administrator contact](https://employtt.gov.tt/help)
+
 ### Guernsey
 
 The States of Guernsey permits external links to its government pages without implying endorsement. Its general copying permission covers research, private study and internal circulation. The site mentions third-party feeds, but the recruitment portal has separate terms and a vacancy feed has not been authorized for iJobBoard. The bookmarked country page can link to the government careers directory. [Government terms](https://www.gov.gg/TsCs) · [Careers directory](https://www.gov.gg/careers)
