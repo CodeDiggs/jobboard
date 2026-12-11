@@ -54,6 +54,7 @@ class CountryDirectoryTests(unittest.TestCase):
         country_referrals = (
             ("AL", "albania"), ("BF", "burkina-faso"), ("FM", "micronesia"),
             ("GE", "georgia"), ("GN", "guinea"), ("LK", "sri-lanka"),
+            ("PS", "state-of-palestine"),
         )
         for code, slug in country_referrals:
             with self.subTest(country=code):

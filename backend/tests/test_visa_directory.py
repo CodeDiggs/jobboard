@@ -176,6 +176,27 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(self.state["updates"], {})
         self.assertEqual(self.state["overrides"], {})
 
+    def test_new_law_sources_establish_baselines_without_notices(self):
+        ids = {
+            "AU": {"au-bridging-2026-law", "au-onshore-charge-2026-law", "au-student-reform-2026-law"},
+            "VN": {"vn-exemption-325-government"},
+        }
+        for code, selected in ids.items():
+            sources = [source for source in GUIDES[code]["sources"] if source["id"] in selected]
+            self.assertEqual({source["id"] for source in sources}, selected)
+            for source in sources:
+                self.assertNotEqual(source.get("monitoring"), "manual")
+                fixture = "<body><main><p>" + " ".join([source["anchor"], *source["required"]]) +                     " This is a synthetic validation fixture, not legal evidence.</p></main></body>"
+                observed = snapshot(fixture, source["anchor"], source["id"],
+                                    root_selector=source.get("root_selector"),
+                                    keep_forms=source.get("keep_forms", False),
+                                    required=source["required"])
+                self.assertEqual(apply_success(self.state, code, source, observed, self.now), "baseline")
+                self.assertEqual(apply_success(self.state, code, source, observed, self.now + 1), "unchanged")
+        self.assertEqual(self.state["updates"], {})
+        self.assertEqual(self.state["overrides"], {})
+        self.assertEqual(self.state["verified"], {})
+
     def test_pdf_text_and_metadata_changes(self):
         from unittest.mock import Mock
         text = "Official permit requirements. Workers must obtain authorization before they begin employment in this country."
@@ -308,6 +329,23 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"28 November 2026", au_page.data)
             self.assertIn(b"8503", au_page.data)
             self.assertIn(b"F2026L01503", au_page.data)
+            for expected in (b"F2026L01690", b"5 December 2026", b"F2026L01347",
+                             b"2 October 2026", b"F2026L01607", b"A$1,500"):
+                self.assertIn(expected, au_page.data)
+            self.assertIn(b"325/NQ-CP", vn.data)
+            self.assertIn(b"325_nq-cp_12102026-signed.signed.pdf#page=2", vn.data)
+            self.assertIn(b"31 December 2027", vn.data)
+            self.assertIn(b"Cam Ranh International Airport", vn.data)
+            for code, values in (
+                    ("AU", ("05/12/2026", "02/10/2026", "1.500 đô la Úc")),
+                    ("VN", ("31/12/2027", "Cam Ranh", "Khánh Hòa"))):
+                self.client.post("/boards/visas/language",
+                                 data={"lang": "vi", "mode": "guide", "code": code})
+                localized = self.client.get("/boards/visas/" + code)
+                for value in values:
+                    self.assertIn(value.encode(), localized.data)
+            self.client.post("/boards/visas/language",
+                             data={"lang": "en", "mode": "guide", "code": "AU"})
             self.assertIn(b"legislation.gov.au/terms-of-use", au_page.data)
             for guide in GUIDES.values():
                 source_ids = {s["id"] for s in guide["sources"]}
@@ -417,6 +455,8 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertNotIn("vn-exemption-44-government", vn)
         self.assertNotIn("vn-exemption-229-government", vn)
         self.assertIn("vn-exemptions-v2", vn)
+        self.assertEqual(vn["vn-exemption-325-signed"]["status"], "manual")
+        self.assertNotEqual(vn["vn-exemption-325-government"].get("monitoring"), "manual")
         self.assertNotIn("vn-evisa-fees", vn)
         self.assertIn("vn-fees-28-government-table", vn)
         de = by_code["DE"]["sources"]

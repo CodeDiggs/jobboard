@@ -67,6 +67,46 @@ class NavFeedTests(unittest.TestCase):
                 self.assertIn("NAV feed returned HTTP 401", logs.output[0])
                 self.assertNotIn(example, str(logs.output))
 
+    def test_authorization_retry_survives_session_restart_without_extending_a_vacancy(self):
+        with patch.dict(os.environ, NAV_FEED_TOKEN="test-only"), self.app.app_context():
+            client = Mock()
+            offer = entry()
+            due = NOW + 1000
+            offer["ad_content"]["applicationDue"] = datetime.fromtimestamp(due, timezone.utc).isoformat()
+            client.get.side_effect = [page(), reply(offer)]
+            nav_feed.refresh(client, NOW)
+
+            # An incomplete page removes one offer before another detail rejects the token.
+            batch = page("INACTIVE").json()
+            other = "00000000-0000-4000-8000-000000000222"
+            batch["items"].append({"id": other, "url": "/api/v1/feedentry/" + other,
+                                   "_feed_entry": {"uuid": other, "status": "ACTIVE", "municipal": "SVALBARD"}})
+            rejected_at = NOW + nav_feed.POLL_INTERVAL
+            retry_at = rejected_at + nav_feed.POLL_INTERVAL
+            client.get.side_effect = [reply(batch), reply({}, 403)]
+            with patch.object(nav_feed.time, "time", return_value=rejected_at), self.assertLogs(self.app.logger, "WARNING") as logs:
+                nav_feed.refresh(client, rejected_at)
+            self.assertIn("NAV detail returned HTTP 403", logs.output[0])
+
+            db.session.remove()
+            saved = db.session.get(NavFeedState, 1)
+            self.assertEqual((saved.page, saved.etag, saved.next_poll), (PAGE, '"edition"', retry_at))
+            self.assertEqual(db.session.get(NavOffer, UID).visible_until, due)
+            client.get.reset_mock()
+            with patch.object(nav_feed.time, "time", return_value=due):
+                nav_feed.refresh(client, due)
+                self.assertEqual(nav_feed.count(), 0)
+            nav_feed.refresh(client, retry_at - 1)
+            client.get.assert_not_called()
+
+            # The next eligible poll rechecks the saved offer and consumes the saved cursor.
+            client.get.side_effect = [reply({}, 410), reply({}, 304)]
+            nav_feed.refresh(client, retry_at)
+            self.assertEqual(client.get.call_count, 2)
+            self.assertIsNone(db.session.get(NavOffer, UID))
+            self.assertEqual(client.get.call_args.args[0], nav_feed.BASE + PAGE)
+            self.assertEqual(client.get.call_args.kwargs["headers"], {"If-None-Match": '"edition"'})
+
     def test_refresh_render_and_withdrawal(self):
         with patch.dict(os.environ, NAV_FEED_TOKEN="test-only"), self.app.app_context(), patch("time.time", return_value=NOW):
             self.client = agreed_client(self.app)
