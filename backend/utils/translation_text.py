@@ -17,6 +17,7 @@ from utils.countries import find_country
 from utils.qualification_terms import experience_activities
 from utils.source_policy import CATALOG
 from utils.employment_terms import TITLE_TAGS, qualified_title
+from utils.internship_translation import embassy_internship_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, LANGUAGES, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
@@ -843,7 +844,8 @@ def reviewed_occupation(field, target):
 
 def fixed_translation(field, target):
     if field.kind == 'title':
-        value = (eeas_traineeship_title(field, target) or institutional_section_title(field, target)
+        value = (embassy_internship_title(field.text, target, field.source)
+                 or eeas_traineeship_title(field, target) or institutional_section_title(field, target)
                  or named_employer_title(field, target) or recruitment_wanted_title(field, target)
                  or reviewed_occupation(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
