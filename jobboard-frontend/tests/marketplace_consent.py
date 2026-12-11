@@ -52,9 +52,21 @@ def upload(client, headers, pages):
     return result.json["resume"]["version"]
 
 
+def login(page, origin, path, email, password):
+    page.goto(origin + path)
+    page.get_by_role("checkbox").check()
+    page.get_by_role("button", name="I agree and continue").click()
+    page.locator("header").get_by_role("button", name="Log in", exact=True).click()
+    dialog = page.get_by_role("dialog")
+    dialog.get_by_label("Email", exact=True).fill(email)
+    dialog.get_by_label("Password", exact=True).fill(password)
+    dialog.get_by_role("button", name="Log in", exact=True).click()
+    expect(page.get_by_role("button", name="Log out", exact=True)).to_be_visible()
+
+
 def exercise(browser, origin, app):
     client = agreed_client(app)
-    owner_a, employer_a, _ = register(client, "employer", "employer-a")
+    owner_a, employer_a, employer_password = register(client, "employer", "employer-a")
     owner_b, employer_b, _ = register(client, "employer", "employer-b")
     _, seeker_a, password = register(client, "seeker", "applicant-a")
     _, seeker_b, _ = register(client, "seeker", "applicant-b")
@@ -78,17 +90,15 @@ def exercise(browser, origin, app):
     assert client.get(copy_b, headers=employer_a).status_code == 404
 
     context = browser.new_context(locale="en-US")
+    employer_context = browser.new_context(locale="en-US")
     try:
+        desk = employer_context.new_page()
+        login(desk, origin, "/?view=employer", "employer-a@example.invalid", employer_password)
+        desk.get_by_role("button", name="Applicants", exact=True).click()
+        expect(desk.get_by_text("No applications yet.")).to_be_visible()
         page = context.new_page()
-        page.goto(origin + "/?country=CA")
-        page.get_by_role("checkbox").check()
-        page.get_by_role("button", name="I agree and continue").click()
-        page.locator("header").get_by_role("button", name="Log in", exact=True).click()
+        login(page, origin, "/?country=CA", "applicant-a@example.invalid", password)
         dialog = page.get_by_role("dialog")
-        dialog.get_by_label("Email", exact=True).fill("applicant-a@example.invalid")
-        dialog.get_by_label("Password", exact=True).fill(password)
-        dialog.get_by_role("button", name="Log in", exact=True).click()
-        expect(page.get_by_role("button", name="Log out", exact=True)).to_be_visible()
         page.get_by_role("button", name="Fixture listing A", exact=True).click()
         dialog.get_by_role("button", name="Apply with my résumé").click()
         expect(dialog.get_by_text("fixture-1.pdf", exact=True)).to_be_visible()
@@ -114,6 +124,12 @@ def exercise(browser, origin, app):
         copy_a = roster_a + "/" + roster[0]["id"] + "/resume"
         submitted = client.get(profile, headers=seeker_a).data
         assert submitted != first and client.get(copy_a, headers=employer_a).data == submitted
+        desk.get_by_role("button", name="Refresh", exact=True).click()
+        download = desk.get_by_role("button", name="Download fixture-2.pdf")
+        with desk.expect_download() as receipt:
+            download.click()
+        assert receipt.value.suggested_filename == "fixture-2.pdf"
+        assert receipt.value.path().read_bytes() == submitted
         assert client.get(roster_a, headers=employer_b).status_code == 404
         assert client.get(copy_a, headers=employer_b).status_code == 404
         assert client.get(roster_b, headers=employer_a).status_code == 404
@@ -129,10 +145,18 @@ def exercise(browser, origin, app):
         expect(page.get_by_text("Direct applications appear here after you submit them.")).to_be_visible()
         assert client.get(roster_a, headers=employer_a).json == []
         assert client.get(copy_a, headers=employer_a).status_code == 404
+        # The still-open dashboard learns about the withdrawal when it requests the old attachment.
+        with desk.expect_response(lambda response: response.url.endswith(copy_a)) as revoked:
+            download.click()
+        assert revoked.value.status == 404
+        expect(desk.get_by_text("No applications yet.")).to_be_visible()
+        expect(desk.get_by_text("applicant-a@example.invalid", exact=True)).to_have_count(0)
+        expect(download).to_have_count(0)
         assert client.get(profile, headers=seeker_a).data == replacement
         assert [r["name"] for r in client.get(roster_b, headers=employer_b).json] == ["Applicant B"]
         assert client.get(copy_b, headers=employer_b).data == control_pdf
     finally:
+        employer_context.close()
         context.close()
 
 
@@ -154,7 +178,8 @@ def run():
                     browser.close()
             finally:
                 server.shutdown()
-    print("Passed version-specific consent, immutable submission, withdrawal and two-employer isolation.")
+    print("Passed version-specific consent, employer dashboard refresh and download, "
+          "immutable submission, withdrawal and two-employer isolation.")
 
 
 if __name__ == "__main__":
