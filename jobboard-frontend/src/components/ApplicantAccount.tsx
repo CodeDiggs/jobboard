@@ -1,12 +1,19 @@
 import { useLocale } from "../i18n/locale";
 import { useEffect, useState, type FormEvent } from "react";
+import { ApiError } from "../api";
 import { useAuth } from "../context/auth";
 import { useResource } from "../hooks/useResource";
 import { date, downloadPdf, errorText, getApplications, getResume, privateRequest } from "../market";
 
-export function ResumeEditor({ identity, applying = false, onReady }: { identity: string; applying?: boolean; onReady?: (version: string | null) => void }) {
+function resumeChanged(error: unknown) {
+  return error instanceof ApiError && error.code === "resume_changed";
+}
+
+export function ResumeEditor({ identity, applying = false, revision = 0, onReady }: {
+  identity: string; applying?: boolean; revision?: number; onReady?: (version: string | null) => void;
+}) {
   const { t, feedback } = useLocale();
-  const record = useResource(getResume, identity);
+  const record = useResource(getResume, `${identity}/${revision}`);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -14,7 +21,10 @@ export function ResumeEditor({ identity, applying = false, onReady }: { identity
   useEffect(() => { onReady?.(busy ? null : resume?.version ?? null); }, [busy, resume?.version, onReady]);
   async function action(task: () => Promise<void>) {
     setBusy(true); setMessage(""); setError("");
-    try { await task(); } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+    try { await task(); } catch (e) {
+      if (resumeChanged(e)) record.retry();
+      setError(errorText(e));
+    } finally { setBusy(false); }
   }
   function upload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,7 +45,7 @@ export function ResumeEditor({ identity, applying = false, onReady }: { identity
     {record.failed ? <button className="text-button" onClick={record.retry}>{t("Retry loading résumé")}</button> :
       !record.data ? <p className="muted">{t("Loading résumé…")}</p> : resume
         ? <div className="file-row"><strong>{resume.filename}</strong>
-          <button className="detail-link" disabled={busy} onClick={() => void action(() => downloadPdf("/me/resume/download", resume.filename))}>{t("Download")}</button>
+          <button className="detail-link" disabled={busy} onClick={() => void action(() => downloadPdf("/me/resume/download", resume.filename, resume.version))}>{t("Download")}</button>
           {!applying && <button className="text-button" disabled={busy} onClick={() => {
             if (window.confirm(t("Delete the résumé from your profile? Previously submitted copies stay with those applications.")))
               void action(async () => { await privateRequest("/me/resume", "DELETE"); record.retry(); setMessage("Profile résumé deleted."); });
@@ -54,6 +64,7 @@ export function DirectApplication({ id, company }: { id: string | number; compan
   const { t, feedback } = useLocale();
   const { user } = useAuth();
   const [resumeVersion, setResumeVersion] = useState<string | null>(null);
+  const [resumeRevision, setResumeRevision] = useState(0);
   const [consentedVersion, setConsentedVersion] = useState<string | null>(null);
   const consented = resumeVersion !== null && consentedVersion === resumeVersion;
   const [sent, setSent] = useState(false);
@@ -73,14 +84,23 @@ export function DirectApplication({ id, company }: { id: string | number; compan
         name: data.get("name"), consent: true, resume_version: consentedVersion,
       });
       setSent(true);
-    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+    } catch (e) {
+      if (resumeChanged(e)) {
+        setConsentedVersion(null);
+        setResumeRevision(value => value + 1);
+      }
+      setError(errorText(e));
+    } finally { setBusy(false); }
   }
   return <div className="direct-apply">
-    <ResumeEditor identity={String(user.id)} applying onReady={setResumeVersion} />
+    <ResumeEditor identity={String(user.id)} applying revision={resumeRevision} onReady={setResumeVersion} />
     <form className="auth-form" onSubmit={submit}>
       <label>{t("Your name")}<input name="name" autoComplete="name" maxLength={120} required /></label>
       <label className="consent"><input name="consent" type="checkbox" required disabled={!resumeVersion}
-        checked={consented} onChange={event => setConsentedVersion(event.target.checked ? resumeVersion : null)} />
+        checked={consented} onChange={event => {
+          setConsentedVersion(event.target.checked ? resumeVersion : null);
+          if (event.target.checked) setError("");
+        }} />
         <span>{t("Share my name, {email}, and a copy of my résumé with {company} for this job.", { email: user.email, company })}</span></label>
       {error && <p className="error-text" role="alert">{feedback(error)}</p>}
       <button className="primary-button" disabled={busy || !consented}>{t(busy ? "Submitting…" : "Submit application")}</button>
