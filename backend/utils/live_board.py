@@ -1,5 +1,6 @@
 """Fan out one database version check to asynchronous browser connections."""
 import asyncio
+import logging
 from contextlib import suppress
 
 from a2wsgi import WSGIMiddleware
@@ -8,6 +9,9 @@ from werkzeug.http import parse_cookie
 
 from routes.visitor_terms import RECEIPT, has_agreement
 from utils.listing_version import listing_version
+
+
+LOG = logging.getLogger("gunicorn.error.live-board")
 
 
 class LiveBoard:
@@ -46,6 +50,7 @@ class LiveBoard:
                     await asyncio.sleep(5)
             await asyncio.sleep(1)
         # Wake open EventSource requests so Gunicorn can drain ordinary HTTP work.
+        LOG.info("Listing stream shutdown: %d active subscriptions", len(self.listeners))
         self.notify_listeners(None)
 
     async def __call__(self, scope, receive, send):
@@ -60,6 +65,7 @@ class LiveBoard:
                 with suppress(asyncio.CancelledError):
                     await task
             await send({"type": "lifespan.shutdown.complete"})
+            LOG.info("Listing board ASGI shutdown complete")
         elif scope["type"] == "http" and scope["method"] in {"GET", "HEAD"} and scope["path"] == "/health":
             await self.health(scope, receive, send)
         elif (scope["type"] == "http" and scope["method"] in {"GET", "HEAD"}

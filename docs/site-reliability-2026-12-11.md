@@ -160,6 +160,8 @@ I ran the hosted app and Gunicorn 27.0.1 on loopback with one normally accepted 
 | One open stream | 25.135 s | 1.370 s |
 | Client scheduled to close after 10 s | 10.409 s | 1.368 s |
 
+On the next retirement of a worker containing the fix, correlate the Gunicorn TERM timestamp with `Listing stream shutdown` (active subscriber count), `Listing board ASGI shutdown complete`, replacement listener and first successful public request. These messages contain no visitor identifiers. Deploying the change retires a worker running the preceding code.
+
 Two further candidate runs held a signed local refund POST in flight until three seconds after TERM, alongside an open listing stream. Each request returned 200, at 3.038 and 3.049 seconds. Each isolated database retained one reversal after the master exited. The regression covers two simultaneous streams and a late subscriber. The full backend suite ran 345 tests before #228 and 346 after incorporating it, with one skip and zero failures in each run. The production duration and persistent-disk changeover require separate measurements. [Coordinator handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7612427051)
 
 ### Marketplace release #228 and public recovery
