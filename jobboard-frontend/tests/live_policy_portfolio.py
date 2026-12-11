@@ -10,6 +10,7 @@ import re
 from time import sleep
 from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 from bs4 import BeautifulSoup
 from playwright.sync_api import expect, sync_playwright
@@ -33,8 +34,14 @@ def plain(tag):
 
 def verify_official():
     request = Request(SITE, headers={"User-Agent": "iJobBoard translation QA (support@ijoboard.com)"})
-    with urlopen(request, timeout=30) as response:
-        soup = BeautifulSoup(response.read(), "html.parser")
+    try:
+        with urlopen(request, timeout=30) as response:
+            soup = BeautifulSoup(response.read(), "html.parser")
+    except HTTPError as error:
+        # A rate limit is an unavailable source observation, never a pass.
+        # Do not retry or use another endpoint to evade the publisher's limit.
+        emit("PORTFOLIO SOURCE UNVERIFIED", post=POST, status=error.code, url=SITE)
+        raise
     matches = []
     for table in soup.select("main table"):
         fields = {}
@@ -141,9 +148,15 @@ def check_browser(page, width, baseline, revision):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--source-only", action="store_true")
+    mode.add_argument("--board-only", action="store_true")
     args = parser.parse_args()
+    if not args.board_only:
+        verify_official()
+    if args.source_only:
+        return
     revision = expected_revision()
-    verify_official()
     with sync_playwright() as p:
         browser = p.chromium.launch()
         context = browser.new_context(locale="en-US", viewport={"width":390, "height":844})

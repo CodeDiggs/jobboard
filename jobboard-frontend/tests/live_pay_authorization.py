@@ -1,4 +1,5 @@
 """Serial, bounded audit of published salary and eligibility on known CC0 listings."""
+import argparse
 import json
 import re
 from time import sleep
@@ -218,7 +219,16 @@ def check_card(page, jid, row, value, revision, width):
 
 
 def main():
-    revision = expected_revision()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--gateway-recheck", action="store_true",
+                        help="Recheck only the two exact Simplified Chinese reads interrupted in PR 187 release")
+    parser.add_argument("--expected-revision",
+                        help="Explicit released revision for a targeted historical gateway recheck")
+    args = parser.parse_args()
+    if args.expected_revision and not args.gateway_recheck:
+        parser.error("--expected-revision requires --gateway-recheck")
+    revision = args.expected_revision or expected_revision()
+    languages = ("zh-Hans",) if args.gateway_recheck else ("vi", *[code for code in LANGUAGES if code != "vi"])
     identities, failures = {}, []
     emit("PAY AUTH EXPECTED REVISION", revision=revision)
     with sync_playwright() as p:
@@ -237,8 +247,8 @@ def main():
             # Do not count observations during rollout as semantic failures.
             wait_for_revision(page, revision)
             # Serial exact requests only; the real visitor agreement is honored.
-            for lang in ("vi", *[code for code in LANGUAGES if code != "vi"]):
-                for jid in (PAY if lang == "vi" else (137479, 148864, 137433)):
+            for lang in languages:
+                for jid in ((137433,) if args.gateway_recheck else PAY if lang == "vi" else (137479, 148864, 137433)):
                     try:
                         row, value = check_pay(page, jid, lang, revision, identities)
                         if lang == "vi" and jid in (137425, 137479):
@@ -246,7 +256,7 @@ def main():
                     except Exception as error:
                         failures.append((lang, jid, type(error).__name__ + ": " + str(error)[:350]))
                         emit("PAY AUTH NOT VERIFIED", language=lang, id=jid, reason=failures[-1][2])
-                for jid in AUTH:
+                for jid in ((117913,) if args.gateway_recheck else AUTH):
                     try:
                         check_authorization(page, jid, lang, revision, identities)
                     except Exception as error:
@@ -255,8 +265,9 @@ def main():
         finally:
             context.close()
             browser.close()
-    emit("PAY AUTH RESULT", languages=list(LANGUAGES), exact_source_ids=sorted(identities),
-         attempted_pay=32, attempted_authorization=20, failures=failures,
+    emit("PAY AUTH RESULT", languages=list(languages), exact_source_ids=sorted(identities),
+         attempted_pay=1 if args.gateway_recheck else 32,
+         attempted_authorization=1 if args.gateway_recheck else 20, failures=failures,
          semantics="Review original/translated pay and checked source clauses independently.")
     assert not failures, "One or more exact salary or work-authorization checks not verified"
 
