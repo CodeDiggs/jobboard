@@ -2,10 +2,12 @@ import hashlib
 import hmac
 import io
 import json
+import os
 import sqlite3
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -18,6 +20,7 @@ from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement, PlacementPayment
+from render_app import create_web_app
 from utils.local_database import private_database
 
 
@@ -81,8 +84,8 @@ class MarketplaceTests(unittest.TestCase):
         return {**session, "status": "complete", "payment_status": "paid", "amount_total": order["amount"],
                 "currency": "usd", "payment_intent": "pi_" + order["id"]}
 
-    def event_body(self, kind, obj):
-        raw = json.dumps({"id": "evt_fixture", "object": "event", "type": kind, "livemode": obj.get("livemode", False),
+    def event_body(self, kind, obj, *, event_id="evt_fixture"):
+        raw = json.dumps({"id": event_id, "object": "event", "type": kind, "livemode": obj.get("livemode", False),
                           "data": {"object": obj}}).encode()
         stamp = str(int(time.time()))
         sig = hmac.new(b"whsec_fixture", stamp.encode() + b"." + raw, hashlib.sha256).hexdigest()
@@ -168,6 +171,58 @@ class MarketplaceTests(unittest.TestCase):
             self.assertEqual(db.session.scalars(db.select(PlacementPayment.payment_intent)).all(), [paid["payment_intent"]])
         self.assertEqual([o["id"] for o in self.client.get("/api/placements", headers=self.employer).json], [order["id"]])
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 2)
+
+    def test_webhook_retry_after_catalog_write_and_worker_replacement(self):
+        order = self.draft("standard")
+        paid = self.checkout(order)
+        directory = Path(self.temp.name)
+        frontend = directory / "dist"
+        frontend.mkdir()
+        (frontend / "index.html").write_text("<main>Employer checkout</main>")
+        config = self.app.config
+        self.enterContext(patch("render_app.FRONTEND", frontend))
+        self.enterContext(patch.dict(os.environ, {
+            "JOBBOARD_ENV": "production", "DATABASE_URL": config["SQLALCHEMY_DATABASE_URI"],
+            "JWT_SECRET_KEY": config["JWT_SECRET_KEY"], "RESUME_ENCRYPTION_KEY": config["RESUME_ENCRYPTION_KEY"].decode(),
+            "PUBLIC_APP_URL": config["PUBLIC_APP_URL"], "JOBBOARD_PUBLIC_PREVIEW": "false",
+        }))
+        self.enterContext(patch.multiple("config.Config", STRIPE_SECRET_KEY=config["STRIPE_SECRET_KEY"],
+                                         STRIPE_WEBHOOK_SECRET=config["STRIPE_WEBHOOK_SECRET"]))
+        endpoint = "/api/billing/webhook"
+        original = create_web_app()
+        receiver = original.test_client()
+        with original.app_context(), db.engine.connect() as connection:
+            # Exercise the real lock path without the ten-second production wait in CI.
+            connection.exec_driver_sql("PRAGMA busy_timeout=100")
+        with closing(sqlite3.connect(directory / "test.db")) as writer, writer:
+            writer.execute("BEGIN IMMEDIATE")
+            self.assertEqual(receiver.get("/health").get_json()["status"], "ok")
+            response = receiver.post(endpoint, **self.event_body("checkout.session.completed", paid))
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.headers["Retry-After"], "10")
+        with original.app_context():
+            self.assertEqual(db.session.get(Placement, order["id"]).status, "pending")
+            self.assertEqual(db.session.query(PlacementPayment).count(), 0)
+            db.session.remove()
+            for engine in db.engines.values():
+                engine.dispose()
+
+        replacement = create_web_app()
+        receiver = replacement.test_client()
+        for _ in range(2):
+            self.assertEqual(receiver.post(endpoint, **self.event_body("checkout.session.completed", paid)).status_code, 200)
+        with replacement.app_context():
+            self.assertEqual(db.session.get(Placement, order["id"]).status, "test_paid")
+            self.assertEqual(db.session.scalars(db.select(PlacementPayment.payment_intent)).all(), [paid["payment_intent"]])
+        refund = {"payment_intent": paid["payment_intent"], "refunded": True}
+        refund_delivery = self.event_body("charge.refunded", refund, event_id="evt_refund_fixture")
+        self.assertEqual(receiver.post(endpoint, **refund_delivery).status_code, 200)
+        self.assertEqual(receiver.post(endpoint, **self.event_body("checkout.session.completed", paid)).status_code, 200)
+        with replacement.app_context():
+            restored = db.session.get(Placement, order["id"])
+            self.assertEqual(restored.status, "reversed")
+            self.assertIsNone(restored.job_id)
+            self.assertTrue(db.session.get(PlacementPayment, paid["payment_intent"]).reversed)
 
     def test_expired_checkout_and_missing_configuration(self):
         order = self.draft()
