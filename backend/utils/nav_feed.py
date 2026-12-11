@@ -26,10 +26,15 @@ PAGE = re.compile(INDEX + "/" + UUID)
 PLACES = {"SVALBARD", "JAN MAYEN"}
 OSLO = ZoneInfo("Europe/Oslo")
 HOUR = 3600
+POLL_INTERVAL = HOUR // 4
 
 
 class NavFeedError(ValueError):
     """An operator diagnostic containing only fixed labels and HTTP status codes."""
+
+
+class NavAuthorizationError(NavFeedError):
+    """The feed or a vacancy detail rejected the configured credential."""
 
 
 def authorization(value):
@@ -110,6 +115,9 @@ def selected_offer(entry, uid, now):
 
 def get(session, path, headers=None):
     response = session.get(BASE + path, headers=headers, timeout=(4, 10), allow_redirects=False)
+    if response.status_code in (401, 403):
+        resource = "detail" if path.startswith("/api/v1/feedentry/") else "feed"
+        raise NavAuthorizationError(f"NAV {resource} returned HTTP {response.status_code}")
     if response.status_code == 429:
         raise PublisherRateLimit("pam-stilling-feed.nav.no", response.headers.get("Retry-After"))
     return response
@@ -134,8 +142,22 @@ def refresh(session, now):
     if state is None:
         state = NavFeedState(id=1, page=INDEX, next_poll=0, next_review=0)
         db.session.add(state)
+        db.session.commit()
     if state.next_poll > now:
         return
+    try:
+        consume(session, state, now)
+    except NavAuthorizationError as error:
+        # Discard the incomplete page or review before recording the shared retry time.
+        db.session.rollback()
+        retry_at = int(time.time()) + POLL_INTERVAL
+        state.next_poll = retry_at
+        db.session.commit()
+        current_app.logger.warning("NAV refresh deferred (%s). Next request at or after %s",
+                                   error, datetime.fromtimestamp(retry_at, timezone.utc).isoformat())
+
+
+def consume(session, state, now):
     if state.next_review <= now:
         reviewed = False
         for uid in list(db.session.scalars(db.select(NavOffer.uuid))):
@@ -155,7 +177,7 @@ def refresh(session, now):
             raise NavFeedError("Unexpected NAV feed cursor")
         response = get(session, state.page, headers)
         if response.status_code == 304:
-            state.next_poll = now + HOUR // 4
+            state.next_poll = now + POLL_INTERVAL
             db.session.commit()
             return
         if response.status_code in (404, 410) and state.page != INDEX:
@@ -189,7 +211,7 @@ def refresh(session, now):
             mark_listings_changed()
         state.page = following or here
         state.etag = None if following else response.headers.get("ETag")
-        state.next_poll = 0 if following else now + HOUR // 4
+        state.next_poll = 0 if following else now + POLL_INTERVAL
         db.session.commit()
         if not following:
             return
