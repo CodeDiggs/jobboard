@@ -31,6 +31,7 @@ from utils.peace_corps_jobs import fetch_peace_corps
 from utils.icmr import fetch_icmr
 from utils.teaching_vacancies import fetch_teaching_vacancies
 from utils.eu_careers import fetch_eu_careers
+from utils.enest_vacancies import fetch_enest
 from utils.cariere import fetch_cariere
 from utils.karriere_nrw import fetch_karriere_nrw
 from utils.chile import fetch_chile
@@ -207,7 +208,7 @@ def source_rows(source, publish_progress=None):
     require_permission(source)
     if CATALOG[source].get("publisher_check_paused"):
         raise ValueError(f"{source}: awaiting a supported publisher feed")
-    collectors = {"dfat": fetch_dfat, "peacecorps": fetch_peace_corps, "eeas": fetch_delegation}
+    collectors = {"dfat": fetch_dfat, "peacecorps": fetch_peace_corps, "eeas": fetch_delegation, "enest": fetch_enest}
     collector = CATALOG[source].get("collector")
     if collector in collectors:
         return collectors[collector](source)

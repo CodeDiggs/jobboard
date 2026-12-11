@@ -1,6 +1,14 @@
 # Vacancy sources and permissions
 
-Reviewed December 10, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+Reviewed December 11, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+
+## Armenia and the NAV production follow-up · December 11, 2026
+
+At 02:10 UTC Armenia was hidden with two directory referrals, no indexed or website-only openings and no verified partner widget. Across all 250 markets, 127 had a qualifying applicant route. The Commission identifies post 528564 as Policy Officer (Connectivity, Energy) at its delegation in Yerevan. The closing date is January 5, 2027. The official instructions ask for a CV, motivation letter, CAST application ID, the post number in the subject and a copy to the named contact. The Commission describes CAST eligibility and a security-clearance requirement. Applicants use the recruitment addresses on the original application page. [Armenia](https://ijoboard.com/?country=AM) · [Official application instructions, post 528564](https://enlargement.ec.europa.eu/about-us/career-opportunities_en#:~:text=528564)
+
+The hourly check reads the delegations section and requires an explicitly named Yerevan workplace, an EU delegation application channel and an official job description. The headquarters section on the same page is excluded. Only selected EU-owned fields are stored, displayed, translated and distributed with attribution and identification of changes. The source retains the documents and contacts. A complete edition removes withdrawals and missing posts. The job expires at 20:00 UTC on January 4, the start of the local closing date, or when 24 hours pass without a complete check. [Commission reuse terms](https://commission.europa.eu/legal-notice_en) · [Publisher rights and follow-up](publisher-outreach.csv)
+
+NAV’s production feed returned HTTP 401 in six consecutive checks at 02:02–02:07 UTC. Its support team had invited a December 11 follow-up. Zoho recorded delivery in the same technical thread at 02:12 UTC. Svalbard remained hidden with zero indexed and website-only vacancies and two referrals. Belgium’s VDAB sent an automated reduced-staffing acknowledgment without a new rights decision. No new substantive publisher answer was found in the reconciled Zoho or earlier business Gmail threads. [Coordination issue](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7607517869)
 
 ## Cabo Verde, the Ghana widget and three publisher decisions · December 10, 2026
 

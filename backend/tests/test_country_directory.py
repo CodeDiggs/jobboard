@@ -45,10 +45,10 @@ class CountryDirectoryTests(unittest.TestCase):
 
     def test_directory_links_do_not_grant_permissions_or_add_vacancies(self):
         directory = {c["code"]: c for c in self.client.get("/api/countries?view=directory").json}
-        arm = directory["AM"]
-        self.assertIn({"name": "staff.am", "url": "https://staff.am/"}, arm["boards"])
-        self.assertEqual((arm["count"], arm["has_domestic_source"]), (0, False))
-        self.assertEqual(self.client.get("/api/jobs?country=AM&page=1").json["total"], 0)
+        referrals_only = directory["AZ"]
+        self.assertIn({"name": "Boss.az", "url": "https://boss.az/"}, referrals_only["boards"])
+        self.assertEqual((referrals_only["count"], referrals_only["has_domestic_source"]), (0, False))
+        self.assertEqual(self.client.get("/api/jobs?country=AZ&page=1").json["total"], 0)
         self.assertEqual([b["name"] for b in directory["MX"]["boards"][:3]], ["Indeed", "Computrabajo", "OCC"])
         self.assertEqual(directory["DE"]["boards"][0]["name"], "Bundesagentur für Arbeit Jobsuche")
         country_referrals = (
