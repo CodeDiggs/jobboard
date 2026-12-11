@@ -21,6 +21,12 @@ Use `support@ijoboard.com` for new correspondence through Zoho Mail and as the r
 
 On December 8, 2026 (00:30–00:32 UTC, December 7 US Eastern), Zoho marked individual notices to Himalayas, the Hong Kong Civil Service Bureau, Expertini Vietnam, Wok i Kik, BA Jobsuche technical support, Kyūjin Box and TopCV as delivered. Each notice explained the specific restriction and invited the publisher to contact iJobBoard if it could offer suitable fee-free terms. TopCV and Wok i Kik sent automatic receipts. The [publisher outreach register](publisher-outreach.csv) records each decision and delivery.
 
+### Guernsey
+
+The States of Guernsey permits external links to its government pages without implying endorsement. Its general copying permission covers research, private study and internal circulation. The site mentions third-party feeds, but the recruitment portal has separate terms and a vacancy feed has not been authorized for iJobBoard. The bookmarked country page can link to the government careers directory. [Government terms](https://www.gov.gg/TsCs) · [Careers directory](https://www.gov.gg/careers)
+
+On December 11 at 11:56 UTC, Zoho confirmed delivery of a first inquiry to the recruitment team named in the government FAQ. CodeDiggs requested the terms for a fee-free website listing, translation, storage, attribution, a feed or widget, API redistribution, refresh and early withdrawal. A publisher acknowledgment and a rights decision are pending. The government employer, jobs.gg and the Guernsey Financial Services Commission have separate entries. [Recruitment contact](https://www.gov.gg/recruitmentfaqs) · [Publisher ledger](publisher-outreach.csv)
+
 ### Palestine
 
 Zoho confirmed delivery of the first fee-free inquiries to Jobs.ps at 05:19 UTC and the British Council’s Palestine office at 05:22 UTC on December 11. The earlier Jobs.ps form had no confirmed submission. Zoho Inbox, Sent and Drafts and the older business Gmail account contained no previous inquiry to either organization. Jobs.ps remains a directory referral. The British Council requires written approval for commercial use and republication. Both rights decisions are pending. [Jobs.ps contact](https://www.jobs.ps/en/contact) · [Publisher business profile](https://ps.linkedin.com/company/jobs-ps-ltd) · [British Council Palestine](https://www.britishcouncil.ps/en/about/contact) · [British Council terms, section 10](https://www.britishcouncil.org/terms) · [Rights register](publisher-outreach.csv)
