@@ -21,6 +21,7 @@ The provenance register is kept in one place only, on the shared branch. Files h
 |---|---|---|
 | `evidence/pr-lifecycle-2026-12-10.csv` | All 172 PRs (#1–#187), from the GitHub REST API on 2026-12-10: open-to-merge time, merge actor, formal reviews, review comments, files, app-code flag, head-commit check runs | Computation on public metadata |
 | `evidence/test-run-2026-12-10.md` | Reviewer-executed backend test suite at `44da2d2`: 33 modules, 326 tests, with diagnostics of two environment-dependent non-passes | Reviewer test execution in an isolated sandbox (no production contact) |
+| `evidence/c03-failure-timing-2026-12-11.md` | Timing of the 15 failures in Actions job 148835453530 against the release transitions (IJB-EXT-010-R1, -009-C1) | Reviewer log parse; hosting timeline participant-reported |
 | `scripts/recompute_refresh_audit.py` | Rebuilds the December 8–9 refresh-audit table checks and catalogue eligibility from pinned Git objects | Reproducible computation |
 
 ## How the findings use these files
