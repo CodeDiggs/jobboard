@@ -184,3 +184,5 @@ At 05:23:04, JavaScript `index-DSBpu3p3.js` fetched from ijoboard.com matched th
 | --- | --- | --- |
 | Japan `172122`, National Personnel Authority | [Ministry of Defense recruitment](https://www.mod.go.jp/atla/saiyou_ninki_hijokin.html) | 05:25:18 · `914134f0-ce4e-417c` |
 | Curaçao `142116`, Werken voor Nederland | [Objectmanager Curaçao](https://www.werkenvoornederland.nl/vacatures/objectmanager-curacao-RVB-2026-2720) | 05:25:20 · `e961b535-324b-47a2` |
+
+At 05:28:10–12 the original synthetic Standard buyer signed back in on the new Render release. Its account still showed exactly one USD 29 placement, **reversed**, with a payment document and no public job ID (request `980d04aa-cc90-4bfc`). Its invoice route returned 200 and resolved to `invoice.stripe.com` (request `11556195-d0d0-4eb9`). The hosted plans still reported test mode (`5db53792-9879-43c6`). This was a readback of the earlier refunded purchase. [Original Stripe transaction and refund](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7610590474)
