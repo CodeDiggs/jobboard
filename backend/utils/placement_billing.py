@@ -135,8 +135,9 @@ def checkout_session(order, *, expected_mode):
             db.session.commit()
             db.session.refresh(order)
     attempt = order.attempt
-    db.session.execute(db.update(Placement).where(Placement.id == key, Placement.status == "draft",
-                       Placement.attempt == attempt).values(status="pending"))
+    if order.status == "draft":
+        db.session.execute(db.update(Placement).where(Placement.id == key, Placement.status == "draft",
+                           Placement.attempt == attempt).values(status="pending"))
     db.session.commit()
     db.session.refresh(order)
     if order.status != "pending" or order.attempt != attempt:
@@ -144,9 +145,10 @@ def checkout_session(order, *, expected_mode):
     client = stripe_client()
     sessions = client.v1.checkout.sessions
     base = current_app.config["PUBLIC_APP_URL"].rstrip("/") + "/?view=employer"
+    saved_session_id = order.session_id
     try:
-        if order.session_id:
-            session = sessions.retrieve(order.session_id).to_dict()
+        if saved_session_id:
+            session = sessions.retrieve(saved_session_id).to_dict()
         else:
             session = create_session(sessions, client, order, base).to_dict()
     except stripe.StripeError:
@@ -165,10 +167,17 @@ def checkout_session(order, *, expected_mode):
         return {"message": "Checkout completed. Refresh your placements for its status."}
     if session.get("status") != "open" or not stripe_url(session.get("url"), {"checkout.stripe.com"}):
         abort(503, "A hosted checkout could not be opened.")
-    updated = db.session.execute(db.update(Placement).where(Placement.id == key, Placement.attempt == attempt,
-                                 Placement.status == "pending").values(session_id=session["id"]))
-    db.session.commit()
-    if not updated.rowcount:
+    pending = (Placement.id == key, Placement.attempt == attempt, Placement.status == "pending")
+    if saved_session_id:
+        # The provider read may have overlapped an expiry or payment. Recheck in a fresh transaction.
+        db.session.commit()
+        current_id = db.session.scalar(db.select(Placement.session_id).where(*pending))
+        still_pending = current_id == saved_session_id == session.get("id")
+    else:
+        updated = db.session.execute(db.update(Placement).where(*pending).values(session_id=session["id"]))
+        db.session.commit()
+        still_pending = updated.rowcount == 1
+    if not still_pending:
         abort(409, "This placement has changed. Refresh your placements.")
     return {"url": session["url"]}
 
