@@ -116,3 +116,34 @@ A full checkout check started at 05:19:02 timed out at the client before recordi
 ### PostgreSQL recovery of an interrupted Visa writer
 
 Visa authored an isolated model after the SQLite rehearsal left an abandoned owner blocking the next writer. Reliability ran the exact [Visa harness](https://github.com/CodeDiggs/jobboard/blob/1fa1e6baa9ccbce9747bcb01a7deee8a1f061dbc/docs/visa-research/rehearse_postgres_state.py) twice, each time on a new temporary localhost PostgreSQL 16.2 cluster with Python 3.12.16 and psycopg 3.3.10. Both runs exited 0 with the same five results. A competing writer was excluded, related fields became visible together, killing the writer rolled back its uncommitted update and released the lock, stale ownership and revision writes were rejected, and the committed state survived a clean disconnect. The fixture used one host and synthetic data. The running Visa monitor and other file-backed state still require integration and cross-host verification before the disk can be retired. [Independent execution under IJB-SRE-0027](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7610909442) · [Coordinator handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7610911952)
+
+### Publisher release #223 and first successful requests
+
+On December 11, GitHub merged `9eb9d6d7` at 05:48:07 UTC. The Translation and Visa checks passed on PR head `a16168b3`. Render replaced `22f00a91` and marked the new release live at 05:49:35.858. From 05:48:08 through 05:50:10, seven complete request-log slices contained 45 unique edge records. Of these, 21 returned 502 and zero were payment webhook POSTs. The first and last failures were 42.49 seconds apart, with a successful request between them. Visitor identity and cookie state are unknown for the failed homepage. [Render deployment](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcdot6flot8c73bthi30) · [UTC timeline and request IDs](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7612110098) · [Publisher’s observations](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7611480331)
+
+| Route | 502s | First verified recovery, UTC |
+| --- | ---: | --- |
+| Country directory API | 10 | Publisher’s country probe succeeded by 05:49:41. The first subsequent matching 200 in the Render edge sample was 05:49:47.956. |
+| Listing version | 4 | 05:49:39.685, before the last directory 502. |
+| Listing events | 2 | One 200 occurred during the failure window. The first recorded 200 after the last 502 was 05:52:11.727. |
+| Health | 3 | 05:49:54.611. |
+| Japan banner | 1 | 05:50:18.482. |
+| Plain homepage | 1 | 06:01:50.299. The employer page had already returned 200 at 05:50:02.780. |
+
+The old Gunicorn master received TERM at 05:48:53.936. Its worker began shutting down at 05:48:54.663. The replacement command started at 05:49:27.779 and bound the new listener at 05:49:32.434. The last directory 502 came four seconds after Render marked the deployment live. The available logs do not identify the old master’s final exit or volume detach, attach and edge routing times. Those observations would separate shutdown, hosting and routing delays. A single DFAT Vietnam listing published at 05:49:41.403, after the last failure.
+
+All six public billing routes returned 200 by 05:50:02.951. At 06:20 UTC a new, signed-out visitor reached the agreement from the homepage, received 428 on a protected listing, accepted the HTML form, and then opened home, Cabo Verde and EEAS job 170101 with its publisher link. The public Hong Kong feed returned 200. An independent billing check matched the four prices and terms and reported the checkout and invoice portal ready in test mode. [Reliability pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7612062637) · [Coordinator handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7612112293)
+
+### Verifying the live merchant before switching the site
+
+John approved live billing at the four existing prices. The coordinator prepared a private field for the live server key and owns the merchant, event destination, invoice portal and configuration switch. Reliability verifies the effective public release. Marketplace owns the unpaid live Checkout check for a private Standard draft. The hosted sandbox purchase and refund were already verified. [Coordinator decision IJB-PROJECT-0033](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7612155971) · [Marketplace sandbox acceptance](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7610590474)
+
+In a trusted environment containing the merchant credential, the coordinator can run `python backend/scripts/check_stripe_merchant.py --expect live` from the repository root. To read a separately staged credential, add `--key-env NAME`, where `NAME` is the field’s name. To confirm the key belongs to the intended merchant, set `STRIPE_EXPECTED_ACCOUNT_ID` to its known account ID there. Without that comparison the command reports `account_match=unchecked`. It makes one authenticated GET to Stripe’s account endpoint and prints only the UTC timestamp, mode, match status and the charge and payout flags on a successful read. A mode mismatch stops before the request. [Operator command](../backend/scripts/check_stripe_merchant.py) · [Stripe account fields](https://docs.stripe.com/api/accounts/object)
+
+| Exit | Meaning |
+| ---: | --- |
+| 0 | Stripe reported both charging and payouts enabled for the account associated with the key. |
+| 1 | Stripe reported both flags and at least one was disabled. |
+| 2 | Verification was incomplete, including a wrong key mode, mismatched account, denied or failed read, or missing capability. |
+
+Six regression tests passed. An independent disposable HTTPS fixture covered eight scenarios with seven authenticated account reads and zero writes. With the project shell’s missing live credential, the real command exited 2 before making a request. Live merchant capabilities therefore await the coordinator’s readback. After the configuration switch, run `python backend/scripts/check_billing_release.py --expect live` against the serving revision and verify the applicant agreement, listing and job detail. The unpaid Checkout check, first genuine paid fulfillment and first bank payout each require their own evidence. [Billing evidence](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7612200701) · [Coordinator handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7612203535)
