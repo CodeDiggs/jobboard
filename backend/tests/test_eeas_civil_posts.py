@@ -48,9 +48,24 @@ class CivilMissionPosts(unittest.TestCase):
                          [("CA 15", "Finance Officer", "ASAP"), ("CA 33", "Nurse", "08 Feb 2100")])
         with self.assertRaises(ValueError):
             list(feed.contracted_posts(ROSTER.replace("17:00 CET", "16:00 CET"), "EUAM RCA", DEADLINE))
-        changed = list(feed.contracted_posts(ROSTER + "\nCA 15 has been withdrawn", "EUAM RCA", DEADLINE))
+        changed = list(feed.contracted_posts(ROSTER + "\nca 15 has been withdrawn", "EUAM RCA", DEADLINE))
         self.assertEqual([r[0] for r in changed], ["CA 33"])
         self.assertEqual(list(feed.contracted_posts("All rights reserved\n" + ROSTER, "EUAM RCA", DEADLINE)), [])
+
+    def test_bamako_uses_each_post_references_own_contract_column(self):
+        roster = ROSTER.replace("EUAM RCA", "EUCAP Sahel Mali")
+        start = roster.index("CA 15")
+        end = roster.index("When YES")
+        roster = roster[:start] + """MA 008 Human Resources Officer Bamako ASAP YES -
+MA 078 Procurement Officer Bamako 7 Jan 2100 - -
+MA 079 Procurement Officer Bamako ASAP YES -
+MA 081 Finance Officer Bangui ASAP YES -
+""" + roster[end:]
+        roles = list(feed.contracted_posts(roster, "EUCAP Sahel Mali", DEADLINE))
+        self.assertEqual([(r[0], r[1], r[2], r[3]) for r in roles], [
+            ("MA 008", "Human Resources Officer", "Mali", "Bamako"),
+            ("MA 079", "Procurement Officer", "Mali", "Bamako"),
+        ])
 
     def test_public_job_lifecycle_from_complete_and_interrupted_checks(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})

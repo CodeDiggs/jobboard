@@ -44,9 +44,9 @@ def contracted_posts(document, mission, deadline):
     annex_time = datetime.strptime(f"{cutoff[1]} {cutoff[2]}", "%d %B %Y %H:%M")
     if annex_time != deadline.replace(tzinfo=None) or cutoff[3] != deadline.tzname():
         raise ValueError("The annex and notice disagree on the application deadline")
-    withdrawn = set(re.findall(r"\b((?:CA|MA)\s+\d{2,3})\s*[:–—-]?\s*(?:(?:has been|is)\s+)?"
-                               r"(?:withdrawn|cancelled|canceled)\b", compact, re.I))
-    roster = document.split("Deadline for Applications", 1)[0]
+    withdrawn = {ref.upper() for ref in re.findall(r"\b((?:CA|MA)\s+\d{2,3})\s*[:–—-]?\s*(?:(?:has been|is)\s+)?"
+                               r"(?:withdrawn|cancelled|canceled)\b", compact, re.I)}
+    roster = re.split(r"Deadline for Applications", document, maxsplit=1, flags=re.I)[0]
     for line in roster.splitlines():
         row = ROW.fullmatch(" ".join(line.split()))
         if row and row[1] == prefix and row[3] in OCCUPATIONS and row[4] == city and row[6] == "YES":
