@@ -2,6 +2,8 @@
 
 CodeDiggs uses this register to track who can authorize collecting job ads, storing them, displaying them commercially and redistributing specific fields through the public listings API. Country codes identify the markets to discuss. A publisher’s country directory shows where it operates. The signed terms determine which inventory CodeDiggs can use.
 
+On December 11 the EEAS reuse review covered selected fields from the original civilian mission calls for Bangui and Bamako. The existing publisher identity and earlier technical inquiry remain in the ledger. Contract eligibility and applicant registration were checked independently for each call. [Source and application checks](source-coverage.md#civilian-eu-contract-vacancies-in-bangui-and-bamako--december-11-2026) · [EEAS reuse terms](https://www.eeas.europa.eu/eeas/legal-notice_en)
+
 ## Publisher research and outreach by country
 
 The [country-by-country publisher list](../backend/data/publisher-markets.csv) covers all 250 countries and territories in the site directory. Look up a country code to find its candidate boards and supporting sources. The [publisher outreach tracker](publisher-outreach.csv) groups inquiries by owner, records replies and tracks website and API permissions separately. The December 2 update records new applicants’ routes separately from direct licensing contacts. The status distinguishes delivered inquiries, publisher acknowledgments, recipient rejections, and form submissions without a receipt. Earlier correspondence and decisions are recorded below.
