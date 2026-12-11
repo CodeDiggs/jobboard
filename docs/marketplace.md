@@ -65,3 +65,35 @@ The Blueprint enables `JOBBOARD_JAPAN_PUBLISHER_APPLICATIONS_ONLY`. Applicants c
 3. Check that `/api/plans` reports `checkout_ready` and that **For employers** offers checkout for an eligible draft. Complete the Stripe test-mode purchase, verify delivery and refund in the dashboard, then switch both secrets to the live configuration when ready. The board accepts drafts and runs its house banners while the merchant connection is pending.
 
 [Stripe event destinations](https://docs.stripe.com/webhooks) · [Render persistent disks](https://render.com/docs/disks)
+
+## Verification on December 11, 2026
+
+The Marketplace, Accounts & Billing worker maintains the permanent branch `feat/paid-placements-and-applicant-accounts` and the [dated provenance register](marketplace-provenance.jsonl). Times below are UTC. [Coordinator proposal](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7572477488) · [Pickup following John Giles’s assignment](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7604978833) · [First results on #160](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7607320746)
+
+### Résumé access
+
+The browser and Flask API used two synthetic job seekers, two employers and two active direct listings in a temporary SQLite database. Only the listing eligibility was seeded. Registration, consent, PDF processing, download and withdrawal used the board’s normal routes.
+
+| Step | Job seeker A | Employer A | Employer B |
+| --- | --- | --- | --- |
+| Upload first profile PDF | Can download the profile file | Empty applicant list, employer profile download returns 403 | Employer profile download returns 403 |
+| Check consent and replace the PDF before submitting | Must agree again to share the new file | Applicant list stays empty | Can read its own independently submitted application |
+| Submit with fresh consent | Application appears in My account | Receives name, email and the agreed two-page PDF | Cannot open A’s roster or download the copy, including from B’s own listing |
+| Replace the profile after submission | Has the new three-page profile PDF | Submitted copy remains byte-for-byte identical | Its own applicant’s copy remains accessible |
+| Withdraw | Keeps the current profile PDF | Applicant list becomes empty and the previous download returns 404 | Its own applicant and copy remain available |
+
+On baseline `44da2d2`, subsequently reproduced on `754b70b`, the checkbox remained checked after an in-form replacement. Candidate `3977b44` binds consent to the selected version, user and job. A replacement requires a fresh check. The test also compares the bytes before and after a later profile change. Files an employer already downloaded remain outside the board’s control. [Browser regression](https://github.com/CodeDiggs/jobboard/blob/3977b444b063b76b35808a91810bde5191411684/jobboard-frontend/tests/marketplace_consent.py) · [Candidate](https://github.com/CodeDiggs/jobboard/commit/3977b444b063b76b35808a91810bde5191411684)
+
+**Hosted profile check, 00:15–00:16.** On release `b242a5a` a synthetic seeker uploaded and downloaded one-page and two-page PDFs in sequence. The employer could not use the profile download, and its private draft had zero applicants. The test removed the last profile PDF and confirmed its download returned 404. Full submission and withdrawal were exercised on the isolated direct listings. [Render deployment](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcdbk6eq1p3s73c672s0)
+
+### Employer checkout
+
+On `b242a5a`, after the ordinary visitor agreement, the production plans API returned `checkout_ready=false`, `checkout_mode=null`, `billing_portal_ready=false` and `public_preview=false`. At 00:21, Chromium displayed the real signed-in employer dashboard for an eligible US Standard draft. **Edit draft** and **Save changes** were enabled. **Open checkout** was disabled. The invoice and billing-history controls were absent. The API saved and edited the draft, returned 503 for checkout and the portal, and returned 404 for its unpaid payment document. The same private draft saved in Japan with the direct-listing hold and was returned to the US for the UI check. [Plans](https://ijoboard.com/api/plans) · [Employer dashboard](https://ijoboard.com/?view=employer)
+
+The Render service’s direct environment inventory omitted `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and `STRIPE_BILLING_PORTAL_CONFIGURATION`. The inventory excludes environment groups. A fresh provider transaction requires a working Stripe sandbox connection, a signing secret for this endpoint and a same-mode portal configuration. Credential values, billing settings and prices were untouched.
+
+| Payment evidence | Result |
+| --- | --- |
+| Local Flask/SQLite tests with a simulated Stripe provider | Two opens reused one test Checkout Session. Six concurrent deliveries for a $29 Standard order produced one payment record, one employer placement and one direct job. Only the owner could obtain its invoice/receipt and portal destinations. In the production-mode fixture a paid test order stayed private, then reversed on a full-refund event. The Japan hold and imported publisher Apply route also passed. [Marketplace tests](https://github.com/CodeDiggs/jobboard/blob/3977b444b063b76b35808a91810bde5191411684/backend/tests/test_marketplace.py) |
+| Previous Stripe sandbox transaction | PR #8 records the $29 purchase, retry, actual invoice, employer portal and full test refund. [PR #8](https://github.com/CodeDiggs/jobboard/pull/8) |
+| Current hosted provider transaction | Blocked by hosted readiness. Today’s evidence covers the actual draft experience and a local payment simulation. No new Stripe invoice, portal session, charge or refund was created. |
