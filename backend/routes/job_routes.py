@@ -26,6 +26,17 @@ from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
 job_bp = Blueprint("job", __name__)
 
 
+@job_bp.post("/campaigns/hanoi_jobs/<placement>/<event>")
+def hanoi_campaign_event(placement, event):
+    if placement not in {"page", "group", "test-page", "test-group"} or event not in {"vacancy_view", "employer_click"}:
+        abort(404)
+    if request.headers.get("X-iJobBoard-Event") != "1" or request.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin":
+        abort(403)
+    # Render timestamps the line. Only the two allowlisted labels enter the campaign log.
+    print(f"jobseeker_campaign hanoi_jobs {placement} {event}", flush=True)
+    return "", 204
+
+
 def visible_jobs():
     # The original checkout shipped a demonstration row. Preserve it on disk.
     demo = db.and_(
