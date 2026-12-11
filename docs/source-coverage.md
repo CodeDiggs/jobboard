@@ -10,6 +10,25 @@ The hourly check reads the delegations section and requires an explicitly named 
 
 NAV’s production feed returned HTTP 401 in six consecutive checks at 02:02–02:07 UTC. Its support team had invited a December 11 follow-up. Zoho recorded delivery in the same technical thread at 02:12 UTC. Svalbard remained hidden with zero indexed and website-only vacancies and two referrals. Belgium’s VDAB sent an automated reduced-staffing acknowledgment without a new rights decision. No new substantive publisher answer was found in the reconciled Zoho or earlier business Gmail threads. [Coordination issue](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7607517869)
 
+### Production verification and the 250-market comparison
+
+After Reliability observed the Swedish write finish at 02:29:01 UTC, [PR #201](https://github.com/CodeDiggs/jobboard/pull/201) merged at 02:32:03. Render published one DG ENEST vacancy at 02:33:30 UTC and marked [64c788e](https://github.com/CodeDiggs/jobboard/commit/64c788efaf075c44688b92c30bf694802686c767) live in the same second. At 02:34 the public responses showed one indexed Armenia job, zero website-only jobs and three directory links. From the signed-out Vietnamese homepage, the worker opened Armenia, job 172133 and the original Apply action. The Commission page displayed the Yerevan role, January 5 deadline, CAST and security-clearance information, an official recruitment email link and the required copy recipient. The coordinator independently followed the same path. Translation owns the English qualifier left in the Vietnamese title. [Job 172133](https://ijoboard.com/api/jobs/172133) · [Commission application](https://enlargement.ec.europa.eu/about-us/career-opportunities_en#:~:text=528564) · [Reliability handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7607686461) · [Translation #203](https://github.com/CodeDiggs/jobboard/issues/203)
+
+Armenia’s existing Humanitaires Jobs widget displayed five partner cards. The sampled Municipal Finance Analyst linked to UNDP requisition 38504. The employer’s recruiting page returned HTTP 200 but rendered no vacancy or Apply action on the two browser loads. The widget supplied no independently qualifying availability signal. The EU vacancy supplies the indexed count. [Partner notice](https://humanitairejobs.org/en/job/pnud-38504-municipal-finance-analyst-expert/?src=widget)
+
+| Strongest route in each market | Dec 10, 14:46 UTC | Dec 11 before release, 02:28 UTC | Dec 11 after release, 02:36 UTC |
+| --- | ---: | ---: | ---: |
+| Indexed vacancy | 76 | 77 | 78 |
+| Website-only vacancy | 12 | 12 | 12 |
+| Widget with a verified opening | 37 | 38 | 38 |
+| **Visible** | **125** | **127** | **128** |
+| Configured widget without verified availability | 49 | 47 | 46 |
+| Directory referrals only | 74 | 74 | 74 |
+| No route | 2 | 2 | 2 |
+| **Hidden** | **125** | **123** | **122** |
+
+The two December 11 samples include all 250 country codes. Each uses the directory at the time shown and the additional collection responses through 02:29:49 and 02:37:50 UTC respectively. Armenia was the only change in strongest route. The CSV’s directory counts include selected website-only collections. Its strongest-route columns distinguish those listings from indexed jobs and verified widgets. The December 10 handoff recorded group totals without a complete named-country snapshot. The increase from 125 to 127 before this release reconciles to one additional indexed market and one additional widget market on net. The available historical evidence cannot establish the names or rule out offsetting changes. [Country-by-country comparison](publisher-market-routes.csv) · [December 10 handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7590042290)
+
 ## Cabo Verde, the Ghana widget and three publisher decisions · December 10, 2026
 
 At 14:20 and 14:26 UTC the applicant directory showed 124 markets. Cabo Verde was hidden with one IEFP referral, zero indexed vacancies, zero website listings and no qualifying widget. Ghana remained visible through the credited unvacancies.org widget, with zero indexed or website listings and five directory links. More than ten hours after the 03:57 UTC check, the Ghana frame still led to the original IMF Accra requisition 26-R10112. Its Apply button opened the employer’s application choices. The frame showed December 23 and the employer gave December 24. [Ghana](https://ijoboard.com/?country=GH) · [IMF vacancy](https://imf.wd5.myworkdayjobs.com/IMF/job/Ghana/Resident-Advisor--Fiscal-Sector-Expertise----AFW2--Ghana---FADM1_26-R10112)
