@@ -1,9 +1,11 @@
 import asyncio
 import json
 import os
+import sqlite3
 import tempfile
 import time
 import unittest
+from contextlib import closing
 from pathlib import Path
 from threading import Event
 from unittest.mock import AsyncMock, patch
@@ -14,7 +16,7 @@ from sqlalchemy.exc import OperationalError
 from agreed_client import agreed_client
 from app import create_app
 from extensions import db
-from models import Job, SourcePublication, SourceRefresh
+from models import Job, SourcePublication, SourceRefresh, VisitorAgreement
 from render_app import create_web_app
 from routes.visitor_terms import RECEIPT
 from utils.live_board import LiveBoard
@@ -56,6 +58,67 @@ class RenderTests(unittest.TestCase):
             db.engine.dispose()
         again = agreed_client(create_web_app())
         self.assertEqual(again.get("/api/jobs?country=US&page=1").json["total"], 1)
+
+    def test_fresh_visitor_can_accept_while_catalog_writer_holds_lock(self):
+        app = create_web_app()
+        returning = agreed_client(app)
+        fresh = app.test_client()
+        with app.app_context():
+            db.session.add(Job(title="Open position", country="USA", region="New Jersey"))
+            db.session.commit()
+            catalog = db.engine.url.database
+
+        with closing(sqlite3.connect(catalog)) as writer:
+            writer.execute("BEGIN IMMEDIATE")
+            self.assertEqual(returning.get("/health").json["status"], "ok")
+            listing = returning.get("/api/jobs?country=US&page=1").json["jobs"][0]
+            self.assertEqual(fresh.get("/").status_code, 303)
+            terms = fresh.get("/terms?format=json&lang=en").json
+            decision = {"decision": "accept", "agree": True, "lang": "en",
+                        "edition": terms["edition"], "challenge": terms["challenge"]}
+            self.assertEqual(fresh.post("/agreement", json=decision).status_code, 200)
+            self.assertTrue(fresh.get("/agreement/status").json["accepted"])
+            self.assertEqual(fresh.get("/").status_code, 200)
+            self.assertEqual(fresh.get(f"/api/jobs/{listing['id']}").json["title"], listing["title"])
+            self.assertEqual(fresh.post("/agreement", json=decision).status_code, 200)
+        with create_web_app().app_context():
+            self.assertEqual(db.session.query(VisitorAgreement).count(), 2)
+
+    def test_existing_receipts_survive_cutover_replay_and_rollback_writes(self):
+        legacy = create_app({"JOBBOARD_ENV": "development", "SQLALCHEMY_DATABASE_URI": self.database,
+                             "JWT_SECRET_KEY": self.env["JWT_SECRET_KEY"]})
+        original = agreed_client(legacy)
+        with legacy.app_context():
+            row = db.session.scalars(db.select(VisitorAgreement)).one()
+            original_id, original_time = row.id, row.accepted_at
+
+        current = create_web_app()
+        returning = current.test_client()
+        returning.set_cookie(RECEIPT, original.get_cookie(RECEIPT).value)
+        self.assertTrue(returning.get("/agreement/status").json["accepted"])
+        agreed_client(current)
+        agreed_client(legacy)  # Another choice recorded by the previous release.
+        with create_web_app().app_context():
+            self.assertEqual(db.session.query(VisitorAgreement).count(), 3)
+            self.assertEqual(db.session.get(VisitorAgreement, original_id).accepted_at, original_time)
+        with legacy.app_context():
+            self.assertEqual(db.session.query(VisitorAgreement).count(), 2)
+
+    def test_unavailable_receipt_store_keeps_fresh_visitor_gated(self):
+        app = create_web_app()
+        fresh = app.test_client()
+        terms = fresh.get("/terms?format=json&lang=en").json
+        data = {"decision": "accept", "agree": True, "lang": "en",
+                "edition": terms["edition"], "challenge": terms["challenge"]}
+        with app.app_context(), db.engines["agreements"].begin() as storage:
+            storage.exec_driver_sql("ALTER TABLE visitor_agreement RENAME TO unavailable")
+        failure = fresh.post("/agreement", json=data)
+        self.assertEqual(failure.status_code, 503)
+        self.assertIsNone(fresh.get_cookie(RECEIPT))
+        self.assertEqual(fresh.get("/api/jobs").status_code, 428)
+        with app.app_context(), db.engines["agreements"].begin() as storage:
+            storage.exec_driver_sql("ALTER TABLE unavailable RENAME TO visitor_agreement")
+        self.assertEqual(fresh.post("/agreement", json=data).status_code, 200)
 
     def test_first_visit_uses_reader_country_and_supported_browser_languages(self):
         client = agreed_client(create_web_app())

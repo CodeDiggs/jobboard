@@ -1,9 +1,25 @@
-"""Carry an existing default SQLite database into private, git-ignored storage once."""
+"""Preserve existing records when initializing local SQLite storage."""
 import os
 import sqlite3
 import tempfile
 from contextlib import closing
 from pathlib import Path
+
+
+def copy_legacy_agreements(catalog, receipts):
+    # A rollback can record more choices in the old table. Merge missing IDs on
+    # startup, before the refresh workers start. The catalog is attached read-only.
+    with closing(sqlite3.connect(receipts, timeout=10, uri=True)) as connection, connection:
+        connection.execute("ATTACH DATABASE ? AS legacy", (catalog.resolve().as_uri() + "?mode=ro",))
+        exists = connection.execute(
+            "SELECT 1 FROM legacy.sqlite_master WHERE type = 'table' AND name = 'visitor_agreement'"
+        ).fetchone()
+        if exists:
+            connection.execute("""
+                INSERT INTO main.visitor_agreement (id, edition, language, accepted_at)
+                SELECT id, edition, language, accepted_at FROM legacy.visitor_agreement
+                WHERE true ON CONFLICT (id) DO NOTHING
+            """)
 
 
 def private_database(instance):
