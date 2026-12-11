@@ -261,20 +261,37 @@ class MarketplaceTests(unittest.TestCase):
 
     def test_hosted_sandbox_purchases_and_mode_mismatch(self):
         self.app.config["JOBBOARD_ENV"] = "production"
-        order = self.draft()
-        paid = self.checkout(order)
         self.assertEqual(self.client.get("/api/plans").json["checkout_mode"], "test")
-        wrong_mode = self.event_body("checkout.session.completed", {**paid, "livemode": True})
-        self.assertEqual(self.client.post("/api/billing/webhook", **wrong_mode).status_code, 400)
-        self.event("checkout.session.completed", paid)
-        status = self.client.get("/api/placements", headers=self.employer).json[0]
-        self.assertEqual(status["status"], "test_paid")
-        self.assertIsNone(status["job_id"])
-        self.assertTrue(status["has_payment_document"])
+        payments = []
+        for plan, amount, days in (("standard", 2900, 30), ("featured", 5900, 30),
+                                   ("spotlight", 9900, 30), ("sponsor", 4900, 7)):
+            with self.subTest(plan=plan):
+                order = self.draft(plan)
+                self.assertEqual((order["amount"], order["days"]), (amount, days))
+                paid = self.checkout(order)
+                wrong_mode = self.event_body("checkout.session.completed", {**paid, "livemode": True})
+                self.assertEqual(self.client.post("/api/billing/webhook", **wrong_mode).status_code, 400)
+                self.event("checkout.session.completed", paid)
+                self.event("checkout.session.completed", paid)
+                payments.append(paid)
+        orders = self.client.get("/api/placements", headers=self.employer).json
+        self.assertEqual(len(orders), 4)
+        for order in orders:
+            self.assertEqual(order["status"], "test_paid")
+            self.assertIsNone(order["job_id"])
+            self.assertTrue(order["has_payment_document"])
+            self.assertEqual(order["ends_at"] - order["starts_at"], order["days"] * 86400)
+        self.assertEqual(self.client.get("/api/banners?country=US").json, [])
         self.assertEqual(self.client.get("/api/banners").json, [])
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 1)
-        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": True})
-        self.assertEqual(self.client.get("/api/placements", headers=self.employer).json[0]["status"], "reversed")
+        for paid in payments:
+            self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": True})
+            self.event("checkout.session.completed", paid)
+        orders = self.client.get("/api/placements", headers=self.employer).json
+        self.assertEqual([order["status"] for order in orders], ["reversed"] * 4)
+        with self.app.app_context():
+            self.assertEqual(PlacementPayment.query.count(), 4)
+            self.assertEqual(Job.query.count(), 1)  # The original publisher fixture.
 
     def test_billing_portal_and_payment_documents_are_owner_only(self):
         other = self.register("second-employer", "employer")

@@ -4,17 +4,22 @@ on:
     paths:
       - 'backend/routes/marketplace.py'
       - 'backend/routes/auth_routes.py'
+      - 'backend/routes/job_routes.py'
       - 'backend/models.py'
       - 'backend/utils/*billing.py'
       - 'backend/utils/resume*.py'
       - 'backend/utils/application_policy.py'
       - 'backend/tests/test_marketplace.py'
       - 'jobboard-frontend/src/components/ApplicantAccount.tsx'
+      - 'jobboard-frontend/src/App.tsx'
+      - 'jobboard-frontend/src/components/BannerSlot.tsx'
       - 'jobboard-frontend/src/components/EmployerDesk.tsx'
       - 'jobboard-frontend/src/components/JobModal.tsx'
+      - 'jobboard-frontend/src/components/JobCard.tsx'
       - 'jobboard-frontend/src/market.ts'
       - 'jobboard-frontend/tests/marketplace_consent.py'
       - 'jobboard-frontend/tests/marketplace_checkout.py'
+      - 'jobboard-frontend/tests/marketplace_placements.py'
       - 'jobboard-frontend/tests/marketplace_storage.py'
       - '.github/workflows/marketplace.yml'
 permissions:
@@ -39,6 +44,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python jobboard-frontend/tests/marketplace_consent.py
       - run: python jobboard-frontend/tests/marketplace_checkout.py
+      - run: python jobboard-frontend/tests/marketplace_placements.py
       - name: Rehearse private résumé access and restore on disposable PostgreSQL
         run: |
           python -m pip install 'psycopg[binary]==3.3.10'
