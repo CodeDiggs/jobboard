@@ -81,7 +81,7 @@ export default function JobModal({ job, openedCard, onClose, original, toggleOri
       publisherOnly && url && <p className="muted">{t("See the publisher’s notice for the job description.")}</p>}
     {url && (publisherOnly || user?.role === "seeker") && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">{t("Apply on original site")} <span aria-hidden="true">↗</span></a>}
     {full?.application_method === "direct" && (user?.role === "seeker"
-      ? <DirectApplication id={full.id} company={full.company ?? t("this employer")} />
+      ? <DirectApplication key={`${user.id}/${full.id}`} id={full.id} company={full.company ?? t("this employer")} />
       : user && <p className="muted">{t("Applicants can apply with a job seeker account.")}</p>)}
     {full?.application_method === "paused" && <p className="muted">{t("Direct applications are paused for this listing.")}</p>}
     {((url && !publisherOnly) || full?.application_method === "direct") && !user && <button className="primary-button" onClick={() => setSigningIn(true)}>{t("Log in to apply")}</button>}
