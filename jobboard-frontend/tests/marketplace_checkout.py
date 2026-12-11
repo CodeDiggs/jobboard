@@ -17,6 +17,66 @@ def follow(page, button, endpoint, method, destination):
     expect(page.get_by_text("Provider fixture", exact=True)).to_be_visible()
 
 
+def exercise_mode_change(browser, origin, app):
+    api = agreed_client(app)
+    _, owner, password = register(api, "employer", "mode-switch")
+    draft = api.post("/api/placements", headers=owner, json={
+        "plan": "standard", "title": "Private mode check", "company": "Fixture employer",
+        "description": "Synthetic listing.", "country": "US", "region": "New Jersey",
+    })
+    assert draft.status_code == 201
+    order = draft.json["id"]
+    endpoint = origin + "/api/placements/" + order + "/checkout"
+    checkout = "https://checkout.stripe.com/c/pay/mode-fixture"
+    app.config.update(STRIPE_SECRET_KEY="sk_live_fixture", STRIPE_WEBHOOK_SECRET="whsec_fixture",
+                      STRIPE_BILLING_PORTAL_CONFIGURATION="bpc_fixture", PUBLIC_APP_URL="https://board.example")
+    context = browser.new_context(locale="en-US")
+    try:
+        context.route(checkout, lambda route: route.fulfill(content_type="text/html", body="Provider fixture"))
+        page = context.new_page()
+        login(page, origin, "/?view=employer", "mode-switch@example.invalid", password)
+        button = page.get_by_role("button", name="Open checkout", exact=True)
+        sandbox = page.get_by_text("Stripe test mode is active.", exact=False)
+        live = page.get_by_text("Checkout is now live.", exact=False)
+        title = page.get_by_role("textbox", name="Job title")
+        title.fill("Unfinished employer edit")
+        with patch("utils.placement_billing.stripe_client") as provider:
+            for reviewed, current, notice in (("live", "test", sandbox), ("test", "live", live)):
+                app.config["STRIPE_SECRET_KEY"] = f"sk_{current}_fixture"
+                if current == "live":
+                    page.route(origin + "/api/plans", lambda route: route.fulfill(status=503), times=1)
+                with page.expect_response(lambda r: r.url == endpoint and r.request.method == "POST") as reply:
+                    button.click()
+                assert reply.value.request.post_data_json == {"checkout_mode": reviewed}
+                assert reply.value.status == 409 and reply.value.json()["code"] == "checkout_mode_changed"
+                if current == "live":
+                    retry = page.get_by_role("button", name="Retry pricing")
+                    expect(retry).to_be_visible()
+                    expect(button).to_be_disabled()
+                    expect(sandbox).to_have_count(0)
+                    expect(live).to_have_count(0)
+                    expect(title).to_have_value("Unfinished employer edit")
+                    retry.click()
+                expect(notice).to_be_visible()
+                expect(title).to_have_value("Unfinished employer edit")
+                expect(page.get_by_role("button", name="Edit draft")).to_be_enabled()
+                assert api.get("/api/placements", headers=owner).json[0]["status"] == "draft"
+            provider.assert_not_called()
+            expect(sandbox).to_have_count(0)
+            stripe = provider.return_value.v1
+            stripe.customers.create.return_value.id = "cus_live_fixture"
+            stripe.checkout.sessions.create.return_value.to_dict.return_value = {
+                "id": "cs_live_fixture", "livemode": True, "mode": "payment", "status": "open", "url": checkout,
+                "client_reference_id": order, "metadata": {"placement": order, "attempt": "1"},
+            }
+            follow(page, "Open checkout", endpoint, "POST", checkout)
+            stripe.checkout.sessions.create.assert_called_once()
+            saved = api.get("/api/placements", headers=owner).json[0]
+            assert saved["status"] == "pending" and saved["job_id"] is None and not saved["has_payment_document"]
+    finally:
+        context.close()
+
+
 def exercise(browser, origin, app):
     api = agreed_client(app)
     _, headers, password = register(api, "employer", "dashboard-purchaser")
@@ -90,4 +150,6 @@ def exercise(browser, origin, app):
 
 if __name__ == "__main__":
     run_browser_case(exercise)
+    run_browser_case(exercise_mode_change)
     print("Passed employer checkout readiness, retry, invoice, billing history and refund controls.")
+    print("Passed stale live and test dashboards, draft preservation, and deliberate checkout after a mode change.")
