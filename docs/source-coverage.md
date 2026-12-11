@@ -2,6 +2,30 @@
 
 Reviewed December 11, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## Eight country widgets with current employer applications · December 11, 2026
+
+At 14:27 UTC the production directory and signed-out homepage agreed on 127 visible markets out of 250. All eight markets below were hidden, although their bookmarked pages already displayed the credited unvacancies.org widget. A signed-out visitor followed nine openings from those widgets through the publisher to the original employer. Dates in the table are the employer’s December 2026 deadlines.
+
+| Market and workplace | Employer and vacancy | Deadline | Where Apply took the visitor |
+| --- | --- | --- | --- |
+| Democratic Republic of the Congo · Kinshasa | UN Secretariat (MONUSCO), [Information Systems Officer 290265](https://careers.un.org/jobSearchDescription/290265?language=en) | Dec 25 | Vacancy-specific Inspira sign-in |
+| Democratic Republic of the Congo · Kinshasa | UNOPS, [Project Manager (Transactional) 5500](https://careers.unops.org/careersmarketplace/JobDetail/Project-Manager-Transactional/5500) | Dec 15 | UNOPS sign-in or registration for job 5500 |
+| Chad · N’Djamena | UNICEF, [Nutrition Manager 597470](https://jobs.unicef.org/jobs/nutrition-manager-p-4-ft-139193-n-djamena-chad-wcar-chad-lac) | Dec 23, 23:55 CET | Public UNICEF application form |
+| Côte d’Ivoire · Abidjan | World Food Programme, [Country Engagement Manager for WCA, JR128892](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Abidjan-Cote-DIvoire-The-RepOf/Consultant---Country-Engagement-Manager-for-WCA_JR128892-2) | Dec 15, 23:59 GMT | Manual application led to Workday sign-in |
+| Iraq · Dohuk | UNHCR, [Senior Registration Assistant JR2669801](https://unhcr.wd3.myworkdayjobs.com/External/job/Dohuk-Iraq/Senior-Registration-Assistant_JR2669801-1) | Dec 14 | Workday sign-in or account creation |
+| Mauritius | IMF, [Public Financial Management Resident Advisor 26-R10076](https://imf.wd5.myworkdayjobs.com/IMF/job/Mauritius/Public-Financial-Management-Resident-Advisor---AFRITAC-South--based-in-Mauritius_26-R10076) | Dec 16 | Manual application led to Workday sign-in |
+| Namibia · Windhoek | FAO, [Operations Assistant 2602424](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602424) | Dec 14 | Apply Online led to Taleo sign-in or registration |
+| Nepal · Kathmandu | UN Office for Disarmament Affairs, [Political Affairs Intern 288900](https://careers.un.org/jobSearchDescription/288900?language=en) | Dec 14 | Vacancy-specific Inspira sign-in |
+| Tanzania · Dar es Salaam | World Food Programme, [Technical Project Coordinator JR128966](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Dar-es-Salaam-Tanzania-The-United-Rep/Technical-Project-Coordinator---Anticipatory-Action---Disaster-Preparedness_JR128966) | Dec 16, 23:59 East Africa Time | Manual application led to Workday sign-in |
+
+The IMF identifies Mauritius as the workplace. Its notice gives December 16 and the widget gives December 15. The availability check uses the earlier widget date. Two separate French government vacancies in N’Djamena and Kinshasa had application endpoints returning HTTP 503 during verification. Both remain unpublished. [Chad notice](https://choisirleservicepublic.gouv.fr/offre-emploi/attache-de-cooperation-fh---institut-francais-du-tchad---n-djamena-reference-MAE_6bdf07e0-9422-45c8-b735-78ece9ce15ff/) · [DR Congo notice](https://choisirleservicepublic.gouv.fr/offre-emploi/MAE_e48802f6-367f-4dd5-847a-2dcb87d53768/)
+
+The publisher permits credited hosted widgets and outbound links. The board keeps the publisher’s branding and original application links. This change stores only the availability cutoff in memory. Native display, separate translation, job storage and public API redistribution still require separate rights. [Publisher partner terms](https://unvacancies.org/partners) · [Rights and correspondence ledger](publisher-outreach.csv)
+
+The hourly check accepts an alternate country name for a national frame and both spellings of N’Djamena for the city frame. A vacancy must have a local workplace and an absolute closing date, including when that date accompanies a countdown. The board drops eligibility at 00:00 UTC on the widget’s closing date. Removal of the last qualifying vacancy or a failed fetch clears eligibility on the next check. If polling stops, the last confirmation expires within two hours. The publisher’s own delay in reflecting an early employer withdrawal remains unknown. The [country census](publisher-market-routes.csv) records production. The eight homepage changes await release in [PR #246](https://github.com/CodeDiggs/jobboard/pull/246).
+
+At 14:42 UTC a fresh branch run retrieved all eleven previously unverified UN frames with HTTP 200. Its directory reported the eight markets above as widget-only, with zero native jobs in the test database. Jamaica and Saudi Arabia had empty frames. Mali’s Bamako frame had no vacancy open beyond its closing day. An earlier pass had also omitted DR Congo. The working national frame and both Kinshasa applications were verified independently. The backend suite ran 356 tests, with 355 passing and one skipped.
+
 ## Civilian EU contract vacancies in Bangui and Bamako · December 11, 2026
 
 The European External Action Service (EEAS) calls close on December 23, 2026 at 17:00 in Brussels (16:00 UTC). Their published rosters distinguish posts open to individual EU citizens under contract from posts that require a national secondment. Five reviewed civilian posts in Bangui and two in Bamako carry the direct-contract indicator. Applicants should consult the original notice for qualifications and posting conditions.
