@@ -9,6 +9,54 @@ from utils.translation_text import ListingField, facts_preserved, fixed_translat
 
 
 class EmploymentTermsTests(unittest.TestCase):
+    def test_embassy_internship_compensation_recipient_and_eligibility(self):
+        from utils.internship_translation import TERMS, embassy_internship_title, internship_allowance, internship_summary
+
+        description = ("Paid embassy internship. Applicants must have Dutch nationality and remain "
+                       "enrolled at a recognized educational institution throughout the internship. "
+                       "See the employer’s notice for the specific course and language requirements.")
+        app = Flask(__name__)
+        app.config.update(LOCAL_TRANSLATION_ENABLED=False)
+        self.assertEqual(set(TERMS), set(LANGUAGES))
+        with app.app_context():
+            for city in ("Kampala", "Maputo", "Example City"):
+                for lang in LANGUAGES:
+                    for summary in (True, False):
+                        original = {"title": f"Stage bij de Nederlandse Ambassade te {city}",
+                                    "source": "werkenstages", "description": description,
+                                    "salary_text": "EUR 800 per month (internship allowance)"}
+                        row = original.copy()
+                        translate_listings([row], lang, summary=summary)
+                        t = row["translation"]
+                        self.assertTrue(t["complete"], (lang, city, t))
+                        self.assertTrue(t["reviewed"], (lang, city, t))
+                        for key in ("title", "description", "salary_text"):
+                            self.assertEqual(row[key], original[key])
+                        fields = t["fields"]
+                        self.assertIn(city, fields.get("title", row["title"]))
+                        self.assertTrue(facts_preserved(row["salary_text"], fields.get("salary_text", row["salary_text"])))
+                        if lang == "vi":
+                            self.assertEqual(fields["title"], f"Thực tập tại Đại sứ quán Hà Lan ở {city}")
+                            self.assertEqual(fields["salary_text"], "Thực tập sinh nhận phụ cấp 800 EUR mỗi tháng.")
+                            if not summary:
+                                self.assertIn("Kỳ thực tập có phụ cấp tại đại sứ quán.", fields["description"])
+                                self.assertIn("phải có quốc tịch Hà Lan", fields["description"])
+                                self.assertIn("trong suốt thời gian thực tập", fields["description"])
+                                self.assertIn("xem thông báo của nhà tuyển dụng", fields["description"])
+        self.assertEqual(internship_allowance("USD 650 per month (internship allowance)", "vi"),
+                         "Thực tập sinh nhận phụ cấp 650 USD mỗi tháng.")
+        self.assertEqual(internship_allowance("EUR 812.5 per month (internship allowance)", "vi"),
+                         "Thực tập sinh nhận phụ cấp 812.5 EUR mỗi tháng.")
+        self.assertEqual(internship_summary("Paid embassy internship.", "vi", "other"),
+                         "Kỳ thực tập có phụ cấp tại đại sứ quán.")
+        for text in ("EUR 800 per month (internship fee)", "EUR 800 per year (internship allowance)",
+                     "EUR 800 per month (internship allowance) if eligible", "EUR 0 per month (internship allowance)"):
+            self.assertIsNone(internship_allowance(text, "vi"))
+        self.assertIsNone(internship_summary(description, "vi", "other"))
+        self.assertIsNone(internship_summary("Unpaid embassy internship.", "vi", "werkenstages"))
+        self.assertIsNone(internship_summary(description.replace("must", "need not"), "vi", "werkenstages"))
+        self.assertIsNone(embassy_internship_title("Stage bij de Nederlandse Ambassade te Kampala (unpaid)", "vi", "werkenstages"))
+
     def test_english_contact_and_benefit_labels_remain_complete_and_scoped(self):
         from utils.english_listing_translation import english_short_statement
         from utils.site_language import ui_text

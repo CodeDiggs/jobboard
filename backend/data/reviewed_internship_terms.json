@@ -1,0 +1,72 @@
+{
+  "en": {
+    "title": "Internship at the Dutch embassy in {place}",
+    "paid": "Paid embassy internship.",
+    "eligibility": "Applicants must have Dutch nationality and remain enrolled at a recognized educational institution throughout the internship.",
+    "reference": "See the employer’s notice for the specific course and language requirements.",
+    "allowance": "Interns receive {amount} {currency} per month as an internship allowance."
+  },
+  "cs": {
+    "title": "Stáž na nizozemském velvyslanectví – {place}",
+    "paid": "Placená stáž na velvyslanectví.",
+    "eligibility": "Uchazeči musí mít nizozemskou státní příslušnost a po celou dobu stáže být zapsáni v uznané vzdělávací instituci.",
+    "reference": "Konkrétní požadavky na studijní obor a jazykové znalosti jsou uvedeny v oznámení zaměstnavatele.",
+    "allowance": "Stážisté dostávají příspěvek na stáž ve výši {amount} {currency} měsíčně."
+  },
+  "de": {
+    "title": "Praktikum an der niederländischen Botschaft in {place}",
+    "paid": "Praktikum mit Vergütung an einer Botschaft.",
+    "eligibility": "Bewerbende müssen die niederländische Staatsangehörigkeit besitzen und während des gesamten Praktikums an einer anerkannten Bildungseinrichtung eingeschrieben sein.",
+    "reference": "Die konkreten Anforderungen an Studienfach und Sprachkenntnisse stehen in der Ausschreibung des Arbeitgebers.",
+    "allowance": "Praktikanten erhalten eine Praktikumsvergütung von {amount} {currency} pro Monat."
+  },
+  "es": {
+    "title": "Prácticas en la embajada de los Países Bajos en {place}",
+    "paid": "Prácticas remuneradas en una embajada.",
+    "eligibility": "Los solicitantes deben tener la nacionalidad neerlandesa y permanecer matriculados en un centro educativo reconocido durante todo el período de prácticas.",
+    "reference": "Consulte el anuncio del empleador para conocer los requisitos específicos de estudios e idiomas.",
+    "allowance": "Los becarios reciben una asignación de {amount} {currency} al mes por las prácticas."
+  },
+  "fr": {
+    "title": "Stage à l’ambassade des Pays-Bas à {place}",
+    "paid": "Stage rémunéré en ambassade.",
+    "eligibility": "Les candidats doivent avoir la nationalité néerlandaise et rester inscrits dans un établissement d’enseignement reconnu pendant toute la durée du stage.",
+    "reference": "Consultez l’annonce de l’employeur pour connaître les exigences précises de formation et de langues.",
+    "allowance": "Les stagiaires perçoivent une indemnité de stage de {amount} {currency} par mois."
+  },
+  "ms": {
+    "title": "Latihan industri di Kedutaan Belanda di {place}",
+    "paid": "Latihan industri berelaun di kedutaan.",
+    "eligibility": "Pemohon mesti mempunyai kewarganegaraan Belanda dan kekal berdaftar di institusi pendidikan yang diiktiraf sepanjang tempoh latihan.",
+    "reference": "Rujuk iklan majikan untuk syarat khusus bidang pengajian dan bahasa.",
+    "allowance": "Pelatih menerima elaun latihan industri sebanyak {amount} {currency} sebulan."
+  },
+  "vi": {
+    "title": "Thực tập tại Đại sứ quán Hà Lan ở {place}",
+    "paid": "Kỳ thực tập có phụ cấp tại đại sứ quán.",
+    "eligibility": "Ứng viên phải có quốc tịch Hà Lan và duy trì tình trạng ghi danh tại một cơ sở giáo dục được công nhận trong suốt thời gian thực tập.",
+    "reference": "Vui lòng xem thông báo của nhà tuyển dụng để biết yêu cầu cụ thể về ngành học và ngoại ngữ.",
+    "allowance": "Thực tập sinh nhận phụ cấp {amount} {currency} mỗi tháng."
+  },
+  "ja": {
+    "title": "{place}のオランダ大使館でのインターンシップ",
+    "paid": "手当が支給される大使館でのインターンシップ。",
+    "eligibility": "応募者はオランダ国籍を有し、実習期間を通じて認定教育機関に在籍している必要があります。",
+    "reference": "専攻や語学力に関する具体的な要件は雇用主の募集案内をご確認ください。",
+    "allowance": "実習生にはインターンシップ手当として月額{amount} {currency}が支給されます。"
+  },
+  "zh-Hans": {
+    "title": "荷兰驻{place}大使馆实习",
+    "paid": "提供津贴的使馆实习。",
+    "eligibility": "申请人须具有荷兰国籍，并在整个实习期间保持在认可教育机构的学籍。",
+    "reference": "具体专业和语言要求请参阅雇主的招聘公告。",
+    "allowance": "实习生每月获得{amount} {currency}的实习津贴。"
+  },
+  "zh-Hant": {
+    "title": "荷蘭駐{place}大使館實習",
+    "paid": "提供津貼的使館實習。",
+    "eligibility": "申請人須具有荷蘭國籍，並在整個實習期間保持於認可教育機構的學籍。",
+    "reference": "具體科系與語言要求請參閱雇主的招募公告。",
+    "allowance": "實習生每月獲得{amount} {currency}的實習津貼。"
+  }
+}
