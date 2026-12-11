@@ -363,6 +363,7 @@
   "Your name": "您的姓名",
   "Your profile résumé changed. Reopen the application to review the current file.": "个人资料中的简历已更改。请重新打开申请并核对当前文件。",
   "Your résumé changed. Reload and retry.": "您的简历已更改。请刷新后重试。",
+  "Your résumé changed. Review the current file.": "您的简历已更改。请核对当前文件。",
   "You’re signed in as a job seeker. Use an employer account to post a listing or sponsor a banner.": "您当前使用求职者账户登录。发布职位或赞助横幅请使用雇主账户。",
   "active": "投放中",
   "closed": "已结束",

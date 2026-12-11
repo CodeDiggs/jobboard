@@ -375,6 +375,33 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(self.client.get(download, headers=self.employer).status_code, 404)
         self.assertEqual(self.client.get(applications, headers=self.employer).json, [])
 
+    def test_profile_download_matches_the_displayed_version(self):
+        path = "/api/me/resume/download"
+        first = self.upload(pdf(), "my-resume.pdf").json["resume"]["version"]
+        headers = {**self.seeker, "If-Match": f'"{first}"'}
+        original = self.client.get(path, headers=headers)
+        self.assertEqual(original.status_code, 200)
+        self.assertEqual(original.get_etag(), (first, False))
+        self.assertEqual(original.data, self.client.get(path, headers=self.seeker).data)
+
+        second = self.upload(pdf(2), "my-resume.pdf").json["resume"]["version"]
+        self.assertNotEqual(first, second)
+        stale = self.client.get(path, headers=headers)
+        self.assertEqual(stale.status_code, 412)
+        self.assertEqual(stale.json["code"], "resume_changed")
+        self.assertNotIn("Content-Disposition", stale.headers)
+        current = self.client.get(path, headers={**self.seeker, "If-Match": f'"{second}"'})
+        self.assertEqual(current.status_code, 200)
+        self.assertEqual(current.get_etag(), (second, False))
+        self.assertNotEqual(current.data, original.data)
+        self.assertEqual(current.data, self.client.get(path, headers=self.seeker).data)
+
+        self.client.delete("/api/me/resume", headers=self.seeker)
+        removed = self.client.get(path, headers={**self.seeker, "If-Match": f'"{second}"'})
+        self.assertEqual(removed.status_code, 412)
+        self.assertEqual(removed.json["code"], "resume_changed")
+        self.assertEqual(self.client.get(path, headers=self.seeker).status_code, 404)
+
     def test_upload_validation_roles_logout_and_early_closure(self):
         for data, name in ((b"fiction","resume.pdf"), (pdf(),"resume.txt"), (pdf(31),"long.pdf")):
             self.assertEqual(self.upload(data,name).status_code, 400)

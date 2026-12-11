@@ -64,6 +64,63 @@ def login(page, origin, path, email, password):
     expect(page.get_by_role("button", name="Log out", exact=True)).to_be_visible()
 
 
+def change_pdf(page, filename, pages):
+    page.locator('input[name="resume"]').set_input_files({
+        "name": filename, "mimeType": "application/pdf", "buffer": pdf(pages)})
+    with page.expect_response(lambda r: r.url.endswith("/api/me/resume") and r.request.method == "PUT") as saved:
+        page.get_by_role("button", name="Save résumé").click()
+    assert saved.value.status == 200
+    expect(page.get_by_text(filename, exact=True)).to_be_visible()
+
+
+def review_across_sessions(page, profile, client, seeker, employer, roster):
+    dialog = page.get_by_role("dialog")
+    sharing = dialog.get_by_role("checkbox")
+    submit = dialog.get_by_role("button", name="Submit application")
+    download = dialog.get_by_role("button", name="Download", exact=True)
+    sharing.check()
+    change_pdf(profile, "second-session.pdf", 3)
+    downloads = []
+    page.on("download", lambda item: downloads.append(item))
+    with page.expect_response(lambda r: r.url.endswith("/api/me/resume/download")) as outdated:
+        download.click()
+    assert outdated.value.status == 412 and outdated.value.json()["code"] == "resume_changed"
+    expect(dialog.get_by_text("second-session.pdf", exact=True)).to_be_visible()
+    expect(dialog.get_by_text("Your résumé changed. Review the current file.", exact=True)).to_be_visible()
+    expect(sharing).not_to_be_checked()
+    expect(submit).to_be_disabled()
+    assert not downloads and client.get(roster, headers=employer).json == []
+    with page.expect_download() as current:
+        download.click()
+    assert current.value.suggested_filename == "second-session.pdf"
+    assert current.value.path().read_bytes() == client.get("/api/me/resume/download", headers=seeker).data
+
+    # A replacement can retain the same filename. The form must still discard the earlier consent.
+    sharing.check()
+    change_pdf(profile, "second-session.pdf", 4)
+    with page.expect_response(lambda r: r.url.endswith("/applications") and r.request.method == "POST") as changed:
+        submit.click()
+    assert changed.value.status == 409 and changed.value.json()["code"] == "resume_changed"
+    expect(sharing).not_to_be_checked()
+    expect(submit).to_be_disabled()
+    expect(sharing).to_be_enabled()
+    assert client.get(roster, headers=employer).json == []
+
+    sharing.check()
+    profile.once("dialog", lambda confirmation: confirmation.accept())
+    profile.get_by_role("button", name="Delete", exact=True).click()
+    expect(profile.get_by_text("You haven’t uploaded a résumé yet.")).to_be_visible()
+    with page.expect_response(lambda r: r.url.endswith("/applications") and r.request.method == "POST") as missing:
+        submit.click()
+    assert missing.value.status == 409 and missing.value.json()["code"] == "resume_changed"
+    expect(dialog.get_by_label("Choose PDF")).to_be_visible()
+    expect(sharing).not_to_be_checked()
+    expect(sharing).to_be_disabled()
+    expect(submit).to_be_disabled()
+    expect(dialog.get_by_label("Your name")).to_have_value("Applicant A")
+    assert client.get(roster, headers=employer).json == []
+
+
 def exercise(browser, origin, app):
     client = agreed_client(app)
     owner_a, employer_a, employer_password = register(client, "employer", "employer-a")
@@ -90,6 +147,7 @@ def exercise(browser, origin, app):
     assert client.get(copy_b, headers=employer_a).status_code == 404
 
     context = browser.new_context(locale="en-US")
+    profile_context = browser.new_context(locale="en-US")
     employer_context = browser.new_context(locale="en-US")
     try:
         desk = employer_context.new_page()
@@ -107,13 +165,17 @@ def exercise(browser, origin, app):
         submit = dialog.get_by_role("button", name="Submit application")
         sharing.check()
         assert client.get(roster_a, headers=employer_a).json == []
-        dialog.get_by_label("Replace PDF").set_input_files({
-            "name": "fixture-2.pdf", "mimeType": "application/pdf", "buffer": pdf(2)})
-        dialog.get_by_role("button", name="Save résumé").click()
+        change_pdf(page, "fixture-2.pdf", 2)
         expect(dialog.get_by_text("fixture-2.pdf", exact=True)).to_be_visible()
         expect(sharing).not_to_be_checked()
         expect(submit).to_be_disabled()
         assert client.get(roster_a, headers=employer_a).json == []
+        profile_page = profile_context.new_page()
+        login(profile_page, origin, "/?view=account", "applicant-a@example.invalid", password)
+        review_across_sessions(page, profile_page, client, seeker_a, employer_a, roster_a)
+        change_pdf(page, "fixture-2.pdf", 2)
+        expect(sharing).not_to_be_checked()
+        expect(submit).to_be_disabled()
         sharing.check()
         submit.click()
         expect(dialog.get_by_text("Application submitted. You can manage it in My account.")).to_be_visible()
@@ -157,6 +219,7 @@ def exercise(browser, origin, app):
         assert client.get(copy_b, headers=employer_b).data == control_pdf
     finally:
         employer_context.close()
+        profile_context.close()
         context.close()
 
 
@@ -182,7 +245,7 @@ def run_browser_case(exercise_case):
 
 def run():
     run_browser_case(exercise)
-    print("Passed version-specific consent, employer dashboard refresh and download, "
+    print("Passed cross-session résumé replacement and deletion, version-specific downloads and consent, "
           "immutable submission, withdrawal and two-employer isolation.")
 
 

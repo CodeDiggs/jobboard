@@ -143,7 +143,7 @@ def run(base_uri, folder, binaries):
                 other_roster, other_job = listing(fixture_app, other_id, "Shared-storage fixture B")
 
             version = upload(seeker, first, 1)
-            original = request(seeker, "GET", second, profile).content
+            original = request(seeker, "GET", second, profile, headers={"If-Match": f'"{version}"'}).content
             assert original.startswith(b"%PDF-")
             request(owner, "GET", second, profile, 403)
             assert request(owner, "GET", first, roster).json() == []
@@ -158,8 +158,10 @@ def run(base_uri, folder, binaries):
             request(other, "GET", first, attachment, 404)
             request(owner, "GET", second, other_file, 404)
 
-            upload(seeker, second, 2)
-            replacement = request(seeker, "GET", first, profile).content
+            new_version = upload(seeker, second, 2)
+            stale = request(seeker, "GET", first, profile, 412, headers={"If-Match": f'"{version}"'})
+            assert stale.json()["code"] == "resume_changed"
+            replacement = request(seeker, "GET", first, profile, headers={"If-Match": f'"{new_version}"'}).content
             assert replacement.startswith(b"%PDF-") and replacement != original
             assert request(owner, "GET", second, attachment).content == original
             with psycopg.connect(uri) as connection:
