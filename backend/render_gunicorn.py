@@ -14,7 +14,7 @@ control_socket_disable = True
 def post_worker_init(worker):
     from utils.live_board import LiveBoard
     app = worker.asgi
-    worker.asgi = LiveBoard(app)
+    worker.asgi = LiveBoard(app, worker_running=lambda: worker.alive)
     if os.environ.get("JOBBOARD_ENV") == "production" and not app.config.get("PUBLIC_PREVIEW"):
         from utils.visa_monitor import run_loop as run_visa_monitor
         Thread(target=run_visa_monitor, args=(app,), daemon=True, name="visa-monitor").start()

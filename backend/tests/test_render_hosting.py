@@ -155,6 +155,48 @@ class RenderTests(unittest.TestCase):
             with self.subTest(key=key), patch.dict(os.environ, {key: value}), self.assertRaises(RuntimeError):
                 create_web_app()
 
+    def test_worker_shutdown_finishes_current_and_late_listing_streams(self):
+        app = create_web_app()
+        receipt = agreed_client(app).get_cookie(RECEIPT)
+        scope = {"type": "http", "path": "/api/listing-events", "method": "GET",
+                 "headers": [(b"cookie", f"{RECEIPT}={receipt.value}".encode())]}
+
+        async def exercise():
+            running = Event()
+            running.set()
+            server = LiveBoard(app, worker_running=running.is_set)
+            server.revision = "fixture-version"
+            frames = [[], [], []]
+            received = [asyncio.Event() for _ in frames]
+
+            async def stream(index):
+                async def send(message):
+                    frames[index].append(message)
+                    if b"data: fixture-version" in message.get("body", b""):
+                        received[index].set()
+
+                await server(scope, asyncio.Event().wait, send)
+
+            subscribers = [asyncio.create_task(stream(i)) for i in range(2)]
+            try:
+                await asyncio.wait_for(asyncio.gather(received[0].wait(), received[1].wait()), 2)
+                running.clear()
+                await server.watch()
+                await asyncio.wait_for(asyncio.gather(*subscribers), 2)
+                await asyncio.wait_for(stream(2), 2)
+            finally:
+                for task in subscribers:
+                    task.cancel()
+                await asyncio.gather(*subscribers, return_exceptions=True)
+            for messages in frames:
+                self.assertEqual(messages[0]["status"], 200)
+                self.assertIn(b"retry: 3000", messages[1]["body"])
+                self.assertEqual(messages[-1], {"type": "http.response.body", "body": b"", "more_body": False})
+            self.assertFalse(server.listeners)
+            self.assertFalse(received[2].is_set())
+
+        asyncio.run(exercise())
+
     def test_busy_listing_requests_leave_navigation_and_database_health_available(self):
         app = create_web_app()
         cookie = agreed_client(app).get_cookie(RECEIPT)
