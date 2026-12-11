@@ -385,6 +385,30 @@
           "01/07/2026",
           "28/2026/TT-BTC"
         ]
+      },
+      {
+        "id": "vn-exemption-325-signed",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/325_nq-cp_12102026-signed.signed.pdf",
+        "heading": "Chính phủ — Nghị quyết 325/NQ-CP ngày 12/10/2026, Điều 1–4 (bản ký, trang 1–3)",
+        "anchor": "325/NQ-CP",
+        "language": "vi",
+        "format": "pdf",
+        "monitoring": "manual",
+        "monitoring_reason": "Official signed scan visually verified; machine-readable text not established. The associated official Government news source is the automatic monitoring candidate."
+      },
+      {
+        "id": "vn-exemption-325-government",
+        "url": "https://baochinhphu.vn/thi-diem-mien-thi-thuc-cho-cong-dan-trung-quoc-di-du-lich-theo-doan-den-khanh-hoa-102261012185353656.htm",
+        "heading": "Báo Điện tử Chính phủ — Nghị quyết 325/NQ-CP: thí điểm miễn thị thực theo đoàn đến Khánh Hòa",
+        "anchor": "Nghị quyết số 325/NQ-CP",
+        "language": "vi",
+        "root_selector": "body",
+        "keep_forms": true,
+        "required": [
+          "Cảng hàng không quốc tế Cam Ranh",
+          "31/12/2027",
+          "không quá 30 ngày"
+        ]
       }
     ],
     "claims": [
@@ -392,20 +416,26 @@
         "id": "vn-visit",
         "topic": "visit",
         "text": {
-          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work. Resolution 44/NQ-CP covers eligible citizens of its listed 12 countries for 45 days regardless of purpose, subject to entry conditions, through 14 March 2028; Resolution 229/NQ-CP covers a different list for tourism, for 45 days, from 15 August 2025 through 14 August 2028. Check the official texts; these examples are not the complete exemption list.",
-          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc. Nghị quyết 44/NQ-CP miễn thị thực 45 ngày cho công dân đủ điều kiện của 12 nước được liệt kê, không phân biệt mục đích nhập cảnh, đến hết ngày 14/03/2028 nếu đáp ứng điều kiện nhập cảnh; Nghị quyết 229/NQ-CP miễn thị thực 45 ngày cho một danh sách quốc tịch khác theo mục đích du lịch, từ 15/08/2025 đến hết ngày 14/08/2028. Hãy tra văn bản chính thức; đây không phải toàn bộ danh mục miễn thị thực."
+          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work. Resolution 44/NQ-CP covers eligible citizens of its listed 12 countries for 45 days regardless of purpose, subject to entry conditions, through 14 March 2028; Resolution 229/NQ-CP covers a different list for tourism, for 45 days, from 15 August 2025 through 14 August 2028. Check the official texts; these examples are not the complete exemption list. A separate pilot under Resolution 325/NQ-CP runs from 12 October 2026 through 31 December 2027 for eligible mainland Chinese citizens with valid ordinary passports, not Hong Kong or Macao SAR passports. It is limited to tours of up to 30 days organized by Vietnamese international tour operators, groups of at least two, direct flights from mainland China to Cam Ranh International Airport, entry and departure through that same airport, and travel within Khánh Hòa province. Confirm implementation and operator eligibility before booking; this is neither a nationwide tourist exemption nor a work route.",
+          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc. Nghị quyết 44/NQ-CP miễn thị thực 45 ngày cho công dân đủ điều kiện của 12 nước được liệt kê, không phân biệt mục đích nhập cảnh, đến hết ngày 14/03/2028 nếu đáp ứng điều kiện nhập cảnh; Nghị quyết 229/NQ-CP miễn thị thực 45 ngày cho một danh sách quốc tịch khác theo mục đích du lịch, từ 15/08/2025 đến hết ngày 14/08/2028. Hãy tra văn bản chính thức; đây không phải toàn bộ danh mục miễn thị thực. Theo Nghị quyết 325/NQ-CP, từ ngày 12/10/2026 đến hết ngày 31/12/2027 có chương trình thí điểm riêng cho công dân Trung Quốc đại lục đủ điều kiện, mang hộ chiếu phổ thông còn giá trị (không áp dụng cho hộ chiếu Hồng Kông hay Ma Cao). Chỉ áp dụng cho tour trọn gói tối đa 30 ngày do doanh nghiệp lữ hành quốc tế của Việt Nam tổ chức, đoàn ít nhất hai người, bay thẳng từ Trung Quốc đại lục đến sân bay quốc tế Cam Ranh, nhập cảnh và xuất cảnh qua cùng sân bay đó, và chỉ du lịch trong tỉnh Khánh Hòa. Hãy xác nhận cách thực hiện và điều kiện của doanh nghiệp lữ hành trước khi đặt tour; đây không phải diện miễn thị thực du lịch trên toàn quốc hay diện lao động."
         },
         "sources": [
           "vn-exemptions-v2",
           "vn-evisa-information",
           "vn-entry-law",
           "vn-exemption-44-canonical",
-          "vn-exemption-229-canonical"
+          "vn-exemption-229-canonical",
+          "vn-exemption-325-signed",
+          "vn-exemption-325-government"
         ],
         "locators": {
           "vn-entry-law": {
             "fragment": "#page=9",
             "label": "Điều 8–9; thời hạn và ký hiệu thị thực (PDF trang 9–10)"
+          },
+          "vn-exemption-325-signed": {
+            "fragment": "#page=2",
+            "label": "Nghị quyết 325/NQ-CP, Điều 1–4 (bản ký, trang 1–3)"
           }
         }
       },
@@ -817,6 +847,42 @@
         "required": [
           "Latest version"
         ]
+      },
+      {
+        "id": "au-bridging-2026-law",
+        "url": "https://www.legislation.gov.au/F2026L01690/asmade/2026-12-04/text/original/epub/OEBPS/document_1/document_1.html",
+        "heading": "Federal Register — F2026L01690, section 2, Schedule 1 items 1–4 and transitional provision 17301",
+        "anchor": "Migration Amendment (Bridging Visa Reform) Regulations 2026",
+        "required": [
+          "5 December 2026",
+          "1301(3)(c)",
+          "1302(3)(bab)",
+          "1303(3)(c)",
+          "17301"
+        ]
+      },
+      {
+        "id": "au-onshore-charge-2026-law",
+        "url": "https://www.legislation.gov.au/F2026L01607/asmade/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html",
+        "heading": "Federal Register — F2026L01607, regulation 2.12C(10)–(11), Schedule 13 provision 16901",
+        "anchor": "Onshore application charge",
+        "required": [
+          "28 November 2026",
+          "The amount of the onshore application charge is $1 500",
+          "16901"
+        ]
+      },
+      {
+        "id": "au-student-reform-2026-law",
+        "url": "https://www.legislation.gov.au/F2026L01347/asmade/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html",
+        "heading": "Federal Register — F2026L01347, section 2, Schedule 1 item 1222(3)(aa), (3A), clause 500.411 and transitional provision 16601",
+        "anchor": "Migration Amendment (Student Visa Reform) Regulations 2026",
+        "required": [
+          "2 October 2026",
+          "1222(3)(aa)",
+          "500.411",
+          "16601"
+        ]
       }
     ],
     "claims": [
@@ -852,15 +918,16 @@
         "id": "au-search",
         "topic": "search",
         "text": {
-          "en": "The subclass 600 Business Visitor stream permits general employment inquiries, not unrestricted job-seeking or productive work. Verify that interviews fit the visa conditions; an offer does not authorize work. Under F2026L01503, visitor visa applications lodged on or after 28 November 2026 for subclasses 600 (all streams), 601 and 651 must carry condition 8503 (No Further Stay). This generally prevents a valid application for another substantive visa while in Australia, except a protection visa, unless an applicable waiver is granted. The amendment does not retrospectively impose this condition on earlier applications; existing visa conditions still matter. Confirm your grant and plan to apply from outside Australia if required.",
-          "vi": "Diện Business Visitor subclass 600 cho phép tìm hiểu thông tin việc làm, không phải quyền tìm việc hoặc làm việc thực tế không hạn chế. Hãy xác nhận việc dự phỏng vấn phù hợp với điều kiện thị thực; lời mời làm việc không tạo quyền lao động. Theo văn bản F2026L01503, hồ sơ xin thị thực thăm viếng nộp từ ngày 28/11/2026 trở đi thuộc subclass 600 (tất cả các diện), 601 và 651 bắt buộc có điều kiện 8503 (No Further Stay — không được ở lại theo diện thị thực khác). Điều kiện này thường ngăn việc nộp hồ sơ hợp lệ xin thị thực thực chất khác khi còn ở Úc, trừ thị thực bảo hộ hoặc trường hợp được miễn điều kiện theo quy định. Sửa đổi không áp dụng hồi tố cho hồ sơ nộp trước đó; vẫn cần xem điều kiện thị thực hiện có. Hãy kiểm tra thị thực đã cấp và chuẩn bị nộp hồ sơ từ ngoài Úc nếu được yêu cầu."
+          "en": "The subclass 600 Business Visitor stream permits general employment inquiries, not unrestricted job-seeking or productive work. Verify that interviews fit the visa conditions; an offer does not authorize work. Under F2026L01503, visitor visa applications lodged on or after 28 November 2026 for subclasses 600 (all streams), 601 and 651 must carry condition 8503 (No Further Stay). This generally prevents a valid application for another substantive visa while in Australia, except a protection visa, unless an applicable waiver is granted. The amendment does not retrospectively impose this condition on earlier applications; existing visa conditions still matter. Confirm your grant and plan to apply from outside Australia if required. For Bridging A, B or C applications from 5 December 2026 that rely on a substantive visa application, F2026L01690 requires the underlying visa to be of a type that can be granted while the applicant is in Australia. The new bridging-application requirement applies even if that underlying application was made earlier. Do not rely on an offshore-only visa application to obtain bridging status or assume any permission to work.",
+          "vi": "Diện Business Visitor subclass 600 cho phép tìm hiểu thông tin việc làm, không phải quyền tìm việc hoặc làm việc thực tế không hạn chế. Hãy xác nhận việc dự phỏng vấn phù hợp với điều kiện thị thực; lời mời làm việc không tạo quyền lao động. Theo văn bản F2026L01503, hồ sơ xin thị thực thăm viếng nộp từ ngày 28/11/2026 trở đi thuộc subclass 600 (tất cả các diện), 601 và 651 bắt buộc có điều kiện 8503 (No Further Stay — không được ở lại theo diện thị thực khác). Điều kiện này thường ngăn việc nộp hồ sơ hợp lệ xin thị thực thực chất khác khi còn ở Úc, trừ thị thực bảo hộ hoặc trường hợp được miễn điều kiện theo quy định. Sửa đổi không áp dụng hồi tố cho hồ sơ nộp trước đó; vẫn cần xem điều kiện thị thực hiện có. Hãy kiểm tra thị thực đã cấp và chuẩn bị nộp hồ sơ từ ngoài Úc nếu được yêu cầu. Từ ngày 05/12/2026, nếu xin thị thực bắc cầu (Bridging A, B hoặc C) dựa trên hồ sơ xin một loại thị thực chính, văn bản F2026L01690 yêu cầu loại thị thực chính đó phải có thể được cấp khi người nộp đang ở Úc. Quy định áp dụng cho hồ sơ xin thị thực bắc cầu nộp từ ngày này, kể cả khi hồ sơ xin thị thực chính đã nộp trước đó. Đừng cho rằng nộp hồ sơ xin thị thực chỉ có thể được cấp ngoài Úc sẽ tạo quyền ở lại theo diện bắc cầu hoặc quyền làm việc."
         },
         "sources": [
           "au-business",
           "au-sid",
           "au-work-rights",
           "au-visitor-8503-law",
-          "au-visitor-8503-explanation"
+          "au-visitor-8503-explanation",
+          "au-bridging-2026-law"
         ],
         "locators": {}
       },
@@ -881,12 +948,13 @@
         "id": "au-study",
         "topic": "study",
         "text": {
-          "en": "Visitors may generally study for up to three months. Subclass 500 is the usual visa for longer study and requires the appropriate enrolment confirmation and other eligibility evidence, including health insurance unless exempt. Stay can be up to six years depending on course and grant. Most eligible student visa holders can work up to 48 hours per fortnight during course sessions after the course begins, with different conditions for research master's and doctoral students. Check the grant for exact limits.",
-          "vi": "Khách du lịch thường có thể học tối đa ba tháng. Subclass 500 là diện thông thường để học dài hạn, cần giấy xác nhận ghi danh phù hợp và các bằng chứng đủ điều kiện khác, kể cả bảo hiểm y tế nếu không được miễn. Có thể lưu trú tối đa sáu năm tùy khóa học và quyết định cấp thị thực. Phần lớn người có thị thực du học đủ điều kiện được làm tối đa 48 giờ mỗi hai tuần khi đang trong kỳ học sau khi khóa học bắt đầu; học viên cao học nghiên cứu và nghiên cứu sinh tiến sĩ có điều kiện khác. Hãy xem giới hạn trong thị thực đã cấp."
+          "en": "Visitors may generally study for up to three months. Subclass 500 is the usual visa for longer study and requires the appropriate enrolment confirmation and other eligibility evidence, including health insurance unless exempt. Stay can be up to six years depending on course and grant. Most eligible student visa holders can work up to 48 hours per fortnight during course sessions after the course begins, with different conditions for research master's and doctoral students. Check the grant for exact limits. Under F2026L01347, for applications from 2 October 2026, people already holding subclass 500 who seek a new subclass 500 as the primary student normally must apply outside Australia and, when required to apply offshore under this provision, must also be outside Australia for grant. Exceptions for certain existing primary students include Defence, Foreign Affairs and school students, and any class separately specified under the regulations. Dependent applications and other in-country eligibility conditions also have separate restrictions; check before assuming you can renew or change from a dependent to a primary student in Australia.",
+          "vi": "Khách du lịch thường có thể học tối đa ba tháng. Subclass 500 là diện thông thường để học dài hạn, cần giấy xác nhận ghi danh phù hợp và các bằng chứng đủ điều kiện khác, kể cả bảo hiểm y tế nếu không được miễn. Có thể lưu trú tối đa sáu năm tùy khóa học và quyết định cấp thị thực. Phần lớn người có thị thực du học đủ điều kiện được làm tối đa 48 giờ mỗi hai tuần khi đang trong kỳ học sau khi khóa học bắt đầu; học viên cao học nghiên cứu và nghiên cứu sinh tiến sĩ có điều kiện khác. Hãy xem giới hạn trong thị thực đã cấp. Theo văn bản F2026L01347, với hồ sơ nộp từ ngày 02/10/2026, người đang có subclass 500 muốn xin subclass 500 mới với tư cách du học sinh chính thường phải nộp hồ sơ khi ở ngoài Úc. Nếu phải nộp ngoài Úc theo quy định này thì cũng phải ở ngoài Úc khi được cấp thị thực. Một số người đang là du học sinh chính thuộc diện ngoại lệ, như học sinh phổ thông, học viên chương trình Quốc phòng, Ngoại giao và nhóm được quy định riêng. Hồ sơ của người đi kèm và điều kiện nộp hồ sơ trong nước cũng có hạn chế riêng; hãy kiểm tra trước khi dự định xin thị thực mới hoặc chuyển từ diện đi kèm sang du học sinh chính khi đang ở Úc."
         },
         "sources": [
           "au-visitor",
-          "au-student"
+          "au-student",
+          "au-student-reform-2026-law"
         ],
         "locators": {}
       },
@@ -908,22 +976,23 @@
         "id": "au-fees",
         "topic": "fees",
         "text": {
-          "en": "The offshore Tourist stream (subclass 600) lists a base application charge from A$250; concessions and applicant-specific charges can apply. Subclass 771 Transit is free. Student and employer-sponsored visa costs vary with the route and applicant circumstances and may include additional charges. Use the Department of Home Affairs visa pricing information and estimator for a current quote before paying.",
-          "vi": "Diện du lịch subclass 600 nộp ngoài Úc công bố lệ phí hồ sơ cơ bản từ 250 đô la Úc; có thể có ưu đãi hoặc khoản phí riêng theo từng người nộp. Thị thực quá cảnh subclass 771 miễn lệ phí. Chi phí thị thực du học và lao động có doanh nghiệp bảo lãnh tùy diện và hoàn cảnh hồ sơ, có thể phát sinh phụ phí. Hãy tra thông tin lệ phí và công cụ tính phí của Bộ Nội vụ Úc để biết mức phí hiện hành trước khi thanh toán."
+          "en": "The offshore Tourist stream (subclass 600) lists a base application charge from A$250; concessions and applicant-specific charges can apply. Subclass 771 Transit is free. Student and employer-sponsored visa costs vary with the route and applicant circumstances and may include additional charges. Use the Department of Home Affairs visa pricing information and estimator for a current quote before paying. For eligible visa applications made from 28 November 2026, F2026L01607 adds an A$1,500 onshore application charge to specified visa classes and first-instalment charge categories, including certain Student (500/590) and Temporary Graduate (485) applications. It can also apply to combined applicants if they or the primary applicant are in Australia. The statutory fee components determine liability; some passport and course categories are exempt, including qualifying subclass 500 ASEAN passport holders or English-language/non-award course applicants. This is not a blanket charge on all visas or all students; check the actual fee category before applying.",
+          "vi": "Diện du lịch subclass 600 nộp ngoài Úc công bố lệ phí hồ sơ cơ bản từ 250 đô la Úc; có thể có ưu đãi hoặc khoản phí riêng theo từng người nộp. Thị thực quá cảnh subclass 771 miễn lệ phí. Chi phí thị thực du học và lao động có doanh nghiệp bảo lãnh tùy diện và hoàn cảnh hồ sơ, có thể phát sinh phụ phí. Hãy tra thông tin lệ phí và công cụ tính phí của Bộ Nội vụ Úc để biết mức phí hiện hành trước khi thanh toán. Với hồ sơ thuộc diện áp dụng nộp từ ngày 28/11/2026, văn bản F2026L01607 quy định thêm khoản phí nộp hồ sơ tại Úc là 1.500 đô la Úc cho một số loại thị thực và nhóm lệ phí đợt đầu, trong đó có một số hồ sơ Student (500/590) và Temporary Graduate (485). Khoản phí cũng có thể áp dụng cho người nộp chung hồ sơ nếu họ hoặc đương đơn chính đang ở Úc. Việc có phải đóng phí hay không tùy nhóm lệ phí theo luật; một số diện được miễn, gồm người xin subclass 500 đủ điều kiện có hộ chiếu nước ASEAN hoặc học chương trình tiếng Anh hay khóa học không cấp văn bằng. Đây không phải khoản phí áp dụng chung cho mọi thị thực hoặc mọi du học sinh; hãy xác nhận nhóm lệ phí thực tế trước khi nộp hồ sơ."
         },
         "sources": [
           "au-visitor",
           "au-transit",
           "au-student",
           "au-sid",
-          "au-fees"
+          "au-fees",
+          "au-onshore-charge-2026-law"
         ],
         "locators": {}
       }
     ],
     "additional_attributions": [
       {
-        "name": "Commonwealth of Australia — Federal Register of Legislation",
+        "name": "Commonwealth of Australia — based on content from the Federal Register of Legislation at 11 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
         "license": "CC BY 4.0 International",
         "url": "https://www.legislation.gov.au/terms-of-use"
       }
