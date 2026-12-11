@@ -49,9 +49,12 @@ def source_facts(city, ref):
     data = next(json.loads(x.get_text(), strict=False) for x in soup.select('script[type="application/ld+json"]')
                 if isinstance(json.loads(x.get_text(), strict=False), dict) and
                 json.loads(x.get_text(), strict=False).get("@type") == "JobPosting")
-    assert data["title"].casefold() == f"stage bij de nederlandse ambassade te {city}".casefold()
+    assert data["title"].strip().casefold() == f"stage bij de nederlandse ambassade te {city}".casefold()
     assert data.get("employmentType") == "INTERN"
-    assert data["hiringOrganization"]["name"] == "Ministerie van Buitenlandse Zaken"
+    employer = data["hiringOrganization"]["name"]
+    # The importer strips surrounding whitespace. Keep the exact employer
+    # identity, but do not reject the same official name with formatting space.
+    assert employer.strip() == "Ministerie van Buitenlandse Zaken", f"unexpected employer: {employer!r}"
     pay = data["baseSalary"]
     assert pay["currency"] == "EUR" and pay["value"]["value"] == 800 and pay["value"]["unitText"] == "MONTH"
     requirements = plain(soup.select_one("#dit_vragen_wij_anchor"))
@@ -60,7 +63,7 @@ def source_facts(city, ref):
     if city == "Kampala":
         assert bachelor
     # Only facts/booleans are logged. Full publisher prose stays on the original.
-    return url, data["title"], {"amount": 800, "currency": "EUR", "period": "MONTH",
+    return url, data["title"].strip(), {"amount": 800, "currency": "EUR", "period": "MONTH",
                                 "dutch_and_english": True, "bachelor_phase_completed_required": bachelor}
 
 

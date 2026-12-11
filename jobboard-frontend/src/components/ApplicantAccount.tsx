@@ -54,6 +54,8 @@ export function DirectApplication({ id, company }: { id: string | number; compan
   const { t, feedback } = useLocale();
   const { user } = useAuth();
   const [resumeVersion, setResumeVersion] = useState<string | null>(null);
+  const [consentedVersion, setConsentedVersion] = useState<string | null>(null);
+  const consented = resumeVersion !== null && consentedVersion === resumeVersion;
   const [sent, setSent] = useState(false);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -63,10 +65,13 @@ export function DirectApplication({ id, company }: { id: string | number; compan
   if (!open) return <button className="primary-button" onClick={() => setOpen(true)}>{t("Apply with my résumé")}</button>;
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!consented) return;
     const data = new FormData(event.currentTarget);
     setBusy(true); setError("");
     try {
-      await privateRequest("/jobs/" + id + "/applications", "POST", { name: data.get("name"), consent: data.has("consent"), resume_version: resumeVersion });
+      await privateRequest("/jobs/" + id + "/applications", "POST", {
+        name: data.get("name"), consent: true, resume_version: consentedVersion,
+      });
       setSent(true);
     } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
   }
@@ -74,10 +79,11 @@ export function DirectApplication({ id, company }: { id: string | number; compan
     <ResumeEditor identity={String(user.id)} applying onReady={setResumeVersion} />
     <form className="auth-form" onSubmit={submit}>
       <label>{t("Your name")}<input name="name" autoComplete="name" maxLength={120} required /></label>
-      <label className="consent"><input name="consent" type="checkbox" required />
+      <label className="consent"><input name="consent" type="checkbox" required disabled={!resumeVersion}
+        checked={consented} onChange={event => setConsentedVersion(event.target.checked ? resumeVersion : null)} />
         <span>{t("Share my name, {email}, and a copy of my résumé with {company} for this job.", { email: user.email, company })}</span></label>
       {error && <p className="error-text" role="alert">{feedback(error)}</p>}
-      <button className="primary-button" disabled={busy || !resumeVersion}>{t(busy ? "Submitting…" : "Submit application")}</button>
+      <button className="primary-button" disabled={busy || !consented}>{t(busy ? "Submitting…" : "Submit application")}</button>
     </form>
   </div>;
 }

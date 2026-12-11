@@ -7,6 +7,7 @@ from utils.source_policy import CATALOG, attribution
 
 
 class VisitorAgreement(db.Model):
+    __bind_key__ = "agreements"
     id = db.Column(db.String(32), primary_key=True)
     edition = db.Column(db.String(80), nullable=False)
     language = db.Column(db.String(12), nullable=False)
