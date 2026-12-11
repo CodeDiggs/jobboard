@@ -297,6 +297,22 @@ class MarketplaceTests(unittest.TestCase):
         self.event("checkout.session.async_payment_failed", {**paid2, "payment_status": "unpaid"})
         self.assertEqual(len(self.client.get("/api/banners").json), 1)
 
+    def test_live_checkout_requires_the_mode_the_employer_reviewed(self):
+        order = self.draft("standard")
+        path = f'/api/placements/{order["id"]}/checkout'
+        self.app.config["STRIPE_SECRET_KEY"] = "sk_live_fixture"
+        with patch("utils.placement_billing.stripe_client") as provider:
+            for body in (None, {}, {"checkout_mode": "test"}, {"checkout_mode": None}):
+                response = self.client.post(path, headers=self.employer, json=body)
+                self.assertEqual(response.status_code, 409)
+                self.assertEqual(response.json["code"], "checkout_mode_changed")
+            provider.assert_not_called()
+            with self.app.app_context():
+                saved = db.session.get(Placement, order["id"])
+                self.assertEqual((saved.status, saved.attempt, saved.session_id), ("draft", 1, None))
+                self.assertEqual(EmployerBillingCustomer.query.count(), 0)
+                self.assertEqual(PlacementPayment.query.count(), 0)
+
     def test_hosted_sandbox_purchases_and_mode_mismatch(self):
         self.app.config["JOBBOARD_ENV"] = "production"
         self.assertEqual(self.client.get("/api/plans").json["checkout_mode"], "test")
