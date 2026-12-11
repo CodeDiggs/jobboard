@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 import requests
 
 
-def check(origin, expected_mode):
+def check(origin, expected_mode, checkout_only):
     origin = origin.rstrip("/")
     with requests.Session() as client:
         client.headers.update({"User-Agent": "iJobBoard billing release check", "Cache-Control": "no-cache"})
@@ -35,24 +35,26 @@ def check(origin, expected_mode):
         for plan in plans["plans"]:
             print(f"{plan['name']}  {plan['currency']} {plan['amount'] / 100:.2f}  {plan['days']} days")
         return (plans["checkout_ready"] is True and plans["checkout_mode"] == expected_mode
-                and plans["billing_portal_ready"] is True and plans["public_preview"] is False)
+                and plans["public_preview"] is False and (checkout_only or plans["billing_portal_ready"] is True))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expect", choices=("test", "live"), required=True, help="Expected merchant configuration")
+    parser.add_argument("--checkout-only", action="store_true", help="Report checkout readiness independently of the invoice portal")
     parser.add_argument("--origin", default="https://ijoboard.com", help="Board origin (defaults to production)")
     args = parser.parse_args()
-    print(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')}  checking {args.origin}  expected {args.expect}")
+    scope = "checkout" if args.checkout_only else "checkout and portal"
+    print(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')}  checking {args.origin}  expected {args.expect} {scope}")
     try:
-        ready = check(args.origin, args.expect)
+        ready = check(args.origin, args.expect, args.checkout_only)
     except (requests.RequestException, ValueError, KeyError, TypeError) as error:
         print(f"Billing release check failed: {error}", file=sys.stderr)
         return 1
     if not ready:
-        print(f"Hosted billing is not configured for {args.expect} checkout and portal.", file=sys.stderr)
+        print(f"Hosted billing is not configured for {args.expect} {scope}.", file=sys.stderr)
         return 1
-    print(f"Hosted flags match {args.expect} checkout and portal. Verify provider delivery in the merchant account.")
+    print(f"Hosted flags match {args.expect} {scope}. Verify provider delivery in the merchant account.")
     return 0
 
 
