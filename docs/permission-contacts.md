@@ -21,6 +21,10 @@ Use `support@ijoboard.com` for new correspondence through Zoho Mail and as the r
 
 On December 8, 2026 (00:30–00:32 UTC, December 7 US Eastern), Zoho marked individual notices to Himalayas, the Hong Kong Civil Service Bureau, Expertini Vietnam, Wok i Kik, BA Jobsuche technical support, Kyūjin Box and TopCV as delivered. Each notice explained the specific restriction and invited the publisher to contact iJobBoard if it could offer suitable fee-free terms. TopCV and Wok i Kik sent automatic receipts. The [publisher outreach register](publisher-outreach.csv) records each decision and delivery.
 
+### Palestine
+
+Zoho confirmed delivery of the first fee-free inquiries to Jobs.ps at 05:19 UTC and the British Council’s Palestine office at 05:22 UTC on December 11. The earlier Jobs.ps form had no confirmed submission. Zoho Inbox, Sent and Drafts and the older business Gmail account contained no previous inquiry to either organization. Jobs.ps remains a directory referral. The British Council requires written approval for commercial use and republication. Both rights decisions are pending. [Jobs.ps contact](https://www.jobs.ps/en/contact) · [Publisher business profile](https://ps.linkedin.com/company/jobs-ps-ltd) · [British Council Palestine](https://www.britishcouncil.ps/en/about/contact) · [British Council terms, section 10](https://www.britishcouncil.org/terms) · [Rights register](publisher-outreach.csv)
+
 ### United States and Japan
 
 | Source ID | Publisher or team | Markets | Contact route | Decision needed | Status |
