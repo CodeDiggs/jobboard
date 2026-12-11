@@ -224,6 +224,44 @@ class MarketplaceTests(unittest.TestCase):
             self.assertIsNone(restored.job_id)
             self.assertTrue(db.session.get(PlacementPayment, paid["payment_intent"]).reversed)
 
+    def test_resume_saved_checkout_while_catalog_transaction_is_open(self):
+        order = self.draft("standard")
+        session = {**self.checkout(order), "status": "open", "payment_status": "unpaid"}
+        with self.app.app_context(), db.engine.connect() as connection:
+            connection.exec_driver_sql("PRAGMA busy_timeout=100")
+        with patch("utils.placement_billing.stripe_client") as provider:
+            sessions = provider.return_value.v1.checkout.sessions
+            sessions.retrieve.return_value.to_dict.return_value = session
+            with closing(sqlite3.connect(Path(self.temp.name) / "test.db")) as writer, writer:
+                writer.execute("BEGIN IMMEDIATE")
+                result = self.client.post(f"/api/placements/{order['id']}/checkout", headers=self.employer)
+                self.assertEqual((result.status_code, result.json), (200, {"url": session["url"]}))
+            sessions.retrieve.assert_called_once_with(session["id"])
+            sessions.create.assert_not_called()
+
+    def test_resume_discards_open_url_if_payment_or_expiry_arrives_during_provider_read(self):
+        for event in ("checkout.session.completed", "checkout.session.expired"):
+            with self.subTest(event=event):
+                order = self.draft("standard")
+                paid = self.checkout(order)
+                open_session = {**paid, "status": "open", "payment_status": "unpaid"}
+                event_session = paid if event.endswith("completed") else {**open_session, "status": "expired"}
+                body = self.event_body(event, event_session)
+                with patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(max_workers=1) as pool:
+                    def receive_webhook():
+                        return self.app.test_client().post("/api/billing/webhook", **body).status_code
+
+                    def provider_snapshot():
+                        self.assertEqual(pool.submit(receive_webhook).result(timeout=5), 200)
+                        return open_session
+
+                    sessions = provider.return_value.v1.checkout.sessions
+                    sessions.retrieve.return_value.to_dict.side_effect = provider_snapshot
+                    result = self.client.post(f"/api/placements/{order['id']}/checkout", headers=self.employer)
+                    self.assertEqual(result.status_code, 409)
+                    self.assertNotIn("url", result.json)
+                    sessions.create.assert_not_called()
+
     def test_expired_checkout_and_missing_configuration(self):
         order = self.draft()
         paid = self.checkout(order)
