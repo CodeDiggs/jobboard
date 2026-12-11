@@ -35,7 +35,7 @@
     "contact": "Contact the authority",
     "noSource": "No verified official source is recorded for this destination yet. Confirm with the responsible immigration authority before making plans.",
     "guest": "No account or login required.",
-    "manual": "Automated access denied; manual verification required"
+    "manual": "Manual verification required"
   },
   "vi": {
     "directory": "Danh mục thị thực",
@@ -73,7 +73,7 @@
     "contact": "Liên hệ cơ quan có thẩm quyền",
     "noSource": "Chưa có nguồn chính thức đã được xác minh cho điểm đến này. Hãy xác nhận với cơ quan di trú có thẩm quyền trước khi lên kế hoạch.",
     "guest": "Không cần tài khoản hay đăng nhập.",
-    "manual": "Nguồn không cho phép kiểm tra tự động; cần xác minh thủ công"
+    "manual": "Cần xác minh thủ công"
   },
   "cs": {
     "directory": "Přehled víz",
@@ -111,7 +111,7 @@
     "contact": "Kontaktovat úřad",
     "noSource": "Pro tuto destinaci zatím není evidován ověřený oficiální zdroj. Před plánováním se obraťte na příslušný imigrační úřad.",
     "guest": "Není nutný účet ani přihlášení.",
-    "manual": "Automatický přístup odepřen; nutné ruční ověření"
+    "manual": "Nutné ruční ověření"
   },
   "de": {
     "directory": "Visumverzeichnis",
@@ -149,7 +149,7 @@
     "contact": "Behörde kontaktieren",
     "noSource": "Für dieses Ziel ist noch keine geprüfte offizielle Quelle erfasst. Fragen Sie vor der Planung bei der zuständigen Einwanderungsbehörde nach.",
     "guest": "Kein Konto und keine Anmeldung erforderlich.",
-    "manual": "Automatisierter Zugriff verweigert; manuelle Prüfung erforderlich"
+    "manual": "Manuelle Prüfung erforderlich"
   },
   "es": {
     "directory": "Directorio de visados",
@@ -187,7 +187,7 @@
     "contact": "Contactar con la autoridad",
     "noSource": "Aún no se ha registrado una fuente oficial verificada para este destino. Consulte a la autoridad migratoria antes de hacer planes.",
     "guest": "No se requiere cuenta ni iniciar sesión.",
-    "manual": "Acceso automatizado denegado; se requiere verificación manual"
+    "manual": "Se requiere verificación manual"
   },
   "fr": {
     "directory": "Répertoire des visas",
@@ -225,7 +225,7 @@
     "contact": "Contacter l’autorité",
     "noSource": "Aucune source officielle vérifiée n’est encore enregistrée pour cette destination. Consultez l’autorité d’immigration compétente avant de préparer votre voyage.",
     "guest": "Aucun compte ni connexion requis.",
-    "manual": "Accès automatisé refusé ; vérification manuelle nécessaire"
+    "manual": "Vérification manuelle nécessaire"
   },
   "ms": {
     "directory": "Direktori visa",
@@ -263,7 +263,7 @@
     "contact": "Hubungi pihak berkuasa",
     "noSource": "Belum ada sumber rasmi yang disahkan untuk destinasi ini. Sahkan dengan pihak berkuasa imigresen sebelum membuat rancangan.",
     "guest": "Tidak perlu akaun atau log masuk.",
-    "manual": "Akses automatik ditolak; pengesahan manual diperlukan"
+    "manual": "Pengesahan manual diperlukan"
   },
   "ja": {
     "directory": "ビザ一覧",
@@ -301,7 +301,7 @@
     "contact": "管轄当局に問い合わせる",
     "noSource": "この渡航先の公式情報源はまだ確認されていません。計画を立てる前に管轄の入国管理当局に確認してください。",
     "guest": "アカウントの作成やログインは不要です。",
-    "manual": "自動アクセスが拒否されたため、手動での確認が必要です"
+    "manual": "手動での確認が必要です"
   },
   "zh-Hans": {
     "directory": "签证目录",
@@ -339,7 +339,7 @@
     "contact": "联系主管机关",
     "noSource": "此目的地尚无已核实的官方来源记录。制定计划前，请向主管移民机关确认。",
     "guest": "无需注册账号或登录。",
-    "manual": "自动访问被拒绝；需要人工核实"
+    "manual": "需要人工核实"
   },
   "zh-Hant": {
     "directory": "簽證目錄",
@@ -377,6 +377,6 @@
     "contact": "聯絡主管機關",
     "noSource": "此目的地尚無已核實的官方來源紀錄。規劃前請向主管入境機關確認。",
     "guest": "無須註冊帳號或登入。",
-    "manual": "自動存取遭拒；需要人工查核"
+    "manual": "需要人工查核"
   }
 }
