@@ -2167,13 +2167,13 @@
         "keep_forms": true
       },
       {
-        "id": "nl-transit-body",
+        "id": "nl-transit-rule-body",
         "url": "https://www.netherlandsworldwide.nl/transiting-airport-netherlands/international-transit-zone-schiphol",
         "heading": "NetherlandsWorldwide — permission to leave Schiphol transit zone",
-        "anchor": "you cannot go through passport control",
+        "anchor": "If you have an airport transit visa, you cannot go through passport control",
         "required": [
-          "I have an airport transit visa",
-          "collect your own luggage"
+          "collect your own luggage",
+          "onward flight within the Schengen area"
         ],
         "root_selector": "body",
         "keep_forms": true
@@ -2328,7 +2328,7 @@
         },
         "sources": [
           "nl-entry-types-body",
-          "nl-transit-body"
+          "nl-transit-rule-body"
         ],
         "locators": {}
       },

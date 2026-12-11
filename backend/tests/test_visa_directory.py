@@ -146,6 +146,36 @@ class VisaMonitorTests(unittest.TestCase):
             snapshot(body, "Official exemptions", root_selector="body",
                      keep_forms=True, required=["Missing substantive passage"])
 
+    def test_schiphol_rule_body_does_not_depend_on_a_removed_heading(self):
+        source = next(s for s in GUIDES["NL"]["sources"] if s["id"] == "nl-transit-rule-body")
+        # Synthetic CMS fixture, not an assertion about the production DOM.
+        body = ("<body><form><article><button>I have an airport transit visa</button>"
+                "<p>" + source["anchor"] + ".</p><p>You must leave the transit zone "
+                "if you need to " + source["required"][0] + " or transfer to an "
+                + source["required"][1] + ".</p></article></form></body>")
+        kwargs = dict(root_selector=source["root_selector"], keep_forms=source["keep_forms"])
+        with self.assertRaisesRegex(ValueError, r"required\[0\]"):
+            snapshot(body, "you cannot go through passport control", required=[
+                "I have an airport transit visa", "collect your own luggage"], **kwargs)
+        observed = snapshot(body, source["anchor"], required=source["required"], **kwargs)
+        for passage, replacement, diagnostic in (
+                ("cannot go through passport control", "can go through passport control", "anchor"),
+                (source["required"][0], "collect a boarding pass", r"required\[0\]"),
+                (source["required"][1], "onward flight outside Schengen", r"required\[1\]")):
+            with self.subTest(passage=passage):
+                with self.assertRaisesRegex(ValueError, diagnostic):
+                    snapshot(body.replace(passage, replacement), source["anchor"],
+                             required=source["required"], **kwargs)
+        with self.assertRaisesRegex(ValueError, "insufficient document text"):
+            snapshot("<body>Service unavailable</body>", source["anchor"], **kwargs)
+        previous = dict(source, id="nl-transit-body")
+        apply_failure(self.state, "NL", previous, ValueError("expected official passage not found"), self.now)
+        failure = dict(self.state["sources"][previous["id"]])
+        self.assertEqual(apply_success(self.state, "NL", source, observed, self.now + 1), "baseline")
+        self.assertEqual(self.state["sources"][previous["id"]], failure)
+        self.assertEqual(self.state["updates"], {})
+        self.assertEqual(self.state["overrides"], {})
+
     def test_pdf_text_and_metadata_changes(self):
         from unittest.mock import Mock
         text = "Official permit requirements. Workers must obtain authorization before they begin employment in this country."
@@ -374,10 +404,12 @@ class VisaDirectoryTests(unittest.TestCase):
         for original in ("nl-entry-types", "nl-work-permits", "nl-transit",
                          "nl-consular-fees", "nl-visa-fees"):
             self.assertNotIn(original, nl)
-            profile = nl[original + "-body"]
+            profile_id = "nl-transit-rule-body" if original == "nl-transit" else original + "-body"
+            profile = nl[profile_id]
             self.assertEqual(profile["root_selector"], "body")
             self.assertTrue(profile["keep_forms"])
             self.assertGreaterEqual(len(profile["required"]), 2)
+        self.assertNotIn("nl-transit-body", nl)
         self.assertEqual(len(nl), 13)
         vn = {s["id"]: s for s in by_code["VN"]["sources"]}
         for key in ("vn-exemption-44-canonical", "vn-exemption-229-canonical"):
