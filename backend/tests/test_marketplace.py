@@ -33,6 +33,14 @@ def pdf(pages=1):
     return out.getvalue()
 
 
+def signed_test_event(kind, obj, *, event_id="evt_fixture"):
+    raw = json.dumps({"id": event_id, "object": "event", "type": kind, "livemode": obj.get("livemode", False),
+                      "data": {"object": obj}}).encode()
+    stamp = str(int(time.time()))
+    sig = hmac.new(b"whsec_fixture", stamp.encode() + b"." + raw, hashlib.sha256).hexdigest()
+    return dict(data=raw, content_type="application/json", headers={"Stripe-Signature": f"t={stamp},v1={sig}"})
+
+
 class MarketplaceTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()
@@ -85,11 +93,7 @@ class MarketplaceTests(unittest.TestCase):
                 "currency": "usd", "payment_intent": "pi_" + order["id"]}
 
     def event_body(self, kind, obj, *, event_id="evt_fixture"):
-        raw = json.dumps({"id": event_id, "object": "event", "type": kind, "livemode": obj.get("livemode", False),
-                          "data": {"object": obj}}).encode()
-        stamp = str(int(time.time()))
-        sig = hmac.new(b"whsec_fixture", stamp.encode() + b"." + raw, hashlib.sha256).hexdigest()
-        return dict(data=raw, content_type="application/json", headers={"Stripe-Signature": f"t={stamp},v1={sig}"})
+        return signed_test_event(kind, obj, event_id=event_id)
 
     def event(self, kind, obj):
         r = self.client.post("/api/billing/webhook", **self.event_body(kind, obj))
