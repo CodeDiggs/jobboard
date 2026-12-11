@@ -17,7 +17,7 @@ from stripe.billing_portal import Configuration
 from agreed_client import agreed_client
 from app import create_app
 from extensions import db
-from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement
+from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement, PlacementPayment
 from utils.local_database import private_database
 
 
@@ -157,12 +157,16 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/banners").json, [])
 
     def test_parallel_webhook_delivery_has_one_job(self):
-        paid = self.checkout(self.draft())
+        order = self.draft("standard")
+        paid = self.checkout(order)
         body = self.event_body("checkout.session.completed", paid)
         def post(_):
             return self.app.test_client().post("/api/billing/webhook", **body).status_code
         with ThreadPoolExecutor(max_workers=4) as pool:
             self.assertEqual(list(pool.map(post, range(6))), [200] * 6)
+        with self.app.app_context():
+            self.assertEqual(db.session.scalars(db.select(PlacementPayment.payment_intent)).all(), [paid["payment_intent"]])
+        self.assertEqual([o["id"] for o in self.client.get("/api/placements", headers=self.employer).json], [order["id"]])
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 2)
 
     def test_expired_checkout_and_missing_configuration(self):
