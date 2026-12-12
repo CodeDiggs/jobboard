@@ -32,9 +32,11 @@ def application(anchor):
     raise ValueError("Missing official DFAT application link")
 
 
-def table_rows(soup, zone, city):
+def table_rows(soup, zone, city, *, reviewed=None, instructions_url=None):
     headings = {"Hanoi": "Status of current selection exercises", "Ho Chi Minh City": "Current Job Vacancies",
                 "": "Current vacancies"}
+    zone_name = {"Asia/Brunei": "Brunei", "Asia/Ho_Chi_Minh": "Vietnam"}[zone]
+    clock_suffix = f" ({zone_name} Time)"
     for table in soup.find_all("table"):
         heading = table.find_previous(["h2","h3"])
         if plain(heading) != headings[city]:
@@ -55,10 +57,43 @@ def table_rows(soup, zone, city):
             if department != DEPARTMENT or status.casefold() != "advertised":
                 continue
             key, link = application(cells[1].find("a", href=True))
-            fmt = "%A, %d %B %Y %I:%M %p (Vietnam Time)" if "Vietnam Time" in deadline else "%A, %d %B %Y"
-            yield key, title, city, link, local_time(deadline, fmt, zone)
+            timed = deadline.casefold().endswith(clock_suffix.casefold())
+            stamp = deadline[:-len(clock_suffix)] if timed else deadline
+            fmt = "%A, %d %B %Y %I:%M %p" if timed else "%A, %d %B %Y"
+            closes = datetime.strptime(stamp, fmt).replace(tzinfo=ZoneInfo(zone))
+            workplace = city
+            review = reviewed.get(key) if reviewed else None
+            if review and review["title"] == title:
+                if not instructions_url:
+                    continue
+                verified = datetime.fromisoformat(review["closes_at"]).astimezone(closes.tzinfo)
+                # Fill a missing clock only for the same day. Earlier published cutoffs still win.
+                if not timed and closes.date() == verified.date():
+                    closes = verified
+                else:
+                    closes = min(closes, verified)
+                workplace = review["city"]
+                link = instructions_url
+            yield key, title, workplace, link, int(closes.timestamp())
         return
     raise ValueError("Missing local recruitment table")
+
+
+def brunei(soup, info):
+    vacancies = next((h for h in soup.find_all(["h2", "h3"]) if plain(h) == "Current vacancies"), None)
+    if vacancies is None:
+        raise ValueError("Missing Brunei recruitment section")
+    section = section_after(vacancies, lambda n: n.name in ("h2", "h3"))
+    if not any(n.name == "table" or n.find("table") for n in section) and re.search(
+            r"\bno (?:current |open )?(?:job )?vacancies\b", " ".join(map(plain, section)), re.I):
+        return
+    guide = next((h for h in soup.find_all(["h2", "h3"]) if plain(h) == "Guidelines for applicants"), None)
+    instructions = section_after(guide, lambda n: n.name in ("h2", "h3")) if guide else []
+    has_portal = any("applications should be submitted through" in plain(p).casefold()
+                     and any(plain(a).casefold() == "online portal" and public_url(a["href"], {"dfatcareers.nga.net.au"})
+                             for a in p.select("a[href]")) for p in instructions)
+    yield from table_rows(soup, "Asia/Brunei", "", reviewed=info.get("reviewed_notices"),
+                          instructions_url=info["site"] if has_portal else None)
 
 
 def singapore(soup, site):
@@ -168,7 +203,7 @@ def fetch_dfat(source):
         if code == "VN":
             rows = table_rows(soup, "Asia/Ho_Chi_Minh", "Ho Chi Minh City" if url == HCM else "Hanoi")
         elif code == "BN":
-            rows = table_rows(soup, "Asia/Brunei", "")
+            rows = brunei(soup, info)
         else:
             rows = {"KE": nairobi, "SG": singapore, "TO": tonga, "ZA": pretoria}[code](soup, site)
         for key, title, city, link, closes in rows:

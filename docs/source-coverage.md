@@ -2,6 +2,30 @@
 
 Reviewed December 12, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## Brunei employer deadline and Barbados permission inquiry · December 12, 2026
+
+### Brunei’s December 13 closing time
+
+The Australian High Commission advertises its temporary Public Diplomacy and Political Engagement Officer in Bandar Seri Begawan. The mission’s table gives December 13. The underlying employer requisition 2197 specifies **11:30 p.m. Brunei time on December 13, 2026** (15:30 UTC). An applicant can open the mission’s employment page, read the online submission instructions and select the named job. The recruitment system presented a human check to our signed-out browser. The employer’s public notice and application preview independently confirmed the job and the online process. [Mission and application instructions](https://bruneidarussalam.highcommission.gov.au/bnei/employment.html) · [Original employer requisition](https://dfatcareers.nga.net.au/?jati=8FEC4FB1-9579-478E-A05A-ED7E66236AAD) · [DFAT licence](https://www.dfat.gov.au/about-us/about-this-website/copyright)
+
+The date-only rule previously stopped this vacancy at 16:00 UTC on December 12, local midnight. Production published one job at 15:45 UTC and zero at 16:46 UTC and at four subsequent hourly checks through 20:48 UTC. At 21:17 UTC the deployed homepage and directory agreed on 137 visible and 113 hidden markets. Brunei was the only code lost from the 13:46 census. The New Caledonia government source returned all three Nouméa vacancies on seven successive hourly updates from 14:46 to 20:47 UTC. [Earlier census](https://github.com/CodeDiggs/jobboard/blob/3aaccefe31c4e597da1ba4b4e90cc77d17cfad8d/docs/publisher-market-routes.csv) · [Coordinator evidence](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660081315)
+
+The Brunei collector matches the employer’s original job identifier and title before using the verified clock and workplace. The mission must still advertise the job and provide its online submission instructions. An earlier explicit closing time takes precedence. A complete hourly check removes a withdrawn mission row or missing instructions. The public listing also expires at the employer’s exact cutoff or on reaching its 24-hour freshness limit. A withdrawal made only inside the recruitment portal requires confirmation from the mission or an updated mission index. [Source configuration](../backend/data/listing_sources.json) · [Collector](../backend/utils/dfat_vacancies.py)
+
+### Barbados and the Caribbean Development Bank
+
+All five staff vacancies below give the Bank’s headquarters in St. Michael, Barbados as the workplace. As a signed-out visitor, we followed each job from the Bank’s open-positions list through its official requisition and Apply button to the candidate sign-in and account-creation page. The closing times are 11:59 p.m. Atlantic Standard Time on the dates shown. [Bank careers](https://www.caribank.org/work-with-us/careers/open-positions)
+
+| Employer vacancy | Requisition | Local deadline |
+| --- | --- | --- |
+| Senior Digital Transformation Officer | [1419](https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=1419&company=caribbeandP2) | December 15, 2026 |
+| Development Finance Officer | [1412](https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=1412&company=caribbeandP2) | December 31, 2026 |
+| Monitoring & Evaluation Specialist | [1413](https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=1413&company=caribbeandP2) | December 31, 2026 |
+| Operations Officer (Civil Engineer) | [1421](https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=1421&company=caribbeandP2) | January 7, 2027 |
+| Sustainable Energy Specialist | [1422](https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=1422&company=caribbeandP2) | January 7, 2027 |
+
+The Bank’s published permission covers credited noncommercial use. At 21:15 UTC on December 12 the support mailbox sent one fee-free permission inquiry to the Bank’s published general contact. Zoho Sent records the send. Recipient delivery, acknowledgment and a rights decision await independent confirmation. Commercial display, storage, translation, embedding, API redistribution and a supported mechanism for refresh and removal are pending. The public Barbados bookmark had three referrals and zero counted jobs. The Bank’s records stay unpublished. [Bank terms](https://www.caribank.org/website-privacy-notice) · [Barbados government contact directory](https://www.foreign.gov.bb/regional-orgs/) · [Outreach register](publisher-outreach.csv) · [Barbados bookmark](https://ijoboard.com/?country=BB)
+
 ## New Caledonia and Wallis and Futuna · December 12, 2026
 
 At 13:31:17 UTC the deployed directory had 137 eligible markets and 113 hidden markets. New Caledonia and Wallis and Futuna had accounted for the difference from the 139 visible at 09:07. Both still offered a DomTomEmploi link on their bookmarked pages. The selected job API checks finished at 13:31:26 UTC. The tested publisher revision preserves the country-level values from this sample. [Directory](https://ijoboard.com/api/countries?view=directory) · [13:31 market ledger](https://github.com/CodeDiggs/jobboard/blob/898a11c5250f3b1079bef3efc7c7ce08c302aa50/docs/publisher-market-routes.csv)
