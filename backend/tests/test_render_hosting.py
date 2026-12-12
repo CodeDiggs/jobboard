@@ -276,10 +276,13 @@ class RenderTests(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertIn(b"Job Board", body)
 
-                # Country and region counts can both be slow immediately after startup.
-                directory = {"/api/countries", "/api/regions"}
-                queued.extend(asyncio.create_task(request(path)) for path in directory)
-                self.assertEqual({await asyncio.wait_for(entered.get(), 2) for _ in directory}, directory)
+                # Two tabs revalidating the directory must leave the region picker
+                # available, even while the first country count is still blocked.
+                queued.append(asyncio.create_task(request("/api/countries")))
+                self.assertEqual(await asyncio.wait_for(entered.get(), 2), "/api/countries")
+                queued.append(asyncio.create_task(request("/api/countries")))
+                queued.append(asyncio.create_task(request("/api/regions")))
+                self.assertEqual(await asyncio.wait_for(entered.get(), 2), "/api/regions")
                 plans, webhook, home = await asyncio.wait_for(asyncio.gather(
                     request("/api/plans"), request("/api/billing/webhook", "OPTIONS"), request("/")), 2)
                 self.assertEqual((plans[0], webhook[0], home[0]), (200, 200, 200))
