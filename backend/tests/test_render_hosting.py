@@ -233,7 +233,7 @@ class RenderTests(unittest.TestCase):
 
         asyncio.run(exercise())
 
-    def test_busy_listing_requests_leave_navigation_and_database_health_available(self):
+    def test_busy_listing_and_directory_requests_leave_billing_navigation_and_health_available(self):
         app = create_web_app()
         cookie = agreed_client(app).get_cookie(RECEIPT)
         headers = [(b"cookie", f"{RECEIPT}={cookie.value}".encode())]
@@ -252,37 +252,47 @@ class RenderTests(unittest.TestCase):
 
             def busy(environ, start_response):
                 path = environ["PATH_INFO"]
-                if path in {"/api/jobs", detail, "/api/banners"}:
+                if path in {"/api/jobs", detail, "/api/countries", "/api/regions", "/api/banners"}:
                     loop.call_soon_threadsafe(entered.put_nowait, path)
                     release.wait(10)
                 return original(environ, start_response)
 
             app.wsgi_app = busy
 
-            async def get(path):
-                scope = {"type": "http", "method": "GET", "path": path, "http_version": "1.1",
-                         "query_string": b"page=1" if path == "/api/jobs" else b"", "headers": headers}
+            async def request(path, method="GET"):
+                queries = {"/api/jobs": b"page=1", "/api/countries": b"view=directory", "/api/regions": b"country=US"}
+                scope = {"type": "http", "method": method, "path": path, "http_version": "1.1",
+                         "query_string": queries.get(path, b""), "headers": headers if method == "GET" else []}
                 send = AsyncMock()
                 await server(scope, AsyncMock(), send)
                 messages = [call.args[0] for call in send.await_args_list]
                 return messages[0]["status"], b"".join(m.get("body", b"") for m in messages[1:])
 
-            queued = [asyncio.create_task(get(path)) for path in ("/api/jobs", detail) * 2]
+            queued = [asyncio.create_task(request(path)) for path in ("/api/jobs", detail) * 2]
             try:
                 for _ in range(2):
                     await asyncio.wait_for(entered.get(), 2)
-                status, body = await asyncio.wait_for(get("/"), 2)
+                status, body = await asyncio.wait_for(request("/"), 2)
                 self.assertEqual(status, 200)
                 self.assertIn(b"Job Board", body)
 
-                # Fill the remaining ordinary workers while the listings are still busy.
-                queued.extend(asyncio.create_task(get("/api/banners")) for _ in range(2))
+                # Country and region counts can both be slow immediately after startup.
+                directory = {"/api/countries", "/api/regions"}
+                queued.extend(asyncio.create_task(request(path)) for path in directory)
+                self.assertEqual({await asyncio.wait_for(entered.get(), 2) for _ in directory}, directory)
+                plans, webhook, home = await asyncio.wait_for(asyncio.gather(
+                    request("/api/plans"), request("/api/billing/webhook", "OPTIONS"), request("/")), 2)
+                self.assertEqual((plans[0], webhook[0], home[0]), (200, 200, 200))
+                self.assertEqual(len(json.loads(plans[1])["plans"]), 4)
+
+                # Fill the remaining ordinary workers while the catalogue reads are still busy.
+                queued.extend(asyncio.create_task(request("/api/banners")) for _ in range(2))
                 for _ in range(2):
                     self.assertEqual(await asyncio.wait_for(entered.get(), 2), "/api/banners")
-                status, body = await asyncio.wait_for(get("/health"), 2)
+                status, body = await asyncio.wait_for(request("/health"), 2)
                 self.assertEqual((status, json.loads(body)["status"]), (200, "ok"))
                 with patch.object(db.session, "execute", side_effect=OperationalError(None, None, Exception())):
-                    status, body = await asyncio.wait_for(get("/health"), 2)
+                    status, body = await asyncio.wait_for(request("/health"), 2)
                     self.assertEqual((status, json.loads(body)["status"]), (503, "unavailable"))
             finally:
                 release.set()

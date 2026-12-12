@@ -22,6 +22,9 @@ class LiveBoard:
         # reservations. Two waiting writers still leave room to resume a checkout.
         self.http = WSGIMiddleware(flask_app, workers=2)
         self.listings = WSGIMiddleware(flask_app, workers=2)
+        # Rebuilding directory counts after a restart must leave both ordinary
+        # requests (plans, webhook, navigation) and vacancy details available.
+        self.directory = WSGIMiddleware(flask_app, workers=2)
         self.checkouts = WSGIMiddleware(flask_app, workers=3)
         # Readiness still exercises the Flask route and its catalogue query.
         self.health = WSGIMiddleware(flask_app, workers=1)
@@ -72,6 +75,9 @@ class LiveBoard:
         elif (scope["type"] == "http" and scope["method"] in {"GET", "HEAD"}
               and (scope["path"] == "/api/jobs" or scope["path"].startswith("/api/jobs/"))):
             await self.listings(scope, receive, send)
+        elif (scope["type"] == "http" and scope["method"] in {"GET", "HEAD"}
+              and scope["path"] in {"/api/countries", "/api/regions"}):
+            await self.directory(scope, receive, send)
         elif (scope["type"] == "http" and scope["method"] == "POST"
               and scope["path"].startswith("/api/placements/") and scope["path"].endswith("/checkout")):
             await self.checkouts(scope, receive, send)
