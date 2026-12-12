@@ -7,7 +7,7 @@ from utils.source_policy import CATALOG
 
 DAY = 24 * 60 * 60
 MISSION_SOURCES = frozenset(key for key, policy in CATALOG.items()
-                            if policy.get("collector") in {"dfat", "eeas", "enest", "peacecorps", "dutch_embassies"})
+                            if policy.get("collector") in {"dfat", "eeas", "enest", "eeas_civil_posts", "peacecorps", "dutch_embassies"})
 EDITION_SOURCES = ("eeaslk", "eeasmy", "eeasnz", "peacecorpscm", "peacecorpssn", "peacecorpstz")
 EDITION_ROOT = "https://raw.githubusercontent.com/CodeDiggs/jobboard/mission-editions"
 

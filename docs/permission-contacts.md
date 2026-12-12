@@ -1,6 +1,10 @@
 # Publisher permission contacts
 
+On December 12 Zoho confirmed delivery to Alinea International’s general enquiries desk about its Tarawa vacancy. The employer portal and AusConnect list different closing dates. The [research and rights record](source-coverage.md#sint-maarten-workplace-and-kiribati-closing-date--december-12-2026) distinguishes the applicant form, delivery, outstanding permission and publication.
+
 CodeDiggs uses this register to track who can authorize collecting job ads, storing them, displaying them commercially and redistributing specific fields through the public listings API. Country codes identify the markets to discuss. A publisher’s country directory shows where it operates. The signed terms determine which inventory CodeDiggs can use.
+
+On December 11 the EEAS reuse review covered selected fields from the original civilian mission calls for Bangui and Bamako. The existing publisher identity and earlier technical inquiry remain in the ledger. Contract eligibility and applicant registration were checked independently for each call. [Source and application checks](source-coverage.md#civilian-eu-contract-vacancies-in-bangui-and-bamako--december-11-2026) · [EEAS reuse terms](https://www.eeas.europa.eu/eeas/legal-notice_en)
 
 ## Publisher research and outreach by country
 
@@ -20,6 +24,13 @@ Last reviewed December 1, 2026. The first 41 sources have recorded permission or
 Use `support@ijoboard.com` for new correspondence through Zoho Mail and as the reply address on publisher forms. The first 16 requests went out from the previous CodeDiggs Gmail mailbox. Check the recorded recipient and thread before following up. Form confirmations and automatic replies establish receipt. Record the rights holder’s decision and its scope separately.
 
 On December 8, 2026 (00:30–00:32 UTC, December 7 US Eastern), Zoho marked individual notices to Himalayas, the Hong Kong Civil Service Bureau, Expertini Vietnam, Wok i Kik, BA Jobsuche technical support, Kyūjin Box and TopCV as delivered. Each notice explained the specific restriction and invited the publisher to contact iJobBoard if it could offer suitable fee-free terms. TopCV and Wok i Kik sent automatic receipts. The [publisher outreach register](publisher-outreach.csv) records each decision and delivery.
+
+### Sint Maarten and Trinidad and Tobago
+
+Zoho confirmed delivery of both initial inquiries at 08:30 US Eastern on December 11. Each publisher has a separate entry in the [outreach register](publisher-outreach.csv). The Inbox check showed no acknowledgment or written grant.
+
+- Sint Maarten’s National Employment Services Center prohibits automated extraction and unauthorized commercial use. Its business desk was asked about an approved partner feed or widget, employer permissions, fees and liability. The existing country directory link is the only NESC route on iJobBoard. [NESC terms](https://nesc.sx/terms-and-conditions/) · [Business desk](https://nesc.sx/business-contact/)
+- Trinidad and Tobago’s EmployTT requires prior written permission for public or commercial display. The published ttconnect desk received the request for iGovTT. The request covers temporary factual storage, display, translations, embedding, public API distribution and withdrawals. The government portal is recorded as a research lead. [EmployTT terms](https://employtt.gov.tt/terms) · [Administrator contact](https://employtt.gov.tt/help)
 
 ### Guernsey
 

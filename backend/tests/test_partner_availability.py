@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import time
 import unittest
 from unittest.mock import patch
@@ -9,10 +9,72 @@ from agreed_client import agreed_client
 from app import create_app
 from routes.job_routes import directory_boards
 from utils.listing_version import listing_version
-from utils.partner_availability import UN, refresh, widget_routes, widget_until
+from utils.partner_availability import MAX_AGE, UN, available_collections, refresh, widget_routes, widget_until
 
 
 class PartnerAvailabilityTests(unittest.TestCase):
+    def un_frame(self, heading, workplace, deadline):
+        html = (f'<h1>Latest UN jobs in {heading}</h1><a class="job" href="https://unvacancies.org/jobs/example">'
+                f'<span class="t">Finance Officer</span><span class="m">Employer · {workplace}</span>'
+                f'<span class="dl" title="{deadline}"></span></a>')
+        return BeautifulSoup(html, "html.parser")
+
+    def test_un_country_alias_and_city_spelling_keep_the_requested_scope(self):
+        now = datetime(2026, 12, 11, 14, tzinfo=timezone.utc).timestamp()
+        cases = (
+            ("CD", "dr-congo", "Democratic Republic of the Congo", "Kinshasa, DR Congo", True),
+            ("CD", "dr-congo", "Republic of the Congo", "Kinshasa, DR Congo", False),
+            ("CD", "dr-congo", "Democratic Republic of the Congo", "Brazzaville, Republic of the Congo", False),
+            ("TD", "ndjamena", "N'Djamena", "Ndjamena, Chad", True),
+            ("TD", "ndjamena", "N’Djamena", "N’Djamena", True),
+            ("TD", "ndjamena", "Chad", "Ndjamena, Chad", False),
+            ("TD", "ndjamena", "Abéché", "Ndjamena, Chad", False),
+            ("TD", "ndjamena", "N'Djamena", "Ndjamena, Nigeria", False),
+            ("TD", "ndjamena", "N'Djamena", "Remote (Worldwide), Chad", False),
+        )
+        for code, slug, heading, workplace, visible in cases:
+            with self.subTest(code=code, heading=heading, workplace=workplace):
+                page = self.un_frame(heading, workplace, "Closes 23 Dec 2026")
+                self.assertEqual(widget_until(page, code, UN, slug, now) > now, visible)
+
+    def test_un_countdown_requires_an_absolute_date_and_expires_at_utc_midnight(self):
+        closes = datetime(2026, 12, 15, tzinfo=timezone.utc).timestamp()
+        for title in ("Closes 15 Dec 2026", "Closes in 4 days: closes 15 Dec 2026",
+                      "Closes in 1 day: closes 15 Dec 2026", "Closes tomorrow, 15 Dec 2026 at 23:59 UTC",
+                      "Closes today, 15 Dec 2026 at 23:59 UTC"):
+            with self.subTest(title=title):
+                page = self.un_frame("Ghana", "Accra, Ghana", title)
+                self.assertEqual(widget_until(page, "GH", UN, "ghana", closes - 1), closes)
+                self.assertLessEqual(widget_until(page, "GH", UN, "ghana", closes), closes)
+        for title in ("Closes in 4 days", "Closes today", "Closes 31 Feb 2027",
+                      "Closes tomorrow, 15 Dec 2026 at 29:59 UTC"):
+            with self.subTest(title=title):
+                page = self.un_frame("Ghana", "Accra, Ghana", title)
+                self.assertEqual(widget_until(page, "GH", UN, "ghana", closes - 1), 0)
+
+    def test_un_widget_refresh_expires_and_withdraws_without_creating_native_jobs(self):
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        client = agreed_client(app)
+        boards = {"CD": directory_boards()["CD"]}
+        now = datetime.now(timezone.utc)
+        label = (now + timedelta(days=4)).strftime("Closes in 4 days: closes %d %b %Y")
+        page = self.un_frame("Democratic Republic of the Congo", "Kinshasa, DR Congo", label)
+        with patch("requests.Session.get") as get:
+            response = get.return_value.__enter__.return_value
+            response.status_code, response.content = 200, page.encode()
+            with patch("utils.partner_availability.time.time", return_value=now.timestamp()):
+                refresh(app, boards)
+            self.assertEqual(app.extensions["partner_widgets"]["CD", UN], now.timestamp() + MAX_AGE)
+            rows = client.get("/api/countries?view=directory").json
+            cd = next(row for row in rows if row["code"] == "CD")
+            self.assertEqual((cd["count"], cd["available_collection"]), (0, UN))
+            self.assertEqual(client.get("/api/jobs?country=CD&page=1").json["jobs"], [])
+            with patch("utils.partner_availability.time.time", return_value=now.timestamp() + MAX_AGE):
+                self.assertNotIn("CD", available_collections(app))
+            response.content = b"<h1>Latest UN jobs in Democratic Republic of the Congo</h1>"
+            refresh(app, boards)
+            self.assertNotIn("CD", available_collections(app))
+
     def test_scoped_frame_requires_an_open_local_vacancy(self):
         html = ('<h1>Latest UN jobs in Ghana</h1><a class="job" href="https://unvacancies.org/jobs/one">'
                 '<span class="t">Finance Associate</span><span class="m">Employer · Accra, Ghana</span>'

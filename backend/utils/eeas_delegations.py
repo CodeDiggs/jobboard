@@ -38,6 +38,10 @@ CLOCK = r"(?<![\d+:])(\d{1,2}):(\d\d)(?!\d)"
 
 
 def page(url):
+    return paced_read(url, read_page)
+
+
+def paced_read(url, reader):
     global _next_request, _rate_limit
     with _request_lock:
         if _rate_limit and time.time() < _rate_limit.retry_at:
@@ -46,7 +50,7 @@ def page(url):
         if wait > 0:
             time.sleep(wait)
         try:
-            return read_page(url)
+            return reader(url)
         except PublisherRateLimit as error:
             _rate_limit = error
             raise
