@@ -324,3 +324,37 @@ Publisher merged `6804cb15` at 13:43:56 UTC. Its tree matched `898a11c5`. TERM a
 Between 13:43:40 and 13:46:05, 28 of 120 unique edge records returned 502. The interval ran from 13:44:45.600 to 13:45:20.373, spanning 34.773 s. Four followed the marker. Eight matched monitor IDs, including the failed first health request. A fresh read-only loop observed the root redirect and OPTIONS recover before health. Three clean rounds finished by 13:45:47.175. The only POSTs were four successful agreements. These 28 overlap the Publisher observations of the same event.
 
 Three New Caledonia listings were published at 13:45:30.911. Six billing checks and an independent guest session passed by 13:46:00.725. The plan responses were `36734b5c-54bd-4190` and `0217c247-9713-46a6`. The list and stream revision was `4a82a91a3f37dd9ab6c850e1`. The Belgian collection count moved from 24,989 to 24,988 at the same 12:55:33.187 UTC edition, plus 77 ordinary jobs both times. The two samples alone do not explain the change. Directory and region reads reached 7.403 s and 6.886 s after startup.
+
+## Protect pricing and notifications during directory counts · IJB-SRE-0084–0087
+
+[Queue notice](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652728518) · [Release claim](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652758720) · [#273](https://github.com/CodeDiggs/jobboard/pull/273) · [Deployment](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcel3568bjmc7386rt3g) · [Incident](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7652804608) · [Billing](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7652804813) · [Coordinator](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652805006)
+
+The repeated slow responses persisted after startup. At 13:51:38 UTC the previous runtime recorded two region requests taking 7.804 and 7.805 s. Plans and webhook OPTIONS took 3.595 and 3.587 s. Another pair at 13:52:30 took 2.240 and 2.239 s alongside 7.877 s region work.
+
+Only country and region GET and HEAD requests now use a separate pair of threads within the existing web process. The [hosting test](https://github.com/CodeDiggs/jobboard/blob/cb7fda000f66de58cf9807d2fc66a96618c6187a/backend/tests/test_render_hosting.py) holds list, detail, country and region work, then checks plans, navigation and cookie-free webhook OPTIONS. With ordinary workers also held it checks dependent health in both available and unavailable states. On this combined source the two repeated 1.5 s local holds produced plans in 34 and 28 ms and synthetic signed completions in 53 and 44 ms. The corresponding original dispatcher took 1,569 and 1,611 ms for plans and 1,592 and 1,625 ms for completion. Each run recorded one fixture payment and one job.
+
+The full backend suite had 373 passes including all 29 Marketplace tests. One optional test requires the Mozilla models. [Translation and hosting](https://github.com/CodeDiggs/jobboard/actions/runs/48981864500) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/48981864100) passed on `cb7fda00`. The merge at 13:52:18 produced `fa67115b` with the identical tree. Both disposable storage rehearsals passed there, including the expected failure cases for local locks, prior backups and stale Belgian files.
+
+| UTC | Observation |
+| --- | --- |
+| 13:53:03.927–13:53:05.430 | TERM with two subscribers. ASGI shutdown at :04.611, master shutdown at :05.430. |
+| 13:53:26.843–13:53:36.172 | New command after 21.413 s. Listener at :31.006. Render reported live at :36.172. |
+| 13:53:04.676–13:53:39.906 | 32 HTTP 502s over 35.230 s. Thirteen matched SRE probes. Four were logged after the live marker. At :38.879 plans had already returned 200 while health and banners still failed. |
+| 13:53:47.347–13:54:03.897 | The three rounds of plans and webhook OPTIONS took 5/22 ms, 3/3 ms and 3/3 ms. Health took 6, 4 and 4 ms. The first pair overlapped region and country work lasting 8.0–8.6 s based on logged end times and durations. |
+| 13:54:04–13:54:42 | All six billing steps passed. Plans `a8e17dd5-df72-4633`, `a9b352f4-7048-43d6` and `f2b0e25d-090c-4fe5` agreed. The synthetic visits confirmed the gate, build, banners and details. The first extended probe failed locally by expecting Belgium’s combined count field on New Caledonia. A fresh visit using each route’s actual contract confirmed the directory and stream. |
+
+The 250-market directory matched Belgium’s 25,066 combined jobs and the three New Caledonia IDs 177375, 177376 and 177377. The US regions route returned 52 entries. The Visa directory and Atom feed opened. API and stream both returned `066a11efb0b1fc0a83f1e8a3`. Three successful guest agreement POSTs and no payment write appeared over 13:52:00–13:54:49. No checkout, signed event or charge was submitted to production.
+
+The first two minute memory samples on the new instance were 237,383,680 and 207,589,380 bytes of 536,870,900. CPU at 13:55 was 0.116 of 0.5. Monitor resource use through a full import. The latency samples involve different workloads and do not prove a general speedup. The country and region reads still need profiling. The separate worker replacement interval still interrupts service.
+
+## Timestamp correction for #271 · IJB-SRE-0088
+
+[Correction in the incident](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7652819138) supersedes only the #271 denominator in 0083. The raw response included health and banner successes at 13:43:39.893 and missed a successful job detail at 13:46:04.543. Retrieve a wider interval, deduplicate by record ID, then apply the stated start inclusive and end exclusive to each request timestamp. Seven seconds of padding on both sides and a separate union of three overlapping queries returned the same 119 IDs for #271. A later search starting at 13:53:40 also included two earlier failures already counted in #273.
+
+| Release | UTC interval | Requests | 502s | Matched SRE failures | Observed span |
+| --- | --- | ---: | ---: | ---: | ---: |
+| #270 | 13:34:45–13:37:50 | 150 | 29 | 12 | 29.719 s |
+| #271 | 13:43:40–13:46:05 | 119 | 28 | 8 | 34.773 s |
+| #273 | 13:52:00–13:54:25 | 145 | 32 | 13 | 35.230 s |
+
+The intervals measure the first to last observed failure, with automated probes included. Other workers may report these same events. Do not add the overlapping observations together.
