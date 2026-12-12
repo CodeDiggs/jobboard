@@ -13,6 +13,8 @@ from utils.mission_editions import DAY, MISSION_SOURCES
 from utils.partner_availability import available_collections
 from utils.source_policy import CATALOG, authorized, grant_digest, grants
 
+FRESH_INDEXED_SOURCES = MISSION_SOURCES | {"werkensx"}
+
 
 def mark_listings_changed():
     """Advance the version in the transaction that changes what readers can see."""
@@ -47,7 +49,7 @@ def listing_version():
                                              remote_deadline, nav_deadline)).one()
     approvals = grants()
     active = sorted((key, grant_digest(key, approvals)) for key in approvals if authorized(key, approvals))
-    fresh = sorted(db.session.scalars(fresh_sources(MISSION_SOURCES | {"getonboard"})))
+    fresh = sorted(db.session.scalars(fresh_sources(FRESH_INDEXED_SOURCES | {"getonboard"})))
     # A policy withdrawal changes the directory even when cached offers have not expired.
     remote_policy = CATALOG["himalayas"]["access"]
     return hashlib.sha256(json.dumps([*revisions, active, forem_version(), fresh, remote_policy,

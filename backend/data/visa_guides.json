@@ -2701,5 +2701,260 @@
         "locators": {}
       }
     ]
+  },
+  "FI": {
+    "verified": "2026-12-11",
+    "checker": "https://um.fi/visa-requirement-and-travel-documents-accepted-by-finland",
+    "attribution": {
+      "name": "Finlex — Ministry of Justice of Finland, Finnish statutes; original EN/VI summaries",
+      "license": "Open data CC BY 4.0; see Finlex reuse information and Copyright Act 404/1961 § 9",
+      "url": "https://data.finlex.fi/en/faq"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Commission — Migration and Home Affairs",
+        "license": "CC BY 4.0 for EU-owned material; original summary",
+        "url": "https://commission.europa.eu/legal-notice_en"
+      },
+      {
+        "name": "Finnish Immigration Service and Ministry for Foreign Affairs",
+        "license": "Public factual guidance cited; website copyright retained; no copying or automatic reuse asserted",
+        "url": "https://migri.fi/en/about-this-site"
+      }
+    ],
+    "sources": [
+      {
+        "id": "fi-schengen",
+        "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "heading": "European Commission — Schengen entry, airport-transit exemptions and visa fees",
+        "anchor": "Countries whose nationals require a visa for airport transfers",
+        "required": [
+          "airport transit visa",
+          "Article 3(5) of the Visa Code",
+          "EUR 90"
+        ]
+      },
+      {
+        "id": "fi-visit",
+        "url": "https://um.fi/visa-to-visit-finland",
+        "heading": "Ministry for Foreign Affairs — accepted entry documents, financial means, purpose and transit",
+        "anchor": "A visa to visit Finland",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11/eng",
+        "heading": "EU Visa Code, Articles 3, 14–16 and Annex II — transit, supporting documents, fees and business visits",
+        "anchor": "ANNEX II",
+        "monitoring": "manual",
+        "monitoring_reason": "Dated consolidated EU text; automated document retrieval not established. Use current official consolidation and check amendments manually."
+      },
+      {
+        "id": "fi-aliens-law",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/2004/301",
+        "heading": "Finlex — Aliens Act 301/2004, §§ 39, 71–72, 81–81c: residence, employment and exceptions",
+        "anchor": "Ulkomaalaislaki",
+        "monitoring": "manual",
+        "monitoring_reason": "Official Finlex statutory text indexed and corroborated; direct HTML returned only a navigation shell. Use manual verification until the permitted open-data payload and extraction are tested.",
+        "language": "fi"
+      },
+      {
+        "id": "fi-study-law",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/2018/719",
+        "heading": "Finlex — Act 719/2018, §§ 7, 7a, 10, 14: studies, graduate job-seeking and work",
+        "anchor": "Oleskeluluvan myöntäminen työnhakua ja yritystoimintaa varten",
+        "monitoring": "manual",
+        "monitoring_reason": "Official Finlex statutory text indexed and corroborated; direct HTML returned only a navigation shell. Use manual verification until the permitted open-data payload and extraction are tested.",
+        "language": "fi"
+      },
+      {
+        "id": "fi-salary-law",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/860",
+        "heading": "Finlex — Decree 860/2024, §§ 1–2: employee-permit gross salary threshold",
+        "anchor": "Työntekijän oleskeluluvan myöntämisen edellytyksenä",
+        "monitoring": "manual",
+        "monitoring_reason": "Official Finlex statutory text indexed and corroborated; direct HTML returned only a navigation shell. Use manual verification until the permitted open-data payload and extraction are tested.",
+        "language": "fi"
+      },
+      {
+        "id": "fi-fees-law",
+        "url": "https://www.finlex.fi/api/media/statute/899218/mainPdf/main.pdf?timestamp=2026-01-02T12:29:42.821Z",
+        "heading": "Finlex — Decree 1336/2025, § 8 and annex, PDF pp. 4–6: 2026 fees",
+        "anchor": "Maahanmuuttoviraston suoritteiden maksullisuudesta vuonna 2026",
+        "format": "pdf",
+        "language": "fi"
+      },
+      {
+        "id": "fi-first-permit",
+        "url": "https://migri.fi/en/first-residence-permit",
+        "heading": "Finnish Immigration Service — first residence permit abroad and limited exceptions",
+        "anchor": "Apply for a first residence permit abroad",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-short-work",
+        "url": "https://migri.fi/work-without-residence-permit",
+        "heading": "Finnish Immigration Service — work without a residence permit and lawful stay",
+        "anchor": "Working without a residence permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-employee",
+        "url": "https://migri.fi/en/residence-permit-for-an-employed-person",
+        "heading": "Finnish Immigration Service — employee permit, employer evidence, salary and work rights",
+        "anchor": "Requirements for a residence permit for an employed person",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-study",
+        "url": "https://migri.fi/en/residence-permit-for-studies",
+        "heading": "Finnish Immigration Service — study permit, funds and work conditions",
+        "anchor": "Requirements for a residence permit for studies",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-jobseeker",
+        "url": "https://migri.fi/en/residence-permit-for-job-seeking-after-studies",
+        "heading": "Finnish Immigration Service — first job-seeking permit after Finnish studies",
+        "anchor": "Residence permit for a student to look for work or to start a business",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-jobseeker-extend",
+        "url": "https://migri.fi/en/extended-permit-to-look-for-work-or-to-start-a-business-after-studies",
+        "heading": "Finnish Immigration Service — extended permit for Finnish graduates",
+        "anchor": "Extended permit for seeking work after graduation",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-fees",
+        "url": "https://migri.fi/en/processing-fees-and-payment-methods",
+        "heading": "Finnish Immigration Service — processing fees and exemptions in 2026",
+        "anchor": "Fees of the Finnish Immigration Service",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      }
+    ],
+    "claims": [
+      {
+        "id": "fi-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Finland is in the Schengen area. A non-EU/EEA traveler normally needs a visa unless exempt under the applicable nationality, passport or residence-document rules. Short stays count toward the shared limit of 90 days in any rolling 180 days; entry remains subject to border checks. A valid residence permit from another Schengen state may allow a short visit, not general Finnish work rights. Visa applicants ordinarily need travel insurance covering EUR 30,000. Finland's foreign ministry currently specifies funds of EUR 50 per day, with a documented host-support route. For stays beyond 90 days, confirm the appropriate Finnish residence permission. EU/EEA and Swiss citizens have separate free-movement and registration rules. Check the official travel-document list before traveling. This mainland Finland guide does not establish separate Åland employment or business entitlements.",
+          "vi": "Phần Lan thuộc khu vực Schengen. Người ngoài EU/EEA thường cần thị thực, trừ trường hợp được miễn theo quốc tịch, hộ chiếu hoặc giấy tờ cư trú. Chuyến thăm ngắn hạn tính vào giới hạn chung 90 ngày trong bất kỳ giai đoạn 180 ngày liên tiếp nào; vẫn phải đáp ứng điều kiện tại cửa khẩu. Giấy phép cư trú còn hiệu lực do nước Schengen khác cấp có thể cho phép thăm ngắn hạn, chứ không tạo quyền lao động chung tại Phần Lan. Người xin thị thực thường cần bảo hiểm du lịch với mức bảo hiểm 30.000 EUR. Bộ Ngoại giao Phần Lan hiện quy định mức tài chính 50 EUR mỗi ngày, có thể dùng giấy tờ chứng minh bên mời tài trợ theo quy định. Nếu ở hơn 90 ngày, hãy xác định diện cư trú phù hợp. Công dân EU/EEA và Thụy Sĩ có quy định riêng về tự do đi lại và đăng ký cư trú. Hãy tra danh sách giấy tờ đi lại chính thức trước chuyến đi. Hướng dẫn dành cho Phần Lan lục địa này không xác nhận các quyền lao động hoặc kinh doanh riêng tại Åland."
+        },
+        "sources": [
+          "fi-schengen",
+          "fi-visit",
+          "fi-aliens-law",
+          "fi-first-permit"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-business",
+        "topic": "business",
+        "text": {
+          "en": "Short business visits may cover meetings, conferences and trade events. Provide suitable invitations, evidence of the purpose and financial arrangements under the EU Visa Code. A business visa alone does not authorize local paid work. Certain invited specialists, teachers, interpreters, artists and other specified workers may work without a residence permit for up to 90 days in a 180-day period under Finnish law, if staying legally and satisfying the relevant exemption. Other categories have separate conditions. Confirm permission for your actual activities before performing them.",
+          "vi": "Chuyến công tác ngắn hạn có thể gồm dự họp, hội nghị và sự kiện thương mại. Hãy chuẩn bị thư mời phù hợp, bằng chứng về mục đích chuyến đi và việc chi trả chi phí theo Bộ luật Thị thực EU. Chỉ có thị thực công tác không đồng nghĩa được làm việc có lương tại địa phương. Một số chuyên gia, giáo viên, thông dịch viên, nghệ sĩ và nhóm lao động được quy định cụ thể có thể làm việc không cần giấy phép cư trú tối đa 90 ngày trong 180 ngày theo luật Phần Lan, nếu đang lưu trú hợp pháp và đáp ứng đúng điều kiện miễn. Các diện khác có điều kiện riêng. Hãy xác minh quyền thực hiện công việc cụ thể trước khi bắt đầu."
+        },
+        "sources": [
+          "fi-visit",
+          "fi-visa-code",
+          "fi-aliens-law",
+          "fi-short-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-search",
+        "topic": "search",
+        "text": {
+          "en": "An ordinary visitor grant does not establish a general right to enter primarily to find employment. Confirm the purpose and any planned interviews with the Finnish mission; do not undertake trial or productive work without permission. A first work-based residence permit is ordinarily applied for abroad after securing the required job. Under Act 719/2018 section 10, eligible graduates of Finnish institutions and qualifying researchers after completion of study or research may apply for a job-seeking or business-start permit within five years of the prior qualifying permit's expiry. The permit may cover up to two years, including eligible split periods. The graduate route normally requires EUR 800 per month and permits unrestricted employment while valid. Apply before the existing permit expires when seeking an extension in Finland; check the first-permit procedure if abroad.",
+          "vi": "Diện thăm viếng thông thường không tạo quyền chung để nhập cảnh chủ yếu nhằm tìm việc. Hãy xác nhận mục đích và kế hoạch phỏng vấn với cơ quan đại diện Phần Lan; không được làm thử hoặc làm việc thực tế khi chưa có quyền. Thông thường người xin giấy phép cư trú lao động lần đầu phải có việc làm phù hợp rồi nộp hồ sơ từ ngoài Phần Lan. Theo Điều 10 Luật 719/2018, người đủ điều kiện tốt nghiệp tại cơ sở giáo dục Phần Lan hoặc hoàn tất nghiên cứu có thể xin giấy phép tìm việc hay khởi nghiệp trong vòng năm năm kể từ khi giấy phép đủ điều kiện trước đó hết hạn. Thời hạn tối đa hai năm, có thể chia thành các đợt theo quy định. Diện tìm việc sau tốt nghiệp thường yêu cầu tài chính 800 EUR mỗi tháng và cho phép lao động không hạn chế khi giấy phép còn hiệu lực. Nếu xin gia hạn tại Phần Lan, hãy nộp trước khi giấy phép hiện tại hết hạn; nếu ở nước ngoài, hãy tra thủ tục xin giấy phép lần đầu."
+        },
+        "sources": [
+          "fi-aliens-law",
+          "fi-study-law",
+          "fi-first-permit",
+          "fi-employee",
+          "fi-jobseeker",
+          "fi-jobseeker-extend"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Some passport holders need an airport transit visa even if they remain in the international transit zone. Finland's foreign ministry lists the nationalities and the EU Visa Code Article 3(5) sets out exemptions, including qualifying travel or residence documents. An airport transit visa alone does not allow entry through the Schengen border. If you must collect baggage after passport control, leave the airport or take an onward flight within Schengen, verify the entry permission for the whole itinerary with the mission and carrier.",
+          "vi": "Người mang hộ chiếu một số nước cần thị thực quá cảnh sân bay ngay cả khi ở trong khu vực quá cảnh quốc tế. Bộ Ngoại giao Phần Lan công bố danh sách quốc tịch; khoản 5 Điều 3 Bộ luật Thị thực EU quy định các trường hợp miễn, gồm người có giấy tờ đi lại hoặc cư trú đủ điều kiện. Chỉ có thị thực quá cảnh sân bay thì không được nhập cảnh qua cửa khẩu Schengen. Nếu phải nhận hành lý sau cửa khẩu, rời sân bay hoặc bay tiếp trong Schengen, hãy xác nhận với cơ quan đại diện và hãng bay về giấy phép nhập cảnh cần thiết cho toàn bộ hành trình."
+        },
+        "sources": [
+          "fi-schengen",
+          "fi-visit",
+          "fi-visa-code"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-study",
+        "topic": "study",
+        "text": {
+          "en": "Study exceeding 90 days normally requires a residence permit, with separate mobility and free-movement exceptions. Obtain admission, evidence of funds, any required tuition payment and applicable insurance. The Finnish Immigration Service normally requires EUR 800 per month for living costs, subject to specified exceptions. A qualifying student permit allows paid work averaging 30 hours per week across the calendar year, not a separate unrestricted holiday entitlement. Internships and thesis work forming part of the degree may be exempt from this limit. Both student and employer must respect the permit conditions. Permit duration depends on the program and grant; eligible higher-education degree students have a distinct continuous-permit route.",
+          "vi": "Nếu học hơn 90 ngày, thông thường cần giấy phép cư trú, trừ diện di chuyển học tập hoặc tự do đi lại đủ điều kiện. Cần có giấy tiếp nhận của trường, bằng chứng tài chính, học phí nếu áp dụng và bảo hiểm theo quy định. Cơ quan Di trú Phần Lan thường yêu cầu 800 EUR mỗi tháng cho sinh hoạt, có ngoại lệ theo quy định. Giấy phép du học đủ điều kiện cho phép làm việc có lương trung bình 30 giờ mỗi tuần tính trong cả năm dương lịch, không phải quyền làm việc không giới hạn riêng trong kỳ nghỉ. Thực tập và luận văn thuộc chương trình đào tạo có thể được miễn giới hạn này. Cả du học sinh lẫn doanh nghiệp phải tuân thủ điều kiện giấy phép. Thời hạn tùy chương trình và quyết định cấp; người học chương trình lấy bằng giáo dục đại học đủ điều kiện có diện giấy phép cư trú liên tục riêng."
+        },
+        "sources": [
+          "fi-study-law",
+          "fi-first-permit",
+          "fi-study"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-work",
+        "topic": "work",
+        "text": {
+          "en": "Non-EU/EEA workers generally need an appropriate Finnish residence permit or another qualifying work right before starting, unless a specific exemption applies. The standard employee permit (TTOL) requires a real job, employer-supplied employment terms and qualifications, and may involve assessment of available workers. Decree 860/2024 sets a gross salary floor of EUR 1,600 per month, applicable in 2026; collective agreements may require more. Salary supplements do not count toward the floor and regular agreed hours matter. The employee applies personally and the employer supplies required information and verifies work rights. The permit covers the authorized occupational field, with separate provisions for specified shortage sectors, other permit categories and extensions. Confirm actual grant duration and conditions. A vacancy alone does not establish sponsorship.",
+          "vi": "Người lao động ngoài EU/EEA thường cần giấy phép cư trú lao động phù hợp hoặc quyền lao động theo diện đủ điều kiện trước khi bắt đầu, trừ trường hợp được miễn cụ thể. Diện giấy phép lao động thông thường TTOL yêu cầu việc làm thực sự, thông tin điều kiện làm việc và trình độ do doanh nghiệp cung cấp, và có thể phải xét khả năng tuyển lao động sẵn có. Nghị định 860/2024 đặt ngưỡng lương gộp tối thiểu 1.600 EUR mỗi tháng, áp dụng trong năm 2026; thỏa ước tập thể có thể yêu cầu mức cao hơn. Phụ cấp làm ca không tính vào ngưỡng này và phải có số giờ làm việc tối thiểu thỏa thuận. Người lao động tự nộp hồ sơ, doanh nghiệp bổ sung thông tin cần thiết và xác minh quyền lao động. Giấy phép áp dụng cho lĩnh vực nghề nghiệp được phép, với quy định riêng cho ngành thiếu lao động được chỉ định, diện giấy phép khác và việc gia hạn. Hãy kiểm tra thời hạn và điều kiện thực tế được cấp. Tin tuyển dụng không đồng nghĩa có bảo lãnh."
+        },
+        "sources": [
+          "fi-aliens-law",
+          "fi-salary-law",
+          "fi-first-permit",
+          "fi-short-work",
+          "fi-employee"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The standard adult Schengen visa fee is EUR 90; age, nationality and other exemptions or reductions apply, and a visa service center may charge separately. Decree 1336/2025 is in force from 1 January through 31 December 2026. The first ordinary employee permit costs EUR 750 online or EUR 950 on paper; the first standard adult study permit costs EUR 600 online or EUR 750 on paper. A first graduate job-seeking permit is listed at EUR 750 online or EUR 800 on paper. The usual extension costs EUR 230 online or EUR 430 on paper. Check the responsible mission and current fee schedule, especially for applications filed in 2027. Some applicants have reduced or waived fees. Payment does not guarantee approval.",
+          "vi": "Lệ phí thị thực Schengen thông thường cho người lớn là 90 EUR; có diện miễn hoặc giảm theo độ tuổi, quốc tịch và điều kiện khác, và trung tâm tiếp nhận hồ sơ có thể thu phí dịch vụ riêng. Nghị định 1336/2025 có hiệu lực từ ngày 01/01 đến hết ngày 31/12/2026. Giấy phép lao động thông thường lần đầu có lệ phí 750 EUR khi nộp trực tuyến hoặc 950 EUR khi nộp hồ sơ giấy; giấy phép du học thông thường lần đầu cho người lớn là 600 EUR trực tuyến hoặc 750 EUR hồ sơ giấy. Diện tìm việc sau tốt nghiệp lần đầu có lệ phí 750 EUR trực tuyến hoặc 800 EUR hồ sơ giấy. Gia hạn thông thường là 230 EUR trực tuyến hoặc 430 EUR hồ sơ giấy. Hãy tra biểu phí hiện hành và cơ quan đại diện có thẩm quyền, nhất là với hồ sơ nộp năm 2027. Một số đối tượng được giảm hoặc miễn lệ phí. Đóng phí không bảo đảm hồ sơ được chấp thuận."
+        },
+        "sources": [
+          "fi-schengen",
+          "fi-visit",
+          "fi-fees-law",
+          "fi-jobseeker",
+          "fi-fees"
+        ],
+        "locators": {
+          "fi-fees-law": {
+            "fragment": "#page=5",
+            "label": "Decree 1336/2025 — § 8, fee annex (PDF pp. 4–6)"
+          }
+        }
+      }
+    ]
   }
 }

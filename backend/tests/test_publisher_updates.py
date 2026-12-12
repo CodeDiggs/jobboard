@@ -11,9 +11,10 @@ from bs4 import BeautifulSoup
 from agreed_client import agreed_client
 from app import create_app
 from extensions import db
-from models import SourcePublication
+from models import JobDeadline, SourcePublication, SourceRefresh
 from utils import irish_hea, queensland, werken_nederland
-from utils.import_jobs import publish_snapshot, source_rows
+from utils.feed_common import PublisherHTTPError
+from utils.import_jobs import publish_snapshot, refresh_source, source_rows
 from utils.source_policy import BASE_FIELDS, PUBLIC_SCOPES, authorized
 
 
@@ -123,6 +124,69 @@ class PublisherUpdatesTests(unittest.TestCase):
             result, = source_rows("werkensx")
             download.assert_called_once_with(url, market="SX")
         self.assertEqual(result["apply_url"], url)
+
+    def test_sint_maarten_real_estate_workplace_and_application_lifecycle(self):
+        url = werken_nederland.SITE + "/vacatures/objectmanager-sint-maarten-RVB-2099-1234"
+        form_url = "https://bzk.career.emply.com/apply/objectmanager-sint-maarten/example/nl"
+        title = "Objectmanager Sint Maarten"
+        data = {"@type": "JobPosting", "title": title, "identifier": {"value": "6192"},
+                "hiringOrganization": {"name": "Rijksvastgoedbedrijf (Ministerie van BZK)"},
+                "datePosted": "2000-01-01", "validThrough": "2099-01-10",
+                "jobLocation": {"address": {"addressCountry": "NL", "addressLocality": "Sint Maarten"}}}
+        duties = "Je werkt in een klein team op Sint Maarten. Je reist ook naar Saba en Sint Eustatius."
+        button = f'<button data-govan-action="apply-external" onclick="applyExternClick(\'{form_url}\')">Solliciteren</button>'
+        notice = (f'<link rel="canonical" href="{url}"><script type="application/ld+json">{json.dumps(data)}</script>'
+                  f'<section id="dit_ga_je_doen_anchor">{duties}</section>{button}')
+        form = BeautifulSoup(f'<div class="csa_jobapply"><h1>Solliciteren voor "{title}"</h1></div>', "html.parser")
+        for old, new in ((duties, "Je werkt in een klein team in Den Haag en reist naar Sint Maarten."),
+                         (duties, "Je onderhoudt contact met een klein team op Sint Maarten."),
+                         ('"addressLocality": "Sint Maarten"', '"addressLocality": "Den Haag"'),
+                         (button, ""), ("data-govan-action=", "disabled data-govan-action="),
+                         (form_url, form_url.replace("bzk.career.emply.com", "example.org")),
+                         (form_url, form_url.replace("objectmanager-sint-maarten", "other-job"))):
+            with self.subTest(value=new):
+                self.assertIsNone(werken_nederland.listing(notice.replace(old, new), url, market="SX"))
+
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        client = agreed_client(app)
+        def visible():
+            with app.app_context():
+                return client.get("/api/jobs?country=SX&page=1").json["jobs"]
+        def download(address, *, market):
+            return True, werken_nederland.listing(notice, address, market=market)
+        with app.app_context(), patch.object(werken_nederland, "inventory", return_value={url: "1"}) as inventory, \
+                patch.object(werken_nederland, "download", side_effect=download), patch.object(werken_nederland, "page") as get_form:
+            get_form.return_value = form
+            refresh_source("werkensx")
+            get_form.assert_called_once_with(form_url)
+            job, = visible()
+            self.assertEqual((job["title"], job["country"]), (title, "Sint Maarten (Dutch part)"))
+            self.assertEqual(client.get("/api/jobs?country=BQ&page=1").json["total"], 0)
+            self.assertEqual(client.get("/api/jobs?country=NL&page=1").json["total"], 0)
+            deadline = db.session.get(JobDeadline, job["id"])
+            self.assertEqual(deadline.expires_at, int(datetime(2099, 1, 10, tzinfo=werken_nederland.ZONE).timestamp()))
+            deadline.expires_at = int(time.time())
+            db.session.commit()
+            self.assertEqual(visible(), [])
+            refresh_source("werkensx")
+            db.session.get(SourceRefresh, "werkensx").started_ns = time.time_ns() - 86_401 * 1_000_000_000
+            db.session.commit()
+            self.assertEqual(visible(), [])
+            get_form.return_value = BeautifulSoup("<h1>Closed</h1>", "html.parser")
+            refresh_source("werkensx")
+            self.assertEqual(visible(), [])
+            get_form.return_value = form
+            refresh_source("werkensx")
+            self.assertEqual(visible()[0]["id"], job["id"])
+            get_form.side_effect = PublisherHTTPError("bzk.career.emply.com", 410)
+            refresh_source("werkensx")
+            self.assertEqual(visible(), [])
+            get_form.side_effect = None
+            refresh_source("werkensx")
+            self.assertEqual(visible()[0]["id"], job["id"])
+            inventory.return_value = {}
+            refresh_source("werkensx")
+            self.assertEqual(visible(), [])
 
     def test_curacao_excludes_closed_and_future_notices_and_rejects_incomplete_checks(self):
         first = werken_nederland.SITE + "/vacatures/example-curacao-1"

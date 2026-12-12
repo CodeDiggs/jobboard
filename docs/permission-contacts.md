@@ -1,5 +1,7 @@
 # Publisher permission contacts
 
+On December 12 Zoho confirmed delivery to Alinea International’s general enquiries desk about its Tarawa vacancy. The employer portal and AusConnect list different closing dates. The [research and rights record](source-coverage.md#sint-maarten-workplace-and-kiribati-closing-date--december-12-2026) distinguishes the applicant form, delivery, outstanding permission and publication.
+
 CodeDiggs uses this register to track who can authorize collecting job ads, storing them, displaying them commercially and redistributing specific fields through the public listings API. Country codes identify the markets to discuss. A publisher’s country directory shows where it operates. The signed terms determine which inventory CodeDiggs can use.
 
 On December 11 the EEAS reuse review covered selected fields from the original civilian mission calls for Bangui and Bamako. The existing publisher identity and earlier technical inquiry remain in the ledger. Contract eligibility and applicant registration were checked independently for each call. [Source and application checks](source-coverage.md#civilian-eu-contract-vacancies-in-bangui-and-bamako--december-11-2026) · [EEAS reuse terms](https://www.eeas.europa.eu/eeas/legal-notice_en)
