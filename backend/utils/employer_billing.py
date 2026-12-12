@@ -43,7 +43,7 @@ def payment_document(order):
     if not has_payment_document(order):
         abort(404, "This payment belongs to a different Stripe environment.")
     try:
-        session = stripe_client().v1.checkout.sessions.retrieve(order.session_id, {
+        session = stripe_client(read_only=True).v1.checkout.sessions.retrieve(order.session_id, {
             "expand": ["invoice", "payment_intent.latest_charge"],
         }).to_dict()
     except stripe.StripeError:
