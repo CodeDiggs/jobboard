@@ -1,6 +1,6 @@
 import { useLocale } from "../i18n/locale";
 import { useEffect, useState, type FormEvent } from "react";
-import { ApiError, type Country } from "../api";
+import { ApiError, gatewayReadDelay, type Country } from "../api";
 import { useAuth } from "../context/auth";
 import { countryName } from "../data/locations";
 import { useResource } from "../hooks/useResource";
@@ -69,7 +69,7 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
   identity: string; offers?: Offer; version: number; onEdit: (order: Placement) => void; onModeChanged: () => void;
 }) {
   const { t, language, known, feedback } = useLocale();
-  const orders = useResource(getPlacements, identity + "/" + version);
+  const orders = useResource(getPlacements, identity + "/" + version, undefined, gatewayReadDelay);
   const [selected, setSelected] = useState("");
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
@@ -138,7 +138,7 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
 export default function EmployerDesk({ countries }: { countries: Country[] }) {
   const { t, language, known, feedback } = useLocale();
   const { user } = useAuth();
-  const offers = useResource(getOffers, "all");
+  const offers = useResource(getOffers, "all", undefined, gatewayReadDelay);
   const [previousOffers, setPreviousOffers] = useState<Offer>();
   const catalog = offers.data ?? previousOffers;
   const [selected, setSelected] = useState(() => new URLSearchParams(window.location.search).get("plan") ?? "standard");

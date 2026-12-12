@@ -27,6 +27,7 @@ from utils.werken_nederland import fetch_embassy_internships, fetch_island, fetc
 from utils.caribbean_netherlands import fetch_rcn
 from utils.dfat_vacancies import fetch_dfat
 from utils.eeas_delegations import fetch_delegation
+from utils.eeas_civil_posts import fetch_civil_posts
 from utils.peace_corps_jobs import fetch_peace_corps
 from utils.icmr import fetch_icmr
 from utils.teaching_vacancies import fetch_teaching_vacancies
@@ -216,7 +217,7 @@ def source_rows(source, publish_progress=None):
         return fetch_werken_nederland(publish_progress)
     if source in {"werkencw", "werkensx"}:
         return fetch_island(CATALOG[source]["markets"][0])
-    feeds = {"werkenstages": fetch_embassy_internships, "irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "rcnbq": fetch_rcn,
+    feeds = {"eeascivilposts": fetch_civil_posts, "werkenstages": fetch_embassy_internships, "irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "rcnbq": fetch_rcn,
              "platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
              "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "frdiplomatie": fetch_diplomatic_jobs, "edmonton": fetch_edmonton,

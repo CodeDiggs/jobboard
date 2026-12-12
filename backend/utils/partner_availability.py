@@ -7,13 +7,15 @@ import unicodedata
 from bs4 import BeautifulSoup
 import requests
 
-from utils.countries import COUNTRIES
+from utils.countries import COUNTRIES, country_code
 from utils.feed_common import AGENT
 
 INTERVAL = 60 * 60
 MAX_AGE = 2 * INTERVAL
 UN = "unvacancies.org"
 UN_LOCATION = re.compile(r"https://unvacancies\.org/jobs/location/([a-z0-9]+(?:-[a-z0-9]+)*)")
+UN_DEADLINE = re.compile(r"Closes (?:in \d+ days?: closes |(?:today|tomorrow), )?"
+                         r"(\d{1,2} [a-z]{3} \d{4})(?: at (?:[01]\d|2[0-3]):[0-5]\d UTC)?", re.I)
 JOBEE_MARKETS = {"HK": ("Hong Kong",), "AE": ("United Arab Emirates", "Dubai", "Abu Dhabi")}
 NON_VACANCY = re.compile(r"\b(?:request for (?:proposal|quotation)s?|invitation to bid|expression of interest for firms|"
                          r"consult(?:ing|ancy) firm|procurement notice|call for tenders)\b", re.I)
@@ -41,29 +43,46 @@ def widget_routes(boards):
                                               "country=KE&limit=5&page=1&title=Jobs+in+Kenya&theme=teal&partner=ijoboard")
 
 
-def workplace(meta, places):
+def place_keys(text):
+    # The publisher uses both apostrophes and elided spellings, e.g. N'Djamena / ndjamena.
+    return {key(text), key(text.replace("'", "").replace("’", ""))}
+
+
+def workplace(meta, places, expected_country=None):
     if not meta:
         return False
     _, separator, location = meta.get_text(" ", strip=True).partition(" · ")
     if not separator or re.search(r"\b(?:remote|worldwide|unspecified|not specified)\b", location, re.I):
         return False
-    return any(key(part) in places for part in re.split(r"\s*(?:,|·|—)\s*", location))
+    parts = re.split(r"\s*(?:,|·|—)\s*", location)
+    if expected_country and country_code(parts[-1]) not in (None, expected_country):
+        return False
+    return any(places.intersection(place_keys(part)) for part in parts)
 
 
 def un_deadline(page, code, slug):
     heading = page.select_one("h1")
-    if not heading or key(heading.get_text(" ", strip=True)) != "latest-un-jobs-in-" + slug:
+    match = heading and re.fullmatch(r"Latest UN jobs in (.+)", heading.get_text(" ", strip=True), re.I)
+    if not match:
         return 0
-    places = {slug, *(key(name) for name in COUNTRIES[code].aliases if len(name) > 3)}
+    country_names = {variant for name in COUNTRIES[code].aliases if len(name) > 3 for variant in place_keys(name)}
+    # Only a national widget can use another name for the country in its heading.
+    expected = country_names if slug in country_names else {slug}
+    if expected.isdisjoint(place_keys(match[1])):
+        return 0
+    places = country_names | {slug}
     deadlines = []
     for row in page.select('a.job[href^="https://unvacancies.org/jobs/"]'):
         title = row.select_one(".t")
         date = row.select_one(".dl[title]")
-        if not title or NON_VACANCY.search(title.get_text(" ", strip=True)) or not date or not workplace(row.select_one(".m"), places):
+        if not title or NON_VACANCY.search(title.get_text(" ", strip=True)) or not date or not workplace(row.select_one(".m"), places, code):
+            continue
+        closing_date = UN_DEADLINE.fullmatch(date["title"].strip())
+        if not closing_date:
             continue
         try:
-            # A date without a time is insufficient to promise the opening on its closing day.
-            closes = datetime.strptime(date["title"], "Closes %d %b %Y").replace(tzinfo=timezone.utc)
+            # Only the absolute date qualifies. Keep the conservative closing-day cutoff for every label.
+            closes = datetime.strptime(closing_date[1], "%d %b %Y").replace(tzinfo=timezone.utc)
         except ValueError:
             continue
         deadlines.append(closes.timestamp())

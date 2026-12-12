@@ -13,6 +13,10 @@ from utils.listing_version import mark_listings_changed
 from utils.countries import COUNTRIES
 from utils.application_policy import checkout_hold
 
+# Two full Swedish publications took about 29 seconds. Give only the initial
+# reservation on the hosted checkout pool enough time to outlast that work.
+DRAFT_RESERVATION_MS = 35_000
+
 PLANS = {
     "standard": ("Standard", 30, "A job listing with applications and résumé downloads."),
     "featured": ("Featured", 30, "A job listing above standard results in its location."),
@@ -114,6 +118,27 @@ def create_session(sessions, client, order, base):
             "line_items": [{"quantity": 1, "price_data": line}]}, options=options)
 
 
+def reserve_draft(order):
+    # An employer may edit the draft in another tab while the writer is busy.
+    # Reserve exactly the version we checked, or ask them to refresh.
+    fields = ("title", "company", "description", "country", "region", "salary_text", "url")
+    reviewed = {name: getattr(order, name) for name in fields}
+    claim = db.update(Placement).filter_by(
+        id=order.id, status="draft", attempt=order.attempt, **reviewed
+    ).values(status="pending")
+    if db.engine.dialect.name != "sqlite" or current_app.config["JOBBOARD_ENV"] != "production":
+        return db.session.execute(claim).rowcount
+
+    connection = db.session.connection()
+    previous = connection.exec_driver_sql("PRAGMA busy_timeout").scalar_one()
+    try:
+        connection.exec_driver_sql(f"PRAGMA busy_timeout={DRAFT_RESERVATION_MS}").close()
+        return db.session.execute(claim).rowcount
+    finally:
+        # Restore before commit or rollback returns this connection to the pool.
+        connection.exec_driver_sql(f"PRAGMA busy_timeout={previous}").close()
+
+
 def checkout_session(order, *, expected_mode):
     hold = checkout_hold(order)
     if hold:
@@ -135,9 +160,9 @@ def checkout_session(order, *, expected_mode):
             db.session.commit()
             db.session.refresh(order)
     attempt = order.attempt
-    if order.status == "draft":
-        db.session.execute(db.update(Placement).where(Placement.id == key, Placement.status == "draft",
-                           Placement.attempt == attempt).values(status="pending"))
+    if order.status == "draft" and not reserve_draft(order):
+        db.session.rollback()
+        abort(409, "This placement has changed. Refresh your placements.")
     db.session.commit()
     db.session.refresh(order)
     if order.status != "pending" or order.attempt != attempt:

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { apiRequest, ApiError } from "../api";
+import { apiRequest, ApiError, gatewayReadDelay } from "../api";
 import { AuthContext, type Session, type User } from "./auth";
 
 import { tokenKey as storageKey, expiredEvent } from "../market";
@@ -15,16 +15,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const token = sessionStorage.getItem(storageKey);
     if (!token) return;
     const controller = new AbortController();
-    apiRequest<{ user: User }>("/api/profile", {
-      headers: { Authorization: "Bearer " + token }, signal: controller.signal,
-    }).then(({ user }) => {
-      if (!controller.signal.aborted && sessionStorage.getItem(storageKey) === token) setUser(user);
-    }).catch(error => {
-      if (error instanceof ApiError && [401, 422].includes(error.status) && sessionStorage.getItem(storageKey) === token) {
-        sessionStorage.removeItem(storageKey);
+    const current = () => !controller.signal.aborted && sessionStorage.getItem(storageKey) === token;
+    let timer: number | undefined;
+    let retries = 0;
+    async function restore() {
+      if (!current()) return;
+      try {
+        const { user } = await apiRequest<{ user: User }>("/api/profile", {
+          headers: { Authorization: "Bearer " + token }, signal: controller.signal, cache: "no-store",
+        });
+        if (current()) setUser(user);
+      } catch (error) {
+        if (!current()) return;
+        if (error instanceof ApiError && [401, 422].includes(error.status)) {
+          sessionStorage.removeItem(storageKey);
+          return;
+        }
+        const delay = gatewayReadDelay(error, retries++);
+        if (delay !== undefined) timer = window.setTimeout(restore, delay);
       }
-    });
-    return () => controller.abort();
+    }
+    void restore();
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   function signIn(session: Session) {
