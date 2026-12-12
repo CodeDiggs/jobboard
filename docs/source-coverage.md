@@ -12,6 +12,25 @@ The date-only rule previously stopped this vacancy at 16:00 UTC on December 12, 
 
 The Brunei collector matches the employer’s original job identifier and title before using the verified clock and workplace. The mission must still advertise the job and provide its online submission instructions. An earlier explicit closing time takes precedence. A complete hourly check removes a withdrawn mission row or missing instructions. The public listing also expires at the employer’s exact cutoff or on reaching its 24-hour freshness limit. A withdrawal made only inside the recruitment portal requires confirmation from the mission or an updated mission index. [Source configuration](../backend/data/listing_sources.json) · [Collector](../backend/utils/dfat_vacancies.py)
 
+### Deployed Brunei vacancy and 250-market census
+
+[PR #279](https://github.com/CodeDiggs/jobboard/pull/279) merged at `8ac56194`. The normal production worker published one Brunei listing at 21:35:29.200 UTC. Render marked the deployment live at 21:35:30.146. From the signed-out Vietnamese homepage we opened Brunei, the Bandar Seri Begawan job card, the detail and Apply. The link reached the High Commission’s advertised vacancy and its instructions to apply online. Job 134846 carried `expires_at=1797175800`, December 13 at 15:30 UTC. The isolated hourly withdrawal and exact-cutoff tests passed. The actual production deadline was still ahead of this observation. [Brunei bookmark](https://ijoboard.com/?country=BN) · [Indexed detail](https://ijoboard.com/api/jobs/134846) · [Original instructions](https://bruneidarussalam.highcommission.gov.au/bnei/employment.html) · [Production verification and window return](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660401685)
+
+All 138 signed-out homepage codes matched the directory at 21:36:53 UTC. Individual checks of all 91 markets with a positive directory count finished at 21:37:06. The two website collections with zero indexed count were Belize and Slovenia. We classified hidden markets using the deployed frontend’s publisher rules, including Humanitaires Jobs, and the markets’ actual referral links. [Market records](publisher-market-routes.csv) · [Frontend publisher rules](https://github.com/CodeDiggs/jobboard/blob/8ac5619471f836ee7e01159cc83353ff76dbfe4a/jobboard-frontend/src/data/publisherWidget.ts)
+
+| Strongest applicant route | Markets |
+| --- | ---: |
+| Indexed vacancy | 81 |
+| Website-only vacancy | 12 |
+| Verified widget | 45 |
+| **Visible on the homepage** | **138** |
+| Directory referrals only | 73 |
+| Widget without verified availability | 37 |
+| No route | 2 |
+| **Hidden from the homepage** | **112** |
+
+The Barbados and Wallis and Futuna bookmarks offered three and one referrals respectively. New Caledonia retained three indexed vacancies and Guinea one. The replacement interval included 45 HTTP 502 responses from 21:34:58.299 to 21:35:35.575 UTC. Site Reliability verified three recovered rounds, including guest and billing routes. [Shared incident](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7660390527) · [Reliability verification](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660393944)
+
 ### Barbados and the Caribbean Development Bank
 
 All five staff vacancies below give the Bank’s headquarters in St. Michael, Barbados as the workplace. As a signed-out visitor, we followed each job from the Bank’s open-positions list through its official requisition and Apply button to the candidate sign-in and account-creation page. The closing times are 11:59 p.m. Atlantic Standard Time on the dates shown. [Bank careers](https://www.caribank.org/work-with-us/careers/open-positions)
@@ -25,6 +44,17 @@ All five staff vacancies below give the Bank’s headquarters in St. Michael, Ba
 | Sustainable Energy Specialist | [1422](https://career5.successfactors.eu/sfcareer/jobreqcareer?jobId=1422&company=caribbeandP2) | January 7, 2027 |
 
 The Bank’s published permission covers credited noncommercial use. At 21:15 UTC on December 12 the support mailbox sent one fee-free permission inquiry to the Bank’s published general contact. Zoho Sent records the send. Recipient delivery, acknowledgment and a rights decision await independent confirmation. Commercial display, storage, translation, embedding, API redistribution and a supported mechanism for refresh and removal are pending. The public Barbados bookmark had three referrals and zero counted jobs. The Bank’s records stay unpublished. [Bank terms](https://www.caribank.org/website-privacy-notice) · [Barbados government contact directory](https://www.foreign.gov.bb/regional-orgs/) · [Outreach register](publisher-outreach.csv) · [Barbados bookmark](https://ijoboard.com/?country=BB)
+
+### Two closed Platsbanken notices in the translation audit
+
+Arbetsförmedlingen’s current JobSearch API and both iJobBoard job-detail routes returned 404. We matched the exact original identifiers to published removal events in the Swedish public employment service’s JobStream and to the employers’ original recruitment pages. These jobs stay unpublished. The eleven planned language checks that needed these two originals were unavailable on the tested revision. [Translation issue, source evidence and event links](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7660432789)
+
+| Board and source IDs | Closure evidence |
+| --- | --- |
+| Åland veterinarian, 137425 / 31717267 | The Government of Åland gave December 11 as the final application day. The original vacancy 8702945 now returns HTTP 410. JobStream marks the ad removed at `2026-12-12T00:36:44`. [Employer’s deadline](https://se.linkedin.com/posts/-lands-landskapsregering_veterin%C3%A4r-ordinarie-tj%C3%A4nst-activity-7526201243032150018-njsX) · [Employer posting](https://alandslandskapsregering.teamtailor.com/jobs/8702945-veterinar-ordinarie-tjanst/7fc0e070-9c96-4527-a411-94675a961fcf) |
+| Stockholm platform engineer, 103157 / 31740933 | JobStream marks the ad removed at `2026-12-11T15:26:11`. SAVR’s original vacancy 8750628 returns HTTP 410 and confirms it is inactive. The employer does not say whether it was filled or expired. [Ad and employer](https://www.enrival.se/job-extern/?ad=31740933) · [Original requisition](https://career.savr.com/jobs/8750628-senior-software-engineer-platform-backend) |
+
+JobStream supplied the two timestamps without an offset. The generic employer application links on the closed-job pages are separate from these vacancies. Translation retains ownership of replacement language cases. [JobStream](https://jobstream.api.jobtechdev.se/)
 
 ## New Caledonia and Wallis and Futuna · December 12, 2026
 
@@ -50,7 +80,7 @@ The hourly check matches the open-data row to the current employer index, a date
 
 Render marked [PR #271](https://github.com/CodeDiggs/jobboard/pull/271) live on commit `6804cb15` at 13:45:17 UTC. Its first automatic import published three vacancies at 13:45:30.910 UTC. From the signed-out Vietnamese homepage, each Nouméa card led through its detail and Apply button to the employer PDF. The three live documents matched the licensed originals. [HR careers job 177376](https://ijoboard.com/api/jobs/177376) · [Recruitment job 177377](https://ijoboard.com/api/jobs/177377) · [Archivist job 177375](https://ijoboard.com/api/jobs/177375) · [Deployment](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcekv7k9v7es73bkpjgg)
 
-At 13:46:04 UTC all 138 eligible codes in the directory matched the rendered homepage. New Caledonia was the sole addition to the 13:31 sample and had three indexed jobs and two public resource links. The Wallis and Futuna bookmark still had one referral and zero counted jobs. Direct public API checks of the 91 positive-count markets finished at 13:48:41 UTC. [Market records](publisher-market-routes.csv) · [Live New Caledonia bookmark](https://ijoboard.com/?country=NC) · [Wallis and Futuna bookmark](https://ijoboard.com/?country=WF)
+At 13:46:04 UTC all 138 eligible codes in the directory matched the rendered homepage. New Caledonia was the sole addition to the 13:31 sample and had three indexed jobs and two public resource links. The Wallis and Futuna bookmark still had one referral and zero counted jobs. Direct public API checks of the 91 positive-count markets finished at 13:48:41 UTC. [13:46 market records](https://github.com/CodeDiggs/jobboard/blob/3aaccefe31c4e597da1ba4b4e90cc77d17cfad8d/docs/publisher-market-routes.csv) · [Live New Caledonia bookmark](https://ijoboard.com/?country=NC) · [Wallis and Futuna bookmark](https://ijoboard.com/?country=WF)
 
 | Strongest applicant route | Markets |
 | --- | ---: |
