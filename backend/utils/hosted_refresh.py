@@ -9,7 +9,7 @@ from extensions import db
 from models import SourcePublication, SourceRefresh
 from utils import getonboard
 from utils.feed_common import PublisherRateLimit
-from utils.import_jobs import refresh_source
+from utils.import_jobs import RefreshStopped, refresh_source, refresh_worker_running
 from utils.mission_editions import EDITION_SOURCES
 from utils.source_policy import CATALOG
 
@@ -46,6 +46,8 @@ def refresh_due(app, *, group=None, retry_after=None):
                 and website.get("access") == "website" and not website.get("publisher_check_paused")):
             sources.append(getonboard.SOURCE)
         for source in sorted(sources, key=lambda s: (s not in upgrades, s not in {"jinji", "usajobs"}, s)):
+            if not refresh_worker_running(app):
+                return
             if group and (group == "frequent") != (source in FREQUENT):
                 continue
             entry = CATALOG[source]
@@ -67,6 +69,9 @@ def refresh_due(app, *, group=None, retry_after=None):
                     # The hour's edition may still be collecting at the publisher.
                     retry_after[source] = time.monotonic() + 15 * 60
                 continue
+            except RefreshStopped:
+                app.logger.warning("Stopped %s publication at worker shutdown. Last complete snapshot retained.", source)
+                return
             except (PublisherRateLimit, click.ClickException) as error:
                 # Indexed imports wrap collection errors for the Flask CLI.
                 delay = error.__cause__ if isinstance(error, click.ClickException) else error
@@ -85,7 +90,7 @@ def refresh_due(app, *, group=None, retry_after=None):
 
 def run_refresh_loop(app, group):
     retry_after = {}
-    while True:
+    while refresh_worker_running(app):
         try:
             refresh_due(app, group=group, retry_after=retry_after)
         except Exception:

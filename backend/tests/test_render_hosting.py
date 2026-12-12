@@ -325,6 +325,42 @@ class RenderTests(unittest.TestCase):
                 self.assertEqual(client.post(path).status_code, 503)
             self.assertEqual(client.put("/api/me/resume").status_code, 503)
 
+    def test_shutdown_rolls_back_withdrawals_and_replacement_can_publish(self):
+        from sqlalchemy import event
+        from models import JobOrigin, ListingRevision
+        from utils.import_jobs import RefreshStopped, publish_snapshot
+
+        app = create_web_app()
+        running = Event()
+        running.set()
+        app.extensions["refresh_worker_running"] = running.is_set
+        rows = [dict(id=str(i), title="Older edition", country="Sweden", region="Stockholm") for i in range(252)]
+        newer = [dict(rows[0], title="New edition")]
+        with app.app_context():
+            self.assertTrue(publish_snapshot("platsbanken", rows, 1))
+            withdrawals = []
+
+            @event.listens_for(db.engine, "after_cursor_execute")
+            def stop_during_withdrawals(conn, cursor, sql, params, context, many):
+                if sql.lower().startswith("update job_origin set active="):
+                    withdrawals.append(cursor.rowcount)
+                    running.clear()
+
+            with self.assertRaises(RefreshStopped):
+                publish_snapshot("platsbanken", newer, 2)
+            self.assertEqual(withdrawals, [250])
+            with patch("utils.import_jobs._claim_refresh") as claim, self.assertRaises(RefreshStopped):
+                publish_snapshot("platsbanken", newer, 3)
+            claim.assert_not_called()
+            self.assertEqual(db.session.query(JobOrigin).filter_by(active=True).count(), len(rows))
+            self.assertEqual(db.session.query(Job).filter_by(title="Older edition").count(), len(rows))
+            self.assertEqual(db.session.get(SourceRefresh, "platsbanken").started_ns, 1)
+            self.assertEqual(db.session.get(ListingRevision, 1).version, 1)
+        with create_web_app().app_context():
+            self.assertTrue(publish_snapshot("platsbanken", newer, 2))
+            self.assertEqual(db.session.query(JobOrigin).filter_by(active=True).one().job.title, "New edition")
+            self.assertEqual(db.session.get(ListingRevision, 1).version, 2)
+
     @unittest.skipUnless(os.name == "posix", "Render uses POSIX file locking")
     def test_indexed_publisher_retry_deadline_survives_worker_restart(self):
         from utils import hosted_refresh
