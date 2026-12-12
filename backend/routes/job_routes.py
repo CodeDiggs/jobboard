@@ -25,12 +25,17 @@ from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
 job_bp = Blueprint("job", __name__)
 
 
-def visible_jobs():
+def visible_jobs(*, indexed_demo=False):
     # The original checkout shipped a demonstration row. Preserve it on disk.
     demo = db.and_(
         Job.title == "Software Engineer", Job.country == "Japan", Job.region == "Tokyo",
-        Job.apply_url.is_not_distinct_from("https://example.com/apply"), JobOrigin.job_id.is_(None),
+        Job.apply_url.is_not_distinct_from("https://example.com/apply"),
     )
+    if indexed_demo:
+        # Look up Tokyo candidates separately so the full count can walk
+        # the location index without fetching each job's description page.
+        demo = Job.id.in_(db.select(Job.id).where(demo).correlate(None))
+    demo = db.and_(demo, JobOrigin.job_id.is_(None))
     approvals = grants()
     open_sources = {key: item.get("publication_version") for key, item in CATALOG.items() if item["access"] == "open"}
     allowed = [JobOrigin.source.in_([key for key, version in open_sources.items() if not version])]
@@ -175,10 +180,17 @@ def get_job_detail(job_id):
 
 
 def visible_places(facts=()):
-    visible = matching_facts(visible_jobs(), facts).with_only_columns(Job.id, Job.country, Job.region).cte("visible")
+    dialect = db.engine.dialect
+    materialize = dialect.name == "sqlite" and dialect.dbapi.sqlite_version_info >= (3, 35, 0)
+    jobs = matching_facts(visible_jobs(indexed_demo=materialize), facts)
+    visible = jobs.with_only_columns(Job.id, Job.country).cte("visible")
+    if materialize:
+        # Reuse the narrow result. Inlining the second reference can force
+        # a random full-row lookup for every additional workplace.
+        visible = visible.prefix_with("MATERIALIZED")
     return db.union_all(
-        db.select(visible.c.id, visible.c.country, visible.c.region),
-        db.select(JobPlace.job_id, JobPlace.country, JobPlace.region).join(visible, visible.c.id == JobPlace.job_id),
+        db.select(visible.c.id, visible.c.country),
+        db.select(JobPlace.job_id, JobPlace.country).join(visible, visible.c.id == JobPlace.job_id),
     ).subquery()
 
 
