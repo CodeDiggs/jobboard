@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 from agreed_client import agreed_client
 from app import create_app
 from routes.job_routes import directory_boards
+from routes.workinbelize_website import REFRESH_SECONDS as BELIZE_REFRESH_SECONDS
 from utils.listing_version import listing_version
 from utils.partner_availability import MAX_AGE, UN, available_collections, refresh, widget_routes, widget_until
 
@@ -122,7 +123,8 @@ class PartnerAvailabilityTests(unittest.TestCase):
                 self.assertFalse(get.call_args.kwargs["allow_redirects"])
             self.assertNotEqual(listing_version(), previous)
         self.assertIsNone(rows()["GH"]["available_collection"])
-        app.extensions["workinbelize"] = (0, [{"expires": future}])
+        expired_check = time.monotonic() - BELIZE_REFRESH_SECONDS - 1
+        app.extensions["workinbelize"] = (expired_check, [{"expires": future}])
         app.extensions["acer_vacancies"] = (future, 0, [{"deadline": future}])
         self.assertFalse(any(r["available_collection"] for r in rows().values()))
 

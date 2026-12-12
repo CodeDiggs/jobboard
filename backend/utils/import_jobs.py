@@ -30,6 +30,7 @@ from utils.dfat_vacancies import fetch_dfat
 from utils.eeas_delegations import fetch_delegation
 from utils.eeas_civil_posts import fetch_civil_posts
 from utils.peace_corps_jobs import fetch_peace_corps
+from utils.new_caledonia import fetch_new_caledonia
 from utils.icmr import fetch_icmr
 from utils.teaching_vacancies import fetch_teaching_vacancies
 from utils.eu_careers import fetch_eu_careers
@@ -240,7 +241,7 @@ def source_rows(source, publish_progress=None):
     feeds = {"eeascivilposts": fetch_civil_posts, "werkenstages": fetch_embassy_internships, "irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "rcnbq": fetch_rcn,
              "platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
-             "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "frdiplomatie": fetch_diplomatic_jobs, "edmonton": fetch_edmonton,
+             "drhfpnc": fetch_new_caledonia, "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "frdiplomatie": fetch_diplomatic_jobs, "edmonton": fetch_edmonton,
              "helsinkicity": fetch_helsinki, "icmr": fetch_icmr, "dfevacancies": fetch_teaching_vacancies,
              "eucareers": fetch_eu_careers, "carieremd": fetch_cariere, "karrierenrw": fetch_karriere_nrw}
     if source in feeds:
