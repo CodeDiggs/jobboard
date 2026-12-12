@@ -4,7 +4,7 @@ Reviewed December 12, 2026 for the CodeDiggs International Job Board. An entry i
 
 ## New Caledonia and Wallis and Futuna · December 12, 2026
 
-At 13:31:17 UTC the deployed directory had 137 eligible markets and 113 hidden markets. New Caledonia and Wallis and Futuna had accounted for the difference from the 139 visible at 09:07. Both still offered a DomTomEmploi link on their bookmarked pages. The selected job API checks finished at 13:31:26 UTC. The latest country-ledger fields use this production sample. [Directory](https://ijoboard.com/api/countries?view=directory) · [Market ledger](publisher-market-routes.csv)
+At 13:31:17 UTC the deployed directory had 137 eligible markets and 113 hidden markets. New Caledonia and Wallis and Futuna had accounted for the difference from the 139 visible at 09:07. Both still offered a DomTomEmploi link on their bookmarked pages. The selected job API checks finished at 13:31:26 UTC. The tested publisher revision preserves the country-level values from this sample. [Directory](https://ijoboard.com/api/countries?view=directory) · [13:31 market ledger](https://github.com/CodeDiggs/jobboard/blob/898a11c5250f3b1079bef3efc7c7ce08c302aa50/docs/publisher-market-routes.csv)
 
 The national French worker published its complete daily snapshot at 00:52:12 UTC. Its latest licensed export was dated November 22. Of its eligible rows the original December 13 closing dates applied to the [deputy agriculture director in Uvea](https://choisirleservicepublic.gouv.fr/offre-emploi/AGRI_2026-17-A5O8600008-58029/), the [IT technician](https://choisirleservicepublic.gouv.fr/offre-emploi/AGRI_2026-17-A3TE000374-58037/) and the [secretary-general](https://choisirleservicepublic.gouv.fr/offre-emploi/AGRI_2026-17-A3AD000365-58201/) in New Caledonia. None specified an hour. The existing board rule stopped the Uvea vacancy at 12:00 UTC on December 12 and the two New Caledonia vacancies at 13:00 UTC, the start of December 13 at each workplace. A fourth [New Caledonia notice](https://choisirleservicepublic.gouv.fr/offre-emploi/MINT_BA988PNA-128858/) gave December 12 as its application deadline although the export listed December 18 as the end of publication. Its earlier applicant deadline had already passed. [National dataset](https://www.data.gouv.fr/datasets/les-offres-diffusees-sur-choisir-le-service-public) · [Publisher pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652274602)
 
@@ -22,6 +22,31 @@ A signed-out visitor opened each posting from the government index and opened th
 
 The hourly check matches the open-data row to the current employer index, a dated workplace-specific PDF and the blank application form. The source uses the start of the local closing date when the employer gives no time. A withdrawn notice, missing live index entry, closed record or missing official application document drops out at the next complete check. An incomplete inventory or temporary server error cannot extend the deadline or the 24-hour freshness limit. The release request covers the directorate’s own Nouméa vacancies. [Release queue and applicant evidence](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652469520)
 
+### Production release and applicant verification
+
+Render marked [PR #271](https://github.com/CodeDiggs/jobboard/pull/271) live on commit `6804cb15` at 13:45:17 UTC. Its first automatic import published three vacancies at 13:45:30.910 UTC. From the signed-out Vietnamese homepage, each Nouméa card led through its detail and Apply button to the employer PDF. The three live documents matched the licensed originals. [HR careers job 177376](https://ijoboard.com/api/jobs/177376) · [Recruitment job 177377](https://ijoboard.com/api/jobs/177377) · [Archivist job 177375](https://ijoboard.com/api/jobs/177375) · [Deployment](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcekv7k9v7es73bkpjgg)
+
+At 13:46:04 UTC all 138 eligible codes in the directory matched the rendered homepage. New Caledonia was the sole addition to the 13:31 sample and had three indexed jobs and two public resource links. The Wallis and Futuna bookmark still had one referral and zero counted jobs. Direct public API checks of the 91 positive-count markets finished at 13:48:41 UTC. [Market records](publisher-market-routes.csv) · [Live New Caledonia bookmark](https://ijoboard.com/?country=NC) · [Wallis and Futuna bookmark](https://ijoboard.com/?country=WF)
+
+| Strongest applicant route | Markets |
+| --- | ---: |
+| Indexed vacancy | 81 |
+| Website-only vacancy | 12 |
+| Verified widget | 45 |
+| **Visible** | **138** |
+| Directory referrals only | 73 |
+| Configured widget without verified availability | 37 |
+| No route | 2 |
+| **Hidden** | **112** |
+
+The independently observed production cutover produced 28 HTTP 502 responses from 13:44:45.600 to 13:45:20.373 UTC. These are the same events recorded by Site Reliability. Live plans, portal readiness, webhook route and guest health checks recovered. Site Reliability observed three clean rounds. The Vietnamese recruitment and HR careers titles need contextual wording, and the archivist title remained in French. Translation owns the follow-up. [Shared incident](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7652680198) · [Reliability verification](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652684160) · [Publisher verification and Translation handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652696014)
+
+### Wallis employer application and permission inquiry
+
+The territorial employment service, SITAS, marked L’Escale – Beauté & Spa’s part-time beauty and wellness position open on Wallis through February 28, 2027. The notice gives the island and no town or closing hour. A signed-out visitor opened the employer’s posting and the job-specific form with its CV upload and submit control. The separate education ministry notice for a February 2027 teaching start had given applicants only 15 days from its July publication. [SITAS vacancy](https://sitas.info/offres-demploi/entry/7761/) · [Education ministry notice](https://www.education.gouv.fr/bo/2026/Hebdo27/MENH2616056V)
+
+The SITAS terms reserve reproduction and distribution rights and identify Digital Pacifika as operator. After checking Zoho, business Gmail and the outreach ledger, iJobBoard sent a fee-free rights inquiry to the Secretariat listed in the territorial directory. Its mail server permanently rejected the address at 13:42 UTC on December 12. The support mailbox sent the inquiry at 13:57 UTC to the current general address published on both SITAS pages. Zoho shows a Sent copy. Recipient delivery and acknowledgment remain unconfirmed. The listing stays unpublished pending permission and an agreed method to track withdrawals. [Publisher contact](https://sitas.info/contact/) · [Publisher terms](https://sitas.info/mentions-legales/) · [Coordinator correction](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652847192)
+
 ### Guinea and NAV follow-up
 
 The Guinea worker published one opening in each of five hourly snapshots from 09:06:31 through 13:09:49 UTC. Its workplace and original form remained accessible. Svalbard and Jan Mayen had zero vacancies, two referrals and no verified collection at 13:31 UTC. NAV granted website reuse, acknowledged the access issue and received the invited December 11 technical follow-up. At this check the registered-consumer endpoint still returned HTTP 401. Sixteen retries from 09:24:17 through 13:09:25 UTC were spaced about 15 minutes apart. The code confirms the documented endpoint and bearer header. The cause of the rejection remains unconfirmed. [Hosted Guinea vacancy](https://ijoboard.com/api/jobs/177238) · [NAV guide](https://navikt.github.io/pam-stilling-feed/) · [Site Reliability handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652318797)
@@ -38,7 +63,7 @@ At 08:45 UTC production returned 250 markets, 138 eligible for the homepage. Gui
 
 The first scheduled production import published [job 177238](https://ijoboard.com/api/jobs/177238) at 09:06:31 UTC on December 12. From the signed-out Vietnamese homepage, Guinea opened the credited vacancy with the citizenship restriction, and Apply opened the original employer instructions and downloadable local-citizen Word form. The [Guinea bookmark](https://ijoboard.com/?country=GN) has one indexed vacancy and three external resource links. The employer’s deadline, the next successful hourly withdrawal check and the 24-hour freshness limit govern when it leaves the board. [Employer instructions](https://www.eeas.europa.eu/delegations/guinea/stage-subventionne-pour-jeunes-diplomes-au-sein-de-la-delegation-de-lue-en-republique-de-guinee_en) · [Released change](https://github.com/CodeDiggs/jobboard/pull/265) · [Coordinator verification](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7648887552)
 
-At 09:07:01 UTC the live directory contained all 250 country codes. Its 139 eligible codes matched the rendered homepage exactly. Guinea was the only new visible market against the 08:45 sample. The direct job API checks for positive country counts finished at 09:10:32 UTC. The latest fields in the country ledger record this census. [Country-by-country evidence](publisher-market-routes.csv)
+At 09:07:01 UTC the live directory contained all 250 country codes. Its 139 eligible codes matched the rendered homepage exactly. Guinea was the only new visible market against the 08:45 sample. The direct job API checks for positive country counts finished at 09:10:32 UTC. The merged Guinea checkpoint preserves this census. [09:07 country-by-country evidence](https://github.com/CodeDiggs/jobboard/blob/a393002078ac7705bb191506b3493519879a2940/docs/publisher-market-routes.csv)
 
 | Strongest applicant route | Markets |
 | --- | ---: |
