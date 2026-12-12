@@ -155,6 +155,42 @@ class RenderTests(unittest.TestCase):
             with self.subTest(key=key), patch.dict(os.environ, {key: value}), self.assertRaises(RuntimeError):
                 create_web_app()
 
+    def test_waiting_checkouts_leave_ordinary_requests_and_resume_available(self):
+        waiting = [Event(), Event()]
+        release = Event()
+
+        def app(environ, start_response):
+            path = environ["PATH_INFO"]
+            for i, started in enumerate(waiting):
+                if path == f"/api/placements/{i}/checkout":
+                    started.set()
+                    release.wait(5)
+            start_response("200 OK", [])
+            return [b"ok"]
+
+        async def exercise():
+            server = LiveBoard(app)
+
+            async def request(path, method="POST"):
+                scope = {"type": "http", "path": path, "method": method, "headers": [],
+                         "http_version": "1.1", "query_string": b""}
+                send = AsyncMock()
+                await server(scope, AsyncMock(), send)
+                self.assertEqual(send.await_args_list[0].args[0]["status"], 200)
+
+            tasks = [asyncio.create_task(request(f"/api/placements/{i}/checkout")) for i in range(2)]
+            try:
+                for started in waiting:
+                    self.assertTrue(await asyncio.to_thread(started.wait, 2))
+                ordinary = asyncio.gather(request("/agreement"), request("/api/plans", "GET"),
+                                          request("/api/placements/saved/checkout"))
+                await asyncio.wait_for(ordinary, 2)
+            finally:
+                release.set()
+                await asyncio.gather(*tasks)
+
+        asyncio.run(exercise())
+
     def test_worker_shutdown_finishes_current_and_late_listing_streams(self):
         app = create_web_app()
         receipt = agreed_client(app).get_cookie(RECEIPT)
