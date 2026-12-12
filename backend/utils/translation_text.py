@@ -753,6 +753,38 @@ INSTITUTIONAL_TERMS = json.loads((Path(__file__).resolve().parents[1] / 'data' /
                                   'reviewed_institutional_terms.json').read_text(encoding='utf-8'))
 
 
+# A parenthetical policy portfolio is neither a department name nor a
+# publication-language qualifier. Match a recognized policy occupation and
+# a complete comma-separated list of reviewed policy areas. Do not discard
+# unfamiliar qualifiers or infer additional fields of work.
+POLICY_PORTFOLIO_TITLE = re.compile(
+    r"(?P<role>Senior policy officer|Policy officer)\s+\((?P<areas>[A-Za-z][A-Za-z ,\-]{0,119})\)",
+    re.I)
+
+
+def policy_portfolio_title(field, target):
+    if field.kind != "title" or target not in LANGUAGES:
+        return None
+    match = POLICY_PORTFOLIO_TITLE.fullmatch(field.text.strip())
+    if not match:
+        return None
+    portfolios = INSTITUTIONAL_TERMS["portfolios"]
+    keys = [occupation_key(area) for area in match["areas"].split(",")]
+    if not (1 <= len(keys) <= 4 and len(set(keys)) == len(keys) and all(key in portfolios for key in keys)):
+        return None
+    role = occupation_title(field._replace(text=match["role"], language="en", employer="", context=""), target)
+    if role is None:
+        return None
+    if target == "en":
+        return field.text
+    areas = [portfolios[key][target] for key in keys]
+    if target in ("ja", "zh-Hans", "zh-Hant"):
+        value = role + "（" + "、".join(areas) + "）"
+    else:
+        value = role + " (" + ", ".join(areas) + ")"
+    return value if facts_preserved(field.text, value) else None
+
+
 def institutional_section_title(field, target):
     if field.kind != 'title' or target not in LANGUAGES:
         return None
@@ -846,6 +878,7 @@ def fixed_translation(field, target):
     if field.kind == 'title':
         value = (embassy_internship_title(field.text, target, field.source)
                  or eeas_traineeship_title(field, target) or institutional_section_title(field, target)
+                 or policy_portfolio_title(field, target)
                  or named_employer_title(field, target) or recruitment_wanted_title(field, target)
                  or reviewed_occupation(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
