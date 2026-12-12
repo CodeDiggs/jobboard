@@ -1,8 +1,10 @@
 # External methodology review — Jobboard evidence branch
 
 Stable research stream: `jobboard-external-methodology-review`
-Reviewer: Anthropic Claude, runtime-reported Claude Opus 5.5 (`claude-opus-5-5`). This is a separate-provider AI reviewer relative to the ChatGPT-based Jobboard conversations. It is not human peer review, blind review or empirical replication, and it runs on the same model as the other Claude-based reviewers in the shared methodology organization.
+Reviewer: Anthropic Claude, runtime-reported Claude Opus 5.5 (`claude-opus-5-5`). This is a separate-provider AI reviewer relative to the Jobboard conversations, which run on the AI platform. It is not human peer review, blind review or empirical replication, and it runs on the same model as the other Claude-based reviewers in the shared methodology organization.
 Research owner and final authority: John Giles.
+
+> **Redaction notice (2026-12-12, naming standard N-01, owner-directed).** The AI platform's product name has been removed from this file (1 occurrence). The earlier text remains in Git history.
 
 ## Two permanent branches
 
