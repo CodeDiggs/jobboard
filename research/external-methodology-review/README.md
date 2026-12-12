@@ -26,6 +26,7 @@ The provenance register is kept in one place only, on the shared branch. Files h
 | `evidence/c03-failure-timing-2026-12-11.md` | Timing of the 15 failures in Actions job 148835453530 against the release transitions (IJB-EXT-010-R1, -009-C1) | Reviewer log parse; hosting timeline participant-reported |
 | `evidence/activity-by-day-2026-11-30-to-12-12.md` | PRs and main commits per ICT day, with the silent intervals (IJB-EXT-026; cross-case question ISK-EXT-024) | Computation on public metadata |
 | `evidence/all-branch-silence-window-2026-12-12.md` | All-branch commits in the Dec 5–7 window: the silence was in chat-authored work, and bot commits continued (IJB-EXT-026-R1) | Git objects |
+| `evidence/server-events-2026-12-12-gap.md` | GitHub server-side push and pull-request events around the Dec 12 gap. They corroborate its bounds independently of commit dates (IJB-EXT-026-R2; see IJB-EXT-027) | GitHub events API |
 | `scripts/recompute_refresh_audit.py` | Rebuilds the December 8–9 refresh-audit table checks and catalogue eligibility from pinned Git objects | Reproducible computation |
 
 ## How the findings use these files
