@@ -18,10 +18,11 @@ class LiveBoard:
     def __init__(self, flask_app, worker_running=lambda: True):
         self.app = flask_app
         self.worker_running = worker_running
-        # Keep two of the four request threads available for ordinary browsing
-        # even when slow listing reads continue after a client disconnects.
+        # Keep ordinary requests independent of slow listing reads and draft
+        # reservations. Two waiting writers still leave room to resume a checkout.
         self.http = WSGIMiddleware(flask_app, workers=2)
         self.listings = WSGIMiddleware(flask_app, workers=2)
+        self.checkouts = WSGIMiddleware(flask_app, workers=3)
         # Readiness still exercises the Flask route and its catalogue query.
         self.health = WSGIMiddleware(flask_app, workers=1)
         self.listeners = set()
@@ -71,6 +72,9 @@ class LiveBoard:
         elif (scope["type"] == "http" and scope["method"] in {"GET", "HEAD"}
               and (scope["path"] == "/api/jobs" or scope["path"].startswith("/api/jobs/"))):
             await self.listings(scope, receive, send)
+        elif (scope["type"] == "http" and scope["method"] == "POST"
+              and scope["path"].startswith("/api/placements/") and scope["path"].endswith("/checkout")):
+            await self.checkouts(scope, receive, send)
         elif scope["type"] == "http" and scope["path"] == "/api/listing-events" and scope["method"] == "GET":
             cookie = dict(scope.get("headers", [])).get(b"cookie", b"").decode("latin1")
             if has_agreement(self.app, parse_cookie(cookie).get(RECEIPT)):

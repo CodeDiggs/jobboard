@@ -10,10 +10,12 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
 from unittest.mock import patch
 
 import pikepdf
 from cryptography.fernet import Fernet
+from sqlalchemy import event
 from stripe.billing_portal import Configuration
 
 from agreed_client import agreed_client
@@ -176,9 +178,7 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual([o["id"] for o in self.client.get("/api/placements", headers=self.employer).json], [order["id"]])
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 2)
 
-    def test_webhook_retry_after_catalog_write_and_worker_replacement(self):
-        order = self.draft("standard")
-        paid = self.checkout(order)
+    def hosted_app(self):
         directory = Path(self.temp.name)
         frontend = directory / "dist"
         frontend.mkdir()
@@ -192,8 +192,57 @@ class MarketplaceTests(unittest.TestCase):
         }))
         self.enterContext(patch.multiple("config.Config", STRIPE_SECRET_KEY=config["STRIPE_SECRET_KEY"],
                                          STRIPE_WEBHOOK_SECRET=config["STRIPE_WEBHOOK_SECRET"]))
+        return create_web_app()
+
+    def test_checkout_lock_timeout_restores_connection_and_leaves_draft_retryable(self):
+        order = self.draft("standard")
+        app = self.hosted_app()
+        client = agreed_client(app)
+        with closing(sqlite3.connect(Path(self.temp.name) / "test.db")) as writer, writer, \
+                patch("utils.placement_billing.DRAFT_RESERVATION_MS", 100), \
+                patch("utils.placement_billing.stripe_client") as provider:
+            writer.execute("BEGIN IMMEDIATE")
+            response = client.post(f"/api/placements/{order['id']}/checkout", headers=self.employer)
+            self.assertEqual((response.status_code, response.headers["Retry-After"]), (503, "10"))
+            provider.assert_not_called()
+        with app.app_context():
+            self.assertEqual(db.session.execute(db.text("PRAGMA busy_timeout")).scalar_one(), 10_000)
+            saved = db.session.get(Placement, order["id"])
+            self.assertEqual((saved.status, saved.attempt, saved.session_id), ("draft", 1, None))
+        self.checkout(order)
+
+    def test_checkout_does_not_reserve_a_draft_edited_while_waiting(self):
+        order = self.draft("standard")
+        app = self.hosted_app()
+        client = agreed_client(app)
+        claiming = Event()
+        timeouts = []
+        with app.app_context():
+            @event.listens_for(db.engine, "before_cursor_execute")
+            def observe(connection, cursor, statement, params, context, many):
+                if statement.lower().startswith("update placement set"):
+                    timeouts.append(cursor.connection.execute("PRAGMA busy_timeout").fetchone()[0])
+                    claiming.set()
+
+        with patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
+            with closing(sqlite3.connect(Path(self.temp.name) / "test.db")) as writer, writer:
+                writer.execute("UPDATE placement SET title = 'Edited' WHERE id = ?", (order["id"],))
+                future = pool.submit(client.post, f"/api/placements/{order['id']}/checkout", headers=self.employer)
+                self.assertTrue(claiming.wait(3))
+            self.assertEqual(future.result(timeout=5).status_code, 409)
+            provider.assert_not_called()
+        self.assertEqual(timeouts, [35_000])
+        with app.app_context():
+            self.assertEqual(db.session.execute(db.text("PRAGMA busy_timeout")).scalar_one(), 10_000)
+            saved = db.session.get(Placement, order["id"])
+            self.assertEqual((saved.title, saved.status), ("Edited", "draft"))
+
+    def test_webhook_retry_after_catalog_write_and_worker_replacement(self):
+        order = self.draft("standard")
+        paid = self.checkout(order)
+        directory = Path(self.temp.name)
         endpoint = "/api/billing/webhook"
-        original = create_web_app()
+        original = self.hosted_app()
         receiver = original.test_client()
         with original.app_context(), db.engine.connect() as connection:
             # Exercise the real lock path without the ten-second production wait in CI.
