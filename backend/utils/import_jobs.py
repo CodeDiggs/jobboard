@@ -6,6 +6,7 @@ from tempfile import TemporaryFile
 import click
 import requests
 from ijson import JSONError
+from flask import current_app
 from flask.cli import with_appcontext
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
@@ -42,6 +43,21 @@ from utils.euskadi import fetch_euskadi
 from utils.usajobs_feed import TERRITORY_STATES, fetch_usajobs, territorial_duty_station
 from utils.platsbanken import fetch_platsbanken_jobs
 from utils.scrape_gaijinpot import fetch_gaijinpot_jobs
+
+
+class RefreshStopped(Exception):
+    """The retiring web worker needs to release SQLite for in-flight requests."""
+
+
+def refresh_worker_running(app):
+    running = app.extensions.get("refresh_worker_running")
+    return running is None or running()
+
+
+def _check_refresh_worker():
+    # Raise through session.begin() so the claim and every flushed batch roll back together.
+    if not refresh_worker_running(current_app):
+        raise RefreshStopped
 
 
 def _batches(rows, size=250):
@@ -167,6 +183,7 @@ def write_batch(source, current):
 
 def publish_snapshot(source, rows, started_ns, *, collected_under=None):
     """Publish a complete fetch atomically. Preserve IDs, including for jobs that reopen."""
+    _check_refresh_worker()
     digest = current_digest(source)
     if collected_under is not None and collected_under != digest:
         raise ValueError("The source agreement changed during collection")
@@ -183,6 +200,7 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
         active_ids = db.select(JobOrigin.external_id).where(JobOrigin.source == source, JobOrigin.active.is_(True))
         missing = set(db.session.scalars(active_ids))
         for batch in _batches(permitted_rows(source, rows)):
+            _check_refresh_worker()
             current = {str(row["id"]): row for row in batch}
             for row in current.values():
                 edition = row.get("source_date")
@@ -193,9 +211,11 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
             changed |= write_batch(source, current)
             missing.difference_update(current)
         for batch in _batches(missing):
+            _check_refresh_worker()
             db.session.execute(db.update(JobOrigin).where(
                 JobOrigin.source == source, JobOrigin.external_id.in_(batch),
             ).values(active=False))
+        _check_refresh_worker()
         if current_digest(source) != digest:
             raise ValueError("The source agreement changed during publication")
         previous = db.session.get(SourcePublication, source)

@@ -2,6 +2,53 @@
 
 Reviewed December 12, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## Guinea’s funded EU traineeship · December 12, 2026
+
+The EU Delegation to Guinea published one funded graduate traineeship in its Political, Press and Information section, employer notice 470459. Only Guinean citizens are eligible. The programme provides a monthly grant. The provisional start is between mid-February and mid-March 2027, subject to funding. The vacancy names the delegation in Guinea without specifying a city. The board leaves the city blank. Applications close December 21, 2026. The notice gives no hour, so the board stops displaying it at the start of December 21 in Guinea. [Employer vacancy](https://www.eeas.europa.eu/delegations/guinea/stage-subventionne-pour-jeunes-diplomes-au-sein-de-la-delegation-de-lue-en-republique-de-guinee_en) · [Delegation’s vacancy index](https://www.eeas.europa.eu/vacancies/site/356_en)
+
+A signed-out visitor could download the employer’s blank Word application for citizens of the host country. Applicants send the completed form, a Europass CV and a motivation letter to the recruitment mailbox in the notice with the specified subject. The board links to those instructions. Its hourly check confirms both the current vacancy and the application document. A complete empty index, withdrawn notice, or removed, redirected or unusable application removes the listing on the next successful check. A temporary server failure cannot extend either the original deadline or the 24-hour freshness limit. [Employer’s form](https://www.eeas.europa.eu/sites/default/files/2026/documents/Formulaire%20de%20candidature%20pour%20stage%20subventionn%C3%A9%202027_Citoyen%20local.docx)
+
+At 08:45 UTC production returned 250 markets, 138 eligible for the homepage. Guinea had zero counted jobs, two referrals and no verified collection. At 08:52 UTC an isolated import through the normal publisher and applicant routes returned one indexed record in Guinea, with the original employer link and citizenship restriction. At that time the new indexed record was awaiting release. [Country bookmark](https://ijoboard.com/?country=GN) · [Publisher pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7648557143)
+
+### Guinea release and current coverage
+
+The first scheduled production import published [job 177238](https://ijoboard.com/api/jobs/177238) at 09:06:31 UTC on December 12. From the signed-out Vietnamese homepage, Guinea opened the credited vacancy with the citizenship restriction, and Apply opened the original employer instructions and downloadable local-citizen Word form. The [Guinea bookmark](https://ijoboard.com/?country=GN) has one indexed vacancy and three external resource links. The employer’s deadline, the next successful hourly withdrawal check and the 24-hour freshness limit govern when it leaves the board. [Employer instructions](https://www.eeas.europa.eu/delegations/guinea/stage-subventionne-pour-jeunes-diplomes-au-sein-de-la-delegation-de-lue-en-republique-de-guinee_en) · [Released change](https://github.com/CodeDiggs/jobboard/pull/265) · [Coordinator verification](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7648887552)
+
+At 09:07:01 UTC the live directory contained all 250 country codes. Its 139 eligible codes matched the rendered homepage exactly. Guinea was the only new visible market against the 08:45 sample. The direct job API checks for positive country counts finished at 09:10:32 UTC. The latest fields in the country ledger record this census. [Country-by-country evidence](publisher-market-routes.csv)
+
+| Strongest applicant route | Markets |
+| --- | ---: |
+| Indexed vacancy, including the licensed Le Forem collection | 82 |
+| Website-only vacancy | 12 |
+| Verified widget | 45 |
+| **Visible** | **139** |
+| Configured widget without verified availability | 37 |
+| Directory referrals only | 72 |
+| No route | 2 |
+| **Hidden** | **111** |
+
+The deployment produced 51 HTTP 502 responses in the observed window from 09:05:41.122 through 09:06:23.898. That count includes probes. All five writes in the release review were visitor agreements and returned 200. Three subsequent rounds passed health, plans, the billing webhook OPTIONS and the Guinea applicant record. Six separate live billing checks passed, including the four employer prices. [Site Reliability handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7648887552) · [Render deployment](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcegsd8jo6nc73c1hbeg)
+
+## Albania project vacancy and reuse inquiry · December 12, 2026
+
+EU4LEA2 is recruiting an international organised crime investigation expert for its project office in Tirana. Applicants must be EU citizens who serve or have served in EU Member State law enforcement. The signed-out notice gives December 21 with no hour and instructs candidates to email an English cover letter and detailed English CV with a specified subject. The Italian Ministry of the Interior leads the implementing partners. The project claims responsibility for its material. The existing EEAS permission for EU-owned content does not establish project permission. [Published vacancy](https://www.eeas.europa.eu/delegations/albania/vacancy-permanent-expert-organized-crime-investigation-eu4lea2_en) · [Project and public contact](https://eu4lea.eu/)
+
+Zoho confirmed delivery of a first permission inquiry to the project's public office at 09:02 UTC. Acknowledgment and a rights decision are outstanding. There is no approved widget, feed, refresh or withdrawal method. Albania had two directory referrals, zero indexed vacancies and no verified collection in the production sample. Its existing country links stay available. [Albania bookmark](https://ijoboard.com/?country=AL)
+
+## Guatemala applicant routes and publisher permissions · December 12, 2026
+
+The 07:50 UTC production directory returned 250 markets. Its 138 eligible country codes matched the signed-out homepage, leaving 112 hidden. Guatemala had zero counted jobs, four directory links and no verified collection. Its bookmarked page displayed the existing credited Humanitaires Jobs widget. [Guatemala on iJobBoard](https://ijoboard.com/?country=GT) · [Publisher pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7647611704)
+
+| Employer and workplace | Employer deadline in December 2026 | Signed-out application and board status |
+| --- | --- | --- |
+| ILO, National Project Coordinator, Guatemala City, 13861 | December 15, local time. The independent directory header said December 16. | The official Apply button opened ILO’s candidate sign-in and registration. Native publication awaits written reuse terms. [Employer notice](https://jobs.ilo.org/job/Coordinadora-Nacional-de-Proyecto-NOA-%28DC%29/13861-es_ES) · [Directory entry](https://unvacancies.org/jobs/coordinador-a-nacional-de-proyecto-noa-dc-LO-13861) |
+| UNOPS, Project Management Support Senior Assistant, Guatemala City, 5381 | December 16, Copenhagen time | From the board’s hosted widget, the card led to the employer notice and then to UNOPS’s job-specific login with registration. The notice limits recruitment to local applicants. The publisher supplies the card. [Hosted card](https://humanitairejobs.org/en/job/unops-5381-project-management-support-senior-assistant/?src=widget) · [Employer notice](https://careers.unops.org/careersmarketplace/JobDetail/Apoyo-a-la-Gesti-n-de-Proyectos-Asistente-S-nior/5381) |
+| WFP, warehouse assistant, JR129037 | Unverified. The independent directory advertised December 17. | Apply opened WFP’s general homepage. The employer’s workplace, deadline and application could not be verified from that route. The listing did not qualify. [Directory entry](https://unvacancies.org/jobs/auxiliar-de-bodega-ft-gs-3-9-70624517) |
+
+Humanitaires Jobs advertises twice-daily updates. A request to the same five-card Guatemala frame using the board’s regular availability client timed out. A separate IOM card reached an employer page that rendered no application in the signed-out check. Neither the frame’s seven-job headline nor a single working application establishes an automatic early-withdrawal signal. The technical inquiry asks for a supported country-level check and removal timing. The existing bookmark remains available. The independent unvacancies.org generator offered no Guatemala selection. Its supported Botswana selection returned an empty widget. [Humanitaires Jobs widget terms](https://humanitairejobs.org/en/widget/) · [unvacancies.org partner generator](https://unvacancies.org/partners)
+
+Zoho confirmed delivery of the ILO rights inquiry, both corrections in one message to unvacancies.org, and the technical question to Humanitaires Jobs. No new acknowledgment, permission, publisher correction or iJobBoard publication was observed. The ILO open-access policy describes publications and datasets. We found no recruitment-specific grant. The ledger records the website, storage, translation, embedding and API questions separately. [ILO rights policy](https://www.ilo.org/rights-and-permissions) · [Publisher outreach ledger](publisher-outreach.csv)
+
 ## Production coverage after the December 12 publisher release
 
 All 138 signed-out homepage country links matched the eligible codes in the 250-market directory. The first production directory sample was taken at 00:29:09 UTC and the collection checks finished at 00:30:43. The second sample was taken at 00:36:37 and finished at 00:38:16. Each country appears once under its strongest applicant route. The latest columns in the country ledger contain the second sample. [Country-by-country census](publisher-market-routes.csv) · [Coordinator verification](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7640290692)

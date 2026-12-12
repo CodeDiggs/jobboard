@@ -2,12 +2,15 @@
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from io import BytesIO
 from threading import Lock
 from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+from zipfile import BadZipFile, ZipFile
 from zoneinfo import ZoneInfo
 
 from utils.countries import COUNTRIES
-from utils.feed_common import PublisherHTTPError, PublisherRateLimit
+from utils.feed_common import PublisherHTTPError, PublisherRateLimit, fetch_response
 from utils.notice_documents import page as read_page, plain, restricted
 from utils.source_policy import CATALOG
 
@@ -21,6 +24,7 @@ OFFICES = {
     "CH": ("switzerland", "Bern", "Europe/Zurich"),
     "CU": ("cuba", "Habana", "America/Havana"),
     "CV": ("cabo-verde", "", "Atlantic/Cape_Verde"),
+    "GN": ("guinea", "", "Africa/Conakry"),
     "GY": ("guyana", "Georgetown", "America/Guyana"),
     "IS": ("iceland", "Reykjavík", "Atlantic/Reykjavik"),
     "JO": ("jordan", "Amman", "Asia/Amman"),
@@ -136,6 +140,71 @@ def cabo_verde_traineeship(article, title, location, url):
     return False
 
 
+def guinea_application(article, title, location, url):
+    # The employer identifies the host delegation but does not always publish a city.
+    host = "au sein de la délégation de l'ue en république de guinée"
+    heading = title.casefold().replace("’", "'")
+    places = {"guinea", "guinée", "république de guinée", "conakry", "conakry, guinée", "conakry, guinea"}
+    if (not heading.startswith("stage subventionné pour jeunes diplômés ") or not heading.endswith(host)
+            or (location and location.casefold() not in places)):
+        return None
+    body = article.select_one(".field--name-field-text")
+    text = plain(body).casefold().replace("’", "'")
+    if ("au sein de la section" not in text or "délégation de l'ue" not in text
+            or "recevra une subvention mensuelle" not in text or "seuls les citoyens guinéens" not in text
+            or re.search(r"\b(?:annulé|retiré|clôturé|fermé)e?s?\b|\b(?:withdrawn|cancelled)\b", text)
+            or re.search(r"(?:reproduction|réutilisation) (?:est )?interdite", text)):
+        return None
+    city = "Conakry" if location.casefold().startswith("conakry") else ""
+    for item in body.select("p, li"):
+        station = re.search(r"\b(?:lieu (?:du stage|de travail|d'affectation)|duty station|location|place of work)"
+                            r"\s*:\s*([^.;]+)", plain(item).casefold().replace("’", "'"))
+        if station:
+            place = station[1].strip()
+            if place not in places:
+                return None
+            if place.startswith("conakry"):
+                city = "Conakry"
+    date_tag = article.select_one(".field--name-field-deadline time[datetime]")
+    teaser = plain(article.select_one(".field--name-field-text-teaser")).replace("’", "'")
+    cutoff = re.search(r"délai pour l'envoi des candidatures\s*:\s*(\d{2}/\d{2}/\d{4})\b", teaser, re.I)
+    if not cutoff or cutoff[1].replace("/", ".") != plain(date_tag):
+        return None
+    mailbox = re.compile(r"^mailto:delegation-guinea-conakry-recruitment@eeas\.europa\.eu$", re.I)
+    address = body.find("a", href=mailbox)
+    if not address or "envoyer votre candidature" not in plain(address.find_parent("p")).casefold():
+        return None
+    for link in body.select("a[href]"):
+        if "formulaire de candidature pour stage subventionné" in plain(link).casefold():
+            target = urlsplit(urljoin(url, link["href"]))
+            if (target.scheme == "https" and target.netloc == urlsplit(HOST).netloc
+                    and target.path.startswith("/sites/default/files/") and target.path.lower().endswith(".docx")):
+                return target.geturl(), city
+    return None
+
+
+def current_traineeship_form(url):
+    # An employer can remove the form before it removes its vacancy notice.
+    with fetch_response(url, stream=True) as response:
+        data = bytearray()
+        for block in response.iter_content(65536):
+            data.extend(block)
+            if len(data) > 2 * 1024 * 1024:
+                return False
+    try:
+        with ZipFile(BytesIO(data)) as package:
+            document = package.getinfo("word/document.xml")
+            if document.file_size > 4 * 1024 * 1024 or document.flag_bits & 1:
+                return False
+            root = ElementTree.fromstring(package.read(document))
+    except (BadZipFile, KeyError, ElementTree.ParseError, NotImplementedError):
+        return False
+    if root.tag != "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}document":
+        return False
+    words = " ".join("".join(root.itertext()).casefold().split())
+    return "candidature pour un stage" in words and "citoyen(ne) du pays hôte" in words
+
+
 def detail(soup, code, url, now, *, office=None):
     namespace, city, timezone_name = office or OFFICES[code]
     article = soup.select_one("article.node--type-vacancy.node--view-mode-full")
@@ -158,6 +227,17 @@ def detail(soup, code, url, now, *, office=None):
     heading = re.sub(r"^eeas vacancy:\s*", "", title.casefold())
     location = plain(article.select_one(".field--name-field-location-text .field__item"))
     funded = category == "Trainee" and heading.startswith("funded traineeship") and "monthly grant" in notice.casefold()
+    extra = {}
+    if code == "GN":
+        if not status or category != "Trainee":
+            return None
+        application = guinea_application(article, title, location, url)
+        if not application:
+            return None
+        funded = True
+        form, city = application
+        location = city
+        extra = {"form_url": form, "description": "Stage réservé aux citoyens guinéens. Une subvention mensuelle est prévue."}
     if code == "CV":
         if category != "Trainee" or not cabo_verde_traineeship(article, title, location, url):
             return None
@@ -197,7 +277,7 @@ def detail(soup, code, url, now, *, office=None):
     if not until or until <= now:
         return None
     return dict(id=key, title=title, company="European External Action Service", country=country,
-                region=city, expires_at=until, apply_url=url)
+                region=city, expires_at=until, apply_url=url, **extra)
 
 
 def fetch_delegation(source):
@@ -229,11 +309,15 @@ def fetch_delegation(source):
             url = HOST + path
             try:
                 notice = page(url)
+                job = detail(notice, code, url, time.time(), office=office)
+                if job:
+                    form = job.pop("form_url", None)
+                    if form and not paced_read(form, current_traineeship_form):
+                        continue
             except PublisherHTTPError as error:
-                if error.status in (404, 410):
-                    continue  # The index can still link to a withdrawn notice.
+                if error.status in (404, 410) or (code == "GN" and error.status in (301, 302, 303, 307, 308)):
+                    continue  # A withdrawn or rerouted Guinea application cannot qualify the market.
                 raise
-            job = detail(notice, code, url, time.time(), office=office)
             if job:
                 yield job
         next_link = results.select_one('li.pager__item--next a[href], a[rel="next"][href]')

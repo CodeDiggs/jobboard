@@ -11,6 +11,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pikepdf
@@ -193,6 +194,69 @@ class MarketplaceTests(unittest.TestCase):
         self.enterContext(patch.multiple("config.Config", STRIPE_SECRET_KEY=config["STRIPE_SECRET_KEY"],
                                          STRIPE_WEBHOOK_SECRET=config["STRIPE_WEBHOOK_SECRET"]))
         return create_web_app()
+
+    @unittest.skipUnless(os.name == "posix", "Render uses POSIX file locking")
+    def test_retiring_catalog_writer_releases_first_checkout_without_replay(self):
+        import render_gunicorn
+        from models import ListingRevision, SourcePublication, SourceRefresh
+        from utils import hosted_refresh, import_jobs
+
+        order = self.draft("standard")
+        app = self.hosted_app()
+        client = agreed_client(app)
+        worker = SimpleNamespace(asgi=app, alive=True)
+        with patch.dict(os.environ, JOBBOARD_REFRESH_OPEN="true"), patch.object(render_gunicorn, "Thread"):
+            render_gunicorn.post_worker_init(worker)
+        old = dict(id="0", country="Sweden", region="Stockholm", title="Previous", source_date="2026-12-11")
+        writing, claiming = Event(), Event()
+        with app.app_context():
+            import_jobs.publish_snapshot("platsbanken", [old], 1)
+
+            @event.listens_for(db.engine, "before_cursor_execute")
+            def retire_at_claim(conn, cursor, sql, params, context, many):
+                if sql.lower().startswith("update placement set"):
+                    worker.alive = False
+                    claiming.set()
+
+        write = import_jobs.write_batch
+
+        def hold_first_batch(source, rows):
+            changed = write(source, rows)
+            writing.set()
+            if not claiming.wait(5):
+                raise RuntimeError("First checkout never reached the reservation")
+            return changed
+
+        rows = [dict(old, id=str(i), title="New", source_date="2026-12-12") for i in range(501)]
+        sources = {s: import_jobs.CATALOG[s] for s in ("platsbanken", "werkennl")}
+        retry = {}
+        with patch.object(hosted_refresh, "CATALOG", sources), \
+                patch.object(import_jobs, "source_rows", return_value=rows) as fetch, \
+                patch.object(import_jobs, "write_batch", side_effect=hold_first_batch) as batch, \
+                patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
+            api = provider.return_value.v1
+            api.customers.create.return_value.id = "cus_fixture"
+            checkout = dict(id="cs_test_fixture", livemode=False, status="open", url="https://checkout.stripe.com/c/pay/test")
+            api.checkout.sessions.create.return_value.to_dict.return_value = checkout
+            refresh = pool.submit(hosted_refresh.refresh_due, app, group="bulk", retry_after=retry)
+            self.assertTrue(writing.wait(5))
+            response = client.post(f"/api/placements/{order['id']}/checkout", headers=self.employer)
+            refresh.result(timeout=5)
+            self.assertEqual(response.json, {"url": checkout["url"]})
+            api.customers.create.assert_called_once()
+            api.checkout.sessions.create.assert_called_once()
+            api.checkout.sessions.retrieve.assert_not_called()
+            batch.assert_called_once()
+            fetch.assert_called_once_with("platsbanken")
+            self.assertEqual(retry, {})
+        with app.app_context():
+            saved = db.session.get(Placement, order["id"])
+            self.assertEqual((saved.status, saved.attempt, saved.session_id, saved.job_id), ("pending", 1, checkout["id"], None))
+            self.assertEqual(db.session.query(PlacementPayment).count(), 0)
+            self.assertEqual(db.session.get(SourceRefresh, "platsbanken").started_ns, 1)
+            self.assertEqual(db.session.get(SourcePublication, "platsbanken").source_date, old["source_date"])
+            self.assertEqual(db.session.get(ListingRevision, 1).version, 1)
+            self.assertEqual(db.session.scalars(db.select(Job.title).where(Job.country == "Sweden")).all(), ["Previous"])
 
     def test_checkout_lock_timeout_restores_connection_and_leaves_draft_retryable(self):
         order = self.draft("standard")
