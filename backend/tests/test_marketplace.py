@@ -24,6 +24,7 @@ from app import create_app
 from extensions import db
 from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement, PlacementPayment
 from render_app import create_web_app
+from scripts.check_marketplace_restore import compare_restore
 from utils.local_database import private_database
 
 
@@ -545,6 +546,75 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(self.client.delete(path, headers=self.seeker).status_code, 200)
         self.assertEqual(self.client.get(download, headers=self.employer).status_code, 404)
         self.assertEqual(self.client.get(applications, headers=self.employer).json, [])
+
+    def test_restore_withdrawal_and_payment_reversal(self):
+        order = self.draft("spotlight")
+        paid = self.checkout(order)
+        self.event("checkout.session.completed", paid)
+        job = self.client.get("/api/banners").json[0]["job_id"]
+        control = self.register("still-consenting", "seeker")
+        applications = f"/api/placements/{order['id']}/applications"
+
+        def submit(headers, pages):
+            version = self.upload(pdf(pages), who=headers).json["resume"]["version"]
+            sent = self.client.post(f"/api/jobs/{job}/applications", headers=headers, json={
+                "consent": True, "name": "Recovery fixture", "resume_version": version})
+            self.assertEqual(sent.status_code, 201)
+            return sent.json["id"]
+
+        withdrawn, retained = submit(self.seeker, 1), submit(control, 2)
+        control_file = f"{applications}/{retained}/resume"
+        expected_pdf = self.client.get(control_file, headers=self.employer).data
+        self.assertTrue(expected_pdf.startswith(b"%PDF-"))
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+
+        def snapshot(path):
+            with closing(sqlite3.connect((folder / "test.db").as_uri() + "?mode=ro", uri=True)) as source:
+                with closing(sqlite3.connect(path)) as dest:
+                    source.backup(dest)
+
+        def apply_changes(client):
+            response = client.delete("/api/me/applications/" + withdrawn, headers=self.seeker)
+            self.assertEqual(response.status_code, 200)
+            refund = {"refunded": True, "payment_intent": paid["payment_intent"]}
+            for kind, obj in (("charge.refunded", refund), ("charge.refunded", refund),
+                              ("checkout.session.completed", paid),
+                              ("charge.dispute.created", {"payment_intent": "pi_fixture_unfulfilled"})):
+                self.assertEqual(client.post("/api/billing/webhook", **signed_test_event(kind, obj)).status_code, 200)
+
+        snapshot(candidate)
+        apply_changes(self.client)
+        snapshot(reference)
+        before = [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)]
+        differences = compare_restore(reference, candidate)
+        self.assertEqual({k: v for k, v in differences.items() if v}, {
+            "candidate_only_application_grants": 1,
+            "reference_only_reversed_payments": 2,
+            "reference_only_reversed_placements": 1,
+        })
+        self.assertEqual(before, [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)])
+
+        restored = create_app({**self.app.config, "SQLALCHEMY_DATABASE_URI": "sqlite:///" + str(candidate)})
+        client = agreed_client(restored)
+        apply_changes(client)
+        self.assertFalse(any(compare_restore(reference, candidate).values()))
+        self.assertEqual(client.get(f"{applications}/{withdrawn}/resume", headers=self.employer).status_code, 404)
+        self.assertEqual(client.get(control_file, headers=self.employer).data, expected_pdf)
+        self.assertEqual(client.get(f"/api/jobs/{job}").status_code, 404)
+        self.assertEqual(client.get("/api/banners").json, [])
+
+        # Equal row counts can hide a substituted grant or a partially restored public job deadline.
+        with closing(sqlite3.connect(candidate)) as db_copy:
+            db_copy.execute("UPDATE job_application SET id = ? WHERE id = ?", ("different-consent", retained))
+            db_copy.execute("UPDATE job_deadline SET expires_at = ? WHERE job_id = ?", (int(time.time()) + 86400, job))
+            db_copy.commit()
+        differences = compare_restore(reference, candidate)
+        self.assertEqual({k: v for k, v in differences.items() if v}, {
+            "candidate_only_application_grants": 1,
+            "reference_only_application_grants": 1,
+            "candidate_inconsistent_reversals": 1,
+        })
 
     def test_profile_download_matches_the_displayed_version(self):
         path = "/api/me/resume/download"
