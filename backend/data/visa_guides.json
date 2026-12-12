@@ -633,6 +633,25 @@
         "url": "https://www.immigration.govt.nz/work/for-employers/hiring-people-from-overseas/hiring-people-from-overseas-not-in-new-zealand/",
         "heading": "Hiring people from overseas — employer accreditation and job check",
         "anchor": "Hiring people from overseas"
+      },
+      {
+        "id": "nz-aewv-english",
+        "url": "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/english-language-requirements/english-language-requirements-for-an-accredited-employer-work-visa/",
+        "heading": "Immigration New Zealand — regular AEWV English-language requirements and exemptions",
+        "anchor": "English language requirements for an Accredited Employer Work Visa",
+        "required": [
+          "skill level 3 to 5",
+          "1 December 2026"
+        ]
+      },
+      {
+        "id": "nz-aewv-circular-2026-12",
+        "url": "https://www.immigration.govt.nz/assets/inz/documents/amendment-circulars/Amendment-Circular-2026-12.pdf",
+        "heading": "INZ Amendment Circular 2026-12, WA4.12.1(e), PDF pp. 3 and 8 — operative 1 June 2026",
+        "anchor": "WA4.12 English Language Requirements",
+        "format": "pdf",
+        "monitoring": "manual",
+        "monitoring_reason": "Historical primary instruction retained for dated legal evidence; review the current operational manual and subsequent circulars for supersession."
       }
     ],
     "claims": [
@@ -709,14 +728,21 @@
         "id": "nz-work",
         "topic": "work",
         "text": {
-          "en": "A common employer-supported route is the Accredited Employer Work Visa (AEWV). The applicant needs an offer of at least 30 hours a week from an accredited employer with the required approved job check, and must satisfy role-specific skill, qualification and any English-language requirements. The employer provides the employment documents and application link and must comply with recruitment and pay rules. A grant can last up to five years depending on the job and applicable maximum stay. Confirm whether a new authorization is needed before changing employer, role or location. A listing by itself does not establish accreditation or sponsorship.",
-          "vi": "Một diện lao động phổ biến có doanh nghiệp hỗ trợ là Accredited Employer Work Visa (AEWV). Người nộp hồ sơ cần có lời mời làm việc ít nhất 30 giờ mỗi tuần từ doanh nghiệp được công nhận và có phê duyệt vị trí tuyển dụng theo quy định, đồng thời đáp ứng yêu cầu tay nghề, bằng cấp và tiếng Anh nếu áp dụng. Doanh nghiệp cung cấp giấy tờ tuyển dụng, liên kết nộp hồ sơ và phải tuân thủ quy định tuyển dụng, tiền lương. Thị thực có thể được cấp tối đa năm năm tùy công việc và giới hạn lưu trú. Hãy kiểm tra có cần xin phép mới trước khi đổi doanh nghiệp, công việc hay địa điểm làm việc. Tin tuyển dụng không phải bằng chứng về việc doanh nghiệp đã được công nhận hoặc sẽ bảo lãnh."
+          "en": "A common employer-supported route is the Accredited Employer Work Visa (AEWV). The applicant needs an offer of at least 30 hours a week from an accredited employer with the required approved job check, and must satisfy role-specific skill, qualification and any English-language requirements. The employer provides the employment documents and application link and must comply with recruitment and pay rules. A grant can last up to five years depending on the job and applicable maximum stay. Confirm whether a new authorization is needed before changing employer, role or location. A listing by itself does not establish accreditation or sponsorship. For regular AEWV applications from 1 June 2026, the English requirement covers ANZSCO or NOL skill levels 3–5. Prior accepted English evidence may qualify for exemption. The skill-level-3 transitional exemption applies to a further application lodged before expiry of an existing AEWV expiring on or before 1 December 2026; it is not a general continuing waiver. Global Workforce Seasonal and Peak Seasonal visas and Job Change applications have distinct exceptions. Check the current instructions.",
+          "vi": "Một diện lao động phổ biến có doanh nghiệp hỗ trợ là Accredited Employer Work Visa (AEWV). Người nộp hồ sơ cần có lời mời làm việc ít nhất 30 giờ mỗi tuần từ doanh nghiệp được công nhận và có phê duyệt vị trí tuyển dụng theo quy định, đồng thời đáp ứng yêu cầu tay nghề, bằng cấp và tiếng Anh nếu áp dụng. Doanh nghiệp cung cấp giấy tờ tuyển dụng, liên kết nộp hồ sơ và phải tuân thủ quy định tuyển dụng, tiền lương. Thị thực có thể được cấp tối đa năm năm tùy công việc và giới hạn lưu trú. Hãy kiểm tra có cần xin phép mới trước khi đổi doanh nghiệp, công việc hay địa điểm làm việc. Tin tuyển dụng không phải bằng chứng về việc doanh nghiệp đã được công nhận hoặc sẽ bảo lãnh. Với hồ sơ AEWV thông thường nộp từ ngày 01/06/2026, yêu cầu tiếng Anh áp dụng cho nghề bậc kỹ năng 3–5 theo ANZSCO hoặc NOL. Có thể được miễn nếu đã được công nhận đáp ứng yêu cầu tiếng Anh ở hồ sơ AEWV trước. Ngoại lệ chuyển tiếp cho nghề bậc 3 áp dụng khi hồ sơ AEWV tiếp theo được nộp trước ngày hết hạn của AEWV hiện có và thị thực đó hết hạn vào hoặc trước ngày 01/12/2026; không phải diện miễn chung còn tiếp tục. Global Workforce Seasonal, Peak Seasonal và hồ sơ Job Change có ngoại lệ riêng. Hãy tra hướng dẫn hiện hành."
         },
         "sources": [
           "nz-aewv",
-          "nz-employer"
+          "nz-employer",
+          "nz-aewv-english",
+          "nz-aewv-circular-2026-12"
         ],
-        "locators": {}
+        "locators": {
+          "nz-aewv-circular-2026-12": {
+            "fragment": "#page=8",
+            "label": "Circular 2026-12 — WA4.12.1(e), PDF p. 8"
+          }
+        }
       },
       {
         "id": "nz-fees",
@@ -1017,19 +1043,25 @@
           "Electronic travel authorization",
           "Business visitors",
           "Study Without a Permit"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Production automated retrieval returned HTTP 403 on 12 December 2026. Manual verification required; preserve original source identity, prior baseline and unresolved review history. Do not retry automatically without a permitted alternative or access approval."
       },
       {
         "id": "ca-stay",
         "url": "https://laws-lois.justice.gc.ca/eng/regulations/sor-2002-227/section-183.html",
         "heading": "Justice Canada — IRPR section 183: general conditions and authorized stay",
-        "anchor": "Authorized period of stay"
+        "anchor": "Authorized period of stay",
+        "monitoring": "manual",
+        "monitoring_reason": "Production automated retrieval returned HTTP 403 on 12 December 2026. Manual verification required; preserve original source identity, prior baseline and unresolved review history. Do not retry automatically without a permitted alternative or access approval."
       },
       {
         "id": "ca-business",
         "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-187.html",
         "heading": "Justice Canada — IRPR section 187: business visitors",
-        "anchor": "Business visitors"
+        "anchor": "Business visitors",
+        "monitoring": "manual",
+        "monitoring_reason": "Production automated retrieval returned HTTP 403 on 12 December 2026. Manual verification required; preserve original source identity, prior baseline and unresolved review history. Do not retry automatically without a permitted alternative or access approval."
       },
       {
         "id": "ca-inland",
@@ -2954,6 +2986,263 @@
             "label": "Decree 1336/2025 — § 8, fee annex (PDF pp. 4–6)"
           }
         }
+      }
+    ]
+  },
+  "NO": {
+    "verified": "2026-12-12",
+    "checker": "https://www.udi.no/en/want-to-apply/visit-and-holiday/",
+    "attribution": {
+      "name": "Norwegian Directorate of Immigration (UDI), Norwegian government and NAV — original factual summaries with official links",
+      "license": "Official factual references; no blanket automated reuse or third-party content licence asserted",
+      "url": "https://www.udi.no/en/want-to-apply/visit-and-holiday/"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Commission — Migration and Home Affairs",
+        "license": "CC BY 4.0 for EU-owned material; original summary",
+        "url": "https://commission.europa.eu/legal-notice_en"
+      }
+    ],
+    "sources": [
+      {
+        "id": "no-schengen",
+        "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "heading": "European Commission — Schengen entry, airport-transit exemptions and visa fees",
+        "anchor": "Countries whose nationals require a visa for airport transfers",
+        "required": [
+          "airport transit visa",
+          "Article 3(5) of the Visa Code",
+          "EUR 90"
+        ]
+      },
+      {
+        "id": "no-visitor",
+        "url": "https://www.udi.no/en/want-to-apply/visit-and-holiday/visitors-visa-to-norway/",
+        "heading": "UDI — visitor visa; select nationality and purpose",
+        "anchor": "Visitor visas for Norway",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-sponsor",
+        "url": "https://www.udi.no/en/word-definitions/sponsor-for-visitors",
+        "heading": "UDI — visitor financial means and guarantees",
+        "anchor": "Sponsor for visitors",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-business-exempt",
+        "url": "https://www.udi.no/en/word-definitions/people-who-can-work-in-norway-for-less-than-three-months-without-a-residence-permit/",
+        "heading": "UDI — limited short-work exemptions, commercial and business travelers",
+        "anchor": "Commercial and business travellers",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-transit",
+        "url": "https://www.udi.no/en/word-definitions/airport-transit-visa/",
+        "heading": "UDI — Oslo airport transit nationality requirements",
+        "anchor": "Airport transit visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-jobseeker",
+        "url": "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/",
+        "heading": "UDI — qualifying graduate and researcher job-search residence permit",
+        "anchor": "A job seeker who has recently graduated in Norway or is a researcher",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-jobseeker-visa-free",
+        "url": "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/?c=sgp",
+        "heading": "UDI — visa-exempt skilled job seeker (Singapore citizenship example; select your own nationality)",
+        "anchor": "Skilled job seeker with a visa free citizenship",
+        "monitoring": "manual",
+        "monitoring_reason": "Nationality-specific public example; inconsistent monthly and six-month funds figures. Manual confirmation required."
+      },
+      {
+        "id": "no-jobseeker-guideline",
+        "url": "https://www.udiregelverk.no/rettskilder/udi-retningslinjer/udi-2025-004/",
+        "heading": "UDI 2025-004 — graduate/researcher job search under § 6-29, sections 2.5–2.6",
+        "anchor": "Størrelsen på underholdskravet",
+        "monitoring": "manual",
+        "monitoring_reason": "Official administrative guideline; current direct automated extraction and reuse not verified.",
+        "language": "no"
+      },
+      {
+        "id": "no-regulations",
+        "url": "https://www.udiregelverk.no/rettskilder/lover-og-forskrifter/lover-og-forskrifter-2/utlendingsforskriften/",
+        "heading": "Norwegian Immigration Regulations — §§ 6-1, 6-29, 6-29a, 10-7 and related provisions",
+        "anchor": "Oppholdstillatelse til faglærte arbeidssøkere som ikke trenger visum",
+        "monitoring": "manual",
+        "monitoring_reason": "Indexed current regulation corroborates routes; direct page retrieval unavailable. Use official current text manually; no systematic website extraction.",
+        "language": "no"
+      },
+      {
+        "id": "no-basic-amount",
+        "url": "https://www.nav.no/grunnbelopet",
+        "heading": "NAV — national insurance base amount G, effective 1 May 2026",
+        "anchor": "Grunnbeløpet i folketrygden",
+        "monitoring": "manual",
+        "monitoring_reason": "Official published base amount; public API payload and automated access not established.",
+        "language": "no"
+      },
+      {
+        "id": "no-study",
+        "url": "https://www.udi.no/en/want-to-apply/studies/studietillatelse/",
+        "heading": "UDI — study residence permits and work rights",
+        "anchor": "Study permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-skilled",
+        "url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers",
+        "heading": "UDI — skilled workers, specific job offer and permit duration",
+        "anchor": "Skilled workers",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-salary",
+        "url": "https://www.udi.no/en/word-definitions/pay-and-working-conditions-in-norway",
+        "heading": "UDI — normal wages, collective agreements and degree-dependent salary requirements",
+        "anchor": "Pay and working conditions in Norway",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-confirmation",
+        "url": "https://www.udi.no/en/word-definitions/confirmation-of-a-job-offer/",
+        "heading": "UDI — confirmation of employment offer for covered applications from abroad",
+        "anchor": "Confirmation of a job or assignment offer",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-fees",
+        "url": "https://www.udi.no/en/word-definitions/fees/",
+        "heading": "UDI — current visa and permit fees",
+        "anchor": "Fees",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-act",
+        "url": "https://www.regjeringen.no/en/documents/immigration-act/id585772/",
+        "heading": "Norwegian Immigration Act, § 5–6 — scope and separate territories",
+        "anchor": "Territorial extent of the Act",
+        "monitoring": "manual",
+        "monitoring_reason": "English translation for legal scope; check current Norwegian law before use; automated access not established."
+      }
+    ],
+    "claims": [
+      {
+        "id": "no-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Mainland Norway is in Schengen. Check UDI's nationality and travel-document selector; most non-EU/EEA citizens require a visa unless exempt. Short visits normally share a limit of 90 days in a rolling 180 days across Schengen. A visitor visa is not general employment authorization. For a visa application, provide evidence of the purpose, accommodation, return travel, funds and required medical insurance. UDI assesses funds individually: it currently uses NOK 300 per day for hosted or prepaid accommodation, NOK 1,300 when accommodation for the full stay is not documented as booked or prepaid, and at least NOK 1,000 per person daily for group travelers in the latter situation. A qualifying financial guarantee may be used. Nordic and EU/EEA citizens have separate rules. This guide is for mainland Norway, not the combined Svalbard and Jan Mayen destination.",
+          "vi": "Na Uy lục địa thuộc khu vực Schengen. Hãy tra công cụ của UDI theo quốc tịch và giấy tờ đi lại; phần lớn công dân ngoài EU/EEA cần thị thực, trừ diện được miễn. Chuyến thăm ngắn hạn thường tính chung tối đa 90 ngày trong 180 ngày liên tiếp trên toàn Schengen. Thị thực thăm viếng không tạo quyền lao động chung. Hồ sơ thị thực cần chứng minh mục đích, chỗ ở, chuyến về, tài chính và bảo hiểm y tế theo quy định. UDI xét tài chính từng hồ sơ: mức tham khảo hiện nay là 300 NOK mỗi ngày nếu ở nhà người thân, bạn bè hoặc đã trả tiền chỗ ở; 1.300 NOK mỗi ngày nếu chưa chứng minh đã đặt hoặc trả tiền chỗ ở cho cả chuyến đi, và ít nhất 1.000 NOK mỗi người mỗi ngày nếu đi theo nhóm trong trường hợp sau. Có thể dùng bảo đảm tài chính đủ điều kiện. Công dân Bắc Âu và EU/EEA có quy định riêng. Hướng dẫn này dành cho Na Uy lục địa, không áp dụng chung cho điểm đến Svalbard và Jan Mayen."
+        },
+        "sources": [
+          "no-schengen",
+          "no-visitor",
+          "no-sponsor",
+          "no-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-business",
+        "topic": "business",
+        "text": {
+          "en": "A qualifying business trip may cover meetings, conferences, contract negotiations or trade fairs. UDI describes a limited residence-permit exemption for commercial travelers without an employer in Norway, for activities lasting up to three months. The person must still meet entry and visitor-visa requirements. Other temporary work exemptions have their own occupation, employer and notification conditions; do not treat a business invitation as a general right to perform paid local work. Confirm the actual planned activities with UDI.",
+          "vi": "Chuyến công tác đủ điều kiện có thể gồm dự họp, hội nghị, trao đổi hợp đồng hoặc hội chợ thương mại. UDI quy định diện miễn giấy phép cư trú có giới hạn cho khách công tác không có doanh nghiệp sử dụng lao động tại Na Uy, với hoạt động tối đa ba tháng. Vẫn phải đáp ứng điều kiện nhập cảnh và thị thực thăm viếng. Các diện miễn lao động ngắn hạn khác có điều kiện riêng về nghề, doanh nghiệp và thông báo; thư mời công tác không tạo quyền chung để làm việc có lương tại địa phương. Hãy xác nhận hoạt động cụ thể với UDI."
+        },
+        "sources": [
+          "no-visitor",
+          "no-business-exempt",
+          "no-regulations"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-search",
+        "topic": "search",
+        "text": {
+          "en": "Most work-based applicants need a specific job offer before applying. Disclose the real purpose of entry; ordinary visitor permission does not grant unrestricted job-search residence or work rights. Immigration Regulations § 6-29a allows certain visa-exempt skilled workers a separate job-search permit for up to six months, counted from entry when applying inside Norway; apply within three months of entry. Employment is not permitted under that route, and a new such permit requires a year outside Norway. UDI's published monthly and six-month financial figures disagree; obtain the current required amount from UDI instead of relying on either total. Under § 6-29, qualifying graduates of Norwegian institutions, recognition-route graduates and researchers may apply before the relevant permit expires for up to one year in total; permitted employment during that search does not include self-employment. UDI guideline 2025-004 sets ordinary annual subsistence at 2.5 times G; with G of NOK 136,549 from 1 May 2026, the authority lists NOK 341,373 annually (NOK 28,448 monthly). Confirm housing, funds for the requested duration, reduced requirements for eligible doctoral candidates and current applicable rates. Obtain the appropriate further authorization for continuing work.",
+          "vi": "Phần lớn người xin cư trú lao động cần có lời mời làm việc cụ thể trước khi nộp hồ sơ. Hãy khai đúng mục đích nhập cảnh; diện thăm viếng thông thường không tạo quyền cư trú tìm việc hoặc lao động không hạn chế. Điều 6-29a Quy định Di trú cho phép một số lao động có tay nghề, thuộc diện miễn thị thực, xin giấy phép tìm việc tối đa sáu tháng; nếu nộp tại Na Uy, thời hạn tính từ ngày nhập cảnh và phải nộp trong vòng ba tháng. Không được làm việc theo diện này; muốn xin giấy phép tìm việc mới cùng diện phải ở ngoài Na Uy một năm. Mức tài chính theo tháng và tổng sáu tháng trên trang UDI không khớp nhau; hãy xác nhận số tiền hiện hành trực tiếp với UDI. Theo Điều 6-29, người đủ điều kiện tốt nghiệp tại Na Uy, hoàn tất chương trình để công nhận bằng cấp hoặc là nhà nghiên cứu có thể nộp trước khi giấy phép liên quan hết hạn, với tổng thời gian tối đa một năm. Được làm việc trong thời gian tìm việc theo điều kiện giấy phép, nhưng không được tự kinh doanh. Hướng dẫn UDI 2025-004 quy định tài chính thông thường theo năm bằng 2,5 lần mức G; từ ngày 01/05/2026, G là 136.549 NOK, UDI công bố mức 341.373 NOK mỗi năm (28.448 NOK mỗi tháng). Hãy xác nhận chỗ ở, tài chính cho thời gian xin phép, mức giảm cho nghiên cứu sinh đủ điều kiện và mức hiện hành. Cần có giấy phép phù hợp để tiếp tục làm việc sau đó."
+        },
+        "sources": [
+          "no-jobseeker",
+          "no-jobseeker-visa-free",
+          "no-jobseeker-guideline",
+          "no-regulations",
+          "no-basic-amount",
+          "no-skilled"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Some nationalities require airport transit authorization at Oslo even when connecting between two destinations outside Schengen without leaving the international zone. UDI publishes the specific nationality list; check the exemptions under Article 3(5) of the EU Visa Code. Airside transit permission does not authorize entry into Schengen. If collecting baggage after border control, leaving the airport, or continuing within Schengen, verify the required entry document with the mission and carrier. Travel via mainland Norway to Svalbard may require permission to enter Schengen again on return.",
+          "vi": "Người mang hộ chiếu một số nước cần giấy phép quá cảnh sân bay Oslo ngay cả khi nối chuyến giữa hai điểm ngoài Schengen và không rời khu vực quốc tế. UDI công bố danh sách quốc tịch; hãy kiểm tra diện miễn theo khoản 5 Điều 3 Bộ luật Thị thực EU. Giấy phép quá cảnh sân bay không cho phép nhập cảnh Schengen. Nếu phải nhận hành lý sau cửa khẩu, rời sân bay hoặc bay tiếp trong Schengen, hãy xác nhận giấy tờ nhập cảnh cần thiết với cơ quan đại diện và hãng bay. Nếu đi Svalbard qua Na Uy lục địa, có thể cần quyền nhập cảnh Schengen lần nữa khi trở về."
+        },
+        "sources": [
+          "no-transit",
+          "no-schengen",
+          "no-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-study",
+        "topic": "study",
+        "text": {
+          "en": "Studies lasting more than three months generally require a study permit, apart from free-movement or other qualifying exceptions. For ordinary higher education, obtain full-time admission to an accredited institution, document sufficient funds, any applicable tuition, housing and the required return conditions. UDI currently lists NOK 15,488 monthly or NOK 170,368 for the full academic year in this category; confirm the applicable academic-year amounts and tuition before applying. A granted ordinary study permit allows up to 20 hours of employment weekly during study (including remote employment) and full-time employment during holidays; self-employment is not permitted. Duration, renewal and other study routes have distinct rules.",
+          "vi": "Chương trình học dài hơn ba tháng thường cần giấy phép du học, trừ diện tự do đi lại hoặc ngoại lệ đủ điều kiện. Với bậc giáo dục đại học thông thường, cần được tiếp nhận học toàn thời gian tại cơ sở được công nhận, chứng minh đủ tài chính, học phí nếu áp dụng, chỗ ở và điều kiện trở về theo quy định. UDI hiện công bố mức 15.488 NOK mỗi tháng hoặc 170.368 NOK cho cả năm học đối với diện này; hãy xác nhận mức tài chính và học phí theo năm học thực tế. Giấy phép du học thông thường đã được cấp cho phép làm việc tối đa 20 giờ mỗi tuần trong thời gian học (kể cả làm việc từ xa) và làm toàn thời gian trong kỳ nghỉ; không được tự kinh doanh. Thời hạn, gia hạn và diện học khác có quy định riêng."
+        },
+        "sources": [
+          "no-study",
+          "no-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-work",
+        "topic": "work",
+        "text": {
+          "en": "Non-EU/EEA workers generally need a work-authorizing residence permit unless exempt; obtain authorization before beginning, including any specifically approved early-start exception. The ordinary skilled-worker route requires appropriate qualifications, a genuine offer for a role requiring those skills from a specific employer, and normal Norwegian pay and conditions. The position is normally full time; UDI accepts an offer of at least 80%. Occupational recognition may be mandatory. Apply the relevant collective wage rate where one exists. Without a collective agreement, UDI currently lists NOK 545,400 gross annually for jobs requiring a bachelor's degree and NOK 624,700 for master's-level jobs, with a documented normal-local-pay exception. Do not treat these amounts as universal minimum wages. For covered self-filed applications from abroad, the employer confirms the offer to UDI and supplies a four-word code; this is not a work permit. Vocational roles usually receive up to one year at a time; degree-level roles can normally receive up to three years, subject to the decision and circumstances. A vacancy does not establish immigration sponsorship.",
+          "vi": "Người lao động ngoài EU/EEA thường cần giấy phép cư trú cho phép lao động, trừ diện miễn; phải có quyền trước khi bắt đầu, kể cả trường hợp được phê duyệt đi làm sớm. Diện lao động có tay nghề thông thường yêu cầu trình độ phù hợp, lời mời thực sự từ doanh nghiệp cụ thể cho công việc cần kỹ năng đó, cùng mức lương và điều kiện lao động thông thường tại Na Uy. Công việc thường toàn thời gian; UDI chấp nhận lời mời từ 80% thời gian làm việc trở lên. Một số nghề bắt buộc có công nhận chuyên môn. Nếu ngành có thỏa ước tập thể thì áp dụng mức lương theo thỏa ước. Nếu không có thỏa ước, UDI hiện công bố mức lương gộp 545.400 NOK mỗi năm cho công việc cần bằng cử nhân và 624.700 NOK cho công việc cần bằng thạc sĩ, có ngoại lệ khi chứng minh được mức lương thông thường tại địa phương. Đây không phải mức lương tối thiểu chung cho mọi nghề. Với diện tự nộp hồ sơ từ nước ngoài thuộc quy định, doanh nghiệp xác nhận lời mời với UDI và cung cấp mã gồm bốn từ; mã này không phải giấy phép lao động. Công việc cần đào tạo nghề thường được cấp tối đa một năm mỗi lần; công việc cần bằng đại học thường có thể tối đa ba năm, tùy quyết định và hoàn cảnh. Tin tuyển dụng không đồng nghĩa có bảo lãnh nhập cư."
+        },
+        "sources": [
+          "no-skilled",
+          "no-salary",
+          "no-confirmation",
+          "no-business-exempt",
+          "no-regulations"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-fees",
+        "topic": "fees",
+        "text": {
+          "en": "UDI lists EUR 90 for a standard adult visitor visa, NOK 6,300 for ordinary adult work residence applications and renewals, and NOK 5,400 for adult study applications and renewals. Separate categories, child rates, nationality or purpose exemptions and visa-center service charges apply. Confirm the current amount for the exact route, including job-seeker applications, and the responsible application center before paying. A fee does not guarantee approval.",
+          "vi": "UDI công bố lệ phí thị thực thăm viếng thông thường cho người lớn là 90 EUR, hồ sơ xin hoặc gia hạn giấy phép cư trú lao động thông thường cho người lớn là 6.300 NOK, và hồ sơ xin hoặc gia hạn giấy phép du học cho người lớn là 5.400 NOK. Các diện riêng, mức phí trẻ em, trường hợp miễn hoặc giảm theo quốc tịch hay mục đích và phí dịch vụ tại trung tâm tiếp nhận có thể khác. Hãy xác nhận mức phí hiện hành theo đúng diện, kể cả giấy phép tìm việc, và nơi tiếp nhận có thẩm quyền trước khi thanh toán. Đóng phí không bảo đảm hồ sơ được chấp thuận."
+        },
+        "sources": [
+          "no-fees",
+          "no-schengen",
+          "no-jobseeker"
+        ],
+        "locators": {}
       }
     ]
   }
