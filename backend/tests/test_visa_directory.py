@@ -146,6 +146,57 @@ class VisaMonitorTests(unittest.TestCase):
             snapshot(body, "Official exemptions", root_selector="body",
                      keep_forms=True, required=["Missing substantive passage"])
 
+    def test_schiphol_rule_body_does_not_depend_on_a_removed_heading(self):
+        source = next(s for s in GUIDES["NL"]["sources"] if s["id"] == "nl-transit-rule-body")
+        # Synthetic CMS fixture, not an assertion about the production DOM.
+        body = ("<body><form><article><button>I have an airport transit visa</button>"
+                "<p>" + source["anchor"] + ".</p><p>You must leave the transit zone "
+                "if you need to " + source["required"][0] + " or transfer to an "
+                + source["required"][1] + ".</p></article></form></body>")
+        kwargs = dict(root_selector=source["root_selector"], keep_forms=source["keep_forms"])
+        with self.assertRaisesRegex(ValueError, r"required\[0\]"):
+            snapshot(body, "you cannot go through passport control", required=[
+                "I have an airport transit visa", "collect your own luggage"], **kwargs)
+        observed = snapshot(body, source["anchor"], required=source["required"], **kwargs)
+        for passage, replacement, diagnostic in (
+                ("cannot go through passport control", "can go through passport control", "anchor"),
+                (source["required"][0], "collect a boarding pass", r"required\[0\]"),
+                (source["required"][1], "onward flight outside Schengen", r"required\[1\]")):
+            with self.subTest(passage=passage):
+                with self.assertRaisesRegex(ValueError, diagnostic):
+                    snapshot(body.replace(passage, replacement), source["anchor"],
+                             required=source["required"], **kwargs)
+        with self.assertRaisesRegex(ValueError, "insufficient document text"):
+            snapshot("<body>Service unavailable</body>", source["anchor"], **kwargs)
+        previous = dict(source, id="nl-transit-body")
+        apply_failure(self.state, "NL", previous, ValueError("expected official passage not found"), self.now)
+        failure = dict(self.state["sources"][previous["id"]])
+        self.assertEqual(apply_success(self.state, "NL", source, observed, self.now + 1), "baseline")
+        self.assertEqual(self.state["sources"][previous["id"]], failure)
+        self.assertEqual(self.state["updates"], {})
+        self.assertEqual(self.state["overrides"], {})
+
+    def test_new_law_sources_establish_baselines_without_notices(self):
+        ids = {
+            "AU": {"au-bridging-2026-law", "au-onshore-charge-2026-law", "au-student-reform-2026-law"},
+            "VN": {"vn-exemption-325-government"},
+        }
+        for code, selected in ids.items():
+            sources = [source for source in GUIDES[code]["sources"] if source["id"] in selected]
+            self.assertEqual({source["id"] for source in sources}, selected)
+            for source in sources:
+                self.assertNotEqual(source.get("monitoring"), "manual")
+                fixture = "<body><main><p>" + " ".join([source["anchor"], *source["required"]]) +                     " This is a synthetic validation fixture, not legal evidence.</p></main></body>"
+                observed = snapshot(fixture, source["anchor"], source["id"],
+                                    root_selector=source.get("root_selector"),
+                                    keep_forms=source.get("keep_forms", False),
+                                    required=source["required"])
+                self.assertEqual(apply_success(self.state, code, source, observed, self.now), "baseline")
+                self.assertEqual(apply_success(self.state, code, source, observed, self.now + 1), "unchanged")
+        self.assertEqual(self.state["updates"], {})
+        self.assertEqual(self.state["overrides"], {})
+        self.assertEqual(self.state["verified"], {})
+
     def test_pdf_text_and_metadata_changes(self):
         from unittest.mock import Mock
         text = "Official permit requirements. Workers must obtain authorization before they begin employment in this country."
@@ -211,7 +262,7 @@ class VisaDirectoryTests(unittest.TestCase):
             data = self.client.get("/api/visa-directory").get_json()
             self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
             self.assertEqual(data["verified"], len(GUIDES))
-            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE", "DE", "NL", "SE"} <= set(GUIDES))
+            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE", "DE", "NL", "SE", "FI", "NO"} <= set(GUIDES))
             self.assertEqual(len(data["destinations"]), 250)
             gb = self.client.get("/boards/visas/GB")
             hk = self.client.get("/boards/visas/HK")
@@ -278,7 +329,60 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"28 November 2026", au_page.data)
             self.assertIn(b"8503", au_page.data)
             self.assertIn(b"F2026L01503", au_page.data)
+            for expected in (b"F2026L01690", b"5 December 2026", b"F2026L01347",
+                             b"2 October 2026", b"F2026L01607", b"A$1,500"):
+                self.assertIn(expected, au_page.data)
+            self.assertIn(b"325/NQ-CP", vn.data)
+            self.assertIn(b"325_nq-cp_12102026-signed.signed.pdf#page=2", vn.data)
+            self.assertIn(b"31 December 2027", vn.data)
+            self.assertIn(b"Cam Ranh International Airport", vn.data)
+            for code, values in (
+                    ("AU", ("05/12/2026", "02/10/2026", "1.500 đô la Úc")),
+                    ("VN", ("31/12/2027", "Cam Ranh", "Khánh Hòa"))):
+                self.client.post("/boards/visas/language",
+                                 data={"lang": "vi", "mode": "guide", "code": code})
+                localized = self.client.get("/boards/visas/" + code)
+                for value in values:
+                    self.assertIn(value.encode(), localized.data)
+            self.client.post("/boards/visas/language",
+                             data={"lang": "en", "mode": "guide", "code": "AU"})
             self.assertIn(b"legislation.gov.au/terms-of-use", au_page.data)
+            fi = self.client.get("/boards/visas/FI")
+            self.assertEqual(fi.status_code, 200)
+            for expected in (b"EUR 1,600", b"30 hours per week", b"719/2018",
+                             b"1336/2025", b"EUR 950", b"31 December 2026",
+                             b"Manual verification required", b"direct HTML returned only a navigation shell"):
+                self.assertIn(expected, fi.data)
+            self.assertNotIn(b"Automated access denied; manual verification required", fi.data)
+            self.assertNotIn(b"Guide not yet verified", fi.data)
+            self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "FI"})
+            localized = self.client.get("/boards/visas/FI")
+            for value in ("1.600 EUR", "30 giờ", "Phần Lan", "Cần xác minh thủ công"):
+                self.assertIn(value.encode(), localized.data)
+            self.client.post("/boards/visas/language", data={"lang": "en", "mode": "guide", "code": "FI"})
+            no = self.client.get("/boards/visas/NO")
+            self.assertEqual(no.status_code, 200)
+            for expected in (b"6-29a", b"NOK 341,373", b"NOK 28,448", b"up to six months",
+                             b"up to one year in total", b"20 hours", b"NOK 545,400", b"NOK 624,700",
+                             b"NOK 6,300", b"four-word code", b"Svalbard and Jan Mayen",
+                             b"Manual verification required"):
+                self.assertIn(expected, no.data)
+            self.assertNotIn(b"NOK 155,034", no.data)
+            self.assertNotIn(b"NOK 170,688", no.data)
+            self.assertNotIn(b"Guide not yet verified", no.data)
+            self.assertNotIn("SJ", GUIDES)
+            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/SJ").data)
+            self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "NO"})
+            localized = self.client.get("/boards/visas/NO")
+            for value in ("Na Uy", "341.373 NOK", "20 giờ", "sáu tháng", "Cần xác minh thủ công"):
+                self.assertIn(value.encode(), localized.data)
+            self.client.post("/boards/visas/language", data={"lang": "en", "mode": "guide", "code": "NO"})
+            nz = self.client.get("/boards/visas/NZ")
+            for expected in (b"1 June 2026", b"1 December 2026", b"Global Workforce Seasonal",
+                             b"Amendment-Circular-2026-12.pdf#page=8"):
+                self.assertIn(expected, nz.data)
+            self.assertNotIn("AX", GUIDES)
+            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/AX").data)
             for guide in GUIDES.values():
                 source_ids = {s["id"] for s in guide["sources"]}
                 self.assertEqual({c["topic"] for c in guide["claims"]}, {"visit", "business", "search", "transit", "study", "work", "fees"})
@@ -344,7 +448,8 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(data["published"], 0)
             response = self.client.get("/boards/visas/AU")
             self.assertEqual(response.status_code, 200)
-            self.assertIn(b"Automated access denied; manual verification required", response.data)
+            self.assertIn(b"Manual verification required", response.data)
+        self.assertIn(b"Automated access denied (HTTP 403", response.data)
 
     def test_us_access_denials_preserved_and_legal_source_candidate(self):
         data = self.client.get("/api/visa-directory").get_json()
@@ -374,17 +479,36 @@ class VisaDirectoryTests(unittest.TestCase):
         for original in ("nl-entry-types", "nl-work-permits", "nl-transit",
                          "nl-consular-fees", "nl-visa-fees"):
             self.assertNotIn(original, nl)
-            profile = nl[original + "-body"]
+            profile_id = "nl-transit-rule-body" if original == "nl-transit" else original + "-body"
+            profile = nl[profile_id]
             self.assertEqual(profile["root_selector"], "body")
             self.assertTrue(profile["keep_forms"])
             self.assertGreaterEqual(len(profile["required"]), 2)
+        self.assertNotIn("nl-transit-body", nl)
         self.assertEqual(len(nl), 13)
+        no = by_code["NO"]["sources"]
+        self.assertEqual(len(no), 16)
+        self.assertEqual({s["id"] for s in no if s.get("monitoring") != "manual"}, {"no-schengen"})
+        ca = {s["id"]: s for s in by_code["CA"]["sources"]}
+        for source_id in ("ca-regulations", "ca-stay", "ca-business"):
+            self.assertEqual(ca[source_id]["status"], "manual")
+            self.assertIn("HTTP 403", ca[source_id]["monitoring_reason"])
+        nz = {s["id"]: s for s in by_code["NZ"]["sources"]}
+        self.assertNotEqual(nz["nz-aewv-english"].get("monitoring"), "manual")
+        self.assertEqual(nz["nz-aewv-circular-2026-12"]["status"], "manual")
+        fi = by_code["FI"]["sources"]
+        self.assertEqual(len(fi), 14)
+        self.assertEqual(sum(s.get("monitoring") == "manual" for s in fi), 12)
+        self.assertEqual({s["id"] for s in fi if s.get("monitoring") != "manual"},
+                         {"fi-schengen", "fi-fees-law"})
         vn = {s["id"]: s for s in by_code["VN"]["sources"]}
         for key in ("vn-exemption-44-canonical", "vn-exemption-229-canonical"):
             self.assertTrue(vn[key]["url"].startswith("https://baochinhphu.vn/"))
         self.assertNotIn("vn-exemption-44-government", vn)
         self.assertNotIn("vn-exemption-229-government", vn)
         self.assertIn("vn-exemptions-v2", vn)
+        self.assertEqual(vn["vn-exemption-325-signed"]["status"], "manual")
+        self.assertNotEqual(vn["vn-exemption-325-government"].get("monitoring"), "manual")
         self.assertNotIn("vn-evisa-fees", vn)
         self.assertIn("vn-fees-28-government-table", vn)
         de = by_code["DE"]["sources"]

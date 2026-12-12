@@ -57,9 +57,18 @@ export const listingEventsUrl = apiBase + "/api/listing-events";
 
 export class ApiError extends Error {
   readonly status: number;
-  constructor(message: string, status: number) {
+  readonly code?: string;
+  constructor(message: string, status: number, code?: string) {
     super(message);
     this.status = status;
+    this.code = code;
+  }
+}
+
+// Opt in only for reads. Check after 5, 15, 30, 45 and 60 seconds during a replacement.
+export function gatewayReadDelay(error: unknown, retry: number): number | undefined {
+  if (error instanceof ApiError && [502, 503, 504].includes(error.status)) {
+    return [5000, 10000, 15000, 15000, 15000][retry];
   }
 }
 
@@ -70,7 +79,7 @@ export async function apiResponse(path: string, options?: RequestInit): Promise<
   }
   if (!response.ok) {
     const error = await response.json().catch(() => null);
-    throw new ApiError(error?.message ?? error?.msg ?? "The service could not complete this request.", response.status);
+    throw new ApiError(error?.message ?? error?.msg ?? "The service could not complete this request.", response.status, error?.code);
   }
   return response;
 }

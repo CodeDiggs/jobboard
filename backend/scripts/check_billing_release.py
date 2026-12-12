@@ -6,6 +6,25 @@ from datetime import datetime, timezone
 import requests
 
 
+# Published employer offers in #199, independent of the deployment's price overrides.
+PUBLISHED_USD_OFFERS = {
+    "standard": (2900, 30),
+    "featured": (5900, 30),
+    "spotlight": (9900, 30),
+    "sponsor": (4900, 7),
+}
+
+
+def check_published_offers(offers):
+    for plan_id, (amount, days) in PUBLISHED_USD_OFFERS.items():
+        matches = [offer for offer in offers if offer["id"] == plan_id]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one {plan_id} offer, found {len(matches)}")
+        offer = matches[0]
+        if (offer["currency"], offer["amount"], offer["days"]) != ("USD", amount, days):
+            raise ValueError(f"Expected {plan_id} to cost USD {amount / 100:.2f} for {days} days")
+
+
 def check(origin, expected_mode, checkout_only):
     origin = origin.rstrip("/")
     with requests.Session() as client:
@@ -34,6 +53,7 @@ def check(origin, expected_mode, checkout_only):
               f"billing_portal_ready={plans['billing_portal_ready']}  public_preview={plans['public_preview']}")
         for plan in plans["plans"]:
             print(f"{plan['name']}  {plan['currency']} {plan['amount'] / 100:.2f}  {plan['days']} days")
+        check_published_offers(plans["plans"])
         return (plans["checkout_ready"] is True and plans["checkout_mode"] == expected_mode
                 and plans["public_preview"] is False and (checkout_only or plans["billing_portal_ready"] is True))
 
@@ -54,7 +74,8 @@ def main():
     if not ready:
         print(f"Hosted billing is not configured for {args.expect} {scope}.", file=sys.stderr)
         return 1
-    print(f"Hosted flags match {args.expect} {scope}. Verify provider delivery in the merchant account.")
+    print(f"Published offers verified. Hosted flags match {args.expect} {scope}. "
+          "Verify provider delivery in the merchant account.")
     return 0
 
 

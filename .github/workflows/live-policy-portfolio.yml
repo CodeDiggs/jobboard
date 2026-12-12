@@ -37,16 +37,3 @@ jobs:
         run: |
           echo "::error::Original publisher verification failed. Board observations are separate evidence, not an overall source-matched pass."
           exit 1
-  gateway-recheck:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install playwright==1.55.0 Babel==2.19.0
-      - run: python -m playwright install --with-deps chromium
-      - name: Retry only the two unverified PR 187 field reads
-        run: python jobboard-frontend/tests/live_pay_authorization.py --gateway-recheck --expected-revision b102a9779e2500c5efdddefc84115723534f14fcfa83c1f332abb07a25433744

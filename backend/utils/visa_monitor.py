@@ -51,8 +51,16 @@ def snapshot(html, anchor, source_id=None, *, root_selector=None, keep_forms=Fal
     for node in root.select(ignored):
         node.decompose()
     text = normalize(root.get_text(" ", strip=True))
-    if len(text) < 80 or any(normalize(a).casefold() not in text.casefold() for a in (anchor, *required)):
-        raise ValueError("expected official passage not found")
+    if len(text) < 80:
+        raise ValueError("expected official passage not found: insufficient document text")
+    folded = text.casefold()
+    if normalize(anchor).casefold() not in folded:
+        raise ValueError("expected official passage not found: anchor")
+    missing = [str(i) for i, passage in enumerate(required)
+               if normalize(passage).casefold() not in folded]
+    if missing:
+        # Report configured marker positions, never the fetched page or its contents.
+        raise ValueError("expected official passage not found: required[" + ",".join(missing) + "]")
     result = {"digest": hashlib.sha256(text.encode("utf-8")).hexdigest()}
     if source_id == "gb-visitor":
         # This scope is deliberately narrow. Only an isolated change to the

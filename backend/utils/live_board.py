@@ -1,5 +1,6 @@
 """Fan out one database version check to asynchronous browser connections."""
 import asyncio
+import logging
 from contextlib import suppress
 
 from a2wsgi import WSGIMiddleware
@@ -10,13 +11,21 @@ from routes.visitor_terms import RECEIPT, has_agreement
 from utils.listing_version import listing_version
 
 
+LOG = logging.getLogger("gunicorn.error.live-board")
+
+
 class LiveBoard:
-    def __init__(self, flask_app):
+    def __init__(self, flask_app, worker_running=lambda: True):
         self.app = flask_app
-        # Keep two of the four request threads available for ordinary browsing
-        # even when slow listing reads continue after a client disconnects.
+        self.worker_running = worker_running
+        # Keep ordinary requests independent of slow listing reads and draft
+        # reservations. Two waiting writers still leave room to resume a checkout.
         self.http = WSGIMiddleware(flask_app, workers=2)
         self.listings = WSGIMiddleware(flask_app, workers=2)
+        # Rebuilding directory counts after a restart must leave both ordinary
+        # requests (plans, webhook, navigation) and vacancy details available.
+        self.directory = WSGIMiddleware(flask_app, workers=2)
+        self.checkouts = WSGIMiddleware(flask_app, workers=3)
         # Readiness still exercises the Flask route and its catalogue query.
         self.health = WSGIMiddleware(flask_app, workers=1)
         self.listeners = set()
@@ -26,21 +35,27 @@ class LiveBoard:
         with self.app.app_context():
             return listing_version()
 
+    def notify_listeners(self, revision):
+        for inbox in self.listeners:
+            if inbox.full():
+                inbox.get_nowait()
+            inbox.put_nowait(revision)
+
     async def watch(self):
-        while True:
+        while self.worker_running():
             if self.listeners:
                 try:
                     current = await asyncio.to_thread(self.read_revision)
                     if current != self.revision:
                         self.revision = current
-                        for inbox in self.listeners:
-                            if inbox.full():
-                                inbox.get_nowait()
-                            inbox.put_nowait(current)
+                        self.notify_listeners(current)
                 except Exception:
                     self.app.logger.exception("Public listing version unavailable")
                     await asyncio.sleep(5)
             await asyncio.sleep(1)
+        # Wake open EventSource requests so Gunicorn can drain ordinary HTTP work.
+        LOG.info("Listing stream shutdown: %d active subscriptions", len(self.listeners))
+        self.notify_listeners(None)
 
     async def __call__(self, scope, receive, send):
         if scope["type"] == "lifespan":
@@ -54,11 +69,18 @@ class LiveBoard:
                 with suppress(asyncio.CancelledError):
                     await task
             await send({"type": "lifespan.shutdown.complete"})
+            LOG.info("Listing board ASGI shutdown complete")
         elif scope["type"] == "http" and scope["method"] in {"GET", "HEAD"} and scope["path"] == "/health":
             await self.health(scope, receive, send)
         elif (scope["type"] == "http" and scope["method"] in {"GET", "HEAD"}
               and (scope["path"] == "/api/jobs" or scope["path"].startswith("/api/jobs/"))):
             await self.listings(scope, receive, send)
+        elif (scope["type"] == "http" and scope["method"] in {"GET", "HEAD"}
+              and scope["path"] in {"/api/countries", "/api/regions"}):
+            await self.directory(scope, receive, send)
+        elif (scope["type"] == "http" and scope["method"] == "POST"
+              and scope["path"].startswith("/api/placements/") and scope["path"].endswith("/checkout")):
+            await self.checkouts(scope, receive, send)
         elif scope["type"] == "http" and scope["path"] == "/api/listing-events" and scope["method"] == "GET":
             cookie = dict(scope.get("headers", [])).get(b"cookie", b"").decode("latin1")
             if has_agreement(self.app, parse_cookie(cookie).get(RECEIPT)):
@@ -86,13 +108,16 @@ class LiveBoard:
             inbox.put_nowait(self.revision)
 
         async def write_events():
-            while True:
+            while self.worker_running():
                 try:
                     revision = await asyncio.wait_for(inbox.get(), timeout=15)
+                    if revision is None:
+                        break
                     frame = f"id: {revision}\ndata: {revision}\n\n".encode()
                 except asyncio.TimeoutError:
                     frame = b": keep-alive\n\n"
                 await send({"type": "http.response.body", "body": frame, "more_body": True})
+            await send({"type": "http.response.body", "body": b"", "more_body": False})
 
         async def disconnected():
             while (await receive())["type"] != "http.disconnect":

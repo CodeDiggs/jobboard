@@ -59,12 +59,12 @@ def read_upload(file):
     return stem + ".pdf", cipher().encrypt(result.stdout)
 
 
-def download(record):
+def download(record, *, etag=True):
     try:
         data = cipher().decrypt(record.document)
     except InvalidToken:
         abort(503, "This document is temporarily unavailable.")
     response = send_file(io.BytesIO(data), mimetype="application/pdf", as_attachment=True,
-                         download_name=record.filename, max_age=0)
+                         download_name=record.filename, max_age=0, etag=etag)
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response

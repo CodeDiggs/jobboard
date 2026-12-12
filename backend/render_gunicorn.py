@@ -14,11 +14,12 @@ control_socket_disable = True
 def post_worker_init(worker):
     from utils.live_board import LiveBoard
     app = worker.asgi
-    worker.asgi = LiveBoard(app)
+    worker.asgi = LiveBoard(app, worker_running=lambda: worker.alive)
     if os.environ.get("JOBBOARD_ENV") == "production" and not app.config.get("PUBLIC_PREVIEW"):
         from utils.visa_monitor import run_loop as run_visa_monitor
         Thread(target=run_visa_monitor, args=(app,), daemon=True, name="visa-monitor").start()
     if os.environ.get("JOBBOARD_REFRESH_OPEN", "").lower() == "true":
+        from extensions import db
         from routes.workinbelize_website import run_loop as run_belize
         from utils.partner_availability import run_loop as run_widgets
         from routes.acer_website import run_loop as run_acer
@@ -28,6 +29,9 @@ def post_worker_init(worker):
         from utils.solid_jobs import run_solid_loop
         from utils.himalayas import run_loop as run_himalayas
         from utils.nav_feed import run_loop as run_nav
+        with app.app_context():
+            if db.engine.dialect.name == "sqlite":
+                app.extensions["refresh_worker_running"] = worker.asgi.worker_running
         if not app.config.get("PUBLIC_PREVIEW"):
             Thread(target=run_widgets, args=(app,), daemon=True, name="publisher-widget-availability").start()
             Thread(target=run_belize, args=(app,), daemon=True, name="belize-vacancies").start()

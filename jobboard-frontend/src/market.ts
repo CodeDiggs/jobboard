@@ -18,9 +18,10 @@ export const money = (cents: number, language = "en") => new Intl.NumberFormat(l
 export const date = (seconds: number, language = "en") => new Date(seconds * 1000).toLocaleDateString(language);
 export const errorText = (value: unknown) => value instanceof Error ? value.message : "Please try again.";
 
-async function authorized(path: string, method: string, data?: unknown, signal?: AbortSignal) {
+async function authorized(path: string, method: string, data?: unknown, options: Pick<RequestInit, "signal" | "headers"> = {}) {
   const token = sessionStorage.getItem(tokenKey);
-  const headers = new Headers({ Authorization: "Bearer " + (token ?? "") });
+  const headers = new Headers(options.headers);
+  headers.set("Authorization", "Bearer " + (token ?? ""));
   let body: BodyInit | undefined;
   if (data instanceof FormData) body = data;
   else if (data !== undefined) {
@@ -28,7 +29,7 @@ async function authorized(path: string, method: string, data?: unknown, signal?:
     body = JSON.stringify(data);
   }
   try {
-    return await apiResponse("/api" + path, { method, headers, body, signal, cache: "no-store" });
+    return await apiResponse("/api" + path, { method, headers, body, signal: options.signal, cache: "no-store" });
   } catch (error) {
     if (error instanceof ApiError && [401, 422].includes(error.status) && sessionStorage.getItem(tokenKey) === token) {
       sessionStorage.removeItem(tokenKey);
@@ -39,7 +40,7 @@ async function authorized(path: string, method: string, data?: unknown, signal?:
 }
 
 export async function privateRequest<T>(path: string, method = "GET", data?: unknown, signal?: AbortSignal): Promise<T> {
-  return (await authorized(path, method, data, signal)).json() as Promise<T>;
+  return (await authorized(path, method, data, { signal })).json() as Promise<T>;
 }
 
 export const getResume = (_key: string, signal: AbortSignal) =>
@@ -51,8 +52,9 @@ export const getPlacements = (_key: string, signal: AbortSignal) =>
 export const getCandidates = (id: string, signal: AbortSignal) =>
   privateRequest<Candidate[]>("/placements/" + id + "/applications", "GET", undefined, signal);
 
-export async function downloadPdf(path: string, filename: string) {
-  const response = await authorized(path, "GET");
+export async function downloadPdf(path: string, filename: string, version?: string) {
+  const headers = version ? { "If-Match": `"${version}"` } : undefined;
+  const response = await authorized(path, "GET", undefined, { headers });
   const url = URL.createObjectURL(await response.blob());
   const a = document.createElement("a");
   a.href = url;

@@ -385,6 +385,30 @@
           "01/07/2026",
           "28/2026/TT-BTC"
         ]
+      },
+      {
+        "id": "vn-exemption-325-signed",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/325_nq-cp_12102026-signed.signed.pdf",
+        "heading": "Chính phủ — Nghị quyết 325/NQ-CP ngày 12/10/2026, Điều 1–4 (bản ký, trang 1–3)",
+        "anchor": "325/NQ-CP",
+        "language": "vi",
+        "format": "pdf",
+        "monitoring": "manual",
+        "monitoring_reason": "Official signed scan visually verified; machine-readable text not established. The associated official Government news source is the automatic monitoring candidate."
+      },
+      {
+        "id": "vn-exemption-325-government",
+        "url": "https://baochinhphu.vn/thi-diem-mien-thi-thuc-cho-cong-dan-trung-quoc-di-du-lich-theo-doan-den-khanh-hoa-102261012185353656.htm",
+        "heading": "Báo Điện tử Chính phủ — Nghị quyết 325/NQ-CP: thí điểm miễn thị thực theo đoàn đến Khánh Hòa",
+        "anchor": "Nghị quyết số 325/NQ-CP",
+        "language": "vi",
+        "root_selector": "body",
+        "keep_forms": true,
+        "required": [
+          "Cảng hàng không quốc tế Cam Ranh",
+          "31/12/2027",
+          "không quá 30 ngày"
+        ]
       }
     ],
     "claims": [
@@ -392,20 +416,26 @@
         "id": "vn-visit",
         "topic": "visit",
         "text": {
-          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work. Resolution 44/NQ-CP covers eligible citizens of its listed 12 countries for 45 days regardless of purpose, subject to entry conditions, through 14 March 2028; Resolution 229/NQ-CP covers a different list for tourism, for 45 days, from 15 August 2025 through 14 August 2028. Check the official texts; these examples are not the complete exemption list.",
-          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc. Nghị quyết 44/NQ-CP miễn thị thực 45 ngày cho công dân đủ điều kiện của 12 nước được liệt kê, không phân biệt mục đích nhập cảnh, đến hết ngày 14/03/2028 nếu đáp ứng điều kiện nhập cảnh; Nghị quyết 229/NQ-CP miễn thị thực 45 ngày cho một danh sách quốc tịch khác theo mục đích du lịch, từ 15/08/2025 đến hết ngày 14/08/2028. Hãy tra văn bản chính thức; đây không phải toàn bộ danh mục miễn thị thực."
+          "en": "For foreign passport holders entering Vietnam, check the Ministry of Foreign Affairs' current exemption list for your passport type, nationality and purpose. Eligible travelers abroad can apply for a single- or multiple-entry e-visa for up to 90 days and must use approved border gates. Some nationalities have 45-day exemptions; the November 2026 official list distinguishes general exemptions from purpose-limited schemes. A residence card may provide separate entry rights. A visa or visa exemption is not authorization to work. Resolution 44/NQ-CP covers eligible citizens of its listed 12 countries for 45 days regardless of purpose, subject to entry conditions, through 14 March 2028; Resolution 229/NQ-CP covers a different list for tourism, for 45 days, from 15 August 2025 through 14 August 2028. Check the official texts; these examples are not the complete exemption list. A separate pilot under Resolution 325/NQ-CP runs from 12 October 2026 through 31 December 2027 for eligible mainland Chinese citizens with valid ordinary passports, not Hong Kong or Macao SAR passports. It is limited to tours of up to 30 days organized by Vietnamese international tour operators, groups of at least two, direct flights from mainland China to Cam Ranh International Airport, entry and departure through that same airport, and travel within Khánh Hòa province. Confirm implementation and operator eligibility before booking; this is neither a nationwide tourist exemption nor a work route.",
+          "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc. Nghị quyết 44/NQ-CP miễn thị thực 45 ngày cho công dân đủ điều kiện của 12 nước được liệt kê, không phân biệt mục đích nhập cảnh, đến hết ngày 14/03/2028 nếu đáp ứng điều kiện nhập cảnh; Nghị quyết 229/NQ-CP miễn thị thực 45 ngày cho một danh sách quốc tịch khác theo mục đích du lịch, từ 15/08/2025 đến hết ngày 14/08/2028. Hãy tra văn bản chính thức; đây không phải toàn bộ danh mục miễn thị thực. Theo Nghị quyết 325/NQ-CP, từ ngày 12/10/2026 đến hết ngày 31/12/2027 có chương trình thí điểm riêng cho công dân Trung Quốc đại lục đủ điều kiện, mang hộ chiếu phổ thông còn giá trị (không áp dụng cho hộ chiếu Hồng Kông hay Ma Cao). Chỉ áp dụng cho tour trọn gói tối đa 30 ngày do doanh nghiệp lữ hành quốc tế của Việt Nam tổ chức, đoàn ít nhất hai người, bay thẳng từ Trung Quốc đại lục đến sân bay quốc tế Cam Ranh, nhập cảnh và xuất cảnh qua cùng sân bay đó, và chỉ du lịch trong tỉnh Khánh Hòa. Hãy xác nhận cách thực hiện và điều kiện của doanh nghiệp lữ hành trước khi đặt tour; đây không phải diện miễn thị thực du lịch trên toàn quốc hay diện lao động."
         },
         "sources": [
           "vn-exemptions-v2",
           "vn-evisa-information",
           "vn-entry-law",
           "vn-exemption-44-canonical",
-          "vn-exemption-229-canonical"
+          "vn-exemption-229-canonical",
+          "vn-exemption-325-signed",
+          "vn-exemption-325-government"
         ],
         "locators": {
           "vn-entry-law": {
             "fragment": "#page=9",
             "label": "Điều 8–9; thời hạn và ký hiệu thị thực (PDF trang 9–10)"
+          },
+          "vn-exemption-325-signed": {
+            "fragment": "#page=2",
+            "label": "Nghị quyết 325/NQ-CP, Điều 1–4 (bản ký, trang 1–3)"
           }
         }
       },
@@ -603,6 +633,25 @@
         "url": "https://www.immigration.govt.nz/work/for-employers/hiring-people-from-overseas/hiring-people-from-overseas-not-in-new-zealand/",
         "heading": "Hiring people from overseas — employer accreditation and job check",
         "anchor": "Hiring people from overseas"
+      },
+      {
+        "id": "nz-aewv-english",
+        "url": "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/english-language-requirements/english-language-requirements-for-an-accredited-employer-work-visa/",
+        "heading": "Immigration New Zealand — regular AEWV English-language requirements and exemptions",
+        "anchor": "English language requirements for an Accredited Employer Work Visa",
+        "required": [
+          "skill level 3 to 5",
+          "1 December 2026"
+        ]
+      },
+      {
+        "id": "nz-aewv-circular-2026-12",
+        "url": "https://www.immigration.govt.nz/assets/inz/documents/amendment-circulars/Amendment-Circular-2026-12.pdf",
+        "heading": "INZ Amendment Circular 2026-12, WA4.12.1(e), PDF pp. 3 and 8 — operative 1 June 2026",
+        "anchor": "WA4.12 English Language Requirements",
+        "format": "pdf",
+        "monitoring": "manual",
+        "monitoring_reason": "Historical primary instruction retained for dated legal evidence; review the current operational manual and subsequent circulars for supersession."
       }
     ],
     "claims": [
@@ -679,14 +728,21 @@
         "id": "nz-work",
         "topic": "work",
         "text": {
-          "en": "A common employer-supported route is the Accredited Employer Work Visa (AEWV). The applicant needs an offer of at least 30 hours a week from an accredited employer with the required approved job check, and must satisfy role-specific skill, qualification and any English-language requirements. The employer provides the employment documents and application link and must comply with recruitment and pay rules. A grant can last up to five years depending on the job and applicable maximum stay. Confirm whether a new authorization is needed before changing employer, role or location. A listing by itself does not establish accreditation or sponsorship.",
-          "vi": "Một diện lao động phổ biến có doanh nghiệp hỗ trợ là Accredited Employer Work Visa (AEWV). Người nộp hồ sơ cần có lời mời làm việc ít nhất 30 giờ mỗi tuần từ doanh nghiệp được công nhận và có phê duyệt vị trí tuyển dụng theo quy định, đồng thời đáp ứng yêu cầu tay nghề, bằng cấp và tiếng Anh nếu áp dụng. Doanh nghiệp cung cấp giấy tờ tuyển dụng, liên kết nộp hồ sơ và phải tuân thủ quy định tuyển dụng, tiền lương. Thị thực có thể được cấp tối đa năm năm tùy công việc và giới hạn lưu trú. Hãy kiểm tra có cần xin phép mới trước khi đổi doanh nghiệp, công việc hay địa điểm làm việc. Tin tuyển dụng không phải bằng chứng về việc doanh nghiệp đã được công nhận hoặc sẽ bảo lãnh."
+          "en": "A common employer-supported route is the Accredited Employer Work Visa (AEWV). The applicant needs an offer of at least 30 hours a week from an accredited employer with the required approved job check, and must satisfy role-specific skill, qualification and any English-language requirements. The employer provides the employment documents and application link and must comply with recruitment and pay rules. A grant can last up to five years depending on the job and applicable maximum stay. Confirm whether a new authorization is needed before changing employer, role or location. A listing by itself does not establish accreditation or sponsorship. For regular AEWV applications from 1 June 2026, the English requirement covers ANZSCO or NOL skill levels 3–5. Prior accepted English evidence may qualify for exemption. The skill-level-3 transitional exemption applies to a further application lodged before expiry of an existing AEWV expiring on or before 1 December 2026; it is not a general continuing waiver. Global Workforce Seasonal and Peak Seasonal visas and Job Change applications have distinct exceptions. Check the current instructions.",
+          "vi": "Một diện lao động phổ biến có doanh nghiệp hỗ trợ là Accredited Employer Work Visa (AEWV). Người nộp hồ sơ cần có lời mời làm việc ít nhất 30 giờ mỗi tuần từ doanh nghiệp được công nhận và có phê duyệt vị trí tuyển dụng theo quy định, đồng thời đáp ứng yêu cầu tay nghề, bằng cấp và tiếng Anh nếu áp dụng. Doanh nghiệp cung cấp giấy tờ tuyển dụng, liên kết nộp hồ sơ và phải tuân thủ quy định tuyển dụng, tiền lương. Thị thực có thể được cấp tối đa năm năm tùy công việc và giới hạn lưu trú. Hãy kiểm tra có cần xin phép mới trước khi đổi doanh nghiệp, công việc hay địa điểm làm việc. Tin tuyển dụng không phải bằng chứng về việc doanh nghiệp đã được công nhận hoặc sẽ bảo lãnh. Với hồ sơ AEWV thông thường nộp từ ngày 01/06/2026, yêu cầu tiếng Anh áp dụng cho nghề bậc kỹ năng 3–5 theo ANZSCO hoặc NOL. Có thể được miễn nếu đã được công nhận đáp ứng yêu cầu tiếng Anh ở hồ sơ AEWV trước. Ngoại lệ chuyển tiếp cho nghề bậc 3 áp dụng khi hồ sơ AEWV tiếp theo được nộp trước ngày hết hạn của AEWV hiện có và thị thực đó hết hạn vào hoặc trước ngày 01/12/2026; không phải diện miễn chung còn tiếp tục. Global Workforce Seasonal, Peak Seasonal và hồ sơ Job Change có ngoại lệ riêng. Hãy tra hướng dẫn hiện hành."
         },
         "sources": [
           "nz-aewv",
-          "nz-employer"
+          "nz-employer",
+          "nz-aewv-english",
+          "nz-aewv-circular-2026-12"
         ],
-        "locators": {}
+        "locators": {
+          "nz-aewv-circular-2026-12": {
+            "fragment": "#page=8",
+            "label": "Circular 2026-12 — WA4.12.1(e), PDF p. 8"
+          }
+        }
       },
       {
         "id": "nz-fees",
@@ -817,6 +873,42 @@
         "required": [
           "Latest version"
         ]
+      },
+      {
+        "id": "au-bridging-2026-law",
+        "url": "https://www.legislation.gov.au/F2026L01690/asmade/2026-12-04/text/original/epub/OEBPS/document_1/document_1.html",
+        "heading": "Federal Register — F2026L01690, section 2, Schedule 1 items 1–4 and transitional provision 17301",
+        "anchor": "Migration Amendment (Bridging Visa Reform) Regulations 2026",
+        "required": [
+          "5 December 2026",
+          "1301(3)(c)",
+          "1302(3)(bab)",
+          "1303(3)(c)",
+          "17301"
+        ]
+      },
+      {
+        "id": "au-onshore-charge-2026-law",
+        "url": "https://www.legislation.gov.au/F2026L01607/asmade/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html",
+        "heading": "Federal Register — F2026L01607, regulation 2.12C(10)–(11), Schedule 13 provision 16901",
+        "anchor": "Onshore application charge",
+        "required": [
+          "28 November 2026",
+          "The amount of the onshore application charge is $1 500",
+          "16901"
+        ]
+      },
+      {
+        "id": "au-student-reform-2026-law",
+        "url": "https://www.legislation.gov.au/F2026L01347/asmade/2026-10-01/text/original/epub/OEBPS/document_1/document_1.html",
+        "heading": "Federal Register — F2026L01347, section 2, Schedule 1 item 1222(3)(aa), (3A), clause 500.411 and transitional provision 16601",
+        "anchor": "Migration Amendment (Student Visa Reform) Regulations 2026",
+        "required": [
+          "2 October 2026",
+          "1222(3)(aa)",
+          "500.411",
+          "16601"
+        ]
       }
     ],
     "claims": [
@@ -852,15 +944,16 @@
         "id": "au-search",
         "topic": "search",
         "text": {
-          "en": "The subclass 600 Business Visitor stream permits general employment inquiries, not unrestricted job-seeking or productive work. Verify that interviews fit the visa conditions; an offer does not authorize work. Under F2026L01503, visitor visa applications lodged on or after 28 November 2026 for subclasses 600 (all streams), 601 and 651 must carry condition 8503 (No Further Stay). This generally prevents a valid application for another substantive visa while in Australia, except a protection visa, unless an applicable waiver is granted. The amendment does not retrospectively impose this condition on earlier applications; existing visa conditions still matter. Confirm your grant and plan to apply from outside Australia if required.",
-          "vi": "Diện Business Visitor subclass 600 cho phép tìm hiểu thông tin việc làm, không phải quyền tìm việc hoặc làm việc thực tế không hạn chế. Hãy xác nhận việc dự phỏng vấn phù hợp với điều kiện thị thực; lời mời làm việc không tạo quyền lao động. Theo văn bản F2026L01503, hồ sơ xin thị thực thăm viếng nộp từ ngày 28/11/2026 trở đi thuộc subclass 600 (tất cả các diện), 601 và 651 bắt buộc có điều kiện 8503 (No Further Stay — không được ở lại theo diện thị thực khác). Điều kiện này thường ngăn việc nộp hồ sơ hợp lệ xin thị thực thực chất khác khi còn ở Úc, trừ thị thực bảo hộ hoặc trường hợp được miễn điều kiện theo quy định. Sửa đổi không áp dụng hồi tố cho hồ sơ nộp trước đó; vẫn cần xem điều kiện thị thực hiện có. Hãy kiểm tra thị thực đã cấp và chuẩn bị nộp hồ sơ từ ngoài Úc nếu được yêu cầu."
+          "en": "The subclass 600 Business Visitor stream permits general employment inquiries, not unrestricted job-seeking or productive work. Verify that interviews fit the visa conditions; an offer does not authorize work. Under F2026L01503, visitor visa applications lodged on or after 28 November 2026 for subclasses 600 (all streams), 601 and 651 must carry condition 8503 (No Further Stay). This generally prevents a valid application for another substantive visa while in Australia, except a protection visa, unless an applicable waiver is granted. The amendment does not retrospectively impose this condition on earlier applications; existing visa conditions still matter. Confirm your grant and plan to apply from outside Australia if required. For Bridging A, B or C applications from 5 December 2026 that rely on a substantive visa application, F2026L01690 requires the underlying visa to be of a type that can be granted while the applicant is in Australia. The new bridging-application requirement applies even if that underlying application was made earlier. Do not rely on an offshore-only visa application to obtain bridging status or assume any permission to work.",
+          "vi": "Diện Business Visitor subclass 600 cho phép tìm hiểu thông tin việc làm, không phải quyền tìm việc hoặc làm việc thực tế không hạn chế. Hãy xác nhận việc dự phỏng vấn phù hợp với điều kiện thị thực; lời mời làm việc không tạo quyền lao động. Theo văn bản F2026L01503, hồ sơ xin thị thực thăm viếng nộp từ ngày 28/11/2026 trở đi thuộc subclass 600 (tất cả các diện), 601 và 651 bắt buộc có điều kiện 8503 (No Further Stay — không được ở lại theo diện thị thực khác). Điều kiện này thường ngăn việc nộp hồ sơ hợp lệ xin thị thực thực chất khác khi còn ở Úc, trừ thị thực bảo hộ hoặc trường hợp được miễn điều kiện theo quy định. Sửa đổi không áp dụng hồi tố cho hồ sơ nộp trước đó; vẫn cần xem điều kiện thị thực hiện có. Hãy kiểm tra thị thực đã cấp và chuẩn bị nộp hồ sơ từ ngoài Úc nếu được yêu cầu. Từ ngày 05/12/2026, nếu xin thị thực bắc cầu (Bridging A, B hoặc C) dựa trên hồ sơ xin một loại thị thực chính, văn bản F2026L01690 yêu cầu loại thị thực chính đó phải có thể được cấp khi người nộp đang ở Úc. Quy định áp dụng cho hồ sơ xin thị thực bắc cầu nộp từ ngày này, kể cả khi hồ sơ xin thị thực chính đã nộp trước đó. Đừng cho rằng nộp hồ sơ xin thị thực chỉ có thể được cấp ngoài Úc sẽ tạo quyền ở lại theo diện bắc cầu hoặc quyền làm việc."
         },
         "sources": [
           "au-business",
           "au-sid",
           "au-work-rights",
           "au-visitor-8503-law",
-          "au-visitor-8503-explanation"
+          "au-visitor-8503-explanation",
+          "au-bridging-2026-law"
         ],
         "locators": {}
       },
@@ -881,12 +974,13 @@
         "id": "au-study",
         "topic": "study",
         "text": {
-          "en": "Visitors may generally study for up to three months. Subclass 500 is the usual visa for longer study and requires the appropriate enrolment confirmation and other eligibility evidence, including health insurance unless exempt. Stay can be up to six years depending on course and grant. Most eligible student visa holders can work up to 48 hours per fortnight during course sessions after the course begins, with different conditions for research master's and doctoral students. Check the grant for exact limits.",
-          "vi": "Khách du lịch thường có thể học tối đa ba tháng. Subclass 500 là diện thông thường để học dài hạn, cần giấy xác nhận ghi danh phù hợp và các bằng chứng đủ điều kiện khác, kể cả bảo hiểm y tế nếu không được miễn. Có thể lưu trú tối đa sáu năm tùy khóa học và quyết định cấp thị thực. Phần lớn người có thị thực du học đủ điều kiện được làm tối đa 48 giờ mỗi hai tuần khi đang trong kỳ học sau khi khóa học bắt đầu; học viên cao học nghiên cứu và nghiên cứu sinh tiến sĩ có điều kiện khác. Hãy xem giới hạn trong thị thực đã cấp."
+          "en": "Visitors may generally study for up to three months. Subclass 500 is the usual visa for longer study and requires the appropriate enrolment confirmation and other eligibility evidence, including health insurance unless exempt. Stay can be up to six years depending on course and grant. Most eligible student visa holders can work up to 48 hours per fortnight during course sessions after the course begins, with different conditions for research master's and doctoral students. Check the grant for exact limits. Under F2026L01347, for applications from 2 October 2026, people already holding subclass 500 who seek a new subclass 500 as the primary student normally must apply outside Australia and, when required to apply offshore under this provision, must also be outside Australia for grant. Exceptions for certain existing primary students include Defence, Foreign Affairs and school students, and any class separately specified under the regulations. Dependent applications and other in-country eligibility conditions also have separate restrictions; check before assuming you can renew or change from a dependent to a primary student in Australia.",
+          "vi": "Khách du lịch thường có thể học tối đa ba tháng. Subclass 500 là diện thông thường để học dài hạn, cần giấy xác nhận ghi danh phù hợp và các bằng chứng đủ điều kiện khác, kể cả bảo hiểm y tế nếu không được miễn. Có thể lưu trú tối đa sáu năm tùy khóa học và quyết định cấp thị thực. Phần lớn người có thị thực du học đủ điều kiện được làm tối đa 48 giờ mỗi hai tuần khi đang trong kỳ học sau khi khóa học bắt đầu; học viên cao học nghiên cứu và nghiên cứu sinh tiến sĩ có điều kiện khác. Hãy xem giới hạn trong thị thực đã cấp. Theo văn bản F2026L01347, với hồ sơ nộp từ ngày 02/10/2026, người đang có subclass 500 muốn xin subclass 500 mới với tư cách du học sinh chính thường phải nộp hồ sơ khi ở ngoài Úc. Nếu phải nộp ngoài Úc theo quy định này thì cũng phải ở ngoài Úc khi được cấp thị thực. Một số người đang là du học sinh chính thuộc diện ngoại lệ, như học sinh phổ thông, học viên chương trình Quốc phòng, Ngoại giao và nhóm được quy định riêng. Hồ sơ của người đi kèm và điều kiện nộp hồ sơ trong nước cũng có hạn chế riêng; hãy kiểm tra trước khi dự định xin thị thực mới hoặc chuyển từ diện đi kèm sang du học sinh chính khi đang ở Úc."
         },
         "sources": [
           "au-visitor",
-          "au-student"
+          "au-student",
+          "au-student-reform-2026-law"
         ],
         "locators": {}
       },
@@ -908,22 +1002,23 @@
         "id": "au-fees",
         "topic": "fees",
         "text": {
-          "en": "The offshore Tourist stream (subclass 600) lists a base application charge from A$250; concessions and applicant-specific charges can apply. Subclass 771 Transit is free. Student and employer-sponsored visa costs vary with the route and applicant circumstances and may include additional charges. Use the Department of Home Affairs visa pricing information and estimator for a current quote before paying.",
-          "vi": "Diện du lịch subclass 600 nộp ngoài Úc công bố lệ phí hồ sơ cơ bản từ 250 đô la Úc; có thể có ưu đãi hoặc khoản phí riêng theo từng người nộp. Thị thực quá cảnh subclass 771 miễn lệ phí. Chi phí thị thực du học và lao động có doanh nghiệp bảo lãnh tùy diện và hoàn cảnh hồ sơ, có thể phát sinh phụ phí. Hãy tra thông tin lệ phí và công cụ tính phí của Bộ Nội vụ Úc để biết mức phí hiện hành trước khi thanh toán."
+          "en": "The offshore Tourist stream (subclass 600) lists a base application charge from A$250; concessions and applicant-specific charges can apply. Subclass 771 Transit is free. Student and employer-sponsored visa costs vary with the route and applicant circumstances and may include additional charges. Use the Department of Home Affairs visa pricing information and estimator for a current quote before paying. For eligible visa applications made from 28 November 2026, F2026L01607 adds an A$1,500 onshore application charge to specified visa classes and first-instalment charge categories, including certain Student (500/590) and Temporary Graduate (485) applications. It can also apply to combined applicants if they or the primary applicant are in Australia. The statutory fee components determine liability; some passport and course categories are exempt, including qualifying subclass 500 ASEAN passport holders or English-language/non-award course applicants. This is not a blanket charge on all visas or all students; check the actual fee category before applying.",
+          "vi": "Diện du lịch subclass 600 nộp ngoài Úc công bố lệ phí hồ sơ cơ bản từ 250 đô la Úc; có thể có ưu đãi hoặc khoản phí riêng theo từng người nộp. Thị thực quá cảnh subclass 771 miễn lệ phí. Chi phí thị thực du học và lao động có doanh nghiệp bảo lãnh tùy diện và hoàn cảnh hồ sơ, có thể phát sinh phụ phí. Hãy tra thông tin lệ phí và công cụ tính phí của Bộ Nội vụ Úc để biết mức phí hiện hành trước khi thanh toán. Với hồ sơ thuộc diện áp dụng nộp từ ngày 28/11/2026, văn bản F2026L01607 quy định thêm khoản phí nộp hồ sơ tại Úc là 1.500 đô la Úc cho một số loại thị thực và nhóm lệ phí đợt đầu, trong đó có một số hồ sơ Student (500/590) và Temporary Graduate (485). Khoản phí cũng có thể áp dụng cho người nộp chung hồ sơ nếu họ hoặc đương đơn chính đang ở Úc. Việc có phải đóng phí hay không tùy nhóm lệ phí theo luật; một số diện được miễn, gồm người xin subclass 500 đủ điều kiện có hộ chiếu nước ASEAN hoặc học chương trình tiếng Anh hay khóa học không cấp văn bằng. Đây không phải khoản phí áp dụng chung cho mọi thị thực hoặc mọi du học sinh; hãy xác nhận nhóm lệ phí thực tế trước khi nộp hồ sơ."
         },
         "sources": [
           "au-visitor",
           "au-transit",
           "au-student",
           "au-sid",
-          "au-fees"
+          "au-fees",
+          "au-onshore-charge-2026-law"
         ],
         "locators": {}
       }
     ],
     "additional_attributions": [
       {
-        "name": "Commonwealth of Australia — Federal Register of Legislation",
+        "name": "Commonwealth of Australia — based on content from the Federal Register of Legislation at 11 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
         "license": "CC BY 4.0 International",
         "url": "https://www.legislation.gov.au/terms-of-use"
       }
@@ -948,19 +1043,25 @@
           "Electronic travel authorization",
           "Business visitors",
           "Study Without a Permit"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Production automated retrieval returned HTTP 403 on 12 December 2026. Manual verification required; preserve original source identity, prior baseline and unresolved review history. Do not retry automatically without a permitted alternative or access approval."
       },
       {
         "id": "ca-stay",
         "url": "https://laws-lois.justice.gc.ca/eng/regulations/sor-2002-227/section-183.html",
         "heading": "Justice Canada — IRPR section 183: general conditions and authorized stay",
-        "anchor": "Authorized period of stay"
+        "anchor": "Authorized period of stay",
+        "monitoring": "manual",
+        "monitoring_reason": "Production automated retrieval returned HTTP 403 on 12 December 2026. Manual verification required; preserve original source identity, prior baseline and unresolved review history. Do not retry automatically without a permitted alternative or access approval."
       },
       {
         "id": "ca-business",
         "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-187.html",
         "heading": "Justice Canada — IRPR section 187: business visitors",
-        "anchor": "Business visitors"
+        "anchor": "Business visitors",
+        "monitoring": "manual",
+        "monitoring_reason": "Production automated retrieval returned HTTP 403 on 12 December 2026. Manual verification required; preserve original source identity, prior baseline and unresolved review history. Do not retry automatically without a permitted alternative or access approval."
       },
       {
         "id": "ca-inland",
@@ -2167,13 +2268,13 @@
         "keep_forms": true
       },
       {
-        "id": "nl-transit-body",
+        "id": "nl-transit-rule-body",
         "url": "https://www.netherlandsworldwide.nl/transiting-airport-netherlands/international-transit-zone-schiphol",
         "heading": "NetherlandsWorldwide — permission to leave Schiphol transit zone",
-        "anchor": "you cannot go through passport control",
+        "anchor": "If you have an airport transit visa, you cannot go through passport control",
         "required": [
-          "I have an airport transit visa",
-          "collect your own luggage"
+          "collect your own luggage",
+          "onward flight within the Schengen area"
         ],
         "root_selector": "body",
         "keep_forms": true
@@ -2328,7 +2429,7 @@
         },
         "sources": [
           "nl-entry-types-body",
-          "nl-transit-body"
+          "nl-transit-rule-body"
         ],
         "locators": {}
       },
@@ -2628,6 +2729,518 @@
           "se-study",
           "se-employee",
           "se-jobseeker"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "FI": {
+    "verified": "2026-12-11",
+    "checker": "https://um.fi/visa-requirement-and-travel-documents-accepted-by-finland",
+    "attribution": {
+      "name": "Finlex — Ministry of Justice of Finland, Finnish statutes; original EN/VI summaries",
+      "license": "Open data CC BY 4.0; see Finlex reuse information and Copyright Act 404/1961 § 9",
+      "url": "https://data.finlex.fi/en/faq"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Commission — Migration and Home Affairs",
+        "license": "CC BY 4.0 for EU-owned material; original summary",
+        "url": "https://commission.europa.eu/legal-notice_en"
+      },
+      {
+        "name": "Finnish Immigration Service and Ministry for Foreign Affairs",
+        "license": "Public factual guidance cited; website copyright retained; no copying or automatic reuse asserted",
+        "url": "https://migri.fi/en/about-this-site"
+      }
+    ],
+    "sources": [
+      {
+        "id": "fi-schengen",
+        "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "heading": "European Commission — Schengen entry, airport-transit exemptions and visa fees",
+        "anchor": "Countries whose nationals require a visa for airport transfers",
+        "required": [
+          "airport transit visa",
+          "Article 3(5) of the Visa Code",
+          "EUR 90"
+        ]
+      },
+      {
+        "id": "fi-visit",
+        "url": "https://um.fi/visa-to-visit-finland",
+        "heading": "Ministry for Foreign Affairs — accepted entry documents, financial means, purpose and transit",
+        "anchor": "A visa to visit Finland",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-11/eng",
+        "heading": "EU Visa Code, Articles 3, 14–16 and Annex II — transit, supporting documents, fees and business visits",
+        "anchor": "ANNEX II",
+        "monitoring": "manual",
+        "monitoring_reason": "Dated consolidated EU text; automated document retrieval not established. Use current official consolidation and check amendments manually."
+      },
+      {
+        "id": "fi-aliens-law",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/2004/301",
+        "heading": "Finlex — Aliens Act 301/2004, §§ 39, 71–72, 81–81c: residence, employment and exceptions",
+        "anchor": "Ulkomaalaislaki",
+        "monitoring": "manual",
+        "monitoring_reason": "Official Finlex statutory text indexed and corroborated; direct HTML returned only a navigation shell. Use manual verification until the permitted open-data payload and extraction are tested.",
+        "language": "fi"
+      },
+      {
+        "id": "fi-study-law",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/2018/719",
+        "heading": "Finlex — Act 719/2018, §§ 7, 7a, 10, 14: studies, graduate job-seeking and work",
+        "anchor": "Oleskeluluvan myöntäminen työnhakua ja yritystoimintaa varten",
+        "monitoring": "manual",
+        "monitoring_reason": "Official Finlex statutory text indexed and corroborated; direct HTML returned only a navigation shell. Use manual verification until the permitted open-data payload and extraction are tested.",
+        "language": "fi"
+      },
+      {
+        "id": "fi-salary-law",
+        "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2024/860",
+        "heading": "Finlex — Decree 860/2024, §§ 1–2: employee-permit gross salary threshold",
+        "anchor": "Työntekijän oleskeluluvan myöntämisen edellytyksenä",
+        "monitoring": "manual",
+        "monitoring_reason": "Official Finlex statutory text indexed and corroborated; direct HTML returned only a navigation shell. Use manual verification until the permitted open-data payload and extraction are tested.",
+        "language": "fi"
+      },
+      {
+        "id": "fi-fees-law",
+        "url": "https://www.finlex.fi/api/media/statute/899218/mainPdf/main.pdf?timestamp=2026-01-02T12:29:42.821Z",
+        "heading": "Finlex — Decree 1336/2025, § 8 and annex, PDF pp. 4–6: 2026 fees",
+        "anchor": "Maahanmuuttoviraston suoritteiden maksullisuudesta vuonna 2026",
+        "format": "pdf",
+        "language": "fi"
+      },
+      {
+        "id": "fi-first-permit",
+        "url": "https://migri.fi/en/first-residence-permit",
+        "heading": "Finnish Immigration Service — first residence permit abroad and limited exceptions",
+        "anchor": "Apply for a first residence permit abroad",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-short-work",
+        "url": "https://migri.fi/work-without-residence-permit",
+        "heading": "Finnish Immigration Service — work without a residence permit and lawful stay",
+        "anchor": "Working without a residence permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-employee",
+        "url": "https://migri.fi/en/residence-permit-for-an-employed-person",
+        "heading": "Finnish Immigration Service — employee permit, employer evidence, salary and work rights",
+        "anchor": "Requirements for a residence permit for an employed person",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-study",
+        "url": "https://migri.fi/en/residence-permit-for-studies",
+        "heading": "Finnish Immigration Service — study permit, funds and work conditions",
+        "anchor": "Requirements for a residence permit for studies",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-jobseeker",
+        "url": "https://migri.fi/en/residence-permit-for-job-seeking-after-studies",
+        "heading": "Finnish Immigration Service — first job-seeking permit after Finnish studies",
+        "anchor": "Residence permit for a student to look for work or to start a business",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-jobseeker-extend",
+        "url": "https://migri.fi/en/extended-permit-to-look-for-work-or-to-start-a-business-after-studies",
+        "heading": "Finnish Immigration Service — extended permit for Finnish graduates",
+        "anchor": "Extended permit for seeking work after graduation",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      },
+      {
+        "id": "fi-fees",
+        "url": "https://migri.fi/en/processing-fees-and-payment-methods",
+        "heading": "Finnish Immigration Service — processing fees and exemptions in 2026",
+        "anchor": "Fees of the Finnish Immigration Service",
+        "monitoring": "manual",
+        "monitoring_reason": "Publisher reserves rights in website material; automated reuse/access not established. Linked for applicant verification, without copying the publisher's text."
+      }
+    ],
+    "claims": [
+      {
+        "id": "fi-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Finland is in the Schengen area. A non-EU/EEA traveler normally needs a visa unless exempt under the applicable nationality, passport or residence-document rules. Short stays count toward the shared limit of 90 days in any rolling 180 days; entry remains subject to border checks. A valid residence permit from another Schengen state may allow a short visit, not general Finnish work rights. Visa applicants ordinarily need travel insurance covering EUR 30,000. Finland's foreign ministry currently specifies funds of EUR 50 per day, with a documented host-support route. For stays beyond 90 days, confirm the appropriate Finnish residence permission. EU/EEA and Swiss citizens have separate free-movement and registration rules. Check the official travel-document list before traveling. This mainland Finland guide does not establish separate Åland employment or business entitlements.",
+          "vi": "Phần Lan thuộc khu vực Schengen. Người ngoài EU/EEA thường cần thị thực, trừ trường hợp được miễn theo quốc tịch, hộ chiếu hoặc giấy tờ cư trú. Chuyến thăm ngắn hạn tính vào giới hạn chung 90 ngày trong bất kỳ giai đoạn 180 ngày liên tiếp nào; vẫn phải đáp ứng điều kiện tại cửa khẩu. Giấy phép cư trú còn hiệu lực do nước Schengen khác cấp có thể cho phép thăm ngắn hạn, chứ không tạo quyền lao động chung tại Phần Lan. Người xin thị thực thường cần bảo hiểm du lịch với mức bảo hiểm 30.000 EUR. Bộ Ngoại giao Phần Lan hiện quy định mức tài chính 50 EUR mỗi ngày, có thể dùng giấy tờ chứng minh bên mời tài trợ theo quy định. Nếu ở hơn 90 ngày, hãy xác định diện cư trú phù hợp. Công dân EU/EEA và Thụy Sĩ có quy định riêng về tự do đi lại và đăng ký cư trú. Hãy tra danh sách giấy tờ đi lại chính thức trước chuyến đi. Hướng dẫn dành cho Phần Lan lục địa này không xác nhận các quyền lao động hoặc kinh doanh riêng tại Åland."
+        },
+        "sources": [
+          "fi-schengen",
+          "fi-visit",
+          "fi-aliens-law",
+          "fi-first-permit"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-business",
+        "topic": "business",
+        "text": {
+          "en": "Short business visits may cover meetings, conferences and trade events. Provide suitable invitations, evidence of the purpose and financial arrangements under the EU Visa Code. A business visa alone does not authorize local paid work. Certain invited specialists, teachers, interpreters, artists and other specified workers may work without a residence permit for up to 90 days in a 180-day period under Finnish law, if staying legally and satisfying the relevant exemption. Other categories have separate conditions. Confirm permission for your actual activities before performing them.",
+          "vi": "Chuyến công tác ngắn hạn có thể gồm dự họp, hội nghị và sự kiện thương mại. Hãy chuẩn bị thư mời phù hợp, bằng chứng về mục đích chuyến đi và việc chi trả chi phí theo Bộ luật Thị thực EU. Chỉ có thị thực công tác không đồng nghĩa được làm việc có lương tại địa phương. Một số chuyên gia, giáo viên, thông dịch viên, nghệ sĩ và nhóm lao động được quy định cụ thể có thể làm việc không cần giấy phép cư trú tối đa 90 ngày trong 180 ngày theo luật Phần Lan, nếu đang lưu trú hợp pháp và đáp ứng đúng điều kiện miễn. Các diện khác có điều kiện riêng. Hãy xác minh quyền thực hiện công việc cụ thể trước khi bắt đầu."
+        },
+        "sources": [
+          "fi-visit",
+          "fi-visa-code",
+          "fi-aliens-law",
+          "fi-short-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-search",
+        "topic": "search",
+        "text": {
+          "en": "An ordinary visitor grant does not establish a general right to enter primarily to find employment. Confirm the purpose and any planned interviews with the Finnish mission; do not undertake trial or productive work without permission. A first work-based residence permit is ordinarily applied for abroad after securing the required job. Under Act 719/2018 section 10, eligible graduates of Finnish institutions and qualifying researchers after completion of study or research may apply for a job-seeking or business-start permit within five years of the prior qualifying permit's expiry. The permit may cover up to two years, including eligible split periods. The graduate route normally requires EUR 800 per month and permits unrestricted employment while valid. Apply before the existing permit expires when seeking an extension in Finland; check the first-permit procedure if abroad.",
+          "vi": "Diện thăm viếng thông thường không tạo quyền chung để nhập cảnh chủ yếu nhằm tìm việc. Hãy xác nhận mục đích và kế hoạch phỏng vấn với cơ quan đại diện Phần Lan; không được làm thử hoặc làm việc thực tế khi chưa có quyền. Thông thường người xin giấy phép cư trú lao động lần đầu phải có việc làm phù hợp rồi nộp hồ sơ từ ngoài Phần Lan. Theo Điều 10 Luật 719/2018, người đủ điều kiện tốt nghiệp tại cơ sở giáo dục Phần Lan hoặc hoàn tất nghiên cứu có thể xin giấy phép tìm việc hay khởi nghiệp trong vòng năm năm kể từ khi giấy phép đủ điều kiện trước đó hết hạn. Thời hạn tối đa hai năm, có thể chia thành các đợt theo quy định. Diện tìm việc sau tốt nghiệp thường yêu cầu tài chính 800 EUR mỗi tháng và cho phép lao động không hạn chế khi giấy phép còn hiệu lực. Nếu xin gia hạn tại Phần Lan, hãy nộp trước khi giấy phép hiện tại hết hạn; nếu ở nước ngoài, hãy tra thủ tục xin giấy phép lần đầu."
+        },
+        "sources": [
+          "fi-aliens-law",
+          "fi-study-law",
+          "fi-first-permit",
+          "fi-employee",
+          "fi-jobseeker",
+          "fi-jobseeker-extend"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Some passport holders need an airport transit visa even if they remain in the international transit zone. Finland's foreign ministry lists the nationalities and the EU Visa Code Article 3(5) sets out exemptions, including qualifying travel or residence documents. An airport transit visa alone does not allow entry through the Schengen border. If you must collect baggage after passport control, leave the airport or take an onward flight within Schengen, verify the entry permission for the whole itinerary with the mission and carrier.",
+          "vi": "Người mang hộ chiếu một số nước cần thị thực quá cảnh sân bay ngay cả khi ở trong khu vực quá cảnh quốc tế. Bộ Ngoại giao Phần Lan công bố danh sách quốc tịch; khoản 5 Điều 3 Bộ luật Thị thực EU quy định các trường hợp miễn, gồm người có giấy tờ đi lại hoặc cư trú đủ điều kiện. Chỉ có thị thực quá cảnh sân bay thì không được nhập cảnh qua cửa khẩu Schengen. Nếu phải nhận hành lý sau cửa khẩu, rời sân bay hoặc bay tiếp trong Schengen, hãy xác nhận với cơ quan đại diện và hãng bay về giấy phép nhập cảnh cần thiết cho toàn bộ hành trình."
+        },
+        "sources": [
+          "fi-schengen",
+          "fi-visit",
+          "fi-visa-code"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-study",
+        "topic": "study",
+        "text": {
+          "en": "Study exceeding 90 days normally requires a residence permit, with separate mobility and free-movement exceptions. Obtain admission, evidence of funds, any required tuition payment and applicable insurance. The Finnish Immigration Service normally requires EUR 800 per month for living costs, subject to specified exceptions. A qualifying student permit allows paid work averaging 30 hours per week across the calendar year, not a separate unrestricted holiday entitlement. Internships and thesis work forming part of the degree may be exempt from this limit. Both student and employer must respect the permit conditions. Permit duration depends on the program and grant; eligible higher-education degree students have a distinct continuous-permit route.",
+          "vi": "Nếu học hơn 90 ngày, thông thường cần giấy phép cư trú, trừ diện di chuyển học tập hoặc tự do đi lại đủ điều kiện. Cần có giấy tiếp nhận của trường, bằng chứng tài chính, học phí nếu áp dụng và bảo hiểm theo quy định. Cơ quan Di trú Phần Lan thường yêu cầu 800 EUR mỗi tháng cho sinh hoạt, có ngoại lệ theo quy định. Giấy phép du học đủ điều kiện cho phép làm việc có lương trung bình 30 giờ mỗi tuần tính trong cả năm dương lịch, không phải quyền làm việc không giới hạn riêng trong kỳ nghỉ. Thực tập và luận văn thuộc chương trình đào tạo có thể được miễn giới hạn này. Cả du học sinh lẫn doanh nghiệp phải tuân thủ điều kiện giấy phép. Thời hạn tùy chương trình và quyết định cấp; người học chương trình lấy bằng giáo dục đại học đủ điều kiện có diện giấy phép cư trú liên tục riêng."
+        },
+        "sources": [
+          "fi-study-law",
+          "fi-first-permit",
+          "fi-study"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-work",
+        "topic": "work",
+        "text": {
+          "en": "Non-EU/EEA workers generally need an appropriate Finnish residence permit or another qualifying work right before starting, unless a specific exemption applies. The standard employee permit (TTOL) requires a real job, employer-supplied employment terms and qualifications, and may involve assessment of available workers. Decree 860/2024 sets a gross salary floor of EUR 1,600 per month, applicable in 2026; collective agreements may require more. Salary supplements do not count toward the floor and regular agreed hours matter. The employee applies personally and the employer supplies required information and verifies work rights. The permit covers the authorized occupational field, with separate provisions for specified shortage sectors, other permit categories and extensions. Confirm actual grant duration and conditions. A vacancy alone does not establish sponsorship.",
+          "vi": "Người lao động ngoài EU/EEA thường cần giấy phép cư trú lao động phù hợp hoặc quyền lao động theo diện đủ điều kiện trước khi bắt đầu, trừ trường hợp được miễn cụ thể. Diện giấy phép lao động thông thường TTOL yêu cầu việc làm thực sự, thông tin điều kiện làm việc và trình độ do doanh nghiệp cung cấp, và có thể phải xét khả năng tuyển lao động sẵn có. Nghị định 860/2024 đặt ngưỡng lương gộp tối thiểu 1.600 EUR mỗi tháng, áp dụng trong năm 2026; thỏa ước tập thể có thể yêu cầu mức cao hơn. Phụ cấp làm ca không tính vào ngưỡng này và phải có số giờ làm việc tối thiểu thỏa thuận. Người lao động tự nộp hồ sơ, doanh nghiệp bổ sung thông tin cần thiết và xác minh quyền lao động. Giấy phép áp dụng cho lĩnh vực nghề nghiệp được phép, với quy định riêng cho ngành thiếu lao động được chỉ định, diện giấy phép khác và việc gia hạn. Hãy kiểm tra thời hạn và điều kiện thực tế được cấp. Tin tuyển dụng không đồng nghĩa có bảo lãnh."
+        },
+        "sources": [
+          "fi-aliens-law",
+          "fi-salary-law",
+          "fi-first-permit",
+          "fi-short-work",
+          "fi-employee"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fi-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The standard adult Schengen visa fee is EUR 90; age, nationality and other exemptions or reductions apply, and a visa service center may charge separately. Decree 1336/2025 is in force from 1 January through 31 December 2026. The first ordinary employee permit costs EUR 750 online or EUR 950 on paper; the first standard adult study permit costs EUR 600 online or EUR 750 on paper. A first graduate job-seeking permit is listed at EUR 750 online or EUR 800 on paper. The usual extension costs EUR 230 online or EUR 430 on paper. Check the responsible mission and current fee schedule, especially for applications filed in 2027. Some applicants have reduced or waived fees. Payment does not guarantee approval.",
+          "vi": "Lệ phí thị thực Schengen thông thường cho người lớn là 90 EUR; có diện miễn hoặc giảm theo độ tuổi, quốc tịch và điều kiện khác, và trung tâm tiếp nhận hồ sơ có thể thu phí dịch vụ riêng. Nghị định 1336/2025 có hiệu lực từ ngày 01/01 đến hết ngày 31/12/2026. Giấy phép lao động thông thường lần đầu có lệ phí 750 EUR khi nộp trực tuyến hoặc 950 EUR khi nộp hồ sơ giấy; giấy phép du học thông thường lần đầu cho người lớn là 600 EUR trực tuyến hoặc 750 EUR hồ sơ giấy. Diện tìm việc sau tốt nghiệp lần đầu có lệ phí 750 EUR trực tuyến hoặc 800 EUR hồ sơ giấy. Gia hạn thông thường là 230 EUR trực tuyến hoặc 430 EUR hồ sơ giấy. Hãy tra biểu phí hiện hành và cơ quan đại diện có thẩm quyền, nhất là với hồ sơ nộp năm 2027. Một số đối tượng được giảm hoặc miễn lệ phí. Đóng phí không bảo đảm hồ sơ được chấp thuận."
+        },
+        "sources": [
+          "fi-schengen",
+          "fi-visit",
+          "fi-fees-law",
+          "fi-jobseeker",
+          "fi-fees"
+        ],
+        "locators": {
+          "fi-fees-law": {
+            "fragment": "#page=5",
+            "label": "Decree 1336/2025 — § 8, fee annex (PDF pp. 4–6)"
+          }
+        }
+      }
+    ]
+  },
+  "NO": {
+    "verified": "2026-12-12",
+    "checker": "https://www.udi.no/en/want-to-apply/visit-and-holiday/",
+    "attribution": {
+      "name": "Norwegian Directorate of Immigration (UDI), Norwegian government and NAV — original factual summaries with official links",
+      "license": "Official factual references; no blanket automated reuse or third-party content licence asserted",
+      "url": "https://www.udi.no/en/want-to-apply/visit-and-holiday/"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Commission — Migration and Home Affairs",
+        "license": "CC BY 4.0 for EU-owned material; original summary",
+        "url": "https://commission.europa.eu/legal-notice_en"
+      }
+    ],
+    "sources": [
+      {
+        "id": "no-schengen",
+        "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "heading": "European Commission — Schengen entry, airport-transit exemptions and visa fees",
+        "anchor": "Countries whose nationals require a visa for airport transfers",
+        "required": [
+          "airport transit visa",
+          "Article 3(5) of the Visa Code",
+          "EUR 90"
+        ]
+      },
+      {
+        "id": "no-visitor",
+        "url": "https://www.udi.no/en/want-to-apply/visit-and-holiday/visitors-visa-to-norway/",
+        "heading": "UDI — visitor visa; select nationality and purpose",
+        "anchor": "Visitor visas for Norway",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-sponsor",
+        "url": "https://www.udi.no/en/word-definitions/sponsor-for-visitors",
+        "heading": "UDI — visitor financial means and guarantees",
+        "anchor": "Sponsor for visitors",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-business-exempt",
+        "url": "https://www.udi.no/en/word-definitions/people-who-can-work-in-norway-for-less-than-three-months-without-a-residence-permit/",
+        "heading": "UDI — limited short-work exemptions, commercial and business travelers",
+        "anchor": "Commercial and business travellers",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-transit",
+        "url": "https://www.udi.no/en/word-definitions/airport-transit-visa/",
+        "heading": "UDI — Oslo airport transit nationality requirements",
+        "anchor": "Airport transit visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-jobseeker",
+        "url": "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/",
+        "heading": "UDI — qualifying graduate and researcher job-search residence permit",
+        "anchor": "A job seeker who has recently graduated in Norway or is a researcher",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-jobseeker-visa-free",
+        "url": "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/?c=sgp",
+        "heading": "UDI — visa-exempt skilled job seeker (Singapore citizenship example; select your own nationality)",
+        "anchor": "Skilled job seeker with a visa free citizenship",
+        "monitoring": "manual",
+        "monitoring_reason": "Nationality-specific public example; inconsistent monthly and six-month funds figures. Manual confirmation required."
+      },
+      {
+        "id": "no-jobseeker-guideline",
+        "url": "https://www.udiregelverk.no/rettskilder/udi-retningslinjer/udi-2025-004/",
+        "heading": "UDI 2025-004 — graduate/researcher job search under § 6-29, sections 2.5–2.6",
+        "anchor": "Størrelsen på underholdskravet",
+        "monitoring": "manual",
+        "monitoring_reason": "Official administrative guideline; current direct automated extraction and reuse not verified.",
+        "language": "no"
+      },
+      {
+        "id": "no-regulations",
+        "url": "https://www.udiregelverk.no/rettskilder/lover-og-forskrifter/lover-og-forskrifter-2/utlendingsforskriften/",
+        "heading": "Norwegian Immigration Regulations — §§ 6-1, 6-29, 6-29a, 10-7 and related provisions",
+        "anchor": "Oppholdstillatelse til faglærte arbeidssøkere som ikke trenger visum",
+        "monitoring": "manual",
+        "monitoring_reason": "Indexed current regulation corroborates routes; direct page retrieval unavailable. Use official current text manually; no systematic website extraction.",
+        "language": "no"
+      },
+      {
+        "id": "no-basic-amount",
+        "url": "https://www.nav.no/grunnbelopet",
+        "heading": "NAV — national insurance base amount G, effective 1 May 2026",
+        "anchor": "Grunnbeløpet i folketrygden",
+        "monitoring": "manual",
+        "monitoring_reason": "Official published base amount; public API payload and automated access not established.",
+        "language": "no"
+      },
+      {
+        "id": "no-study",
+        "url": "https://www.udi.no/en/want-to-apply/studies/studietillatelse/",
+        "heading": "UDI — study residence permits and work rights",
+        "anchor": "Study permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-skilled",
+        "url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers",
+        "heading": "UDI — skilled workers, specific job offer and permit duration",
+        "anchor": "Skilled workers",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-salary",
+        "url": "https://www.udi.no/en/word-definitions/pay-and-working-conditions-in-norway",
+        "heading": "UDI — normal wages, collective agreements and degree-dependent salary requirements",
+        "anchor": "Pay and working conditions in Norway",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-confirmation",
+        "url": "https://www.udi.no/en/word-definitions/confirmation-of-a-job-offer/",
+        "heading": "UDI — confirmation of employment offer for covered applications from abroad",
+        "anchor": "Confirmation of a job or assignment offer",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-fees",
+        "url": "https://www.udi.no/en/word-definitions/fees/",
+        "heading": "UDI — current visa and permit fees",
+        "anchor": "Fees",
+        "monitoring": "manual",
+        "monitoring_reason": "Official factual guidance cited; automated access and site-specific reuse not established. Verify manually; do not automate this profile without review."
+      },
+      {
+        "id": "no-act",
+        "url": "https://www.regjeringen.no/en/documents/immigration-act/id585772/",
+        "heading": "Norwegian Immigration Act, § 5–6 — scope and separate territories",
+        "anchor": "Territorial extent of the Act",
+        "monitoring": "manual",
+        "monitoring_reason": "English translation for legal scope; check current Norwegian law before use; automated access not established."
+      }
+    ],
+    "claims": [
+      {
+        "id": "no-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Mainland Norway is in Schengen. Check UDI's nationality and travel-document selector; most non-EU/EEA citizens require a visa unless exempt. Short visits normally share a limit of 90 days in a rolling 180 days across Schengen. A visitor visa is not general employment authorization. For a visa application, provide evidence of the purpose, accommodation, return travel, funds and required medical insurance. UDI assesses funds individually: it currently uses NOK 300 per day for hosted or prepaid accommodation, NOK 1,300 when accommodation for the full stay is not documented as booked or prepaid, and at least NOK 1,000 per person daily for group travelers in the latter situation. A qualifying financial guarantee may be used. Nordic and EU/EEA citizens have separate rules. This guide is for mainland Norway, not the combined Svalbard and Jan Mayen destination.",
+          "vi": "Na Uy lục địa thuộc khu vực Schengen. Hãy tra công cụ của UDI theo quốc tịch và giấy tờ đi lại; phần lớn công dân ngoài EU/EEA cần thị thực, trừ diện được miễn. Chuyến thăm ngắn hạn thường tính chung tối đa 90 ngày trong 180 ngày liên tiếp trên toàn Schengen. Thị thực thăm viếng không tạo quyền lao động chung. Hồ sơ thị thực cần chứng minh mục đích, chỗ ở, chuyến về, tài chính và bảo hiểm y tế theo quy định. UDI xét tài chính từng hồ sơ: mức tham khảo hiện nay là 300 NOK mỗi ngày nếu ở nhà người thân, bạn bè hoặc đã trả tiền chỗ ở; 1.300 NOK mỗi ngày nếu chưa chứng minh đã đặt hoặc trả tiền chỗ ở cho cả chuyến đi, và ít nhất 1.000 NOK mỗi người mỗi ngày nếu đi theo nhóm trong trường hợp sau. Có thể dùng bảo đảm tài chính đủ điều kiện. Công dân Bắc Âu và EU/EEA có quy định riêng. Hướng dẫn này dành cho Na Uy lục địa, không áp dụng chung cho điểm đến Svalbard và Jan Mayen."
+        },
+        "sources": [
+          "no-schengen",
+          "no-visitor",
+          "no-sponsor",
+          "no-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-business",
+        "topic": "business",
+        "text": {
+          "en": "A qualifying business trip may cover meetings, conferences, contract negotiations or trade fairs. UDI describes a limited residence-permit exemption for commercial travelers without an employer in Norway, for activities lasting up to three months. The person must still meet entry and visitor-visa requirements. Other temporary work exemptions have their own occupation, employer and notification conditions; do not treat a business invitation as a general right to perform paid local work. Confirm the actual planned activities with UDI.",
+          "vi": "Chuyến công tác đủ điều kiện có thể gồm dự họp, hội nghị, trao đổi hợp đồng hoặc hội chợ thương mại. UDI quy định diện miễn giấy phép cư trú có giới hạn cho khách công tác không có doanh nghiệp sử dụng lao động tại Na Uy, với hoạt động tối đa ba tháng. Vẫn phải đáp ứng điều kiện nhập cảnh và thị thực thăm viếng. Các diện miễn lao động ngắn hạn khác có điều kiện riêng về nghề, doanh nghiệp và thông báo; thư mời công tác không tạo quyền chung để làm việc có lương tại địa phương. Hãy xác nhận hoạt động cụ thể với UDI."
+        },
+        "sources": [
+          "no-visitor",
+          "no-business-exempt",
+          "no-regulations"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-search",
+        "topic": "search",
+        "text": {
+          "en": "Most work-based applicants need a specific job offer before applying. Disclose the real purpose of entry; ordinary visitor permission does not grant unrestricted job-search residence or work rights. Immigration Regulations § 6-29a allows certain visa-exempt skilled workers a separate job-search permit for up to six months, counted from entry when applying inside Norway; apply within three months of entry. Employment is not permitted under that route, and a new such permit requires a year outside Norway. UDI's published monthly and six-month financial figures disagree; obtain the current required amount from UDI instead of relying on either total. Under § 6-29, qualifying graduates of Norwegian institutions, recognition-route graduates and researchers may apply before the relevant permit expires for up to one year in total; permitted employment during that search does not include self-employment. UDI guideline 2025-004 sets ordinary annual subsistence at 2.5 times G; with G of NOK 136,549 from 1 May 2026, the authority lists NOK 341,373 annually (NOK 28,448 monthly). Confirm housing, funds for the requested duration, reduced requirements for eligible doctoral candidates and current applicable rates. Obtain the appropriate further authorization for continuing work.",
+          "vi": "Phần lớn người xin cư trú lao động cần có lời mời làm việc cụ thể trước khi nộp hồ sơ. Hãy khai đúng mục đích nhập cảnh; diện thăm viếng thông thường không tạo quyền cư trú tìm việc hoặc lao động không hạn chế. Điều 6-29a Quy định Di trú cho phép một số lao động có tay nghề, thuộc diện miễn thị thực, xin giấy phép tìm việc tối đa sáu tháng; nếu nộp tại Na Uy, thời hạn tính từ ngày nhập cảnh và phải nộp trong vòng ba tháng. Không được làm việc theo diện này; muốn xin giấy phép tìm việc mới cùng diện phải ở ngoài Na Uy một năm. Mức tài chính theo tháng và tổng sáu tháng trên trang UDI không khớp nhau; hãy xác nhận số tiền hiện hành trực tiếp với UDI. Theo Điều 6-29, người đủ điều kiện tốt nghiệp tại Na Uy, hoàn tất chương trình để công nhận bằng cấp hoặc là nhà nghiên cứu có thể nộp trước khi giấy phép liên quan hết hạn, với tổng thời gian tối đa một năm. Được làm việc trong thời gian tìm việc theo điều kiện giấy phép, nhưng không được tự kinh doanh. Hướng dẫn UDI 2025-004 quy định tài chính thông thường theo năm bằng 2,5 lần mức G; từ ngày 01/05/2026, G là 136.549 NOK, UDI công bố mức 341.373 NOK mỗi năm (28.448 NOK mỗi tháng). Hãy xác nhận chỗ ở, tài chính cho thời gian xin phép, mức giảm cho nghiên cứu sinh đủ điều kiện và mức hiện hành. Cần có giấy phép phù hợp để tiếp tục làm việc sau đó."
+        },
+        "sources": [
+          "no-jobseeker",
+          "no-jobseeker-visa-free",
+          "no-jobseeker-guideline",
+          "no-regulations",
+          "no-basic-amount",
+          "no-skilled"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Some nationalities require airport transit authorization at Oslo even when connecting between two destinations outside Schengen without leaving the international zone. UDI publishes the specific nationality list; check the exemptions under Article 3(5) of the EU Visa Code. Airside transit permission does not authorize entry into Schengen. If collecting baggage after border control, leaving the airport, or continuing within Schengen, verify the required entry document with the mission and carrier. Travel via mainland Norway to Svalbard may require permission to enter Schengen again on return.",
+          "vi": "Người mang hộ chiếu một số nước cần giấy phép quá cảnh sân bay Oslo ngay cả khi nối chuyến giữa hai điểm ngoài Schengen và không rời khu vực quốc tế. UDI công bố danh sách quốc tịch; hãy kiểm tra diện miễn theo khoản 5 Điều 3 Bộ luật Thị thực EU. Giấy phép quá cảnh sân bay không cho phép nhập cảnh Schengen. Nếu phải nhận hành lý sau cửa khẩu, rời sân bay hoặc bay tiếp trong Schengen, hãy xác nhận giấy tờ nhập cảnh cần thiết với cơ quan đại diện và hãng bay. Nếu đi Svalbard qua Na Uy lục địa, có thể cần quyền nhập cảnh Schengen lần nữa khi trở về."
+        },
+        "sources": [
+          "no-transit",
+          "no-schengen",
+          "no-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-study",
+        "topic": "study",
+        "text": {
+          "en": "Studies lasting more than three months generally require a study permit, apart from free-movement or other qualifying exceptions. For ordinary higher education, obtain full-time admission to an accredited institution, document sufficient funds, any applicable tuition, housing and the required return conditions. UDI currently lists NOK 15,488 monthly or NOK 170,368 for the full academic year in this category; confirm the applicable academic-year amounts and tuition before applying. A granted ordinary study permit allows up to 20 hours of employment weekly during study (including remote employment) and full-time employment during holidays; self-employment is not permitted. Duration, renewal and other study routes have distinct rules.",
+          "vi": "Chương trình học dài hơn ba tháng thường cần giấy phép du học, trừ diện tự do đi lại hoặc ngoại lệ đủ điều kiện. Với bậc giáo dục đại học thông thường, cần được tiếp nhận học toàn thời gian tại cơ sở được công nhận, chứng minh đủ tài chính, học phí nếu áp dụng, chỗ ở và điều kiện trở về theo quy định. UDI hiện công bố mức 15.488 NOK mỗi tháng hoặc 170.368 NOK cho cả năm học đối với diện này; hãy xác nhận mức tài chính và học phí theo năm học thực tế. Giấy phép du học thông thường đã được cấp cho phép làm việc tối đa 20 giờ mỗi tuần trong thời gian học (kể cả làm việc từ xa) và làm toàn thời gian trong kỳ nghỉ; không được tự kinh doanh. Thời hạn, gia hạn và diện học khác có quy định riêng."
+        },
+        "sources": [
+          "no-study",
+          "no-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-work",
+        "topic": "work",
+        "text": {
+          "en": "Non-EU/EEA workers generally need a work-authorizing residence permit unless exempt; obtain authorization before beginning, including any specifically approved early-start exception. The ordinary skilled-worker route requires appropriate qualifications, a genuine offer for a role requiring those skills from a specific employer, and normal Norwegian pay and conditions. The position is normally full time; UDI accepts an offer of at least 80%. Occupational recognition may be mandatory. Apply the relevant collective wage rate where one exists. Without a collective agreement, UDI currently lists NOK 545,400 gross annually for jobs requiring a bachelor's degree and NOK 624,700 for master's-level jobs, with a documented normal-local-pay exception. Do not treat these amounts as universal minimum wages. For covered self-filed applications from abroad, the employer confirms the offer to UDI and supplies a four-word code; this is not a work permit. Vocational roles usually receive up to one year at a time; degree-level roles can normally receive up to three years, subject to the decision and circumstances. A vacancy does not establish immigration sponsorship.",
+          "vi": "Người lao động ngoài EU/EEA thường cần giấy phép cư trú cho phép lao động, trừ diện miễn; phải có quyền trước khi bắt đầu, kể cả trường hợp được phê duyệt đi làm sớm. Diện lao động có tay nghề thông thường yêu cầu trình độ phù hợp, lời mời thực sự từ doanh nghiệp cụ thể cho công việc cần kỹ năng đó, cùng mức lương và điều kiện lao động thông thường tại Na Uy. Công việc thường toàn thời gian; UDI chấp nhận lời mời từ 80% thời gian làm việc trở lên. Một số nghề bắt buộc có công nhận chuyên môn. Nếu ngành có thỏa ước tập thể thì áp dụng mức lương theo thỏa ước. Nếu không có thỏa ước, UDI hiện công bố mức lương gộp 545.400 NOK mỗi năm cho công việc cần bằng cử nhân và 624.700 NOK cho công việc cần bằng thạc sĩ, có ngoại lệ khi chứng minh được mức lương thông thường tại địa phương. Đây không phải mức lương tối thiểu chung cho mọi nghề. Với diện tự nộp hồ sơ từ nước ngoài thuộc quy định, doanh nghiệp xác nhận lời mời với UDI và cung cấp mã gồm bốn từ; mã này không phải giấy phép lao động. Công việc cần đào tạo nghề thường được cấp tối đa một năm mỗi lần; công việc cần bằng đại học thường có thể tối đa ba năm, tùy quyết định và hoàn cảnh. Tin tuyển dụng không đồng nghĩa có bảo lãnh nhập cư."
+        },
+        "sources": [
+          "no-skilled",
+          "no-salary",
+          "no-confirmation",
+          "no-business-exempt",
+          "no-regulations"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "no-fees",
+        "topic": "fees",
+        "text": {
+          "en": "UDI lists EUR 90 for a standard adult visitor visa, NOK 6,300 for ordinary adult work residence applications and renewals, and NOK 5,400 for adult study applications and renewals. Separate categories, child rates, nationality or purpose exemptions and visa-center service charges apply. Confirm the current amount for the exact route, including job-seeker applications, and the responsible application center before paying. A fee does not guarantee approval.",
+          "vi": "UDI công bố lệ phí thị thực thăm viếng thông thường cho người lớn là 90 EUR, hồ sơ xin hoặc gia hạn giấy phép cư trú lao động thông thường cho người lớn là 6.300 NOK, và hồ sơ xin hoặc gia hạn giấy phép du học cho người lớn là 5.400 NOK. Các diện riêng, mức phí trẻ em, trường hợp miễn hoặc giảm theo quốc tịch hay mục đích và phí dịch vụ tại trung tâm tiếp nhận có thể khác. Hãy xác nhận mức phí hiện hành theo đúng diện, kể cả giấy phép tìm việc, và nơi tiếp nhận có thẩm quyền trước khi thanh toán. Đóng phí không bảo đảm hồ sơ được chấp thuận."
+        },
+        "sources": [
+          "no-fees",
+          "no-schengen",
+          "no-jobseeker"
         ],
         "locators": {}
       }

@@ -6,6 +6,7 @@ from tempfile import TemporaryFile
 import click
 import requests
 from ijson import JSONError
+from flask import current_app
 from flask.cli import with_appcontext
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
@@ -27,7 +28,9 @@ from utils.werken_nederland import fetch_embassy_internships, fetch_island, fetc
 from utils.caribbean_netherlands import fetch_rcn
 from utils.dfat_vacancies import fetch_dfat
 from utils.eeas_delegations import fetch_delegation
+from utils.eeas_civil_posts import fetch_civil_posts
 from utils.peace_corps_jobs import fetch_peace_corps
+from utils.new_caledonia import fetch_new_caledonia
 from utils.icmr import fetch_icmr
 from utils.teaching_vacancies import fetch_teaching_vacancies
 from utils.eu_careers import fetch_eu_careers
@@ -41,6 +44,21 @@ from utils.euskadi import fetch_euskadi
 from utils.usajobs_feed import TERRITORY_STATES, fetch_usajobs, territorial_duty_station
 from utils.platsbanken import fetch_platsbanken_jobs
 from utils.scrape_gaijinpot import fetch_gaijinpot_jobs
+
+
+class RefreshStopped(Exception):
+    """The retiring web worker needs to release SQLite for in-flight requests."""
+
+
+def refresh_worker_running(app):
+    running = app.extensions.get("refresh_worker_running")
+    return running is None or running()
+
+
+def _check_refresh_worker():
+    # Raise through session.begin() so the claim and every flushed batch roll back together.
+    if not refresh_worker_running(current_app):
+        raise RefreshStopped
 
 
 def _batches(rows, size=250):
@@ -166,6 +184,7 @@ def write_batch(source, current):
 
 def publish_snapshot(source, rows, started_ns, *, collected_under=None):
     """Publish a complete fetch atomically. Preserve IDs, including for jobs that reopen."""
+    _check_refresh_worker()
     digest = current_digest(source)
     if collected_under is not None and collected_under != digest:
         raise ValueError("The source agreement changed during collection")
@@ -182,6 +201,7 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
         active_ids = db.select(JobOrigin.external_id).where(JobOrigin.source == source, JobOrigin.active.is_(True))
         missing = set(db.session.scalars(active_ids))
         for batch in _batches(permitted_rows(source, rows)):
+            _check_refresh_worker()
             current = {str(row["id"]): row for row in batch}
             for row in current.values():
                 edition = row.get("source_date")
@@ -192,9 +212,11 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
             changed |= write_batch(source, current)
             missing.difference_update(current)
         for batch in _batches(missing):
+            _check_refresh_worker()
             db.session.execute(db.update(JobOrigin).where(
                 JobOrigin.source == source, JobOrigin.external_id.in_(batch),
             ).values(active=False))
+        _check_refresh_worker()
         if current_digest(source) != digest:
             raise ValueError("The source agreement changed during publication")
         previous = db.session.get(SourcePublication, source)
@@ -216,10 +238,10 @@ def source_rows(source, publish_progress=None):
         return fetch_werken_nederland(publish_progress)
     if source in {"werkencw", "werkensx"}:
         return fetch_island(CATALOG[source]["markets"][0])
-    feeds = {"werkenstages": fetch_embassy_internships, "irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "rcnbq": fetch_rcn,
+    feeds = {"eeascivilposts": fetch_civil_posts, "werkenstages": fetch_embassy_internships, "irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "rcnbq": fetch_rcn,
              "platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
              "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
-             "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "frdiplomatie": fetch_diplomatic_jobs, "edmonton": fetch_edmonton,
+             "drhfpnc": fetch_new_caledonia, "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "frdiplomatie": fetch_diplomatic_jobs, "edmonton": fetch_edmonton,
              "helsinkicity": fetch_helsinki, "icmr": fetch_icmr, "dfevacancies": fetch_teaching_vacancies,
              "eucareers": fetch_eu_careers, "carieremd": fetch_cariere, "karrierenrw": fetch_karriere_nrw}
     if source in feeds:

@@ -19,8 +19,7 @@ from utils.site_language import LANGUAGES
 from utils.countries import COUNTRIES, country_code, location_country
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
 from utils.partner_availability import available_collections
-from utils.listing_version import fresh_sources, listing_version
-from utils.mission_editions import MISSION_SOURCES
+from utils.listing_version import FRESH_INDEXED_SOURCES, fresh_sources, listing_version
 from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
 
 job_bp = Blueprint("job", __name__)
@@ -48,8 +47,8 @@ def visible_jobs():
         db.selectinload(Job.support_facts),
     ).where(
         db.or_(JobOrigin.job_id.is_(None), db.and_(JobOrigin.active.is_(True), db.or_(*allowed))),
-        db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(MISSION_SOURCES),
-               JobOrigin.source.in_(fresh_sources(MISSION_SOURCES))),
+        db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(FRESH_INDEXED_SOURCES),
+               JobOrigin.source.in_(fresh_sources(FRESH_INDEXED_SOURCES))),
         ~Job.deadline.has(JobDeadline.expires_at <= int(time.time())), db.not_(demo),
     )
 

@@ -77,7 +77,8 @@
   <section><h2>{{ labels.source }}</h2><ul>
     {% for source in status.sources %}
     <li><a href="{{ source.url }}" rel="external noreferrer" lang="{{ source.get('language', 'en') }}">{{ source.heading }}</a> ·
-    {{ labels['checking' if source.status == 'ok' else source.status or 'never'] }} · {{ labels.lastCheck }}: {{ source.last_success or labels.never }}</li>
+    {{ labels['checking' if source.status == 'ok' else source.status or 'never'] }} · {{ labels.lastCheck }}: {{ source.last_success or labels.never }}
+    {% if source.status == 'manual' and source.monitoring_reason %}<span lang="en"> · {{ source.monitoring_reason }}</span>{% endif %}</li>
     {% endfor %}
   </ul></section>
   {% if code == "GB" %}<p lang="en">Official guidance: GOV.UK · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Summarized by iJobBoard; no government endorsement.</p>{% endif %}

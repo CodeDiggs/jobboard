@@ -155,7 +155,85 @@ class RenderTests(unittest.TestCase):
             with self.subTest(key=key), patch.dict(os.environ, {key: value}), self.assertRaises(RuntimeError):
                 create_web_app()
 
-    def test_busy_listing_requests_leave_navigation_and_database_health_available(self):
+    def test_waiting_checkouts_leave_ordinary_requests_and_resume_available(self):
+        waiting = [Event(), Event()]
+        release = Event()
+
+        def app(environ, start_response):
+            path = environ["PATH_INFO"]
+            for i, started in enumerate(waiting):
+                if path == f"/api/placements/{i}/checkout":
+                    started.set()
+                    release.wait(5)
+            start_response("200 OK", [])
+            return [b"ok"]
+
+        async def exercise():
+            server = LiveBoard(app)
+
+            async def request(path, method="POST"):
+                scope = {"type": "http", "path": path, "method": method, "headers": [],
+                         "http_version": "1.1", "query_string": b""}
+                send = AsyncMock()
+                await server(scope, AsyncMock(), send)
+                self.assertEqual(send.await_args_list[0].args[0]["status"], 200)
+
+            tasks = [asyncio.create_task(request(f"/api/placements/{i}/checkout")) for i in range(2)]
+            try:
+                for started in waiting:
+                    self.assertTrue(await asyncio.to_thread(started.wait, 2))
+                ordinary = asyncio.gather(request("/agreement"), request("/api/plans", "GET"),
+                                          request("/api/placements/saved/checkout"))
+                await asyncio.wait_for(ordinary, 2)
+            finally:
+                release.set()
+                await asyncio.gather(*tasks)
+
+        asyncio.run(exercise())
+
+    def test_worker_shutdown_finishes_current_and_late_listing_streams(self):
+        app = create_web_app()
+        receipt = agreed_client(app).get_cookie(RECEIPT)
+        scope = {"type": "http", "path": "/api/listing-events", "method": "GET",
+                 "headers": [(b"cookie", f"{RECEIPT}={receipt.value}".encode())]}
+
+        async def exercise():
+            running = Event()
+            running.set()
+            server = LiveBoard(app, worker_running=running.is_set)
+            server.revision = "fixture-version"
+            frames = [[], [], []]
+            received = [asyncio.Event() for _ in frames]
+
+            async def stream(index):
+                async def send(message):
+                    frames[index].append(message)
+                    if b"data: fixture-version" in message.get("body", b""):
+                        received[index].set()
+
+                await server(scope, asyncio.Event().wait, send)
+
+            subscribers = [asyncio.create_task(stream(i)) for i in range(2)]
+            try:
+                await asyncio.wait_for(asyncio.gather(received[0].wait(), received[1].wait()), 2)
+                running.clear()
+                await server.watch()
+                await asyncio.wait_for(asyncio.gather(*subscribers), 2)
+                await asyncio.wait_for(stream(2), 2)
+            finally:
+                for task in subscribers:
+                    task.cancel()
+                await asyncio.gather(*subscribers, return_exceptions=True)
+            for messages in frames:
+                self.assertEqual(messages[0]["status"], 200)
+                self.assertIn(b"retry: 3000", messages[1]["body"])
+                self.assertEqual(messages[-1], {"type": "http.response.body", "body": b"", "more_body": False})
+            self.assertFalse(server.listeners)
+            self.assertFalse(received[2].is_set())
+
+        asyncio.run(exercise())
+
+    def test_busy_listing_and_directory_requests_leave_billing_navigation_and_health_available(self):
         app = create_web_app()
         cookie = agreed_client(app).get_cookie(RECEIPT)
         headers = [(b"cookie", f"{RECEIPT}={cookie.value}".encode())]
@@ -174,37 +252,47 @@ class RenderTests(unittest.TestCase):
 
             def busy(environ, start_response):
                 path = environ["PATH_INFO"]
-                if path in {"/api/jobs", detail, "/api/banners"}:
+                if path in {"/api/jobs", detail, "/api/countries", "/api/regions", "/api/banners"}:
                     loop.call_soon_threadsafe(entered.put_nowait, path)
                     release.wait(10)
                 return original(environ, start_response)
 
             app.wsgi_app = busy
 
-            async def get(path):
-                scope = {"type": "http", "method": "GET", "path": path, "http_version": "1.1",
-                         "query_string": b"page=1" if path == "/api/jobs" else b"", "headers": headers}
+            async def request(path, method="GET"):
+                queries = {"/api/jobs": b"page=1", "/api/countries": b"view=directory", "/api/regions": b"country=US"}
+                scope = {"type": "http", "method": method, "path": path, "http_version": "1.1",
+                         "query_string": queries.get(path, b""), "headers": headers if method == "GET" else []}
                 send = AsyncMock()
                 await server(scope, AsyncMock(), send)
                 messages = [call.args[0] for call in send.await_args_list]
                 return messages[0]["status"], b"".join(m.get("body", b"") for m in messages[1:])
 
-            queued = [asyncio.create_task(get(path)) for path in ("/api/jobs", detail) * 2]
+            queued = [asyncio.create_task(request(path)) for path in ("/api/jobs", detail) * 2]
             try:
                 for _ in range(2):
                     await asyncio.wait_for(entered.get(), 2)
-                status, body = await asyncio.wait_for(get("/"), 2)
+                status, body = await asyncio.wait_for(request("/"), 2)
                 self.assertEqual(status, 200)
                 self.assertIn(b"Job Board", body)
 
-                # Fill the remaining ordinary workers while the listings are still busy.
-                queued.extend(asyncio.create_task(get("/api/banners")) for _ in range(2))
+                # Country and region counts can both be slow immediately after startup.
+                directory = {"/api/countries", "/api/regions"}
+                queued.extend(asyncio.create_task(request(path)) for path in directory)
+                self.assertEqual({await asyncio.wait_for(entered.get(), 2) for _ in directory}, directory)
+                plans, webhook, home = await asyncio.wait_for(asyncio.gather(
+                    request("/api/plans"), request("/api/billing/webhook", "OPTIONS"), request("/")), 2)
+                self.assertEqual((plans[0], webhook[0], home[0]), (200, 200, 200))
+                self.assertEqual(len(json.loads(plans[1])["plans"]), 4)
+
+                # Fill the remaining ordinary workers while the catalogue reads are still busy.
+                queued.extend(asyncio.create_task(request("/api/banners")) for _ in range(2))
                 for _ in range(2):
                     self.assertEqual(await asyncio.wait_for(entered.get(), 2), "/api/banners")
-                status, body = await asyncio.wait_for(get("/health"), 2)
+                status, body = await asyncio.wait_for(request("/health"), 2)
                 self.assertEqual((status, json.loads(body)["status"]), (200, "ok"))
                 with patch.object(db.session, "execute", side_effect=OperationalError(None, None, Exception())):
-                    status, body = await asyncio.wait_for(get("/health"), 2)
+                    status, body = await asyncio.wait_for(request("/health"), 2)
                     self.assertEqual((status, json.loads(body)["status"]), (503, "unavailable"))
             finally:
                 release.set()
@@ -246,6 +334,42 @@ class RenderTests(unittest.TestCase):
             for path in ("/api/register", "/api/placements", "/api/billing/webhook", "/api/jobs/1/applications"):
                 self.assertEqual(client.post(path).status_code, 503)
             self.assertEqual(client.put("/api/me/resume").status_code, 503)
+
+    def test_shutdown_rolls_back_withdrawals_and_replacement_can_publish(self):
+        from sqlalchemy import event
+        from models import JobOrigin, ListingRevision
+        from utils.import_jobs import RefreshStopped, publish_snapshot
+
+        app = create_web_app()
+        running = Event()
+        running.set()
+        app.extensions["refresh_worker_running"] = running.is_set
+        rows = [dict(id=str(i), title="Older edition", country="Sweden", region="Stockholm") for i in range(252)]
+        newer = [dict(rows[0], title="New edition")]
+        with app.app_context():
+            self.assertTrue(publish_snapshot("platsbanken", rows, 1))
+            withdrawals = []
+
+            @event.listens_for(db.engine, "after_cursor_execute")
+            def stop_during_withdrawals(conn, cursor, sql, params, context, many):
+                if sql.lower().startswith("update job_origin set active="):
+                    withdrawals.append(cursor.rowcount)
+                    running.clear()
+
+            with self.assertRaises(RefreshStopped):
+                publish_snapshot("platsbanken", newer, 2)
+            self.assertEqual(withdrawals, [250])
+            with patch("utils.import_jobs._claim_refresh") as claim, self.assertRaises(RefreshStopped):
+                publish_snapshot("platsbanken", newer, 3)
+            claim.assert_not_called()
+            self.assertEqual(db.session.query(JobOrigin).filter_by(active=True).count(), len(rows))
+            self.assertEqual(db.session.query(Job).filter_by(title="Older edition").count(), len(rows))
+            self.assertEqual(db.session.get(SourceRefresh, "platsbanken").started_ns, 1)
+            self.assertEqual(db.session.get(ListingRevision, 1).version, 1)
+        with create_web_app().app_context():
+            self.assertTrue(publish_snapshot("platsbanken", newer, 2))
+            self.assertEqual(db.session.query(JobOrigin).filter_by(active=True).one().job.title, "New edition")
+            self.assertEqual(db.session.get(ListingRevision, 1).version, 2)
 
     @unittest.skipUnless(os.name == "posix", "Render uses POSIX file locking")
     def test_indexed_publisher_retry_deadline_survives_worker_restart(self):

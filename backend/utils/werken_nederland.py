@@ -11,7 +11,7 @@ from datetime import date, datetime, time as midnight
 from itertools import islice
 from pathlib import Path
 from threading import local
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 
@@ -108,11 +108,21 @@ def has_sint_maarten_base(html, towns):
     if not duties:
         raise ValueError("Missing Sint Maarten job description")
     text = " ".join(duties.stripped_strings)
-    explicit_base = re.search(r"(?:work(?:ing)? (?:on|in)|based (?:on|in)|standplaats(?: is)?|werkt op) "
+    explicit_base = re.search(r"\b(?:work(?:ing)? (?:on|in)|based (?:on|in)|standplaats(?: is)?|werkt op|"
+                              r"(?:je|jij) werkt in een (?:klein )?team op) "
                               r"(?:the (?:small )?island of |het eiland )?(?:Sint Maarten|Philipsburg)\b", text, re.I)
     island_ministry = re.search(r"Ministry of VROMI\b", text, re.I) and re.search(
         r"on the (?:small )?island of Sint Maarten\b", text, re.I)
     return bool(explicit_base or island_ministry)
+
+
+def real_estate_form(html, notice):
+    button = BeautifulSoup(html, "html.parser").select_one('button[data-govan-action="apply-external"]:not([disabled])')
+    action = re.fullmatch(r"applyExternClick\('(https://bzk\.career\.emply\.com/apply/([a-z0-9-]+)/[a-z0-9-]+/nl)'\)",
+                          button.get("onclick", "").strip()) if button else None
+    if action and urlsplit(notice).path.startswith("/vacatures/" + action[2] + "-"):
+        return action[1]
+    return None
 
 
 def embassy_internship(html, data, url, market, towns):
@@ -233,6 +243,11 @@ def listing(html, url, *, market="NL"):
             verifies_base = {"CW": has_curacao_base, "SX": has_sint_maarten_base}[market]
             if not verifies_base(html, towns):
                 return None
+            if market == "SX" and company.split(" (")[0] == "Rijksvastgoedbedrijf":
+                form_url = real_estate_form(html, url)
+                if not form_url:
+                    return None
+                fields["form_url"] = form_url
             country = COUNTRIES[market].name
             towns = ["Philipsburg" if market == "SX" and "philipsburg" in {t.casefold() for t in towns} else ""]
         return {"id": ref, "title": title, "company": company, "country": country, "region": towns[0],
@@ -298,6 +313,16 @@ def fetch_island(market):
         if not verified:
             raise ValueError(f"Incomplete {COUNTRIES[market].name} vacancy check")
         if job and job.pop("opens") <= now.date().isoformat() and now.timestamp() < job["expires_at"]:
+            form_url = job.pop("form_url", None)
+            if form_url:
+                try:
+                    form = page(form_url)
+                except PublisherHTTPError as error:
+                    if error.status in (301, 302, 303, 307, 308, 404, 410):
+                        continue
+                    raise
+                if plain(form.select_one(".csa_jobapply h1")) != f'Solliciteren voor "{job["title"]}"':
+                    continue
             if job["id"] in seen:
                 raise ValueError(f"Repeated {market} vacancy identifier")
             seen.add(job["id"])
