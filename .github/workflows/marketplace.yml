@@ -9,6 +9,7 @@ on:
       - 'backend/utils/*billing.py'
       - 'backend/utils/resume*.py'
       - 'backend/utils/application_policy.py'
+      - 'backend/scripts/check_marketplace_restore.py'
       - 'backend/tests/test_marketplace.py'
       - 'jobboard-frontend/src/components/ApplicantAccount.tsx'
       - 'jobboard-frontend/src/App.tsx'
