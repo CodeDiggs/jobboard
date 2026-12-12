@@ -2,6 +2,33 @@
 
 Reviewed December 12, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## Production coverage after the December 12 publisher release
+
+All 138 signed-out homepage country links matched the eligible codes in the 250-market directory. The first production directory sample was taken at 00:29:09 UTC and the collection checks finished at 00:30:43. The second sample was taken at 00:36:37 and finished at 00:38:16. Each country appears once under its strongest applicant route. The latest columns in the country ledger contain the second sample. [Country-by-country census](publisher-market-routes.csv) · [Coordinator verification](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7640290692)
+
+| Strongest route | Before release | After release |
+| --- | ---: | ---: |
+| Indexed vacancy, including the licensed Le Forem collection | 78 | 81 |
+| Website-only vacancy | 12 | 12 |
+| Verified widget | 36 | 45 |
+| **Visible on the homepage** | **126** | **138** |
+| Configured widget without verified availability | 48 | 37 |
+| Directory referrals only | 74 | 73 |
+| No route | 2 | 2 |
+| **Hidden from the homepage** | **124** | **112** |
+
+At 00:35:49 UTC Render marked the release live. The scheduled importer published Sint Maarten’s single vacancy at 00:35:52 and the seven EEAS contract vacancies at 00:36:19. Every job’s public detail returned its original Apply link and the expected deadline. The government importers refresh hourly. An employer withdrawal removes the listing at the next successful check. Its own deadline and the 24-hour verification limit can hide it sooner. The hosted widget checks run hourly, clear an unsuccessful check and stop counting a confirmation after at most two hours. Early removal, interrupted checks, deadline expiry and restoration were exercised with replayed publisher data. The time an upstream publisher takes to reflect an employer withdrawal is unknown. [Released code](https://github.com/CodeDiggs/jobboard/pull/246) · [Site Reliability recovery](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7640217791)
+
+| Government workplace | Live board jobs | Where the signed-out application led |
+| --- | --- | --- |
+| [Bangui, Central African Republic](https://ijoboard.com/?country=CF) | 177098 Legal Adviser, 177099 Finance Officer, 177100 Procurement Officer, 177101 Medical Adviser, 177102 Nurse | The EUAM RCA call led to Goalkeeper registration for international contracted experts. Deadline December 23, 2026 at 17:00 Brussels time. |
+| [Bamako, Mali](https://ijoboard.com/?country=ML) | 177103 Human Resources Officer, 177104 Procurement Officer | The EUCAP Sahel Mali call led to the same registration and EU Login instructions. Deadline December 23, 2026 at 17:00 Brussels time. |
+| [Sint Maarten](https://ijoboard.com/?country=SX) | 177097 Objectmanager Sint Maarten, employer reference 6192 | The Dutch government’s Apply control opened BZK’s named form with personal details, CV and motivation fields. Apply before January 10, 2027. |
+
+The signed-out homepage opened eight previously hidden country pages with credited unvacancies.org widgets. Each displayed the local opening named in the December 11 employer table below and each had zero indexed jobs. The working original employer links were checked again for DR Congo, Chad, Côte d’Ivoire, Iraq, Mauritius, Namibia, Nepal and Tanzania. [Original employers and application steps](#eight-country-widgets-with-current-employer-applications--december-11-2026) · [Publisher embedding terms](https://unvacancies.org/partners)
+
+Uzbekistan’s existing Tashkent widget also regained eligibility between samples. It had been visible in the previous day’s snapshot, then absent from the homepage before this release. From its restored card a signed-out visitor reached UNICEF’s public application form for office-based post 597377, Personal Assistant to the Disability Inclusion Programme Officer. UNICEF gives December 19, 2026 at 23:55 PKT. The separate rolling IOM item supplied no closing date. Kiribati and Palestine stayed hidden with one and two directory referrals respectively. Their country bookmarks remained available. [Tashkent widget](https://unvacancies.org/jobs/location/tashkent) · [UNICEF job and application](https://jobs.unicef.org/jobs/personal-assistant-to-disability-inclusion-programme-officer-duration-of-contract-12-months-tashkent-uzbekistan-office-based-uzbekistan) · [Kiribati](https://ijoboard.com/?country=KI) · [Palestine](https://ijoboard.com/?country=PS)
+
 ## Sint Maarten workplace and Kiribati closing date · December 12, 2026
 
 **Sint Maarten.** The Dutch Central Government Real Estate Agency (Rijksvastgoedbedrijf, Ministry of BZK) is hiring an *Objectmanager Sint Maarten*, reference 6192, for 36 hours a week. The government notice says to apply before January 10, 2027 and warns that selection may close early. Its structured data gives the locality as Sint Maarten and the country as NL. The employer’s duties explicitly place the employee’s team on Sint Maarten. Saba and Sint Eustatius are business travel, and colleagues elsewhere provide support. The notice gives no town. Following both government Apply controls signed out reached BZK’s named Emply application with personal details, CV upload and motivation fields. [Official notice](https://www.werkenvoornederland.nl/vacatures/objectmanager-sint-maarten-RVB-2026-9013) · [Employer form](https://bzk.career.emply.com/apply/objectmanager-sint-maarten/vtughi/nl)
