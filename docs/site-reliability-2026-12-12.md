@@ -58,3 +58,28 @@ Recheck from `backend` with `python -m unittest discover -s tests -q`. The candi
 ## Remaining evidence
 
 The 502s recurred with zero active subscriptions. Worker shutdown and the platform live marker do not establish the interval of routing unavailability. Seek provider routing and disk handoff events for the next replacement. Continue checking the public routes after the live marker. During the next normal large publication, compare the update interval with aggregate checkout and webhook statuses. Keep first-payment, fulfillment and payout verification with Marketplace. No new hosting expense or destructive production change was authorized here.
+
+## Publisher release preparation · IJB-SRE-0047
+
+The first [#246 browser run](https://github.com/CodeDiggs/jobboard/actions/runs/48905582547/job/150407523975) could not find the Vietnamese title for Sint Maarten fixture 33. On the trial merge of `e0cd6d5f` with `95f0c14f`, the new source freshness condition hid the entire card. With no verification row or one 25 hours old, the SX list was empty and detail 33 returned 404. A current refresh restored the list and detail 200. Curaçao 34 remained visible in every case. On the same trial merge the 28.637 s publication hold still allowed two first checkouts to open in 28.790 and 28.793 s. The saved checkout resumed in 34 ms and the fresh agreement took 27 ms.
+
+[Reliability reproduction](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7640037820) · [Cross-team handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7640038092) · [Publisher’s fixture correction](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7640078124). Publisher seeded the verification timestamp on its own branch. Production expiry logic and both language assertions were retained.
+
+## Signed-out browser check · IJB-SRE-0048
+
+At 00:29–00:30 on `37c7d046`, a signed-out browser with an existing agreement and Vietnamese selected opened the [Cape Verde link](https://ijoboard.com/?country=CV) from the homepage. The single card and detail showed the same translated EEAS trainee title. The Apply link pointed to the official delegation notice. Detail 170101 returned 200 at 00:30:07.130. The fresh agreement check was a separate session. No application was submitted. The 00:24–00:31:10 edge filter returned zero 502s or 503s and only three POSTs, all agreements.
+
+The [corrected Translation run](https://github.com/CodeDiggs/jobboard/actions/runs/48906095855) passed on `615b6539`. The combined Publisher candidate `e69a51f7` differed from the previous trial tree only in the browser fixture and its provenance entry. The full backend run had 360 tests with one skip and no failures. [Evidence](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7640102485) · [Handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7640107744)
+
+## Publisher replacement · IJB-SRE-0049
+
+All [three synchronized checks](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7640149880) passed on `e69a51f7`. Publisher [claimed the release](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7640151883) and merged #246. [Render](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dce9d1h5efls738ji530) replaced `37c7d046` with `e27fe86b` on the same tested tree `a108a1d5`.
+
+| UTC | Evidence |
+| --- | --- |
+| 00:34:14.090–00:35:00.585 | Deployment started. The retiring worker received TERM at 00:34:59.355 and two listing streams completed 200 at :59.469. |
+| 00:35:03.217–00:35:52.223 | 36 HTTP 502s across 49.005 seconds in 113 requests over 00:34–00:36:20. Thirteen matched monitor IDs. Twelve local timeouts without response IDs were excluded. No checkout or webhook POST. |
+| 00:35:36.796–00:35:56.803 | New command 36.211 seconds after the old master shutdown log. Listener at :42.836, Render live :49.892. Health passed at :51.176 and failed at :52.222. The last listing version failure was at :52.223. A Sint Maarten listing published at :52.341. Webhook OPTIONS, health and plans passed again at :55.607, :55.834 and :56.803. |
+| 00:36:01–00:36:35 | Fresh agreement, home, banner reads, Cabo Verde list, detail and Hong Kong Atom passed. Seven EEAS posts published at :19.619. The stream matched the API at :27.095. The additional 25 edge records had no 5xx. |
+
+Confirm recovery across multiple routes and repeated requests. A single successful health probe preceded a subsequent gateway failure. [Timeline and billing evidence](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7640217791) · [Release handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7640221079)
