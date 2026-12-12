@@ -2,10 +2,14 @@
 // A reload starts a new visit. Nothing is stored in the browser.
 function landingPlacement(search: string) {
   const query = new URLSearchParams(search);
-  if (query.get("country") !== "VN" || query.get("utm_source") !== "facebook" ||
-      query.get("utm_medium") !== "organic_social" || query.get("utm_campaign") !== "hanoi_jobs") return null;
-  const placement = query.get("utm_content");
-  if (placement !== "page" && placement !== "group") return null;
+  if (query.get("country") !== "VN" || query.get("utm_campaign") !== "hanoi_jobs") return null;
+  const source = query.get("utm_source"), medium = query.get("utm_medium"), content = query.get("utm_content");
+  let placement: string;
+  if (source === "facebook" && medium === "organic_social" && (content === "page" || content === "group")) {
+    placement = content;
+  } else if (source === "dav_alumni" && medium === "referral" && query.get("job") === "172036" && !content) {
+    placement = "dav-alumni";
+  } else return null;
   return query.has("ijb_test") ? "test-" + placement : placement;
 }
 
