@@ -1,5 +1,5 @@
 import { useListingTranslation } from "../hooks/useListingTranslation";
-import { useContext, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { useLocale } from "../i18n/locale";
 import ListingLanguage from "./ListingLanguage";
 import { getLocalizedJob, type Job } from "../api";
@@ -8,6 +8,7 @@ import { ListingUpdates } from "../hooks/useListingUpdates";
 import { useResource } from "../hooks/useResource";
 import { supportLabels } from "../data/browseFilters";
 import { jobLocation, jobPay } from "../data/jobs";
+import { recordHanoiEvent } from "../data/hanoiCampaign";
 import { DirectApplication } from "./ApplicantAccount";
 import AuthDialog from "./AuthDialog";
 import Modal from "./Modal";
@@ -52,9 +53,11 @@ export default function JobModal({ job, openedCard, onClose, original, toggleOri
   const full = needsDetail ? detail.data : job;
   const shown = useMemo(() => carryCardTranslation(full ?? job, openedCard, language), [full, job, openedCard, language]);
   const { translation } = useListingTranslation(shown, language);
+  const url = applicationUrl(full?.apply_url);
+  const source = full && full.id === job?.id ? full.source : undefined;
+  useEffect(() => { recordHanoiEvent("vacancy_view", source, url); }, [source, url]);
   if (!job || !shown) return null;
   if (signingIn) return <AuthDialog mode="login" onClose={() => setSigningIn(false)} />;
-  const url = applicationUrl(full?.apply_url);
   const publisherOnly = full?.application_method === "publisher";
   const fields = showOriginal ? {} : translation?.fields ?? {};
   const title = fields.title ?? shown.title;
@@ -79,7 +82,10 @@ export default function JobModal({ job, openedCard, onClose, original, toggleOri
       full === null ? <p role="status">{t("This listing is no longer available.")}</p> :
       full.description ? <p className="description">{fields.description ?? full.description}</p> :
       publisherOnly && url && <p className="muted">{t("See the publisher’s notice for the job description.")}</p>}
-    {url && (publisherOnly || user?.role === "seeker") && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">{t("Apply on original site")} <span aria-hidden="true">↗</span></a>}
+    {url && (publisherOnly || user?.role === "seeker") && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer"
+      onClick={event => { if (event.isTrusted) recordHanoiEvent("employer_click", source, url); }}
+      onAuxClick={event => { if (event.isTrusted && event.button === 1) recordHanoiEvent("employer_click", source, url); }}>
+      {t("Apply on original site")} <span aria-hidden="true">↗</span></a>}
     {full?.application_method === "direct" && (user?.role === "seeker"
       ? <DirectApplication key={`${user.id}/${full.id}`} id={full.id} company={full.company ?? t("this employer")} />
       : user && <p className="muted">{t("Applicants can apply with a job seeker account.")}</p>)}
