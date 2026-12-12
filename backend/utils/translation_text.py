@@ -316,8 +316,7 @@ def occupation_title(field, target):
             vocabulary = TITLE_VOCABULARIES.get(field.source)
             if vocabulary in candidates:
                 source = vocabulary
-            elif (role.isascii() and ' ' not in role and re.search('[A-Za-z]', role)
-                  and ('en' in candidates or len(candidates) > 1)):
+            elif role.isascii() and ' ' not in role and re.search('[A-Za-z]', role):
                 # E.g. the English "Conductor" differs from the Spanish driving occupation.
                 source = 'en'
         elif not notice and source not in candidates and (' ' in role or not role.isascii()):

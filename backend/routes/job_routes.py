@@ -288,6 +288,20 @@ def get_countries():
     return jsonify(countries)
 
 
+def visible_regions(country_names):
+    # Walk each location index once. A region needs only one visible job, even
+    # when thousands of vacancies share it. Keep both workplaces in one snapshot.
+    visible = visible_jobs().with_only_columns(Job.id)
+
+    def regions_for(model, jobs):
+        pairs = db.select(model.country, model.region).where(model.country.in_(country_names)).distinct().subquery()
+        eligible = jobs.where(model.country == pairs.c.country, model.region == pairs.c.region)
+        return db.select(pairs.c.region).where(eligible.exists())
+
+    additional = visible.join(JobPlace, JobPlace.job_id == Job.id)
+    return db.union(regions_for(Job, visible), regions_for(JobPlace, additional))
+
+
 @job_bp.get("/regions")
 def get_regions():
     country = location_country(request.args.get("country"))
@@ -306,9 +320,9 @@ def get_regions():
             GetOnBoardPlace.market == market).distinct()
         regions.update(db.session.scalars(cities))
     if country != "Japan":
-        places = visible_places()
-        active = db.select(places.c.region).where(places.c.country.in_(matching_country_names(country))).distinct()
-        regions.update(filter(None, db.session.scalars(active)))
+        names = matching_country_names(country)
+        if names:
+            regions.update(filter(None, db.session.scalars(visible_regions(names))))
     ordered = sorted(regions)
     if request.args.get("grouped") == "1":
         return jsonify([{"name": None, "regions": [{"name": r, "code": r} for r in ordered]}])

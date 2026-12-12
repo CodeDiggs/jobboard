@@ -17,13 +17,13 @@ class OccupationWordingTests(unittest.TestCase):
         examples = (
             ("drhfpnc", "Gestionnaire des carrières RH", "Chuyên viên quản lý quá trình công tác của nhân sự"),
             ("choisirpublic", "Gestionnaire des carrières du personnel", "Chuyên viên quản lý quá trình công tác của nhân sự"),
-            ("eeas", "Nurse", "Điều dưỡng viên"),
+            ("eeascivilposts", "Nurse", "Điều dưỡng viên"),
             ("local", "Nurse", "Điều dưỡng viên"),
             ("drhfpnc", "Gestionnaire recrutement", "Chuyên viên tuyển dụng"),
             ("choisirpublic", "Gestionnaire de recrutement", "Chuyên viên tuyển dụng"),
             ("drhfpnc", "Archiviste", "Chuyên viên lưu trữ"),
-            ("local", "Archiviste", "Chuyên viên lưu trữ"),
-            ("dfat", "Senior Public Diplomacy Officer", "Cán bộ cấp cao phụ trách ngoại giao công chúng"),
+            ("leforem", "Archiviste", "Chuyên viên lưu trữ"),
+            ("dfatvn", "Senior Public Diplomacy Officer", "Cán bộ cấp cao phụ trách ngoại giao công chúng"),
             ("local", "Senior public diplomacy officer", "Cán bộ cấp cao phụ trách ngoại giao công chúng"),
             ("local", "Operating room nurse", "Điều dưỡng phòng mổ"),
             ("local", "Intensive care nurse", "Điều dưỡng hồi sức tích cực"),
@@ -49,6 +49,12 @@ class OccupationWordingTests(unittest.TestCase):
                             self.assertEqual(current["translation"]["fields"].get("title", original), rendered)
                             self.assertTrue(current["translation"]["complete"])
                             self.assertTrue(current["translation"]["reviewed"])
+        # Keep the conservative single-token ambiguity protection.
+        self.assertIsNone(fixed_translation(
+            listing_field({"source": "platsbanken", "title": "Conductor"}, "title"), "en"))
+        self.assertEqual(fixed_translation(
+            listing_field({"source": "choisirpublic", "title": "Archiviste"}, "title"), "vi"),
+            "Chuyên viên lưu trữ")
         # "carrières" alone can refer to quarries; no blanket HR mapping.
         row = {"source": "local", "title": "Gestionnaire des carrières"}
         self.assertIsNone(fixed_translation(listing_field(row, "title"), "vi"))
