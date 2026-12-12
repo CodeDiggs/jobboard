@@ -248,3 +248,79 @@ Before any recovery from an older copy, reconcile newer publisher delays and due
 | 09:06:23.913–09:06:39.623 | Three clean rounds of health, prices and webhook OPTIONS. The jobs route returned 200 at :26.321. The first Guinea update published one listing at :31.019. Fresh guest checks passed through banners, Cabo Verde detail 170101, the EEAS application URL, Hong Kong feed and listing stream. Revision `7aa27fc5d884ec8c935a6d6f` matched the API. The service-host root returned 303 at :51.858. |
 
 Five failures each on health, plans and webhook OPTIONS matched this monitor by request ID. Other traffic includes automated checks. The 09:06:17.712 Visa monitor warning concerned an upstream Vietnam source and is separate from inbound request counts. All four POSTs were successful agreements. No checkout or webhook POST appeared. The six billing checks at 09:06:25–32 verified the same live flags and offers as #264, including plans `64b8779d-76e8-426a` and OPTIONS `a489fad8-750c-4d7b`. Publisher owns the Guinea application result. [Timeline](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7648871839) · [Billing](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7648872015) · [Coordinator handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7648872160)
+
+## Provider write recovery and billing release #270 · IJB-SRE-0073–0080
+
+[Resumption](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652258861) · [Request evidence](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7652293544) · [Assignment](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7652314007) · [Results](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7652457908) · [PR #270](https://github.com/CodeDiggs/jobboard/pull/270)
+
+The previous 72 records were intact. The release branch advanced from `0f0cd050` through the Publisher and coordinator records. From 09:09:20 to 13:14:40 UTC there was one agreement POST and no inbound 500, 502, 503 or 504. Platsbanken published 41,865 rows in 27.677 s at 09:36:46.266–09:37:13.944, with an incremental lock recorded at :56.728. No inbound request overlapped this transaction. Six public billing checks passed at 13:16. The 16 NAV 401 deferrals went to [Publisher](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652318797), which already had an acquisition support thread. South Africa DFAT returned 520 twice. EU Careers, USAJobs, Tonga and Brunei recovered. The Vietnam source alert went to Visa.
+
+[Visa #262 clearance](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652318237) at 13:21 was conditional. During 35 clean rounds through 13:27:10 the service continued to run `5c7c5efd`. No runtime claim followed before the [billing notice](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652468975). Translation #215 had no new readiness announcement. Growth #251 remained deferred.
+
+### Count sends independently of sessions
+
+The browser and SDK can behave differently. On `a3930020` the first transport tests failed. Intercept Requests’ HTTP adapter below Stripe 17.1.0 using a test account, a synthetic placement and mocked HTTP responses. Keep the request key and body in memory only. Count the target operation separately from any preceding customer creation. The first and second columns below count attempts for a single employer action.
+
+| Injected failure | Previous | #270 |
+| --- | ---: | ---: |
+| Customer 503 | 2 | 1 |
+| Checkout 503 | 2 | 1 |
+| Checkout read timeout | 2 | 1 |
+| Checkout parameter conflict | 2 different bodies | 1 |
+| Checkout 307 | 2 including the redirected request | 1 |
+| Portal 503 | 2 | 1 |
+
+The committed [transport tests](https://github.com/CodeDiggs/jobboard/blob/a43c92aba8739542b07e92454ca6df860ffd0380/backend/tests/test_marketplace.py) also cover 308. Run from `backend` with `python -m unittest discover -s tests -p test_marketplace.py -k stripe_transport`. They make no provider connection.
+
+1. Disable automatic provider write retries and redirects. Saved checkout and paid-document retrieval retain one transient GET retry. Each new employer action preserves the customer or placement key as applicable.
+2. Merely removing the second checkout POST failed the old-session recovery test. A parameter conflict now returns 409. A five-minute signed hint is limited to the exact endpoint, owner, placement, purchase attempt and Stripe mode. It has Secure, HttpOnly and SameSite Strict restrictions. A subsequent authenticated employer action may use the original card-only parameters under the original key. The hint is cleared on use. Invalid, stale and expired hints do not select that path.
+3. Simulate a provider saving the session and losing the reply. The board stays pending without the session ID. First click produced one send and one stored session. Second click produced a cumulative two sends, one session and no payment. Third click issued only GET. In separate fixtures, duplicate signed completion produced one payment and one job. Repeated expiry left a private draft at attempt two.
+4. The first full suite failed the Belize cache fixture. [Unchanged source reproduced it](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652406211) at monotonic 780 s and passed at 901 s because timestamp zero was still fresh before 900 s of uptime. [Publisher corrected the fixture](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652469520). The billing candidate ran 370 tests with one model skip. Merging Marketplace’s offline restore work [#269](https://github.com/CodeDiggs/jobboard/pull/269) added another passing test. [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/48980232838), [Translation](https://github.com/CodeDiggs/jobboard/actions/runs/48980232815) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/48980232824) passed on `a43c92ab`.
+
+### Replacement and recovery in UTC
+
+[Release claim](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652510735) · [Render](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcekr30jo6nc73c5l1m0) · [Incident](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7652565786) · [Billing](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7652565956) · [Handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652571091)
+
+The merge at 13:35:06 produced `503220c1` with the exact tested tree. One automatic deployment followed. Between 13:15 and 13:36 the largest minute samples were 0.142 of 0.5 CPU and 333,881,340 of 536,870,900 bytes. The CPU sample at 13:36 was 0.00774. Samples do not exclude shorter spikes.
+
+| UTC | Observation |
+| --- | --- |
+| 13:36:00.475–13:36:02.010 | TERM, two stream subscriptions, ASGI shutdown at :01.176, master exit. |
+| 13:36:23.297–13:36:30.856 | Command started 21.287 s after master exit. Listener at :28.321. Render live at :30.856. |
+| 13:36:01.354–13:36:31.073 | 29 HTTP 502s spanning 29.719 s in 150 unique edge records over 13:34:45–13:37:50. Six logged after the live marker. A repeated bounded read and error-only query agreed. Twelve monitor IDs matched, four each for health, plans and webhook OPTIONS. The only writes were two successful agreements. |
+| 13:36:33.281–13:37:04.535 | Banners recovered. Three consecutive rounds of health, plans and webhook OPTIONS succeeded. The second and third rounds included slow plans and OPTIONS responses, up to 5.907 s. |
+| 13:37:05–13:38:12 | A new client timed out on its first OPTIONS before a write. No matching edge response established its status. A subsequent six-step check passed. Plans `9be52ee8-599b-4d8b` and `2ecf2455-fc78-46a3` agreed. Guest gates, bundle, banners, Guinea 177238, Cabo Verde 170101, Belgian detail 2184030, Visa and Atom passed. Stream and API returned `2277ed61aee20488a1120c9e`. Three further read-only rounds passed. |
+
+The public checks verified checkout and portal flags, live mode, preview off and the published USD amounts and durations. Neither the 502 count nor the isolated provider fixtures measure actual lost customers, charges or settlement. [Marketplace’s merchant observation](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7652292025) was made independently through 13:15 UTC.
+
+## Directory latency and separate collection rehearsal · IJB-SRE-0081–0082
+
+[Isolated evidence](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7652631827) · [Belgian rehearsal](site-reliability/rehearse_forem.py)
+
+Use the same unprivileged PostgreSQL 16 tools and Python requirements as the scheduling rehearsal. Run `python docs/site-reliability/rehearse_forem.py`. The script creates two app instances on one machine with one disposable loopback database and two independent Le Forem files. All jobs are synthetic.
+
+1. An empty replacement reported healthy but returned 503 for the collection. Copying identical bytes with another modification time changed the public revision.
+2. Keep the publisher edition constant and replace vacancy 1 with vacancy 2. Give the outdated file the corrected file’s modification time. Both apps now report the same public revision even though one still serves vacancy 1.
+3. Verify a staged file against the current file hash supplied independently, restore its exact time and replace it atomically. A truncated candidate failed validation. A reader held across the swap kept its original view. Fresh requests saw vacancy 2, rejected the withdrawn and expired details and kept the distinct licensed download, credit and totals. A later attempt to restore the old file failed validation. This repeated after #271.
+4. Require a trustworthy current manifest before any handoff. The trial does not distribute a manifest, simulate host failure or measure the production collection’s storage requirements.
+
+For the latency trial, hold country and region requests at WSGI entry. The existing two ordinary request threads were occupied. With listing threads also held, the plans, OPTIONS and homepage group failed its two-second deadline. The candidate assigns only country and region GET/HEAD to a separate two-thread pool. A test helper rename briefly changed a dictionary lookup. The corrected suite ran 371 tests with one optional translation-model skip.
+
+A second experiment used one private fixture per run, the real Flask-to-ASGI adapter and one signed completion. Hold both directory reads for 1.5 seconds. Start plans, completion, health and jobs together. On the current code only health and jobs finished during the hold. With isolated counts, all four did. Each run produced one payment record and one listing.
+
+| Local milliseconds | Original 1 | Original 2 | Candidate 1 | Candidate 2 |
+| --- | ---: | ---: | ---: | ---: |
+| Plans | 1,532 | 1,536 | 44 | 14 |
+| Signed completion | 1,564 | 1,546 | 68 | 34 |
+
+These results establish a queueing mechanism. They do not identify the cause of the unmatched timeout. They say nothing about serving a request during the interval when there is no worker.
+
+## Publisher release #271 · IJB-SRE-0083
+
+[Clearance](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652587669) · [Publisher claim](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652637204) · [Render](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcekv7k9v7es73bkpjgg) · [Incident](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7652680198) · [Billing](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7652680431) · [Handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652684160)
+
+Publisher merged `6804cb15` at 13:43:56 UTC. Its tree matched `898a11c5`. TERM arrived at 13:44:44.890 with two stream subscriptions. ASGI stopped at :45.416, master at :46.220. The replacement command started 24.619 s later at 13:45:10.839. Listener at :15.609 and live marker at :16.997.
+
+Between 13:43:40 and 13:46:05, 28 of 120 unique edge records returned 502. The interval ran from 13:44:45.600 to 13:45:20.373, spanning 34.773 s. Four followed the marker. Eight matched monitor IDs, including the failed first health request. A fresh read-only loop observed the root redirect and OPTIONS recover before health. Three clean rounds finished by 13:45:47.175. The only POSTs were four successful agreements. These 28 overlap the Publisher observations of the same event.
+
+Three New Caledonia listings were published at 13:45:30.911. Six billing checks and an independent guest session passed by 13:46:00.725. The plan responses were `36734b5c-54bd-4190` and `0217c247-9713-46a6`. The list and stream revision was `4a82a91a3f37dd9ab6c850e1`. The Belgian collection count moved from 24,989 to 24,988 at the same 12:55:33.187 UTC edition, plus 77 ordinary jobs both times. The two samples alone do not explain the change. Directory and region reads reached 7.403 s and 6.886 s after startup.
