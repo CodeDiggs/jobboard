@@ -1,5 +1,7 @@
 # Publisher permission contacts
 
+On December 12 the ILO rights office received a first inquiry about displaying selected recruitment fields on the commercial board. The ILO’s publication and dataset licences do not explicitly identify job notices. The independent unvacancies.org team received two Guatemala corrections. Humanitaires Jobs received a separate request for a supported country availability and withdrawal check for its credited widget. Delivery is confirmed for all three messages. Replies and new grants are outstanding. [Guatemala applicant evidence](source-coverage.md#guatemala-applicant-routes-and-publisher-permissions--december-12-2026) · [ILO rights office](https://www.ilo.org/rights-and-permissions)
+
 On December 12 Zoho confirmed delivery to Alinea International’s general enquiries desk about its Tarawa vacancy. The employer portal and AusConnect list different closing dates. The [research and rights record](source-coverage.md#sint-maarten-workplace-and-kiribati-closing-date--december-12-2026) distinguishes the applicant form, delivery, outstanding permission and publication.
 
 CodeDiggs uses this register to track who can authorize collecting job ads, storing them, displaying them commercially and redistributing specific fields through the public listings API. Country codes identify the markets to discuss. A publisher’s country directory shows where it operates. The signed terms determine which inventory CodeDiggs can use.
