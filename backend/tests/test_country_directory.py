@@ -10,7 +10,7 @@ import pycountry
 from agreed_client import agreed_client
 from app import create_app
 from extensions import db
-from models import Job, JobPlace
+from models import Job, JobDeadline, JobOrigin, JobPlace
 from utils.countries import COUNTRIES, find_country
 from utils.source_policy import CATALOG
 
@@ -64,7 +64,7 @@ class CountryDirectoryTests(unittest.TestCase):
                 self.assertEqual(partner[0]["url"].split("?")[0], f"https://unvacancies.org/jobs/location/{slug}")
                 self.assertIs(partner[0]["referral_only"], True)
                 self.assertEqual(country["count"], 0)
-                self.assertEqual(country["has_domestic_source"], code == "LK")
+                self.assertEqual(country["has_domestic_source"], code in {"GN", "LK"})
         self.assertFalse(any("suli.gl" in board["url"] for board in directory["GL"]["boards"]))
         self.assertFalse(any("debswana" in board["url"] for board in directory["BW"]["boards"]))
         guernsey = directory["GG"]
@@ -101,6 +101,39 @@ class CountryDirectoryTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/regions?country=AX").json, ["Mariehamn"])
         self.assertEqual(self.client.get("/api/jobs?country=zz&page=1").json["total"], 0)
         self.assertEqual(self.client.get("/api/indeed/jobs").json, [])
+
+    def test_regions_require_one_current_visible_job_at_the_exact_workplace(self):
+        def vacancy(name, source="platsbanken", active=True):
+            return Job(title=name, country="SE", region=name,
+                       origin=JobOrigin(source=source, external_id=name, active=active),
+                       places=[JobPlace(country="ÅLAND ISLANDS", region=name + " office")])
+
+        with self.app.app_context():
+            expired = vacancy("Expired")
+            expired.deadline = JobDeadline(expires_at=1)
+            withdrawn = vacancy("Shared", active=False)
+            local = Job(title="Local", country="SE", region="Shared",
+                        places=[JobPlace(country="ÅLAND ISLANDS", region="Shared office"),
+                                JobPlace(country="AX", region="Shared office"),
+                                JobPlace(country="FI", region="Other country")])
+            # The same region names in a different country cannot qualify a hidden pair.
+            elsewhere = Job(title="Elsewhere", country="FI", region="Expired",
+                            places=[JobPlace(country="FI", region="Expired office")])
+            db.session.add_all([expired, withdrawn, vacancy("Unapproved", "fixture_denied"),
+                                vacancy("Stale", "drhfpnc"), elsewhere, local])
+            db.session.commit()
+            local_id = local.id
+
+        def regions(code):
+            return self.client.get("/api/regions", query_string={"country": code}).json
+
+        self.assertEqual(regions("AX"), ["Shared office"])
+        self.assertEqual(regions("SE"), ["Shared"])
+        with self.app.app_context():
+            db.session.get(Job, local_id).deadline = JobDeadline(expires_at=1)
+            db.session.commit()
+        self.assertEqual(regions("AX"), [])
+        self.assertEqual(regions("SE"), [])
 
     def test_country_report_indexes_source_ids_and_rejects_unknown_country(self):
         runner = self.app.test_cli_runner()

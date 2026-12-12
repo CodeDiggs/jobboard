@@ -10,10 +10,15 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
+from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.parse import parse_qs
 
 import pikepdf
+import requests
 from cryptography.fernet import Fernet
+from sqlalchemy import event
 from stripe.billing_portal import Configuration
 
 from agreed_client import agreed_client
@@ -21,6 +26,7 @@ from app import create_app
 from extensions import db
 from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement, PlacementPayment
 from render_app import create_web_app
+from scripts.check_marketplace_restore import compare_restore
 from utils.local_database import private_database
 
 
@@ -39,6 +45,14 @@ def signed_test_event(kind, obj, *, event_id="evt_fixture"):
     stamp = str(int(time.time()))
     sig = hmac.new(b"whsec_fixture", stamp.encode() + b"." + raw, hashlib.sha256).hexdigest()
     return dict(data=raw, content_type="application/json", headers={"Stripe-Signature": f"t={stamp},v1={sig}"})
+
+
+def provider_response(status, body, **headers):
+    response = requests.Response()
+    response.status_code = status
+    response.headers.update(headers)
+    response._content = json.dumps(body).encode()
+    return response
 
 
 class MarketplaceTests(unittest.TestCase):
@@ -176,9 +190,7 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual([o["id"] for o in self.client.get("/api/placements", headers=self.employer).json], [order["id"]])
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 2)
 
-    def test_webhook_retry_after_catalog_write_and_worker_replacement(self):
-        order = self.draft("standard")
-        paid = self.checkout(order)
+    def hosted_app(self):
         directory = Path(self.temp.name)
         frontend = directory / "dist"
         frontend.mkdir()
@@ -192,8 +204,286 @@ class MarketplaceTests(unittest.TestCase):
         }))
         self.enterContext(patch.multiple("config.Config", STRIPE_SECRET_KEY=config["STRIPE_SECRET_KEY"],
                                          STRIPE_WEBHOOK_SECRET=config["STRIPE_WEBHOOK_SECRET"]))
+        return create_web_app()
+
+    @unittest.skipUnless(os.name == "posix", "Render uses POSIX file locking")
+    def test_retiring_catalog_writer_releases_first_checkout_without_replay(self):
+        import render_gunicorn
+        from models import ListingRevision, SourcePublication, SourceRefresh
+        from utils import hosted_refresh, import_jobs
+
+        order = self.draft("standard")
+        app = self.hosted_app()
+        client = agreed_client(app)
+        worker = SimpleNamespace(asgi=app, alive=True)
+        with patch.dict(os.environ, JOBBOARD_REFRESH_OPEN="true"), patch.object(render_gunicorn, "Thread"):
+            render_gunicorn.post_worker_init(worker)
+        old = dict(id="0", country="Sweden", region="Stockholm", title="Previous", source_date="2026-12-11")
+        writing, claiming = Event(), Event()
+        with app.app_context():
+            import_jobs.publish_snapshot("platsbanken", [old], 1)
+
+            @event.listens_for(db.engine, "before_cursor_execute")
+            def retire_at_claim(conn, cursor, sql, params, context, many):
+                if sql.lower().startswith("update placement set"):
+                    worker.alive = False
+                    claiming.set()
+
+        write = import_jobs.write_batch
+
+        def hold_first_batch(source, rows):
+            changed = write(source, rows)
+            writing.set()
+            if not claiming.wait(5):
+                raise RuntimeError("First checkout never reached the reservation")
+            return changed
+
+        rows = [dict(old, id=str(i), title="New", source_date="2026-12-12") for i in range(501)]
+        sources = {s: import_jobs.CATALOG[s] for s in ("platsbanken", "werkennl")}
+        retry = {}
+        with patch.object(hosted_refresh, "CATALOG", sources), \
+                patch.object(import_jobs, "source_rows", return_value=rows) as fetch, \
+                patch.object(import_jobs, "write_batch", side_effect=hold_first_batch) as batch, \
+                patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
+            api = provider.return_value.v1
+            api.customers.create.return_value.id = "cus_fixture"
+            checkout = dict(id="cs_test_fixture", livemode=False, status="open", url="https://checkout.stripe.com/c/pay/test")
+            api.checkout.sessions.create.return_value.to_dict.return_value = checkout
+            refresh = pool.submit(hosted_refresh.refresh_due, app, group="bulk", retry_after=retry)
+            self.assertTrue(writing.wait(5))
+            response = client.post(f"/api/placements/{order['id']}/checkout", headers=self.employer)
+            refresh.result(timeout=5)
+            self.assertEqual(response.json, {"url": checkout["url"]})
+            api.customers.create.assert_called_once()
+            api.checkout.sessions.create.assert_called_once()
+            api.checkout.sessions.retrieve.assert_not_called()
+            batch.assert_called_once()
+            fetch.assert_called_once_with("platsbanken")
+            self.assertEqual(retry, {})
+        with app.app_context():
+            saved = db.session.get(Placement, order["id"])
+            self.assertEqual((saved.status, saved.attempt, saved.session_id, saved.job_id), ("pending", 1, checkout["id"], None))
+            self.assertEqual(db.session.query(PlacementPayment).count(), 0)
+            self.assertEqual(db.session.get(SourceRefresh, "platsbanken").started_ns, 1)
+            self.assertEqual(db.session.get(SourcePublication, "platsbanken").source_date, old["source_date"])
+            self.assertEqual(db.session.get(ListingRevision, 1).version, 1)
+            self.assertEqual(db.session.scalars(db.select(Job.title).where(Job.country == "Sweden")).all(), ["Previous"])
+
+    def test_stripe_transport_writes_once_per_action_and_resumes_with_the_same_keys(self):
+        order = self.draft("standard")
+        path = f"/api/placements/{order['id']}/checkout"
+        customer = provider_response(200, {"object": "customer", "id": "cus_fixture"})
+        opened = provider_response(200, dict(object="checkout.session", id="cs_test_fixture",
+            status="open", livemode=False, url="https://checkout.stripe.com/c/pay/test"))
+        unavailable = provider_response(503, {"error": {"type": "api_error", "message": "Busy"}},
+                                        **{"Stripe-Should-Retry": "true"})
+
+        # Intercept below the SDK's retry loop and Requests' redirect handling.
+        with patch.object(requests.adapters.HTTPAdapter, "send") as send:
+            def action(responses, status, endpoint=path):
+                send.reset_mock()
+                send.side_effect = responses
+                result = self.client.post(endpoint, headers=self.employer)
+                self.assertEqual(result.status_code, status)
+                requests_sent = [c.args[0] for c in send.call_args_list]
+                self.assertEqual(len(requests_sent), len(responses))
+                return requests_sent
+
+            first, = action([unavailable], 503)
+            self.assertTrue(first.url.endswith("/v1/customers"))
+            second, session = action([customer, requests.ReadTimeout("Lost response")], 503)
+            self.assertEqual(first.headers["Idempotency-Key"], second.headers["Idempotency-Key"])
+            self.assertTrue(session.url.endswith("/v1/checkout/sessions"))
+            for failure in [unavailable, provider_response(307, {}, Location="/v1/fixture-only"),
+                            provider_response(308, {}, Location="/v1/fixture-only")]:
+                attempt, = action([failure], 503)
+                self.assertEqual(attempt.body, session.body)
+                self.assertEqual(attempt.headers["Idempotency-Key"], session.headers["Idempotency-Key"])
+            with self.app.app_context():
+                saved = db.session.get(Placement, order["id"])
+                self.assertEqual((saved.status, saved.attempt, saved.session_id), ("pending", 1, None))
+            manual, = action([opened], 200)
+            self.assertEqual(manual.headers["Idempotency-Key"], f"placement-{order['id']}-1")
+            self.assertEqual(manual.headers["Idempotency-Key"], session.headers["Idempotency-Key"])
+            reads = action([unavailable, opened], 200)
+            self.assertEqual([r.method for r in reads], ["GET", "GET"])
+            portal, = action([unavailable], 503, "/api/billing/portal")
+            self.assertTrue(portal.url.endswith("/v1/billing_portal/sessions"))
+        with self.app.app_context():
+            self.assertEqual(db.session.query(PlacementPayment).count(), 0)
+            self.assertIsNone(db.session.get(Placement, order["id"]).job_id)
+
+    def test_stripe_transport_recovers_a_lost_response_only_on_deliberate_retry(self):
+        order = self.draft("standard")
+        path = f"/api/placements/{order['id']}/checkout"
+        sessions, attempts = {}, []
+
+        def provider(req, **kwargs):
+            if req.url.endswith("/v1/customers"):
+                return provider_response(200, {"object": "customer", "id": "cus_fixture"})
+            if req.method == "GET":
+                self.assertTrue(req.url.endswith("/v1/checkout/sessions/cs_test_lost"))
+                return provider_response(200, next(iter(sessions.values())))
+            self.assertTrue(req.url.endswith("/v1/checkout/sessions"))
+            key = req.headers["Idempotency-Key"]
+            attempts.append((key, req.body))
+            if key not in sessions:
+                sessions[key] = dict(object="checkout.session", id="cs_test_lost", livemode=False,
+                                     status="open", url="https://checkout.stripe.com/c/pay/test")
+                raise requests.ReadTimeout("The provider saved the session before the response was lost")
+            return provider_response(200, sessions[key])
+
+        with patch.object(requests.adapters.HTTPAdapter, "send", side_effect=provider) as send:
+            self.assertEqual(self.client.post(path, headers=self.employer).status_code, 503)
+            self.assertEqual((len(attempts), len(sessions)), (1, 1))
+            with self.app.app_context():
+                saved = db.session.get(Placement, order["id"])
+                self.assertEqual((saved.status, saved.attempt, saved.session_id), ("pending", 1, None))
+            self.assertEqual(self.client.post(path, headers=self.employer).status_code, 200)
+            self.assertEqual((len(attempts), len(sessions)), (2, 1))
+            self.assertEqual(attempts[0], attempts[1])
+            send.reset_mock()
+            self.assertEqual(self.client.post(path, headers=self.employer).status_code, 200)
+            self.assertEqual([c.args[0].method for c in send.call_args_list], ["GET"])
+            with self.app.app_context():
+                self.assertEqual(db.session.get(Placement, order["id"]).session_id, "cs_test_lost")
+                self.assertEqual(db.session.query(PlacementPayment).count(), 0)
+
+    def test_stripe_transport_legacy_parameters_require_a_second_action_for_that_attempt(self):
+        key = self.draft("standard")["id"]
+        path = f"/api/placements/{key}/checkout"
+        with self.app.app_context():
+            db.session.get(Placement, key).status = "pending"
+            db.session.commit()
+        customer = provider_response(200, {"object": "customer", "id": "cus_fixture"})
+        conflict = provider_response(400, {"error": {"type": "idempotency_error", "message": "Conflict"}})
+        existing = provider_response(200, dict(object="checkout.session", id="cs_test_existing", livemode=False,
+                                              status="open", url="https://checkout.stripe.com/c/pay/test"))
+        with patch.object(requests.adapters.HTTPAdapter, "send", side_effect=[customer, conflict, existing]) as send:
+            result = self.client.post(path, headers=self.employer)
+            self.assertEqual(result.status_code, 409)
+            self.assertEqual(send.call_count, 2)
+            modern = send.call_args.args[0]
+            self.assertIn("customer", parse_qs(modern.body))
+            hint = self.client.get_cookie("ijoboard.checkout", path=path)
+            self.assertTrue(hint and hint.secure and hint.http_only and hint.same_site == "Strict")
+            self.assertEqual(self.client.post(path, headers=self.employer).status_code, 200)
+            self.assertEqual(send.call_count, 3)
+            recovered = send.call_args.args[0]
+            self.assertEqual(recovered.headers["Idempotency-Key"], modern.headers["Idempotency-Key"])
+            params = parse_qs(recovered.body)
+            self.assertEqual(params["payment_method_types[0]"], ["card"])
+            self.assertNotIn("customer", params)
+            self.assertNotIn("invoice_creation[enabled]", params)
+            self.assertIsNone(self.client.get_cookie("ijoboard.checkout", path=path))
+        with self.app.app_context():
+            saved = db.session.get(Placement, key)
+            self.assertEqual((saved.session_id, saved.status), ("cs_test_existing", "pending"))
+            self.assertEqual(db.session.query(PlacementPayment).count(), 0)
+
+    def test_stripe_transport_conflict_waits_for_signed_outcome_without_legacy_post(self):
+        conflict = provider_response(400, {"error": {"type": "idempotency_error", "message": "Conflict"}})
+        customer = provider_response(200, {"object": "customer", "id": "cus_fixture"})
+        for status in ("expired", "complete"):
+            order = self.draft("standard")
+            key = order["id"]
+            replies = [customer, conflict] if status == "expired" else [conflict]
+            with patch.object(requests.adapters.HTTPAdapter, "send", side_effect=replies) as send:
+                result = self.client.post(f"/api/placements/{key}/checkout", headers=self.employer)
+                self.assertEqual(result.status_code, 409)
+                self.assertEqual(send.call_count, len(replies))
+                self.assertNotIn("url", result.json)
+            session = dict(id="cs_test_" + key, client_reference_id=key, metadata={"placement": key, "attempt": "1"},
+                           mode="payment", livemode=False, status=status)
+            if status == "complete":
+                session.update(payment_intent="pi_" + key, payment_status="paid", amount_total=2900, currency="usd")
+            for _ in range(2):
+                self.event("checkout.session." + ("completed" if status == "complete" else "expired"), session)
+            with self.app.app_context():
+                saved = db.session.get(Placement, key)
+                if status == "expired":
+                    self.assertEqual((saved.status, saved.attempt, saved.session_id), ("draft", 2, None))
+                else:
+                    self.assertEqual((saved.status, saved.attempt, saved.session_id), ("active", 1, session["id"]))
+                    self.assertEqual(db.session.query(PlacementPayment).count(), 1)
+                    self.assertEqual(db.session.query(Job).filter_by(title=order["title"]).count(), 1)
+
+    def test_stripe_transport_rejects_tampered_expired_and_previous_attempt_hints(self):
+        key = self.draft("standard")["id"]
+        path = f"/api/placements/{key}/checkout"
+        customer = provider_response(200, {"object": "customer", "id": "cus_fixture"})
+        conflict = provider_response(400, {"error": {"type": "idempotency_error", "message": "Conflict"}})
+        with patch.object(requests.adapters.HTTPAdapter, "send", side_effect=[customer, conflict]) as send:
+            self.assertEqual(self.client.post(path, headers=self.employer).status_code, 409)
+            hint = self.client.get_cookie("ijoboard.checkout", path=path)
+            self.assertEqual(hint.max_age, 300)
+            send.side_effect = None
+            send.return_value = provider_response(503, {"error": {"type": "api_error", "message": "Busy"}})
+
+            def modern_only(value):
+                self.client.set_cookie("ijoboard.checkout", value, path=path)
+                send.reset_mock()
+                self.assertEqual(self.client.post(path, headers=self.employer).status_code, 503)
+                self.assertEqual(send.call_count, 1)
+                self.assertIn("customer", parse_qs(send.call_args.args[0].body))
+
+            modern_only("invalid" + hint.value)
+            with patch("itsdangerous.TimestampSigner.get_timestamp", return_value=int(time.time()) + 301):
+                modern_only(hint.value)
+            with self.app.app_context():
+                db.session.get(Placement, key).attempt += 1
+                db.session.commit()
+            modern_only(hint.value)
+
+    def test_checkout_lock_timeout_restores_connection_and_leaves_draft_retryable(self):
+        order = self.draft("standard")
+        app = self.hosted_app()
+        client = agreed_client(app)
+        with closing(sqlite3.connect(Path(self.temp.name) / "test.db")) as writer, writer, \
+                patch("utils.placement_billing.DRAFT_RESERVATION_MS", 100), \
+                patch("utils.placement_billing.stripe_client") as provider:
+            writer.execute("BEGIN IMMEDIATE")
+            response = client.post(f"/api/placements/{order['id']}/checkout", headers=self.employer)
+            self.assertEqual((response.status_code, response.headers["Retry-After"]), (503, "10"))
+            provider.assert_not_called()
+        with app.app_context():
+            self.assertEqual(db.session.execute(db.text("PRAGMA busy_timeout")).scalar_one(), 10_000)
+            saved = db.session.get(Placement, order["id"])
+            self.assertEqual((saved.status, saved.attempt, saved.session_id), ("draft", 1, None))
+        self.checkout(order)
+
+    def test_checkout_does_not_reserve_a_draft_edited_while_waiting(self):
+        order = self.draft("standard")
+        app = self.hosted_app()
+        client = agreed_client(app)
+        claiming = Event()
+        timeouts = []
+        with app.app_context():
+            @event.listens_for(db.engine, "before_cursor_execute")
+            def observe(connection, cursor, statement, params, context, many):
+                if statement.lower().startswith("update placement set"):
+                    timeouts.append(cursor.connection.execute("PRAGMA busy_timeout").fetchone()[0])
+                    claiming.set()
+
+        with patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
+            with closing(sqlite3.connect(Path(self.temp.name) / "test.db")) as writer, writer:
+                writer.execute("UPDATE placement SET title = 'Edited' WHERE id = ?", (order["id"],))
+                future = pool.submit(client.post, f"/api/placements/{order['id']}/checkout", headers=self.employer)
+                self.assertTrue(claiming.wait(3))
+            self.assertEqual(future.result(timeout=5).status_code, 409)
+            provider.assert_not_called()
+        self.assertEqual(timeouts, [35_000])
+        with app.app_context():
+            self.assertEqual(db.session.execute(db.text("PRAGMA busy_timeout")).scalar_one(), 10_000)
+            saved = db.session.get(Placement, order["id"])
+            self.assertEqual((saved.title, saved.status), ("Edited", "draft"))
+
+    def test_webhook_retry_after_catalog_write_and_worker_replacement(self):
+        order = self.draft("standard")
+        paid = self.checkout(order)
+        directory = Path(self.temp.name)
         endpoint = "/api/billing/webhook"
-        original = create_web_app()
+        original = self.hosted_app()
         receiver = original.test_client()
         with original.app_context(), db.engine.connect() as connection:
             # Exercise the real lock path without the ten-second production wait in CI.
@@ -432,6 +722,75 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(self.client.delete(path, headers=self.seeker).status_code, 200)
         self.assertEqual(self.client.get(download, headers=self.employer).status_code, 404)
         self.assertEqual(self.client.get(applications, headers=self.employer).json, [])
+
+    def test_restore_withdrawal_and_payment_reversal(self):
+        order = self.draft("spotlight")
+        paid = self.checkout(order)
+        self.event("checkout.session.completed", paid)
+        job = self.client.get("/api/banners").json[0]["job_id"]
+        control = self.register("still-consenting", "seeker")
+        applications = f"/api/placements/{order['id']}/applications"
+
+        def submit(headers, pages):
+            version = self.upload(pdf(pages), who=headers).json["resume"]["version"]
+            sent = self.client.post(f"/api/jobs/{job}/applications", headers=headers, json={
+                "consent": True, "name": "Recovery fixture", "resume_version": version})
+            self.assertEqual(sent.status_code, 201)
+            return sent.json["id"]
+
+        withdrawn, retained = submit(self.seeker, 1), submit(control, 2)
+        control_file = f"{applications}/{retained}/resume"
+        expected_pdf = self.client.get(control_file, headers=self.employer).data
+        self.assertTrue(expected_pdf.startswith(b"%PDF-"))
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+
+        def snapshot(path):
+            with closing(sqlite3.connect((folder / "test.db").as_uri() + "?mode=ro", uri=True)) as source:
+                with closing(sqlite3.connect(path)) as dest:
+                    source.backup(dest)
+
+        def apply_changes(client):
+            response = client.delete("/api/me/applications/" + withdrawn, headers=self.seeker)
+            self.assertEqual(response.status_code, 200)
+            refund = {"refunded": True, "payment_intent": paid["payment_intent"]}
+            for kind, obj in (("charge.refunded", refund), ("charge.refunded", refund),
+                              ("checkout.session.completed", paid),
+                              ("charge.dispute.created", {"payment_intent": "pi_fixture_unfulfilled"})):
+                self.assertEqual(client.post("/api/billing/webhook", **signed_test_event(kind, obj)).status_code, 200)
+
+        snapshot(candidate)
+        apply_changes(self.client)
+        snapshot(reference)
+        before = [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)]
+        differences = compare_restore(reference, candidate)
+        self.assertEqual({k: v for k, v in differences.items() if v}, {
+            "candidate_only_application_grants": 1,
+            "reference_only_reversed_payments": 2,
+            "reference_only_reversed_placements": 1,
+        })
+        self.assertEqual(before, [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)])
+
+        restored = create_app({**self.app.config, "SQLALCHEMY_DATABASE_URI": "sqlite:///" + str(candidate)})
+        client = agreed_client(restored)
+        apply_changes(client)
+        self.assertFalse(any(compare_restore(reference, candidate).values()))
+        self.assertEqual(client.get(f"{applications}/{withdrawn}/resume", headers=self.employer).status_code, 404)
+        self.assertEqual(client.get(control_file, headers=self.employer).data, expected_pdf)
+        self.assertEqual(client.get(f"/api/jobs/{job}").status_code, 404)
+        self.assertEqual(client.get("/api/banners").json, [])
+
+        # Equal row counts can hide a substituted grant or a partially restored public job deadline.
+        with closing(sqlite3.connect(candidate)) as db_copy:
+            db_copy.execute("UPDATE job_application SET id = ? WHERE id = ?", ("different-consent", retained))
+            db_copy.execute("UPDATE job_deadline SET expires_at = ? WHERE job_id = ?", (int(time.time()) + 86400, job))
+            db_copy.commit()
+        differences = compare_restore(reference, candidate)
+        self.assertEqual({k: v for k, v in differences.items() if v}, {
+            "candidate_only_application_grants": 1,
+            "reference_only_application_grants": 1,
+            "candidate_inconsistent_reversals": 1,
+        })
 
     def test_profile_download_matches_the_displayed_version(self):
         path = "/api/me/resume/download"

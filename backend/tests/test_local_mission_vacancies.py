@@ -66,6 +66,47 @@ class LocalMissionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(dfat.table_rows(soup(html.replace("in Hanoi", "overseas")), "Asia/Ho_Chi_Minh", "Hanoi"))
 
+    def test_brunei_reviewed_clock_requires_the_same_live_vacancy_and_application(self):
+        key = "8fec4fb1-9579-478e-a05a-ed7e66236aad"
+        title = "Public Diplomacy and Political Engagement Officer (Temporary Fixed-Term)"
+        date = "Sunday, 13 December 2026"
+        cutoff = int(datetime(2026, 12, 13, 15, 30, tzinfo=timezone.utc).timestamp())
+        original = f"https://dfatcareers.nga.net.au/?jati={key}"
+        site = dfat.CATALOG["dfatbn"]["site"]
+        heading = "<h2>Current vacancies</h2>"
+        header = "<tr><th>Closing date</th><th>Position title</th><th>Department</th><th>Status</th></tr>"
+        row = (f'<tr><td>{date}</td><td><a href="{original}">{title}</a></td>'
+               f'<td>{dfat.DEPARTMENT}</td><td>Advertised</td></tr>')
+        guide = ('<h2>Guidelines for applicants</h2><p>Applications should be submitted through the '
+                 '<a href="https://dfatcareers.nga.net.au/cp/index.cfm">online portal</a>.</p>')
+        markup = heading + "<table>" + header + row + "</table>" + guide
+
+        def collect(html, now=cutoff - 1):
+            page = soup(html + f'<a href="{dfat.TERMS}">Copyright</a>')
+            with patch.object(dfat, "page", return_value=page), patch.object(dfat.time, "time", return_value=now):
+                return list(dfat.fetch_dfat("dfatbn"))
+
+        job, = collect(markup)
+        self.assertEqual((job["id"], job["region"], job["expires_at"], job["apply_url"]),
+                         (key, "Bandar Seri Begawan", cutoff, site))
+        self.assertEqual(collect(markup, cutoff), [])
+        earlier = markup.replace(date, date + " 10:15 PM (Brunei Time)")
+        self.assertEqual(collect(earlier, cutoff - 4501)[0]["expires_at"], cutoff - 4500)
+        for excluded in (earlier, markup.replace(date, date + " 12:00 AM (Brunei Time)"),
+                         markup.replace(date, "Saturday, 12 December 2026"),
+                         markup.replace("Advertised", "Withdrawn"), markup.replace(row, ""),
+                         markup.replace(title, "Other post"), markup.replace(key, "eaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                         markup.replace(guide, ""), markup.replace("https://dfatcareers.nga.net.au/cp/", "https://example.com/cp/"),
+                         heading + "<p>There are currently no vacancies.</p>"):
+            with self.subTest(excluded=excluded):
+                self.assertEqual(collect(excluded), [])
+        self.assertEqual(collect(markup.replace(date, "Monday, 14 December 2026"), cutoff), [])
+        other, = collect(markup.replace(title, "Other post").replace(guide, ""), cutoff - 86400)
+        self.assertEqual((other["region"], other["apply_url"], other["expires_at"]),
+                         ("", original, cutoff - (23 * 3600 + 30 * 60)))
+        with self.assertRaisesRegex(ValueError, "recruitment"):
+            collect("<h2>Service temporarily unavailable</h2>")
+
     def test_eeas_uses_explicit_deadline_and_withholds_wrong_place_or_owner(self):
         url = eeas.HOST + "/delegations/aotearoa-new-zealand/example_en"
         html = (f'<html><head><link rel="canonical" href="{url[:-3]}?s=173"></head><body class="page-node-123">'

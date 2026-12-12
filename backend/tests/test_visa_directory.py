@@ -262,7 +262,7 @@ class VisaDirectoryTests(unittest.TestCase):
             data = self.client.get("/api/visa-directory").get_json()
             self.assertEqual({r["code"] for r in data["destinations"]}, set(COUNTRIES))
             self.assertEqual(data["verified"], len(GUIDES))
-            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE", "DE", "NL", "SE"} <= set(GUIDES))
+            self.assertTrue({"GB", "HK", "VN", "NZ", "AU", "CA", "US", "JP", "IE", "DE", "NL", "SE", "FI", "NO"} <= set(GUIDES))
             self.assertEqual(len(data["destinations"]), 250)
             gb = self.client.get("/boards/visas/GB")
             hk = self.client.get("/boards/visas/HK")
@@ -347,6 +347,42 @@ class VisaDirectoryTests(unittest.TestCase):
             self.client.post("/boards/visas/language",
                              data={"lang": "en", "mode": "guide", "code": "AU"})
             self.assertIn(b"legislation.gov.au/terms-of-use", au_page.data)
+            fi = self.client.get("/boards/visas/FI")
+            self.assertEqual(fi.status_code, 200)
+            for expected in (b"EUR 1,600", b"30 hours per week", b"719/2018",
+                             b"1336/2025", b"EUR 950", b"31 December 2026",
+                             b"Manual verification required", b"direct HTML returned only a navigation shell"):
+                self.assertIn(expected, fi.data)
+            self.assertNotIn(b"Automated access denied; manual verification required", fi.data)
+            self.assertNotIn(b"Guide not yet verified", fi.data)
+            self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "FI"})
+            localized = self.client.get("/boards/visas/FI")
+            for value in ("1.600 EUR", "30 giờ", "Phần Lan", "Cần xác minh thủ công"):
+                self.assertIn(value.encode(), localized.data)
+            self.client.post("/boards/visas/language", data={"lang": "en", "mode": "guide", "code": "FI"})
+            no = self.client.get("/boards/visas/NO")
+            self.assertEqual(no.status_code, 200)
+            for expected in (b"6-29a", b"NOK 341,373", b"NOK 28,448", b"up to six months",
+                             b"up to one year in total", b"20 hours", b"NOK 545,400", b"NOK 624,700",
+                             b"NOK 6,300", b"four-word code", b"Svalbard and Jan Mayen",
+                             b"Manual verification required"):
+                self.assertIn(expected, no.data)
+            self.assertNotIn(b"NOK 155,034", no.data)
+            self.assertNotIn(b"NOK 170,688", no.data)
+            self.assertNotIn(b"Guide not yet verified", no.data)
+            self.assertNotIn("SJ", GUIDES)
+            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/SJ").data)
+            self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "NO"})
+            localized = self.client.get("/boards/visas/NO")
+            for value in ("Na Uy", "341.373 NOK", "20 giờ", "sáu tháng", "Cần xác minh thủ công"):
+                self.assertIn(value.encode(), localized.data)
+            self.client.post("/boards/visas/language", data={"lang": "en", "mode": "guide", "code": "NO"})
+            nz = self.client.get("/boards/visas/NZ")
+            for expected in (b"1 June 2026", b"1 December 2026", b"Global Workforce Seasonal",
+                             b"Amendment-Circular-2026-12.pdf#page=8"):
+                self.assertIn(expected, nz.data)
+            self.assertNotIn("AX", GUIDES)
+            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/AX").data)
             for guide in GUIDES.values():
                 source_ids = {s["id"] for s in guide["sources"]}
                 self.assertEqual({c["topic"] for c in guide["claims"]}, {"visit", "business", "search", "transit", "study", "work", "fees"})
@@ -412,7 +448,8 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(data["published"], 0)
             response = self.client.get("/boards/visas/AU")
             self.assertEqual(response.status_code, 200)
-            self.assertIn(b"Automated access denied; manual verification required", response.data)
+            self.assertIn(b"Manual verification required", response.data)
+        self.assertIn(b"Automated access denied (HTTP 403", response.data)
 
     def test_us_access_denials_preserved_and_legal_source_candidate(self):
         data = self.client.get("/api/visa-directory").get_json()
@@ -449,6 +486,21 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertGreaterEqual(len(profile["required"]), 2)
         self.assertNotIn("nl-transit-body", nl)
         self.assertEqual(len(nl), 13)
+        no = by_code["NO"]["sources"]
+        self.assertEqual(len(no), 16)
+        self.assertEqual({s["id"] for s in no if s.get("monitoring") != "manual"}, {"no-schengen"})
+        ca = {s["id"]: s for s in by_code["CA"]["sources"]}
+        for source_id in ("ca-regulations", "ca-stay", "ca-business"):
+            self.assertEqual(ca[source_id]["status"], "manual")
+            self.assertIn("HTTP 403", ca[source_id]["monitoring_reason"])
+        nz = {s["id"]: s for s in by_code["NZ"]["sources"]}
+        self.assertNotEqual(nz["nz-aewv-english"].get("monitoring"), "manual")
+        self.assertEqual(nz["nz-aewv-circular-2026-12"]["status"], "manual")
+        fi = by_code["FI"]["sources"]
+        self.assertEqual(len(fi), 14)
+        self.assertEqual(sum(s.get("monitoring") == "manual" for s in fi), 12)
+        self.assertEqual({s["id"] for s in fi if s.get("monitoring") != "manual"},
+                         {"fi-schengen", "fi-fees-law"})
         vn = {s["id"]: s for s in by_code["VN"]["sources"]}
         for key in ("vn-exemption-44-canonical", "vn-exemption-229-canonical"):
             self.assertTrue(vn[key]["url"].startswith("https://baochinhphu.vn/"))
@@ -459,6 +511,20 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertNotEqual(vn["vn-exemption-325-government"].get("monitoring"), "manual")
         self.assertNotIn("vn-evisa-fees", vn)
         self.assertIn("vn-fees-28-government-table", vn)
+        for key in ("vn-fees-28-signed", "vn-digital-citizen-fees-117",
+                    "vn-exemption-mofa-prague"):
+            self.assertEqual(vn[key]["status"], "manual")
+        self.assertNotEqual(vn["vn-exemptions-v2"].get("monitoring"), "manual")
+        self.assertNotEqual(vn["vn-fees-28-government-table"].get("monitoring"), "manual")
+        claims = {claim["id"]: claim for claim in GUIDES["VN"]["claims"]}
+        fees = claims["vn-fees"]
+        self.assertEqual(fees["locators"]["vn-fees-28-signed"]["fragment"], "#page=8")
+        self.assertIn("117/2026/TT-BTC", fees["text"]["en"])
+        self.assertIn("người dưới 14 tuổi", fees["text"]["vi"])
+        visit = claims["vn-visit"]
+        self.assertIn("British National (Overseas)", visit["text"]["en"])
+        self.assertIn("Phú Quốc", visit["text"]["vi"])
+        self.assertIn("vn-exemption-mofa-prague", visit["sources"])
         de = by_code["DE"]["sources"]
         self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 2)
         self.assertTrue(all(s["status"] == "manual" for s in de if s.get("monitoring") == "manual"))

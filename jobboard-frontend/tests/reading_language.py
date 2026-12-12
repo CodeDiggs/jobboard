@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 from threading import Thread
+from time import time_ns
 from unittest.mock import patch
 
 from cryptography.fernet import Fernet
@@ -16,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 from extensions import db
 from utils.countries import COUNTRIES
-from models import Job, JobOrigin
+from models import Job, JobOrigin, SourceRefresh
 from render_app import create_web_app
 from utils import listing_translation
 
@@ -1239,6 +1240,7 @@ def run():
                     exercise_publisher_language_notice(browser, origin)
                     with app.app_context():
                         db.session.add_all([
+                            SourceRefresh(source="werkensx", started_ns=time_ns()),
                             Job(id=33, title="Senior Policy Officer (Engels)", country=COUNTRIES["SX"].name, region="",
                                 origin=JobOrigin(source="werkensx", external_id="33", active=True)),
                             Job(id=34, title="Senior beleidsmedewerker (Nederlands)", country="Curaçao", region="",

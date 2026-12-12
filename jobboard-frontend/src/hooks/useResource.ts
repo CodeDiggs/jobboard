@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useResource<T>(load: (key: string, signal: AbortSignal) => Promise<T>, key: string | null,
-                               liveRevision?: string) {
+                               liveRevision?: string, retryDelay?: (error: unknown, retry: number) => number | undefined) {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<{ key: string; attempt: number; data?: T; failed?: boolean }>();
   const refreshCurrent = useRef<(() => void) | null>(null);
@@ -13,6 +13,7 @@ export function useResource<T>(load: (key: string, signal: AbortSignal) => Promi
     const resourceKey = key;
     const controller = new AbortController();
     let timer: number | undefined;
+    let retries = 0;
     let fetching = false;
     let refreshPending = false;
 
@@ -26,11 +27,12 @@ export function useResource<T>(load: (key: string, signal: AbortSignal) => Promi
       try {
         const data = await load(resourceKey, controller.signal);
         if (!controller.signal.aborted) setResult({ key: resourceKey, attempt, data });
-      } catch {
+      } catch (error) {
         if (controller.signal.aborted) return;
         setResult(previous => live && previous?.key === resourceKey && previous.data !== undefined
           ? previous : { key: resourceKey, attempt, failed: true });
-        if (live) timer = window.setTimeout(refresh, 10000);
+        const delay = live ? 10000 : retryDelay?.(error, retries++);
+        if (delay !== undefined) timer = window.setTimeout(refresh, delay);
       } finally {
         fetching = false;
         if (refreshPending && !controller.signal.aborted) {
@@ -46,7 +48,7 @@ export function useResource<T>(load: (key: string, signal: AbortSignal) => Promi
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [key, load, attempt, live]);
+  }, [key, load, attempt, live, retryDelay]);
 
   useEffect(() => {
     // Catch up once after an in-flight request, even if several publishers updated.

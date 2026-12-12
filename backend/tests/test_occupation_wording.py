@@ -310,6 +310,56 @@ class OccupationWordingTests(unittest.TestCase):
         self.assertIsNone(institutional_section_title(
             listing_field({'source': 'eeasus', 'description': examples[1][1]}, 'description'), 'vi'))
 
+    def test_policy_portfolios_preserve_role_and_each_explicit_area(self):
+        from utils.translation_text import policy_portfolio_title
+
+        examples = {
+            "Policy Officer (Connectivity, Energy)": {
+                "en": "Policy Officer (Connectivity, Energy)",
+                "cs": "Pracovník pro tvorbu politik (Propojenost infrastruktury, Energetika)",
+                "de": "Referent für Politikentwicklung (Infrastrukturvernetzung, Energie)",
+                "es": "Especialista en políticas (Conectividad de infraestructuras, Energía)",
+                "fr": "Chargé de mission en politiques publiques (Connectivité des infrastructures, Énergie)",
+                "ms": "Pegawai dasar (Kesalinghubungan infrastruktur, Tenaga)",
+                "vi": "Chuyên viên chính sách (Kết nối hạ tầng, Năng lượng)",
+                "ja": "政策担当官（インフラ連結性、エネルギー）",
+                "zh-Hans": "政策专员（基础设施互联互通、能源）",
+                "zh-Hant": "政策專員（基礎設施互聯互通、能源）",
+            },
+        }
+        with Flask(__name__).app_context():
+            for original, expected in examples.items():
+                self.assertEqual(set(expected), set(LANGUAGES))
+                for source in ("enestam", "eeasus", "local"):
+                    for lang, value in expected.items():
+                        field = listing_field({"source": source, "title": original}, "title")
+                        self.assertEqual(policy_portfolio_title(field, lang), value)
+                        self.assertTrue(facts_preserved(original, value))
+                        for summary in (True, False):
+                            row = {"source": source, "title": original}
+                            listing_translation.translate_listings([row], lang, summary=summary)
+                            self.assertEqual(row["title"], original)
+                            self.assertEqual(row["translation"]["fields"].get("title", original), value)
+                            self.assertTrue(row["translation"]["complete"])
+        def title(text, target="vi"):
+            return policy_portfolio_title(listing_field({"source": "local", "title": text}, "title"), target)
+        self.assertEqual(title("Senior Policy Officer (Energy, Digital Connectivity)"),
+                         "Chuyên viên chính sách cấp cao (Năng lượng, Kết nối số)")
+        self.assertEqual(title("Policy Officer (Renewable Energy, Connectivity)"),
+                         "Chuyên viên chính sách (Năng lượng tái tạo, Kết nối hạ tầng)")
+        self.assertEqual(title("Policy Officer (Energy)"), "Chuyên viên chính sách (Năng lượng)")
+        for unknown in ("Policy Officer (Connectivity, Unknown portfolio)",
+                        "Policy Officer (Connectivity, Connectivity)",
+                        "Policy Officer (Connectivity or Energy)",
+                        "Policy Officer (Energy,)",
+                        "Policy Officer (Energy, Connectivity) (Engels)",
+                        "Policy Officer (Energy), Trade & Agriculture Section",
+                        "Policy Officer (Energy, Connectivity) - temporary",
+                        "Network Engineer (Connectivity, Energy)",
+                        "Policy Officer (Connectivity, Energy, B2)",
+                        "Policy Officer (Energy and transport)"):
+            self.assertIsNone(title(unknown), unknown)
+
     def test_institutional_hiring_titles_have_reviewed_all_language_senses(self):
         from utils.translation_text import institutional_section_title
 
