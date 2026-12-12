@@ -161,7 +161,10 @@ def my_orders(user):
 @market.post("/placements/<order_id>/checkout")
 @account("employer")
 def checkout(user, order_id):
-    return billing.checkout_session(owner_order(user, order_id))
+    order = owner_order(user, order_id)
+    data = payload() if request.is_json else {}
+    # Older dashboards opened sandbox checkout without specifying a mode.
+    return billing.checkout_session(order, expected_mode=data.get("checkout_mode", "test"))
 
 
 @market.post("/billing/portal")
