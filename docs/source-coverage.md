@@ -22,6 +22,31 @@ A signed-out visitor opened each posting from the government index and opened th
 
 The hourly check matches the open-data row to the current employer index, a dated workplace-specific PDF and the blank application form. The source uses the start of the local closing date when the employer gives no time. A withdrawn notice, missing live index entry, closed record or missing official application document drops out at the next complete check. An incomplete inventory or temporary server error cannot extend the deadline or the 24-hour freshness limit. The release request covers the directorate’s own Nouméa vacancies. [Release queue and applicant evidence](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652469520)
 
+### Production release and applicant verification
+
+Render marked [PR #271](https://github.com/CodeDiggs/jobboard/pull/271) live on commit `6804cb15` at 13:45:17 UTC. Its first automatic import published three vacancies at 13:45:30.910 UTC. From the signed-out Vietnamese homepage, each Nouméa card led through its detail and Apply button to the employer PDF. The three live documents matched the licensed originals. [HR careers job 177376](https://ijoboard.com/api/jobs/177376) · [Recruitment job 177377](https://ijoboard.com/api/jobs/177377) · [Archivist job 177375](https://ijoboard.com/api/jobs/177375) · [Deployment](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcekv7k9v7es73bkpjgg)
+
+At 13:46:04 UTC all 138 eligible codes in the directory matched the rendered homepage. New Caledonia was the sole addition to the 13:31 sample and had three indexed jobs and two public resource links. The Wallis and Futuna bookmark still had one referral and zero counted jobs. Direct public API checks of the 91 positive-count markets finished at 13:48:41 UTC. [Market records](publisher-market-routes.csv) · [Live New Caledonia bookmark](https://ijoboard.com/?country=NC) · [Wallis and Futuna bookmark](https://ijoboard.com/?country=WF)
+
+| Strongest applicant route | Markets |
+| --- | ---: |
+| Indexed vacancy | 81 |
+| Website-only vacancy | 12 |
+| Verified widget | 45 |
+| **Visible** | **138** |
+| Directory referrals only | 73 |
+| Configured widget without verified availability | 37 |
+| No route | 2 |
+| **Hidden** | **112** |
+
+The independently observed production cutover produced 28 HTTP 502 responses from 13:44:45.600 to 13:45:20.373 UTC. These are the same events recorded by Site Reliability. Live plans, portal readiness, webhook route and guest health checks recovered. Site Reliability observed three clean rounds. The Vietnamese recruitment and HR careers titles need contextual wording, and the archivist title remained in French. Translation owns the follow-up. [Shared incident](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7652680198) · [Reliability verification](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652684160) · [Publisher verification and Translation handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652696014)
+
+### Wallis employer application and permission inquiry
+
+The territorial employment service, SITAS, marked L’Escale – Beauté & Spa’s part-time beauty and wellness position open on Wallis through February 28, 2027. The notice gives the island and no town or closing hour. A signed-out visitor opened the employer’s posting and the job-specific form with its CV upload and submit control. The separate education ministry notice for a February 2027 teaching start had given applicants only 15 days from its July publication. [SITAS vacancy](https://sitas.info/offres-demploi/entry/7761/) · [Education ministry notice](https://www.education.gouv.fr/bo/2026/Hebdo27/MENH2616056V)
+
+The territorial administration identifies the SITAS Secretariat as a public contact. The publisher’s terms reserve unauthorized reproduction and distribution and identify Digital Pacifika as operator. After checking Zoho, business Gmail and the existing ledger, iJobBoard sent the first fee-free rights inquiry from its support mailbox. Zoho marked it delivered at 13:42 UTC. Publisher acknowledgment, reuse permission, an authorized mechanism for withdrawals and board publication are outstanding. [Official contact](https://www.wallis-et-futuna.gouv.fr/index.php/Services-de-l-Etat-et-du-Territoire/Les-autres-services-de-l-Etat-et-du-Territoire/Service-de-l-Inspection-du-Travail-et-des-Affaires-Sociales-SITAS) · [Publisher terms](https://sitas.info/mentions-legales/) · [Coordinator receipt](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652637204)
+
 ### Guinea and NAV follow-up
 
 The Guinea worker published one opening in each of five hourly snapshots from 09:06:31 through 13:09:49 UTC. Its workplace and original form remained accessible. Svalbard and Jan Mayen had zero vacancies, two referrals and no verified collection at 13:31 UTC. NAV granted website reuse, acknowledged the access issue and received the invited December 11 technical follow-up. At this check the registered-consumer endpoint still returned HTTP 401. Sixteen retries from 09:24:17 through 13:09:25 UTC were spaced about 15 minutes apart. The code confirms the documented endpoint and bearer header. The cause of the rejection remains unconfirmed. [Hosted Guinea vacancy](https://ijoboard.com/api/jobs/177238) · [NAV guide](https://navikt.github.io/pam-stilling-feed/) · [Site Reliability handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652318797)

@@ -18,7 +18,7 @@ AZ,Azerbaijan,Widget without verified availability,Widget without verified avail
 BA,Bosnia and Herzegovina,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
 BB,Barbados,Directory referrals only,Directory referrals only,0,0,,,3,3,Directory referrals only,0,,3
 BD,Bangladesh,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,2,2,Verified widget,0,unvacancies.org,2
-BE,Belgium,Indexed vacancy,Indexed vacancy,24116,24126,,,4,4,Indexed vacancy,25066,,4
+BE,Belgium,Indexed vacancy,Indexed vacancy,24116,24126,,,4,4,Indexed vacancy,25065,,4
 BF,Burkina Faso,Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
 BG,Bulgaria,Indexed vacancy,Indexed vacancy,1,1,,,1,1,Indexed vacancy,1,,1
 BH,Bahrain,Indexed vacancy,Indexed vacancy,3,3,,,2,2,Indexed vacancy,3,,2
@@ -159,7 +159,7 @@ MX,Mexico,Indexed vacancy,Indexed vacancy,18,18,,,5,5,Indexed vacancy,18,,5
 MY,Malaysia,Indexed vacancy,Indexed vacancy,1,1,,,5,5,Indexed vacancy,1,,5
 MZ,Mozambique,Indexed vacancy,Indexed vacancy,1,1,unvacancies.org,unvacancies.org,2,2,Indexed vacancy,1,unvacancies.org,2
 NA,Namibia,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Verified widget,0,unvacancies.org,2
-NC,New Caledonia,Indexed vacancy,Indexed vacancy,3,3,,,1,1,Directory referrals only,0,,1
+NC,New Caledonia,Indexed vacancy,Indexed vacancy,3,3,,,1,1,Indexed vacancy,3,,2
 NE,Niger,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 NF,Norfolk Island,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 NG,Nigeria,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,6,6,Verified widget,0,unvacancies.org,6
@@ -195,7 +195,7 @@ SA,Saudi Arabia,Widget without verified availability,Widget without verified ava
 SB,Solomon Islands,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
 SC,Seychelles,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 SD,Sudan,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,2,2,Verified widget,0,unvacancies.org,2
-SE,Sweden,Indexed vacancy,Indexed vacancy,41163,41163,,,2,2,Indexed vacancy,41824,,2
+SE,Sweden,Indexed vacancy,Indexed vacancy,41163,41163,,,2,2,Indexed vacancy,41826,,2
 SG,Singapore,Indexed vacancy,Indexed vacancy,9,9,,,4,4,Indexed vacancy,9,,4
 SH,"Saint Helena, Ascension and Tristan da Cunha",Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
 SI,Slovenia,Website-only vacancy,Website-only vacancy,0,0,ACER,ACER,3,3,Website-only vacancy,0,ACER,3
