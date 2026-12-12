@@ -5,12 +5,13 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect
 
 from hanoi_campaign import APPLY, EVENTS, TAGS
-from marketplace_consent import login, register, run_browser_case
+from marketplace_consent import login, register, run_browser_case, upload
 from marketplace_placements import confirm_checkout, draft
 from reading_language import agreed_context
 from agreed_client import agreed_client
 from extensions import db
 from models import Job, JobDeadline, JobOrigin, JobPlace, SourceRefresh
+from test_marketplace import signed_test_event
 from utils.listing_version import mark_listings_changed
 
 HANOI = "/?country=VN&job=172036"
@@ -266,6 +267,76 @@ def direct(browser, origin, app):
         print("Standard employer copy, clipboard fallback, guest login, private draft and closed order passed.")
 
 
+def refund(browser, origin, app):
+    # Exercise the real webhook handler against Marketplace's simulated provider and disposable database.
+    app.config.update(JOBBOARD_ENV="production", STRIPE_SECRET_KEY="sk_live_fixture",
+                      STRIPE_WEBHOOK_SECRET="whsec_fixture", PUBLIC_APP_URL="https://board.example")
+    api = agreed_client(app)
+    receiver = app.test_client(use_cookies=False)
+    _, employer, password = register(api, "employer", "refund-owner")
+    _, seeker, _ = register(api, "seeker", "private-applicant")
+    order = draft(api, employer, "standard", "CA", "Fixture reversible vacancy")
+    paid = confirm_checkout(api, employer, order, receiver)
+    active, = api.get("/api/placements", headers=employer).json
+    assert active["status"] == "active" and active["amount"] == 2900
+    job_id = active["job_id"]
+    path = f"/api/jobs/{job_id}"
+    application = api.post(path + "/applications", headers=seeker, json={
+        "consent": True, "name": "Private fixture name", "resume_version": upload(api, seeker, 1)})
+    assert application.status_code == 201
+    private = (order["id"], paid["payment_intent"], paid["id"], "refund-owner@example.invalid",
+               application.json["id"], "Private fixture name", "private-applicant@example.invalid", "fixture-1.pdf")
+
+    with browser.new_context(locale="en-US") as owner, browser.new_context(locale="en-US") as guest:
+        isolate(owner, origin)
+        isolate(guest, origin)
+        desk = owner.new_page()
+        login(desk, origin, "/?view=employer", "refund-owner@example.invalid", password)
+        row = desk.locator("#my-placements li").filter(has_text=order["title"])
+        row.get_by_role("button", name="Copy job link").click()
+        expect(row.get_by_role("button", name="Link copied")).to_be_visible()
+        saved = desk.evaluate("navigator.clipboard.readText()")
+        assert saved == origin + f"/?country=CA&job={job_id}"
+        page = guest.new_page()
+
+        def check_public(expected):
+            # Inspect the signed-out browser's actual requests after the normal agreement.
+            with page.expect_response(lambda r: urlsplit(r.url).path == path) as detail, \
+                    page.expect_response(lambda r: urlsplit(r.url).path == "/api/jobs") as listings:
+                if expected == 200:
+                    accept(page, saved)
+                    modal = page.get_by_role("dialog")
+                    expect(modal.locator("h2")).to_have_text(order["title"])
+                    expect(modal.get_by_role("button", name="Log in to apply")).to_be_visible()
+                else:
+                    unavailable(page, saved)
+            expect(page).to_have_url(saved)
+            response = detail.value
+            assert response.status == expected, response.status
+            assert listings.value.status == 200
+            assert any(j["id"] == job_id for j in listings.value.json()["jobs"]) == (expected == 200)
+            contents = response.text() + listings.value.text() + page.content()
+            assert all(value not in contents for value in private)
+            if expected == 200:
+                assert response.json()["application_method"] == "direct"
+                assert not {"payment_intent", "session_id", "amount", "owner_id", "applicants",
+                            "applications", "email", "resume", "filename"}.intersection(response.json())
+            else:
+                assert order["title"] not in contents
+
+        check_public(200)
+        reversal = {"payment_intent": paid["payment_intent"], "refunded": True, "livemode": paid["livemode"]}
+        for kind, payload in (("charge.refunded", reversal), ("checkout.session.completed", paid)):
+            event = signed_test_event(kind, payload, event_id="evt_link_" + kind)
+            assert receiver.post("/api/billing/webhook", **event).status_code == 200
+            desk.get_by_role("button", name="Refresh", exact=True).click()
+            expect(row.locator(".order-status")).to_have_text("reversed")
+            expect(row.locator(".copy-job-link")).to_have_count(0)
+            check_public(404)
+        print("Same Standard URL returned 200, 404, 404 across refund and late completion. "
+              "No copy action after refresh and no private data in the guest URL, page or detail.")
+
+
 def exercise(browser, origin, app):
     seed(app)
     publisher(browser, origin, app)
@@ -275,3 +346,5 @@ def exercise(browser, origin, app):
 
 if __name__ == "__main__":
     run_browser_case(exercise)
+    # Give the simulated webhook flow its own customer records and payment mode.
+    run_browser_case(refund)
