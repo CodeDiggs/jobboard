@@ -13,7 +13,7 @@ from utils.mission_editions import DAY, MISSION_SOURCES
 from utils.partner_availability import available_collections
 from utils.source_policy import CATALOG, authorized, grant_digest, grants
 
-FRESH_INDEXED_SOURCES = MISSION_SOURCES | {"werkensx"}
+FRESH_INDEXED_SOURCES = MISSION_SOURCES | {"drhfpnc", "werkensx"}
 
 
 def mark_listings_changed():
