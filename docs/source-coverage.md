@@ -8,7 +8,32 @@ The EU Delegation to Guinea published one funded graduate traineeship in its Pol
 
 A signed-out visitor could download the employer’s blank Word application for citizens of the host country. Applicants send the completed form, a Europass CV and a motivation letter to the recruitment mailbox in the notice with the specified subject. The board links to those instructions. Its hourly check confirms both the current vacancy and the application document. A complete empty index, withdrawn notice, or removed, redirected or unusable application removes the listing on the next successful check. A temporary server failure cannot extend either the original deadline or the 24-hour freshness limit. [Employer’s form](https://www.eeas.europa.eu/sites/default/files/2026/documents/Formulaire%20de%20candidature%20pour%20stage%20subventionn%C3%A9%202027_Citoyen%20local.docx)
 
-At 08:45 UTC production returned 250 markets, 138 eligible for the homepage. Guinea had zero counted jobs, two referrals and no verified collection. At 08:52 UTC an isolated import through the normal publisher and applicant routes returned one indexed record in Guinea, with the original employer link and citizenship restriction. The live country-row ledger continues to reflect the last production observation. The new indexed record awaits its coordinated release. [Country bookmark](https://ijoboard.com/?country=GN) · [Publisher pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7648557143)
+At 08:45 UTC production returned 250 markets, 138 eligible for the homepage. Guinea had zero counted jobs, two referrals and no verified collection. At 08:52 UTC an isolated import through the normal publisher and applicant routes returned one indexed record in Guinea, with the original employer link and citizenship restriction. At that time the new indexed record was awaiting release. [Country bookmark](https://ijoboard.com/?country=GN) · [Publisher pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7648557143)
+
+### Guinea release and current coverage
+
+The first scheduled production import published [job 177238](https://ijoboard.com/api/jobs/177238) at 09:06:31 UTC on December 12. From the signed-out Vietnamese homepage, Guinea opened the credited vacancy with the citizenship restriction, and Apply opened the original employer instructions and downloadable local-citizen Word form. The [Guinea bookmark](https://ijoboard.com/?country=GN) has one indexed vacancy and three external resource links. The employer’s deadline, the next successful hourly withdrawal check and the 24-hour freshness limit govern when it leaves the board. [Employer instructions](https://www.eeas.europa.eu/delegations/guinea/stage-subventionne-pour-jeunes-diplomes-au-sein-de-la-delegation-de-lue-en-republique-de-guinee_en) · [Released change](https://github.com/CodeDiggs/jobboard/pull/265) · [Coordinator verification](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7648887552)
+
+At 09:07:01 UTC the live directory contained all 250 country codes. Its 139 eligible codes matched the rendered homepage exactly. Guinea was the only new visible market against the 08:45 sample. The direct job API checks for positive country counts finished at 09:10:32 UTC. The latest fields in the country ledger record this census. [Country-by-country evidence](publisher-market-routes.csv)
+
+| Strongest applicant route | Markets |
+| --- | ---: |
+| Indexed vacancy, including the licensed Le Forem collection | 82 |
+| Website-only vacancy | 12 |
+| Verified widget | 45 |
+| **Visible** | **139** |
+| Configured widget without verified availability | 37 |
+| Directory referrals only | 72 |
+| No route | 2 |
+| **Hidden** | **111** |
+
+The deployment produced 51 HTTP 502 responses in the observed window from 09:05:41.122 through 09:06:23.898. That count includes probes. All five writes in the release review were visitor agreements and returned 200. Three subsequent rounds passed health, plans, the billing webhook OPTIONS and the Guinea applicant record. Six separate live billing checks passed, including the four employer prices. [Site Reliability handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7648887552) · [Render deployment](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcegsd8jo6nc73c1hbeg)
+
+## Albania project vacancy and reuse inquiry · December 12, 2026
+
+EU4LEA2 is recruiting an international organised crime investigation expert for its project office in Tirana. Applicants must be EU citizens who serve or have served in EU Member State law enforcement. The signed-out notice gives December 21 with no hour and instructs candidates to email an English cover letter and detailed English CV with a specified subject. The Italian Ministry of the Interior leads the implementing partners. The project claims responsibility for its material. The existing EEAS permission for EU-owned content does not establish project permission. [Published vacancy](https://www.eeas.europa.eu/delegations/albania/vacancy-permanent-expert-organized-crime-investigation-eu4lea2_en) · [Project and public contact](https://eu4lea.eu/)
+
+Zoho confirmed delivery of a first permission inquiry to the project's public office at 09:02 UTC. Acknowledgment and a rights decision are outstanding. There is no approved widget, feed, refresh or withdrawal method. Albania had two directory referrals, zero indexed vacancies and no verified collection in the production sample. Its existing country links stay available. [Albania bookmark](https://ijoboard.com/?country=AL)
 
 ## Guatemala applicant routes and publisher permissions · December 12, 2026
 

@@ -18,7 +18,7 @@ AZ,Azerbaijan,Widget without verified availability,Widget without verified avail
 BA,Bosnia and Herzegovina,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
 BB,Barbados,Directory referrals only,Directory referrals only,0,0,,,3,3,Directory referrals only,0,,3
 BD,Bangladesh,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,2,2,Verified widget,0,unvacancies.org,2
-BE,Belgium,Indexed vacancy,Indexed vacancy,24116,24126,,,4,4,Indexed vacancy,24800,,4
+BE,Belgium,Indexed vacancy,Indexed vacancy,24116,24126,,,4,4,Indexed vacancy,24873,,4
 BF,Burkina Faso,Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
 BG,Bulgaria,Indexed vacancy,Indexed vacancy,1,1,,,1,1,Indexed vacancy,1,,1
 BH,Bahrain,Indexed vacancy,Indexed vacancy,3,3,,,2,2,Indexed vacancy,3,,2
@@ -36,7 +36,7 @@ BV,Bouvet Island,No route,No route,0,0,,,0,0,No route,0,,0
 BW,Botswana,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 BY,Belarus,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 BZ,Belize,Website-only vacancy,Website-only vacancy,0,0,Work in Belize,Work in Belize,2,2,Website-only vacancy,0,Work in Belize,2
-CA,Canada,Indexed vacancy,Indexed vacancy,44,44,unvacancies.org,unvacancies.org,4,4,Indexed vacancy,45,unvacancies.org,4
+CA,Canada,Indexed vacancy,Indexed vacancy,44,44,unvacancies.org,unvacancies.org,4,4,Indexed vacancy,48,unvacancies.org,4
 CC,Cocos (Keeling) Islands,Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
 CD,"Congo, The Democratic Republic of the",Widget without verified availability,Widget without verified availability,0,0,,,2,2,Verified widget,0,unvacancies.org,2
 CF,Central African Republic,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Indexed vacancy,5,,2
@@ -44,18 +44,18 @@ CG,Congo,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,2,2
 CH,Switzerland,Indexed vacancy,Indexed vacancy,3,3,unvacancies.org,unvacancies.org,6,6,Indexed vacancy,3,unvacancies.org,6
 CI,Côte d'Ivoire,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Verified widget,0,unvacancies.org,2
 CK,Cook Islands,Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
-CL,Chile,Website-only vacancy,Website-only vacancy,264,264,unvacancies.org,unvacancies.org,5,5,Website-only vacancy,253,unvacancies.org,5
+CL,Chile,Website-only vacancy,Website-only vacancy,264,264,unvacancies.org,unvacancies.org,5,5,Website-only vacancy,254,unvacancies.org,5
 CM,Cameroon,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,3,3,Verified widget,0,unvacancies.org,3
 CN,China,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,2,2,Verified widget,0,unvacancies.org,2
 CO,Colombia,Website-only vacancy,Website-only vacancy,12,12,unvacancies.org,unvacancies.org,5,5,Website-only vacancy,15,unvacancies.org,5
 CR,Costa Rica,Website-only vacancy,Website-only vacancy,1,1,,,3,3,Website-only vacancy,1,,3
-CU,Cuba,Indexed vacancy,Indexed vacancy,12,12,,,2,2,Indexed vacancy,12,,2
+CU,Cuba,Indexed vacancy,Indexed vacancy,12,12,,,2,2,Indexed vacancy,10,,2
 CV,Cabo Verde,Indexed vacancy,Indexed vacancy,1,1,,,2,2,Indexed vacancy,1,,2
 CW,Curaçao,Indexed vacancy,Indexed vacancy,1,1,,,1,1,Indexed vacancy,3,,1
 CX,Christmas Island,Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
 CY,Cyprus,Indexed vacancy,Indexed vacancy,14,14,,,1,1,Indexed vacancy,14,,1
 CZ,Czechia,Indexed vacancy,Indexed vacancy,39297,39297,,,3,3,Indexed vacancy,39090,,3
-DE,Germany,Indexed vacancy,Indexed vacancy,1232,1232,,,5,5,Indexed vacancy,1268,unvacancies.org,5
+DE,Germany,Indexed vacancy,Indexed vacancy,1232,1232,,,5,5,Indexed vacancy,1257,unvacancies.org,5
 DJ,Djibouti,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
 DK,Denmark,Indexed vacancy,Indexed vacancy,11,11,unvacancies.org,unvacancies.org,3,3,Indexed vacancy,11,unvacancies.org,3
 DM,Dominica,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
@@ -75,7 +75,7 @@ FM,"Micronesia, Federated States of",Directory referrals only,Directory referral
 FO,Faroe Islands,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 FR,France,Indexed vacancy,Indexed vacancy,15127,15127,unvacancies.org,unvacancies.org,3,3,Indexed vacancy,14680,unvacancies.org,3
 GA,Gabon,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
-GB,United Kingdom,Indexed vacancy,Indexed vacancy,5679,5679,,,4,4,Indexed vacancy,5531,,4
+GB,United Kingdom,Indexed vacancy,Indexed vacancy,5679,5679,,,4,4,Indexed vacancy,5523,,4
 GD,Grenada,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 GE,Georgia,Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
 GF,French Guiana,Indexed vacancy,Indexed vacancy,390,390,,,1,1,Indexed vacancy,385,,1
@@ -84,13 +84,13 @@ GH,Ghana,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,5,5
 GI,Gibraltar,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 GL,Greenland,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 GM,Gambia,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
-GN,Guinea,Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
+GN,Guinea,Directory referrals only,Directory referrals only,0,0,,,2,2,Indexed vacancy,1,,3
 GP,Guadeloupe,Indexed vacancy,Indexed vacancy,49,49,,,1,1,Indexed vacancy,48,,1
 GQ,Equatorial Guinea,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
 GR,Greece,Indexed vacancy,Indexed vacancy,4,4,,,1,1,Indexed vacancy,3,,1
 GS,South Georgia and the South Sandwich Islands,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 GT,Guatemala,Widget without verified availability,Widget without verified availability,0,0,,,4,4,Widget without verified availability,0,,4
-GU,Guam,Indexed vacancy,Indexed vacancy,58,58,,,1,1,Indexed vacancy,59,,1
+GU,Guam,Indexed vacancy,Indexed vacancy,58,58,,,1,1,Indexed vacancy,57,,1
 GW,Guinea-Bissau,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 GY,Guyana,Indexed vacancy,Indexed vacancy,1,1,,,3,3,Indexed vacancy,1,,3
 HK,Hong Kong,Verified widget,Verified widget,0,0,Jobee,Jobee,4,4,Verified widget,0,Jobee,4
@@ -108,11 +108,11 @@ IO,British Indian Ocean Territory,Directory referrals only,Directory referrals o
 IQ,Iraq,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Verified widget,0,unvacancies.org,2
 IR,Iran,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
 IS,Iceland,Indexed vacancy,Indexed vacancy,1,1,,,2,2,Indexed vacancy,1,,2
-IT,Italy,Indexed vacancy,Indexed vacancy,48,48,unvacancies.org,unvacancies.org,3,3,Indexed vacancy,48,unvacancies.org,3
-JE,Jersey,Indexed vacancy,Indexed vacancy,267,267,,,1,1,Indexed vacancy,267,,1
+IT,Italy,Indexed vacancy,Indexed vacancy,48,48,unvacancies.org,unvacancies.org,3,3,Indexed vacancy,46,unvacancies.org,3
+JE,Jersey,Indexed vacancy,Indexed vacancy,267,267,,,1,1,Indexed vacancy,249,,1
 JM,Jamaica,Widget without verified availability,Widget without verified availability,0,0,,,3,3,Widget without verified availability,0,,3
 JO,Jordan,Indexed vacancy,Indexed vacancy,1,1,unvacancies.org,unvacancies.org,3,3,Indexed vacancy,1,unvacancies.org,3
-JP,Japan,Indexed vacancy,Indexed vacancy,292,292,,,10,10,Indexed vacancy,292,,10
+JP,Japan,Indexed vacancy,Indexed vacancy,292,292,,,10,10,Indexed vacancy,284,,10
 KE,Kenya,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,8,8,Verified widget,0,unvacancies.org,8
 KG,Kyrgyzstan,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
 KH,Cambodia,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,2,2,Verified widget,0,unvacancies.org,2
@@ -120,7 +120,7 @@ KI,Kiribati,Directory referrals only,Directory referrals only,0,0,,,1,1,Director
 KM,Comoros,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
 KN,Saint Kitts and Nevis,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 KP,North Korea,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
-KR,South Korea,Indexed vacancy,Indexed vacancy,40,40,,,2,2,Indexed vacancy,41,,2
+KR,South Korea,Indexed vacancy,Indexed vacancy,40,40,,,2,2,Indexed vacancy,36,,2
 KW,Kuwait,Indexed vacancy,Indexed vacancy,6,6,,,3,3,Indexed vacancy,6,,3
 KY,Cayman Islands,Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
 KZ,Kazakhstan,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
@@ -177,10 +177,10 @@ PF,French Polynesia,Indexed vacancy,Indexed vacancy,3,3,,,2,2,Indexed vacancy,3,
 PG,Papua New Guinea,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,2,2,Verified widget,0,unvacancies.org,2
 PH,Philippines,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,6,6,Verified widget,0,unvacancies.org,6
 PK,Pakistan,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,3,3,Verified widget,0,unvacancies.org,3
-PL,Poland,Indexed vacancy,Indexed vacancy,2761,2761,,,4,4,Indexed vacancy,2749,,4
+PL,Poland,Indexed vacancy,Indexed vacancy,2761,2761,,,4,4,Indexed vacancy,2741,,4
 PM,Saint Pierre and Miquelon,Indexed vacancy,Indexed vacancy,1,1,,,1,1,Indexed vacancy,1,,1
 PN,Pitcairn,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
-PR,Puerto Rico,Indexed vacancy,Indexed vacancy,124,124,,,3,3,Indexed vacancy,113,,3
+PR,Puerto Rico,Indexed vacancy,Indexed vacancy,124,124,,,3,3,Indexed vacancy,106,,3
 PS,"Palestine, State of",Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,2
 PT,Portugal,Indexed vacancy,Indexed vacancy,1,1,,,3,3,Indexed vacancy,1,,3
 PW,Palau,Directory referrals only,Directory referrals only,0,0,,,4,4,Directory referrals only,0,,4
@@ -195,7 +195,7 @@ SA,Saudi Arabia,Widget without verified availability,Widget without verified ava
 SB,Solomon Islands,Widget without verified availability,Widget without verified availability,0,0,,,2,2,Widget without verified availability,0,,2
 SC,Seychelles,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 SD,Sudan,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,2,2,Verified widget,0,unvacancies.org,2
-SE,Sweden,Indexed vacancy,Indexed vacancy,41163,41163,,,2,2,Indexed vacancy,41729,,2
+SE,Sweden,Indexed vacancy,Indexed vacancy,41163,41163,,,2,2,Indexed vacancy,41746,,2
 SG,Singapore,Indexed vacancy,Indexed vacancy,9,9,,,4,4,Indexed vacancy,9,,4
 SH,"Saint Helena, Ascension and Tristan da Cunha",Directory referrals only,Directory referrals only,0,0,,,2,2,Directory referrals only,0,,2
 SI,Slovenia,Website-only vacancy,Website-only vacancy,0,0,ACER,ACER,3,3,Website-only vacancy,0,ACER,3
@@ -231,14 +231,14 @@ TZ,Tanzania,Widget without verified availability,Widget without verified availab
 UA,Ukraine,Indexed vacancy,Indexed vacancy,1,1,unvacancies.org,unvacancies.org,5,5,Indexed vacancy,1,unvacancies.org,5
 UG,Uganda,Indexed vacancy,Indexed vacancy,1,1,unvacancies.org,unvacancies.org,5,5,Indexed vacancy,1,unvacancies.org,5
 UM,United States Minor Outlying Islands,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
-US,USA,Indexed vacancy,Indexed vacancy,13632,13632,unvacancies.org,unvacancies.org,12,12,Indexed vacancy,14011,unvacancies.org,12
+US,USA,Indexed vacancy,Indexed vacancy,13632,13632,unvacancies.org,unvacancies.org,12,12,Indexed vacancy,12935,unvacancies.org,12
 UY,Uruguay,Website-only vacancy,Website-only vacancy,6,6,,,4,4,Website-only vacancy,6,,4
 UZ,Uzbekistan,Verified widget,Verified widget,0,0,unvacancies.org,unvacancies.org,2,2,Verified widget,0,unvacancies.org,2
 VA,Holy See (Vatican City State),Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 VC,Saint Vincent and the Grenadines,Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
 VE,Venezuela,Website-only vacancy,Website-only vacancy,2,2,,,3,3,Website-only vacancy,2,,3
 VG,"Virgin Islands, British",Directory referrals only,Directory referrals only,0,0,,,1,1,Directory referrals only,0,,1
-VI,"Virgin Islands, U.S.",Indexed vacancy,Indexed vacancy,14,14,,,1,1,Indexed vacancy,14,,1
+VI,"Virgin Islands, U.S.",Indexed vacancy,Indexed vacancy,14,14,,,1,1,Indexed vacancy,12,,1
 VN,Vietnam,Indexed vacancy,Indexed vacancy,1,1,,,9,9,Indexed vacancy,1,unvacancies.org,9
 VU,Vanuatu,Directory referrals only,Directory referrals only,0,0,,,3,3,Directory referrals only,0,,3
 WF,Wallis and Futuna,Indexed vacancy,Indexed vacancy,1,1,,,1,1,Indexed vacancy,1,,1
