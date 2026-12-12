@@ -3,8 +3,10 @@ import time
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+import requests
 import stripe
-from flask import abort, current_app
+from flask import abort, after_this_request, current_app, request
+from itsdangerous import TimestampSigner
 from sqlalchemy.exc import IntegrityError
 
 from extensions import db
@@ -16,6 +18,8 @@ from utils.application_policy import checkout_hold
 # Two full Swedish publications took about 29 seconds. Give only the initial
 # reservation on the hosted checkout pool enough time to outlast that work.
 DRAFT_RESERVATION_MS = 35_000
+CHECKOUT_HINT = "ijoboard.checkout"
+HINT_SECONDS = 300
 
 PLANS = {
     "standard": ("Standard", 30, "A job listing with applications and résumé downloads."),
@@ -33,8 +37,14 @@ def stripe_mode():
     return None
 
 
-def stripe_client():
-    return stripe.StripeClient(current_app.config["STRIPE_SECRET_KEY"], max_network_retries=1)
+def stripe_client(*, read_only=False):
+    # A 307/308 can replay a POST below Stripe's retry loop. Do not follow
+    # redirects from the provider API. Only opt into retries for retrievals.
+    session = requests.Session()
+    session.max_redirects = 0
+    return stripe.StripeClient(current_app.config["STRIPE_SECRET_KEY"],
+                               http_client=stripe.RequestsClient(session=session),
+                               max_network_retries=1 if read_only else 0)
 
 
 def checkout_ready():
@@ -102,6 +112,20 @@ def create_session(sessions, client, order, base):
     common = {"mode": "payment", "client_reference_id": order.id, "metadata": meta,
               "success_url": base + "&checkout=return", "cancel_url": base + "&checkout=cancel"}
     options = {"idempotency_key": f"placement-{order.id}-{attempt}"}
+    # An old Checkout may already exist under this key. Only a new, authenticated
+    # click after a parameter conflict can use its original card-only payload.
+    signer = TimestampSigner(current_app.config["JWT_SECRET_KEY"],
+        salt=f"ijoboard.checkout.v1:{order.owner_id}:{order.id}:{attempt}:{stripe_mode()}")
+    hint = request.cookies.get(CHECKOUT_HINT)
+    if hint and signer.validate(hint, max_age=HINT_SECONDS):
+        @after_this_request
+        def clear_hint(response):
+            response.delete_cookie(CHECKOUT_HINT, path=request.path, secure=True, httponly=True, samesite="Strict")
+            return response
+
+        return sessions.create({**common, "payment_method_types": ["card"],
+            "line_items": [{"quantity": 1, "price_data": line}]}, options=options)
+
     item = {**line, "product_data": {**line["product_data"], "description": f"{order.days}-day placement"}}
     params = {**common, "customer": customer_for_checkout(order.owner_id, client),
               "line_items": [{"quantity": 1, "price_data": item}],
@@ -112,10 +136,13 @@ def create_session(sessions, client, order, base):
     try:
         return sessions.create(params, options=options)
     except stripe.IdempotencyError:
-        # A previous release could have created an older session and lost its response.
-        # Replay its exact parameters under the original key to recover that purchase.
-        return sessions.create({**common, "payment_method_types": ["card"],
-            "line_items": [{"quantity": 1, "price_data": line}]}, options=options)
+        @after_this_request
+        def remember_conflict(response):
+            response.set_cookie(CHECKOUT_HINT, signer.sign(b"legacy").decode(), max_age=HINT_SECONDS,
+                                path=request.path, secure=True, httponly=True, samesite="Strict")
+            return response
+
+        abort(409, "Checkout is temporarily unavailable. Retry this placement.")
 
 
 def reserve_draft(order):
@@ -167,15 +194,18 @@ def checkout_session(order, *, expected_mode):
     db.session.refresh(order)
     if order.status != "pending" or order.attempt != attempt:
         abort(409, "This placement has changed. Refresh your placements.")
-    client = stripe_client()
+    saved_session_id = order.session_id
+    client = stripe_client(read_only=bool(saved_session_id))
     sessions = client.v1.checkout.sessions
     base = current_app.config["PUBLIC_APP_URL"].rstrip("/") + "/?view=employer"
-    saved_session_id = order.session_id
     try:
         if saved_session_id:
             session = sessions.retrieve(saved_session_id).to_dict()
         else:
             session = create_session(sessions, client, order, base).to_dict()
+    except stripe.IdempotencyError:
+        # A conflicting customer or legacy request must not trigger another write.
+        abort(409, "A hosted checkout could not be opened.")
     except stripe.StripeError:
         abort(503, "Checkout is temporarily unavailable. Retry this placement.")
     if session.get("livemode") is not (stripe_mode() == "live"):
