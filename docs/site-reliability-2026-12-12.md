@@ -358,3 +358,113 @@ The first two minute memory samples on the new instance were 237,383,680 and 207
 | #273 | 13:52:00–13:54:25 | 145 | 32 | 13 | 35.230 s |
 
 The intervals measure the first to last observed failure, with automated probes included. Other workers may report these same events. Do not add the overlapping observations together.
+
+## Billing and imports at handoff · IJB-SRE-0089
+
+[Pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7659952450) on the existing stream. Main and the reliability branch reached `3aaccefe` through a fast-forward after the record-only #274. Render still served #273. From 13:58:10 to 21:09:30 UTC the checked request logs contained no POST, PUT, PATCH, DELETE or 500/502/503/504. Three plans reads took at most 31 ms. Three region reads took up to 7,426 ms and four country reads up to 4,563 ms. These small samples motivated direct comparisons.
+
+At 15:37:06.572 the Swedish full publication began. The incremental updater reported a locked database at :22.049. The full edition published 41,951 listings at :35.650, a 29.078 s write. No edge request overlapped that write, so it could not establish first-checkout behavior. NAV logged 28 deferred refreshes with HTTP 401 between 14:09 and 20:55. The credential issue remains with Publisher and the owner. No credential was read or changed. Sampled five-minute highs were 0.072 of 0.5 CPU and 331,927,550 of 536,870,900 bytes. The live six-step readiness probe at 21:11 returned plans request `707eb659-87a9-48ad`.
+
+## Visa and Translation replacements · IJB-SRE-0090 and IJB-SRE-0093
+
+[Visa #262](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7660192103) · [Visa billing](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7660196772) · [Translation clearance](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660196501) · [Translation #215](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7660261142) · [Translation billing](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7660261362) · [Return to the coordinator](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660261546)
+
+Visa and Translation each merged their own code once. Reliability observed both. The Visa merge tree matched the tested head. The Translation merge differed from its tested head only by the coordinator log in #276. For each incident, fetch with eight seconds of padding on each side and deduplicate by log ID. Then keep only timestamps at or after the start and before the end. Distinct request IDs also matched the row counts. These totals include automated checks, including probes by other workers. Count each deployment once across streams.
+
+| UTC measurement | Visa #262 | Translation #215 |
+| --- | ---: | ---: |
+| Serving merge | [78a917ad](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcerifh5efls73e1qp1g) | [48f58127](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcernaqfngtc73en42j0) |
+| Interval | 21:14:30–21:16:50 | 21:24:55–21:27:03 |
+| HTTP 502s / requests | 33 / 266 | 87 / 314 |
+| Observed failures | 21:15:22.55–21:16:17.508 | 21:25:47.120–21:26:39.935 |
+| TERM | 21:15:22.315 | 21:25:45.059 |
+| Master exit | 21:15:24.039 | 21:25:46.368 |
+| Next command | 21:16:05.707 | 21:26:25.340 |
+| Exit to command | 41.668 s | 38.972 s |
+| Listener | 21:16:10.530 | 21:26:29.629 |
+| Render live | 21:16:11.932 | 21:26:34.129 |
+| HTTP 502s after live | 9 | 8 |
+| Separate HTTP 499s | 2 | 19 |
+
+All Visa failures were GETs. At 21:22 the JS bytes matched the built index bundle, the signed-out gate returned 303/428, and two further rounds passed for plans, banners, health and webhook OPTIONS. The first event-stream check stopped at the connection greeting and failed its assertion. A new client read through the first data frame and matched the ID and data to revision `2a4714e5e289b3c340035a14`.
+
+On Translation, 39 matched probes included 17 of the failures, five plans GETs, six health GETs and six webhook OPTIONS. At 21:26:34.6 plans succeeded while health and OPTIONS returned 502. Three complete rounds passed at :43, :52 and 21:27:01. At Render, plans took 16/8/3 ms and OPTIONS 14/5/10 ms. A later plan check took 4.743 seconds end to end and only 7 ms at Render. A concurrent region request took 20.634 seconds and a country read took 16.146 seconds. The separate pool continued to serve billing. The 499s included eight country and three region requests. Their individual cancellation causes are unknown.
+
+Both recoveries included live-mode readiness and portal flags with preview off, the four expected prices and durations, 250 markets, NC/GN/CV/BE listing pages and details, the separate Belgian collection, 14 of 250 visa guides including Norway, Atom and the listing stream. Belgium had 77 indexed plus 25,004 licensed listings. The Translation stream matched `9ad63f74885f3a5e725520d9`. The receipt POST in each independent synthetic visit was performed once. These checks did not send payments or real webhook events. The Translation team's [external source check](https://github.com/CodeDiggs/jobboard/issues/203#issuecomment-7660264019) and GitHub's failed live workflows remain distinct from guest and billing recovery.
+
+## Regional lookup experiment · IJB-SRE-0091 and IJB-SRE-0094
+
+[Candidate #277](https://github.com/CodeDiggs/jobboard/pull/277) · [queue](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660261546) · [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49028319995) · [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49028319922)
+
+The first fixture concatenated numbers before taking the remainder. It collapsed distinct region labels. Discard that run. The corrected fixture uses parentheses around each remainder, and the measured SQL uses bound parameters after literal compilation left a placeholder. The test database contained 120,000 synthetic roles with 2,400-character descriptions, 30,000 secondary locations, 80,000 deadlines, inactive rows, aliases and benefit flags. Both SQLite 3.46.1 and 3.53.1 already pushed country constraints down to indexes on the old query in this environment. Splitting the union saved little. Forcing materialization increased the six-job NC query from under 1 ms to over 100 ms. A separate exclusion list for the country directory would have duplicated policy and its limited timing gain did not justify the risk. No change to country counts or caching.
+
+The selected query asks whether an eligible job exists for each distinct indexed pair of country spelling and region. One statement covers primary and extra workplaces. It reuses the listing visibility query for current grants, source editions, active status, deadlines and freshness. Static regions and separate collections are unchanged. An eligible location elsewhere with the same name cannot qualify a hidden pair.
+
+| Synthetic region route | Before median, ms | Candidate median, ms | Same response digest |
+| --- | ---: | ---: | --- |
+| US | 55.7 | 11.0 | yes |
+| Sweden | 198.0 | 20.8 | yes |
+| New Caledonia | 8.5 | 9.6 | yes |
+
+Three local requests per route. The small-market difference was 1.1 ms in the slower direction. Two directory and two listing responses also retained their digests. Both SQLite versions returned identical sets on the SQL probe. These timings depend on data distribution, machine and concurrent load.
+
+[Initial tested tree](https://github.com/CodeDiggs/jobboard/commit/b253c3274c244030f2585e1a99fb122d2ebf6150) on top of #215 ran 376 backend tests. All 29 Marketplace tests passed, with 375 passes overall and one optional Mozilla model test skipped. The independent ranking control used Marketplace fixtures, a single legacy US job and sequential simulated Featured, Spotlight and Standard completions. A newer ordinary row with a second location followed. The page returned Spotlight 3, Featured 2, ordinary 5, Standard 4, ordinary 1 exactly once. After all three refunds and late completions only 5 and 1 remained. Their regions persisted, while the three paid-only regions vanished. No live paid record was needed.
+
+## Import, first checkout and a lost provider response · IJB-SRE-0092 and IJB-SRE-0095
+
+[Billing report](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7660233599) · [Reproduction](site-reliability/rehearse_checkout_overlap.py)
+
+Use the project backend requirements and psycopg 3.3.10, with PostgreSQL 16.2 binaries on PATH for the second store. Run from the repository root as an unprivileged user with assertions enabled. The script creates temporary stores, a synthetic employer, a private Standard draft and a fake provider. It uses the hosted app configuration and replaces the HTTP adapter with a local responder. No production snapshot, payment credential or live card is needed.
+
+```sh
+python docs/site-reliability/rehearse_checkout_overlap.py --size 501
+python docs/site-reliability/rehearse_checkout_overlap.py
+python docs/site-reliability/rehearse_checkout_overlap.py --store sqlite --hold-through-timeout
+```
+
+After the first 250-row flush, start a reservation and verify that a reader still sees one older vacancy, the previous region and the old count. Hold the PostgreSQL writer until the checkout response arrives. On SQLite, confirm the reservation is waiting and release the writer. Lose the simulated response after one provider session request. Verify one customer send, one session send, attempt 1 pending, zero payment records and no automatic resend. Create a replacement app over the same store and verify the entire new snapshot with the additional location. Deliberately resume with the same session key and payload. A signed completion plus duplicate must create one payment and job. Refund and redeliver completion. Both app instances must return 404 for the withdrawn listing.
+
+| 41,951 rows | SQLite write, s | SQLite first response, s | PostgreSQL write, s | PostgreSQL first response, s |
+| --- | ---: | ---: | ---: | ---: |
+| First run | 9.381 | 9.274 | 36.659 | 0.042 |
+| Repeat on #277 | 8.706 | 8.570 | 33.981 | 0.022 |
+
+The 503 is intentional in these runs. It measures time to a lost response, not time to complete payment. Both 501-row controls also passed. The writer durations include the controlled hold. These are two Flask application instances with new connection pools in a single process. Previous process retirement trials are recorded separately.
+
+With the additional hold on SQLite, the unmodified reservation timed out after 35.056 s. The app returned 503 with a ten-second retry advisory, kept the draft at attempt 1, restored the normal ten-second database wait and sent zero provider requests. Publication took 43.839 s including that hold. A deliberate action after publication then exercised the lost-response scenario and the same recovery checks passed. No service or storage migration was performed.
+
+## Brunei release · IJB-SRE-0096
+
+[Priority](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660308452) · [Readiness](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660337963) · [Recovery](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7660390527) · [Billing](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7660390702) · [Coordinator handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660393944)
+
+Publisher released the time-sensitive vacancy before the regional optimization. The [official notice](https://bruneidarussalam.highcommission.gov.au/bnei/employment.html) advertised the officer vacancy with a December 13 deadline. The external portal requested human verification. Publisher supplied the closing hour. No application was submitted. The deploy published one listing at 21:35:29.200. The public listing and detail for 134846 twice returned the deadline of December 13, 15:30 UTC.
+
+[Render 8ac56194](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcerrkp42hec73flccag) received TERM at 21:34:57.837, master exit at :58.739 and the next command 23.190 s later at 21:35:21.929. Listener at :25.829 and live at :30.146. Between 21:34:00 and 21:36:00 there were 45 gateway errors out of 161 unique requests, nine matching our probes and four after the marker. First at 21:34:58.299, last at 21:35:35.575. The final revision GET failure followed a successful plan response by 125 ms. Three full rounds passed at :35, :47 and :59. The six-step readiness check passed with plans `c88e407d-936a-43fe`.
+
+After adding Brunei to the local guest verifier I inadvertently used the last market's indexed total for the Belgian sum. The first assertion failed. I corrected it to keep the Belgian subtotal separately. The repeat matched 77 indexed plus 25,004 licensed jobs, both details, all three NC vacancies, GN, CV, BN, the exact JS, guest gate, visa directory, Atom and stream `fe463f6a0bc4c2aa18c1deb6`. The application needed no correction for this check.
+
+## Combined region release and observed results · IJB-SRE-0097–0099
+
+[Release claim](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660413419) · [Pull request #277](https://github.com/CodeDiggs/jobboard/pull/277) · [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49029142371) · [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49029142359) · [Recovery](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7660464437) · [Billing](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7660464633) · [Return](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7660464814)
+
+Combined `a29a24cc` included Brunei with only the [region route](../backend/routes/job_routes.py) and [its tests](../backend/tests/test_country_directory.py) changed. The full local run passed 376 of 377 tests with the optional Mozilla model test skipped. Both PR checks and the isolated paid-order control passed. After Publisher returned the window, a fresh live preflight passed with plans `a1038a67-e9f4-4d17`. The final check found 81 EU Careers listings published at 21:38:33.107. No open publication or payment write was observed. The guarded merge `3576a893` had the same tree `05101bb0e1f2ab38a1d117ea14afabcac9b4af45`. The permanent branch fast-forwarded to it.
+
+[One automatic deployment](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcertqe7bikc739p30l0) received TERM at 21:39:32.896, stopped the master at :34.098 and started the next command 27.146 seconds later at 21:40:01.244. The listener opened at :05.026. Render marked live at :06.184. The padded interval trimmed to 21:38:35–21:40:46 contained 200 unique requests and 42 HTTP 502s from 21:39:36.277 to 21:40:12.301. Nine matched our checks. Six occurred after the live marker. Four POSTs recorded anonymous agreements. No payment write appeared.
+
+Three simultaneous rounds at 21:40:18, :30 and :42 returned HTTP 200. Render times were 3/2/3 ms for live plans, 4/5/5 ms for health and 2/4/4 ms for webhook OPTIONS. Six independent readiness steps passed with plan request `838e806c-67de-45b7`. Portal ready, preview disabled, USD 29/59/99 for 30 days and USD 49 for seven. One later plans check took 5.418 s end to end but only 3 ms at Render. The first memory sample was 240,918,530 bytes of 536,870,900. At 21:41:07.517 the Moldova publisher completed 481 rows. No additional observed 500/502/503/504 through 21:41:22.
+
+### Matched comparison
+
+Repeat SE, US, NC reads twice in that order, with one second between requests and directory, version and pricing checks between rounds. Record the Render request IDs. Compare the first 16 hexadecimal characters of SHA-256 over Python's default JSON serialization of each list. Check the first 20 ordered vacancy IDs for Sweden and the US and all three NC IDs. Three further rounds used US, NC, SE order, with a one-second interval, pricing and OPTIONS. All compared rounds on #279 and #277 returned revision `fe463f6a0bc4c2aa18c1deb6`. The numbers below are request durations at Render in milliseconds.
+
+| Market | #215, earlier | #279, immediate baseline | #277, first pair | #277, follow-up | Regions | Region digest |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Sweden | 6,215 / 6,974 | 741 / 522 | 32 / 71 | 60 / 40 / 29 | 21 | `993f40c1a07e98da` |
+| US | 7,390 / 3,654 | 538 / 626 | 1,463 / 20 | 21 / 20 / 43 | 52 | `13aa542fb6f2b2a2` |
+| New Caledonia | 7,444 / 2,626 | 610 / 660 | 19 / 19 | 18 / 18 / 21 | 1 | `7dc01551ac3fe0b1` |
+
+The paired six-request median fell from 618 to 26 ms. The slower first US read `934786df-eed9-4433` overlapped country requests lasting up to 3.201 s. Other cold country reads reached 3.284 s. The second US read took 20 ms. The follow-up nine ranged from 18 to 60 ms. Country directory reads for the matched visits took 9/9 and 11/14 ms. This small repeated sample cannot isolate hosting variance, concurrent requests, disk caching or the effect of a cold directory rebuild.
+
+The 250-market directory, sampled result totals (SE 41,854, US 12,935, NC 3), region digests and first-page order for 43 jobs agreed. No paid job appeared in the sample. NC 177377, 177376 and 177375, Brunei 134846 with the stated deadline, Guinea, Cabo Verde and Belgium remained accessible. The fresh session verified the gate, JS bundle bytes, banners, 25,004 separately licensed Belgian jobs, 14 visa guides, Atom and matching stream. The final rehearsal script also passed the 501 and 41,951 controls on the combined source. The latter writes took 8.424 s on SQLite and 33.030 s on PostgreSQL, with the simulated loss at 8.271 and 0.027 s respectively.
+
+The next operational work is to separate cold country counts from regional lookup costs and continue the storage handoff rehearsal. A [disk-backed deployment](https://render.com/docs/deploys#zero-downtime-deploys) still has a gap before the next process starts. None of the region results establishes continuous availability during that gap.
