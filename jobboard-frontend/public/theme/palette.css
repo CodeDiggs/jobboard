@@ -55,6 +55,16 @@
   --featured: #e0e5d5;
 }
 
+/* Standalone documents work before the appearance script loads and with scripting disabled. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: Canvas; --panel: Canvas; --raised: ButtonFace; --field: Field;
+    --ink: CanvasText; --muted: CanvasText; --cyan: LinkText; --cyan-hover: LinkText;
+    --line: GrayText; --line-strong: GrayText; --accent-soft: Canvas; --accent-line: GrayText;
+  }
+}
+
 .theme-choice {
   min-height: 44px;
   max-width: 100%;

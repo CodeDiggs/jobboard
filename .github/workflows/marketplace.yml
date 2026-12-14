@@ -18,6 +18,22 @@ on:
       - 'jobboard-frontend/src/components/JobModal.tsx'
       - 'jobboard-frontend/src/components/JobCard.tsx'
       - 'jobboard-frontend/src/market.ts'
+      - 'jobboard-frontend/index.html'
+      - 'jobboard-frontend/public/theme/appearance.js'
+      - 'jobboard-frontend/public/theme/palette.css'
+      - 'jobboard-frontend/src/components/ThemeToggle.tsx'
+      - 'jobboard-frontend/src/components/TopNav.tsx'
+      - 'jobboard-frontend/src/context/AuthContext.tsx'
+      - 'backend/app/templates/publisher_controls.html'
+      - 'backend/app/templates/acer.html'
+      - 'backend/app/templates/visitor_terms.html'
+      - 'backend/utils/reader_pages.py'
+      - 'backend/routes/visa_directory.py'
+      - 'backend/routes/visitor_terms.py'
+      - 'backend/routes/workinbelize_website.py'
+      - 'backend/routes/acer_website.py'
+      - 'backend/tests/test_publisher_updates.py'
+      - 'jobboard-frontend/tests/account_appearance.py'
       - 'jobboard-frontend/tests/marketplace_consent.py'
       - 'jobboard-frontend/tests/marketplace_checkout.py'
       - 'jobboard-frontend/tests/marketplace_placements.py'
@@ -43,6 +59,9 @@ jobs:
       - run: npm --prefix jobboard-frontend ci --include=dev
       - run: npm --prefix jobboard-frontend run build
       - run: python -m playwright install --with-deps chromium
+      - working-directory: backend
+        run: python -m unittest discover -s tests -p test_publisher_updates.py
+      - run: python jobboard-frontend/tests/account_appearance.py
       - run: python jobboard-frontend/tests/marketplace_consent.py
       - run: python jobboard-frontend/tests/marketplace_checkout.py
       - run: python jobboard-frontend/tests/marketplace_placements.py
