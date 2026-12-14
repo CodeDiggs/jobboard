@@ -1,0 +1,41 @@
+name: Live six-occupation audit
+on:
+  pull_request:
+    paths:
+      - 'jobboard-frontend/tests/live_six_occupations.py'
+      - '.github/workflows/live-six-occupations.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'jobboard-frontend/tests/live_six_occupations.py'
+      - '.github/workflows/live-six-occupations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python jobboard-frontend/tests/live_six_occupations.py --source-only
+  guest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Observe current deployment, not candidate
+        if: github.event_name == 'pull_request'
+        run: python jobboard-frontend/tests/live_six_occupations.py --baseline
+      - name: Verify candidate actually deployed
+        if: github.event_name != 'pull_request'
+        run: python jobboard-frontend/tests/live_six_occupations.py
