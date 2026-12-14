@@ -70,7 +70,7 @@ CARE_TEAM = re.compile(r"vi söker en (?P<role>[\w -]+?) med erfarenhet av (?P<s
 DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
 # Used only to disambiguate exact glossary entries. Employers can write the rest of a
 # listing in any language, including within the same publisher's feed.
-TITLE_VOCABULARIES = {"leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "fr", "platsbanken": "sv", "werkennl": "nl", "taiwanjobs": "zh-Hant"}
+TITLE_VOCABULARIES = {"drhfpnc": "fr", "leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "fr", "platsbanken": "sv", "werkennl": "nl", "taiwanjobs": "zh-Hant"}
 
 SWEDISH_ASSIGNMENT_TITLE = re.compile(r'(?P<role>[^.!?\n]{1,100}?)\s+[-–—]\s+(?P<assignment>uppdrag i .{1,120})')
 TAIWAN_EVENT = re.compile(r'《(?P<date>[0-9]{1,2}/[0-9]{1,2})(?P<station>艋舺|信義|北投|西門|景美|南港|內湖)站小徵》\s*')
@@ -148,6 +148,25 @@ RECRUITMENT_WANTED = re.compile(
     re.I)
 
 
+# Objectmanager can denote other operational roles. Require real-estate employer
+# context and, if a place is stated in the title, corroboration by the listing.
+PROPERTY_OBJECT_ROLE = re.compile(r"Objectmanager(?:\s+(?P<place>[^\W\d_][\w'’ -]{0,79}))?", re.I)
+PROPERTY_EMPLOYER = re.compile(r"\b(?:rijksvastgoedbedrijf|vastgoedbedrijf|vastgoedbeheer|vastgoedmanagement)\b", re.I)
+
+
+def property_management_context(row):
+    match = PROPERTY_OBJECT_ROLE.fullmatch((row.get("title") or "").strip())
+    if not match or not PROPERTY_EMPLOYER.search(row.get("company") or ""):
+        return None
+    place = match["place"]
+    if not place:
+        return ""
+    names = [part.strip() for location in (row, *row.get("locations", []))
+             for value in (location.get("region"), location.get("country"))
+             if isinstance(value, str) for part in value.split(",")]
+    return place if any(occupation_key(place) == occupation_key(name) for name in names) else None
+
+
 def recruitment_place(row):
     match = RECRUITMENT_WANTED.fullmatch((row.get("title") or "").strip())
     if not match or len(occupation_terms().get(occupation_key(match["role"]), {}).get("en", ())) != 1:
@@ -200,6 +219,8 @@ def listing_field(row, kind, *, title_description=None):
     domain = ''
     if kind == 'title' and needs_relief_context(row) and clinical_social_work(title_description or row.get('description')):
         domain = 'clinical'
+    if kind == 'title' and (property_place := property_management_context(row)) is not None:
+        domain, confirmed = 'property_management', property_place
     return ListingField(kind, row[kind], hint, source, employer, confirmed, domain=domain)
 
 
@@ -862,6 +883,19 @@ def recruitment_wanted_title(field, target):
     return value if facts_preserved(field.text, value) else None
 
 
+def property_management_title(field, target):
+    if field.kind != "title" or field.domain != "property_management" or target not in LANGUAGES:
+        return None
+    match = PROPERTY_OBJECT_ROLE.fullmatch(field.text.strip())
+    if not match or (match["place"] or "") != field.context:
+        return None
+    role = occupation_title(field._replace(text="Property manager", language="en", context="", domain=""), target)
+    if role is None:
+        return None
+    value = role + (" – " + match["place"] if match["place"] else "")
+    return value if facts_preserved(field.text, value) else None
+
+
 def reviewed_occupation(field, target):
     value = (czech_occupation_title(field, target) or occupation_title(field, target) or hiring_title(field, target)
              or french_heavy_vehicle_title(field, target) or subject_teacher_title(field, target)
@@ -880,7 +914,7 @@ def fixed_translation(field, target):
                  or eeas_traineeship_title(field, target) or institutional_section_title(field, target)
                  or policy_portfolio_title(field, target)
                  or named_employer_title(field, target) or recruitment_wanted_title(field, target)
-                 or reviewed_occupation(field, target))
+                 or property_management_title(field, target) or reviewed_occupation(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)
             role = reviewed_occupation(role_field, target)
