@@ -27,8 +27,8 @@ def sign_in(page, email, password):
     expect(header.get_by_role("button", name="Log out", exact=True)).to_be_visible()
 
 
-def contrast(select):
-    return select.evaluate("""element => {
+def contrast(element, background_selector=None):
+    return element.evaluate("""(element, backgroundSelector) => {
       function luminance(color) {
         const rgb = color.match(/[\\d.]+/g).slice(0, 3).map(n => {
           const s = Number(n) / 255;
@@ -36,10 +36,11 @@ def contrast(select):
         });
         return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
       }
-      const style = getComputedStyle(element);
-      const pair = [luminance(style.color), luminance(style.backgroundColor)].sort((a, b) => b - a);
-      return (pair[0] + 0.05) / (pair[1] + 0.05);
-    }""")
+      const background = backgroundSelector ? element.closest(backgroundSelector) : element;
+      const colors = [getComputedStyle(element).color, getComputedStyle(background).backgroundColor];
+      const [lighter, darker] = colors.map(luminance).sort((a, b) => b - a);
+      return (lighter + 0.05) / (darker + 0.05);
+    }""", background_selector)
 
 
 def exercise(browser, origin, app):
@@ -48,8 +49,28 @@ def exercise(browser, origin, app):
         gate = no_script.new_page()
         gate.goto(origin + "/boards/visas")
         expect(gate.locator("html")).to_have_css("color-scheme", "light")
+
+        # Declining in another tab makes the original form stale. The server displays its retry message.
+        other = no_script.new_page()
+        other.goto(origin + "/agreement")
+        other.locator('button[value="decline"]').click()
+        other.close()
+        gate.get_by_role("checkbox").check()
+        with gate.expect_response(lambda res: res.url.endswith("/agreement") and res.request.method == "POST") as retry:
+            gate.get_by_role("button", name="I agree and continue").click()
+        assert retry.value.status == 403
+        warning = gate.get_by_role("alert")
+        expect(warning).to_be_visible()
+        for scheme in ("dark", "light"):
+            gate.emulate_media(color_scheme=scheme)
+            expect(gate.locator("html")).to_have_css("color-scheme", scheme)
+            ratio = contrast(warning, ".agreement-panel")
+            assert ratio >= 4.5, f"{scheme} agreement retry text contrast is {ratio:.2f}:1"
+            print(f"Guest agreement retry text measured {ratio:.2f}:1 in {scheme} mode with scripting disabled.")
+
         gate.get_by_role("checkbox").check()
         gate.get_by_role("button", name="I agree and continue").click()
+        expect(gate).to_have_url(origin + "/boards/visas")
         expect(gate.locator("html")).to_have_css("color-scheme", "light")
         gate.emulate_media(color_scheme="dark")
         expect(gate.locator("html")).to_have_css("color-scheme", "dark")
