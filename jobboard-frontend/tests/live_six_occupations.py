@@ -148,6 +148,13 @@ def check_case(page, case, baseline, revision, width, observed_revision):
     first_ui = card.locator(".job-title").inner_text()
     detail = open_detail(page, card, lambda r: matches_detail(r, jid)).json()
     check_identity(detail, case)
+    if source == "werkensx":
+        # Record the actual public context of the prior failed title. Do not
+        # infer an invented town, fetch private data or log the description.
+        emit("OCCUPATION PROPERTY CONTEXT", id=jid, width=width,
+             card={key: row.get(key) for key in ("source", "company", "country", "region")},
+             detail={key: detail.get(key) for key in ("source", "company", "country", "region")},
+             locations=detail.get("locations", []))
     dialog = page.get_by_role("dialog")
     heading = dialog.get_by_role("heading", level=2)
     expect(heading).to_have_text(title_of(detail), timeout=60000)
