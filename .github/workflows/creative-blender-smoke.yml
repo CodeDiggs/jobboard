@@ -30,6 +30,9 @@ jobs:
           s.render.engine = 'CYCLES'
           s.cycles.device = 'CPU'
           s.cycles.samples = 8
+          s.cycles.use_denoising = False
+          for layer in s.view_layers:
+              layer.cycles.use_denoising = False
           s.render.resolution_x = 320
           s.render.resolution_y = 180
           s.render.resolution_percentage = 100
