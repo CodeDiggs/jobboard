@@ -77,17 +77,27 @@ def publisher(browser, origin, app):
         signals = []
         page.on("response", lambda res: signals.append((urlsplit(res.url).path, res.status)) if EVENTS in res.url else None)
         assert context.request.get(origin + "/api/jobs/172036").status == 428
-        accept(page, origin + HANOI)
+        with page.expect_response(lambda res: urlsplit(res.url).path == "/api/jobs/172036") as detail:
+            accept(page, origin + HANOI)
+        listing = detail.value.json()
+        assert listing["id"] == 172036 and listing["title"] == TITLE
+        displayed = listing.get("translation", {}).get("fields", {}).get("title", TITLE)
         modal = page.get_by_role("dialog")
         apply = modal.locator("a.primary-button")
         expect(apply).to_have_attribute("href", APPLY)
         expect(modal.locator(".job-facts")).to_contain_text("CC BY 4.0")
         expect(page.locator("html")).to_have_attribute("lang", "vi")
-        expect(modal.locator("h2")).to_contain_text(TITLE)
+        expect(modal.locator("h2")).to_have_text(displayed)
         assert modal.evaluate("el => el.scrollWidth <= el.clientWidth")
         # Before any tap or scroll, the employer action must fit inside the dialog.
         expect(apply).to_be_in_viewport(ratio=1)
         expect(modal.locator(".copy-job-link button")).to_be_visible()
+        if displayed != TITLE:
+            modal.get_by_role("button", name="Xem bản gốc").tap()
+            expect(modal.locator("h2")).to_have_text(TITLE)
+            expect(apply).to_have_attribute("href", APPLY)
+            modal.get_by_role("button", name="Xem bản dịch").tap()
+            expect(modal.locator("h2")).to_have_text(displayed)
         modal.get_by_role("button", name="Đóng", exact=True).click()
         expect(page).to_have_url(origin + "/?country=VN")
         original = origin + "/?country=VN&region=Hanoi" + TAGS + "page&ijb_test=1"
@@ -116,7 +126,9 @@ def publisher(browser, origin, app):
         page.goto(origin + HANOI)
         page.reload()
         expect(page.locator(".job-card")).to_have_count(25)
-        expect(page.locator(".job-card").filter(has_text=TITLE)).to_have_count(0)
+        for title in {TITLE, displayed}:
+            expect(page.locator(".job-card").filter(has_text=title)).to_have_count(0)
+        expect(modal.locator("h2")).to_have_text(displayed)
         expect(apply).to_have_attribute("href", APPLY)
         expect(page.locator("html")).to_have_attribute("lang", "vi")
         with page.expect_popup() as untagged:
@@ -130,6 +142,7 @@ def publisher(browser, origin, app):
         expect(apply).to_have_attribute("href", APPLY)
         page.reload()
         expect(page.locator("html")).to_have_attribute("lang", "en")
+        expect(modal.locator("h2")).to_have_text(TITLE)
         print("Vietnamese mobile, consent, source, region, history and page-two reload passed. "
               "Test-only signals: one view, one employer click. Untagged: none.")
 
