@@ -1,0 +1,60 @@
+name: Creative Blender CPU capability check
+on:
+  push:
+    branches: ['marketing/brand-campaign']
+    paths: ['.github/workflows/creative-blender-smoke.yml']
+permissions: {}
+jobs:
+  dummy-frame:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Install pinned Ubuntu Blender package
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender=4.0.2+dfsg-1ubuntu8
+          dpkg-query -W blender blender-data
+          blender --version
+      - name: Render one generic test frame with CPU Cycles
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/creative-smoke.py <<'PY'
+          import bpy
+          from mathutils import Vector
+          bpy.ops.object.select_all(action='SELECT')
+          bpy.ops.object.delete(use_global=False)
+          s = bpy.context.scene
+          s.render.engine = 'CYCLES'
+          s.cycles.device = 'CPU'
+          s.cycles.samples = 8
+          s.render.resolution_x = 320
+          s.render.resolution_y = 180
+          s.render.resolution_percentage = 100
+          s.render.image_settings.file_format = 'PNG'
+          s.render.filepath = '/tmp/creative-smoke.png'
+          bpy.ops.mesh.primitive_plane_add(size=10)
+          bpy.ops.mesh.primitive_uv_sphere_add(radius=0.8, location=(0,0,0.8))
+          bpy.ops.object.light_add(type='AREA', location=(2,-3,5))
+          light = bpy.context.object
+          light.data.energy = 650
+          light.data.shape = 'DISK'
+          light.data.size = 4
+          light.rotation_euler = (Vector((0,0,0.8)) - light.location).to_track_quat('-Z','Y').to_euler()
+          bpy.ops.object.camera_add(location=(4,-6,3))
+          camera = bpy.context.object
+          camera.rotation_euler = (Vector((0,0,0.8)) - camera.location).to_track_quat('-Z','Y').to_euler()
+          s.camera = camera
+          bpy.ops.render.render(write_still=True)
+          PY
+          blender --background --factory-startup --python-exit-code 1 --python /tmp/creative-smoke.py
+          python3 - <<'PY'
+          import hashlib, struct, pathlib
+          b=pathlib.Path('/tmp/creative-smoke.png').read_bytes()
+          assert b[:8] == b'\x89PNG\r\n\x1a\n'
+          assert struct.unpack('>II',b[16:24]) == (320,180)
+          print('Validated dummy frame: 320x180; sha256=' + hashlib.sha256(b).hexdigest())
+          PY
+          rm -f /tmp/creative-smoke.py /tmp/creative-smoke.png
