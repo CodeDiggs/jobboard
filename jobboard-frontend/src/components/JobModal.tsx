@@ -73,6 +73,8 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
   }
   if (signingIn) return <AuthDialog mode="login" onClose={() => setSigningIn(false)} />;
   const publisherOnly = full.application_method === "publisher";
+  const shortNotice = publisherOnly && !!url && !full.description;
+  const copyLink = <CopyJobLink id={full.id} country={full.country_code ?? (full.source === "leforem" ? "BE" : full.country)} />;
   const fields = showOriginal ? {} : translation?.fields ?? {};
   const title = fields.title ?? shown.title;
   const pay = fields.salary_text ?? jobPay(shown, language);
@@ -80,7 +82,7 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
     <div className="modal-heading"><div>
       {shown.company && <p className="company">{shown.company}</p>}<h2>{title}</h2>
     </div><button className="close-button" aria-label={t("Close")} onClick={onClose}>×</button></div>
-    <CopyJobLink id={full.id} country={full.country_code ?? (full.source === "leforem" ? "BE" : full.country)} />
+    {!shortNotice && copyLink}
     <ListingLanguage translation={translation} original={showOriginal} onToggle={toggleOriginal ?? (() => setLocalOriginal(v => !v))} />
     <dl className="job-facts">
       {jobLocation(shown, language) && <><dt>{t("Location")}</dt><dd>{jobLocation(shown, language)}</dd></>}
@@ -91,12 +93,15 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
     </dl>
     {full.locations && <details className="job-places"><summary>{t("All locations ({count})", { count: full.locations.length })}</summary>
       <ul>{full.locations.map(p => <li key={p.country + "/" + p.region}>{jobLocation({ ...shown, ...p }, language)}</li>)}</ul></details>}
-    {full.description ? <p className="description">{fields.description ?? full.description}</p> :
-      publisherOnly && url && <p className="muted">{t("See the publisher’s notice for the job description.")}</p>}
-    {url && (publisherOnly || user?.role === "seeker") && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer"
-      onClick={event => { if (event.isTrusted) recordHanoiEvent("employer_click", source, url); }}
-      onAuxClick={event => { if (event.isTrusted && event.button === 1) recordHanoiEvent("employer_click", source, url); }}>
-      {t("Apply on original site")} <span aria-hidden="true">↗</span></a>}
+    {full.description && <p className="description">{fields.description ?? full.description}</p>}
+    {shortNotice && <p className="muted">{t("See the publisher’s notice for the job description.")}</p>}
+    {url && (publisherOnly || user?.role === "seeker") && <div className="job-actions">
+      <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer"
+        onClick={event => { if (event.isTrusted) recordHanoiEvent("employer_click", source, url); }}
+        onAuxClick={event => { if (event.isTrusted && event.button === 1) recordHanoiEvent("employer_click", source, url); }}>
+        <span>{t("Apply on original site")}</span> <span aria-hidden="true">↗</span></a>
+      {shortNotice && copyLink}
+    </div>}
     {full.application_method === "direct" && (user?.role === "seeker"
       ? <DirectApplication key={`${user.id}/${full.id}`} id={full.id} company={full.company ?? t("this employer")} />
       : user && <p className="muted">{t("Applicants can apply with a job seeker account.")}</p>)}

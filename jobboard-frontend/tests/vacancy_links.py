@@ -28,7 +28,7 @@ def seed(app):
             db.session.add(SourceRefresh(source=source, started_ns=time.time_ns()))
         db.session.add_all([
             Job(id=172036, title=TITLE, country="Vietnam", region="Hanoi", apply_url=APPLY,
-                origin=JobOrigin(source="dfatvn", external_id=APPLY)),
+                origin=JobOrigin(source="dfatvn", company="Department of Foreign Affairs and Trade", external_id=APPLY)),
             Job(id=177238, title="Stage en Guinée", country="Guinea", region="Conakry", apply_url=GUINEA,
                 description="Seuls les citoyens guinéens sont admissibles. Une subvention mensuelle est prévue.",
                 origin=JobOrigin(source="eeasgn", external_id=GUINEA)),
@@ -70,7 +70,8 @@ def unavailable(page, target):
 
 
 def publisher(browser, origin, app):
-    with browser.new_context(locale="vi-VN", viewport={"width": 390, "height": 780}) as context:
+    with browser.new_context(locale="vi-VN", viewport={"width": 360, "height": 640},
+                             is_mobile=True, has_touch=True) as context:
         isolate(context, origin)
         page = context.new_page()
         signals = []
@@ -84,6 +85,9 @@ def publisher(browser, origin, app):
         expect(page.locator("html")).to_have_attribute("lang", "vi")
         expect(modal.locator("h2")).to_contain_text(TITLE)
         assert modal.evaluate("el => el.scrollWidth <= el.clientWidth")
+        # Before any tap or scroll, the employer action must fit inside the dialog.
+        expect(apply).to_be_in_viewport(ratio=1)
+        expect(modal.locator(".copy-job-link button")).to_be_visible()
         modal.get_by_role("button", name="Đóng", exact=True).click()
         expect(page).to_have_url(origin + "/?country=VN")
         original = origin + "/?country=VN&region=Hanoi" + TAGS + "page&ijb_test=1"
