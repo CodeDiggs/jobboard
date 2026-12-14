@@ -10,7 +10,7 @@ import pycountry
 from agreed_client import agreed_client
 from app import create_app
 from extensions import db
-from models import Job, JobDeadline, JobOrigin, JobPlace
+from models import Job, JobDeadline, JobOrigin, JobPlace, JobSupportFact
 from utils.countries import COUNTRIES, find_country
 from utils.source_policy import CATALOG
 
@@ -101,6 +101,31 @@ class CountryDirectoryTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/regions?country=AX").json, ["Mariehamn"])
         self.assertEqual(self.client.get("/api/jobs?country=zz&page=1").json["total"], 0)
         self.assertEqual(self.client.get("/api/indeed/jobs").json, [])
+
+    def test_directory_excludes_only_the_local_demo_at_every_workplace(self):
+        def vacancy(url="https://example.com/apply", **kwargs):
+            return Job(title="Software Engineer", country="Japan", region="Tokyo", apply_url=url,
+                       places=[JobPlace(country="JP", region="Osaka"), JobPlace(country="VN", region="Hanoi")],
+                       support_facts=[JobSupportFact(kind="sponsored")], **kwargs)
+
+        with self.app.app_context():
+            imported = vacancy(origin=JobOrigin(source="platsbanken", external_id="imported", active=True))
+            local = vacancy(url=None)
+            local.support_facts = []
+            db.session.add_all([vacancy(), imported, local, vacancy(url=None, deadline=JobDeadline(expires_at=1)),
+                                vacancy(origin=JobOrigin(source="platsbanken", external_id="old", active=False))])
+            db.session.commit()
+            dbapi = db.engine.dialect.dbapi
+
+        for filters, expected in [("", 2), ("&visa=sponsored", 1)]:
+            url = "/api/countries?view=directory" + filters
+            result = self.client.get(url).json
+            with patch.object(dbapi, "sqlite_version_info", (3, 34, 0)):
+                self.assertEqual(self.client.get(url).json, result)
+            counts = {row["code"]: row["count"] for row in result}
+            for code in ("JP", "VN"):
+                self.assertEqual(counts[code], expected)
+                self.assertEqual(self.client.get(f"/api/jobs?country={code}&page=1{filters}").json["total"], expected)
 
     def test_regions_require_one_current_visible_job_at_the_exact_workplace(self):
         def vacancy(name, source="platsbanken", active=True):

@@ -511,6 +511,20 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertNotEqual(vn["vn-exemption-325-government"].get("monitoring"), "manual")
         self.assertNotIn("vn-evisa-fees", vn)
         self.assertIn("vn-fees-28-government-table", vn)
+        for key in ("vn-fees-28-signed", "vn-digital-citizen-fees-117",
+                    "vn-exemption-mofa-prague"):
+            self.assertEqual(vn[key]["status"], "manual")
+        self.assertNotEqual(vn["vn-exemptions-v2"].get("monitoring"), "manual")
+        self.assertNotEqual(vn["vn-fees-28-government-table"].get("monitoring"), "manual")
+        claims = {claim["id"]: claim for claim in GUIDES["VN"]["claims"]}
+        fees = claims["vn-fees"]
+        self.assertEqual(fees["locators"]["vn-fees-28-signed"]["fragment"], "#page=8")
+        self.assertIn("117/2026/TT-BTC", fees["text"]["en"])
+        self.assertIn("người dưới 14 tuổi", fees["text"]["vi"])
+        visit = claims["vn-visit"]
+        self.assertIn("British National (Overseas)", visit["text"]["en"])
+        self.assertIn("Phú Quốc", visit["text"]["vi"])
+        self.assertIn("vn-exemption-mofa-prague", visit["sources"])
         de = by_code["DE"]["sources"]
         self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 2)
         self.assertTrue(all(s["status"] == "manual" for s in de if s.get("monitoring") == "manual"))
