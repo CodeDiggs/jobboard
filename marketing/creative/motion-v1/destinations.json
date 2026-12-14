@@ -1,0 +1,12 @@
+{
+  "inventory_snapshot_utc": "2026-12-14T04:04:41Z–04:04:46Z",
+  "source": "https://github.com/CodeDiggs/jobboard/blob/6bdcea09b894fd7adf425b230e07f8f644035b5c/docs/site-reliability/directory-2026-12-14.csv",
+  "verification": "Same-day production census, not an independent live refresh; recheck before release.",
+  "destinations": [
+    {"code": "US", "label": "USA", "count": 12877},
+    {"code": "DE", "label": "GERMANY", "count": 1219},
+    {"code": "JP", "label": "JAPAN", "count": 282},
+    {"code": "MD", "label": "MOLDOVA", "count": 468},
+    {"code": "MK", "label": "NORTH MACEDONIA", "count": 1}
+  ]
+}
