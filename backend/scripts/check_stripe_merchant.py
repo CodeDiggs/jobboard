@@ -12,6 +12,8 @@ def main(argv=None):
     parser.add_argument("--expect", choices=("test", "live"), required=True, help="Expected key mode")
     parser.add_argument("--key-env", default="STRIPE_SECRET_KEY", metavar="NAME",
                         help="Environment variable holding the server key (default: STRIPE_SECRET_KEY)")
+    parser.add_argument("--show-payout-schedule", action="store_true",
+                        help="Also report the payout interval from the same read-only account lookup")
     args = parser.parse_args(argv)
     mode = args.expect
     print(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')}  expected_mode={mode}")
@@ -48,6 +50,14 @@ def main(argv=None):
     flags = {name: account.get(name) for name in ("charges_enabled", "payouts_enabled")}
     for name, value in flags.items():
         print(f"{name}={str(value).lower() if isinstance(value, bool) else 'unknown'}")
+    if args.show_payout_schedule:
+        try:
+            interval = account["settings"]["payouts"]["schedule"]["interval"]
+        except (KeyError, TypeError):
+            interval = None
+        if interval not in ("manual", "daily", "weekly", "monthly"):
+            interval = "unknown"
+        print(f"payout_schedule={interval}")
     if not all(isinstance(value, bool) for value in flags.values()):
         return 2
     return 0 if all(flags.values()) else 1
