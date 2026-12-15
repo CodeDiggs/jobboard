@@ -1,0 +1,38 @@
+name: FAQ regression tests
+on:
+  pull_request:
+    paths:
+      - 'backend/routes/faq.py'
+      - 'backend/app/templates/faq.html'
+      - 'backend/data/faq.json'
+      - 'backend/tests/test_faq.py'
+      - 'backend/app/__init__.py'
+      - 'backend/routes/visitor_terms.py'
+      - 'backend/utils/site_language.py'
+      - 'jobboard-frontend/public/theme/**'
+      - 'jobboard-frontend/src/App.tsx'
+      - 'jobboard-frontend/src/components/TopNav.tsx'
+      - 'jobboard-frontend/src/i18n/faq_labels.json'
+      - 'jobboard-frontend/tests/faq_browser.py'
+      - '.github/workflows/faq.yml'
+permissions:
+  contents: read
+jobs:
+  faq:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -r requirements.txt
+      - working-directory: backend
+        run: python -m unittest discover -s tests -p test_faq.py -v
+      - run: npm --prefix jobboard-frontend ci --include=dev
+      - run: npm --prefix jobboard-frontend run build
+      - run: python -m playwright install --with-deps chromium
+      - run: python jobboard-frontend/tests/faq_browser.py

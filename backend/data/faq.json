@@ -1,0 +1,590 @@
+{
+  "ui": {
+    "en": {
+      "title": "Frequently asked questions",
+      "tagline": "The world is your job market.",
+      "intro": "Explore international employment with confidence. Start with these practical questions, then check the original job notice and official requirements for your destination.",
+      "contents": "Topics",
+      "browse": "Browse jobs",
+      "visa": "Visa Directory",
+      "updates": "Visa updates",
+      "account": "My account",
+      "employers": "For employers",
+      "support": "Contact support",
+      "terms": "Usage terms",
+      "guide": "Applicant guidance",
+      "change": "Change language",
+      "fallback": "",
+      "notice": "This guide is informational. It does not guarantee employment, sponsorship or immigration approval. The existing Terms of Use apply when using the job board."
+    },
+    "vi": {
+      "title": "Câu hỏi thường gặp",
+      "tagline": "Thế giới là thị trường việc làm của bạn.",
+      "intro": "Tự tin tìm hiểu cơ hội làm việc ở nước ngoài. Bắt đầu với những câu hỏi thực tế này, rồi kiểm tra tin tuyển dụng gốc và các yêu cầu chính thức tại nơi bạn muốn đến.",
+      "contents": "Chủ đề",
+      "browse": "Xem việc làm",
+      "visa": "Danh mục Visa",
+      "updates": "Cập nhật visa",
+      "account": "Tài khoản của tôi",
+      "employers": "Dành cho doanh nghiệp",
+      "support": "Liên hệ hỗ trợ",
+      "terms": "Điều khoản sử dụng",
+      "guide": "Hướng dẫn ứng viên",
+      "change": "Đổi ngôn ngữ",
+      "fallback": "",
+      "notice": "Hướng dẫn này chỉ cung cấp thông tin, không bảo đảm việc làm, bảo lãnh hay được cấp phép di trú. Điều khoản sử dụng hiện hành áp dụng khi dùng bảng việc làm."
+    }
+  },
+  "fallbacks": {
+    "cs": [
+      "Časté dotazy",
+      "Úplné znění průvodce je zatím v angličtině; čeština čeká na kontrolu."
+    ],
+    "de": [
+      "Häufig gestellte Fragen",
+      "Der vollständige Leitfaden ist vorerst auf Englisch verfügbar; die deutsche Fassung steht noch zur Prüfung aus."
+    ],
+    "es": [
+      "Preguntas frecuentes",
+      "La guía completa está disponible por ahora en inglés; la versión en español está pendiente de revisión."
+    ],
+    "fr": [
+      "Questions fréquentes",
+      "Le guide complet est provisoirement disponible en anglais ; la version française reste à vérifier."
+    ],
+    "ms": [
+      "Soalan lazim",
+      "Panduan lengkap buat masa ini dalam bahasa Inggeris; versi bahasa Melayu belum disemak."
+    ],
+    "ja": [
+      "よくある質問",
+      "ガイド全文は現在英語で提供されています。日本語版は確認待ちです。"
+    ],
+    "zh-Hans": [
+      "常见问题",
+      "完整指南暂以英语提供，简体中文版尚待审核。"
+    ],
+    "zh-Hant": [
+      "常見問題",
+      "完整指南暫以英文提供，繁體中文版尚待審核。"
+    ]
+  },
+  "sections": [
+    {
+      "id": "about",
+      "title": {
+        "en": "About the International Job Board",
+        "vi": "Về International Job Board"
+      },
+      "items": [
+        {
+          "id": "what",
+          "q": {
+            "en": "What is the International Job Board?",
+            "vi": "International Job Board là gì?"
+          },
+          "a": {
+            "en": "International Job Board (iJobBoard) is a CodeDiggs LLC website that brings together job openings and routes to employment opportunities across countries and territories. It helps you explore options; it is not your employer or an immigration authority.",
+            "vi": "International Job Board (iJobBoard) là trang web của CodeDiggs LLC, tập hợp tin tuyển dụng và các đường dẫn tìm việc ở nhiều quốc gia và vùng lãnh thổ. Trang giúp bạn tìm hiểu cơ hội, chứ không phải là nhà tuyển dụng hay cơ quan di trú."
+          }
+        },
+        {
+          "id": "where",
+          "q": {
+            "en": "Where do the vacancies come from?",
+            "vi": "Tin tuyển dụng đến từ đâu?"
+          },
+          "a": {
+            "en": "The board displays employer postings, credited publisher feeds, embedded job boards, and links to other sources. Some opportunities are searchable here; others must be explored on the original website. Check the source and its terms.",
+            "vi": "Trang hiển thị tin do doanh nghiệp đăng, dữ liệu có ghi nguồn từ các đơn vị cung cấp tin, bảng việc làm nhúng và đường dẫn đến nguồn khác. Có tin tìm được ngay trên trang, có tin cần xem ở trang gốc. Hãy kiểm tra nguồn và điều khoản sử dụng."
+          }
+        },
+        {
+          "id": "countries",
+          "q": {
+            "en": "Why are some countries not shown?",
+            "vi": "Sao có quốc gia không hiển thị?"
+          },
+          "a": {
+            "en": "The main directory emphasizes destinations with current listings or available collections. A destination may be missing because no connected source has openings, a source is temporarily unavailable, or the selected filters exclude it. That does not mean there are no jobs in that country.",
+            "vi": "Danh mục chính ưu tiên những nơi có tin tuyển dụng hiện tại hoặc nguồn tin có thể truy cập. Một nơi có thể không hiện vì nguồn liên kết chưa có tin, nguồn tạm thời không hoạt động hoặc bộ lọc không phù hợp. Không có nghĩa là ở đó không có việc làm."
+          }
+        },
+        {
+          "id": "refresh",
+          "q": {
+            "en": "How often are vacancies updated?",
+            "vi": "Tin tuyển dụng được cập nhật bao lâu một lần?"
+          },
+          "a": {
+            "en": "Connected sources are refreshed on different schedules. Publishers, employers and service availability affect how quickly changes appear. Check the original posting, date and closing deadline before applying; an opening can close between updates.",
+            "vi": "Mỗi nguồn liên kết có lịch cập nhật riêng. Nhà tuyển dụng, đơn vị cung cấp tin và tình trạng dịch vụ ảnh hưởng đến tốc độ cập nhật. Hãy kiểm tra tin gốc, ngày đăng và hạn nộp trước khi ứng tuyển vì tin có thể đóng giữa các lần cập nhật."
+          }
+        },
+        {
+          "id": "eligibility",
+          "q": {
+            "en": "Are all listings open to international applicants?",
+            "vi": "Tin nào cũng nhận người nước ngoài phải không?"
+          },
+          "a": {
+            "en": "No. Some jobs require local residence, citizenship, work authorization, language skills, professional registration or other qualifications. Read the original requirements. A sponsorship or housing indicator is not a promise that you qualify.",
+            "vi": "Không. Một số việc yêu cầu đang cư trú tại địa phương, quốc tịch, quyền làm việc, ngoại ngữ, chứng chỉ hành nghề hoặc điều kiện khác. Hãy đọc yêu cầu gốc. Thông tin về hỗ trợ visa hay chỗ ở không bảo đảm bạn đủ điều kiện."
+          }
+        },
+        {
+          "id": "employer",
+          "q": {
+            "en": "Does iJobBoard employ applicants or guarantee a job?",
+            "vi": "iJobBoard có tuyển dụng trực tiếp hay bảo đảm có việc làm không?"
+          },
+          "a": {
+            "en": "No. The hiring employer decides whom to interview or hire. Government authorities decide immigration and work authorization matters. Finding a listing, sending an application or receiving an offer does not guarantee employment or immigration approval.",
+            "vi": "Không. Nhà tuyển dụng quyết định mời ai phỏng vấn và nhận ai vào làm. Cơ quan có thẩm quyền quyết định vấn đề di trú và quyền làm việc. Tìm được tin, nộp hồ sơ hay nhận lời mời làm việc đều không bảo đảm có việc hoặc được cấp phép di trú."
+          }
+        }
+      ]
+    },
+    {
+      "id": "applying",
+      "title": {
+        "en": "Finding and applying for jobs",
+        "vi": "Tìm việc và ứng tuyển"
+      },
+      "items": [
+        {
+          "id": "search",
+          "q": {
+            "en": "How do I search for jobs in another country?",
+            "vi": "Tôi tìm việc ở nước khác bằng cách nào?"
+          },
+          "a": {
+            "en": "Start with the country directory. Choose a destination or region and browse available listings. Use the available location and benefit filters where relevant. Read each notice for the job location, remote eligibility and application requirements.",
+            "vi": "Bắt đầu từ danh mục quốc gia. Chọn nơi muốn đến hoặc khu vực rồi xem tin hiện có. Dùng bộ lọc địa điểm và quyền lợi nếu phù hợp. Đọc từng tin để biết nơi làm việc, điều kiện làm từ xa và yêu cầu ứng tuyển."
+          }
+        },
+        {
+          "id": "apply",
+          "q": {
+            "en": "How do I apply for a position?",
+            "vi": "Tôi ứng tuyển bằng cách nào?"
+          },
+          "a": {
+            "en": "Open the listing and follow the application option shown. If it directs you to a publisher or employer, follow that site's instructions. Where direct applications are available, use a job-seeker account, review your résumé and explicitly agree to share the requested information.",
+            "vi": "Mở tin và làm theo cách ứng tuyển được hiển thị. Nếu trang dẫn đến đơn vị cung cấp tin hoặc nhà tuyển dụng, hãy làm theo hướng dẫn ở trang đó. Nếu có thể nộp trực tiếp qua iJobBoard, dùng tài khoản người tìm việc, xem lại hồ sơ và chủ động đồng ý chia sẻ thông tin cần thiết."
+          }
+        },
+        {
+          "id": "account",
+          "q": {
+            "en": "Do I need an account?",
+            "vi": "Tôi có cần tạo tài khoản không?"
+          },
+          "a": {
+            "en": "You can read this guide and browse jobs after accepting the board's current Terms of Use without registering an account. Some application routes may ask you to sign in here or on an external site. A job-seeker account is required for the board's own direct application and résumé features when available.",
+            "vi": "Bạn có thể đọc hướng dẫn này và xem việc làm sau khi đồng ý với Điều khoản sử dụng hiện hành mà không cần đăng ký tài khoản. Một số cách ứng tuyển có thể yêu cầu đăng nhập tại đây hoặc ở trang khác. Cần tài khoản người tìm việc để dùng chức năng nộp hồ sơ trực tiếp và quản lý hồ sơ của iJobBoard khi có hỗ trợ."
+          }
+        },
+        {
+          "id": "routes",
+          "q": {
+            "en": "What is the difference between external and direct applications?",
+            "vi": "Nộp hồ sơ ở trang ngoài khác gì nộp trực tiếp qua iJobBoard?"
+          },
+          "a": {
+            "en": "External applications are handled by the publisher or employer under its own processes and privacy terms. They are not tracked as direct applications here. A supported direct application submits your agreed information and a résumé copy through iJobBoard to that listing's employer. Some direct routes may be unavailable or paused.",
+            "vi": "Đơn vị cung cấp tin hoặc nhà tuyển dụng xử lý hồ sơ ở trang ngoài theo quy trình và chính sách riêng. Những hồ sơ đó không được theo dõi như hồ sơ nộp trực tiếp trên iJobBoard. Với cách nộp trực tiếp được hỗ trợ, iJobBoard chuyển thông tin bạn đồng ý chia sẻ và một bản hồ sơ đến nhà tuyển dụng của tin đó. Một số cách nộp trực tiếp có thể chưa mở hoặc đang tạm ngưng."
+          }
+        },
+        {
+          "id": "resume",
+          "q": {
+            "en": "How should I prepare and manage my résumé?",
+            "vi": "Tôi nên chuẩn bị và quản lý hồ sơ xin việc thế nào?"
+          },
+          "a": {
+            "en": "Prepare a clear, accurate résumé suited to the role and the employer's requested language. Highlight relevant skills, experience and qualifications. A job-seeker account supports managing a PDF résumé where account services are enabled; review the file before sharing it. Do not include unnecessary sensitive information.",
+            "vi": "Chuẩn bị hồ sơ rõ ràng, trung thực, phù hợp với công việc và ngôn ngữ nhà tuyển dụng yêu cầu. Nêu bật kỹ năng, kinh nghiệm và bằng cấp liên quan. Tài khoản người tìm việc hỗ trợ quản lý hồ sơ dạng PDF khi dịch vụ tài khoản hoạt động. Xem lại tập tin trước khi chia sẻ, đừng đưa thông tin nhạy cảm không cần thiết."
+          }
+        },
+        {
+          "id": "documents",
+          "q": {
+            "en": "What qualifications or documents might I need?",
+            "vi": "Tôi có thể cần bằng cấp hoặc giấy tờ gì?"
+          },
+          "a": {
+            "en": "Requirements vary by role and destination. Employers may ask for a résumé, references, qualifications, language evidence, work samples or proof of eligibility. Some occupations require recognized credentials or a license. Only provide sensitive documents through a verified, appropriate channel when genuinely needed.",
+            "vi": "Yêu cầu tùy công việc và nơi đến. Nhà tuyển dụng có thể cần hồ sơ, người tham chiếu, bằng cấp, chứng minh ngoại ngữ, sản phẩm mẫu hoặc giấy tờ chứng minh đủ điều kiện. Một số nghề cần bằng cấp được công nhận hoặc giấy phép hành nghề. Chỉ gửi giấy tờ nhạy cảm qua kênh phù hợp đã xác minh khi thật sự cần."
+          }
+        },
+        {
+          "id": "after",
+          "q": {
+            "en": "What happens after I submit an application?",
+            "vi": "Sau khi nộp hồ sơ thì sao?"
+          },
+          "a": {
+            "en": "The employer manages its selection process and decides whether to contact you. For a direct application submitted here, use My account to review or withdraw it. For an external application, use the employer's or publisher's process. Submission is not an interview or offer.",
+            "vi": "Nhà tuyển dụng quản lý quy trình tuyển chọn và quyết định có liên hệ với bạn hay không. Với hồ sơ nộp trực tiếp tại đây, vào Tài khoản của tôi để xem hoặc rút hồ sơ. Với hồ sơ nộp ở trang ngoài, hãy theo quy trình của nhà tuyển dụng hoặc đơn vị cung cấp tin. Nộp hồ sơ không có nghĩa là được phỏng vấn hay nhận việc."
+          }
+        },
+        {
+          "id": "available",
+          "q": {
+            "en": "How can I tell whether a job is still available?",
+            "vi": "Làm sao biết công việc còn tuyển không?"
+          },
+          "a": {
+            "en": "Check the original notice, its deadline, and the employer's official careers page. If the source has removed or closed the posting, do not assume that an older copy is still valid. Contact the verified employer if the status is unclear.",
+            "vi": "Kiểm tra tin gốc, hạn nộp và trang tuyển dụng chính thức của nhà tuyển dụng. Nếu nguồn đã gỡ hoặc đóng tin thì đừng cho rằng bản tin cũ vẫn còn hiệu lực. Liên hệ nhà tuyển dụng đã xác minh nếu chưa rõ tình trạng."
+          }
+        },
+        {
+          "id": "multiple",
+          "q": {
+            "en": "Can I apply for multiple jobs?",
+            "vi": "Tôi có thể ứng tuyển nhiều công việc không?"
+          },
+          "a": {
+            "en": "Yes, you can explore and apply to different positions, subject to each employer's requirements and application rules. Tailor your applications, keep a record and avoid sending duplicates to the same vacancy.",
+            "vi": "Có. Bạn có thể tìm hiểu và ứng tuyển nhiều vị trí, tùy yêu cầu và quy định nộp hồ sơ của từng nhà tuyển dụng. Điều chỉnh hồ sơ cho từng việc, ghi lại những nơi đã nộp và tránh nộp trùng một tin."
+          }
+        },
+        {
+          "id": "no-response",
+          "q": {
+            "en": "What if an employer does not respond?",
+            "vi": "Nếu nhà tuyển dụng không trả lời thì sao?"
+          },
+          "a": {
+            "en": "Check the posting's timeline and your contact details. If appropriate, follow up once through a verified recruitment channel. Employers may not respond to every applicant. Continue exploring other opportunities rather than paying someone who promises a response.",
+            "vi": "Kiểm tra thời hạn tuyển dụng và thông tin liên hệ của bạn. Nếu phù hợp, hỏi lại một lần qua kênh tuyển dụng đã xác minh. Nhà tuyển dụng có thể không trả lời tất cả ứng viên. Tiếp tục tìm cơ hội khác thay vì trả tiền cho người hứa sẽ giúp bạn được phản hồi."
+          }
+        },
+        {
+          "id": "report",
+          "q": {
+            "en": "How do I report a suspicious or inaccurate listing?",
+            "vi": "Tôi báo tin tuyển dụng đáng ngờ hoặc sai thông tin ở đâu?"
+          },
+          "a": {
+            "en": "Use the support email linked on this page. Include the listing URL or title, source and a brief description of the problem. Do not attach passports, passwords, bank details or unnecessary applicant documents. If money or identity theft is involved, contact the appropriate authorities or financial provider.",
+            "vi": "Dùng email hỗ trợ có trên trang này. Gửi đường dẫn hoặc tiêu đề tin, nguồn và mô tả ngắn về vấn đề. Không đính kèm hộ chiếu, mật khẩu, thông tin ngân hàng hay giấy tờ cá nhân không cần thiết. Nếu liên quan đến mất tiền hoặc đánh cắp danh tính, hãy liên hệ cơ quan có thẩm quyền hoặc đơn vị tài chính phù hợp."
+          }
+        }
+      ]
+    },
+    {
+      "id": "visas",
+      "title": {
+        "en": "Visas and work authorization",
+        "vi": "Visa và quyền làm việc"
+      },
+      "items": [
+        {
+          "id": "can-work",
+          "q": {
+            "en": "Can I work in another country?",
+            "vi": "Tôi có thể làm việc ở nước khác không?"
+          },
+          "a": {
+            "en": "Possibly. The answer depends on the destination's immigration and employment rules, your nationality, qualifications, profession, employer and personal circumstances. Research your eligibility before planning a move.",
+            "vi": "Có thể. Còn tùy luật di trú và lao động của nơi đến, quốc tịch, bằng cấp, nghề nghiệp, nhà tuyển dụng và hoàn cảnh riêng của bạn. Hãy tìm hiểu mình có đủ điều kiện trước khi lên kế hoạch chuyển đi."
+          }
+        },
+        {
+          "id": "permit",
+          "q": {
+            "en": "Do I need a work visa or employment permit?",
+            "vi": "Tôi có cần visa lao động hoặc giấy phép làm việc không?"
+          },
+          "a": {
+            "en": "Many people need a visa, permit, status or another form of authorization that permits the intended work. Some people already have work rights or qualify for an exemption. Confirm the applicable rules with the destination's official authority.",
+            "vi": "Nhiều người cần visa, giấy phép, diện cư trú hoặc hình thức cho phép làm công việc dự định. Một số người đã có quyền làm việc hoặc thuộc diện miễn. Hãy xác nhận quy định áp dụng với cơ quan chính thức của nơi đến."
+          }
+        },
+        {
+          "id": "offer",
+          "q": {
+            "en": "Does a job offer automatically give me permission to work?",
+            "vi": "Có lời mời làm việc là tự động được phép đi làm phải không?"
+          },
+          "a": {
+            "en": "No. An offer may help with some immigration processes, but it does not by itself establish work authorization. Follow the official procedure and confirm that you may legally begin the proposed work before starting.",
+            "vi": "Không. Lời mời có thể hỗ trợ một số thủ tục di trú nhưng tự nó không cấp quyền làm việc. Làm theo quy trình chính thức và xác nhận bạn được phép bắt đầu công việc đó trước khi đi làm."
+          }
+        },
+        {
+          "id": "sponsorship",
+          "q": {
+            "en": "Will an employer sponsor my visa?",
+            "vi": "Nhà tuyển dụng có bảo lãnh visa cho tôi không?"
+          },
+          "a": {
+            "en": "Some employers offer sponsorship or support; others require existing work rights. Even where sponsorship is mentioned, the employer and applicant must meet the applicable conditions, and authorities decide the outcome. Ask the verified employer what support is actually offered.",
+            "vi": "Một số nhà tuyển dụng có bảo lãnh hoặc hỗ trợ, số khác yêu cầu bạn đã có quyền làm việc. Ngay cả khi tin ghi có bảo lãnh, nhà tuyển dụng và ứng viên vẫn phải đáp ứng điều kiện áp dụng, còn cơ quan có thẩm quyền quyết định kết quả. Hãy hỏi nhà tuyển dụng đã xác minh họ thật sự hỗ trợ những gì."
+          }
+        },
+        {
+          "id": "apply-before",
+          "q": {
+            "en": "Can I apply before getting a work visa?",
+            "vi": "Tôi có thể ứng tuyển trước khi có visa lao động không?"
+          },
+          "a": {
+            "en": "Sometimes. A position may accept candidates who need authorization later, while others require existing rights at application time. Check the listing and immigration rules. Do not start work until you have the required permission.",
+            "vi": "Có thể trong một số trường hợp. Có vị trí nhận ứng viên cần xin phép làm việc sau, có vị trí yêu cầu đã có quyền làm việc ngay khi nộp. Kiểm tra tin và quy định di trú. Đừng bắt đầu đi làm khi chưa có giấy phép cần thiết."
+          }
+        },
+        {
+          "id": "status",
+          "q": {
+            "en": "What is the difference between a tourist visa, residence permit and work authorization?",
+            "vi": "Visa du lịch, giấy phép cư trú và quyền làm việc khác nhau thế nào?"
+          },
+          "a": {
+            "en": "Permission to visit, reside and work are distinct questions, although some immigration statuses combine them. Visitor or tourist status generally does not permit ordinary employment. A residence permit may or may not allow the work you want to do. Check the exact conditions of your status.",
+            "vi": "Quyền đến thăm, quyền cư trú và quyền làm việc là những vấn đề khác nhau, dù một số diện di trú có thể bao gồm nhiều quyền. Diện du lịch hoặc thăm viếng thường không cho phép đi làm thông thường. Giấy phép cư trú có thể có hoặc không cho phép làm công việc bạn muốn. Hãy xem đúng điều kiện của diện mình có."
+          }
+        },
+        {
+          "id": "family",
+          "q": {
+            "en": "Can my family accompany me?",
+            "vi": "Gia đình tôi có thể đi cùng không?"
+          },
+          "a": {
+            "en": "Family or dependent routes vary. Eligibility may depend on your status, relationship, income, accommodation and other requirements. Family members' own work, study and healthcare rights may differ. Research each family member's situation with official sources.",
+            "vi": "Diện gia đình hoặc người phụ thuộc tùy nơi. Điều kiện có thể phụ thuộc vào diện di trú của bạn, mối quan hệ gia đình, thu nhập, chỗ ở và yêu cầu khác. Quyền làm việc, học tập và chăm sóc sức khỏe của từng người có thể khác nhau. Tìm hiểu hoàn cảnh của từng thành viên qua nguồn chính thức."
+          }
+        },
+        {
+          "id": "directory",
+          "q": {
+            "en": "Where can I investigate immigration requirements?",
+            "vi": "Tôi tìm hiểu yêu cầu di trú ở đâu?"
+          },
+          "a": {
+            "en": "Use the Visa Directory to find destination guides, available official sources and guidance updates. Coverage and verification vary by destination. The directory is an informational research resource, not a guarantee of approval or a substitute for professional immigration advice. Confirm your eligibility with the relevant authority before paying fees, resigning or arranging travel.",
+            "vi": "Dùng Danh mục Visa để tìm hướng dẫn theo nơi đến, các nguồn chính thức hiện có và thông tin cập nhật. Phạm vi hướng dẫn và mức độ xác minh tùy nơi. Đây là nguồn thông tin để tìm hiểu, không bảo đảm được cấp phép và không thay thế tư vấn di trú chuyên nghiệp. Xác nhận mình đủ điều kiện với cơ quan có thẩm quyền trước khi đóng phí, nghỉ việc hoặc đặt chuyến đi."
+          }
+        },
+        {
+          "id": "changes",
+          "q": {
+            "en": "What if immigration policies change?",
+            "vi": "Nếu chính sách di trú thay đổi thì sao?"
+          },
+          "a": {
+            "en": "Rules, fees, eligibility and effective dates can change. Check the Visa Directory's updates and the linked official authority, particularly before applying, accepting an offer or traveling. A previous guide or application is not proof that a rule still applies.",
+            "vi": "Quy định, lệ phí, điều kiện và ngày có hiệu lực có thể thay đổi. Xem mục cập nhật trong Danh mục Visa và nguồn cơ quan chính thức được liên kết, nhất là trước khi nộp đơn, nhận việc hay đi nước ngoài. Hướng dẫn hoặc hồ sơ trước đây không chứng minh quy định vẫn còn áp dụng."
+          }
+        }
+      ]
+    },
+    {
+      "id": "preparing",
+      "title": {
+        "en": "Preparing to work abroad",
+        "vi": "Chuẩn bị đi làm ở nước ngoài"
+      },
+      "items": [
+        {
+          "id": "skills",
+          "q": {
+            "en": "What about language skills, qualifications and professional licenses?",
+            "vi": "Cần chuẩn bị ngoại ngữ, bằng cấp và giấy phép hành nghề ra sao?"
+          },
+          "a": {
+            "en": "Find out which languages the job and daily life require. Check whether your education, trade certificates or professional registration will be recognized and whether examinations, translations or further training are necessary. Confirm with the relevant employer or licensing authority.",
+            "vi": "Tìm hiểu công việc và sinh hoạt cần ngôn ngữ nào. Kiểm tra bằng cấp, chứng chỉ nghề hoặc đăng ký hành nghề của bạn có được công nhận không và có cần thi, dịch giấy tờ hay học thêm không. Xác nhận với nhà tuyển dụng hoặc cơ quan cấp phép phù hợp."
+          }
+        },
+        {
+          "id": "contract",
+          "q": {
+            "en": "What should I check in an employment contract?",
+            "vi": "Tôi cần kiểm tra gì trong hợp đồng lao động?"
+          },
+          "a": {
+            "en": "Review duties, work location, hours, probation, pay, benefits, leave, notice periods and any relocation or sponsorship obligations. Ask for clear written terms in a language you understand. Local labor protections and dispute procedures vary; consult official information or qualified advice when necessary.",
+            "vi": "Xem công việc phải làm, địa điểm, giờ làm, thử việc, lương, quyền lợi, ngày nghỉ, thời hạn báo trước và nghĩa vụ về chuyển nơi ở hoặc bảo lãnh. Yêu cầu điều khoản bằng văn bản rõ ràng, bằng ngôn ngữ bạn hiểu. Quyền lợi lao động và cách giải quyết tranh chấp tùy nơi; tham khảo nguồn chính thức hoặc người có chuyên môn khi cần."
+          }
+        },
+        {
+          "id": "salary",
+          "q": {
+            "en": "How do I compare salaries across countries?",
+            "vi": "So sánh lương giữa các nước thế nào?"
+          },
+          "a": {
+            "en": "Check the currency, pay period, gross versus take-home pay, working hours and benefits. Budget for local taxes, social insurance, exchange costs and everyday expenses. A larger advertised salary does not necessarily mean a better financial situation.",
+            "vi": "Kiểm tra loại tiền, kỳ trả lương, lương trước khấu trừ hay thực nhận, giờ làm và quyền lợi. Tính thuế địa phương, bảo hiểm xã hội, chi phí đổi tiền và sinh hoạt. Lương đăng cao hơn chưa chắc tình hình tài chính tốt hơn."
+          }
+        },
+        {
+          "id": "relocation",
+          "q": {
+            "en": "What relocation and healthcare costs should I consider?",
+            "vi": "Tôi nên tính chi phí chuyển chỗ ở và chăm sóc sức khỏe nào?"
+          },
+          "a": {
+            "en": "Plan for housing deposits, utilities, transport, food, travel, permits, insurance, healthcare and an emergency reserve. Verify any promised housing or relocation help in writing. Check whether you can access local healthcare and what private cover you may need.",
+            "vi": "Dự trù tiền cọc nhà, điện nước, đi lại, ăn uống, chuyến đi, giấy phép, bảo hiểm, chăm sóc sức khỏe và khoản dự phòng. Xác minh bằng văn bản mọi hỗ trợ chỗ ở hay chuyển nơi sinh sống được hứa hẹn. Kiểm tra bạn có được dùng dịch vụ y tế địa phương không và cần bảo hiểm riêng gì."
+          }
+        },
+        {
+          "id": "life",
+          "q": {
+            "en": "How should I prepare for life abroad and bringing family?",
+            "vi": "Tôi chuẩn bị cuộc sống ở nước ngoài và đưa gia đình đi cùng thế nào?"
+          },
+          "a": {
+            "en": "Learn about local culture, workplace expectations, employment protections and living conditions. If family members will join you, research dependent authorization, their ability to work or study, schools, childcare, healthcare and housing. Compare the whole relocation situation, not just salary.",
+            "vi": "Tìm hiểu văn hóa địa phương, cách làm việc, quyền lợi lao động và điều kiện sinh sống. Nếu gia đình đi cùng, tìm hiểu diện người phụ thuộc, quyền làm việc hoặc học tập, trường học, chăm sóc trẻ, y tế và chỗ ở. Cân nhắc toàn bộ việc chuyển nơi sống, chứ không chỉ mức lương."
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": {
+        "en": "Safety and avoiding employment scams",
+        "vi": "An toàn và tránh lừa đảo tuyển dụng"
+      },
+      "items": [
+        {
+          "id": "verify",
+          "q": {
+            "en": "How do I verify an employer or recruitment website?",
+            "vi": "Tôi xác minh nhà tuyển dụng hoặc trang tuyển dụng thế nào?"
+          },
+          "a": {
+            "en": "Check the company's official website and business details independently. Compare the contact address and posting with a verified careers page. If uncertain, contact the organization through contact information you found independently, not just the details in the offer.",
+            "vi": "Tự kiểm tra trang web chính thức và thông tin doanh nghiệp. So sánh địa chỉ liên hệ và tin đăng với trang tuyển dụng đã xác minh. Nếu chưa chắc, liên hệ tổ chức qua thông tin bạn tự tìm được, chứ không chỉ theo địa chỉ trong lời mời."
+          }
+        },
+        {
+          "id": "red-flags",
+          "q": {
+            "en": "What are warning signs of a fraudulent offer?",
+            "vi": "Dấu hiệu lời mời tuyển dụng lừa đảo là gì?"
+          },
+          "a": {
+            "en": "Be cautious about unusually high pay for little work, pressure to act immediately, vague duties, interviews only through unverified messaging accounts, copied branding or demands for payment or financial information. A listing on a board is not proof that the employer or offer is legitimate.",
+            "vi": "Cẩn thận với lương cao bất thường mà làm ít, bị hối thúc quyết định ngay, công việc mơ hồ, chỉ phỏng vấn qua tài khoản nhắn tin chưa xác minh, giả mạo thương hiệu hoặc đòi tiền hay thông tin tài chính. Tin đăng trên bảng việc làm không chứng minh nhà tuyển dụng hay lời mời là thật."
+          }
+        },
+        {
+          "id": "fees",
+          "q": {
+            "en": "Should I pay recruitment or visa fees?",
+            "vi": "Tôi có nên đóng phí tuyển dụng hoặc phí visa không?"
+          },
+          "a": {
+            "en": "Never pay a recruiter to secure a job. Legitimate official immigration or document fees may exist, but confirm the amount and payment recipient on the official authority's website. Be especially wary of personal accounts, gift cards, cryptocurrency and unexplained advance fees.",
+            "vi": "Đừng trả tiền cho người tuyển dụng để chắc chắn có việc. Có thể có lệ phí di trú hoặc giấy tờ chính thức, nhưng hãy kiểm tra mức phí và nơi nhận tiền trên trang cơ quan có thẩm quyền. Đặc biệt cẩn thận với tài khoản cá nhân, thẻ quà tặng, tiền mã hóa và khoản thu trước không rõ lý do."
+          }
+        },
+        {
+          "id": "documents-safety",
+          "q": {
+            "en": "How do I protect my passport, identity and finances?",
+            "vi": "Tôi bảo vệ hộ chiếu, giấy tờ cá nhân và tài chính ra sao?"
+          },
+          "a": {
+            "en": "Share only necessary information through a verified and appropriate channel. Do not send passwords, bank login credentials or verification codes to recruiters. Be careful with passport and identity copies; confirm why they are needed and how they will be handled. Do not hand over originals to an unverified party.",
+            "vi": "Chỉ chia sẻ thông tin cần thiết qua kênh phù hợp đã xác minh. Không gửi mật khẩu, thông tin đăng nhập ngân hàng hay mã xác thực cho người tuyển dụng. Cẩn thận với bản sao hộ chiếu và giấy tờ cá nhân; xác nhận vì sao cần và sẽ được xử lý thế nào. Đừng giao bản gốc cho bên chưa xác minh."
+          }
+        },
+        {
+          "id": "visa-scam",
+          "q": {
+            "en": "What if someone guarantees visa sponsorship or approval?",
+            "vi": "Nếu có người bảo đảm bảo lãnh hoặc đậu visa thì sao?"
+          },
+          "a": {
+            "en": "Treat guarantees with caution. Confirm the employer's identity, the written sponsorship offer and the official process independently. No recruiter or job board can guarantee a government decision. Do not make financial commitments or travel arrangements based solely on such promises.",
+            "vi": "Hãy cẩn thận với lời bảo đảm. Tự xác minh danh tính nhà tuyển dụng, cam kết bảo lãnh bằng văn bản và quy trình chính thức. Không người tuyển dụng hay bảng việc làm nào bảo đảm được quyết định của cơ quan nhà nước. Đừng cam kết chi tiền hoặc sắp xếp chuyến đi chỉ dựa vào lời hứa đó."
+          }
+        },
+        {
+          "id": "scam-response",
+          "q": {
+            "en": "What should I do if I suspect a scam?",
+            "vi": "Nếu nghi ngờ bị lừa thì tôi làm gì?"
+          },
+          "a": {
+            "en": "Stop the interaction, independently verify the offer, and report the listing through support. If you shared payment information or lost money, contact your financial provider promptly. For fraud or identity theft, follow the guidance of the appropriate authorities. Keep relevant evidence without sending extra private documents to the board.",
+            "vi": "Ngừng trao đổi, tự xác minh lời mời và báo tin qua bộ phận hỗ trợ. Nếu đã chia sẻ thông tin thanh toán hoặc mất tiền, liên hệ đơn vị tài chính sớm. Nếu bị lừa đảo hoặc đánh cắp danh tính, làm theo hướng dẫn của cơ quan có thẩm quyền. Giữ bằng chứng liên quan nhưng không gửi thêm giấy tờ riêng tư cho bảng việc làm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "title": {
+        "en": "Accounts, privacy and employer services",
+        "vi": "Tài khoản, quyền riêng tư và dịch vụ doanh nghiệp"
+      },
+      "items": [
+        {
+          "id": "free",
+          "q": {
+            "en": "Is there a charge for using applicant services?",
+            "vi": "Dịch vụ cho người tìm việc có thu phí không?"
+          },
+          "a": {
+            "en": "Browsing jobs and the board's supported job-seeker résumé and direct application services are free. External providers and official processes may have their own rules or legitimate fees. Paid employer listings and advertising are separate from applicant services.",
+            "vi": "Xem việc làm và dùng chức năng hồ sơ, nộp trực tiếp dành cho người tìm việc được iJobBoard hỗ trợ đều miễn phí. Nguồn bên ngoài và thủ tục chính thức có thể có quy định hoặc lệ phí hợp lệ riêng. Tin tuyển dụng và quảng cáo trả phí của doanh nghiệp là dịch vụ riêng."
+          }
+        },
+        {
+          "id": "private",
+          "q": {
+            "en": "Is my résumé public?",
+            "vi": "Hồ sơ của tôi có công khai không?"
+          },
+          "a": {
+            "en": "A résumé stored in your job-seeker account is private, not a public profile for employers to browse. A supported direct application requires your explicit consent to share your name, email and a résumé copy with the employer for that listing. External sites have their own privacy practices.",
+            "vi": "Hồ sơ lưu trong tài khoản người tìm việc là riêng tư, không phải hồ sơ công khai để nhà tuyển dụng tự xem. Khi nộp trực tiếp qua chức năng được hỗ trợ, bạn phải chủ động đồng ý chia sẻ tên, email và một bản hồ sơ với nhà tuyển dụng của tin đó. Trang ngoài có chính sách riêng tư riêng."
+          }
+        },
+        {
+          "id": "withdraw",
+          "q": {
+            "en": "What happens if I change my résumé or withdraw an application?",
+            "vi": "Nếu đổi hồ sơ hoặc rút hồ sơ đã nộp thì sao?"
+          },
+          "a": {
+            "en": "Changing or deleting the profile PDF does not change a copy already submitted. Withdrawing a direct application ends the employer's access through the board and removes the submitted copy from that application. Copies already downloaded by the employer are outside the board's control.",
+            "vi": "Đổi hoặc xóa tập tin PDF trong tài khoản không thay đổi bản đã nộp. Khi rút hồ sơ nộp trực tiếp, nhà tuyển dụng không còn quyền truy cập qua iJobBoard và bản đã nộp của đơn đó được xóa. Những bản nhà tuyển dụng đã tải về nằm ngoài khả năng kiểm soát của trang."
+          }
+        },
+        {
+          "id": "employer-services",
+          "q": {
+            "en": "What services are available to employers?",
+            "vi": "Doanh nghiệp có thể dùng dịch vụ nào?"
+          },
+          "a": {
+            "en": "Employers and advertisers can use the employer area to review available listing and advertising options and manage eligible placements. Review the current offer, price, duration and restrictions there before purchase. Paid placement is separate from hiring decisions and does not imply endorsement.",
+            "vi": "Nhà tuyển dụng và đơn vị quảng cáo có thể vào khu vực dành cho doanh nghiệp để xem các lựa chọn đăng tin, quảng cáo và quản lý vị trí đủ điều kiện. Xem gói hiện tại, giá, thời hạn và giới hạn ở đó trước khi mua. Việc trả phí đăng tin không quyết định tuyển dụng và không có nghĩa là được iJobBoard bảo chứng."
+          }
+        },
+        {
+          "id": "help",
+          "q": {
+            "en": "Where can I get account, privacy or listing help?",
+            "vi": "Tôi được hỗ trợ về tài khoản, quyền riêng tư hoặc tin đăng ở đâu?"
+          },
+          "a": {
+            "en": "Contact support using the link below for account questions, privacy requests, corrections, removal requests or suspected scams. Read the current Terms of Use for the board's responsibilities and your rights. Do not send passwords or sensitive documents by email.",
+            "vi": "Liên hệ hỗ trợ qua đường dẫn bên dưới nếu có thắc mắc về tài khoản, yêu cầu quyền riêng tư, sửa hoặc gỡ tin, hay nghi ngờ lừa đảo. Đọc Điều khoản sử dụng hiện hành để biết trách nhiệm của trang và quyền của bạn. Đừng gửi mật khẩu hay giấy tờ nhạy cảm qua email."
+          }
+        }
+      ]
+    }
+  ]
+}

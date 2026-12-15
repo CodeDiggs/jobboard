@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ title }} · iJobBoard</title>
+  <meta name="description" content="{{ ui.intro }}">
+  <link rel="canonical" href="https://ijoboard.com/faq">
+  <link rel="stylesheet" href="/theme/palette.css">
+  <link rel="stylesheet" href="/theme/publisher.css">
+  <link rel="stylesheet" href="/theme/faq.css">
+</head>
+<body>
+<header><div>
+  <a href="/">{{ t("International Job Board") }}</a>
+  <form action="{{ url_for('faq.choose_language') }}" method="post" class="faq-language">
+    <label>{{ t("Reading language") }}
+      <select class="theme-choice" name="lang">
+        <option value="auto"{% if not choice %} selected{% endif %}>{{ t("Automatic ({name})", name=languages[automatic]) }}</option>
+        {% for code, name in languages.items() %}<option value="{{ code }}" lang="{{ code }}"{% if code == choice %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">{{ t("Change language") }}</button>
+  </form>
+</div></header>
+<main id="main">
+  <h1>{{ title }}</h1>
+  {% if fallback %}<p class="faq-fallback" role="status">{{ fallback }}</p>{% endif %}
+  <div lang="{{ content_language }}">
+    <section class="faq-intro" aria-label="{{ ui.guide }}">
+      <h2>{{ ui.tagline }}</h2>
+      <p>{{ ui.intro }}</p>
+      <nav aria-label="{{ ui.guide }}" class="faq-actions">
+        <a class="faq-primary" href="/">{{ ui.browse }}</a>
+        <a href="/boards/visas">{{ ui.visa }}</a>
+        <a href="/boards/visas/updates">{{ ui.updates }}</a>
+      </nav>
+    </section>
+    <nav class="faq-topics" aria-label="{{ ui.contents }}">
+      {% for section in sections %}<a href="#{{ section.id }}">{{ section.title[content_language] }}</a>{% endfor %}
+    </nav>
+    {% for section in sections %}
+    <details class="faq-category" id="{{ section.id }}" open>
+      <summary><h2>{{ section.title[content_language] }}</h2></summary>
+      {% for item in section.items %}
+      <details class="faq-question" id="{{ item.id }}">
+        <summary>{{ item.q[content_language] }}</summary>
+        <div class="faq-answer"><p>{{ item.a[content_language] }}</p>
+          {% if item.id in ("search", "apply", "available") %}<p><a href="/">{{ ui.browse }}</a></p>{% endif %}
+          {% if item.id in ("account", "resume", "after", "private", "withdraw") %}<p><a href="/?view=account">{{ ui.account }}</a></p>{% endif %}
+          {% if item.id in ("can-work", "permit", "offer", "sponsorship", "apply-before", "status", "family", "directory", "changes") %}<p><a href="/boards/visas">{{ ui.visa }}</a>{% if item.id == "changes" %} · <a href="/boards/visas/updates">{{ ui.updates }}</a>{% endif %}</p>{% endif %}
+          {% if item.id == "employer-services" %}<p><a href="/?view=employer">{{ ui.employers }}</a></p>{% endif %}
+          {% if item.id in ("report", "scam-response", "help") %}<p><a href="mailto:support@ijoboard.com">{{ ui.support }}</a></p>{% endif %}
+        </div>
+      </details>
+      {% endfor %}
+    </details>
+    {% endfor %}
+    <aside class="faq-notice"><p>{{ ui.notice }}</p><a href="/terms">{{ ui.terms }}</a></aside>
+    <footer class="faq-footer">
+      <nav aria-label="{{ ui.guide }}">
+        <a href="/">{{ ui.browse }}</a>
+        <a href="/boards/visas">{{ ui.visa }}</a>
+        <a href="/?view=account">{{ ui.account }}</a>
+        <a href="/?view=employer">{{ ui.employers }}</a>
+        <a href="/terms">{{ ui.terms }}</a>
+        <a href="mailto:support@ijoboard.com">{{ ui.support }}</a>
+      </nav>
+      <p>CodeDiggs LLC · iJobBoard</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
