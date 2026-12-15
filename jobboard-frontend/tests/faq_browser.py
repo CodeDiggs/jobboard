@@ -1,7 +1,30 @@
 """Exercise FAQ in the isolated hosted board; no production or payment actions."""
+from urllib.parse import parse_qs, urlsplit
+
 from playwright.sync_api import expect
 
 from marketplace_consent import run_browser_case, register, login
+from agreed_client import agreed_client
+from routes.faq import DATA
+from routes.visa_directory import UI as VISA_UI
+from routes.visitor_terms import RECEIPT, TEXT as TERMS
+from utils.site_language import COOKIE, LANGUAGES, ui_text
+
+
+# Pin a reviewed title and question per language to catch swapped catalogs.
+# The unit suite checks the full Q&A inventory.
+SAMPLES = {
+    "en": ("Frequently asked questions", "What is the International Job Board?"),
+    "vi": ("Câu hỏi thường gặp", "International Job Board là gì?"),
+    "es": ("Preguntas frecuentes", "¿Qué es International Job Board?"),
+    "fr": ("Questions fréquentes", "Qu’est-ce qu’International Job Board ?"),
+    "de": ("Häufig gestellte Fragen", "Was ist International Job Board?"),
+    "cs": ("Časté dotazy", "Co je International Job Board?"),
+    "ms": ("Soalan lazim", "Apakah International Job Board?"),
+    "ja": ("よくある質問", "International Job Boardとは何ですか？"),
+    "zh-Hans": ("常见问题", "International Job Board 是什么？"),
+    "zh-Hant": ("常見問題", "International Job Board 是什麼？"),
+}
 
 
 def assert_system_palette(page, scheme):
@@ -67,106 +90,175 @@ def exercise_system_only(browser, origin):
         assert not context.request.get(origin + "/agreement/status").json()["accepted"]
 
 
-def exercise(browser, origin, app):
-    exercise_system_only(browser, origin)
-    for width, height, scheme in ((320, 740, "light"), (1280, 900, "dark")):
-        with browser.new_context(viewport={"width": width, "height": height},
-                                 color_scheme=scheme, locale="en-US") as context:
-            page = context.new_page()
-            response = page.goto(origin + "/faq")
-            assert response.status == 200
-            expect(page.get_by_role("heading", name="Frequently asked questions")).to_be_visible()
-            assert_system_palette(page, scheme)
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            question = page.locator("#what > summary")
-            question.focus()
-            page.keyboard.press("Enter")
-            expect(page.locator("#what .faq-answer")).to_be_visible()
-            page.keyboard.press("Space")
-            expect(page.locator("#what .faq-answer")).not_to_be_visible()
-            category = page.locator("#about > summary")
-            category.focus()
-            page.keyboard.press("Enter")
-            expect(question).not_to_be_visible()
-            page.keyboard.press("Enter")
-            expect(question).to_be_visible()
-            page.locator("select[name=lang]").select_option("vi")
-            page.locator(".faq-language button").click()
-            expect(page.get_by_role("heading", name="Câu hỏi thường gặp")).to_be_visible()
-            page.locator("select[name=lang]").select_option("es")
-            page.locator(".faq-language button").click()
-            expect(page.get_by_role("heading", name="Preguntas frecuentes")).to_be_visible()
-            expect(page.locator("#what > summary")).to_have_text("¿Qué es International Job Board?")
-            page.locator("select[name=lang]").select_option("fr")
-            page.locator(".faq-language button").click()
-            expect(page.get_by_role("heading", name="Questions fréquentes")).to_be_visible()
-            expect(page.locator("#what > summary")).to_have_text("Qu’est-ce qu’International Job Board ?")
-            for language, title, first_question in (
-                ("de", "Häufig gestellte Fragen", "Was ist International Job Board?"),
-                ("cs", "Časté dotazy", "Co je International Job Board?"),
-                ("ms", "Soalan lazim", "Apakah International Job Board?"),
-            ):
-                page.locator("select[name=lang]").select_option(language)
-                page.locator(".faq-language button").click()
-                expect(page.get_by_role("heading", name=title)).to_be_visible()
-                expect(page.locator("#what > summary")).to_have_text(first_question)
-                expect(page.locator(".faq-fallback")).to_have_count(0)
-                assert page.locator("main > div").get_attribute("lang") == language
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            for language, title, first_question in (
-                ("ja", "よくある質問", "International Job Boardとは何ですか？"),
-                ("zh-Hans", "常见问题", "International Job Board 是什么？"),
-                ("zh-Hant", "常見問題", "International Job Board 是什麼？"),
-            ):
-                page.locator("select[name=lang]").select_option(language)
-                page.locator(".faq-language button").click()
-                expect(page.get_by_role("heading", name=title)).to_be_visible()
-                expect(page.locator("#what > summary")).to_have_text(first_question)
-                expect(page.locator(".faq-fallback")).to_have_count(0)
-                assert page.locator("main > div").get_attribute("lang") == language
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                page.locator("#what > summary").focus()
-                page.keyboard.press("Enter")
-                expect(page.locator("#what .faq-answer")).to_be_visible()
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.locator("select[name=lang]").select_option("en")
-            page.locator(".faq-language button").click()
-            # The guide does not assent to terms or create an account.
-            assert not context.request.get(origin + "/agreement/status").json()["accepted"]
-            assert context.request.get(origin + "/api/jobs").status == 428
-            for path in ("/terms", "/boards/visas", "/boards/visas/updates",
-                         "/", "/?view=account", "/?view=employer"):
-                result = context.request.get(origin + path, max_redirects=0)
-                assert result.status == (200 if path == "/terms" else 303), (path, result.status)
-            page.locator(".faq-actions a[href='/']").click()
-            page.get_by_role("checkbox").check()
-            page.get_by_role("button", name="I agree and continue").click()
-            header = page.locator("header").get_by_role("link", name="Frequently asked questions")
-            footer = page.locator("footer").get_by_role("link", name="Frequently asked questions")
-            expect(header).to_be_visible()
-            expect(footer).to_be_visible()
-            header.click()
-            expect(page.get_by_role("heading", name="Frequently asked questions")).to_be_visible()
-            assert context.request.get(origin + "/agreement/status").json()["accepted"]
-            for path in ("/terms", "/boards/visas", "/boards/visas/updates",
-                         "/", "/?view=account", "/?view=employer"):
-                assert context.request.get(origin + path).status == 200, path
+def cookie(context, name):
+    return next((entry["value"] for entry in context.cookies() if entry["name"] == name), None)
 
-    # Use an ordinary synthetic job-seeker login; verify the FAQ does not log out
-    # the applicant and links back to their account.
-    from agreed_client import agreed_client
+
+def check_faq(page, language):
+    title, question = SAMPLES[language]
+    expect(page.locator("html")).to_have_attribute("lang", language)
+    expect(page.locator("main > div")).to_have_attribute("lang", language)
+    expect(page.locator(".faq-language select")).to_have_value(language)
+    expect(page.locator("h1")).to_have_text(title)
+    expect(page.locator("#what > summary")).to_have_text(question)
+    expect(page.locator(".faq-fallback")).to_have_count(0)
+    assert cookie(page.context, COOKIE) == language
+
+
+def check_guide(page, language, scheme):
+    check_faq(page, language)
+    assert_system_palette(page, scheme)
+    ui = DATA["ui"][language]
+    expect(page).to_have_title(ui["title"] + " · iJobBoard")
+    expect(page.locator('meta[name="description"]')).to_have_attribute("content", ui["intro"])
+    expect(page.locator(".faq-intro")).to_have_attribute("aria-label", ui["guide"])
+    expect(page.locator(".faq-intro h2")).to_have_text(ui["tagline"])
+    expect(page.locator(".faq-notice p")).to_have_text(ui["notice"])
+    expect(page.locator(".faq-topics")).to_have_attribute("aria-label", ui["contents"])
+    topics = [section["title"][language] for section in DATA["sections"]]
+    expect(page.locator(".faq-topics a")).to_have_text(topics)
+    expect(page.locator(".faq-category > summary h2")).to_have_text(topics)
+    expect(page.locator(".faq-language select")).to_have_accessible_name(ui_text(language, "Reading language"))
+    expect(page.locator(".faq-language button")).to_have_text(ui_text(language, "Change language"))
+    expect(page.locator(".faq-footer nav")).to_have_attribute("aria-label", ui["guide"])
+    expect(page.locator(".faq-footer a")).to_have_text(
+        [ui[key] for key in ("browse", "visa", "account", "employers", "terms", "support")])
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), language
+    question = page.locator("#what > summary")
+    question.focus()
+    page.keyboard.press("Enter")
+    expect(page.locator("#what .faq-answer")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), language
+    page.keyboard.press("Space")
+    expect(page.locator("#what .faq-answer")).not_to_be_visible()
+    page.locator("#about > summary").focus()
+    page.keyboard.press("Enter")
+    expect(question).not_to_be_visible()
+    page.keyboard.press("Enter")
+    expect(question).to_be_visible()
+
+
+def check_board(page, language, heading):
+    expect(page.locator("html")).to_have_attribute("lang", language)
+    expect(page.locator("select.language-choice")).to_have_value(language)
+    expect(page.locator("main h1")).to_have_text(ui_text(language, heading))
+    for area in (".workspace-header", ".workspace-footer"):
+        link = page.locator(f"{area} a[href='/faq']")
+        expect(link).to_be_visible()
+        expect(link).to_have_text(SAMPLES[language][0])
+
+
+def open_document(page, control, url, language):
+    # Check the served locale as well as what the page renders after navigation.
+    with page.expect_response(lambda r: r.url == url and r.request.is_navigation_request()) as navigation:
+        control.click()
+    response = navigation.value
+    assert response.status == 200, (url, response.status)
+    assert response.headers["content-language"] == language, (url, language)
+    expect(page).to_have_url(url)
+
+
+def exercise_guest(context, origin, language, scheme):
+    page = context.new_page()
+    page.goto(origin + "/faq")
+    page.locator(".faq-language select").select_option(language)
+    page.locator(".faq-language button").click()
+    check_faq(page, language)
+    response = page.reload()
+    assert response.status == 200 and response.headers["content-language"] == language
+    check_guide(page, language, scheme)
+
+    # A public guide, a language choice and reading terms cannot grant assent.
+    assert context.request.get(origin + "/api/jobs").status == 428
+    for path in ("/", "/boards/visas", "/boards/visas/updates", "/?view=account", "/?view=employer"):
+        result = context.request.get(origin + path, max_redirects=0)
+        assert result.status == 303, (language, path, result.status)
+        target = urlsplit(result.headers["location"])
+        assert target.path == "/agreement" and parse_qs(target.query)["next"] == [path]
+    open_document(page, page.locator(".faq-notice a[href='/terms']"), origin + "/terms", language)
+    expect(page.locator("html")).to_have_attribute("lang", language)
+    expect(page.locator("h1")).to_have_text(TERMS[language]["title"])
+    page.go_back()
+    check_faq(page, language)
+    assert cookie(context, RECEIPT) is None
+    assert not context.request.get(origin + "/agreement/status").json()["accepted"]
+
+    page.locator(".faq-actions a[href='/']").click()
+    expect(page.get_by_role("dialog")).to_be_visible()
+    expect(page.locator("html")).to_have_attribute("lang", language)
+    page.get_by_role("checkbox").check()
+    accept = page.get_by_role("button", name=TERMS[language]["accept"], exact=True)
+    open_document(page, accept, origin + "/", language)
+    check_board(page, language, "International Job Board")
+    receipt = cookie(context, RECEIPT)
+    assert receipt and context.request.get(origin + "/agreement/status").json()["accepted"]
+    page.locator(".workspace-header a[href='/faq']").click()
+    check_faq(page, language)
+
+    # Follow real links and return through browser history for standalone pages
+    # and both FAQ entry points for React pages. Keep the original receipt.
+    for path, label in (("/terms", TERMS[language]["title"]),
+                        ("/boards/visas", VISA_UI[language]["directory"]),
+                        ("/boards/visas/updates", VISA_UI[language]["updates"])):
+        link = page.locator(f".faq-notice a[href='{path}'], .faq-actions a[href='{path}']")
+        open_document(page, link, origin + path, language)
+        expect(page.locator("html")).to_have_attribute("lang", language)
+        expect(page.locator("h1")).to_have_text(label)
+        if path != "/terms":
+            expect(page.locator(".visa-language select")).to_have_value(language)
+        page.go_back()
+        check_faq(page, language)
+    for path, heading, area in (("/?view=account", "My account", ".workspace-footer"),
+                                ("/?view=employer", "For employers & advertisers", ".workspace-header")):
+        open_document(page, page.locator(f".faq-footer a[href='{path}']"), origin + path, language)
+        check_board(page, language, heading)
+        expect(page.locator(".workspace-header").get_by_role(
+            "button", name=ui_text(language, "Log in"), exact=True)).to_be_visible()
+        page.locator(f"{area} a[href='/faq']").click()
+        check_faq(page, language)
+    page.locator(".faq-language select").select_option("auto")
+    page.locator(".faq-language button").click()
+    expect(page.locator("html")).to_have_attribute("lang", "en")
+    expect(page.locator(".faq-language select")).to_have_value("auto")
+    assert cookie(context, COOKIE) is None
+    assert cookie(context, RECEIPT) == receipt
+
+
+def exercise_account(browser, origin, app):
     client = agreed_client(app)
     _, _, password = register(client, "seeker", "faq-fixture")
     with browser.new_context(locale="en-US") as context:
         page = context.new_page()
         login(page, origin, "/", "faq-fixture@example.invalid", password)
-        page.locator("header").get_by_role("link", name="Frequently asked questions").click()
-        expect(page.get_by_role("heading", name="Frequently asked questions")).to_be_visible()
-        page.locator(".faq-footer a[href='/?view=account']").click()
-        expect(page.get_by_role("button", name="Log out", exact=True)).to_be_visible()
-        expect(page.get_by_role("heading", name="My applications")).to_be_visible()
+        receipt = cookie(context, RECEIPT)
+        assert receipt
+        for language in LANGUAGES:
+            page.locator("select.language-choice").select_option(language)
+            link = page.locator(".workspace-header a[href='/faq']")
+            expect(link).to_have_text(SAMPLES[language][0])
+            open_document(page, link, origin + "/faq", language)
+            check_faq(page, language)
+            page.locator(".faq-footer a[href='/?view=account']").click()
+            check_board(page, language, "Applicant account")
+            expect(page.get_by_role("button", name=ui_text(language, "Log out"), exact=True)).to_be_visible()
+            expect(page.get_by_role("heading", name=ui_text(language, "My applications"), exact=True)).to_be_visible()
+            expect(page.locator("main .page-heading p")).to_have_text("faq-fixture@example.invalid")
+            assert cookie(context, RECEIPT) == receipt
+
+
+def exercise(browser, origin, app):
+    assert set(SAMPLES) == set(LANGUAGES)
+    exercise_system_only(browser, origin)
+    for width, height, scheme in ((320, 740, "light"), (1280, 900, "dark")):
+        for language in LANGUAGES:
+            with browser.new_context(viewport={"width": width, "height": height},
+                                     color_scheme=scheme, locale="en-US") as context:
+                exercise_guest(context, origin, language, scheme)
+            print(f"FAQ guest round trip passed: {language} at {width}px", flush=True)
+    exercise_account(browser, origin, app)
+    print(f"FAQ signed-in account round trips passed: {len(LANGUAGES)} languages", flush=True)
 
 
 if __name__ == "__main__":
     run_browser_case(exercise)
-    print("FAQ guest and signed-in navigation, agreement protections, keyboard disclosures, ten locale selections, script-disabled reading and system-only palette isolation passed.")
+    print("FAQ language persistence, navigation, agreement, keyboard, script-disabled and system palette checks passed.")

@@ -1,11 +1,14 @@
+import json
 import unittest
 from html.parser import HTMLParser
+
+from markupsafe import escape
 
 from app import create_app
 from extensions import db
 from models import VisitorAgreement
 from routes.faq import DATA
-from utils.site_language import LANGUAGES, COOKIE
+from utils.site_language import CATALOGS, COOKIE, LANGUAGES, messages
 
 
 class FAQParser(HTMLParser):
@@ -76,10 +79,16 @@ class FAQTests(unittest.TestCase):
             self.assertTrue(all(text.strip() for key, text in ui.items() if key != "fallback"))
         for section in DATA["sections"]:
             self.assertEqual(set(section["title"]), set(DATA["ui"]))
+            self.assertTrue(all(title.strip() for title in section["title"].values()))
             for item in section["items"]:
-                self.assertEqual(set(item["q"]), set(DATA["ui"]))
-                self.assertEqual(set(item["a"]), set(DATA["ui"]))
-                self.assertTrue(all(item["q"].values()) and all(item["a"].values()))
+                for field in ("q", "a"):
+                    versions = item[field]
+                    self.assertEqual(set(versions), set(LANGUAGES))
+                    for language, value in versions.items():
+                        with self.subTest(item=item["id"], field=field, language=language):
+                            self.assertTrue(value.strip())
+                            if language != "en":
+                                self.assertNotEqual(value.strip(), versions["en"].strip())
         for language in LANGUAGES:
             with self.subTest(language=language):
                 page = self.client.get("/faq", query_string={"lang": language})
@@ -94,13 +103,51 @@ class FAQTests(unittest.TestCase):
                     self.assertNotIn(b'class="faq-fallback"', page.data)
                 content = language if language in DATA["ui"] else "en"
                 html = page.get_data(as_text=True)
-                from markupsafe import escape
                 for section in DATA["sections"]:
                     self.assertIn(str(escape(section["title"][content])), html)
                     for item in section["items"]:
                         self.assertIn(str(escape(item["q"][content])), html)
                         self.assertIn(str(escape(item["a"][content])), html)
         self.assertEqual(self.client.get("/faq?lang=unknown").status_code, 400)
+
+    def test_navigation_and_shared_language_controls(self):
+        labels = json.loads((CATALOGS / "faq_labels.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(labels), set(LANGUAGES))
+        for language in LANGUAGES:
+            with self.subTest(language=language):
+                ui = DATA["ui"][language]
+                self.assertEqual(labels[language], ui["title"])
+                html = self.client.get("/faq", query_string={"lang": language},
+                                       headers={"Accept-Language": "en"}).get_data(as_text=True)
+                # Look up localized entries directly so a missing key cannot
+                # pass by silently using the English source string.
+                for key in ("International Job Board", "Reading language",
+                            "Automatic ({name})", "Change language"):
+                    value = key if language == "en" else messages(language)[key]
+                    self.assertTrue(value.strip())
+                    if key == "Automatic ({name})":
+                        self.assertIn("{name}", value)
+                        value = value.format(name=LANGUAGES["en"])
+                    self.assertIn(str(escape(value)), html)
+
+    def test_language_preview_keeps_saved_choice_and_agreement(self):
+        for saved in LANGUAGES:
+            with self.subTest(saved=saved):
+                preview = "zh-Hant" if saved == "zh-Hans" else "zh-Hans"
+                result = self.client.post("/faq/language", data={"lang": saved})
+                self.assertEqual(result.status_code, 303)
+                self.assertEqual(result.location, "/faq")
+                page = self.client.get("/faq", query_string={"lang": preview})
+                self.assertEqual(page.headers["Content-Language"], preview)
+                self.assertNotIn("Set-Cookie", page.headers)
+                self.assertIn(str(escape(DATA["ui"][preview]["title"])), page.get_data(as_text=True))
+                self.assertEqual(self.client.post("/faq/language", data={"lang": "unknown"}).status_code, 400)
+                self.assertEqual(self.client.get_cookie(COOKIE).value, saved)
+                self.assertEqual(self.client.get("/faq").headers["Content-Language"], saved)
+                self.assertEqual(self.client.get("/terms").headers["Content-Language"], saved)
+                self.assertFalse(self.client.get("/agreement/status").json["accepted"])
+        with self.app.app_context():
+            self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
 
     def test_language_choice_and_reset(self):
         self.assertEqual(self.client.post("/faq/language", data={"lang": "vi"}).status_code, 303)

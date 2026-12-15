@@ -6,23 +6,35 @@ Owner: John Giles. Stream: `jobboard-faq-applicant-guidance`. Branch: `feature/f
 
 - `/faq` is public informational content, without an account or a visitor receipt, analogous to `/terms`. It serves no listings, personal data or API access, and does not change visitor agreement enforcement for the board, visa directory, accounts or applications. Coordinator/legal-policy confirmation of this access decision is required before release.
 - The FAQ uses native disclosures, keyboard focus, shared theme tokens and system-only appearance, with no JavaScript or theme choice. The light token block mirrors palette.css; review it if the shared palette changes. The navigation links are added to the existing React header/footer. No other account or billing behavior is changed.
-- 42 questions in six categories, with full drafts in all ten supported reading languages: English, Vietnamese, Spanish, French, German, Czech, Malay, Japanese, Simplified Chinese and Traditional Chinese. All ten navigation labels are localized. No current content locale uses a fallback; explicit fallback handling remains available for future locales. Translation Audit must review terminology and accuracy; draft coverage is not approval.
+- The six topics contain 42 questions in English, Vietnamese, Spanish, French, German, Czech, Malay, Japanese, Simplified Chinese and Traditional Chinese. All ten locales have complete answers and navigation labels. The template retains an explicit fallback for future use. The tests require complete translations for every language currently offered.
 - The FAQ links only to the board, maintained visa directory and updates, account/employer areas, current Terms of Use and the existing support address. It does not reproduce country-specific immigration rules or static employer pricing.
 
-## Source review before release
+## Review status on December 16, 2026 ICT
 
-| Subject | Source at base 65f4b7e1 | Pending source-owner confirmation |
+Three reviews on [PR #302](https://github.com/CodeDiggs/jobboard/pull/302) apply to [the reviewed copy](https://github.com/CodeDiggs/jobboard/blob/fc0be87676e6caf0376ebcdae9b9e3c1bab5870d/backend/data/faq.json), Git blob `816165933775caea1381479d43ca17e933d10d2a`. They are scoped AI reviews. They do not establish legal certification, formal GitHub approval or release permission. The [IJB-FAQ-0012 evidence](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725017913) remains valid for its tested revision and isolated stylesheet comparison. Its review status missed the linguistic response posted just before it. See IJB-FAQ-0013 for the correction.
+
+| Subject | Source at base 65f4b7e1 | Decision or remaining work |
 | --- | --- | --- |
-| Sources, availability, deadlines | App.tsx country filter, publisher collections, visitor terms, docs/source-coverage.md | Publisher Operations: coverage and update descriptions, route distinctions |
-| Applications and privacy | JobModal.tsx, ApplicantAccount.tsx, docs/marketplace.md, visitor terms | Marketplace: current deployed features, privacy and free applicant / paid employer separation |
-| Immigration | docs/visa-directory.md, routes/visa_directory.py, visitor terms | Visa Directory: general guidance, eligibility and authoritative sources |
-| Safety and terms | backend/data/visitor_terms/2026-12-08/en.json | Coordinator: informational access, legal boundary; no changes to terms |
-| Theme, navigation, translations | palette.css, existing site_language.py, App.tsx, TopNav.tsx | Growth, Translation Audit and Marketplace appearance change integration |
-| Release | #160, #177, #199, coordinator register 0078 | Reliability: CI, browser and deployment recovery; coordinator: exclusive release window |
+| Language | FAQ text and labels | [IJB-TR-0148](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725014633) accepted the wording after checking 102 changed localized pairs across 31 questions. Future changes need a fresh comparison. |
+| Applications and privacy | JobModal.tsx, ApplicantAccount.tsx, marketplace routes and terms | [IJB-MKT-0097](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725103400) checked 13 English and Vietnamese pairs covering application routes, consent, withdrawal, applicant services and paid ads. |
+| Immigration | Visa documentation, routes and terms | [VISA-20261215-125](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725032692) accepted general guidance and directory references after checking 90 localized visa answers and related material. |
+| Sources, availability and deadlines | Country filter, publisher collections, visitor terms and source coverage | Publisher Operations to confirm coverage, update descriptions and external routes. |
+| Safety and terms | Visitor terms and agreement middleware | Coordinator to confirm informational access before agreement. The existing protected routes remain gated. |
+| Theme and navigation | Shared palette, App.tsx and TopNav.tsx | Recheck Growth navigation, Marketing wording and Marketplace appearance on the actual integrated revision. |
+| Release | #160, #177 and #199 | Coordinate recovery checks with Reliability and obtain an exclusive release window from the coordinator. |
+
+## Ongoing language checks
+
+The FAQ is part of permanent Translation Audit coverage. The FAQ owner maintains the page and regression tests. Translation Audit reviews the English source and affected translations across all ten languages. Keep both Chinese scripts distinct and use natural Southern Vietnamese. Review changed questions, headings, notices, metadata, language controls, accessibility labels, navigation and linked journeys. Add each new question to every locale and update the inventory assertion. Recheck relevant source-owner decisions when product behavior or guidance changes.
+
+A `?lang=` link previews the FAQ in that language for one request. The language form saves the shared choice, and Automatic clears it. Neither action creates a visitor agreement. The browser tests use the built app, a temporary local database and a synthetic seeker. They follow links to the board, terms, both visa pages and the account and employer views, and check that a signed-in seeker returns to the same account.
+
+Changes to shared language catalogs, navigation, the relevant templates and test fixtures trigger the FAQ workflow. Before release, check the FAQ and Translation workflows together, then verify representative mobile and desktop journeys on the deployed revision within the approved release scope.
 
 ## Release checklist
 
-- [ ] Source-owner reviews and translation coverage approved; verify FAQ links on the exact candidate.
+- [x] Record Translation, Visa and Marketplace findings for the unchanged FAQ content above.
+- [ ] Confirm outstanding source and policy decisions and verify FAQ links on the integrated candidate.
 - [ ] FAQ unit and isolated hosted browser checks pass, including guest and signed-in, keyboard, mobile/desktop, language, appearance and agreement protections.
 - [ ] Existing marketplace, visitor agreement, translation and visa workflows pass on the exact candidate and actual current main integration.
 - [ ] Coordinator grants eligible release window after billing priority/recovery; no manual deployment.
