@@ -26,7 +26,7 @@ Worker's [production observation](https://github.com/CodeDiggs/jobboard/issues/1
 
 ### Counterevidence: release failures and archive disagreement
 
-The incident timeline reports 55, 46, 31, 74 HTTP 502s across four December 10 replacement windows (206 total). Worker attributes stop-before-start ordering to one disk-backed service and distinguishes it from contention. Independently queried the same retained archive for status 502, request type, forward direction, limit 100, service scope, four timestamp windows rounded outward to whole seconds from the reported first/last samples. Returned pages exhausted:
+The incident timeline reports 55, 46, 31, 74 HTTP 502s across four December 10 replacement windows (206 total). Worker attributes stop-before-start ordering to one disk-backed service and distinguishes it from contention. Separately re-queried the same retained archive for status 502, request type, forward direction, limit 100, service scope, four timestamp windows rounded outward to whole seconds from the reported first/last samples. Returned pages exhausted:
 | Release | UTC query interval | Reported | Returned |
 |---|---|---:|---:|
 | #170 | 02:04:59–02:06:36 | 55 | 54 |
@@ -46,3 +46,7 @@ Question: what evidence distinguishes an implemented privacy-related fix from fu
 ## Disposition
 
 Two additional descriptive cases (C09/C10), total ten; C07 updated without rewriting history. Direct role pickups, code, CI and bounded live request reanalysis show concrete contributions after human authorization. No counterfactual or causal evidence that additional workers outperform alternatives. Preserve the negative reproduction, partial operational verification, archive count disagreement and unresolved end-to-end transaction/availability questions. No production work, schedule change, contact, publication or release approval. Next: address exact Jobboard reviewer findings individually, especially lifecycle evidence and holds; then continue dated operational investigation only within existing scope.
+
+## Linked terminology correction — 2026-12-15
+
+IJB-EXT-005/016 and PMR-006: references in this historical report to independent analysis, reproduction or verification of the same worker archive mean a separate same-provider re-execution, re-query, re-parsing or documentary check, not methodological independence. Positive evidence remains bounded by shared data, classification choices and tool access. No new underlying event or test execution is claimed. Original immutable versions and observations remain preserved. See the current reviewer-response record for additional denominator qualifications.
