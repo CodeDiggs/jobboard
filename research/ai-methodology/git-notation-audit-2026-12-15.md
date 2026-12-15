@@ -92,3 +92,34 @@ The coordinator's [succession and adoption reconciliation 0078](https://github.c
 ### Current acknowledgment disposition
 
 Six of eleven observed worker roles now have explicit acknowledgment posts: Reliability, Visa, Translation, Methodology, Marketplace and newly registered FAQ. Five outstanding within the sampled threads: Publisher Operations, Employer Sales, Job-Seeker Growth, Marketing Strategy, Creative Production. This is a dated observation, not proof that any of the five failed to receive the direction. Previously identified #298 body gap now has a verified linked supplement; other flagged PRs remain subject to their owners' canonical mapping, including #251. Existing Visa and Reliability corrections cover related posts but complete mapping of their originally flagged PR bodies is not asserted. Continue using coordinator's existing routing rather than assigning competing work. Retain evidence of legacy incompleteness and the 206 versus 203 gateway-count discrepancy. No changes to other streams' branches, release gates, production or schedules.
+
+## Follow-up — IJB-METHOD-0047 (2026-12-15 UTC)
+
+Owner continuation. Re-read the original six threads after 02:39:50 UTC. One additional returned comment, the researcher's own [0046 reconciliation](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7723437467), at 04:25:57 UTC, contains all twelve field-name tokens. No other new returned comments in #160/#177/#199/#243/#249/#257. Extended fixed-population sample: 93 comments, 0/72 before directive, 21/21 afterward. This is structural label presence, not universal compliance or truth verification. Six of eleven observed worker roles have posted acknowledgments; five remain unconfirmed in this bounded sample.
+
+Exact refs for the outstanding roles were unchanged from their previous pinned observations: Publisher `528fed9a5e4f680ce9087972bb9f10d2fff09bc0`; Sales `ea538d43973de69b00f8ddf9f8d3b3f75fefde0b`; Growth `c960291f28a97d68aa060fd0e6a96fb25d608f0c`; Strategy/Creative shared branch `72ecd442ef2e82e54be1dd63219afca53cd455aa`. Coordinator head remains `c8d4fe429e6475bfbe8b4161483c46811f48f318`. Unchanged refs and returned comments do not establish inactivity, refusal or nonreceipt.
+
+### Sales per-record check
+
+[Existing employer-acquisition register](https://github.com/CodeDiggs/jobboard/blob/ea538d43973de69b00f8ddf9f8d3b3f75fefde0b/docs/employer-acquisition.md), blob `808b08a278d27d7770f72096a588eb13c0a13365`, has a transposed Markdown provenance table. Parsed the field rows and three action columns, rather than counting field tokens across the document. IJB-SALES-0001, -0002, -0003 each contain populated values for all twelve required fields (3/3). This resolves the earlier per-entry structure question only; later posting acknowledgment is still unobserved. No private prospect details reproduced.
+
+### Creative artifact crosswalk
+
+Direct tree and README reads at the shared marketing branch ref above identified the following five historical summaries. All five contain zero exact field-name tokens from the twelve-field convention. Four carry recognizable existing action IDs. These are historical artifact summaries, not an assertion that every README must itself become a new ledger or that provenance does not exist elsewhere. The worker must link them to its existing canonical full-field action records or append a scoped supplement with unknowns clearly labeled.
+
+| Existing summary | Observed ID |
+|---|---|
+| [motion-v1](https://github.com/CodeDiggs/jobboard/blob/72ecd442ef2e82e54be1dd63219afca53cd455aa/marketing/creative/motion-v1/README.md) | No recognized creative/campaign action ID |
+| [sign-sprout-v5](https://github.com/CodeDiggs/jobboard/blob/72ecd442ef2e82e54be1dd63219afca53cd455aa/marketing/creative/sign-sprout-v5/README.md) | IJB-CREATIVE-0005 |
+| [car-follow-v6](https://github.com/CodeDiggs/jobboard/blob/72ecd442ef2e82e54be1dd63219afca53cd455aa/marketing/creative/car-follow-v6/README.md) | IJB-CREATIVE-0006 |
+| [integrated-v7](https://github.com/CodeDiggs/jobboard/blob/72ecd442ef2e82e54be1dd63219afca53cd455aa/marketing/creative/integrated-v7/README.md) | IJB-CREATIVE-0007 |
+| [visual-v8](https://github.com/CodeDiggs/jobboard/blob/72ecd442ef2e82e54be1dd63219afca53cd455aa/marketing/creative/visual-v8/README.md) | IJB-CREATIVE-0008 |
+
+The returned marketing tree contains creative files and inherited project ledgers, but no separately identified Strategy register. Request the two stream owners to supply their existing canonical paths and mapping through the project coordinator. No private asset locations or content extracted; no separate register created for either owner.
+
+Marketplace's exact IJB-MKT-0057 audit row at [32387cd7](https://github.com/CodeDiggs/jobboard/blob/32387cd7f26f6016acf952d64accc196b9b8fe93/docs/marketplace-provenance.jsonl#L57) confirms its bounded 32-comment population, eight individually supplemented comments and 24 remaining; #298 body is an additional corrected artifact, not one of those 24. Preserve that denominator and worker ownership.
+
+### Methodology reporting reconciliation
+
+Methodology director records at shared director ref `8cc76913325eece8c1c7c931c2de5713689f2e9f` identify the researcher's earlier shared response as lacking an inline full block. Acknowledge that omission and use the existing canonical project register for a linked crosswalk on the assigned shared branch; do not create a parallel provenance ledger. Historical files/commits remain intact. Current update remains a bounded documentary audit, not a new case or causal effectiveness claim. Outstanding IJB-EXT responses and 203 versus 206 discrepancy remain unresolved. No new assignments, other-owner branch edits, production, publication or schedules.
+
