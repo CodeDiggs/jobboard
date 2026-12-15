@@ -14,9 +14,17 @@ class FAQParser(HTMLParser):
         self.links = set()
         self.ids = []
         self.questions = 0
+        self.scripts = 0
+        self.inline_handlers = []
+        self.forms = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "script":
+            self.scripts += 1
+        self.inline_handlers.extend(key for key in attrs if key.startswith("on"))
+        if tag == "form":
+            self.forms.append((attrs.get("method"), attrs.get("action")))
         if tag == "a" and "href" in attrs:
             self.links.add(attrs["href"])
         if "id" in attrs:
@@ -41,6 +49,12 @@ class FAQTests(unittest.TestCase):
         parsed.feed(page.get_data(as_text=True))
         self.assertEqual(parsed.questions, sum(len(s["items"]) for s in DATA["sections"]))
         self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
+        self.assertEqual(parsed.scripts, 0)
+        self.assertEqual(parsed.inline_handlers, [])
+        self.assertEqual(parsed.forms, [("post", "/faq/language")])
+        self.assertNotIn("data-appearance-choice", page.get_data(as_text=True))
+        self.assertNotIn("script-src", page.headers["Content-Security-Policy"])
+        self.assertNotIn("connect-src", page.headers["Content-Security-Policy"])
         self.assertTrue({"/", "/boards/visas", "/boards/visas/updates", "/?view=account",
                          "/?view=employer", "/terms", "mailto:support@ijoboard.com"}.issubset(parsed.links))
         with self.client.get("/theme/faq.css") as css:

@@ -1,6 +1,7 @@
-/* FAQ uses system appearance even without JavaScript. Light tokens mirror palette.css. */
+/* FAQ is system-only and script-free. Match the shared standalone fallback's
+   selector specificity so the full light palette stays coherent. */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme]) {
   color-scheme: light;
   --bg: #fffbf3;
   --panel: #f4ead7;

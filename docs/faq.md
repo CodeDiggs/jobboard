@@ -57,3 +57,11 @@ At head 684a258eaac0c201549d02508cdb41114341eda7, all four regression workflows 
 | 0147 Malay and UI | MS source provider vs employer, portal terminology, travel, private insurance; both Chinese visa headings, German/Malay visa-rule updates, Vietnamese disclaimer |
 
 Re-review requested for the revised exact head. No independent factual, legal or native-speaker signoff, release approval or production adoption inferred. Code routes, account/billing behavior and terms remain unchanged.
+
+## Release evidence and system-only appearance hardening (IJB-FAQ-0009–0011)
+
+At exact head b085e8841d048249b73445285cb3318dda13c892, all four revised-language regression workflows passed: FAQ 49469982180 (job 152287606972), Marketplace 49469982220, Visa 49469982017 and Translation 49469981995. [Source-level factual review crosswalk](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7724686983) and [14-assertion static queued-release compatibility rehearsal](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7724885681) are now linked to canonical entries 0009 and 0010. These do not establish source-owner approval or actual combined-runtime testing.
+
+The Marketplace candidate #298 adds a shared `:root:not([data-theme])` system-light fallback. Match that specificity in FAQ's own complete light token block. This preserves the FAQ's current intended light palette and eliminates the identified higher-specificity partial override when that shared stylesheet is adopted, while leaving all other pages and the no-script CSP unchanged. New test cases check actual computed tokens in both schemes, live system preference changes, legacy and account-scoped saved appearance values remaining untouched, no API requests while reading, and native disclosure/language functionality with scripts disabled. The unit parser also checks the absence of scripts, inline event handlers and non-language forms. New-head test outcomes are pending at preparation.
+
+FAQ content blob `816165933775caea1381479d43ca17e933d10d2a` is unchanged by this correction; all 420 previously reviewed localized pairs remain identical. No new wording, protected-route policy, account, billing, source or deployment change. Re-review of the content and source-owner confirmations remain outstanding; integration with actual preceding releases and fresh CI still required.
