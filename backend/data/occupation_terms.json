@@ -1433,5 +1433,106 @@
         "Multi organ transplant surgeon"
       ]
     }
+  },
+  "HR career administration officer": {
+    "cs": "Personalista pro správu služební a pracovní kariéry",
+    "de": "Sachbearbeiter für Personal- und Laufbahnverwaltung",
+    "es": "Técnico de administración de la trayectoria profesional del personal",
+    "fr": "Gestionnaire des carrières RH",
+    "ms": "Pegawai pentadbiran kerjaya kakitangan",
+    "vi": "Chuyên viên quản lý quá trình công tác của nhân sự",
+    "ja": "人事・職歴管理担当者",
+    "zh-Hans": "人事职业历程管理专员",
+    "zh-Hant": "人事職涯歷程管理專員",
+    "aliases": {
+      "fr": [
+        "Gestionnaire des carrières du personnel",
+        "Gestionnaire RH des carrières"
+      ]
+    }
+  },
+  "Nurse": {
+    "cs": "Zdravotní sestra",
+    "de": "Pflegefachkraft",
+    "es": "Profesional de enfermería",
+    "fr": "Infirmier",
+    "ms": "Jururawat",
+    "vi": "Điều dưỡng viên",
+    "ja": "看護師",
+    "zh-Hans": "护士",
+    "zh-Hant": "護理師",
+    "aliases": {
+      "fr": [
+        "Infirmière"
+      ],
+      "cs": [
+        "Zdravotní bratr"
+      ]
+    }
+  },
+  "Recruitment officer": {
+    "cs": "Specialista náboru",
+    "de": "Personalsachbearbeiter für Recruiting",
+    "es": "Técnico de selección de personal",
+    "fr": "Gestionnaire recrutement",
+    "ms": "Pegawai pengambilan pekerja",
+    "vi": "Chuyên viên tuyển dụng",
+    "ja": "採用担当者",
+    "zh-Hans": "招聘专员",
+    "zh-Hant": "招募專員",
+    "aliases": {
+      "fr": [
+        "Gestionnaire de recrutement"
+      ]
+    }
+  },
+  "Archivist": {
+    "cs": "Archivář",
+    "de": "Archivar",
+    "es": "Archivero",
+    "fr": "Archiviste",
+    "ms": "Pegawai arkib",
+    "vi": "Chuyên viên lưu trữ",
+    "ja": "アーキビスト",
+    "zh-Hans": "档案管理专员",
+    "zh-Hant": "檔案管理專員",
+    "aliases": {
+      "cs": [
+        "Archivářka"
+      ],
+      "de": [
+        "Archivarin"
+      ],
+      "es": [
+        "Archivera"
+      ]
+    }
+  },
+  "Property manager": {
+    "cs": "Správce nemovitostí",
+    "de": "Immobilienverwalter",
+    "es": "Gestor de inmuebles",
+    "fr": "Gestionnaire immobilier",
+    "ms": "Pengurus hartanah",
+    "vi": "Chuyên viên quản lý bất động sản",
+    "ja": "不動産管理担当者",
+    "zh-Hans": "房地产管理专员",
+    "zh-Hant": "不動產管理專員",
+    "aliases": {
+      "nl": [
+        "Vastgoedbeheerder"
+      ]
+    }
+  },
+  "Senior public diplomacy officer": {
+    "cs": "Seniorní pracovník pro veřejnou diplomacii",
+    "de": "Senior-Referent für öffentliche Diplomatie",
+    "es": "Oficial superior de diplomacia pública",
+    "fr": "Chargé principal de diplomatie publique",
+    "ms": "Pegawai kanan diplomasi awam",
+    "vi": "Cán bộ cấp cao phụ trách ngoại giao công chúng",
+    "ja": "パブリック・ディプロマシー上級担当官",
+    "zh-Hans": "高级公共外交官员",
+    "zh-Hant": "資深公共外交官員"
   }
 }
