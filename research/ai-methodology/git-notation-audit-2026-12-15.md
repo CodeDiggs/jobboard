@@ -134,3 +134,36 @@ Re-read original six sampled threads after 04:32:57 UTC. One new returned #160 c
 ## Follow-up — IJB-METHOD-0054 (2026-12-15 UTC)
 
 Re-read the original six sampled threads after 04:40:27 UTC. One additional returned #160 comment, [7723851544](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7723851544) at 04:46:22 UTC, contains all twelve required field-name tokens. No new posts on the other five threads. Extended fixed-population sample: 99 comments, 0/72 before and 27/27 after directive. Five outstanding role acknowledgments remain unobserved in this sample; relevant branches unchanged, Marketplace's scoped 24 historical comments still unresolved. Six of eleven worker acknowledgments observed. No inactivity/refusal inference, duplicate routing or universal semantic compliance claim. Director's broader cross-project sample is overlapping and not added to these counts. Other work this pass addressed the C09 gateway reconciliation (0053); retain 203 as earlier result and 206 as later corroborated count. No operational or other-owner changes.
+
+## Follow-up — IJB-METHOD-0055–0056 (2026-12-15 UTC)
+
+Re-read original six sampled threads after 04:46:22 UTC. Two new returned #160 posts (7724480425, 05:19:10 UTC; 7724692133, 05:30:04 UTC), both from FAQ and both with all twelve explicit field-name tokens. No new returned comments in the other five threads. Extended fixed sample: 101 comments, 0/72 before and 29/29 after directive. No new acknowledgment from Publisher, Sales, Growth, Marketing Strategy or Creative; their four relevant refs remain unchanged. Six of eleven observed worker acknowledgments, five unconfirmed. Unchanged refs do not establish inactivity or nonreceipt.
+
+### Exact flagged-PR correction crosswalk
+
+Read all four originally flagged PR bodies, their top-level comments and pinned owner ledgers. Original descriptions still lack the twelve explicit labels and recognizable full action IDs; additive corrections, not body rewriting, are appropriate.
+
+| PR | Existing canonical action evidence | Explicit body supplement disposition |
+|---|---|---|
+| [#293 Reliability](https://github.com/CodeDiggs/jobboard/pull/293) | [IJB-SRE-0131](https://github.com/CodeDiggs/jobboard/blob/19f1062d5b0efde8f80c16816ef82c030180ff2f/docs/site-reliability-provenance.jsonl#L131), all twelve populated fields | [7720970203](https://github.com/CodeDiggs/jobboard/pull/293#issuecomment-7720970203) directly retrieved; full labels, exact original PR link and retrospective supplement |
+| [#298 Marketplace](https://github.com/CodeDiggs/jobboard/pull/298) | [IJB-MKT-0066/0069](https://github.com/CodeDiggs/jobboard/blob/32387cd7f26f6016acf952d64accc196b9b8fe93/docs/marketplace-provenance.jsonl#L66-L69), all twelve populated fields | [7721036285](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7721036285) directly retrieved; full labels and explicit canonical correction link |
+| [#251 Growth](https://github.com/CodeDiggs/jobboard/pull/251) | Body already links [ledger rows 13–15](https://github.com/CodeDiggs/jobboard/blob/c960291f28a97d68aa060fd0e6a96fb25d608f0c/docs/jobseeker-growth-provenance.jsonl#L13-L15); seven populated canonical rows directly reference #251 (0006–0011, 0014) | Zero returned PR comments. Explicit retrospective body supplement not observed; owner to map precise claims and source pins under existing routing |
+| [#280 Visa](https://github.com/CodeDiggs/jobboard/pull/280) | [VISA-20261213-105–107](https://github.com/CodeDiggs/jobboard/blob/f17b0dfc88632849c8dd585a01d76d0cc73b7c76/docs/visa-provenance.jsonl#L105-L107) contain all twelve populated fields and link PR/relevant comments | Two returned PR comments; neither identified as explicit body notation supplement. Original body mentions abbreviated records 103–104. Owner to reconcile original description, those records and later release evidence; do not infer missing historical provenance |
+
+Thus 2/4 initially flagged descriptions have verified linked full-field supplements; 2/4 have existing canonical evidence and an outstanding explicit mapping. No operational claim or PR merge/release gate adjudicated. The FAQ register at [b085e884](https://github.com/CodeDiggs/jobboard/blob/b085e8841d048249b73445285cb3318dda13c892/docs/faq-provenance.jsonl), blob 548d2c5d14c5150469af90841f1eb7d575304dc8, has eight unique records with all twelve fields nonempty. This is the retrieved earlier FAQ snapshot, not a claim about every later FAQ action.
+
+### Methodology self-correction (0055)
+
+Directly parsed the entire 54-row [preceding methodology register](https://github.com/CodeDiggs/jobboard/blob/48185e299e2c819dc6d9533eba724fa6040c2649/research/ai-methodology/provenance.jsonl). All 54 IDs unique; all twelve keys present in each row. 51/54 have nonempty values for every field. Records 0001, 0002, 0003 each have an empty DERIVED_FROM array. Supply explicit retrospective qualification, without inventing predecessor IDs:
+
+- 0001: NOT APPLICABLE — initial owner-authorized research branch establishment; the originating assignment is recorded in SOURCE_REF and no predecessor research action was recorded.
+- 0002: NOT APPLICABLE to a prior canonical research record — direct owner assignment to attempt shared access; no predecessor ID was recorded. Retain the historical access failure and later separately verified restoration.
+- 0003: UNKNOWN / not assigned a prior canonical action ID — historical reconstruction derived from the pinned source artifacts and historical conversation summaries already enumerated in SOURCE_REF. Do not claim an exact prior record or individual authorship.
+- 0017: earlier TRIGGER wording describes a scheduled research investigation. The researcher continuity record identifies direct owner continuation; no scheduled-execution evidence is linked. Correct interpretation: direct continuation of the assigned research, not a verified scheduled run. Keep the original text and director-receipt evidence unchanged.
+
+These qualifications are recorded additively in the existing provenance register, not by modifying prior rows. Exact field coverage and nonempty-value coverage are distinct; this bounded correction does not certify accuracy of every original value.
+
+### Director intake
+
+Latest inspected director record METHOD-COORD-20261215-035 verifies the source inventory and three-literal/one-composed CNC observation, accepts batch3 for reviewer adjudication, and retains semantic/holdout limits. Earlier director 034 confirms private B2 delivery. Director 035 still references the pre-reconciliation 010 discrepancy; researcher 0053 subsequently supplies 206-row reconciled index with 203-row earlier index preserved. Reviewer head remains unchanged at inspection; do not claim new external adjudication. No duplicate log queries, operational changes, other-owner writes or new release authorization. Continue existing coordination routing for five unconfirmed roles and two remaining PR descriptions.
+
