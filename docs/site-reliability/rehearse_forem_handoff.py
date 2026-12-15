@@ -2,8 +2,10 @@
 import hashlib
 import os
 import shutil
+import sqlite3
 import subprocess
 import tempfile
+from contextlib import closing
 from pathlib import Path
 
 from sqlalchemy.engine import URL
@@ -42,6 +44,35 @@ def ready(conn, path, floor):
         return bool(head and head[0] >= floor and matches(path, head))
 
 
+def acknowledge(journal, manifest):
+    # Model a builder-owned journal outside the database and replica restore
+    # set. Never seed it from a recovering database or a replica.
+    with closing(sqlite3.connect(journal.as_uri() + "?mode=rw", uri=True)) as log:
+        log.execute("BEGIN IMMEDIATE")
+        last = log.execute("SELECT generation, sha, stamp FROM accepted ORDER BY generation DESC LIMIT 1").fetchone()
+        if last == manifest:
+            return True
+        generation, stamp = (last[0], last[2]) if last else (0, 0)
+        if manifest[0] != generation + 1 or manifest[2] <= stamp:
+            return False
+        log.execute("INSERT INTO accepted VALUES (?, ?, ?)", manifest)
+        log.commit()
+        return True
+
+
+def confirmed(conn, target, journal):
+    # A point-in-time check. No authorization to keep serving after the file
+    # disappears or to trust a journal restored with the other two stores.
+    try:
+        with conn.transaction(), closing(sqlite3.connect(journal.as_uri() + "?mode=ro", uri=True)) as log:
+            head = current(conn, lock=True)
+            accepted = log.execute(
+                "SELECT generation, sha, stamp FROM accepted ORDER BY generation DESC LIMIT 1").fetchone()
+            return bool(head and head == accepted and matches(target, head))
+    except (sqlite3.Error, OSError):
+        return False
+
+
 def promote(conn, target, source, floor, after_copy=lambda: None):
     head = current(conn)
     if not head or head[0] < floor:
@@ -67,6 +98,9 @@ def rehearse(root, settings):
     uri = URL.create("postgresql+psycopg", username=settings["user"], password=settings["password"],
                      host=settings["host"], port=settings["port"], database=settings["dbname"])
     target = root / "replica.sqlite"
+    journal = root / "builder.sqlite"
+    with closing(sqlite3.connect(journal)) as log:
+        log.execute("CREATE TABLE accepted (generation INTEGER PRIMARY KEY, sha TEXT NOT NULL, stamp INTEGER NOT NULL)")
     app = create_app(dict(TESTING=True, SQLALCHEMY_DATABASE_URI=uri, LOCAL_TRANSLATION_ENABLED=False,
                           FOREM_COLLECTION_PATH=target))
     client = agreed_client(app)
@@ -84,13 +118,22 @@ def rehearse(root, settings):
             assert old[0] == 1 and client.get("/health").status_code == 200
             assert client.get(PAGE).status_code == 503 and not ready(replica, target, 1)
             assert promote(replica, target, a, 1)
+            assert not confirmed(replica, target, journal)
+            assert acknowledge(journal, old) and confirmed(replica, target, journal)
             verify(client, 1)
             print("Healthy app with missing file blocked. Generation 1 served only vacancy 1.")
 
-            assert publish(writer, 1, b)[0] == 2
+            second = publish(writer, 1, b)
+            assert second[0] == 2 and acknowledge(journal, second)
+            checkpoint = root / "rollback.sqlite"
+            shutil.copy2(journal, checkpoint)
             assert not ready(replica, target, 1)
+            third = None
+
             def withdraw():
-                assert publish(writer, 2, c)[0] == 3
+                nonlocal third
+                third = publish(writer, 2, c)
+                assert third[0] == 3
 
             assert not promote(replica, target, b, 2, after_copy=withdraw)
             assert matches(target, old) and not ready(replica, target, 3)
@@ -112,6 +155,17 @@ def rehearse(root, settings):
                 assert reader.execute("SELECT digest FROM publication").fetchone()[0] == first
             verify(client, 2)
             print("Open reader kept its snapshot. New reads and licensed download excluded withdrawn and expired rows.")
+            # Stop after installing the new file but before acknowledging it.
+            assert ready(replica, target, 3) and not confirmed(replica, target, journal)
+            assert acknowledge(journal, third) and acknowledge(journal, third)
+            assert not acknowledge(journal, second) and confirmed(replica, target, journal)
+            assert not confirmed(replica, target, root / "missing.sqlite")
+            assert not confirmed(replica, target, short)
+            target.unlink()
+            assert client.get("/health").status_code == 200 and not confirmed(replica, target, journal)
+            assert promote(replica, target, c, 3) and confirmed(replica, target, journal)
+            verify(client, 2)
+            print("Unacknowledged publication, missing or corrupt journal and live file loss blocked. Fresh copy passed.")
 
             # Intentional negative control. Simulate coordinated rollback in
             # this temporary database only. A digest by itself cannot see it.
@@ -119,7 +173,28 @@ def rehearse(root, settings):
             shutil.copy2(a, target)
             assert ready(replica, target, 0)
             assert not ready(replica, target, 3) and not promote(replica, target, a, 3)
+            assert not confirmed(replica, target, journal)
             print("Joint rollback fooled hash-only readiness. Independent generation floor rejected it.")
+
+            # Reuse the correct generation and timestamp with the wrong bytes.
+            forged = (third[0], old[1], third[2])
+            writer.execute("UPDATE handoff SET generation=%s, sha=%s, stamp=%s WHERE id=1", forged)
+            os.utime(target, ns=(third[2], third[2]))
+            assert ready(replica, target, 3) and not acknowledge(journal, forged)
+            assert not confirmed(replica, target, journal)
+            print("Same-number substitution fooled the generation floor. Complete journal entry rejected it.")
+
+            # Negative control. Restore all three copies to the same prior
+            # version. A journal in the same failure domain cannot detect this.
+            writer.execute("UPDATE handoff SET generation=%s, sha=%s, stamp=%s WHERE id=1", second)
+            shutil.copy2(b, target)
+            assert not confirmed(replica, target, journal) and confirmed(replica, target, checkpoint)
+            assert client.get(PAGE + "/1").status_code == 200
+            print("Rolling back the journal too admitted a withdrawn vacancy. Independent retention is required.")
+            writer.execute("UPDATE handoff SET generation=%s, sha=%s, stamp=%s WHERE id=1", third)
+            assert promote(replica, target, c, 3) and confirmed(replica, target, journal)
+            verify(client, 2)
+            print("Restored generation 3. Detail, licensed download and totals rechecked.")
     finally:
         with app.app_context():
             db.engine.dispose()

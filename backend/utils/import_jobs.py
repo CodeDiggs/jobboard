@@ -1,5 +1,6 @@
 import json
 import time
+from collections import defaultdict
 from itertools import count as sequence, islice
 from tempfile import TemporaryFile
 
@@ -107,8 +108,12 @@ def permitted_rows(source, rows):
             yield {**permitted, "country": allowed[0][0], "region": allowed[0][1], "locations": allowed[1:]}
 
 
+def secondary_places(country, region, locations):
+    return {tuple(p) for p in locations} - {(country, region)}
+
+
 def replace_places(job, locations):
-    places = {tuple(p) for p in locations} - {(job.country, job.region)}
+    places = secondary_places(job.country, job.region, locations)
     by_place = {(p.country, p.region): p for p in job.places}
     for place in by_place.keys() - places:
         job.places.remove(by_place[place])
@@ -143,6 +148,52 @@ def upgrade_usajobs_places():
             mark_listings_changed()
 
 
+JOB_FIELDS = ("title", "country", "region", "salary", "currency", "description", "visa_type", "apply_url")
+ORIGIN_FIELDS = ("company", "salary_text")
+
+
+def snapshot_changes(source, current):
+    # The refresh claim already holds SQLite's writer lock. Compare the stored
+    # values in this transaction without constructing a graph of unchanged jobs.
+    query = db.select(
+        JobOrigin.external_id, Job.id, JobDeadline.expires_at,
+        *(getattr(JobOrigin, field) for field in ORIGIN_FIELDS),
+        *(getattr(Job, field) for field in JOB_FIELDS),
+    ).select_from(JobOrigin).join(JobOrigin.job).outerjoin(Job.deadline).where(
+        JobOrigin.source == source, JobOrigin.active.is_(True), JobOrigin.external_id.in_(current),
+    )
+    candidates = {}
+    for key, job_id, expires_at, *values in db.session.execute(query):
+        row = current[key]
+        if expires_at == row.get("expires_at") and values == [row.get(k) for k in ORIGIN_FIELDS + JOB_FIELDS]:
+            candidates[job_id] = key
+    if not candidates:
+        return current
+
+    places = defaultdict(set)
+    facts = defaultdict(set)
+    for job_id, country, region in db.session.execute(
+            db.select(JobPlace.job_id, JobPlace.country, JobPlace.region).where(JobPlace.job_id.in_(candidates))):
+        places[job_id].add((country, region))
+    for job_id, kind in db.session.execute(
+            db.select(JobSupportFact.job_id, JobSupportFact.kind).where(JobSupportFact.job_id.in_(candidates))):
+        facts[job_id].add(kind)
+
+    changes = current.copy()
+    for job_id, key in candidates.items():
+        row = current[key]
+        locations = row.get("locations", ())
+        support = row.get("support_facts", ())
+        # Leave single-use iterators for the writer.
+        if (not isinstance(locations, (list, tuple)) or not isinstance(support, (list, tuple))
+                or not all(isinstance(place, (list, tuple)) for place in locations)):
+            continue
+        secondary = secondary_places(row["country"], row["region"], locations)
+        if secondary == places[job_id] and set(support) == facts[job_id]:
+            del changes[key]
+    return changes
+
+
 def write_batch(source, current):
     query = db.select(JobOrigin).options(
         db.joinedload(JobOrigin.job).selectinload(Job.places),
@@ -158,9 +209,9 @@ def write_batch(source, current):
             origin = JobOrigin(source=source, external_id=external_id, job=Job())
             db.session.add(origin)
         origin.active = True
-        origin.company = row.get("company")
-        origin.salary_text = row.get("salary_text")
-        for field in ("title", "country", "region", "salary", "currency", "description", "visa_type", "apply_url"):
+        for field in ORIGIN_FIELDS:
+            setattr(origin, field, row.get(field))
+        for field in JOB_FIELDS:
             setattr(origin.job, field, row.get(field))
         job = origin.job
         replace_places(job, row.get("locations", ()))
@@ -200,7 +251,9 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
         changed = False
         active_ids = db.select(JobOrigin.external_id).where(JobOrigin.source == source, JobOrigin.active.is_(True))
         missing = set(db.session.scalars(active_ids))
-        for batch in _batches(permitted_rows(source, rows)):
+        sqlite = db.engine.dialect.name == "sqlite"
+        compare_at, stride = 0, 1
+        for index, batch in enumerate(_batches(permitted_rows(source, rows))):
             _check_refresh_worker()
             current = {str(row["id"]): row for row in batch}
             for row in current.values():
@@ -209,7 +262,16 @@ def publish_snapshot(source, rows, started_ns, *, collected_under=None):
                     if source_date and source_date != edition:
                         raise ValueError("Inconsistent publication dates within the inventory")
                     source_date = edition
-            changed |= write_batch(source, current)
+            updates = current
+            if sqlite and index >= compare_at and not missing.isdisjoint(current):
+                updates = snapshot_changes(source, current)
+                # During a full rewrite, back off the extra comparisons. The
+                # ordinary writer still processes every row in skipped batches.
+                stride = 1 if len(updates) < len(current) else stride * 2
+                compare_at = index + stride
+            if updates:
+                changed |= write_batch(source, updates)
+            # An unchanged row is still present and must survive withdrawal.
             missing.difference_update(current)
         for batch in _batches(missing):
             _check_refresh_worker()

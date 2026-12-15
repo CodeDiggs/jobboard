@@ -11,7 +11,7 @@ from unittest.mock import MagicMock, patch
 from agreed_client import agreed_client
 from app import create_app
 from extensions import db
-from models import StreamCursor
+from models import Job, JobOrigin, SourcePublication, SourceRefresh, StreamCursor
 from utils.forem import LINK, ZONE, refresh_forem, store_collection
 from utils.import_jobs import publish_snapshot
 from utils.listing_version import mark_listings_changed
@@ -59,6 +59,85 @@ class LiveListingTests(unittest.TestCase):
         with patch("time.time", return_value=self.now + 135):
             self.assertNotEqual(self.version(), added)
             self.assertEqual(self.client.get("/api/jobs?country=SE&page=1").json["total"], 0)
+
+    def test_repeat_snapshot_compares_all_imported_values_before_skipping_a_job(self):
+        row = dict(self.row, company="Employer", salary_text="Hourly", salary=100, currency="SEK",
+                   description="First", visa_type="A", apply_url="https://fixture.invalid/a",
+                   locations=[["FI", "Helsinki"]], support_facts=["sponsored"], expires_at=self.now + 3600)
+        self.publish([row], self.now)
+        initial = self.version()
+        original_id = self.client.get("/api/jobs?country=SE&page=1").json["jobs"][0]["id"]
+        equivalent = dict(row, locations=[("FI", "Helsinki"), ("FI", "Helsinki"), ("Sweden", "Skåne län")],
+                          support_facts=["sponsored", "sponsored"])
+        self.publish([equivalent], self.now + 1)
+        self.assertEqual(self.version(), initial)
+        changes = dict(company=None, salary_text=None, title="Revised", description=None, salary=0, currency=None,
+                       visa_type=None, apply_url=None, expires_at=None, locations=[["NO", "Oslo"]], support_facts=[],
+                       region="Stockholm", country="SE")
+        for step, (key, value) in enumerate(changes.items(), 2):
+            with self.subTest(field=key):
+                previous = self.version()
+                row = dict(row, **{key: value})
+                self.publish([row], self.now + step)
+                self.assertNotEqual(self.version(), previous)
+                with self.app.app_context():
+                    job = db.session.get(Job, original_id)
+                    if key == "locations":
+                        self.assertEqual([(p.country, p.region) for p in job.places], [("NO", "Oslo")])
+                    elif key == "support_facts":
+                        self.assertFalse(job.support_facts)
+                    elif key == "expires_at":
+                        self.assertIsNone(job.deadline)
+                    else:
+                        owner = job.origin if key in {"company", "salary_text"} else job
+                        self.assertEqual(getattr(owner, key), value)
+
+    def test_unchanged_rows_keep_ids_and_edition_checks_during_withdrawal_and_reopening(self):
+        rows = [dict(self.row, id=str(i), source_date="2026-12-12") for i in range(751)]
+        self.publish(rows, self.now)
+
+        def active_ids():
+            with self.app.app_context():
+                return dict(db.session.execute(db.select(JobOrigin.external_id, JobOrigin.job_id)
+                            .where(JobOrigin.active.is_(True))).all())
+
+        original = active_ids()
+        previous = self.version()
+        updated = [dict(row, source_date="2026-12-13") for row in rows]
+        self.publish(updated, self.now + 1)
+        self.assertNotEqual(self.version(), previous)
+        self.assertEqual(active_ids(), original)
+        with self.assertRaisesRegex(ValueError, "Inconsistent publication dates"):
+            self.publish([dict(updated[0], title="Rollback"), *updated[1:-1], rows[-1]], self.now + 2)
+        with self.app.app_context():
+            self.assertEqual(db.session.get(Job, original["0"]).title, "First")
+            self.assertEqual(db.session.get(SourceRefresh, "platsbanken").started_ns, (self.now + 1) * 10**9)
+            self.assertEqual(db.session.get(SourcePublication, "platsbanken").source_date, "2026-12-13")
+        self.publish(updated[1:], self.now + 3)
+        self.assertEqual(active_ids(), {key: value for key, value in original.items() if key != "0"})
+        self.publish(updated, self.now + 4)
+        self.assertEqual(active_ids(), original)
+
+    def test_bulk_changes_fall_back_to_normal_writes_then_resume_comparison(self):
+        from utils import import_jobs
+
+        rows = [dict(self.row, id=str(i)) for i in range(1001)]
+        self.publish(rows, self.now)
+        # The first two batches change completely. The remaining rows are
+        # identical except for one job with single-use location and fact inputs.
+        for row in rows[:500]:
+            row["title"] = "New"
+        rows[-1].update(locations=iter([("FI", "Helsinki")]), support_facts=iter(["sponsored"]))
+        with patch.object(import_jobs, "snapshot_changes", wraps=import_jobs.snapshot_changes) as compare, \
+                patch.object(import_jobs, "write_batch", wraps=import_jobs.write_batch) as write:
+            self.publish(rows, self.now + 1)
+        self.assertEqual([next(iter(call.args[1])) for call in compare.call_args_list], ["0", "500", "750", "1000"])
+        self.assertEqual([len(call.args[1]) for call in write.call_args_list], [250, 250, 1])
+        with self.app.app_context():
+            self.assertEqual(Job.query.filter_by(title="New").count(), 500)
+            job = JobOrigin.query.filter_by(external_id="1000").one().job
+            self.assertEqual([(place.country, place.region) for place in job.places], [("FI", "Helsinki")])
+            self.assertEqual([fact.kind for fact in job.support_facts], ["sponsored"])
 
     def test_deltas_apply_newest_event_and_only_withdraw_changed_ids(self):
         self.publish([self.row, dict(self.row, id="101", title="Unchanged")], self.now)
