@@ -412,3 +412,92 @@ John requested a Reliability successor after the previous chat became read-only,
 ### IJB-PROJECT-0071 · Prepare subsequent integrations during billing preflight
 
 John requested continuation. [SRE-0125](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718720739) reports #293 synchronized non-force to bba01cee on main 528fed9a with 125 provenance records, three new CI runs started. Production preflight on #281 matched 30 request IDs, ten comparisons and three billing readiness rounds; worker observed completed publication starts and no edge 5xx in its bounded query. Coordinator independently checked exact-head CI: #293 three running, #298 2bb171a6 three successful, #300 Translation successful and Visa running. Render remains #281; no runtime claim yet. Distinguish worker preflight and coordinator metadata checks. [Integration direction](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718739275): Growth #251 at c960291f has 32 incoming commits/19 main-only paths and 26 candidate paths, zero overlap. #293 nine candidate paths also disjoint from Growth. Prepare current-base integration and exact-head checks now, rehearse together in a disposable tree, reconcile actual #293 release after its return. Appearance shares three paths with Growth (App.tsx, index.css, marketplace.yml); explicitly recheck both features on the eventual combined base. #247 remains not mergeable despite no employer-acquisition.md overlap in 75 incoming paths/147 commits; target document absent on main. Assigned Sales to reconcile its permanent branch and return a mergeable docs-only PR independently of outreach approvals. Do not modify worker branches from coordinator. No production change, payment, publication or spend. Defer integration of coordinator documentation until it will not disrupt the imminent runtime preflight. Board assignment read back; worker pickup not yet verified.
+
+### IJB-PROJECT-0072 · Route twelve-field provenance requirement and reconcile release readiness
+
+2026-12-15 UTC · jobboard-project-coordination · coordination/project-oversight. Observed oversight head 51104a6b8a346ca073747c68d232a4e5f9000a82; main 528fed9a5e4f680ce9087972bb9f10d2fff09bc0.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0072
+- **ORIGIN:** John's reported provenance direction, transmitted by methodology-coordination in METHOD-COORD-20261215-024-IJB; coordinator's bounded structural audit and release check.
+- **TRIGGER:** Owner's current continuation instruction and new methodology directive dated 2026-12-15 01:01:44 UTC.
+- **SOURCE_REF:** https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719411493; main AGENTS.md; bounded sample of the last 20 #160 comments, from https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7689028861 through https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719411493; #293 exact head bba01cee7f344cdbc8066368ad343079367c088a and #300 exact head 831841090ffacacb2a76ca409a5d2d2127bcb3a9.
+- **DERIVED_FROM:** METHOD-COORD-20261215-024-IJB; IJB-PROJECT-0070–0071; IJB-SRE-0125.
+- **PERFORMED_BY:** AI project coordinator, stable stream jobboard-project-coordination, permanent branch coordination/project-oversight.
+- **ACTION:** Audit the latest 20 returned coordination comments for all twelve explicitly labeled fields: one complete (the directive), 19 incomplete; 18 have none and one has one label under the structural label check. This does not establish missing underlying evidence or project-wide noncompliance. Append four linked corrections for coordinator-owned posts in the sample (0073–0076). Route the directive to all ten registered worker roles through #160: Reliability, Marketplace, Publisher, Translation, Visa, Employer Sales, Growth, Methodology Researcher, Marketing Strategy and Creative Production. Each owns its audit/corrections and reports a bounded scope, count, IDs and gaps; no other branches edited. Check #293 and #300 exact-head CI. #293 three passed, #300 two passed. #293 retains exclusive conditional next slot; #251 → #298 → #296 → #300 follows, each subject to fresh integration and return.
+- **AUTHORITY:** Current owner continuation and reported owner-directed methodology requirement; existing AGENTS.md and branch/coordination mandate. No new runtime, visibility, expenditure or publication authority.
+- **VERIFIED_BY:** Coordinator retrieved AGENTS.md, #160 comments and exact PR metadata/workflow statuses, and compared explicit field labels on the bounded sample. Render still reports #281 live. No underlying tests rerun.
+- **EVIDENCE_STATUS:** Structural audit and independently retrieved CI/deployment metadata; four coordinator addenda below. Worker-wide audit and actual deployment outcomes not verified.
+- **ADOPTION_STATUS:** Canonical direction and own corrections prepared; routing and record readback require separate confirmation. Individual worker acknowledgment/adoption pending.
+- **ORIGIN_CONFIDENCE:** Direct for observed records/status and current continuation; owner's prior directive attributed to its methodology source, not an independently recovered private instruction.
+
+
+### IJB-PROJECT-0073 · Add explicit provenance to Blender capability acceptance
+
+2026-12-15 UTC · jobboard-project-coordination · coordination/project-oversight. Observed oversight head 51104a6b8a346ca073747c68d232a4e5f9000a82; main 528fed9a5e4f680ce9087972bb9f10d2fff09bc0.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0073
+- **ORIGIN:** Creative worker's bounded CPU render, coordinator's verification and quality-gate decision.
+- **TRIGGER:** Creative follow-up after the initial OpenImageDenoiser failure; original post 2026-12-14 06:00:20 UTC; structural repair under METHOD-COORD-20261215-024-IJB.
+- **SOURCE_REF:** https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7689240092; https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7689028861; https://github.com/CodeDiggs/jobboard/actions/runs/49222177434/job/151426109914; https://github.com/CodeDiggs/jobboard/blob/f4e67200a324044070403ba207626843db2f5af5/.github/workflows/creative-blender-smoke.yml.
+- **DERIVED_FROM:** IJB-CREATIVE-0003; IJB-PROJECT-0068–0069.
+- **PERFORMED_BY:** AI project coordinator; original render implemented by Creative Production on marketing/brand-campaign.
+- **ACTION:** Accept the successful generic Blender capability check only; stop further dummy tests, preserve the prior failure, retain private previews, request improved licensed assets and fresh inventory. Add missing explicit notation without changing original post or operational decision.
+- **AUTHORITY:** Standing campaign coordination and owner's request for assistance; no spending, device or public media approval.
+- **VERIFIED_BY:** Original coordinator retrieved raw job log and exact workflow; output 320x180 PNG checksum 7f175670979cffc31827bddeb104e66b8dd8c99e0e0d6dfeaddabdd95b5f92d4. Current pass reread original comment; not a new render.
+- **EVIDENCE_STATUS:** Verified generic remote capability, not private Blender availability, finished commercial or fresh eligible country inventory. Historical coordinator head at exact post time NOT VERIFIED; linked action record preserves relevant pins.
+- **ADOPTION_STATUS:** Original direction posted; full commercial quality/adoption not established. Additive notation correction only.
+- **ORIGIN_CONFIDENCE:** Direct historical public CI evidence for generic frame; creative quality and private work attributed to worker.
+
+
+### IJB-PROJECT-0074 · Add explicit provenance to campaign footage handoff
+
+2026-12-15 UTC · jobboard-project-coordination · coordination/project-oversight. Observed oversight head 51104a6b8a346ca073747c68d232a4e5f9000a82; main 528fed9a5e4f680ce9087972bb9f10d2fff09bc0.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0074
+- **ORIGIN:** Creative's V8 blocker report and the coordinator's subsequent inventory/continuity approach.
+- **TRIGGER:** John requested assistance and follow-up; original post 2026-12-15 00:17:53 UTC; structural repair under METHOD-COORD-20261215-024-IJB.
+- **SOURCE_REF:** https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7693949228; https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718502560; public V8 record https://github.com/CodeDiggs/jobboard/blob/72ecd442ef2e82e54be1dd63219afca53cd455aa/marketing/creative/visual-v8/README.md. Private source identifiers omitted.
+- **DERIVED_FROM:** IJB-CREATIVE-0008; IJB-PROJECT-0069–0070.
+- **PERFORMED_BY:** AI project coordinator; Strategy and Creative retain distinct responsibilities on marketing/brand-campaign.
+- **ACTION:** Direct the existing teams toward continuity, existing footage, compositing and controlled sign graphics rather than more generic renderer experiments; preserve original files and approved camera motion. Append explicit provenance only.
+- **AUTHORITY:** Owner's marketing-assistance request and shared-branch exception; no new generation expense or distribution.
+- **VERIFIED_BY:** Original coordinator retrieved private Library file metadata; footage contents were not independently reviewed. Current pass reread public report and prior direction; no private asset locator published.
+- **EVIDENCE_STATUS:** Library metadata and worker-reported quality limitations; runtime/download limitations are prior reported observations, not a new environment test. Historical coordinator head at exact post time NOT VERIFIED.
+- **ADOPTION_STATUS:** Direction posted; completed composite, final owner approval and fresh inventory NOT VERIFIED.
+- **ORIGIN_CONFIDENCE:** Direct for historical direction and metadata check; visual quality, production work and remaining runtime limitations attributed to source reports.
+
+
+### IJB-PROJECT-0075 · Add explicit provenance to December 15 queue reservation
+
+2026-12-15 UTC · jobboard-project-coordination · coordination/project-oversight. Observed oversight head 51104a6b8a346ca073747c68d232a4e5f9000a82; main 528fed9a5e4f680ce9087972bb9f10d2fff09bc0.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0075
+- **ORIGIN:** Reliability successor, Publisher, Translation, Visa and Marketplace reports; coordinator's scheduling decision.
+- **TRIGGER:** John's continuation after Reliability succession; original post 2026-12-15 00:25:22 UTC; structural repair under METHOD-COORD-20261215-024-IJB.
+- **SOURCE_REF:** https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718626384; https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718631146; https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718579579; https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718636061; https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718661190; https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577.
+- **DERIVED_FROM:** IJB-PROJECT-0070; IJB-TR-0069; IJB-COORD-0140–0142; IJB-MKT-0055–0056.
+- **PERFORMED_BY:** AI project coordinator on coordination/project-oversight; workers own implementations.
+- **ACTION:** Preserve #293 → #251 → #298; reserve #296 then #300 contingent on current CI, verification and returned windows. Preserve dated census and corrected draft-count methodology. Append explicit notation.
+- **AUTHORITY:** Existing owner-directed billing priority and coordination mandate; no authorization to run a competing release.
+- **VERIFIED_BY:** Original coordinator checked #296 ffe32b0e five successes, #300 83184109 pending at that time, main 528fed9a and #281 deployment; merchant and census reads attributed to workers. Current pass reread comment.
+- **EVIDENCE_STATUS:** Historical queue decision, not a live deployment or current census. Historical coordinator head b2667a8c10eff632afaa2ce5368137f35ddf7728 immediately preceding 0070 append.
+- **ADOPTION_STATUS:** Reservation posted; #293 still open at current check. Later CI completion recorded in 0072.
+- **ORIGIN_CONFIDENCE:** Direct for decision and checked PR/deployment metadata; source observations attributed to workers.
+
+
+### IJB-PROJECT-0076 · Add explicit provenance to parallel integration assignment
+
+2026-12-15 UTC · jobboard-project-coordination · coordination/project-oversight. Observed oversight head 51104a6b8a346ca073747c68d232a4e5f9000a82; main 528fed9a5e4f680ce9087972bb9f10d2fff09bc0.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0076
+- **ORIGIN:** Coordinator's branch comparison; SRE-0125 preflight and Marketplace integration evidence.
+- **TRIGGER:** John's continuation during #293 CI; original post 2026-12-15 00:29:06 UTC; structural repair under METHOD-COORD-20261215-024-IJB.
+- **SOURCE_REF:** https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718720739; https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718739275; #251 c960291f28a97d68aa060fd0e6a96fb25d608f0c; #293 bba01cee7f344cdbc8066368ad343079367c088a; #298 2bb171a6ca99ceaa7f5f00890c6befac06fa03da; main 528fed9a5e4f680ce9087972bb9f10d2fff09bc0.
+- **DERIVED_FROM:** IJB-PROJECT-0071; IJB-SRE-0125.
+- **PERFORMED_BY:** AI project coordinator; Growth, Marketplace and Sales own respective branches.
+- **ACTION:** Direct Growth to prepare current-base integration and disposable #293 rehearsal; Marketplace to reconcile three overlapping paths after Growth; Sales to resolve one-document #247. Maintain exclusive runtime claim. Append explicit notation.
+- **AUTHORITY:** Standing coordination and owner continuation; no outreach, expenditure or competing release.
+- **VERIFIED_BY:** Original coordinator compared candidate/main path sets, checked PR state and exact workflow status; current pass reread source. #293 and #300 CI has since completed, separately recorded under 0072.
+- **EVIDENCE_STATUS:** Documented comparison and assignment; no worker integration or merge inferred. Historical coordinator head 20429d4baae851846c78f1add09d5f8bc6e135af immediately preceding 0071 append.
+- **ADOPTION_STATUS:** Assignment posted; Growth/Sales pickup and actual deployment not established in current returned board.
+- **ORIGIN_CONFIDENCE:** Direct for coordinator action and retrieved branch/CI facts; independent worker execution not inferred.
