@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from flask import Blueprint, abort, make_response, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, make_response, redirect, request, url_for
 
 from utils.site_language import COOKIE, LANGUAGES, LANGUAGE_VARY, reading_language, ui_text
 
@@ -21,12 +21,16 @@ def directory():
     ui = DATA["ui"][content_language]
     fallback = DATA["fallbacks"].get(language)
     title = fallback[0] if fallback else ui["title"]
-    response = make_response(render_template(
-        "faq.html", language=language, content_language=content_language,
+    # Match the visa directory: render explicit public data without invoking
+    # Flask-Login context processors. Accounts use the separate JWT API.
+    template = current_app.jinja_env.get_template("faq.html")
+    response = make_response(template.render(
+        language=language, content_language=content_language,
         title=title, ui=ui, fallback=fallback[1] if fallback else None,
         sections=DATA["sections"], languages=LANGUAGES,
         choice=requested or reader.choice, automatic=reader.automatic,
         t=lambda key, **values: ui_text(language, key, **values),
+        request=request,
     ))
     response.headers["Content-Language"] = language
     response.headers["Vary"] = LANGUAGE_VARY

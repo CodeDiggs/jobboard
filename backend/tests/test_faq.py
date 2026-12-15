@@ -54,10 +54,10 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(set(DATA["ui"]) | set(DATA["fallbacks"]), set(LANGUAGES))
         self.assertEqual(len(DATA["sections"]), 6)
         for section in DATA["sections"]:
-            self.assertEqual(set(section["title"]), {"en", "vi"})
+            self.assertEqual(set(section["title"]), set(DATA["ui"]))
             for item in section["items"]:
-                self.assertEqual(set(item["q"]), {"en", "vi"})
-                self.assertEqual(set(item["a"]), {"en", "vi"})
+                self.assertEqual(set(item["q"]), set(DATA["ui"]))
+                self.assertEqual(set(item["a"]), set(DATA["ui"]))
                 self.assertTrue(all(item["q"].values()) and all(item["a"].values()))
         for language in LANGUAGES:
             with self.subTest(language=language):

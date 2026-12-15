@@ -6,7 +6,7 @@ Owner: John Giles. Stream: `jobboard-faq-applicant-guidance`. Branch: `feature/f
 
 - `/faq` is public informational content, without an account or a visitor receipt, analogous to `/terms`. It serves no listings, personal data or API access, and does not change visitor agreement enforcement for the board, visa directory, accounts or applications. Coordinator/legal-policy confirmation of this access decision is required before release.
 - The FAQ uses native disclosures, keyboard focus, shared theme tokens and system-only appearance, with no JavaScript or theme choice. The light token block mirrors palette.css; review it if the shared palette changes. The navigation links are added to the existing React header/footer. No other account or billing behavior is changed.
-- 42 questions in six categories, with original English and Vietnamese drafts. All ten reading languages have localized FAQ navigation labels. Eight other languages show an explicitly labeled English content fallback, not a claim of translation completion. Translation Audit must review English/Vietnamese terminology and the remaining locale plan.
+- 42 questions in six categories, with full English, Vietnamese, Spanish and French drafts. All ten reading languages have localized FAQ navigation labels. Six other languages show an explicitly labeled English content fallback, not a claim of translation completion. Translation Audit must review terminology and translation accuracy, including the remaining locale plan.
 - The FAQ links only to the board, maintained visa directory and updates, account/employer areas, current Terms of Use and the existing support address. It does not reproduce country-specific immigration rules or static employer pricing.
 
 ## Source review before release
@@ -29,3 +29,7 @@ Owner: John Giles. Stream: `jobboard-faq-applicant-guidance`. Branch: `feature/f
 - [ ] Verify live revision, production links and guest/signed-in journeys; coordinate recovery and record evidence before returning the window.
 
 No production deployment or worker approval claimed by the initial implementation.
+
+## First regression and corrective candidate (IJB-FAQ-0004)
+
+At head 5826eacab5fe4217b58c99f166013b57c7d96663, Marketplace, Translation and Visa Directory workflows passed. FAQ run 49447495307 failed in the unit tests (job 152212341098): Flask's render_template invoked the unused Flask-Login context processor, which raised Missing user_loader or request_loader. The browser step did not execute. Use the explicit Jinja rendering pattern already used by the Visa Directory rather than alter authentication. Also correct the template's dictionary items lookup, distinguish public FAQ reading from terms-gated job browsing, add Spanish and French draft text, and expand language fixtures. No corrected-head pass claimed before rerun.

@@ -43,7 +43,7 @@
     {% for section in sections %}
     <details class="faq-category" id="{{ section.id }}" open>
       <summary><h2>{{ section.title[content_language] }}</h2></summary>
-      {% for item in section.items %}
+      {% for item in section['items'] %}
       <details class="faq-question" id="{{ item.id }}">
         <summary>{{ item.q[content_language] }}</summary>
         <div class="faq-answer"><p>{{ item.a[content_language] }}</p>
