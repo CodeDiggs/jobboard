@@ -16,7 +16,7 @@ ACCOUNT = {"object": "account", "id": "acct_fixture", "charges_enabled": True, "
 
 class StripeMerchantCheckTests(unittest.TestCase):
     def run_check(self, *, key="rk_live_fixture", mode="live", expected_id="acct_fixture",
-                  payload=ACCOUNT, status=200, transport_error=None, staged_key=None):
+                  payload=ACCOUNT, status=200, transport_error=None, staged_key=None, show_schedule=False):
         calls = []
 
         def send(adapter, request, **kwargs):
@@ -35,6 +35,8 @@ class StripeMerchantCheckTests(unittest.TestCase):
         output = io.StringIO()
         env = {"STRIPE_SECRET_KEY": key, "STRIPE_EXPECTED_ACCOUNT_ID": expected_id}
         args = ["--expect", mode]
+        if show_schedule:
+            args.append("--show-payout-schedule")
         if staged_key is not None:
             env["STAGED_KEY_FIXTURE"] = staged_key
             args.extend(["--key-env", "STAGED_KEY_FIXTURE"])
@@ -59,6 +61,30 @@ class StripeMerchantCheckTests(unittest.TestCase):
         result, output, _ = self.run_check(expected_id="")
         self.assertEqual(result, 0)
         self.assertIn("account_match=unchecked", output)
+
+    def test_optional_schedule_uses_the_same_account_read(self):
+        for interval in ("manual", "daily", "weekly", "monthly"):
+            with self.subTest(interval=interval):
+                account = {**ACCOUNT, "settings": {"payouts": {"schedule": {"interval": interval}}}}
+                result, output, calls = self.run_check(payload=account, show_schedule=True)
+                self.assertEqual(result, 0)
+                self.assertIn(f"payout_schedule={interval}\n", output)
+                self.assertEqual(calls, [("GET", "https://api.stripe.com/v1/account", None)])
+                self.assertNotIn("payout_schedule=", self.run_check(payload=account)[1])
+
+    def test_missing_or_unrecognized_schedule_preserves_capability_results(self):
+        for settings in (None, {}, {"payouts": None}, {"payouts": {"schedule": []}},
+                         {"payouts": {"schedule": {"interval": "private provider message"}}}):
+            with self.subTest(settings=settings):
+                result, output, _ = self.run_check(payload={**ACCOUNT, "settings": settings}, show_schedule=True)
+                self.assertEqual(result, 0)
+                self.assertIn("payout_schedule=unknown\n", output)
+        result, output, _ = self.run_check(payload={**ACCOUNT, "payouts_enabled": False}, show_schedule=True)
+        self.assertEqual(result, 1)
+        self.assertIn("payout_schedule=unknown\n", output)
+        result, output, _ = self.run_check(expected_id="acct_other", show_schedule=True)
+        self.assertEqual(result, 2)
+        self.assertNotIn("payout_schedule=", output)
 
     def test_each_disabled_capability_is_reported(self):
         for flag in ("charges_enabled", "payouts_enabled"):
