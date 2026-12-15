@@ -359,3 +359,16 @@ On December 14, the agreement’s retry message on candidate `39955b72` measured
 The live merchant recorded zero new Checkout Sessions, completion events, charges or payouts from 10:59 to 12:00 Vietnam time (03:59–05:00 UTC, exclusive end). The production board on `38bc5f27` had zero live paid orders or matching payments when read at 12:06. The private sandbox payment remained reversed with no linked job. Through noon the two earlier unpaid expirations were the only known live sessions. [Stripe and board receipts](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7688253166)
 
 At 12:01:16, all six public checks returned HTTP 200 and matched Render’s logs. The employer page loaded, plans reported live checkout and the billing portal ready, and all four one-time prices and durations matched. The signed-in Standard draft and the private sandbox invoice, portal and refund have separate receipts. [Live draft](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7619217181) · [Sandbox purchase and refund](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7610590474) · [Invoice and portal](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7612569410)
+
+### December 15 draft count correction and live checkout
+
+The December 14 noon report compared SQLite’s integer `placement.created_at` to date strings. That query missed the authorized private Standard draft in its known three-minute window. On December 15 the corrected counter found exactly one record in that window, and its order fingerprint matched the original receipt. It found zero retained placements created in yesterday’s 03:59–05:00 UTC interval and zero in the following 19 hours 12 minutes. [Original report](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7688253166) · [Positive control](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7619217181) · [Correction and production receipts](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577)
+
+Run the counter against an existing SQLite file on the host or a snapshot. It opens the database read-only, converts timestamps with explicit offsets to integer Unix seconds, includes the start and excludes the end. Its count covers placement records still present at the time of the read. [Counter and tests](https://github.com/CodeDiggs/jobboard/commit/ad7785c8b74fc1d633e143456670e3b3fa1a350d)
+
+```sh
+python backend/scripts/count_placement_activity.py --database /var/data/jobboard.db \
+  --since 2026-12-14T05:00:00Z --until 2026-12-15T00:12:00Z
+```
+
+Through **07:12 Vietnam time on December 15** (00:12 UTC), Stripe recorded two expired unpaid live sessions and zero completed sessions, live charges, refunds or payouts since the December 11 baseline. The production board on `38bc5f27` had zero live paid orders, linked paid jobs or active paid banners. Its private sandbox payment remained reversed with no linked job. All six hosted checks at 07:13 returned HTTP 200. Plans reported live checkout and the billing portal ready at the four published prices. [Billing receipts](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577) · [Serving release](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcfmlovlk1mc73av01lg)
