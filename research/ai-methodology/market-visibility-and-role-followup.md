@@ -46,7 +46,7 @@ Arithmetic verified directly from pinned documentary records: 124/250 = 49.6%; 1
 
 [PR #181](https://github.com/CodeDiggs/jobboard/pull/181) merged c941664d4176c3e04997c16df5393064583b9bda. At 03:00 worker reports Mozambique and Uganda each had zero indexed jobs; at 03:17 each had one. Signed-out Apply routes were reportedly traced to original employer forms. [Worker handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7573791191); [evidence record 0074](https://github.com/CodeDiggs/jobboard/blob/8b0501f405dc967bf038ff7806c2716edd268254/docs/coordination-provenance.jsonl#L74). Source inspection confirms a separate embassy-internship collector, validated workplace evidence and declared eligibility. No employment application submitted.
 
-Independent retained Render log query (same archive as worker/coordinator, 03:00–06:30 UTC, app type, text filter matching publications of two listings, forward, 100 limit, no more pages) returned exactly:
+Separate re-query of the retained Render archive (same archive as worker/coordinator, 03:00–06:30 UTC, app type, text filter matching publications of two listings, forward, 100 limit, no more pages) returned exactly:
 - 03:16:59.590691417 — Published 2 listings from werkenstages.
 - 04:17:24.942844588 — Published 2 listings from werkenstages.
 - 05:17:26.489093265 — Published 2 listings from werkenstages.
@@ -73,3 +73,7 @@ Thus documented human authorization and worker pickup now supersede earlier unkn
 ## Next investigation
 
 Trace Reliability and Marketplace role activation through exact issue and branch evidence, then their separate failure/recovery tests; inspect the new market census and mission-edition schedule-versus-actual-run findings as later bounded cases. Acknowledge current coordinator handoffs without taking operational ownership. No new roles, production changes, correspondence, schedules or publication.
+
+## Linked terminology correction — 2026-12-15
+
+IJB-EXT-016 / PMR-006: replaced the earlier phrase “Independent retained Render log query” with “Separate re-query of the retained Render archive.” The same underlying host archive was used; this is not independent data generation or independent replication. Earlier report versions and provenance remain available at their original commits. No observed count or historical date changes.
