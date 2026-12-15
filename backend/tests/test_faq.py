@@ -43,7 +43,8 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
         self.assertTrue({"/", "/boards/visas", "/boards/visas/updates", "/?view=account",
                          "/?view=employer", "/terms", "mailto:support@ijoboard.com"}.issubset(parsed.links))
-        self.assertEqual(self.client.get("/theme/faq.css").status_code, 200)
+        with self.client.get("/theme/faq.css") as css:
+            self.assertEqual(css.status_code, 200)
         self.assertEqual(self.client.get("/boards/visas").status_code, 303)
         self.assertEqual(self.client.get("/api/jobs").status_code, 428)
         self.assertFalse(self.client.get("/agreement/status").json["accepted"])
@@ -52,7 +53,12 @@ class FAQTests(unittest.TestCase):
 
     def test_language_coverage_and_explicit_fallback(self):
         self.assertEqual(set(DATA["ui"]) | set(DATA["fallbacks"]), set(LANGUAGES))
+        self.assertFalse(set(DATA["ui"]) & set(DATA["fallbacks"]))
         self.assertEqual(len(DATA["sections"]), 6)
+        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 42)
+        for ui in DATA["ui"].values():
+            self.assertEqual(set(ui), set(DATA["ui"]["en"]))
+            self.assertTrue(all(text.strip() for key, text in ui.items() if key != "fallback"))
         for section in DATA["sections"]:
             self.assertEqual(set(section["title"]), set(DATA["ui"]))
             for item in section["items"]:
@@ -71,6 +77,14 @@ class FAQTests(unittest.TestCase):
                 else:
                     self.assertIn(f'<div lang="{language}">'.encode(), page.data)
                     self.assertNotIn(b'class="faq-fallback"', page.data)
+                content = language if language in DATA["ui"] else "en"
+                html = page.get_data(as_text=True)
+                from markupsafe import escape
+                for section in DATA["sections"]:
+                    self.assertIn(str(escape(section["title"][content])), html)
+                    for item in section["items"]:
+                        self.assertIn(str(escape(item["q"][content])), html)
+                        self.assertIn(str(escape(item["a"][content])), html)
         self.assertEqual(self.client.get("/faq?lang=unknown").status_code, 400)
 
     def test_language_choice_and_reset(self):

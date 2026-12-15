@@ -67,21 +67,60 @@
       "change": "Changer de langue",
       "fallback": "",
       "notice": "Ce guide est informatif. Il ne garantit ni emploi, ni parrainage, ni acceptation d’une démarche d’immigration. Les conditions d’utilisation en vigueur s’appliquent à l’utilisation du site d’emploi."
+    },
+    "de": {
+      "title": "Häufig gestellte Fragen",
+      "tagline": "Die Welt ist Ihr Arbeitsmarkt.",
+      "intro": "Erkunden Sie internationale Berufsmöglichkeiten mit Zuversicht. Beginnen Sie mit diesen praktischen Fragen und prüfen Sie anschließend die Originalanzeige und die amtlichen Anforderungen Ihres Ziels.",
+      "contents": "Themen",
+      "browse": "Stellen durchsuchen",
+      "visa": "Visumverzeichnis",
+      "updates": "Visumänderungen",
+      "account": "Mein Konto",
+      "employers": "Für Arbeitgeber",
+      "support": "Support kontaktieren",
+      "terms": "Nutzungsbedingungen",
+      "guide": "Leitfaden für Bewerber",
+      "change": "Sprache ändern",
+      "fallback": "",
+      "notice": "Dieser Leitfaden dient der Information. Er garantiert weder Beschäftigung noch Visumunterstützung oder eine Einwanderungsgenehmigung. Bei Nutzung der Jobbörse gelten die aktuellen Nutzungsbedingungen."
+    },
+    "cs": {
+      "title": "Časté dotazy",
+      "tagline": "Svět je váš pracovní trh.",
+      "intro": "Prozkoumejte možnosti práce v zahraničí s jistotou. Začněte těmito praktickými otázkami a potom ověřte původní inzerát a oficiální požadavky cílové země.",
+      "contents": "Témata",
+      "browse": "Prohlížet nabídky",
+      "visa": "Přehled víz",
+      "updates": "Změny vízových pravidel",
+      "account": "Můj účet",
+      "employers": "Pro zaměstnavatele",
+      "support": "Kontaktovat podporu",
+      "terms": "Podmínky užívání",
+      "guide": "Příručka pro uchazeče",
+      "change": "Změnit jazyk",
+      "fallback": "",
+      "notice": "Tato příručka má informativní účel. Nezaručuje zaměstnání, podporu při získání víza ani imigrační schválení. Při užívání pracovního portálu platí aktuální podmínky užívání."
+    },
+    "ms": {
+      "title": "Soalan lazim",
+      "tagline": "Dunia ialah pasaran pekerjaan anda.",
+      "intro": "Terokai peluang pekerjaan antarabangsa dengan yakin. Mulakan dengan soalan praktikal ini, kemudian semak iklan pekerjaan asal dan syarat rasmi destinasi anda.",
+      "contents": "Topik",
+      "browse": "Semak imbas pekerjaan",
+      "visa": "Direktori visa",
+      "updates": "Kemas kini visa",
+      "account": "Akaun saya",
+      "employers": "Untuk majikan",
+      "support": "Hubungi sokongan",
+      "terms": "Terma Penggunaan",
+      "guide": "Panduan pemohon",
+      "change": "Tukar bahasa",
+      "fallback": "",
+      "notice": "Panduan ini untuk maklumat sahaja. Ia tidak menjamin pekerjaan, penajaan atau kelulusan imigresen. Terma Penggunaan semasa terpakai apabila menggunakan portal pekerjaan."
     }
   },
   "fallbacks": {
-    "cs": [
-      "Časté dotazy",
-      "Úplné znění průvodce je zatím v angličtině; čeština čeká na kontrolu."
-    ],
-    "de": [
-      "Häufig gestellte Fragen",
-      "Der vollständige Leitfaden ist vorerst auf Englisch verfügbar; die deutsche Fassung steht noch zur Prüfung aus."
-    ],
-    "ms": [
-      "Soalan lazim",
-      "Panduan lengkap buat masa ini dalam bahasa Inggeris; versi bahasa Melayu belum disemak."
-    ],
     "ja": [
       "よくある質問",
       "ガイド全文は現在英語で提供されています。日本語版は確認待ちです。"
@@ -102,7 +141,10 @@
         "en": "About the International Job Board",
         "vi": "Về International Job Board",
         "es": "Acerca de International Job Board",
-        "fr": "À propos d’International Job Board"
+        "fr": "À propos d’International Job Board",
+        "de": "Über International Job Board",
+        "cs": "O International Job Board",
+        "ms": "Tentang International Job Board"
       },
       "items": [
         {
@@ -111,13 +153,19 @@
             "en": "What is the International Job Board?",
             "vi": "International Job Board là gì?",
             "es": "¿Qué es International Job Board?",
-            "fr": "Qu’est-ce qu’International Job Board ?"
+            "fr": "Qu’est-ce qu’International Job Board ?",
+            "de": "Was ist International Job Board?",
+            "cs": "Co je International Job Board?",
+            "ms": "Apakah International Job Board?"
           },
           "a": {
             "en": "International Job Board (iJobBoard) is a CodeDiggs LLC website that brings together job openings and routes to employment opportunities across countries and territories. It helps you explore options; it is not your employer or an immigration authority.",
             "vi": "International Job Board (iJobBoard) là trang web của CodeDiggs LLC, tập hợp tin tuyển dụng và các đường dẫn tìm việc ở nhiều quốc gia và vùng lãnh thổ. Trang giúp bạn tìm hiểu cơ hội, chứ không phải là nhà tuyển dụng hay cơ quan di trú.",
             "es": "International Job Board (iJobBoard) es un sitio web de CodeDiggs LLC que reúne ofertas y vías de acceso a oportunidades de empleo en distintos países y territorios. Te ayuda a explorar opciones; no es tu empleador ni una autoridad de inmigración.",
-            "fr": "International Job Board (iJobBoard) est un site de CodeDiggs LLC qui rassemble des offres et des moyens d’accéder à des possibilités d’emploi dans différents pays et territoires. Il vous aide à explorer vos options ; ce n’est ni votre employeur ni une autorité chargée de l’immigration."
+            "fr": "International Job Board (iJobBoard) est un site de CodeDiggs LLC qui rassemble des offres et des moyens d’accéder à des possibilités d’emploi dans différents pays et territoires. Il vous aide à explorer vos options ; ce n’est ni votre employeur ni une autorité chargée de l’immigration.",
+            "de": "International Job Board (iJobBoard) ist eine Website von CodeDiggs LLC, die Stellenangebote und Zugänge zu Beschäftigungsmöglichkeiten in verschiedenen Ländern und Gebieten zusammenführt. Sie hilft Ihnen bei der Suche; sie ist weder Ihr Arbeitgeber noch eine Einwanderungsbehörde.",
+            "cs": "International Job Board (iJobBoard) je web společnosti CodeDiggs LLC, který shromažďuje pracovní nabídky a cesty k pracovním příležitostem v různých zemích a územích. Pomáhá vám prozkoumat možnosti; není vaším zaměstnavatelem ani imigračním úřadem.",
+            "ms": "International Job Board (iJobBoard) ialah laman web CodeDiggs LLC yang menghimpunkan kekosongan jawatan dan saluran untuk mencari peluang pekerjaan di pelbagai negara dan wilayah. Laman ini membantu anda meneroka pilihan; ia bukan majikan anda atau pihak berkuasa imigresen."
           }
         },
         {
@@ -126,13 +174,19 @@
             "en": "Where do the vacancies come from?",
             "vi": "Tin tuyển dụng đến từ đâu?",
             "es": "¿De dónde proceden las ofertas?",
-            "fr": "D’où viennent les offres d’emploi ?"
+            "fr": "D’où viennent les offres d’emploi ?",
+            "de": "Woher stammen die Stellenangebote?",
+            "cs": "Odkud pocházejí pracovní nabídky?",
+            "ms": "Dari manakah iklan kekosongan jawatan diperoleh?"
           },
           "a": {
             "en": "The board displays employer postings, credited publisher feeds, embedded job boards, and links to other sources. Some opportunities are searchable here; others must be explored on the original website. Check the source and its terms.",
             "vi": "Trang hiển thị tin do doanh nghiệp đăng, dữ liệu có ghi nguồn từ các đơn vị cung cấp tin, bảng việc làm nhúng và đường dẫn đến nguồn khác. Có tin tìm được ngay trên trang, có tin cần xem ở trang gốc. Hãy kiểm tra nguồn và điều khoản sử dụng.",
             "es": "El portal muestra anuncios de empleadores, datos de fuentes identificadas, bolsas de empleo integradas y enlaces a otras fuentes. Algunas ofertas se pueden buscar aquí; otras deben consultarse en el sitio original. Comprueba la fuente y sus condiciones.",
-            "fr": "Le site présente des annonces d’employeurs, des flux de données dont les sources sont créditées, des sites d’emploi intégrés et des liens vers d’autres sources. Certaines offres sont consultables ici ; d’autres doivent être recherchées sur le site d’origine. Vérifiez la source et ses conditions."
+            "fr": "Le site présente des annonces d’employeurs, des flux de données dont les sources sont créditées, des sites d’emploi intégrés et des liens vers d’autres sources. Certaines offres sont consultables ici ; d’autres doivent être recherchées sur le site d’origine. Vérifiez la source et ses conditions.",
+            "de": "Die Jobbörse zeigt Anzeigen von Arbeitgebern, Datenfeeds mit Quellenangabe, eingebettete Jobbörsen und Links zu weiteren Quellen. Einige Angebote sind hier durchsuchbar, andere auf der ursprünglichen Website. Prüfen Sie die Quelle und deren Nutzungsbedingungen.",
+            "cs": "Portál zobrazuje inzeráty zaměstnavatelů, datové kanály s uvedenými zdroji, vložené pracovní portály a odkazy na další zdroje. Některé nabídky lze vyhledat zde, jiné na původním webu. Ověřte zdroj a jeho podmínky.",
+            "ms": "Portal ini memaparkan iklan majikan, suapan daripada penerbit dengan pengiktirafan sumber, papan pekerjaan terbenam dan pautan ke sumber lain. Sesetengah peluang boleh dicari di sini; yang lain perlu diterokai di laman asal. Semak sumber dan syaratnya."
           }
         },
         {
@@ -141,13 +195,19 @@
             "en": "Why are some countries not shown?",
             "vi": "Sao có quốc gia không hiển thị?",
             "es": "¿Por qué no aparecen algunos países?",
-            "fr": "Pourquoi certains pays ne sont-ils pas affichés ?"
+            "fr": "Pourquoi certains pays ne sont-ils pas affichés ?",
+            "de": "Warum werden manche Länder nicht angezeigt?",
+            "cs": "Proč se některé země nezobrazují?",
+            "ms": "Mengapakah sesetengah negara tidak dipaparkan?"
           },
           "a": {
             "en": "The main directory emphasizes destinations with current listings or available collections. A destination may be missing because no connected source has openings, a source is temporarily unavailable, or the selected filters exclude it. That does not mean there are no jobs in that country.",
             "vi": "Danh mục chính ưu tiên những nơi có tin tuyển dụng hiện tại hoặc nguồn tin có thể truy cập. Một nơi có thể không hiện vì nguồn liên kết chưa có tin, nguồn tạm thời không hoạt động hoặc bộ lọc không phù hợp. Không có nghĩa là ở đó không có việc làm.",
             "es": "El directorio principal prioriza destinos con ofertas vigentes o conjuntos de ofertas disponibles. Un destino puede faltar porque ninguna fuente conectada tiene vacantes, porque una fuente está temporalmente inaccesible o porque los filtros seleccionados lo excluyen. Eso no significa que no haya empleo en ese país.",
-            "fr": "Le répertoire principal privilégie les destinations proposant des offres actuelles ou des ensembles d’offres accessibles. Une destination peut manquer si aucune source connectée n’a de postes à pourvoir, si une source est temporairement indisponible ou si les filtres choisis l’excluent. Cela ne signifie pas qu’il n’y a aucun emploi dans ce pays."
+            "fr": "Le répertoire principal privilégie les destinations proposant des offres actuelles ou des ensembles d’offres accessibles. Une destination peut manquer si aucune source connectée n’a de postes à pourvoir, si une source est temporairement indisponible ou si les filtres choisis l’excluent. Cela ne signifie pas qu’il n’y a aucun emploi dans ce pays.",
+            "de": "Das Hauptverzeichnis zeigt vor allem Ziele mit aktuellen Stellenanzeigen oder verfügbaren Angebotssammlungen. Ein Land kann fehlen, wenn keine angeschlossene Quelle offene Stellen meldet, eine Quelle vorübergehend nicht verfügbar ist oder die gewählten Filter es ausschließen. Das bedeutet nicht, dass es dort keine Arbeitsplätze gibt.",
+            "cs": "Hlavní přehled upřednostňuje destinace s aktuálními inzeráty nebo dostupnými soubory nabídek. Země může chybět, pokud připojené zdroje nemají volná místa, některý zdroj je dočasně nedostupný nebo ji vylučují zvolené filtry. Neznamená to, že v dané zemi není práce.",
+            "ms": "Direktori utama mengutamakan destinasi yang mempunyai iklan semasa atau himpunan peluang yang tersedia. Destinasi mungkin tidak dipaparkan jika tiada kekosongan daripada sumber yang disambungkan, sumber tidak tersedia buat sementara waktu atau penapis yang dipilih mengecualikannya. Ini tidak bermakna tiada pekerjaan di negara tersebut."
           }
         },
         {
@@ -156,13 +216,19 @@
             "en": "How often are vacancies updated?",
             "vi": "Tin tuyển dụng được cập nhật bao lâu một lần?",
             "es": "¿Con qué frecuencia se actualizan las ofertas?",
-            "fr": "À quelle fréquence les offres sont-elles actualisées ?"
+            "fr": "À quelle fréquence les offres sont-elles actualisées ?",
+            "de": "Wie häufig werden Stellenangebote aktualisiert?",
+            "cs": "Jak často se nabídky aktualizují?",
+            "ms": "Berapa kerap kekosongan jawatan dikemas kini?"
           },
           "a": {
             "en": "Connected sources are refreshed on different schedules. Publishers, employers and service availability affect how quickly changes appear. Check the original posting, date and closing deadline before applying; an opening can close between updates.",
             "vi": "Mỗi nguồn liên kết có lịch cập nhật riêng. Nhà tuyển dụng, đơn vị cung cấp tin và tình trạng dịch vụ ảnh hưởng đến tốc độ cập nhật. Hãy kiểm tra tin gốc, ngày đăng và hạn nộp trước khi ứng tuyển vì tin có thể đóng giữa các lần cập nhật.",
             "es": "Cada fuente conectada tiene su propio calendario de actualización. Los proveedores, los empleadores y la disponibilidad del servicio influyen en la rapidez con que aparecen los cambios. Antes de presentar una candidatura, revisa el anuncio original, la fecha y el plazo de cierre: una vacante puede cerrarse entre actualizaciones.",
-            "fr": "Les sources connectées sont actualisées à des rythmes différents. Les éditeurs, les employeurs et la disponibilité du service influencent la rapidité des mises à jour. Vérifiez l’annonce d’origine, sa date et sa date limite avant de postuler : un poste peut être pourvu ou fermé entre deux mises à jour."
+            "fr": "Les sources connectées sont actualisées à des rythmes différents. Les éditeurs, les employeurs et la disponibilité du service influencent la rapidité des mises à jour. Vérifiez l’annonce d’origine, sa date et sa date limite avant de postuler : un poste peut être pourvu ou fermé entre deux mises à jour.",
+            "de": "Angebundene Quellen werden in unterschiedlichen Abständen aktualisiert. Anbieter, Arbeitgeber und die Verfügbarkeit des Dienstes beeinflussen, wie schnell Änderungen erscheinen. Prüfen Sie vor der Bewerbung die Originalanzeige, das Datum und die Bewerbungsfrist; eine Stelle kann zwischen zwei Aktualisierungen geschlossen werden.",
+            "cs": "Připojené zdroje se obnovují v různých intervalech. Rychlost zobrazení změn závisí na poskytovatelích, zaměstnavatelích a dostupnosti služby. Před podáním žádosti ověřte původní inzerát, datum a lhůtu; nabídka může být uzavřena mezi aktualizacemi.",
+            "ms": "Sumber yang disambungkan dikemas kini mengikut jadual berbeza. Penerbit, majikan dan ketersediaan perkhidmatan mempengaruhi kelajuan perubahan dipaparkan. Semak iklan asal, tarikh dan tarikh tutup sebelum memohon; jawatan mungkin ditutup antara kemas kini."
           }
         },
         {
@@ -171,13 +237,19 @@
             "en": "Are all listings open to international applicants?",
             "vi": "Tin nào cũng nhận người nước ngoài phải không?",
             "es": "¿Todas las ofertas están abiertas a candidatos internacionales?",
-            "fr": "Toutes les offres sont-elles ouvertes aux candidats internationaux ?"
+            "fr": "Toutes les offres sont-elles ouvertes aux candidats internationaux ?",
+            "de": "Stehen alle Angebote internationalen Bewerbern offen?",
+            "cs": "Jsou všechny nabídky otevřené zahraničním uchazečům?",
+            "ms": "Adakah semua iklan terbuka kepada pemohon antarabangsa?"
           },
           "a": {
             "en": "No. Some jobs require local residence, citizenship, work authorization, language skills, professional registration or other qualifications. Read the original requirements. A sponsorship or housing indicator is not a promise that you qualify.",
             "vi": "Không. Một số việc yêu cầu đang cư trú tại địa phương, quốc tịch, quyền làm việc, ngoại ngữ, chứng chỉ hành nghề hoặc điều kiện khác. Hãy đọc yêu cầu gốc. Thông tin về hỗ trợ visa hay chỗ ở không bảo đảm bạn đủ điều kiện.",
             "es": "No. Algunos puestos exigen residencia local, ciudadanía, autorización para trabajar, conocimientos de idiomas, inscripción profesional u otros requisitos. Lee las condiciones originales. Una indicación de patrocinio de visado o alojamiento no garantiza que cumplas los requisitos.",
-            "fr": "Non. Certains postes exigent de résider sur place, une nationalité particulière, un droit au travail, des compétences linguistiques, une inscription professionnelle ou d’autres qualifications. Lisez les exigences d’origine. Une mention de prise en charge du visa ou du logement ne garantit pas votre admissibilité."
+            "fr": "Non. Certains postes exigent de résider sur place, une nationalité particulière, un droit au travail, des compétences linguistiques, une inscription professionnelle ou d’autres qualifications. Lisez les exigences d’origine. Une mention de prise en charge du visa ou du logement ne garantit pas votre admissibilité.",
+            "de": "Nein. Manche Stellen setzen einen Wohnsitz vor Ort, eine bestimmte Staatsangehörigkeit, eine Arbeitserlaubnis, Sprachkenntnisse, eine berufliche Zulassung oder weitere Qualifikationen voraus. Lesen Sie die ursprünglichen Anforderungen. Ein Hinweis auf Visumunterstützung oder Unterkunft garantiert nicht, dass Sie die Voraussetzungen erfüllen.",
+            "cs": "Ne. Některé pozice vyžadují místní pobyt, určité občanství, oprávnění pracovat, jazykové znalosti, profesní registraci nebo jiné kvalifikace. Přečtěte si původní požadavky. Údaj o podpoře při získání víza nebo ubytování nezaručuje, že splňujete podmínky.",
+            "ms": "Tidak. Sesetengah jawatan memerlukan pemastautinan tempatan, kewarganegaraan, kebenaran bekerja, kemahiran bahasa, pendaftaran profesional atau kelayakan lain. Baca syarat asal. Petunjuk penajaan visa atau bantuan perumahan tidak menjamin anda layak."
           }
         },
         {
@@ -186,13 +258,19 @@
             "en": "Does iJobBoard employ applicants or guarantee a job?",
             "vi": "iJobBoard có tuyển dụng trực tiếp hay bảo đảm có việc làm không?",
             "es": "¿iJobBoard contrata candidatos o garantiza un empleo?",
-            "fr": "iJobBoard recrute-t-il les candidats ou garantit-il un emploi ?"
+            "fr": "iJobBoard recrute-t-il les candidats ou garantit-il un emploi ?",
+            "de": "Stellt iJobBoard Bewerber ein oder garantiert es einen Arbeitsplatz?",
+            "cs": "Zaměstnává iJobBoard uchazeče nebo zaručuje práci?",
+            "ms": "Adakah iJobBoard menggaji pemohon atau menjamin pekerjaan?"
           },
           "a": {
             "en": "No. The hiring employer decides whom to interview or hire. Government authorities decide immigration and work authorization matters. Finding a listing, sending an application or receiving an offer does not guarantee employment or immigration approval.",
             "vi": "Không. Nhà tuyển dụng quyết định mời ai phỏng vấn và nhận ai vào làm. Cơ quan có thẩm quyền quyết định vấn đề di trú và quyền làm việc. Tìm được tin, nộp hồ sơ hay nhận lời mời làm việc đều không bảo đảm có việc hoặc được cấp phép di trú.",
             "es": "No. El empleador decide a quién entrevistar y contratar. Las autoridades competentes deciden las cuestiones de inmigración y autorización de trabajo. Encontrar una oferta, enviar una candidatura o recibir una propuesta de empleo no garantiza la contratación ni la aprobación de trámites migratorios.",
-            "fr": "Non. L’employeur décide qui recevoir en entretien et qui embaucher. Les autorités publiques statuent sur l’immigration et le droit au travail. Trouver une annonce, postuler ou recevoir une offre ne garantit ni l’embauche ni l’acceptation d’une démarche d’immigration."
+            "fr": "Non. L’employeur décide qui recevoir en entretien et qui embaucher. Les autorités publiques statuent sur l’immigration et le droit au travail. Trouver une annonce, postuler ou recevoir une offre ne garantit ni l’embauche ni l’acceptation d’une démarche d’immigration.",
+            "de": "Nein. Der jeweilige Arbeitgeber entscheidet über Einladungen zu Vorstellungsgesprächen und Einstellungen. Behörden entscheiden über Einwanderung und Arbeitsberechtigung. Eine gefundene Anzeige, eine Bewerbung oder ein Stellenangebot garantiert weder eine Beschäftigung noch eine behördliche Genehmigung.",
+            "cs": "Ne. O pozvání na pohovor a přijetí rozhoduje zaměstnavatel. O imigračních otázkách a oprávnění pracovat rozhodují příslušné úřady. Nalezení inzerátu, podání žádosti ani získání nabídky nezaručuje zaměstnání nebo schválení imigračního řízení.",
+            "ms": "Tidak. Majikan yang mengambil pekerja menentukan siapa yang ditemu duga atau diambil bekerja. Pihak berkuasa kerajaan membuat keputusan tentang imigresen dan kebenaran bekerja. Menemui iklan, menghantar permohonan atau menerima tawaran tidak menjamin pekerjaan atau kelulusan imigresen."
           }
         }
       ]
@@ -203,7 +281,10 @@
         "en": "Finding and applying for jobs",
         "vi": "Tìm việc và ứng tuyển",
         "es": "Buscar empleo y presentar candidaturas",
-        "fr": "Chercher un emploi et postuler"
+        "fr": "Chercher un emploi et postuler",
+        "de": "Stellen finden und sich bewerben",
+        "cs": "Hledání práce a podávání žádostí",
+        "ms": "Mencari dan memohon pekerjaan"
       },
       "items": [
         {
@@ -212,13 +293,19 @@
             "en": "How do I search for jobs in another country?",
             "vi": "Tôi tìm việc ở nước khác bằng cách nào?",
             "es": "¿Cómo busco empleo en otro país?",
-            "fr": "Comment chercher un emploi dans un autre pays ?"
+            "fr": "Comment chercher un emploi dans un autre pays ?",
+            "de": "Wie suche ich Arbeit in einem anderen Land?",
+            "cs": "Jak hledat práci v jiné zemi?",
+            "ms": "Bagaimanakah saya mencari pekerjaan di negara lain?"
           },
           "a": {
             "en": "Start with the country directory. Choose a destination or region and browse available listings. Use the available location and benefit filters where relevant. Read each notice for the job location, remote eligibility and application requirements.",
             "vi": "Bắt đầu từ danh mục quốc gia. Chọn nơi muốn đến hoặc khu vực rồi xem tin hiện có. Dùng bộ lọc địa điểm và quyền lợi nếu phù hợp. Đọc từng tin để biết nơi làm việc, điều kiện làm từ xa và yêu cầu ứng tuyển.",
             "es": "Empieza por el directorio de países. Elige un destino o región y consulta las ofertas disponibles. Utiliza los filtros de ubicación y prestaciones cuando resulten útiles. Lee cada anuncio para conocer el lugar de trabajo, las condiciones de teletrabajo y los requisitos de candidatura.",
-            "fr": "Commencez par le répertoire des pays. Choisissez une destination ou une région et consultez les offres disponibles. Utilisez les filtres de localisation et d’avantages proposés si nécessaire. Lisez chaque annonce pour connaître le lieu de travail, les conditions de travail à distance et les exigences de candidature."
+            "fr": "Commencez par le répertoire des pays. Choisissez une destination ou une région et consultez les offres disponibles. Utilisez les filtres de localisation et d’avantages proposés si nécessaire. Lisez chaque annonce pour connaître le lieu de travail, les conditions de travail à distance et les exigences de candidature.",
+            "de": "Beginnen Sie im Länderverzeichnis. Wählen Sie ein Land oder eine Region und sehen Sie sich die verfügbaren Angebote an. Nutzen Sie bei Bedarf die vorhandenen Orts- und Leistungsfilter. Prüfen Sie den Arbeitsort, die Voraussetzungen für Fernarbeit und die Bewerbungsanforderungen in jeder Anzeige.",
+            "cs": "Začněte v přehledu zemí. Vyberte destinaci nebo region a prohlédněte si dostupné nabídky. Podle potřeby použijte dostupné filtry místa a benefitů. U každého inzerátu ověřte místo výkonu práce, podmínky práce na dálku a požadavky na uchazeče.",
+            "ms": "Mulakan dengan direktori negara. Pilih destinasi atau wilayah dan lihat iklan yang tersedia. Gunakan penapis lokasi dan faedah yang tersedia apabila sesuai. Baca setiap iklan untuk mengetahui lokasi kerja, kelayakan bekerja dari jauh dan syarat permohonan."
           }
         },
         {
@@ -227,13 +314,19 @@
             "en": "How do I apply for a position?",
             "vi": "Tôi ứng tuyển bằng cách nào?",
             "es": "¿Cómo presento una candidatura?",
-            "fr": "Comment postuler à un poste ?"
+            "fr": "Comment postuler à un poste ?",
+            "de": "Wie bewerbe ich mich auf eine Stelle?",
+            "cs": "Jak se ucházet o pracovní místo?",
+            "ms": "Bagaimanakah saya memohon sesuatu jawatan?"
           },
           "a": {
             "en": "Open the listing and follow the application option shown. If it directs you to a publisher or employer, follow that site's instructions. Where direct applications are available, use a job-seeker account, review your résumé and explicitly agree to share the requested information.",
             "vi": "Mở tin và làm theo cách ứng tuyển được hiển thị. Nếu trang dẫn đến đơn vị cung cấp tin hoặc nhà tuyển dụng, hãy làm theo hướng dẫn ở trang đó. Nếu có thể nộp trực tiếp qua iJobBoard, dùng tài khoản người tìm việc, xem lại hồ sơ và chủ động đồng ý chia sẻ thông tin cần thiết.",
             "es": "Abre la oferta y sigue la opción de candidatura que se muestra. Si te lleva a la fuente original o al empleador, sigue sus instrucciones. Cuando se admitan candidaturas directas, usa una cuenta de candidato, revisa tu currículum y acepta expresamente compartir la información solicitada.",
-            "fr": "Ouvrez l’annonce et suivez l’option de candidature indiquée. Si elle vous dirige vers l’éditeur ou l’employeur, suivez les instructions de ce site. Lorsqu’une candidature directe est possible, utilisez un compte candidat, vérifiez votre CV et consentez explicitement au partage des informations demandées."
+            "fr": "Ouvrez l’annonce et suivez l’option de candidature indiquée. Si elle vous dirige vers l’éditeur ou l’employeur, suivez les instructions de ce site. Lorsqu’une candidature directe est possible, utilisez un compte candidat, vérifiez votre CV et consentez explicitement au partage des informations demandées.",
+            "de": "Öffnen Sie die Anzeige und folgen Sie der angezeigten Bewerbungsmöglichkeit. Führt sie zu einem Anbieter oder Arbeitgeber, beachten Sie dessen Anweisungen. Ist eine Direktbewerbung möglich, verwenden Sie ein Bewerberkonto, prüfen Sie Ihren Lebenslauf und stimmen Sie der Weitergabe der angeforderten Informationen ausdrücklich zu.",
+            "cs": "Otevřete inzerát a postupujte podle zobrazené možnosti podání žádosti. Pokud vede na web poskytovatele nebo zaměstnavatele, řiďte se jeho pokyny. Je-li možné podat žádost přímo zde, použijte účet uchazeče, zkontrolujte životopis a výslovně souhlaste se sdílením požadovaných údajů.",
+            "ms": "Buka iklan dan ikut pilihan permohonan yang dipaparkan. Jika diarahkan ke laman penerbit atau majikan, ikut arahannya. Jika permohonan terus tersedia, gunakan akaun pencari kerja, semak resume dan berikan persetujuan nyata untuk berkongsi maklumat yang diminta."
           }
         },
         {
@@ -242,13 +335,19 @@
             "en": "Do I need an account?",
             "vi": "Tôi có cần tạo tài khoản không?",
             "es": "¿Necesito una cuenta?",
-            "fr": "Ai-je besoin d’un compte ?"
+            "fr": "Ai-je besoin d’un compte ?",
+            "de": "Benötige ich ein Konto?",
+            "cs": "Potřebuji účet?",
+            "ms": "Adakah saya memerlukan akaun?"
           },
           "a": {
             "en": "You can read this guide without registering an account. Browsing jobs requires accepting the board's current Terms of Use, but not registration. Some application routes may ask you to sign in here or on an external site. A job-seeker account is required for the board's own direct application and résumé features when available.",
             "vi": "Bạn có thể đọc hướng dẫn này mà không cần đăng ký tài khoản. Để xem việc làm, bạn cần đồng ý với Điều khoản sử dụng hiện hành nhưng không cần đăng ký. Một số cách ứng tuyển có thể yêu cầu đăng nhập tại đây hoặc ở trang khác. Cần tài khoản người tìm việc để dùng chức năng nộp hồ sơ trực tiếp và quản lý hồ sơ của iJobBoard khi có hỗ trợ.",
             "es": "Puedes leer esta guía sin crear una cuenta. Para consultar las ofertas debes aceptar las condiciones de uso vigentes, pero no necesitas registrarte. Algunas vías de candidatura pueden exigir iniciar sesión aquí o en otro sitio. Cuando estén disponibles, las funciones propias de candidatura directa y gestión del currículum requieren una cuenta de candidato.",
-            "fr": "Vous pouvez lire ce guide sans créer de compte. La consultation des offres nécessite d’accepter les conditions d’utilisation en vigueur, mais pas de s’inscrire. Certaines voies de candidature peuvent exiger une connexion ici ou sur un site externe. Les fonctions propres au site de candidature directe et de gestion du CV nécessitent un compte candidat lorsqu’elles sont disponibles."
+            "fr": "Vous pouvez lire ce guide sans créer de compte. La consultation des offres nécessite d’accepter les conditions d’utilisation en vigueur, mais pas de s’inscrire. Certaines voies de candidature peuvent exiger une connexion ici ou sur un site externe. Les fonctions propres au site de candidature directe et de gestion du CV nécessitent un compte candidat lorsqu’elles sont disponibles.",
+            "de": "Diesen Leitfaden können Sie ohne Registrierung lesen. Für die Stellensuche müssen Sie die aktuellen Nutzungsbedingungen akzeptieren, aber kein Konto anlegen. Manche Bewerbungswege verlangen eine Anmeldung hier oder auf einer externen Website. Die eigenen Lebenslauf- und Direktbewerbungsfunktionen der Jobbörse erfordern, sofern verfügbar, ein Bewerberkonto.",
+            "cs": "Tuto příručku lze číst bez registrace. Pro prohlížení nabídek je nutné přijmout aktuální podmínky užívání portálu, nikoli založit účet. Některé způsoby podání žádosti mohou vyžadovat přihlášení zde nebo na externím webu. Vlastní funkce přímého podávání žádostí a správy životopisu vyžadují účet uchazeče, pokud jsou dostupné.",
+            "ms": "Anda boleh membaca panduan ini tanpa mendaftar akaun. Untuk menyemak imbas pekerjaan, anda perlu menerima Terma Penggunaan semasa portal tetapi tidak perlu mendaftar. Sesetengah saluran permohonan mungkin memerlukan anda log masuk di sini atau di laman luar. Akaun pencari kerja diperlukan untuk fungsi permohonan terus dan resume portal sendiri apabila tersedia."
           }
         },
         {
@@ -257,13 +356,19 @@
             "en": "What is the difference between external and direct applications?",
             "vi": "Nộp hồ sơ ở trang ngoài khác gì nộp trực tiếp qua iJobBoard?",
             "es": "¿Qué diferencia hay entre las candidaturas externas y directas?",
-            "fr": "Quelle est la différence entre candidatures externes et directes ?"
+            "fr": "Quelle est la différence entre candidatures externes et directes ?",
+            "de": "Was unterscheidet externe Bewerbungen von Direktbewerbungen?",
+            "cs": "Jaký je rozdíl mezi externí a přímou žádostí?",
+            "ms": "Apakah perbezaan antara permohonan luar dan permohonan terus?"
           },
           "a": {
             "en": "External applications are handled by the publisher or employer under its own processes and privacy terms. They are not tracked as direct applications here. A supported direct application submits your agreed information and a résumé copy through iJobBoard to that listing's employer. Some direct routes may be unavailable or paused.",
             "vi": "Đơn vị cung cấp tin hoặc nhà tuyển dụng xử lý hồ sơ ở trang ngoài theo quy trình và chính sách riêng. Những hồ sơ đó không được theo dõi như hồ sơ nộp trực tiếp trên iJobBoard. Với cách nộp trực tiếp được hỗ trợ, iJobBoard chuyển thông tin bạn đồng ý chia sẻ và một bản hồ sơ đến nhà tuyển dụng của tin đó. Một số cách nộp trực tiếp có thể chưa mở hoặc đang tạm ngưng.",
             "es": "Las candidaturas externas las gestiona la fuente o el empleador según sus propios procedimientos y condiciones de privacidad. No se registran aquí como candidaturas directas. Una candidatura directa admitida envía al empleador de esa oferta los datos autorizados y una copia del currículum mediante iJobBoard. Algunas vías directas pueden no estar disponibles o estar suspendidas.",
-            "fr": "Les candidatures externes sont traitées par l’éditeur ou l’employeur selon ses procédures et règles de confidentialité. Elles ne sont pas suivies ici comme des candidatures directes. Une candidature directe prise en charge transmet via iJobBoard les informations que vous avez accepté de partager et une copie du CV à l’employeur de l’annonce. Certaines voies directes peuvent être indisponibles ou suspendues."
+            "fr": "Les candidatures externes sont traitées par l’éditeur ou l’employeur selon ses procédures et règles de confidentialité. Elles ne sont pas suivies ici comme des candidatures directes. Une candidature directe prise en charge transmet via iJobBoard les informations que vous avez accepté de partager et une copie du CV à l’employeur de l’annonce. Certaines voies directes peuvent être indisponibles ou suspendues.",
+            "de": "Externe Bewerbungen bearbeiten der Anbieter oder Arbeitgeber nach eigenen Verfahren und Datenschutzregeln. Sie werden hier nicht als Direktbewerbungen erfasst. Eine unterstützte Direktbewerbung übermittelt die von Ihnen freigegebenen Daten und eine Lebenslaufkopie über iJobBoard an den Arbeitgeber der Anzeige. Manche direkten Wege können nicht verfügbar oder vorübergehend ausgesetzt sein.",
+            "cs": "Externí žádosti zpracovává poskytovatel nebo zaměstnavatel podle svých postupů a pravidel ochrany soukromí. Zde nejsou evidovány jako přímé žádosti. Podporovaná přímá žádost předá prostřednictvím iJobBoard schválené údaje a kopii životopisu zaměstnavateli daného inzerátu. Některé přímé způsoby mohou být nedostupné či pozastavené.",
+            "ms": "Permohonan luar dikendalikan oleh penerbit atau majikan mengikut proses dan terma privasi mereka. Ia tidak dijejak sebagai permohonan terus di sini. Permohonan terus yang disokong menghantar maklumat yang anda setujui untuk dikongsi dan salinan resume melalui iJobBoard kepada majikan bagi iklan itu. Sesetengah saluran terus mungkin tidak tersedia atau digantung sementara."
           }
         },
         {
@@ -272,13 +377,19 @@
             "en": "How should I prepare and manage my résumé?",
             "vi": "Tôi nên chuẩn bị và quản lý hồ sơ xin việc thế nào?",
             "es": "¿Cómo preparo y gestiono mi currículum?",
-            "fr": "Comment préparer et gérer mon CV ?"
+            "fr": "Comment préparer et gérer mon CV ?",
+            "de": "Wie erstelle und verwalte ich meinen Lebenslauf?",
+            "cs": "Jak připravit a spravovat životopis?",
+            "ms": "Bagaimanakah saya menyediakan dan mengurus resume?"
           },
           "a": {
             "en": "Prepare a clear, accurate résumé suited to the role and the employer's requested language. Highlight relevant skills, experience and qualifications. A job-seeker account supports managing a PDF résumé where account services are enabled; review the file before sharing it. Do not include unnecessary sensitive information.",
             "vi": "Chuẩn bị hồ sơ rõ ràng, trung thực, phù hợp với công việc và ngôn ngữ nhà tuyển dụng yêu cầu. Nêu bật kỹ năng, kinh nghiệm và bằng cấp liên quan. Tài khoản người tìm việc hỗ trợ quản lý hồ sơ dạng PDF khi dịch vụ tài khoản hoạt động. Xem lại tập tin trước khi chia sẻ, đừng đưa thông tin nhạy cảm không cần thiết.",
             "es": "Prepara un currículum claro y veraz, adaptado al puesto y al idioma solicitado por el empleador. Destaca tus competencias, experiencia y formación pertinentes. Cuando los servicios de cuenta estén habilitados, puedes gestionar un currículum en PDF con una cuenta de candidato. Revisa el archivo antes de compartirlo y omite los datos sensibles innecesarios.",
-            "fr": "Préparez un CV clair et exact, adapté au poste et à la langue demandée par l’employeur. Mettez en avant les compétences, expériences et qualifications pertinentes. Quand les services de compte sont activés, un compte candidat permet de gérer un CV au format PDF. Vérifiez le document avant de le partager et évitez les informations sensibles inutiles."
+            "fr": "Préparez un CV clair et exact, adapté au poste et à la langue demandée par l’employeur. Mettez en avant les compétences, expériences et qualifications pertinentes. Quand les services de compte sont activés, un compte candidat permet de gérer un CV au format PDF. Vérifiez le document avant de le partager et évitez les informations sensibles inutiles.",
+            "de": "Erstellen Sie einen übersichtlichen, wahrheitsgemäßen Lebenslauf passend zur Stelle und zur gewünschten Sprache. Stellen Sie relevante Fähigkeiten, Erfahrungen und Qualifikationen heraus. Bei aktiven Kontodiensten können Sie über ein Bewerberkonto einen PDF-Lebenslauf verwalten. Prüfen Sie die Datei vor der Weitergabe und vermeiden Sie unnötige sensible Angaben.",
+            "cs": "Připravte přehledný a pravdivý životopis odpovídající pozici a jazyku požadovanému zaměstnavatelem. Zdůrazněte relevantní dovednosti, praxi a kvalifikaci. Jsou-li služby účtu dostupné, můžete pomocí účtu uchazeče spravovat životopis ve formátu PDF. Před sdílením soubor zkontrolujte a neuvádějte zbytečné citlivé údaje.",
+            "ms": "Sediakan resume yang jelas, tepat dan sesuai dengan jawatan serta bahasa yang diminta majikan. Tonjolkan kemahiran, pengalaman dan kelayakan berkaitan. Apabila perkhidmatan akaun tersedia, akaun pencari kerja menyokong pengurusan resume PDF. Semak fail sebelum berkongsi dan jangan sertakan maklumat sensitif yang tidak diperlukan."
           }
         },
         {
@@ -287,13 +398,19 @@
             "en": "What qualifications or documents might I need?",
             "vi": "Tôi có thể cần bằng cấp hoặc giấy tờ gì?",
             "es": "¿Qué cualificaciones o documentos puedo necesitar?",
-            "fr": "De quelles qualifications ou pièces justificatives puis-je avoir besoin ?"
+            "fr": "De quelles qualifications ou pièces justificatives puis-je avoir besoin ?",
+            "de": "Welche Qualifikationen oder Unterlagen benötige ich möglicherweise?",
+            "cs": "Jakou kvalifikaci nebo doklady mohu potřebovat?",
+            "ms": "Apakah kelayakan atau dokumen yang mungkin diperlukan?"
           },
           "a": {
             "en": "Requirements vary by role and destination. Employers may ask for a résumé, references, qualifications, language evidence, work samples or proof of eligibility. Some occupations require recognized credentials or a license. Only provide sensitive documents through a verified, appropriate channel when genuinely needed.",
             "vi": "Yêu cầu tùy công việc và nơi đến. Nhà tuyển dụng có thể cần hồ sơ, người tham chiếu, bằng cấp, chứng minh ngoại ngữ, sản phẩm mẫu hoặc giấy tờ chứng minh đủ điều kiện. Một số nghề cần bằng cấp được công nhận hoặc giấy phép hành nghề. Chỉ gửi giấy tờ nhạy cảm qua kênh phù hợp đã xác minh khi thật sự cần.",
             "es": "Los requisitos varían según el puesto y el destino. Pueden pedirte un currículum, referencias, títulos, acreditación de idiomas, muestras de trabajo o prueba de que cumples los requisitos. Algunas profesiones exigen credenciales reconocidas o una licencia. Facilita documentos sensibles solo cuando sean realmente necesarios y mediante un canal adecuado y verificado.",
-            "fr": "Les exigences varient selon le poste et la destination. Les employeurs peuvent demander un CV, des références, des diplômes, une preuve de compétences linguistiques, des exemples de travail ou un justificatif d’admissibilité. Certaines professions exigent des qualifications reconnues ou une autorisation d’exercice. Ne transmettez des documents sensibles que s’ils sont réellement nécessaires et par un canal adapté et vérifié."
+            "fr": "Les exigences varient selon le poste et la destination. Les employeurs peuvent demander un CV, des références, des diplômes, une preuve de compétences linguistiques, des exemples de travail ou un justificatif d’admissibilité. Certaines professions exigent des qualifications reconnues ou une autorisation d’exercice. Ne transmettez des documents sensibles que s’ils sont réellement nécessaires et par un canal adapté et vérifié.",
+            "de": "Die Anforderungen hängen von Stelle und Zielort ab. Arbeitgeber können einen Lebenslauf, Referenzen, Zeugnisse, Sprachnachweise, Arbeitsproben oder Nachweise der Berechtigung verlangen. Einige Berufe erfordern anerkannte Abschlüsse oder eine Zulassung. Geben Sie sensible Dokumente nur bei tatsächlichem Bedarf über einen geeigneten, überprüften Weg weiter.",
+            "cs": "Požadavky se liší podle pozice a destinace. Zaměstnavatelé mohou požadovat životopis, reference, doklady o kvalifikaci, jazykové znalosti, ukázky práce nebo doklad o splnění podmínek. Některá povolání vyžadují uznanou kvalifikaci či oprávnění k výkonu profese. Citlivé doklady předávejte jen při skutečné potřebě vhodným a ověřeným způsobem.",
+            "ms": "Syarat berbeza mengikut jawatan dan destinasi. Majikan mungkin meminta resume, rujukan, kelayakan, bukti penguasaan bahasa, contoh kerja atau bukti kelayakan memohon. Sesetengah profesion memerlukan kelayakan yang diiktiraf atau lesen. Berikan dokumen sensitif hanya apabila benar-benar diperlukan melalui saluran yang sesuai dan telah disahkan."
           }
         },
         {
@@ -302,13 +419,19 @@
             "en": "What happens after I submit an application?",
             "vi": "Sau khi nộp hồ sơ thì sao?",
             "es": "¿Qué ocurre después de presentar una candidatura?",
-            "fr": "Que se passe-t-il après l’envoi d’une candidature ?"
+            "fr": "Que se passe-t-il après l’envoi d’une candidature ?",
+            "de": "Was geschieht nach dem Absenden meiner Bewerbung?",
+            "cs": "Co se děje po odeslání žádosti?",
+            "ms": "Apakah yang berlaku selepas saya menghantar permohonan?"
           },
           "a": {
             "en": "The employer manages its selection process and decides whether to contact you. For a direct application submitted here, use My account to review or withdraw it. For an external application, use the employer's or publisher's process. Submission is not an interview or offer.",
             "vi": "Nhà tuyển dụng quản lý quy trình tuyển chọn và quyết định có liên hệ với bạn hay không. Với hồ sơ nộp trực tiếp tại đây, vào Tài khoản của tôi để xem hoặc rút hồ sơ. Với hồ sơ nộp ở trang ngoài, hãy theo quy trình của nhà tuyển dụng hoặc đơn vị cung cấp tin. Nộp hồ sơ không có nghĩa là được phỏng vấn hay nhận việc.",
             "es": "El empleador gestiona la selección y decide si contacta contigo. Si presentaste una candidatura directa aquí, puedes consultarla o retirarla en Mi cuenta. Si la presentaste fuera del portal, sigue el procedimiento de la fuente o del empleador. Enviar una candidatura no equivale a obtener una entrevista ni una oferta.",
-            "fr": "L’employeur organise sa sélection et décide s’il vous contacte. Pour une candidature directe envoyée ici, utilisez Mon compte pour la consulter ou la retirer. Pour une candidature externe, suivez la procédure de l’employeur ou de l’éditeur. Une candidature envoyée n’est ni un entretien ni une offre d’emploi."
+            "fr": "L’employeur organise sa sélection et décide s’il vous contacte. Pour une candidature directe envoyée ici, utilisez Mon compte pour la consulter ou la retirer. Pour une candidature externe, suivez la procédure de l’employeur ou de l’éditeur. Une candidature envoyée n’est ni un entretien ni une offre d’emploi.",
+            "de": "Der Arbeitgeber organisiert das Auswahlverfahren und entscheidet, ob er Sie kontaktiert. Eine hier eingereichte Direktbewerbung können Sie unter Mein Konto einsehen oder zurückziehen. Bei externen Bewerbungen gilt das Verfahren des Arbeitgebers oder Anbieters. Das Absenden ist weder ein Vorstellungsgespräch noch ein Stellenangebot.",
+            "cs": "Výběrové řízení řídí zaměstnavatel a rozhoduje, zda vás kontaktuje. Přímou žádost podanou zde můžete zobrazit nebo stáhnout v části Můj účet. U externích žádostí postupujte podle pravidel zaměstnavatele či poskytovatele. Odeslání žádosti neznamená pozvání na pohovor ani pracovní nabídku.",
+            "ms": "Majikan mengurus proses pemilihan dan menentukan sama ada mahu menghubungi anda. Untuk permohonan terus yang dihantar di sini, gunakan Akaun saya untuk menyemak atau menarik balik permohonan. Untuk permohonan luar, ikut proses majikan atau penerbit. Penghantaran permohonan bukan temu duga atau tawaran kerja."
           }
         },
         {
@@ -317,13 +440,19 @@
             "en": "How can I tell whether a job is still available?",
             "vi": "Làm sao biết công việc còn tuyển không?",
             "es": "¿Cómo sé si una vacante sigue disponible?",
-            "fr": "Comment savoir si un poste est toujours disponible ?"
+            "fr": "Comment savoir si un poste est toujours disponible ?",
+            "de": "Wie erkenne ich, ob eine Stelle noch verfügbar ist?",
+            "cs": "Jak zjistit, zda je místo stále volné?",
+            "ms": "Bagaimanakah saya tahu jika jawatan masih tersedia?"
           },
           "a": {
             "en": "Check the original notice, its deadline, and the employer's official careers page. If the source has removed or closed the posting, do not assume that an older copy is still valid. Contact the verified employer if the status is unclear.",
             "vi": "Kiểm tra tin gốc, hạn nộp và trang tuyển dụng chính thức của nhà tuyển dụng. Nếu nguồn đã gỡ hoặc đóng tin thì đừng cho rằng bản tin cũ vẫn còn hiệu lực. Liên hệ nhà tuyển dụng đã xác minh nếu chưa rõ tình trạng.",
             "es": "Consulta el anuncio original, el plazo de cierre y la página oficial de empleo de la empresa. Si la fuente ha retirado o cerrado el anuncio, no des por válida una copia antigua. Contacta con el empleador verificado si el estado no está claro.",
-            "fr": "Consultez l’annonce d’origine, sa date limite et le site officiel de recrutement de l’employeur. Si la source a retiré ou fermé l’annonce, ne supposez pas qu’une ancienne copie reste valable. Contactez l’employeur vérifié en cas de doute."
+            "fr": "Consultez l’annonce d’origine, sa date limite et le site officiel de recrutement de l’employeur. Si la source a retiré ou fermé l’annonce, ne supposez pas qu’une ancienne copie reste valable. Contactez l’employeur vérifié en cas de doute.",
+            "de": "Prüfen Sie die Originalanzeige, die Bewerbungsfrist und die offizielle Karriereseite des Arbeitgebers. Wurde die Anzeige entfernt oder geschlossen, gehen Sie nicht davon aus, dass eine ältere Kopie noch gilt. Wenden Sie sich bei Unklarheiten an den überprüften Arbeitgeber.",
+            "cs": "Zkontrolujte původní inzerát, lhůtu a oficiální kariérní web zaměstnavatele. Pokud zdroj inzerát odstranil nebo uzavřel, nepředpokládejte platnost starší kopie. Není-li stav jasný, obraťte se na ověřeného zaměstnavatele.",
+            "ms": "Semak iklan asal, tarikh tutup dan laman kerjaya rasmi majikan. Jika sumber telah membuang atau menutup iklan, jangan anggap salinan lama masih sah. Hubungi majikan yang telah disahkan jika statusnya tidak jelas."
           }
         },
         {
@@ -332,13 +461,19 @@
             "en": "Can I apply for multiple jobs?",
             "vi": "Tôi có thể ứng tuyển nhiều công việc không?",
             "es": "¿Puedo postularme a varios puestos?",
-            "fr": "Puis-je postuler à plusieurs emplois ?"
+            "fr": "Puis-je postuler à plusieurs emplois ?",
+            "de": "Kann ich mich auf mehrere Stellen bewerben?",
+            "cs": "Mohu se ucházet o více pozic?",
+            "ms": "Bolehkah saya memohon lebih daripada satu jawatan?"
           },
           "a": {
             "en": "Yes, you can explore and apply to different positions, subject to each employer's requirements and application rules. Tailor your applications, keep a record and avoid sending duplicates to the same vacancy.",
             "vi": "Có. Bạn có thể tìm hiểu và ứng tuyển nhiều vị trí, tùy yêu cầu và quy định nộp hồ sơ của từng nhà tuyển dụng. Điều chỉnh hồ sơ cho từng việc, ghi lại những nơi đã nộp và tránh nộp trùng một tin.",
             "es": "Sí. Puedes explorar distintos puestos y presentar candidaturas según las reglas y requisitos de cada empleador. Adapta las solicitudes, lleva un registro y evita enviar candidaturas duplicadas para la misma vacante.",
-            "fr": "Oui. Vous pouvez explorer différents postes et y postuler, sous réserve des exigences et des règles de candidature de chaque employeur. Adaptez vos candidatures, gardez-en une trace et évitez les doublons pour une même offre."
+            "fr": "Oui. Vous pouvez explorer différents postes et y postuler, sous réserve des exigences et des règles de candidature de chaque employeur. Adaptez vos candidatures, gardez-en une trace et évitez les doublons pour une même offre.",
+            "de": "Ja. Sie können verschiedene Stellen prüfen und sich entsprechend den Anforderungen und Bewerbungsregeln der jeweiligen Arbeitgeber bewerben. Passen Sie Ihre Bewerbungen an, führen Sie eine Übersicht und vermeiden Sie doppelte Bewerbungen auf dieselbe Stelle.",
+            "cs": "Ano. Můžete prozkoumat různé pozice a podávat žádosti podle požadavků a pravidel jednotlivých zaměstnavatelů. Přizpůsobte žádosti, veďte si přehled a neposílejte duplicitní žádosti o stejné místo.",
+            "ms": "Ya. Anda boleh meneroka dan memohon pelbagai jawatan tertakluk pada syarat dan peraturan permohonan setiap majikan. Sesuaikan permohonan, simpan rekod dan elakkan menghantar permohonan berganda bagi kekosongan yang sama."
           }
         },
         {
@@ -347,13 +482,19 @@
             "en": "What if an employer does not respond?",
             "vi": "Nếu nhà tuyển dụng không trả lời thì sao?",
             "es": "¿Y si el empleador no responde?",
-            "fr": "Que faire si un employeur ne répond pas ?"
+            "fr": "Que faire si un employeur ne répond pas ?",
+            "de": "Was tun, wenn ein Arbeitgeber nicht antwortet?",
+            "cs": "Co dělat, když zaměstnavatel neodpovídá?",
+            "ms": "Bagaimana jika majikan tidak memberikan maklum balas?"
           },
           "a": {
             "en": "Check the posting's timeline and your contact details. If appropriate, follow up once through a verified recruitment channel. Employers may not respond to every applicant. Continue exploring other opportunities rather than paying someone who promises a response.",
             "vi": "Kiểm tra thời hạn tuyển dụng và thông tin liên hệ của bạn. Nếu phù hợp, hỏi lại một lần qua kênh tuyển dụng đã xác minh. Nhà tuyển dụng có thể không trả lời tất cả ứng viên. Tiếp tục tìm cơ hội khác thay vì trả tiền cho người hứa sẽ giúp bạn được phản hồi.",
             "es": "Revisa el calendario de selección y tus datos de contacto. Si procede, haz un seguimiento una vez por un canal de contratación verificado. Los empleadores pueden no responder a todos los candidatos. Sigue explorando otras oportunidades en vez de pagar a alguien que prometa conseguir una respuesta.",
-            "fr": "Vérifiez le calendrier de recrutement et vos coordonnées. Si cela convient, relancez une fois par un canal de recrutement vérifié. Les employeurs ne répondent pas nécessairement à tous les candidats. Continuez à explorer d’autres offres plutôt que de payer quelqu’un qui vous promet une réponse."
+            "fr": "Vérifiez le calendrier de recrutement et vos coordonnées. Si cela convient, relancez une fois par un canal de recrutement vérifié. Les employeurs ne répondent pas nécessairement à tous les candidats. Continuez à explorer d’autres offres plutôt que de payer quelqu’un qui vous promet une réponse.",
+            "de": "Prüfen Sie den Zeitplan der Anzeige und Ihre Kontaktdaten. Fragen Sie gegebenenfalls einmal über einen überprüften Recruiting-Kanal nach. Arbeitgeber antworten möglicherweise nicht allen Bewerbern. Suchen Sie weiter nach anderen Möglichkeiten, statt jemanden zu bezahlen, der eine Antwort verspricht.",
+            "cs": "Zkontrolujte termíny uvedené v inzerátu a své kontaktní údaje. Je-li to vhodné, jednou se připomeňte ověřeným náborovým kanálem. Zaměstnavatelé nemusí odpovědět všem uchazečům. Hledejte další možnosti místo placení někomu, kdo slibuje odpověď.",
+            "ms": "Semak jadual dalam iklan dan maklumat hubungan anda. Jika sesuai, buat satu susulan melalui saluran pengambilan pekerja yang telah disahkan. Majikan mungkin tidak membalas semua pemohon. Teruskan mencari peluang lain dan jangan bayar sesiapa yang menjanjikan maklum balas."
           }
         },
         {
@@ -362,13 +503,19 @@
             "en": "How do I report a suspicious or inaccurate listing?",
             "vi": "Tôi báo tin tuyển dụng đáng ngờ hoặc sai thông tin ở đâu?",
             "es": "¿Cómo denuncio una oferta sospechosa o inexacta?",
-            "fr": "Comment signaler une annonce suspecte ou inexacte ?"
+            "fr": "Comment signaler une annonce suspecte ou inexacte ?",
+            "de": "Wie melde ich verdächtige oder falsche Anzeigen?",
+            "cs": "Jak nahlásit podezřelý nebo nepřesný inzerát?",
+            "ms": "Bagaimanakah saya melaporkan iklan yang mencurigakan atau tidak tepat?"
           },
           "a": {
             "en": "Use the support email linked on this page. Include the listing URL or title, source and a brief description of the problem. Do not attach passports, passwords, bank details or unnecessary applicant documents. If money or identity theft is involved, contact the appropriate authorities or financial provider.",
             "vi": "Dùng email hỗ trợ có trên trang này. Gửi đường dẫn hoặc tiêu đề tin, nguồn và mô tả ngắn về vấn đề. Không đính kèm hộ chiếu, mật khẩu, thông tin ngân hàng hay giấy tờ cá nhân không cần thiết. Nếu liên quan đến mất tiền hoặc đánh cắp danh tính, hãy liên hệ cơ quan có thẩm quyền hoặc đơn vị tài chính phù hợp.",
             "es": "Utiliza el correo de soporte enlazado en esta página. Incluye la URL o el título de la oferta, la fuente y una breve descripción del problema. No adjuntes pasaportes, contraseñas, datos bancarios ni documentos innecesarios de candidatos. Si hay pérdida de dinero o robo de identidad, contacta con las autoridades o la entidad financiera correspondiente.",
-            "fr": "Utilisez l’adresse électronique d’assistance indiquée sur cette page. Précisez l’URL ou le titre de l’annonce, la source et une brève description du problème. Ne joignez ni passeport, ni mot de passe, ni données bancaires, ni document de candidat inutile. En cas de perte d’argent ou d’usurpation d’identité, contactez les autorités ou l’établissement financier compétent."
+            "fr": "Utilisez l’adresse électronique d’assistance indiquée sur cette page. Précisez l’URL ou le titre de l’annonce, la source et une brève description du problème. Ne joignez ni passeport, ni mot de passe, ni données bancaires, ni document de candidat inutile. En cas de perte d’argent ou d’usurpation d’identité, contactez les autorités ou l’établissement financier compétent.",
+            "de": "Nutzen Sie die auf dieser Seite verlinkte Support-E-Mail-Adresse. Geben Sie die URL oder den Titel der Anzeige, die Quelle und eine kurze Problembeschreibung an. Hängen Sie keine Pässe, Passwörter, Bankdaten oder unnötigen Bewerbungsunterlagen an. Bei Geldverlust oder Identitätsdiebstahl wenden Sie sich an die zuständigen Behörden oder den Finanzdienstleister.",
+            "cs": "Použijte e-mail podpory uvedený na této stránce. Připojte URL nebo název inzerátu, zdroj a stručný popis problému. Nepřikládejte pasy, hesla, bankovní údaje ani nepotřebné doklady uchazečů. Při ztrátě peněz nebo zneužití identity kontaktujte příslušné úřady či finanční instituci.",
+            "ms": "Gunakan e-mel sokongan yang dipautkan pada halaman ini. Sertakan URL atau tajuk iklan, sumber dan penerangan ringkas masalah. Jangan lampirkan pasport, kata laluan, butiran bank atau dokumen pemohon yang tidak diperlukan. Jika melibatkan kehilangan wang atau kecurian identiti, hubungi pihak berkuasa atau penyedia perkhidmatan kewangan yang berkaitan."
           }
         }
       ]
@@ -379,7 +526,10 @@
         "en": "Visas and work authorization",
         "vi": "Visa và quyền làm việc",
         "es": "Visados y autorización de trabajo",
-        "fr": "Visas et autorisation de travail"
+        "fr": "Visas et autorisation de travail",
+        "de": "Visa und Arbeitsberechtigung",
+        "cs": "Víza a oprávnění pracovat",
+        "ms": "Visa dan kebenaran bekerja"
       },
       "items": [
         {
@@ -388,13 +538,19 @@
             "en": "Can I work in another country?",
             "vi": "Tôi có thể làm việc ở nước khác không?",
             "es": "¿Puedo trabajar en otro país?",
-            "fr": "Puis-je travailler dans un autre pays ?"
+            "fr": "Puis-je travailler dans un autre pays ?",
+            "de": "Kann ich in einem anderen Land arbeiten?",
+            "cs": "Mohu pracovat v jiné zemi?",
+            "ms": "Bolehkah saya bekerja di negara lain?"
           },
           "a": {
             "en": "Possibly. The answer depends on the destination's immigration and employment rules, your nationality, qualifications, profession, employer and personal circumstances. Research your eligibility before planning a move.",
             "vi": "Có thể. Còn tùy luật di trú và lao động của nơi đến, quốc tịch, bằng cấp, nghề nghiệp, nhà tuyển dụng và hoàn cảnh riêng của bạn. Hãy tìm hiểu mình có đủ điều kiện trước khi lên kế hoạch chuyển đi.",
             "es": "Es posible. Depende de las normas migratorias y laborales del destino, tu nacionalidad, cualificaciones, profesión, empleador y circunstancias personales. Investiga si cumples los requisitos antes de planificar una mudanza.",
-            "fr": "C’est possible. Cela dépend des règles d’immigration et d’emploi de la destination, de votre nationalité, de vos qualifications, de votre profession, de l’employeur et de votre situation personnelle. Renseignez-vous sur votre admissibilité avant de planifier votre déménagement."
+            "fr": "C’est possible. Cela dépend des règles d’immigration et d’emploi de la destination, de votre nationalité, de vos qualifications, de votre profession, de l’employeur et de votre situation personnelle. Renseignez-vous sur votre admissibilité avant de planifier votre déménagement.",
+            "de": "Möglicherweise. Das hängt von den Einwanderungs- und Beschäftigungsregeln des Ziels, Ihrer Staatsangehörigkeit, Qualifikation, Ihrem Beruf, Arbeitgeber und Ihren persönlichen Umständen ab. Prüfen Sie Ihre Voraussetzungen, bevor Sie einen Umzug planen.",
+            "cs": "Možná. Záleží na imigračních a pracovních pravidlech destinace, vašem občanství, kvalifikaci, povolání, zaměstnavateli a osobní situaci. Než naplánujete stěhování, ověřte, zda splňujete podmínky.",
+            "ms": "Mungkin. Ia bergantung pada peraturan imigresen dan pekerjaan destinasi, kewarganegaraan, kelayakan, profesion, majikan serta keadaan peribadi anda. Semak kelayakan anda sebelum merancang perpindahan."
           }
         },
         {
@@ -403,13 +559,19 @@
             "en": "Do I need a work visa or employment permit?",
             "vi": "Tôi có cần visa lao động hoặc giấy phép làm việc không?",
             "es": "¿Necesito un visado de trabajo o un permiso laboral?",
-            "fr": "Ai-je besoin d’un visa de travail ou d’une autorisation de travail ?"
+            "fr": "Ai-je besoin d’un visa de travail ou d’une autorisation de travail ?",
+            "de": "Brauche ich ein Arbeitsvisum oder eine Arbeitserlaubnis?",
+            "cs": "Potřebuji pracovní vízum nebo pracovní povolení?",
+            "ms": "Adakah saya memerlukan visa kerja atau permit pekerjaan?"
           },
           "a": {
             "en": "Many people need a visa, permit, status or another form of authorization that permits the intended work. Some people already have work rights or qualify for an exemption. Confirm the applicable rules with the destination's official authority.",
             "vi": "Nhiều người cần visa, giấy phép, diện cư trú hoặc hình thức cho phép làm công việc dự định. Một số người đã có quyền làm việc hoặc thuộc diện miễn. Hãy xác nhận quy định áp dụng với cơ quan chính thức của nơi đến.",
             "es": "Muchas personas necesitan un visado, permiso, estatus u otra autorización que permita la actividad prevista. Otras ya tienen derecho a trabajar o reúnen las condiciones de una exención. Confirma las normas aplicables con la autoridad oficial del destino.",
-            "fr": "De nombreuses personnes ont besoin d’un visa, d’un permis, d’un statut ou d’une autre autorisation permettant le travail envisagé. D’autres disposent déjà d’un droit au travail ou bénéficient d’une exemption. Confirmez les règles applicables auprès de l’autorité officielle de la destination."
+            "fr": "De nombreuses personnes ont besoin d’un visa, d’un permis, d’un statut ou d’une autre autorisation permettant le travail envisagé. D’autres disposent déjà d’un droit au travail ou bénéficient d’une exemption. Confirmez les règles applicables auprès de l’autorité officielle de la destination.",
+            "de": "Viele Menschen benötigen ein Visum, einen Aufenthaltstitel, eine Erlaubnis oder eine andere Berechtigung für die beabsichtigte Arbeit. Manche besitzen bereits ein Arbeitsrecht oder erfüllen eine Ausnahmeregelung. Bestätigen Sie die geltenden Vorschriften bei der zuständigen Behörde des Ziellandes.",
+            "cs": "Mnoho lidí potřebuje vízum, povolení, pobytový status nebo jiný druh oprávnění umožňující zamýšlenou práci. Někteří již právo pracovat mají nebo splňují podmínky výjimky. Ověřte platná pravidla u příslušného úřadu cílové země.",
+            "ms": "Ramai orang memerlukan visa, permit, status atau bentuk kebenaran lain yang membolehkan pekerjaan yang dimaksudkan. Sesetengah orang sudah mempunyai hak bekerja atau layak mendapat pengecualian. Sahkan peraturan yang terpakai dengan pihak berkuasa rasmi destinasi."
           }
         },
         {
@@ -418,13 +580,19 @@
             "en": "Does a job offer automatically give me permission to work?",
             "vi": "Có lời mời làm việc là tự động được phép đi làm phải không?",
             "es": "¿Una oferta de empleo me da automáticamente permiso para trabajar?",
-            "fr": "Une offre d’emploi me donne-t-elle automatiquement le droit de travailler ?"
+            "fr": "Une offre d’emploi me donne-t-elle automatiquement le droit de travailler ?",
+            "de": "Berechtigt mich ein Stellenangebot automatisch zur Arbeit?",
+            "cs": "Dává mi pracovní nabídka automaticky právo pracovat?",
+            "ms": "Adakah tawaran pekerjaan secara automatik memberi saya kebenaran bekerja?"
           },
           "a": {
             "en": "No. An offer may help with some immigration processes, but it does not by itself establish work authorization. Follow the official procedure and confirm that you may legally begin the proposed work before starting.",
             "vi": "Không. Lời mời có thể hỗ trợ một số thủ tục di trú nhưng tự nó không cấp quyền làm việc. Làm theo quy trình chính thức và xác nhận bạn được phép bắt đầu công việc đó trước khi đi làm.",
             "es": "No. Una oferta puede facilitar determinados trámites migratorios, pero por sí sola no concede autorización de trabajo. Sigue el procedimiento oficial y confirma que puedes iniciar legalmente el trabajo propuesto antes de empezar.",
-            "fr": "Non. Une offre peut faciliter certaines démarches d’immigration, mais ne suffit pas à établir un droit au travail. Suivez la procédure officielle et confirmez que vous pouvez légalement commencer le travail proposé avant de le débuter."
+            "fr": "Non. Une offre peut faciliter certaines démarches d’immigration, mais ne suffit pas à établir un droit au travail. Suivez la procédure officielle et confirmez que vous pouvez légalement commencer le travail proposé avant de le débuter.",
+            "de": "Nein. Ein Angebot kann bestimmte Einwanderungsverfahren unterstützen, begründet allein aber kein Arbeitsrecht. Befolgen Sie das offizielle Verfahren und klären Sie vor Arbeitsbeginn, ob Sie die vorgesehene Tätigkeit rechtmäßig aufnehmen dürfen.",
+            "cs": "Ne. Nabídka může usnadnit některá imigrační řízení, ale sama o sobě nezakládá oprávnění pracovat. Postupujte podle oficiálního procesu a před zahájením práce ověřte, že ji smíte legálně vykonávat.",
+            "ms": "Tidak. Tawaran mungkin membantu sesetengah proses imigresen tetapi tidak dengan sendirinya memberikan kebenaran bekerja. Ikut prosedur rasmi dan sahkan bahawa anda dibenarkan memulakan kerja tersebut secara sah sebelum mula bekerja."
           }
         },
         {
@@ -433,13 +601,19 @@
             "en": "Will an employer sponsor my visa?",
             "vi": "Nhà tuyển dụng có bảo lãnh visa cho tôi không?",
             "es": "¿El empleador patrocinará mi visado?",
-            "fr": "Un employeur prendra-t-il en charge mon visa ?"
+            "fr": "Un employeur prendra-t-il en charge mon visa ?",
+            "de": "Wird ein Arbeitgeber mein Visum unterstützen?",
+            "cs": "Pomůže mi zaměstnavatel získat vízum?",
+            "ms": "Adakah majikan akan menaja visa saya?"
           },
           "a": {
             "en": "Some employers offer sponsorship or support; others require existing work rights. Even where sponsorship is mentioned, the employer and applicant must meet the applicable conditions, and authorities decide the outcome. Ask the verified employer what support is actually offered.",
             "vi": "Một số nhà tuyển dụng có bảo lãnh hoặc hỗ trợ, số khác yêu cầu bạn đã có quyền làm việc. Ngay cả khi tin ghi có bảo lãnh, nhà tuyển dụng và ứng viên vẫn phải đáp ứng điều kiện áp dụng, còn cơ quan có thẩm quyền quyết định kết quả. Hãy hỏi nhà tuyển dụng đã xác minh họ thật sự hỗ trợ những gì.",
             "es": "Algunos empleadores ofrecen patrocinio o asistencia con los trámites; otros exigen que ya tengas derecho a trabajar. Aunque se mencione el patrocinio, ambas partes deben cumplir las condiciones aplicables y las autoridades deciden el resultado. Pregunta al empleador verificado qué apoyo ofrece realmente.",
-            "fr": "Certains employeurs proposent un parrainage ou une aide aux démarches ; d’autres exigent un droit au travail existant. Même si un parrainage est mentionné, l’employeur et le candidat doivent remplir les conditions applicables et les autorités prennent la décision. Demandez à l’employeur vérifié quelle aide est effectivement proposée."
+            "fr": "Certains employeurs proposent un parrainage ou une aide aux démarches ; d’autres exigent un droit au travail existant. Même si un parrainage est mentionné, l’employeur et le candidat doivent remplir les conditions applicables et les autorités prennent la décision. Demandez à l’employeur vérifié quelle aide est effectivement proposée.",
+            "de": "Einige Arbeitgeber bieten Visumunterstützung an, andere verlangen ein bestehendes Arbeitsrecht. Auch bei zugesagter Unterstützung müssen Arbeitgeber und Bewerber die geltenden Voraussetzungen erfüllen; die Behörden entscheiden. Fragen Sie den überprüften Arbeitgeber, welche Hilfe tatsächlich angeboten wird.",
+            "cs": "Někteří zaměstnavatelé poskytují podporu při získání víza, jiní vyžadují již existující právo pracovat. I když je podpora uvedena, zaměstnavatel a uchazeč musí splnit platné podmínky a o výsledku rozhodují úřady. Zeptejte se ověřeného zaměstnavatele, jakou podporu skutečně nabízí.",
+            "ms": "Sesetengah majikan menawarkan penajaan atau bantuan visa; yang lain memerlukan hak bekerja sedia ada. Walaupun penajaan disebut, majikan dan pemohon mesti memenuhi syarat yang terpakai dan pihak berkuasa menentukan hasilnya. Tanya majikan yang telah disahkan tentang bantuan sebenar yang ditawarkan."
           }
         },
         {
@@ -448,13 +622,19 @@
             "en": "Can I apply before getting a work visa?",
             "vi": "Tôi có thể ứng tuyển trước khi có visa lao động không?",
             "es": "¿Puedo presentar una candidatura antes de obtener un visado de trabajo?",
-            "fr": "Puis-je postuler avant d’obtenir un visa de travail ?"
+            "fr": "Puis-je postuler avant d’obtenir un visa de travail ?",
+            "de": "Kann ich mich vor Erhalt eines Arbeitsvisums bewerben?",
+            "cs": "Mohu se ucházet o práci před získáním pracovního víza?",
+            "ms": "Bolehkah saya memohon kerja sebelum mendapat visa kerja?"
           },
           "a": {
             "en": "Sometimes. A position may accept candidates who need authorization later, while others require existing rights at application time. Check the listing and immigration rules. Do not start work until you have the required permission.",
             "vi": "Có thể trong một số trường hợp. Có vị trí nhận ứng viên cần xin phép làm việc sau, có vị trí yêu cầu đã có quyền làm việc ngay khi nộp. Kiểm tra tin và quy định di trú. Đừng bắt đầu đi làm khi chưa có giấy phép cần thiết.",
             "es": "A veces. Algunos puestos admiten candidatos que necesitarán obtener una autorización posteriormente, mientras otros exigen que ya la tengan al solicitar el puesto. Comprueba el anuncio y las normas de inmigración. No empieces a trabajar sin el permiso necesario.",
-            "fr": "Parfois. Certains postes acceptent des candidats qui devront obtenir une autorisation par la suite, tandis que d’autres exigent un droit au travail dès la candidature. Vérifiez l’annonce et les règles d’immigration. Ne commencez pas à travailler sans l’autorisation nécessaire."
+            "fr": "Parfois. Certains postes acceptent des candidats qui devront obtenir une autorisation par la suite, tandis que d’autres exigent un droit au travail dès la candidature. Vérifiez l’annonce et les règles d’immigration. Ne commencez pas à travailler sans l’autorisation nécessaire.",
+            "de": "Manchmal. Einige Stellen stehen Personen offen, die später eine Arbeitsberechtigung beantragen müssen, andere verlangen diese bereits bei der Bewerbung. Prüfen Sie die Anzeige und Einwanderungsregeln. Beginnen Sie nicht mit der Arbeit, bevor die erforderliche Erlaubnis vorliegt.",
+            "cs": "Někdy. Některá místa jsou otevřená uchazečům, kteří získají oprávnění později, jiná vyžadují právo pracovat již při podání žádosti. Ověřte inzerát a imigrační pravidla. Nezačínejte pracovat bez požadovaného oprávnění.",
+            "ms": "Kadangkala boleh. Sesetengah jawatan menerima calon yang perlu mendapat kebenaran kemudian, manakala yang lain memerlukan hak bekerja ketika memohon. Semak iklan dan peraturan imigresen. Jangan mula bekerja tanpa kebenaran yang diperlukan."
           }
         },
         {
@@ -463,13 +643,19 @@
             "en": "What is the difference between a tourist visa, residence permit and work authorization?",
             "vi": "Visa du lịch, giấy phép cư trú và quyền làm việc khác nhau thế nào?",
             "es": "¿Qué diferencia hay entre un visado turístico, un permiso de residencia y la autorización de trabajo?",
-            "fr": "Quelle est la différence entre visa touristique, titre de séjour et autorisation de travail ?"
+            "fr": "Quelle est la différence entre visa touristique, titre de séjour et autorisation de travail ?",
+            "de": "Was unterscheidet Touristenvisum, Aufenthaltstitel und Arbeitsberechtigung?",
+            "cs": "Jaký je rozdíl mezi turistickým vízem, povolením k pobytu a oprávněním pracovat?",
+            "ms": "Apakah perbezaan antara visa pelancong, permit tinggal dan kebenaran bekerja?"
           },
           "a": {
             "en": "Permission to visit, reside and work are distinct questions, although some immigration statuses combine them. Visitor or tourist status generally does not permit ordinary employment. A residence permit may or may not allow the work you want to do. Check the exact conditions of your status.",
             "vi": "Quyền đến thăm, quyền cư trú và quyền làm việc là những vấn đề khác nhau, dù một số diện di trú có thể bao gồm nhiều quyền. Diện du lịch hoặc thăm viếng thường không cho phép đi làm thông thường. Giấy phép cư trú có thể có hoặc không cho phép làm công việc bạn muốn. Hãy xem đúng điều kiện của diện mình có.",
             "es": "Visitar, residir y trabajar son cuestiones distintas, aunque algunos estatus migratorios combinan esas facultades. El estatus de visitante o turista generalmente no permite el empleo ordinario. Un permiso de residencia puede autorizar o no el trabajo que deseas realizar. Comprueba las condiciones exactas de tu estatus.",
-            "fr": "Visiter un pays, y résider et y travailler sont des questions distinctes, même si certains statuts d’immigration combinent ces droits. Un statut de visiteur ou de touriste ne permet généralement pas d’occuper un emploi ordinaire. Un titre de séjour peut autoriser ou non le travail souhaité. Vérifiez les conditions exactes de votre statut."
+            "fr": "Visiter un pays, y résider et y travailler sont des questions distinctes, même si certains statuts d’immigration combinent ces droits. Un statut de visiteur ou de touriste ne permet généralement pas d’occuper un emploi ordinaire. Un titre de séjour peut autoriser ou non le travail souhaité. Vérifiez les conditions exactes de votre statut.",
+            "de": "Besuchs-, Aufenthalts- und Arbeitsrechte sind unterschiedliche Fragen, auch wenn manche Aufenthaltsstatus sie verbinden. Ein Besucher- oder Touristenstatus erlaubt gewöhnlich keine reguläre Beschäftigung. Ein Aufenthaltstitel kann die gewünschte Tätigkeit erlauben oder nicht. Prüfen Sie die genauen Bedingungen Ihres Status.",
+            "cs": "Návštěva, pobyt a právo pracovat jsou odlišné otázky, i když některé imigrační statusy tyto možnosti spojují. Status návštěvníka nebo turisty zpravidla neumožňuje běžné zaměstnání. Povolení k pobytu může, ale nemusí dovolovat požadovanou práci. Ověřte přesné podmínky svého statusu.",
+            "ms": "Kebenaran untuk melawat, tinggal dan bekerja ialah perkara berbeza, walaupun sesetengah status imigresen menggabungkannya. Status pelawat atau pelancong biasanya tidak membenarkan pekerjaan biasa. Permit tinggal mungkin membenarkan atau tidak membenarkan kerja yang anda ingin lakukan. Semak syarat khusus status anda."
           }
         },
         {
@@ -478,13 +664,19 @@
             "en": "Can my family accompany me?",
             "vi": "Gia đình tôi có thể đi cùng không?",
             "es": "¿Puede acompañarme mi familia?",
-            "fr": "Ma famille peut-elle m’accompagner ?"
+            "fr": "Ma famille peut-elle m’accompagner ?",
+            "de": "Kann mich meine Familie begleiten?",
+            "cs": "Může mě doprovázet rodina?",
+            "ms": "Bolehkah keluarga saya ikut bersama?"
           },
           "a": {
             "en": "Family or dependent routes vary. Eligibility may depend on your status, relationship, income, accommodation and other requirements. Family members' own work, study and healthcare rights may differ. Research each family member's situation with official sources.",
             "vi": "Diện gia đình hoặc người phụ thuộc tùy nơi. Điều kiện có thể phụ thuộc vào diện di trú của bạn, mối quan hệ gia đình, thu nhập, chỗ ở và yêu cầu khác. Quyền làm việc, học tập và chăm sóc sức khỏe của từng người có thể khác nhau. Tìm hiểu hoàn cảnh của từng thành viên qua nguồn chính thức.",
             "es": "Las vías para familiares o personas dependientes varían. Los requisitos pueden depender de tu estatus, parentesco, ingresos, alojamiento y otras condiciones. Sus propios derechos de trabajo, estudio y atención sanitaria pueden ser diferentes. Consulta fuentes oficiales para cada familiar.",
-            "fr": "Les dispositifs destinés aux familles et personnes à charge varient. L’admissibilité peut dépendre de votre statut, de vos liens familiaux, de vos revenus, de votre logement et d’autres exigences. Leurs propres droits au travail, aux études et aux soins peuvent être différents. Consultez les sources officielles pour chaque membre de la famille."
+            "fr": "Les dispositifs destinés aux familles et personnes à charge varient. L’admissibilité peut dépendre de votre statut, de vos liens familiaux, de vos revenus, de votre logement et d’autres exigences. Leurs propres droits au travail, aux études et aux soins peuvent être différents. Consultez les sources officielles pour chaque membre de la famille.",
+            "de": "Die Wege für Familienangehörige und abhängige Personen unterscheiden sich. Voraussetzungen können vom Aufenthaltsstatus, Verwandtschaftsverhältnis, Einkommen, Wohnraum und weiteren Bedingungen abhängen. Arbeits-, Studien- und Gesundheitsversorgungsrechte der Angehörigen können abweichen. Nutzen Sie offizielle Quellen für jedes Familienmitglied.",
+            "cs": "Možnosti pro rodinné příslušníky a závislé osoby se liší. Podmínky mohou záviset na vašem pobytovém statusu, příbuzenském vztahu, příjmu, bydlení a dalších požadavcích. Právo členů rodiny pracovat, studovat a čerpat zdravotní péči se může lišit. Ověřte situaci každého člena rodiny v oficiálních zdrojích.",
+            "ms": "Laluan untuk ahli keluarga atau tanggungan berbeza-beza. Kelayakan mungkin bergantung pada status, hubungan kekeluargaan, pendapatan, tempat tinggal dan syarat lain. Hak bekerja, belajar dan mendapat penjagaan kesihatan bagi ahli keluarga mungkin berbeza. Semak keadaan setiap ahli keluarga melalui sumber rasmi."
           }
         },
         {
@@ -493,13 +685,19 @@
             "en": "Where can I investigate immigration requirements?",
             "vi": "Tôi tìm hiểu yêu cầu di trú ở đâu?",
             "es": "¿Dónde puedo investigar los requisitos de inmigración?",
-            "fr": "Où me renseigner sur les exigences d’immigration ?"
+            "fr": "Où me renseigner sur les exigences d’immigration ?",
+            "de": "Wo kann ich mich über Einwanderungsvoraussetzungen informieren?",
+            "cs": "Kde zjistím imigrační požadavky?",
+            "ms": "Di manakah saya boleh menyelidik syarat imigresen?"
           },
           "a": {
             "en": "Use the Visa Directory to find destination guides, available official sources and guidance updates. Coverage and verification vary by destination. The directory is an informational research resource, not a guarantee of approval or a substitute for professional immigration advice. Confirm your eligibility with the relevant authority before paying fees, resigning or arranging travel.",
             "vi": "Dùng Danh mục Visa để tìm hướng dẫn theo nơi đến, các nguồn chính thức hiện có và thông tin cập nhật. Phạm vi hướng dẫn và mức độ xác minh tùy nơi. Đây là nguồn thông tin để tìm hiểu, không bảo đảm được cấp phép và không thay thế tư vấn di trú chuyên nghiệp. Xác nhận mình đủ điều kiện với cơ quan có thẩm quyền trước khi đóng phí, nghỉ việc hoặc đặt chuyến đi.",
             "es": "Consulta el Directorio de visados para encontrar guías por destino, fuentes oficiales disponibles y actualizaciones. La cobertura y la verificación varían según el destino. El directorio es un recurso informativo, no una garantía de aprobación ni un sustituto del asesoramiento profesional en inmigración. Confirma tu elegibilidad con la autoridad competente antes de pagar tasas, renunciar a tu empleo o organizar el viaje.",
-            "fr": "Utilisez le Répertoire des visas pour trouver des guides par destination, les sources officielles disponibles et les mises à jour. La couverture et le niveau de vérification varient selon la destination. Ce répertoire est une ressource informative, non une garantie d’acceptation ni un substitut à des conseils professionnels en immigration. Confirmez votre admissibilité auprès de l’autorité compétente avant de payer des frais, de démissionner ou d’organiser un voyage."
+            "fr": "Utilisez le Répertoire des visas pour trouver des guides par destination, les sources officielles disponibles et les mises à jour. La couverture et le niveau de vérification varient selon la destination. Ce répertoire est une ressource informative, non une garantie d’acceptation ni un substitut à des conseils professionnels en immigration. Confirmez votre admissibilité auprès de l’autorité compétente avant de payer des frais, de démissionner ou d’organiser un voyage.",
+            "de": "Nutzen Sie das Visumverzeichnis für Länderleitfäden, verfügbare amtliche Quellen und Aktualisierungen. Umfang und Prüfstatus unterscheiden sich je nach Ziel. Das Verzeichnis dient der Information und Recherche, nicht als Genehmigungsgarantie oder Ersatz für professionelle Einwanderungsberatung. Klären Sie Ihre Voraussetzungen bei der zuständigen Behörde, bevor Sie Gebühren zahlen, kündigen oder Reisen buchen.",
+            "cs": "V Přehledu víz najdete průvodce destinacemi, dostupné oficiální zdroje a aktualizace. Rozsah a úroveň ověření se podle destinace liší. Přehled je informační a výzkumný zdroj, nikoli záruka schválení nebo náhrada odborného imigračního poradenství. Než zaplatíte poplatky, dáte výpověď nebo naplánujete cestu, potvrďte splnění podmínek u příslušného úřadu.",
+            "ms": "Gunakan Direktori visa untuk mencari panduan destinasi, sumber rasmi yang tersedia dan kemas kini. Liputan dan tahap pengesahan berbeza mengikut destinasi. Direktori ini ialah sumber maklumat untuk penyelidikan, bukan jaminan kelulusan atau pengganti nasihat imigresen profesional. Sahkan kelayakan dengan pihak berkuasa berkaitan sebelum membayar fi, meletakkan jawatan atau mengatur perjalanan."
           }
         },
         {
@@ -508,13 +706,19 @@
             "en": "What if immigration policies change?",
             "vi": "Nếu chính sách di trú thay đổi thì sao?",
             "es": "¿Qué pasa si cambian las políticas migratorias?",
-            "fr": "Que faire si les politiques d’immigration changent ?"
+            "fr": "Que faire si les politiques d’immigration changent ?",
+            "de": "Was passiert bei Änderungen der Einwanderungsregeln?",
+            "cs": "Co když se imigrační pravidla změní?",
+            "ms": "Bagaimana jika dasar imigresen berubah?"
           },
           "a": {
             "en": "Rules, fees, eligibility and effective dates can change. Check the Visa Directory's updates and the linked official authority, particularly before applying, accepting an offer or traveling. A previous guide or application is not proof that a rule still applies.",
             "vi": "Quy định, lệ phí, điều kiện và ngày có hiệu lực có thể thay đổi. Xem mục cập nhật trong Danh mục Visa và nguồn cơ quan chính thức được liên kết, nhất là trước khi nộp đơn, nhận việc hay đi nước ngoài. Hướng dẫn hoặc hồ sơ trước đây không chứng minh quy định vẫn còn áp dụng.",
             "es": "Las normas, tasas, requisitos y fechas de entrada en vigor pueden cambiar. Consulta las actualizaciones del Directorio de visados y la autoridad oficial enlazada, sobre todo antes de presentar una solicitud, aceptar una oferta o viajar. Una guía o solicitud anterior no demuestra que una norma siga vigente.",
-            "fr": "Les règles, les frais, les critères d’admissibilité et les dates d’entrée en vigueur peuvent changer. Consultez les mises à jour du Répertoire des visas et l’autorité officielle indiquée, notamment avant de déposer une demande, d’accepter une offre ou de voyager. Un ancien guide ou une demande antérieure ne prouve pas qu’une règle s’applique encore."
+            "fr": "Les règles, les frais, les critères d’admissibilité et les dates d’entrée en vigueur peuvent changer. Consultez les mises à jour du Répertoire des visas et l’autorité officielle indiquée, notamment avant de déposer une demande, d’accepter une offre ou de voyager. Un ancien guide ou une demande antérieure ne prouve pas qu’une règle s’applique encore.",
+            "de": "Regeln, Gebühren, Voraussetzungen und Geltungsdaten können sich ändern. Prüfen Sie die Visumänderungen im Verzeichnis und die verlinkte amtliche Quelle, besonders vor Antragstellung, Annahme eines Angebots oder Reise. Ein älterer Leitfaden oder Antrag beweist nicht, dass eine Regel weiterhin gilt.",
+            "cs": "Pravidla, poplatky, podmínky a data účinnosti se mohou měnit. Sledujte změny v Přehledu víz a odkazované oficiální zdroje, zejména před podáním žádosti, přijetím nabídky nebo cestou. Starší průvodce či žádost nedokazuje, že pravidlo stále platí.",
+            "ms": "Peraturan, fi, kelayakan dan tarikh kuat kuasa boleh berubah. Semak kemas kini visa dalam direktori dan pautan pihak berkuasa rasmi, terutama sebelum memohon, menerima tawaran atau melancong. Panduan atau permohonan terdahulu bukan bukti bahawa sesuatu peraturan masih terpakai."
           }
         }
       ]
@@ -525,7 +729,10 @@
         "en": "Preparing to work abroad",
         "vi": "Chuẩn bị đi làm ở nước ngoài",
         "es": "Prepararse para trabajar en el extranjero",
-        "fr": "Se préparer à travailler à l’étranger"
+        "fr": "Se préparer à travailler à l’étranger",
+        "de": "Vorbereitung auf die Arbeit im Ausland",
+        "cs": "Příprava na práci v zahraničí",
+        "ms": "Persediaan bekerja di luar negara"
       },
       "items": [
         {
@@ -534,13 +741,19 @@
             "en": "What about language skills, qualifications and professional licenses?",
             "vi": "Cần chuẩn bị ngoại ngữ, bằng cấp và giấy phép hành nghề ra sao?",
             "es": "¿Qué debo saber sobre idiomas, cualificaciones y licencias profesionales?",
-            "fr": "Qu’en est-il des langues, des qualifications et des autorisations professionnelles ?"
+            "fr": "Qu’en est-il des langues, des qualifications et des autorisations professionnelles ?",
+            "de": "Was ist bei Sprachkenntnissen, Qualifikationen und Berufszulassungen zu beachten?",
+            "cs": "Co jazykové znalosti, kvalifikace a profesní oprávnění?",
+            "ms": "Bagaimana dengan kemahiran bahasa, kelayakan dan lesen profesional?"
           },
           "a": {
             "en": "Find out which languages the job and daily life require. Check whether your education, trade certificates or professional registration will be recognized and whether examinations, translations or further training are necessary. Confirm with the relevant employer or licensing authority.",
             "vi": "Tìm hiểu công việc và sinh hoạt cần ngôn ngữ nào. Kiểm tra bằng cấp, chứng chỉ nghề hoặc đăng ký hành nghề của bạn có được công nhận không và có cần thi, dịch giấy tờ hay học thêm không. Xác nhận với nhà tuyển dụng hoặc cơ quan cấp phép phù hợp.",
             "es": "Averigua qué idiomas exige el trabajo y la vida cotidiana. Comprueba si se reconocen tus estudios, certificados profesionales o inscripción profesional, y si necesitas exámenes, traducciones o formación adicional. Confírmalo con el empleador o la autoridad de licencias correspondiente.",
-            "fr": "Renseignez-vous sur les langues nécessaires au travail et à la vie quotidienne. Vérifiez si vos études, certificats professionnels ou inscriptions professionnelles seront reconnus et si des examens, traductions ou formations complémentaires sont nécessaires. Confirmez-le auprès de l’employeur ou de l’autorité professionnelle compétente."
+            "fr": "Renseignez-vous sur les langues nécessaires au travail et à la vie quotidienne. Vérifiez si vos études, certificats professionnels ou inscriptions professionnelles seront reconnus et si des examens, traductions ou formations complémentaires sont nécessaires. Confirmez-le auprès de l’employeur ou de l’autorité professionnelle compétente.",
+            "de": "Ermitteln Sie, welche Sprachen am Arbeitsplatz und im Alltag erforderlich sind. Prüfen Sie, ob Ihre Ausbildung, Berufszeugnisse oder Zulassungen anerkannt werden und ob Prüfungen, Übersetzungen oder weitere Schulungen nötig sind. Klären Sie dies mit dem Arbeitgeber oder der zuständigen Zulassungsstelle.",
+            "cs": "Zjistěte, jaké jazyky budete potřebovat v práci a běžném životě. Ověřte, zda bude uznáno vaše vzdělání, profesní osvědčení nebo registrace a zda potřebujete zkoušky, překlady či další školení. Potvrďte to u zaměstnavatele nebo příslušného profesního orgánu.",
+            "ms": "Ketahui bahasa yang diperlukan untuk kerja dan kehidupan seharian. Semak sama ada pendidikan, sijil kemahiran atau pendaftaran profesional anda diiktiraf dan sama ada peperiksaan, terjemahan atau latihan lanjut diperlukan. Sahkan dengan majikan atau pihak berkuasa pelesenan yang berkaitan."
           }
         },
         {
@@ -549,13 +762,19 @@
             "en": "What should I check in an employment contract?",
             "vi": "Tôi cần kiểm tra gì trong hợp đồng lao động?",
             "es": "¿Qué debo revisar en un contrato de trabajo?",
-            "fr": "Que dois-je vérifier dans un contrat de travail ?"
+            "fr": "Que dois-je vérifier dans un contrat de travail ?",
+            "de": "Was sollte ich im Arbeitsvertrag prüfen?",
+            "cs": "Co zkontrolovat v pracovní smlouvě?",
+            "ms": "Apakah yang perlu saya semak dalam kontrak pekerjaan?"
           },
           "a": {
             "en": "Review duties, work location, hours, probation, pay, benefits, leave, notice periods and any relocation or sponsorship obligations. Ask for clear written terms in a language you understand. Local labor protections and dispute procedures vary; consult official information or qualified advice when necessary.",
             "vi": "Xem công việc phải làm, địa điểm, giờ làm, thử việc, lương, quyền lợi, ngày nghỉ, thời hạn báo trước và nghĩa vụ về chuyển nơi ở hoặc bảo lãnh. Yêu cầu điều khoản bằng văn bản rõ ràng, bằng ngôn ngữ bạn hiểu. Quyền lợi lao động và cách giải quyết tranh chấp tùy nơi; tham khảo nguồn chính thức hoặc người có chuyên môn khi cần.",
             "es": "Comprueba las funciones, el lugar y horario de trabajo, el período de prueba, la remuneración, las prestaciones, las vacaciones, los plazos de preaviso y las obligaciones de traslado o patrocinio. Pide condiciones claras por escrito en un idioma que entiendas. Las protecciones laborales y los procedimientos de resolución de conflictos varían; consulta información oficial o asesoramiento cualificado cuando sea necesario.",
-            "fr": "Examinez les fonctions, le lieu de travail, les horaires, la période d’essai, la rémunération, les avantages, les congés, le préavis et les obligations éventuelles de déménagement ou de parrainage. Demandez des conditions écrites claires dans une langue que vous comprenez. La protection des travailleurs et les procédures de règlement des litiges varient ; consultez les informations officielles ou des conseils qualifiés si nécessaire."
+            "fr": "Examinez les fonctions, le lieu de travail, les horaires, la période d’essai, la rémunération, les avantages, les congés, le préavis et les obligations éventuelles de déménagement ou de parrainage. Demandez des conditions écrites claires dans une langue que vous comprenez. La protection des travailleurs et les procédures de règlement des litiges varient ; consultez les informations officielles ou des conseils qualifiés si nécessaire.",
+            "de": "Prüfen Sie Aufgaben, Arbeitsort, Arbeitszeit, Probezeit, Vergütung, Leistungen, Urlaub, Kündigungsfristen und etwaige Umzugs- oder Visumverpflichtungen. Verlangen Sie klare schriftliche Bedingungen in einer verständlichen Sprache. Arbeitnehmerschutz und Streitbeilegung unterscheiden sich; nutzen Sie bei Bedarf offizielle Informationen oder qualifizierte Beratung.",
+            "cs": "Prověřte pracovní náplň, místo práce, pracovní dobu, zkušební dobu, odměnu, benefity, dovolenou, výpovědní lhůty a případné závazky ohledně stěhování či podpory víza. Vyžádejte si jasné písemné podmínky v jazyce, kterému rozumíte. Ochrana zaměstnanců a řešení sporů se liší; podle potřeby využijte oficiální informace nebo kvalifikovanou radu.",
+            "ms": "Semak tugas, lokasi kerja, waktu kerja, tempoh percubaan, gaji, faedah, cuti, tempoh notis dan sebarang tanggungjawab perpindahan atau penajaan. Minta terma bertulis yang jelas dalam bahasa yang anda fahami. Perlindungan pekerjaan dan proses penyelesaian pertikaian berbeza; rujuk maklumat rasmi atau nasihat berkelayakan apabila perlu."
           }
         },
         {
@@ -564,13 +783,19 @@
             "en": "How do I compare salaries across countries?",
             "vi": "So sánh lương giữa các nước thế nào?",
             "es": "¿Cómo comparo salarios entre países?",
-            "fr": "Comment comparer les salaires entre pays ?"
+            "fr": "Comment comparer les salaires entre pays ?",
+            "de": "Wie vergleiche ich Gehälter in verschiedenen Ländern?",
+            "cs": "Jak porovnat platy v různých zemích?",
+            "ms": "Bagaimanakah saya membandingkan gaji antara negara?"
           },
           "a": {
             "en": "Check the currency, pay period, gross versus take-home pay, working hours and benefits. Budget for local taxes, social insurance, exchange costs and everyday expenses. A larger advertised salary does not necessarily mean a better financial situation.",
             "vi": "Kiểm tra loại tiền, kỳ trả lương, lương trước khấu trừ hay thực nhận, giờ làm và quyền lợi. Tính thuế địa phương, bảo hiểm xã hội, chi phí đổi tiền và sinh hoạt. Lương đăng cao hơn chưa chắc tình hình tài chính tốt hơn.",
             "es": "Comprueba la moneda, la periodicidad del pago, el salario bruto y neto, la jornada laboral y las prestaciones. Presupuesta los impuestos locales, la seguridad social, los costes de cambio de divisas y los gastos diarios. Un salario anunciado más alto no significa necesariamente una mejor situación económica.",
-            "fr": "Vérifiez la devise, la périodicité du paiement, le salaire brut et net, les horaires et les avantages. Prévoyez les impôts locaux, les cotisations sociales, les frais de change et les dépenses courantes. Un salaire annoncé plus élevé ne signifie pas forcément une meilleure situation financière."
+            "fr": "Vérifiez la devise, la périodicité du paiement, le salaire brut et net, les horaires et les avantages. Prévoyez les impôts locaux, les cotisations sociales, les frais de change et les dépenses courantes. Un salaire annoncé plus élevé ne signifie pas forcément une meilleure situation financière.",
+            "de": "Prüfen Sie Währung, Zahlungszeitraum, Brutto- und Nettolohn, Arbeitszeit und Zusatzleistungen. Berücksichtigen Sie lokale Steuern, Sozialversicherung, Wechselkosten und tägliche Ausgaben. Ein höheres ausgeschriebenes Gehalt bedeutet nicht zwangsläufig eine bessere finanzielle Situation.",
+            "cs": "Ověřte měnu, výplatní období, hrubou a čistou mzdu, pracovní dobu a benefity. Počítejte s místními daněmi, sociálním pojištěním, směnárenskými náklady a běžnými výdaji. Vyšší inzerovaný plat nutně neznamená lepší finanční situaci.",
+            "ms": "Semak mata wang, tempoh bayaran, gaji kasar dan bersih, waktu kerja serta faedah. Bajetkan cukai tempatan, insurans sosial, kos pertukaran mata wang dan perbelanjaan harian. Gaji iklan yang lebih tinggi tidak semestinya bermakna keadaan kewangan yang lebih baik."
           }
         },
         {
@@ -579,13 +804,19 @@
             "en": "What relocation and healthcare costs should I consider?",
             "vi": "Tôi nên tính chi phí chuyển chỗ ở và chăm sóc sức khỏe nào?",
             "es": "¿Qué gastos de traslado y sanidad debo considerar?",
-            "fr": "Quels frais de déménagement et de santé faut-il prévoir ?"
+            "fr": "Quels frais de déménagement et de santé faut-il prévoir ?",
+            "de": "Welche Umzugs- und Gesundheitskosten sollte ich berücksichtigen?",
+            "cs": "Jaké náklady na stěhování a zdravotní péči zvážit?",
+            "ms": "Apakah kos perpindahan dan penjagaan kesihatan yang perlu dipertimbangkan?"
           },
           "a": {
             "en": "Plan for housing deposits, utilities, transport, food, travel, permits, insurance, healthcare and an emergency reserve. Verify any promised housing or relocation help in writing. Check whether you can access local healthcare and what private cover you may need.",
             "vi": "Dự trù tiền cọc nhà, điện nước, đi lại, ăn uống, chuyến đi, giấy phép, bảo hiểm, chăm sóc sức khỏe và khoản dự phòng. Xác minh bằng văn bản mọi hỗ trợ chỗ ở hay chuyển nơi sinh sống được hứa hẹn. Kiểm tra bạn có được dùng dịch vụ y tế địa phương không và cần bảo hiểm riêng gì.",
             "es": "Prevé depósitos de alquiler, suministros, transporte, alimentación, viajes, permisos, seguros, atención sanitaria y un fondo de emergencia. Confirma por escrito cualquier ayuda de alojamiento o traslado prometida. Averigua si puedes acceder al sistema sanitario local y qué seguro privado podrías necesitar.",
-            "fr": "Prévoyez les dépôts de garantie, les charges, les transports, la nourriture, les voyages, les permis, les assurances, les soins et une réserve d’urgence. Confirmez par écrit toute aide au logement ou au déménagement promise. Renseignez-vous sur l’accès au système de santé local et les couvertures privées éventuellement nécessaires."
+            "fr": "Prévoyez les dépôts de garantie, les charges, les transports, la nourriture, les voyages, les permis, les assurances, les soins et une réserve d’urgence. Confirmez par écrit toute aide au logement ou au déménagement promise. Renseignez-vous sur l’accès au système de santé local et les couvertures privées éventuellement nécessaires.",
+            "de": "Planen Sie Mietkaution, Nebenkosten, Verkehr, Lebensmittel, Reise, Genehmigungen, Versicherungen, Gesundheitsversorgung und eine Notfallreserve ein. Lassen Sie zugesagte Unterkunfts- oder Umzugshilfe schriftlich bestätigen. Prüfen Sie den Zugang zum örtlichen Gesundheitssystem und einen möglichen privaten Versicherungsbedarf.",
+            "cs": "Naplánujte kauci na bydlení, služby, dopravu, stravu, cestu, povolení, pojištění, zdravotní péči a finanční rezervu. Nechte si písemně potvrdit slíbenou pomoc s bydlením nebo stěhováním. Zjistěte, zda máte přístup k místní zdravotní péči a jaké soukromé pojištění můžete potřebovat.",
+            "ms": "Rancang deposit rumah, utiliti, pengangkutan, makanan, perjalanan, permit, insurans, penjagaan kesihatan dan dana kecemasan. Sahkan secara bertulis bantuan perumahan atau perpindahan yang dijanjikan. Semak sama ada anda boleh menggunakan perkhidmatan kesihatan tempatan dan perlindungan swasta yang mungkin diperlukan."
           }
         },
         {
@@ -594,13 +825,19 @@
             "en": "How should I prepare for life abroad and bringing family?",
             "vi": "Tôi chuẩn bị cuộc sống ở nước ngoài và đưa gia đình đi cùng thế nào?",
             "es": "¿Cómo me preparo para vivir en el extranjero y llevar a mi familia?",
-            "fr": "Comment préparer la vie à l’étranger et l’arrivée de ma famille ?"
+            "fr": "Comment préparer la vie à l’étranger et l’arrivée de ma famille ?",
+            "de": "Wie bereite ich mich auf das Leben im Ausland und die Mitnahme meiner Familie vor?",
+            "cs": "Jak se připravit na život v zahraničí a přestěhování rodiny?",
+            "ms": "Bagaimanakah saya bersedia untuk kehidupan di luar negara dan membawa keluarga?"
           },
           "a": {
             "en": "Learn about local culture, workplace expectations, employment protections and living conditions. If family members will join you, research dependent authorization, their ability to work or study, schools, childcare, healthcare and housing. Compare the whole relocation situation, not just salary.",
             "vi": "Tìm hiểu văn hóa địa phương, cách làm việc, quyền lợi lao động và điều kiện sinh sống. Nếu gia đình đi cùng, tìm hiểu diện người phụ thuộc, quyền làm việc hoặc học tập, trường học, chăm sóc trẻ, y tế và chỗ ở. Cân nhắc toàn bộ việc chuyển nơi sống, chứ không chỉ mức lương.",
             "es": "Infórmate sobre la cultura local, las expectativas laborales, la protección del trabajador y las condiciones de vida. Si te acompañan familiares, investiga su autorización, sus posibilidades de trabajar o estudiar, la escolarización, el cuidado infantil, la sanidad y el alojamiento. Compara toda la situación del traslado, no solo el salario.",
-            "fr": "Informez-vous sur la culture locale, les attentes professionnelles, la protection des travailleurs et les conditions de vie. Si votre famille vous rejoint, renseignez-vous sur les autorisations des personnes à charge, leurs possibilités de travailler ou d’étudier, les écoles, la garde d’enfants, les soins et le logement. Évaluez l’ensemble du projet de déménagement, pas seulement le salaire."
+            "fr": "Informez-vous sur la culture locale, les attentes professionnelles, la protection des travailleurs et les conditions de vie. Si votre famille vous rejoint, renseignez-vous sur les autorisations des personnes à charge, leurs possibilités de travailler ou d’étudier, les écoles, la garde d’enfants, les soins et le logement. Évaluez l’ensemble du projet de déménagement, pas seulement le salaire.",
+            "de": "Informieren Sie sich über Kultur, Erwartungen am Arbeitsplatz, Arbeitnehmerschutz und Lebensbedingungen. Wenn Angehörige mitkommen, prüfen Sie deren Aufenthaltserlaubnis, Arbeits- und Studienmöglichkeiten, Schulen, Kinderbetreuung, Gesundheitsversorgung und Wohnung. Vergleichen Sie die gesamte Umzugssituation, nicht nur das Gehalt.",
+            "cs": "Seznamte se s místní kulturou, pracovními zvyklostmi, ochranou zaměstnanců a životními podmínkami. Pokud vás rodina doprovází, zjistěte možnosti pobytu, práce a studia, škol, péče o děti, zdravotní péče a bydlení. Posuzujte celé stěhování, nejen plat.",
+            "ms": "Ketahui budaya tempatan, jangkaan di tempat kerja, perlindungan pekerjaan dan keadaan hidup. Jika keluarga ikut bersama, semak kebenaran tanggungan, hak bekerja atau belajar, sekolah, penjagaan kanak-kanak, penjagaan kesihatan dan tempat tinggal. Bandingkan keseluruhan keadaan perpindahan, bukan gaji sahaja."
           }
         }
       ]
@@ -611,7 +848,10 @@
         "en": "Safety and avoiding employment scams",
         "vi": "An toàn và tránh lừa đảo tuyển dụng",
         "es": "Seguridad y prevención de estafas laborales",
-        "fr": "Sécurité et prévention des arnaques à l’emploi"
+        "fr": "Sécurité et prévention des arnaques à l’emploi",
+        "de": "Sicherheit und Schutz vor Jobbetrug",
+        "cs": "Bezpečnost a prevence pracovních podvodů",
+        "ms": "Keselamatan dan mengelakkan penipuan pekerjaan"
       },
       "items": [
         {
@@ -620,13 +860,19 @@
             "en": "How do I verify an employer or recruitment website?",
             "vi": "Tôi xác minh nhà tuyển dụng hoặc trang tuyển dụng thế nào?",
             "es": "¿Cómo verifico un empleador o una web de contratación?",
-            "fr": "Comment vérifier un employeur ou un site de recrutement ?"
+            "fr": "Comment vérifier un employeur ou un site de recrutement ?",
+            "de": "Wie überprüfe ich Arbeitgeber und Bewerbungswebsites?",
+            "cs": "Jak ověřit zaměstnavatele nebo náborový web?",
+            "ms": "Bagaimanakah saya mengesahkan majikan atau laman pengambilan pekerja?"
           },
           "a": {
             "en": "Check the company's official website and business details independently. Compare the contact address and posting with a verified careers page. If uncertain, contact the organization through contact information you found independently, not just the details in the offer.",
             "vi": "Tự kiểm tra trang web chính thức và thông tin doanh nghiệp. So sánh địa chỉ liên hệ và tin đăng với trang tuyển dụng đã xác minh. Nếu chưa chắc, liên hệ tổ chức qua thông tin bạn tự tìm được, chứ không chỉ theo địa chỉ trong lời mời.",
             "es": "Comprueba por tu cuenta la web oficial de la empresa y sus datos comerciales. Contrasta los contactos y la oferta con una página de empleo verificada. Si tienes dudas, contacta con la organización utilizando datos que hayas encontrado de forma independiente, no únicamente los incluidos en la oferta.",
-            "fr": "Vérifiez de manière indépendante le site officiel et les informations de l’entreprise. Comparez les coordonnées et l’annonce à une page de recrutement vérifiée. En cas de doute, contactez l’organisation grâce à des coordonnées que vous avez trouvées indépendamment, et pas uniquement celles figurant dans l’offre."
+            "fr": "Vérifiez de manière indépendante le site officiel et les informations de l’entreprise. Comparez les coordonnées et l’annonce à une page de recrutement vérifiée. En cas de doute, contactez l’organisation grâce à des coordonnées que vous avez trouvées indépendamment, et pas uniquement celles figurant dans l’offre.",
+            "de": "Prüfen Sie die offizielle Unternehmenswebsite und Geschäftsdaten unabhängig. Vergleichen Sie Kontaktdaten und Anzeige mit einer bestätigten Karriereseite. Wenden Sie sich im Zweifel über selbstständig ermittelte Kontaktdaten an die Organisation, nicht nur über die Angaben im Angebot.",
+            "cs": "Nezávisle zkontrolujte oficiální web a údaje společnosti. Porovnejte kontakty a inzerát s ověřenou kariérní stránkou. Při nejistotě kontaktujte organizaci prostřednictvím údajů, které jste našli nezávisle, nikoli jen prostřednictvím kontaktů z nabídky.",
+            "ms": "Semak laman rasmi dan butiran syarikat secara bebas. Bandingkan maklumat hubungan dan iklan dengan laman kerjaya yang telah disahkan. Jika ragu-ragu, hubungi organisasi melalui maklumat hubungan yang anda temui sendiri, bukan semata-mata butiran dalam tawaran."
           }
         },
         {
@@ -635,13 +881,19 @@
             "en": "What are warning signs of a fraudulent offer?",
             "vi": "Dấu hiệu lời mời tuyển dụng lừa đảo là gì?",
             "es": "¿Qué señales indican una oferta fraudulenta?",
-            "fr": "Quels sont les signes d’une offre frauduleuse ?"
+            "fr": "Quels sont les signes d’une offre frauduleuse ?",
+            "de": "Welche Warnzeichen deuten auf betrügerische Angebote hin?",
+            "cs": "Jaké jsou varovné známky podvodné nabídky?",
+            "ms": "Apakah tanda amaran tawaran pekerjaan palsu?"
           },
           "a": {
             "en": "Be cautious about unusually high pay for little work, pressure to act immediately, vague duties, interviews only through unverified messaging accounts, copied branding or demands for payment or financial information. A listing on a board is not proof that the employer or offer is legitimate.",
             "vi": "Cẩn thận với lương cao bất thường mà làm ít, bị hối thúc quyết định ngay, công việc mơ hồ, chỉ phỏng vấn qua tài khoản nhắn tin chưa xác minh, giả mạo thương hiệu hoặc đòi tiền hay thông tin tài chính. Tin đăng trên bảng việc làm không chứng minh nhà tuyển dụng hay lời mời là thật.",
             "es": "Desconfía de sueldos inusualmente altos por poco trabajo, presión para actuar de inmediato, funciones imprecisas, entrevistas solo mediante cuentas de mensajería no verificadas, marcas copiadas o exigencias de dinero o datos financieros. Que un anuncio aparezca en una bolsa de empleo no demuestra que el empleador o la oferta sean legítimos.",
-            "fr": "Méfiez-vous d’un salaire inhabituellement élevé pour peu de travail, de pressions pour agir immédiatement, de missions vagues, d’entretiens uniquement via des messageries non vérifiées, de marques copiées ou de demandes d’argent ou de données financières. La présence d’une annonce sur un site d’emploi ne prouve pas que l’employeur ou l’offre est légitime."
+            "fr": "Méfiez-vous d’un salaire inhabituellement élevé pour peu de travail, de pressions pour agir immédiatement, de missions vagues, d’entretiens uniquement via des messageries non vérifiées, de marques copiées ou de demandes d’argent ou de données financières. La présence d’une annonce sur un site d’emploi ne prouve pas que l’employeur ou l’offre est légitime.",
+            "de": "Seien Sie vorsichtig bei ungewöhnlich hohen Löhnen für wenig Arbeit, Zeitdruck, unklaren Aufgaben, Gesprächen ausschließlich über ungeprüfte Messenger-Konten, kopierten Marken oder Geld- und Finanzdatenforderungen. Eine Anzeige in einer Jobbörse beweist nicht, dass Arbeitgeber oder Angebot seriös sind.",
+            "cs": "Dávejte pozor na nezvykle vysoké odměny za málo práce, tlak na okamžité rozhodnutí, nejasné povinnosti, pohovory jen přes neověřené komunikační účty, napodobené značky nebo žádosti o peníze či finanční údaje. Zveřejnění inzerátu na portálu není důkazem důvěryhodnosti zaměstnavatele nebo nabídky.",
+            "ms": "Berhati-hati dengan gaji luar biasa tinggi untuk sedikit kerja, desakan supaya bertindak segera, tugas kabur, temu duga hanya melalui akaun pemesejan yang belum disahkan, jenama yang ditiru atau tuntutan bayaran dan maklumat kewangan. Iklan di papan pekerjaan bukan bukti bahawa majikan atau tawaran itu sah."
           }
         },
         {
@@ -650,13 +902,19 @@
             "en": "Should I pay recruitment or visa fees?",
             "vi": "Tôi có nên đóng phí tuyển dụng hoặc phí visa không?",
             "es": "¿Debo pagar gastos de contratación o visado?",
-            "fr": "Dois-je payer des frais de recrutement ou de visa ?"
+            "fr": "Dois-je payer des frais de recrutement ou de visa ?",
+            "de": "Soll ich Vermittlungs- oder Visumgebühren zahlen?",
+            "cs": "Mám platit náborové nebo vízové poplatky?",
+            "ms": "Patutkah saya membayar fi pengambilan pekerja atau visa?"
           },
           "a": {
             "en": "Never pay a recruiter to secure a job. Legitimate official immigration or document fees may exist, but confirm the amount and payment recipient on the official authority's website. Be especially wary of personal accounts, gift cards, cryptocurrency and unexplained advance fees.",
             "vi": "Đừng trả tiền cho người tuyển dụng để chắc chắn có việc. Có thể có lệ phí di trú hoặc giấy tờ chính thức, nhưng hãy kiểm tra mức phí và nơi nhận tiền trên trang cơ quan có thẩm quyền. Đặc biệt cẩn thận với tài khoản cá nhân, thẻ quà tặng, tiền mã hóa và khoản thu trước không rõ lý do.",
             "es": "Nunca pagues a un reclutador para asegurarte un empleo. Pueden existir tasas oficiales legítimas de inmigración o documentación; confirma el importe y el destinatario del pago en la web de la autoridad oficial. Desconfía especialmente de cuentas personales, tarjetas regalo, criptomonedas y pagos anticipados sin explicación.",
-            "fr": "Ne payez jamais un recruteur pour obtenir un emploi. Il peut exister des frais officiels légitimes d’immigration ou de documents ; vérifiez le montant et le destinataire du paiement sur le site de l’autorité officielle. Méfiez-vous particulièrement des comptes personnels, cartes-cadeaux, cryptomonnaies et avances de frais inexpliquées."
+            "fr": "Ne payez jamais un recruteur pour obtenir un emploi. Il peut exister des frais officiels légitimes d’immigration ou de documents ; vérifiez le montant et le destinataire du paiement sur le site de l’autorité officielle. Méfiez-vous particulièrement des comptes personnels, cartes-cadeaux, cryptomonnaies et avances de frais inexpliquées.",
+            "de": "Bezahlen Sie niemals einen Vermittler dafür, Ihnen einen Arbeitsplatz zu sichern. Rechtmäßige amtliche Einwanderungs- oder Dokumentengebühren sind möglich; prüfen Sie Betrag und Zahlungsempfänger auf der Website der zuständigen Behörde. Seien Sie besonders vorsichtig bei Privatkonten, Geschenkkarten, Kryptowährungen und unerklärten Vorauszahlungen.",
+            "cs": "Nikdy neplaťte náboráři za zajištění zaměstnání. Mohou existovat oprávněné úřední imigrační poplatky nebo poplatky za doklady; výši a příjemce platby ověřte na oficiálním webu úřadu. Obzvlášť pozor na osobní účty, dárkové karty, kryptoměny a nevysvětlené zálohy.",
+            "ms": "Jangan sekali-kali membayar perekrut untuk menjamin pekerjaan. Fi rasmi imigresen atau dokumen yang sah mungkin wujud; sahkan jumlah dan penerima bayaran di laman rasmi pihak berkuasa. Berhati-hati khususnya terhadap akaun peribadi, kad hadiah, mata wang kripto dan bayaran pendahuluan yang tidak dijelaskan."
           }
         },
         {
@@ -665,13 +923,19 @@
             "en": "How do I protect my passport, identity and finances?",
             "vi": "Tôi bảo vệ hộ chiếu, giấy tờ cá nhân và tài chính ra sao?",
             "es": "¿Cómo protejo mi pasaporte, identidad y finanzas?",
-            "fr": "Comment protéger mon passeport, mon identité et mes finances ?"
+            "fr": "Comment protéger mon passeport, mon identité et mes finances ?",
+            "de": "Wie schütze ich Pass, Identität und Finanzen?",
+            "cs": "Jak chránit pas, identitu a finance?",
+            "ms": "Bagaimanakah saya melindungi pasport, identiti dan kewangan?"
           },
           "a": {
             "en": "Share only necessary information through a verified and appropriate channel. Do not send passwords, bank login credentials or verification codes to recruiters. Be careful with passport and identity copies; confirm why they are needed and how they will be handled. Do not hand over originals to an unverified party.",
             "vi": "Chỉ chia sẻ thông tin cần thiết qua kênh phù hợp đã xác minh. Không gửi mật khẩu, thông tin đăng nhập ngân hàng hay mã xác thực cho người tuyển dụng. Cẩn thận với bản sao hộ chiếu và giấy tờ cá nhân; xác nhận vì sao cần và sẽ được xử lý thế nào. Đừng giao bản gốc cho bên chưa xác minh.",
             "es": "Comparte solo información necesaria por un canal adecuado y verificado. No envíes contraseñas, credenciales bancarias ni códigos de verificación a reclutadores. Ten cuidado con las copias del pasaporte y documentos de identidad; confirma por qué se necesitan y cómo se tratarán. No entregues originales a una parte no verificada.",
-            "fr": "Ne partagez que les informations nécessaires via un canal adapté et vérifié. N’envoyez pas de mots de passe, d’identifiants bancaires ou de codes de vérification aux recruteurs. Soyez prudent avec les copies de passeport et de pièces d’identité ; vérifiez pourquoi elles sont nécessaires et comment elles seront traitées. Ne confiez pas les originaux à une partie non vérifiée."
+            "fr": "Ne partagez que les informations nécessaires via un canal adapté et vérifié. N’envoyez pas de mots de passe, d’identifiants bancaires ou de codes de vérification aux recruteurs. Soyez prudent avec les copies de passeport et de pièces d’identité ; vérifiez pourquoi elles sont nécessaires et comment elles seront traitées. Ne confiez pas les originaux à une partie non vérifiée.",
+            "de": "Geben Sie nur notwendige Informationen über geeignete, geprüfte Kanäle weiter. Senden Sie Vermittlern keine Passwörter, Bankzugangsdaten oder Bestätigungscodes. Seien Sie vorsichtig mit Pass- und Ausweiskopien; klären Sie Zweck und Umgang damit. Überlassen Sie Originale keiner ungeprüften Stelle.",
+            "cs": "Sdílejte jen nezbytné údaje vhodným a ověřeným kanálem. Náborářům neposílejte hesla, přihlašovací údaje do banky ani ověřovací kódy. Buďte opatrní s kopiemi pasu a dokladů totožnosti; ověřte důvod a způsob jejich zpracování. Nepředávejte originály neověřené straně.",
+            "ms": "Kongsi hanya maklumat yang perlu melalui saluran sesuai yang telah disahkan. Jangan hantar kata laluan, maklumat log masuk bank atau kod pengesahan kepada perekrut. Berhati-hati dengan salinan pasport dan kad pengenalan; sahkan sebab diperlukan dan cara ia akan dikendalikan. Jangan serahkan dokumen asal kepada pihak yang belum disahkan."
           }
         },
         {
@@ -680,13 +944,19 @@
             "en": "What if someone guarantees visa sponsorship or approval?",
             "vi": "Nếu có người bảo đảm bảo lãnh hoặc đậu visa thì sao?",
             "es": "¿Y si alguien garantiza el patrocinio o la aprobación del visado?",
-            "fr": "Et si quelqu’un garantit un parrainage ou l’obtention d’un visa ?"
+            "fr": "Et si quelqu’un garantit un parrainage ou l’obtention d’un visa ?",
+            "de": "Was tun bei Garantien für Visumunterstützung oder Genehmigung?",
+            "cs": "Co když někdo zaručuje podporu nebo schválení víza?",
+            "ms": "Bagaimana jika seseorang menjamin penajaan atau kelulusan visa?"
           },
           "a": {
             "en": "Treat guarantees with caution. Confirm the employer's identity, the written sponsorship offer and the official process independently. No recruiter or job board can guarantee a government decision. Do not make financial commitments or travel arrangements based solely on such promises.",
             "vi": "Hãy cẩn thận với lời bảo đảm. Tự xác minh danh tính nhà tuyển dụng, cam kết bảo lãnh bằng văn bản và quy trình chính thức. Không người tuyển dụng hay bảng việc làm nào bảo đảm được quyết định của cơ quan nhà nước. Đừng cam kết chi tiền hoặc sắp xếp chuyến đi chỉ dựa vào lời hứa đó.",
             "es": "Trata esas garantías con cautela. Verifica de forma independiente la identidad del empleador, la oferta escrita de patrocinio y el procedimiento oficial. Ningún reclutador o bolsa de empleo puede garantizar una decisión gubernamental. No asumas compromisos económicos ni organices viajes basándote solo en esas promesas.",
-            "fr": "Traitez ces garanties avec prudence. Vérifiez indépendamment l’identité de l’employeur, la proposition écrite de parrainage et la procédure officielle. Aucun recruteur ou site d’emploi ne peut garantir une décision publique. Ne prenez pas d’engagement financier et n’organisez pas de voyage sur la seule base de telles promesses."
+            "fr": "Traitez ces garanties avec prudence. Vérifiez indépendamment l’identité de l’employeur, la proposition écrite de parrainage et la procédure officielle. Aucun recruteur ou site d’emploi ne peut garantir une décision publique. Ne prenez pas d’engagement financier et n’organisez pas de voyage sur la seule base de telles promesses.",
+            "de": "Betrachten Sie solche Garantien mit Vorsicht. Prüfen Sie die Identität des Arbeitgebers, die schriftliche Unterstützungszusage und das amtliche Verfahren unabhängig. Kein Vermittler und keine Jobbörse kann eine Behördenentscheidung garantieren. Gehen Sie allein aufgrund solcher Versprechen keine finanziellen Verpflichtungen ein und buchen Sie keine Reisen.",
+            "cs": "K takovým zárukám přistupujte obezřetně. Nezávisle ověřte totožnost zaměstnavatele, písemnou nabídku podpory a oficiální postup. Žádný náborář ani pracovní portál nemůže zaručit rozhodnutí úřadu. Jen na základě těchto slibů nepřijímejte finanční závazky ani neplánujte cestu.",
+            "ms": "Berhati-hati dengan jaminan tersebut. Sahkan secara bebas identiti majikan, tawaran penajaan bertulis dan proses rasmi. Tiada perekrut atau papan pekerjaan boleh menjamin keputusan kerajaan. Jangan buat komitmen kewangan atau aturan perjalanan hanya berdasarkan janji tersebut."
           }
         },
         {
@@ -695,13 +965,19 @@
             "en": "What should I do if I suspect a scam?",
             "vi": "Nếu nghi ngờ bị lừa thì tôi làm gì?",
             "es": "¿Qué hago si sospecho de una estafa?",
-            "fr": "Que faire si je soupçonne une arnaque ?"
+            "fr": "Que faire si je soupçonne une arnaque ?",
+            "de": "Was tun bei Betrugsverdacht?",
+            "cs": "Co dělat při podezření na podvod?",
+            "ms": "Apakah yang perlu saya lakukan jika mengesyaki penipuan?"
           },
           "a": {
             "en": "Stop the interaction, independently verify the offer, and report the listing through support. If you shared payment information or lost money, contact your financial provider promptly. For fraud or identity theft, follow the guidance of the appropriate authorities. Keep relevant evidence without sending extra private documents to the board.",
             "vi": "Ngừng trao đổi, tự xác minh lời mời và báo tin qua bộ phận hỗ trợ. Nếu đã chia sẻ thông tin thanh toán hoặc mất tiền, liên hệ đơn vị tài chính sớm. Nếu bị lừa đảo hoặc đánh cắp danh tính, làm theo hướng dẫn của cơ quan có thẩm quyền. Giữ bằng chứng liên quan nhưng không gửi thêm giấy tờ riêng tư cho bảng việc làm.",
             "es": "Interrumpe el contacto, verifica la oferta de forma independiente y denuncia el anuncio a soporte. Si has compartido información de pago o perdido dinero, contacta cuanto antes con tu entidad financiera. En caso de fraude o robo de identidad, sigue las indicaciones de las autoridades competentes. Conserva las pruebas pertinentes sin enviar documentos privados adicionales al portal.",
-            "fr": "Cessez les échanges, vérifiez l’offre de manière indépendante et signalez l’annonce à l’assistance. Si vous avez partagé des informations de paiement ou perdu de l’argent, contactez rapidement votre établissement financier. En cas de fraude ou d’usurpation d’identité, suivez les indications des autorités compétentes. Conservez les preuves utiles sans envoyer de documents privés supplémentaires au site."
+            "fr": "Cessez les échanges, vérifiez l’offre de manière indépendante et signalez l’annonce à l’assistance. Si vous avez partagé des informations de paiement ou perdu de l’argent, contactez rapidement votre établissement financier. En cas de fraude ou d’usurpation d’identité, suivez les indications des autorités compétentes. Conservez les preuves utiles sans envoyer de documents privés supplémentaires au site.",
+            "de": "Beenden Sie den Kontakt, prüfen Sie das Angebot unabhängig und melden Sie die Anzeige beim Support. Haben Sie Zahlungsdaten weitergegeben oder Geld verloren, kontaktieren Sie umgehend Ihren Finanzdienstleister. Bei Betrug oder Identitätsdiebstahl folgen Sie den Hinweisen zuständiger Behörden. Sichern Sie relevante Belege, ohne zusätzliche private Unterlagen an die Jobbörse zu senden.",
+            "cs": "Ukončete komunikaci, nezávisle ověřte nabídku a nahlaste inzerát podpoře. Pokud jste sdíleli platební údaje nebo přišli o peníze, neprodleně kontaktujte finanční instituci. Při podvodu či zneužití identity postupujte podle pokynů příslušných úřadů. Uchovejte důležité důkazy, ale neposílejte portálu další soukromé doklady.",
+            "ms": "Hentikan komunikasi, sahkan tawaran secara bebas dan laporkan iklan melalui sokongan. Jika anda berkongsi maklumat pembayaran atau kehilangan wang, segera hubungi penyedia perkhidmatan kewangan. Bagi penipuan atau kecurian identiti, ikut panduan pihak berkuasa yang berkaitan. Simpan bukti yang relevan tanpa menghantar dokumen peribadi tambahan kepada portal."
           }
         }
       ]
@@ -712,7 +988,10 @@
         "en": "Accounts, privacy and employer services",
         "vi": "Tài khoản, quyền riêng tư và dịch vụ doanh nghiệp",
         "es": "Cuentas, privacidad y servicios para empleadores",
-        "fr": "Comptes, confidentialité et services aux employeurs"
+        "fr": "Comptes, confidentialité et services aux employeurs",
+        "de": "Konten, Datenschutz und Arbeitgeberdienste",
+        "cs": "Účty, soukromí a služby pro zaměstnavatele",
+        "ms": "Akaun, privasi dan perkhidmatan majikan"
       },
       "items": [
         {
@@ -721,13 +1000,19 @@
             "en": "Is there a charge for using applicant services?",
             "vi": "Dịch vụ cho người tìm việc có thu phí không?",
             "es": "¿Los servicios para candidatos tienen algún coste?",
-            "fr": "Les services destinés aux candidats sont-ils payants ?"
+            "fr": "Les services destinés aux candidats sont-ils payants ?",
+            "de": "Kostet die Nutzung der Bewerberdienste etwas?",
+            "cs": "Jsou služby pro uchazeče zpoplatněné?",
+            "ms": "Adakah perkhidmatan untuk pemohon dikenakan bayaran?"
           },
           "a": {
             "en": "Browsing jobs and the board's supported job-seeker résumé and direct application services are free. External providers and official processes may have their own rules or legitimate fees. Paid employer listings and advertising are separate from applicant services.",
             "vi": "Xem việc làm và dùng chức năng hồ sơ, nộp trực tiếp dành cho người tìm việc được iJobBoard hỗ trợ đều miễn phí. Nguồn bên ngoài và thủ tục chính thức có thể có quy định hoặc lệ phí hợp lệ riêng. Tin tuyển dụng và quảng cáo trả phí của doanh nghiệp là dịch vụ riêng.",
             "es": "Consultar empleos y utilizar las funciones admitidas de currículum y candidatura directa para candidatos es gratuito. Las fuentes externas y los trámites oficiales pueden tener sus propias reglas o tasas legítimas. Las ofertas y la publicidad de pago para empleadores son servicios separados.",
-            "fr": "La consultation des emplois et les fonctions proposées aux candidats pour gérer leur CV et postuler directement sont gratuites. Les services externes et démarches officielles peuvent avoir leurs propres règles ou frais légitimes. Les annonces payantes et la publicité pour les employeurs sont des services distincts."
+            "fr": "La consultation des emplois et les fonctions proposées aux candidats pour gérer leur CV et postuler directement sont gratuites. Les services externes et démarches officielles peuvent avoir leurs propres règles ou frais légitimes. Les annonces payantes et la publicité pour les employeurs sont des services distincts.",
+            "de": "Die Stellensuche und die unterstützten Lebenslauf- und Direktbewerbungsdienste für Bewerber sind kostenlos. Externe Anbieter und amtliche Verfahren können eigene Regeln oder rechtmäßige Gebühren haben. Kostenpflichtige Arbeitgeberanzeigen und Werbung sind davon getrennt.",
+            "cs": "Prohlížení nabídek a podporované služby správy životopisu a přímého podávání žádostí pro uchazeče jsou zdarma. Externí poskytovatelé a úřední postupy mohou mít vlastní pravidla nebo oprávněné poplatky. Placené inzeráty a reklamy pro zaměstnavatele jsou samostatné služby.",
+            "ms": "Menyemak imbas pekerjaan serta menggunakan perkhidmatan resume dan permohonan terus yang disokong untuk pencari kerja adalah percuma. Penyedia luar dan proses rasmi mungkin mempunyai peraturan atau fi sah sendiri. Iklan jawatan berbayar dan pengiklanan untuk majikan ialah perkhidmatan berasingan."
           }
         },
         {
@@ -736,13 +1021,19 @@
             "en": "Is my résumé public?",
             "vi": "Hồ sơ của tôi có công khai không?",
             "es": "¿Mi currículum es público?",
-            "fr": "Mon CV est-il public ?"
+            "fr": "Mon CV est-il public ?",
+            "de": "Ist mein Lebenslauf öffentlich?",
+            "cs": "Je můj životopis veřejný?",
+            "ms": "Adakah resume saya boleh dilihat oleh orang ramai?"
           },
           "a": {
             "en": "A résumé stored in your job-seeker account is private, not a public profile for employers to browse. A supported direct application requires your explicit consent to share your name, email and a résumé copy with the employer for that listing. External sites have their own privacy practices.",
             "vi": "Hồ sơ lưu trong tài khoản người tìm việc là riêng tư, không phải hồ sơ công khai để nhà tuyển dụng tự xem. Khi nộp trực tiếp qua chức năng được hỗ trợ, bạn phải chủ động đồng ý chia sẻ tên, email và một bản hồ sơ với nhà tuyển dụng của tin đó. Trang ngoài có chính sách riêng tư riêng.",
             "es": "El currículum guardado en tu cuenta de candidato es privado; no es un perfil público que los empleadores puedan consultar libremente. Una candidatura directa admitida requiere tu consentimiento expreso para compartir tu nombre, correo y una copia del currículum con el empleador de esa oferta. Los sitios externos tienen sus propias prácticas de privacidad.",
-            "fr": "Le CV enregistré dans votre compte candidat est privé ; ce n’est pas un profil public consultable librement par les employeurs. Une candidature directe prise en charge exige votre consentement explicite au partage de votre nom, de votre adresse électronique et d’une copie du CV avec l’employeur de l’annonce. Les sites externes ont leurs propres pratiques de confidentialité."
+            "fr": "Le CV enregistré dans votre compte candidat est privé ; ce n’est pas un profil public consultable librement par les employeurs. Une candidature directe prise en charge exige votre consentement explicite au partage de votre nom, de votre adresse électronique et d’une copie du CV avec l’employeur de l’annonce. Les sites externes ont leurs propres pratiques de confidentialité.",
+            "de": "Ein im Bewerberkonto gespeicherter Lebenslauf ist privat und kein öffentliches Profil, das Arbeitgeber frei durchsuchen können. Eine unterstützte Direktbewerbung erfordert Ihre ausdrückliche Zustimmung zur Weitergabe von Name, E-Mail-Adresse und einer Lebenslaufkopie an den Arbeitgeber der Anzeige. Externe Seiten haben eigene Datenschutzregeln.",
+            "cs": "Životopis uložený v účtu uchazeče je soukromý, nikoli veřejný profil k prohlížení zaměstnavateli. Podporovaná přímá žádost vyžaduje výslovný souhlas se sdílením jména, e-mailu a kopie životopisu se zaměstnavatelem daného inzerátu. Externí weby mají vlastní pravidla ochrany soukromí.",
+            "ms": "Resume yang disimpan dalam akaun pencari kerja adalah peribadi, bukan profil awam yang boleh dilayari oleh majikan. Permohonan terus yang disokong memerlukan persetujuan nyata anda untuk berkongsi nama, e-mel dan salinan resume dengan majikan bagi iklan tersebut. Laman luar mempunyai amalan privasi sendiri."
           }
         },
         {
@@ -751,13 +1042,19 @@
             "en": "What happens if I change my résumé or withdraw an application?",
             "vi": "Nếu đổi hồ sơ hoặc rút hồ sơ đã nộp thì sao?",
             "es": "¿Qué ocurre si cambio mi currículum o retiro una candidatura?",
-            "fr": "Que se passe-t-il si je modifie mon CV ou retire une candidature ?"
+            "fr": "Que se passe-t-il si je modifie mon CV ou retire une candidature ?",
+            "de": "Was passiert, wenn ich meinen Lebenslauf ändere oder eine Bewerbung zurückziehe?",
+            "cs": "Co se stane, když změním životopis nebo stáhnu žádost?",
+            "ms": "Apakah yang berlaku jika saya mengubah resume atau menarik balik permohonan?"
           },
           "a": {
             "en": "Changing or deleting the profile PDF does not change a copy already submitted. Withdrawing a direct application ends the employer's access through the board and removes the submitted copy from that application. Copies already downloaded by the employer are outside the board's control.",
             "vi": "Đổi hoặc xóa tập tin PDF trong tài khoản không thay đổi bản đã nộp. Khi rút hồ sơ nộp trực tiếp, nhà tuyển dụng không còn quyền truy cập qua iJobBoard và bản đã nộp của đơn đó được xóa. Những bản nhà tuyển dụng đã tải về nằm ngoài khả năng kiểm soát của trang.",
             "es": "Modificar o borrar el PDF de tu perfil no cambia una copia que ya hayas enviado. Retirar una candidatura directa pone fin al acceso del empleador a través del portal y elimina la copia enviada de esa candidatura. Las copias que el empleador ya haya descargado quedan fuera del control del portal.",
-            "fr": "Modifier ou supprimer le PDF du profil ne change pas une copie déjà envoyée. Retirer une candidature directe met fin à l’accès de l’employeur via le site et supprime la copie envoyée de cette candidature. Les copies déjà téléchargées par l’employeur échappent au contrôle du site."
+            "fr": "Modifier ou supprimer le PDF du profil ne change pas une copie déjà envoyée. Retirer une candidature directe met fin à l’accès de l’employeur via le site et supprime la copie envoyée de cette candidature. Les copies déjà téléchargées par l’employeur échappent au contrôle du site.",
+            "de": "Eine Änderung oder Löschung der Profil-PDF ändert eine bereits eingereichte Kopie nicht. Der Rückzug einer Direktbewerbung beendet den Zugriff des Arbeitgebers über die Jobbörse und löscht die eingereichte Kopie aus dieser Bewerbung. Bereits heruntergeladene Kopien liegen außerhalb der Kontrolle der Jobbörse.",
+            "cs": "Změna či smazání PDF v profilu nezmění již odeslanou kopii. Stažením přímé žádosti skončí přístup zaměstnavatele přes portál a odeslaná kopie bude z této žádosti odstraněna. Kopie, které zaměstnavatel již stáhl, portál nemůže kontrolovat.",
+            "ms": "Mengubah atau memadam PDF profil tidak mengubah salinan yang telah dihantar. Menarik balik permohonan terus menamatkan akses majikan melalui portal dan membuang salinan yang dihantar daripada permohonan itu. Salinan yang telah dimuat turun oleh majikan berada di luar kawalan portal."
           }
         },
         {
@@ -766,13 +1063,19 @@
             "en": "What services are available to employers?",
             "vi": "Doanh nghiệp có thể dùng dịch vụ nào?",
             "es": "¿Qué servicios tienen los empleadores?",
-            "fr": "Quels services sont proposés aux employeurs ?"
+            "fr": "Quels services sont proposés aux employeurs ?",
+            "de": "Welche Dienste gibt es für Arbeitgeber?",
+            "cs": "Jaké služby mohou využívat zaměstnavatelé?",
+            "ms": "Apakah perkhidmatan yang tersedia untuk majikan?"
           },
           "a": {
             "en": "Employers and advertisers can use the employer area to review available listing and advertising options and manage eligible placements. Review the current offer, price, duration and restrictions there before purchase. Paid placement is separate from hiring decisions and does not imply endorsement.",
             "vi": "Nhà tuyển dụng và đơn vị quảng cáo có thể vào khu vực dành cho doanh nghiệp để xem các lựa chọn đăng tin, quảng cáo và quản lý vị trí đủ điều kiện. Xem gói hiện tại, giá, thời hạn và giới hạn ở đó trước khi mua. Việc trả phí đăng tin không quyết định tuyển dụng và không có nghĩa là được iJobBoard bảo chứng.",
             "es": "Los empleadores y anunciantes pueden consultar las opciones de anuncios y publicidad en el área para empresas y gestionar las publicaciones admisibles. Revisa allí la oferta actual, su precio, duración y restricciones antes de comprar. Una publicación de pago es independiente de la decisión de contratación y no implica aval.",
-            "fr": "Les employeurs et annonceurs peuvent consulter les options de publication et de publicité dans l’espace employeurs et gérer les placements admissibles. Vérifiez l’offre actuelle, son prix, sa durée et ses restrictions avant l’achat. Un placement payant est distinct des décisions de recrutement et ne constitue pas une recommandation."
+            "fr": "Les employeurs et annonceurs peuvent consulter les options de publication et de publicité dans l’espace employeurs et gérer les placements admissibles. Vérifiez l’offre actuelle, son prix, sa durée et ses restrictions avant l’achat. Un placement payant est distinct des décisions de recrutement et ne constitue pas une recommandation.",
+            "de": "Arbeitgeber und Werbetreibende können im Arbeitgeberbereich die verfügbaren Anzeigen- und Werbeoptionen prüfen und zulässige Platzierungen verwalten. Prüfen Sie vor dem Kauf das aktuelle Angebot, Preis, Laufzeit und Einschränkungen. Bezahlte Platzierung ist von Einstellungsentscheidungen getrennt und bedeutet keine Empfehlung.",
+            "cs": "Zaměstnavatelé a inzerenti mohou v sekci pro zaměstnavatele prohlížet možnosti inzerce a reklamy a spravovat způsobilá umístění. Před nákupem si ověřte aktuální nabídku, cenu, dobu trvání a omezení. Placené umístění je oddělené od rozhodnutí o přijetí a neznamená doporučení.",
+            "ms": "Majikan dan pengiklan boleh menggunakan ruang majikan untuk menyemak pilihan iklan jawatan dan pengiklanan yang tersedia serta mengurus penempatan yang layak. Semak tawaran semasa, harga, tempoh dan sekatan di sana sebelum membeli. Penempatan berbayar berasingan daripada keputusan pengambilan pekerja dan tidak bermakna pengendorsan."
           }
         },
         {
@@ -781,13 +1084,19 @@
             "en": "Where can I get account, privacy or listing help?",
             "vi": "Tôi được hỗ trợ về tài khoản, quyền riêng tư hoặc tin đăng ở đâu?",
             "es": "¿Dónde consigo ayuda con cuentas, privacidad u ofertas?",
-            "fr": "Où obtenir de l’aide concernant les comptes, la confidentialité ou les annonces ?"
+            "fr": "Où obtenir de l’aide concernant les comptes, la confidentialité ou les annonces ?",
+            "de": "Wo erhalte ich Hilfe zu Konten, Datenschutz oder Anzeigen?",
+            "cs": "Kde získat pomoc s účtem, soukromím nebo inzeráty?",
+            "ms": "Di manakah saya boleh mendapat bantuan tentang akaun, privasi atau iklan?"
           },
           "a": {
             "en": "Contact support using the link below for account questions, privacy requests, corrections, removal requests or suspected scams. Read the current Terms of Use for the board's responsibilities and your rights. Do not send passwords or sensitive documents by email.",
             "vi": "Liên hệ hỗ trợ qua đường dẫn bên dưới nếu có thắc mắc về tài khoản, yêu cầu quyền riêng tư, sửa hoặc gỡ tin, hay nghi ngờ lừa đảo. Đọc Điều khoản sử dụng hiện hành để biết trách nhiệm của trang và quyền của bạn. Đừng gửi mật khẩu hay giấy tờ nhạy cảm qua email.",
             "es": "Contacta con soporte mediante el enlace de abajo para consultas sobre cuentas, privacidad, correcciones, retiradas o posibles estafas. Lee las condiciones de uso vigentes para conocer las responsabilidades del portal y tus derechos. No envíes contraseñas ni documentos sensibles por correo electrónico.",
-            "fr": "Contactez l’assistance via le lien ci-dessous pour toute question sur les comptes, demande liée à la confidentialité, correction, retrait ou suspicion d’arnaque. Lisez les conditions d’utilisation en vigueur pour connaître les responsabilités du site et vos droits. N’envoyez pas de mot de passe ni de document sensible par courrier électronique."
+            "fr": "Contactez l’assistance via le lien ci-dessous pour toute question sur les comptes, demande liée à la confidentialité, correction, retrait ou suspicion d’arnaque. Lisez les conditions d’utilisation en vigueur pour connaître les responsabilités du site et vos droits. N’envoyez pas de mot de passe ni de document sensible par courrier électronique.",
+            "de": "Kontaktieren Sie den Support über den folgenden Link bei Kontofragen, Datenschutzanfragen, Korrekturen, Löschanfragen oder Betrugsverdacht. Lesen Sie die aktuellen Nutzungsbedingungen zu den Verantwortlichkeiten der Jobbörse und Ihren Rechten. Senden Sie keine Passwörter oder sensiblen Unterlagen per E-Mail.",
+            "cs": "Pro dotazy k účtu, žádosti týkající se soukromí, opravy, odstranění nebo podezření na podvod využijte odkaz na podporu níže. Přečtěte si platné podmínky užívání, kde jsou popsány odpovědnosti portálu a vaše práva. Neposílejte hesla ani citlivé doklady e-mailem.",
+            "ms": "Hubungi sokongan melalui pautan di bawah untuk pertanyaan akaun, permintaan privasi, pembetulan, permintaan membuang iklan atau penipuan yang disyaki. Baca Terma Penggunaan semasa untuk mengetahui tanggungjawab portal dan hak anda. Jangan hantar kata laluan atau dokumen sensitif melalui e-mel."
           }
         }
       ]

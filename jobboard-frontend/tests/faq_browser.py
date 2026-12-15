@@ -38,10 +38,23 @@ def exercise(browser, origin, app):
             page.locator(".faq-language button").click()
             expect(page.get_by_role("heading", name="Questions fréquentes")).to_be_visible()
             expect(page.locator("#what > summary")).to_have_text("Qu’est-ce qu’International Job Board ?")
-            page.locator("select[name=lang]").select_option("de")
-            page.locator(".faq-language button").click()
-            expect(page.locator(".faq-fallback")).to_be_visible()
-            assert page.locator("main > div").get_attribute("lang") == "en"
+            for language, title, first_question in (
+                ("de", "Häufig gestellte Fragen", "Was ist International Job Board?"),
+                ("cs", "Časté dotazy", "Co je International Job Board?"),
+                ("ms", "Soalan lazim", "Apakah International Job Board?"),
+            ):
+                page.locator("select[name=lang]").select_option(language)
+                page.locator(".faq-language button").click()
+                expect(page.get_by_role("heading", name=title)).to_be_visible()
+                expect(page.locator("#what > summary")).to_have_text(first_question)
+                expect(page.locator(".faq-fallback")).to_have_count(0)
+                assert page.locator("main > div").get_attribute("lang") == language
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            for language in ("ja", "zh-Hans", "zh-Hant"):
+                page.locator("select[name=lang]").select_option(language)
+                page.locator(".faq-language button").click()
+                expect(page.locator(".faq-fallback")).to_be_visible()
+                assert page.locator("main > div").get_attribute("lang") == "en"
             page.locator("select[name=lang]").select_option("en")
             page.locator(".faq-language button").click()
             # The guide does not assent to terms or create an account.
