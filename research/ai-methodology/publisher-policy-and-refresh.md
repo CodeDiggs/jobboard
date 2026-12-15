@@ -39,7 +39,7 @@ Original source: [#157](https://github.com/CodeDiggs/jobboard/pull/157), [covera
 
 The methodology researcher independently queried the retained application log archive for the same Jobboard service, in twelve contiguous two-hour UTC windows spanning 2026-12-08 14:25 to 2026-12-09 14:25, direction forward, 100 records/page, text filters matching publication and refresh failure/delay messages. Two windows required a second page; all twelve reported no remaining pages. Deduplicate by log ID. Match published-count and source key from `Published N listings from SOURCE.`; recognize failure by `Could not refresh SOURCE`, `Publisher delayed SOURCE`, or `Unexpected error refreshing SOURCE`. Keep only the 45 eligible source keys derived from pinned catalogue above, count zero snapshots separately. This is a retrospective independent reanalysis of the same archive, not independent generation of new production events. The archive's completeness beyond returned pages, historical catalogue changes within the window, and logging coverage of every attempt are unverified. No raw log payload, private correspondence or credential copied into this public branch.
 
-### Replicated result
+### Same-method re-execution result
 
 | Quantity | Previous worker report | Research reanalysis |
 |---|---:|---:|
@@ -113,10 +113,14 @@ Direct read of a narrower archived window 2026-12-09 12:45–14:25 UTC corrobora
 ## Claim updates and director packet
 
 - C04: verified artifacts show explicit technical gates for human-directed policy; reported legal decisions and operational outcomes are not equivalent to independently verified legal rights. Scope exclusions and intentionally unindexed applicant paths are essential evidence.
-- C05: independently reanalyzed archived production records exactly reproduce the publisher worker's 45/45, 728 and 183 counts, plus quantify 102 empty publications. This is a stronger evidence level than repeating a worker's summary. It demonstrates retrospective auditability of the recorded process, not comparative development superiority.
+- C05: a separate same-method reanalysis of the retained production archive reproduces the publisher worker's 45/45, 728 and 183 counts, plus quantify 102 empty publications. This is a stronger evidence level than repeating a worker's summary. It demonstrates retrospective auditability of the recorded process, not comparative development superiority.
 - A human instruction to verify automatic updates prompted a worker audit and bounded technical repairs. Distinguish this from independent evidence that the fix solved all publisher or service problems. The documented shared-account attribution issue remains.
 - Limitations: archive retention and coverage, static catalogue trust, lack of fresh live publisher checks, lack of independent legal review, unknown withdrawal delays, no human effort or conventional-development comparator.
 
 Shared methodology repository lookup and exact assigned branch lookup again returned HTTP 404. No shared framework or director handoff route available. No replacement created. This supplemental director packet remains undelivered on the assigned project branch.
 
 Next justified investigation: visa directory's distinction between an automated source check, detected changes, editorially confirmed changes and public notices; evaluate visa/translation ownership overlap against versioned evidence and real versus simulated events. Do not make application changes.
+
+## Linked terminology correction — 2026-12-15
+
+IJB-EXT-005/016 and PMR-006: references in this historical report to independent analysis, reproduction or verification of the same worker archive mean a separate same-provider re-execution, re-query, re-parsing or documentary check, not methodological independence. Positive evidence remains bounded by shared data, classification choices and tool access. No new underlying event or test execution is claimed. Original immutable versions and observations remain preserved. See the current reviewer-response record for additional denominator qualifications.
