@@ -486,6 +486,24 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn(b"govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
                       self.client.get("/boards/visas/US").data)
 
+    def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
+        nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
+        search = nl["nl-search"]
+        for phrase in ("22 May 2026", "three months", "six months",
+                       "labour exploitation", "permit's expiry", "EU Blue Card"):
+            self.assertIn(phrase, search["text"]["en"])
+        for phrase in ("22/05/2026", "ba tháng", "sáu tháng",
+                       "bóc lột lao động", "hết hạn giấy phép", "Thẻ Xanh EU"):
+            self.assertIn(phrase, search["text"]["vi"])
+        self.assertTrue({"nl-skilled", "nl-single-permit", "nl-blue-card"} <= set(search["sources"]))
+        self.assertIn("accompanying document", nl["nl-work"]["text"]["en"])
+        self.assertIn("giấy tờ kèm theo", nl["nl-work"]["text"]["vi"])
+        nz = next(c for c in GUIDES["NZ"]["claims"] if c["id"] == "nz-work")
+        self.assertIn("cannot charge workers for a job", nz["text"]["en"])
+        self.assertIn("không được thu tiền", nz["text"]["vi"])
+        self.assertIn("legitimate immigration application fees", nz["text"]["en"])
+        self.assertIn("nz-aewv", nz["sources"])
+
     def test_reviewed_source_replacements_and_denials(self):
         data = self.client.get("/api/visa-directory").get_json()
         by_code = {d["code"]: d for d in data["destinations"]}
