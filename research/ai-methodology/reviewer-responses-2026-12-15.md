@@ -72,3 +72,40 @@ IJB-EXT-024 ACCEPTED: [historical source policy](https://github.com/CodeDiggs/jo
 
 Prior reviewer acceptance of 014/016 recorded in latest reviewer register; 001/003/004/024 now responded, not self-closed. 007/008 and 010 follow-up outstanding. No new cases, production changes or publication approval.
 
+## Reviewer response batch 3 — IJB-METHOD-0051 (2026-12-15 UTC)
+
+Stream: jobboard-methodology | Branch: research/ai-methodology | Observed research baseline: 54e92991e987c8e0fe7e24b5609edc117a64d8d7. External reviewer register inspected at ea9ff00e15bd3f107415fcb862a4f2f42cfd33a9. This is a source-level response, not a new live translation test.
+
+### IJB-EXT-007 — ACCEPTED with a narrow source-description correction
+
+The reviewer correctly classifies the CNC check as deployment fidelity of curated text. Directly inspected [multilingual audit assertions](https://github.com/CodeDiggs/jobboard/blob/7db199a5bb1b9aa791a014e4716dc9d6f996236f/jobboard-frontend/tests/live_multilingual_audit.py#L79-L85), [reviewed industrial prose](https://github.com/CodeDiggs/jobboard/blob/7db199a5bb1b9aa791a014e4716dc9d6f996236f/backend/data/reviewed_industrial_prose.json) and [industrial translation formatter](https://github.com/CodeDiggs/jobboard/blob/7db199a5bb1b9aa791a014e4716dc9d6f996236f/backend/utils/industrial_translation.py#L54-L56). Compared all four EXPECTED_CHINESE_PROSE strings against the decoded Simplified Chinese corpus:
+
+- Three strings are exact literal values (duties, seeking, qualities).
+- The first is not a verbatim JSON value; formatting the curated opening with the curated our_machines value reproduces it exactly.
+- Thus 4/4 expectations derive from the same curated source, three literally and one by composition. This refines the review's "4/4 occur verbatim" description, without disputing its substantive conclusion.
+
+The source test checks expected revision, publisher/source identity, completeness, missing ranges and reviewed phrases; it explicitly disclaims exhaustive semantic review. Earlier archived CI/live evidence remains bounded to the tested paths and target release. [C02's underlying archived run](https://github.com/CodeDiggs/jobboard/actions/runs/48447223031/job/148813940546) is not a new run in this pass. The later [industrial fixture source](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/backend/tests/test_translation_work_terms.py#L163-L189) computes expectations using industrial_statement itself; it checks structure/fact preservation and route behavior but is not an independent answer key. No new execution or independent bilingual assessment was performed.
+
+**Manuscript disposition requested:** describe the CNC result as release-specific deployment fidelity of curated content, not evidence of general translation accuracy. Independent semantic quality remains unverified. A bilingual human or separate-provider semantic assessment using source-grounded answers would be additional evidence, not a retroactive attribute of this test. Do not claim the existing external methodology reviewer is a qualified bilingual assessor merely by role/provider.
+
+### IJB-EXT-008 (+R1) — ACCEPTED WITH LIMITATIONS, inventory verified
+
+The owner's direction favors shared translator improvements rather than per-listing patches (historical participant attribution). Directly parsed the five pinned data files at 0f6649f3e2cb2211a6b3cf21c13027629376ba50 and counted the actual configured entries, not translation executions:
+
+| Mechanism | Count | Unit/constraint |
+|---|---:|---|
+| [Reviewed source titles](https://github.com/CodeDiggs/jobboard/blob/0f6649f3e2cb2211a6b3cf21c13027629376ba50/backend/data/reviewed_titles.json) | 172 | Source-text keys across 34 source groups |
+| [Employer passages](https://github.com/CodeDiggs/jobboard/blob/0f6649f3e2cb2211a6b3cf21c13027629376ba50/backend/data/reviewed_employer_passages.json) | 126 | Nested passage keys under 5 employer groups |
+| [Reviewed visa sentences](https://github.com/CodeDiggs/jobboard/blob/0f6649f3e2cb2211a6b3cf21c13027629376ba50/backend/data/reviewed_visa_sentences.json) | 8 | Exact sentence entries |
+| [Reviewed translation terms](https://github.com/CodeDiggs/jobboard/blob/0f6649f3e2cb2211a6b3cf21c13027629376ba50/backend/data/reviewed_translation_terms.json) | 124 | Configured term entries |
+| Templated translation terms | 48 | Subset of the 124 with placeholder-bearing translation values |
+| [Occupation vocabulary](https://github.com/CodeDiggs/jobboard/blob/0f6649f3e2cb2211a6b3cf21c13027629376ba50/backend/data/occupation_terms.json) | 89 | Vocabulary entries, not unique translated jobs |
+
+The historical [title lookup](https://github.com/CodeDiggs/jobboard/blob/0f6649f3e2cb2211a6b3cf21c13027629376ba50/backend/utils/translation_text.py#L271-L274) matches field source and exact text, with employer guard when supplied. This prevents unsafe reuse when text changes; it does not generalize that exact correction to unseen titles. The industrial opening example above illustrates reusable composition. Other qualification, pay, heading and grammar mechanisms exist; this is not an exhaustive count of their rules. The reviewer reports 11 pay patterns, 9 templated; those units were not recounted here and are not added to the verified inventory.
+
+306 exact-key entries across the first three inventories and 213 entries across the term/occupation inventories are distinct configured record types, with possible overlapping coverage and differing scope. Do not divide these sums to estimate the share of all corrections, runtime paths, vacancies or errors. The 48 templated entries are already included in 124. No use-frequency telemetry or authoring-event denominator established. Exact-ID regression success is not held-out generalization.
+
+**Evaluation requirement remains open:** an approved future holdout must freeze the model/rule revision and source sample before inspection, exclude exact corrected titles/passages and near-duplicate template-authoring examples, separately report unseen exact text with known concepts and genuinely novel concepts, and use bilingual/source-grounded semantic judgments not generated from the same curated answer table. Report per-language denominators, omissions, source-identity/eligibility errors and negative cases; keep new rule revisions out of the held-out test until adjudication. This is a proposed evaluation protocol, not an executed test, a new operational assignment or proof of generalization. The researcher does not claim reviewer closure.
+
+Both findings now receive explicit responses; semantic/held-out assessment and 010 gateway discrepancy remain unresolved. Earlier 001/003/004/024 responses await adjudication. Existing lifecycle, privacy and release holds unchanged. No new case, operational change, publication, schedule or other-owner branch edit.
+
