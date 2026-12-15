@@ -53,7 +53,8 @@ class FAQTests(unittest.TestCase):
 
     def test_language_coverage_and_explicit_fallback(self):
         self.assertEqual(set(DATA["ui"]) | set(DATA["fallbacks"]), set(LANGUAGES))
-        self.assertFalse(set(DATA["ui"]) & set(DATA["fallbacks"]))
+        self.assertEqual(set(DATA["ui"]), set(LANGUAGES))
+        self.assertEqual(DATA["fallbacks"], {})
         self.assertEqual(len(DATA["sections"]), 6)
         self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 42)
         for ui in DATA["ui"].values():

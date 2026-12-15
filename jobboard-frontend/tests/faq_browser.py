@@ -50,11 +50,22 @@ def exercise(browser, origin, app):
                 expect(page.locator(".faq-fallback")).to_have_count(0)
                 assert page.locator("main > div").get_attribute("lang") == language
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            for language in ("ja", "zh-Hans", "zh-Hant"):
+            for language, title, first_question in (
+                ("ja", "よくある質問", "International Job Boardとは何ですか？"),
+                ("zh-Hans", "常见问题", "International Job Board 是什么？"),
+                ("zh-Hant", "常見問題", "International Job Board 是什麼？"),
+            ):
                 page.locator("select[name=lang]").select_option(language)
                 page.locator(".faq-language button").click()
-                expect(page.locator(".faq-fallback")).to_be_visible()
-                assert page.locator("main > div").get_attribute("lang") == "en"
+                expect(page.get_by_role("heading", name=title)).to_be_visible()
+                expect(page.locator("#what > summary")).to_have_text(first_question)
+                expect(page.locator(".faq-fallback")).to_have_count(0)
+                assert page.locator("main > div").get_attribute("lang") == language
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator("#what > summary").focus()
+                page.keyboard.press("Enter")
+                expect(page.locator("#what .faq-answer")).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.locator("select[name=lang]").select_option("en")
             page.locator(".faq-language button").click()
             # The guide does not assent to terms or create an account.
@@ -95,4 +106,4 @@ def exercise(browser, origin, app):
 
 if __name__ == "__main__":
     run_browser_case(exercise)
-    print("FAQ guest and signed-in navigation, agreement protections, keyboard disclosures, locale fallback and system appearance passed.")
+    print("FAQ guest and signed-in navigation, agreement protections, keyboard disclosures, ten locale selections and system appearance passed.")
