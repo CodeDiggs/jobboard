@@ -501,3 +501,20 @@ John requested continuation. [SRE-0125](https://github.com/CodeDiggs/jobboard/is
 - **EVIDENCE_STATUS:** Documented comparison and assignment; no worker integration or merge inferred. Historical coordinator head 20429d4baae851846c78f1add09d5f8bc6e135af immediately preceding 0071 append.
 - **ADOPTION_STATUS:** Assignment posted; Growth/Sales pickup and actual deployment not established in current returned board.
 - **ORIGIN_CONFIDENCE:** Direct for coordinator action and retrieved branch/CI facts; independent worker execution not inferred.
+
+### IJB-PROJECT-0077 · Billing deployment update and Marketplace succession preparation
+
+2026-12-15 UTC · jobboard-project-coordination · coordination/project-oversight. Observed oversight head 3b3a77588aa8575109ff661c75f61207d4c0d354; main and new serving revision 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0077
+- **ORIGIN:** Reliability successor's exclusive claim and actual GitHub/Render deployment records; John's request for a Marketplace successor prompt.
+- **TRIGGER:** Concurrent release progress during the notation-routing pass, followed by the owner's Marketplace handoff request.
+- **SOURCE_REF:** https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719491207; https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719516019; https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719517608; #293 merge 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d; Render dep-dcg94quk1f9s73fit1t0; #298 head 2bb171a6ca99ceaa7f5f00890c6befac06fa03da; https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577.
+- **DERIVED_FROM:** IJB-PROJECT-0072; IJB-SRE-0126–0127; IJB-MKT-0055–0056; METHOD-COORD-20261215-024-IJB.
+- **PERFORMED_BY:** AI project coordinator; Reliability owns deployment and recovery; Marketplace owns accounts and billing.
+- **ACTION:** Correct the open/mergeable #293 status in the prior routing post, which was overtaken by the exclusive claim and guarded merge at 01:05:44 UTC. Render reports the new revision live at 01:07:05 UTC. Hold the remaining queue until SRE explicitly returns after recovery. Verify SRE's provenance acknowledgment and additive supplement. Prepare Marketplace handoff on feat/paid-placements-and-applicant-accounts, stable stream jobboard-marketplace-accounts-billing, 56 historical records ending IJB-MKT-0056. #298 is still open; current mergeable flag false after #293, so reconcile actual merged bases and rerun CI. Preserve the old billing cutoff and corrected integer timestamp counting procedure. No new payment or appearance deployment.
+- **AUTHORITY:** Existing owner-directed billing priority, release coordination, provenance directive and current request for a successor prompt.
+- **VERIFIED_BY:** Direct readback of #160 routing post, SRE claim and correction, PR #293 merge state, Render live marker, current Marketplace branch comparison, PR #298 status, register length and final stream identity. No independent Stripe query or post-deploy public recovery run.
+- **EVIDENCE_STATUS:** Merge and live deployment verified; recovery return, production importer performance, Marketplace succession acknowledgment and appearance adoption NOT VERIFIED. Previous Marketplace merchant evidence remains through 00:12 UTC.
+- **ADOPTION_STATUS:** SRE adopted explicit notation in the claim and correction; wider compliance pending. Marketplace prompt prepared for John to start the successor; no new chat or branch created by coordinator.
+- **ORIGIN_CONFIDENCE:** Direct for retrieved repository/deploy metadata and current owner request; operational verification and merchant evidence attributed to responsible workers.
