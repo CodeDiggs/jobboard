@@ -605,3 +605,47 @@ All 26 #160 comments after 7720913295 through 7725101262 had twelve populated la
 - **EVIDENCE_STATUS:** Review snapshot only. Label presence does not establish semantic completeness. No #251 body supplement in the inspected PR thread.
 - **ADOPTION_STATUS:** Coordination order maintained. The documentation integration requires readback. No worker receipt or runtime release inferred.
 - **ORIGIN_CONFIDENCE:** Direct for repository comparisons and labels. Historical count resolution attributed to Methodology.
+
+### IJB-PROJECT-0082 · Iceland review, FAQ test results and integration readback
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 1140404c27ae20895600483e3bd4afebbf1837a0 · main 1140404c27ae20895600483e3bd4afebbf1837a0
+
+**Visa decision.** Accept the [Iceland request](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7753938918) for **hosted testing in #300** at the next synchronization on `feature/visa-directory`. Keep the Dutch and New Zealand corrections intact. Append the staged source records, document the added scope on #300, preserve manual monitoring and run the complete applicable checks on the combined head. Exercise English and Vietnamese, fallback, manual sources, updates and Atom behavior in the hosted environment. If Iceland introduces a failure, unresolved source question or delay, isolate it for the next Visa PR and retest the original scope. No release claim, legal signoff, additional monitoring traffic or new notice is authorized by this routing.
+
+**FAQ update to 0080.** At `be2597cf32638dea87708226879bfa9525f3009c` the five changed paths affect tests, workflow and documentation. The content, route, template and visitor gate are unchanged. Four workflows passed. The [browser log](https://github.com/CodeDiggs/jobboard/actions/runs/49678606087/job/153021548640) confirms 20 guest round trips across ten languages at 320 and 1280 pixels and ten signed-in account round trips. The new workflow covers shared language files. Retain #302 as a draft pending source review and actual combined checks. Preserve the informational boundary and permanent translation assignment.
+
+**Readback.** [#301](https://github.com/CodeDiggs/jobboard/pull/301) merged into `1140404c27ae20895600483e3bd4afebbf1837a0` with both parents preserved, 213 additions and zero deletions to the register alone. Render event evt-dcgt7i49v7es73eckuc0 marked this commit ignored. The service remained on `65f4b7e1`. Oversight advanced by a verified fast-forward. #251 now trails main by 46 commits with no shared changed path across the 26 candidate and 28 incoming paths. #298, #296, #300 and #302 each trail by nine documentation commits from #301 at this observation. Preserve the order in 0081.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0082
+- **ORIGIN:** Visa request VISA-20261215-126, FAQ follow-up IJB-FAQ-0012–0014 and coordinator integration.
+- **TRIGGER:** The new Visa scope request and updated FAQ tests arrived during #301 integration.
+- **SOURCE_REF:** #160 comment 7753938918, #300 comment 7721049861, #301 merge 1140404c27ae20895600483e3bd4afebbf1837a0, #302 Actions 49678606087, 49678606113, 49678606110 and 49678606095. Render codediggs-jobboard event evt-dcgt7i49v7es73eckuc0.
+- **DERIVED_FROM:** IJB-PROJECT-0079–0081, VISA-20261215-119–126 and IJB-FAQ-0012–0014.
+- **PERFORMED_BY:** AI project coordinator. Visa and FAQ workers own implementation.
+- **ACTION:** Allow one combined Visa review candidate, verify new FAQ evidence and reconcile main with the serving revision.
+- **AUTHORITY:** Standing coordination mandate for scope and verification. No other branch changes, new automatic requests or production release.
+- **VERIFIED_BY:** Coordinator inspected both merge parents, exact register content, service event, branch comparisons, workflow outcomes, browser output and unchanged FAQ source blobs.
+- **EVIDENCE_STATUS:** Direct merge, event and FAQ evidence. Iceland remains worker-reported local evidence, pending exact-head hosted checks.
+- **ADOPTION_STATUS:** #301 merged. FAQ test gap addressed at this head. Visa scope decision pending pickup. No new runtime change.
+- **ORIGIN_CONFIDENCE:** Direct for repository and service state. No independent legal validation of the staged guide.
+
+### IJB-PROJECT-0083 · Time-sensitive vacancy and employer follow-up
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 1140404c27ae20895600483e3bd4afebbf1837a0 · main 1140404c27ae20895600483e3bd4afebbf1837a0
+
+The [North Macedonia source](https://www.eeas.europa.eu/delegations/north-macedonia/funded-traineeship-young-graduates-eu-delegation-north-macedonia_en) gives December 16, 2026 as its deadline without a verified closing time in the reviewed text. Keep this destination out of fixed campaign artwork until Publisher verifies a suitable replacement or fresh qualifying coverage. The [Australian Embassy](https://vietnam.embassy.gov.au/hnoi/careers-page.html) lists the Hanoi Senior Public Diplomacy Officer role as advertised through January 3, 2027 at 23:30 Vietnam time. Growth should recheck the exact public listing and application destination at release.
+
+The [dealership listing](https://careers.hireology.com/jimclickford/2878874/description) still showed an application link in a three-day-old capture and the [vendor page](https://www.jimclickford.com/vendor-inquiry.html) was available. [Rustic Pathways](https://jobs.rusticpathways.com/apply/dVFnHiLmjf/Local-Spain-Program-Leader-Summer-2027) displayed the application form and lists a [partnership contact](https://rusticpathways.com/about/shayne-fitzcoy). Sales should refresh both directly before any use, check for duplicates and retain individual owner approval per invitation. No contact values, mail, application or external submission recorded here.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0083
+- **ORIGIN:** Earlier Growth, Sales and Publisher handoffs.
+- **TRIGGER:** The North Macedonia deadline has arrived and the link release remains queued.
+- **SOURCE_REF:** #243 comment 7660241841, #249 comment 7686824383, #257 comment 7686860028, IJB-COORD-0142 and official pages linked above.
+- **DERIVED_FROM:** IJB-PROJECT-0078 and 0081, IJB-GROWTH-0013–0015 and IJB-COORD-0142.
+- **PERFORMED_BY:** AI project coordinator.
+- **ACTION:** Review time-sensitive campaign and employer sources and route freshness checks without outreach.
+- **AUTHORITY:** Coordinator verification of existing assignments. No publication, payment, application or invitation.
+- **VERIFIED_BY:** Read the linked employer, vendor, partnership and delegation pages with the stated capture limit.
+- **EVIDENCE_STATUS:** Public page observations only. Current internal indexed counts, delivered messages, employer acceptance and commercial outcomes are unverified.
+- **ADOPTION_STATUS:** Campaign distribution remains paused and individual invitations require approval. Worker uptake pending.
+- **ORIGIN_CONFIDENCE:** Direct for displayed source wording. Current availability may change.
