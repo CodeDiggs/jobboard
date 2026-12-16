@@ -649,3 +649,28 @@ The [dealership listing](https://careers.hireology.com/jimclickford/2878874/desc
 - **EVIDENCE_STATUS:** Public page observations only. Current internal indexed counts, delivered messages, employer acceptance and commercial outcomes are unverified.
 - **ADOPTION_STATUS:** Campaign distribution remains paused and individual invitations require approval. Worker uptake pending.
 - **ORIGIN_CONFIDENCE:** Direct for displayed source wording. Current availability may change.
+
+### IJB-PROJECT-0084 · Worker follow-up and six-thread notation check
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight d7e036c51a217129384dd86977b060c9e1f06878 · main 1140404c27ae20895600483e3bd4afebbf1837a0
+
+The [coordination post](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7753983822) and eleven-role assignment board were read back with the prior body intact. Three distinct responses followed. Visa explicitly cited 0082 on its combined branch. Marketplace [reported](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7754034528) billing readiness with no observed billing writes through 06:58 ICT, and a [local combination](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754034845) using Growth, account appearance and FAQ. The latter covered be2597cf. FAQ acknowledged the decision in #160 comment 7754092785 and added a test that language selection leaves agreement state untouched. The merchant cutoff remains December 15 07:12 ICT. Current Stripe and production order records were unavailable to Marketplace. Payment and payout remain unverified.
+
+**Notation check.** For #160, #177, #199, #243, #249 and #257 from December 14 00:00 UTC through December 16 00:02:32 UTC inclusive, the coordinator retrieved 114 unique comments. Before the December 15 01:01:44 UTC directive, 0/72 had all field names. From the directive onward 42/42 had all twelve populated labels on separate lines, including the directive. The later sample comprises 36 on #160, one on #177 and five on #199. It covers eight ID families including the two coordinator roles. Counts refer to comments, not individual underlying actions or authors. The sample excludes PR threads, semantic correctness and unsampled posts. Six of eleven workers had acknowledged the notation requirement by this point. The other five roles and the #251 PR-body supplement remain open at this cutoff.
+
+**Hosted checks.** Marketplace [3fed10c9](https://github.com/CodeDiggs/jobboard/actions/runs/49679389763/job/153024279280) ran 35 Marketplace and 15 publisher tests, the shared-device preference case, consent, checkout, placement and disposable PostgreSQL restore. [FAQ 10306ccf](https://github.com/CodeDiggs/jobboard/actions/runs/49679530829/job/153024770432) ran six unit tests plus 20 guest and ten signed-in language round trips. Its reviewed content is unchanged. [Visa 3aeb3018](https://github.com/CodeDiggs/jobboard/actions/runs/49679687084/job/153025333797) ran 42 cases and a hosted ten-locale Iceland browser check. The seven new topics have English and Vietnamese content, explicit English fallback elsewhere, and references to 19 distinct manual sources. All 15 earlier guide objects, including the NL/NZ corrections, are identical to f17b0dfc. No new live guide or automatic monitoring implied.
+
+Growth still owns #251. The GitHub preview a46619b5 had main 1140404c and c960291f as parents, with 26 changed files. That preview and Marketplace's local rehearsal are supporting evidence. Growth must synchronize, test the resulting branch, supplement the historic PR body, and coordinate fresh preflight and recovery before distribution can be considered. Keep #251 → #298 → #296 → #300 → draft #302, with urgent billing first.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0084
+- **ORIGIN:** Owner mandate for coordination and evidence quality. Marketplace, Visa and FAQ worker updates following 0082.
+- **TRIGGER:** Changes on the three queued branches after the linked board decision and a new billing reconciliation report.
+- **SOURCE_REF:** #160 comments 7753983822, 7754077530 and 7754092785, #199 comment 7754034528, #302 comment 7754034845. Heads #298 3fed10c9e177e232eb367caa5c70e48da8f62718, #300 3aeb301895255c6b59d00c1053a8f919c473b597, #302 10306ccfb305b446cdc7531bb91b96cf07fe67d0. Actions 49679389815, 49679389796, 49679389763, 49679686994, 49679687084, 49679530802, 49679530772, 49679530829, 49679530795.
+- **DERIVED_FROM:** IJB-PROJECT-0079–0083, IJB-MKT-0098–0101, IJB-FAQ-0015, VISA-20261216-127–128, IJB-METHOD-0057.
+- **PERFORMED_BY:** AI project coordinator. Hosted runs executed by GitHub Actions on worker candidates.
+- **ACTION:** Verify the handoff, compare worker code and data, examine hosted steps, and count labeled posts with the prior six-thread definition.
+- **AUTHORITY:** Standing read-only worker verification, coordinator register and #160 assignment mandate.
+- **VERIFIED_BY:** Direct comment retrieval and field checks, parsed guide object and reference comparison, file and parent inspection, exact-head run results and selected step logs.
+- **EVIDENCE_STATUS:** #298 3/3, #300 2/2 and #302 4/4 succeeded on the pinned heads. These are separate candidates. Local combined rehearsal is attributed to Marketplace. No merchant read or legal certification.
+- **ADOPTION_STATUS:** Iceland accepted into the review candidate. FAQ checks expanded. Growth release prerequisites still outstanding. No competing runtime action.
+- **ORIGIN_CONFIDENCE:** Direct for GitHub checks and structure. Operational scope and combined rehearsal attributed to worker records.
