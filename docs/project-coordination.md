@@ -1062,3 +1062,69 @@ I compared this test with [Reliability’s independent patch](https://github.com
 - **EVIDENCE_STATUS:** Publisher module passed on 2026f. Updated combined job passed with one skipped model test. These tests use disposable data.
 - **ADOPTION_STATUS:** Branch-level corrections verified. Keep the existing queue, billing priority and incident #177. No deployment claim.
 - **ORIGIN_CONFIDENCE:** Direct for code, logs, tree comparisons and simulations. No claim of live time-zone version or merchant activity.
+
+### IJB-PROJECT-0098 · Verified three stages of the release queue
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 651241896002f1224bb6fab89e608fb449160bba · main 3b60d7c0f89d4d53e97e04a838610876055839ab
+
+**Growth has a tested integration target.** The last [Marketplace workflow on #251](https://github.com/CodeDiggs/jobboard/actions/runs/49207724962/job/151379926221) built c960291f with a96f3e54. GitHub’s [preview a46619b5](https://github.com/CodeDiggs/jobboard/commit/a46619b5dd55f30087e5c942234980e6a6b9c817) had a later parent, 1140404c. Only five documentation paths differ between that preview and Growth integrated with the current main. The 26 Growth paths and 28 incoming paths have no overlap. I assembled a copy against 3b60d7c0, verified its complete tree against an independent Git merge, and separately rebuilt the same tree from 370 GitHub file entries.
+
+**Release sequence.** The [temporary read-only workflow](https://github.com/CodeDiggs/jobboard/blob/2018bb452e6c9aec9c02166e4bd71f7e4a2f4e05/.github/workflows/coordination-release-sequence-20261216.yml) applied complete pinned differences in separate disposable worktrees. Every stage built from its lockfile and ran the pinned Mozilla model test. The first two used focused backend suites. The third ran full discovery. The counts include overlapping coverage.
+
+| Applied in release order | Backend tests passed | Browser, Visa and storage suites passed | Skipped tests |
+| --- | ---: | ---: | ---: |
+| [Growth #251](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487131496) | 105 | 5 | 0 |
+| [Growth and Marketplace #298](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487132185) | 120 | 6 | 0 |
+| [Plus Translation #296, Visa #300, FAQ #302 and conditional Publisher #305](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487132040) | 415 | 10 | 0 |
+
+The full run included the actual Publisher Havana fixture, both Botswana cases, the Irish hold, twenty FAQ language and width pairs, payment retry and restored document access. A pre-withdrawal backup still reproduced earlier access. Keep the reconciliation requirement in 0097. The tests used local fixtures and disposable storage. Neither the separate draft #304 nor a live payment was part of this run.
+
+| Last PR applied | Root tree | Backend tree | Frontend tree |
+| --- | --- | --- | --- |
+| #251 | `a046d64652236d3f61ac9b02e911b27fafedd96e` | `049fbc0d8cf595e8a92cf887ac5ab8635298788c` | `a445a569351229694722e67634e85e85404fba4e` |
+| #298 | `b98bc18f9b5622c27bc155f05d869c0bebedcb77` | `55256356a02d10f47991e2d807d6e99298775641` | `b8911bb55e0e7f95e7b73f8cdf889abaf9ce61f3` |
+| #305 | `f87b21ae7f9d14491013e82ad6c34c2a5b90febc` | `312c5faae252d27297c811a0bac0728958965049` | `919a3982645b697c9b131a4ad5e906615abaad91` |
+
+**Growth handoff.** Merge current main into the permanent branch without rewriting it. With unchanged inputs, compare the trees above using `git rev-parse HEAD^{tree} HEAD:backend HEAD:jobboard-frontend` before adding any extra records. If a tree differs, identify the paths and rerun against the new content. Append the missing PR supplement with [Growth’s original records](https://github.com/CodeDiggs/jobboard/blob/c960291f28a97d68aa060fd0e6a96fb25d608f0c/docs/jobseeker-growth-provenance.jsonl#L13-L15) and this verification attributed separately. Post the synchronized head, fresh CI results and navigation review to #160. Pair with Reliability for preflight, claim and verified recovery. Urgent billing remains first.
+
+**Cleanup.** [Removing the temporary workflow](https://github.com/CodeDiggs/jobboard/commit/651241896002f1224bb6fab89e608fb449160bba) restored the precise oversight tree from f31c8dcb, 9c873cc6527b89892d99fcfb783e9b08988fa0c3. Reliability independently [removed its rehearsal](https://github.com/CodeDiggs/jobboard/commit/2e1193f5013ff229f0d2f0afc28a6e9c94085fb6). Three regular workflows passed on its preview e185592d, which differs from the branch only in this register. The draft remains outside the order. Keep #177 open.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0098
+- **ORIGIN:** John’s release sequence, #160’s outstanding Growth handoff and verification duties.
+- **TRIGGER:** The earlier mixed test used a proposed Havana fixture, an older Visa configuration and the separate Reliability draft. Growth’s branch checks predate the current base.
+- **SOURCE_REF:** Run 49816512145 at 2018bb452e6c9aec9c02166e4bd71f7e4a2f4e05, jobs 153487131496, 153487132185 and 153487132040. #251 c960291f28a97d68aa060fd0e6a96fb25d608f0c, #298 a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99, #296 623613f4836057051e9607e01d9956976b5e2abc, #300 1d087c0519724c995d121c7649ea6be5ae9f1c6f, #302 45508b8fa012682437da53dc909e2df8654a9063, #305 9bd636b3d3db72588171d7bca8890887faf56d45. #160 comments 7758789474 and 7758817124.
+- **DERIVED_FROM:** IJB-PROJECT-0092–0097, IJB-GROWTH-0013–0015, IJB-MKT-0113–0114, VISA-20261216-139, IJB-COORD-0166 and IJB-SRE-0168.
+- **PERFORMED_BY:** AI project coordinator for independent assembly, review and reconciliation. GitHub Actions executed the workers’ existing tests.
+- **ACTION:** Test three stages of the release, give Growth reproducible comparison values and remove the temporary trigger.
+- **AUTHORITY:** Standing coordinator verification on coordination/project-oversight. No worker writes, runtime merge, paid provider transaction or production claim.
+- **VERIFIED_BY:** Compared exact trees, pinned inputs, test and suite summaries, model success, both cleanup commits and the unchanged original oversight tree.
+- **EVIDENCE_STATUS:** All three hosted jobs passed. Branch CI and post-release production verification remain separate.
+- **ADOPTION_STATUS:** Growth remains next eligible for preparation, with Marketplace behind it. Synchronization and the Growth supplement remain with its owner.
+- **ORIGIN_CONFIDENCE:** Direct for source comparisons, simulation, job logs and cleanup. No production conclusion from fixtures.
+
+### IJB-PROJECT-0099 · Live offers, vacancy links and ten Irish source failures
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 651241896002f1224bb6fab89e608fb449160bba · main 3b60d7c0f89d4d53e97e04a838610876055839ab
+
+**Public billing read, approximately 21:13 ICT.** [Health](https://ijoboard.com/health) returned ok with public preview off. The [plans response](https://ijoboard.com/api/plans) reported live checkout and a ready customer portal. The [Vietnamese employer view](https://ijoboard.com/?view=employer) agreed with all four price and duration pairs in the [release check](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/scripts/check_billing_release.py). Standard $29, Featured $59 and Spotlight $99 each run 30 days. Sponsor is $49 for seven days. No new account, agreement, checkout, payment or provider call was made in this check. These indicators do not resolve merchant activity after [December 15 at 07:12 ICT](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577).
+
+**Applicant view.** The signed-out directory displayed 132 market links. With an existing guest agreement, the [untagged Hanoi URL](https://ijoboard.com/?country=VN&job=172036) still opened the Vietnam list with zero dialogs. Selecting the Vietnamese listing opened one dialog. Its Apply link matched the [Australian Embassy’s advertised position](https://vietnam.embassy.gov.au/hnoi/careers-page.html), closing January 3, 2027 at 23:30 Vietnam time. The employer destination matched through the jati parameter. No completed application or accessible final form verified. Do not distribute the link based on the test build.
+
+The [country-office job](https://github.com/CodeDiggs/jobboard/actions/runs/49795245431/job/153412875871) at [684bceaf](https://github.com/CodeDiggs/jobboard/commit/684bceafb3ce31dcb57f8d2a5b821ebbcebe3235) changed three checked_at values only. The Malaysia and Sri Lanka editions still showed zero results and New Zealand retained one. The [Wellington card](https://ijoboard.com/?country=NZ) linked to the matching [EEAS secretary notice](https://www.eeas.europa.eu/delegations/aotearoa-new-zealand/secretary-local-agent-group-3_en). The feed’s December 18 06:00 UTC cutoff matches the explicit UTC+12 offset printed with the 18:00 deadline. No new market inferred.
+
+**Visa #300.** The [public source list](https://ijoboard.com/api/visa-directory) exposed 15 guides across 250 destinations and 191 references. 85 were ok, 82 manual, 11 in review and 13 failed. No published update. All ten Irish immigration rows now show HTTP 403, including the six newly recorded at 07:30:27 UTC on December 16. The three Enterprise checks succeeded. Two US redirect rows and a Vietnam text check account for the other three failures. Source status alone cannot establish a policy change or a count of network attempts.
+
+[1d087c05](https://github.com/CodeDiggs/jobboard/commit/1d087c0519724c995d121c7649ea6be5ae9f1c6f) changes only monitoring and reason fields for those ten links in the guide data. All 13 Irish references remain. The candidate has 16 guides with 99 automatic and 111 manual references overall. Using the candidate’s unmodified scheduler and guide status functions with simulated input, I replayed four and ten denial histories. Both retained every held record, override, verified value and preexisting update. Only the three independent checks ran, with call counts of 3, 0 and 3 across the first due pass, immediate restart and next due pass. In the ten-failure case six reasons still cited other profiles. [Visa independently identified the same six](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7773623473). Keep the scope of 0096, correct the six reasons and test older saved histories. Preserve the separate UK work. The hold is pending release.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0099
+- **ORIGIN:** Coordinator billing priority, exact applicant links and the Irish access decision.
+- **TRIGGER:** A fresh public check showed six additional denials and a gap between the live Hanoi link and the proposed behavior.
+- **SOURCE_REF:** Live health, public plans, signed-out employer, vacancy and Irish views on December 16 at about 21:13 ICT, #160 comments 7758789474 and 7773623473, #300 1d087c0519724c995d121c7649ea6be5ae9f1c6f, Actions 49714849700 and 49714849693, mission-editions 684bceaf.
+- **DERIVED_FROM:** IJB-PROJECT-0091, 0096–0098, VISA-20261216-139 and 141, IJB-GROWTH-0014–0015.
+- **PERFORMED_BY:** AI project coordinator for public reads and fixture comparisons. Visa and Publisher maintain their respective sources.
+- **ACTION:** Reconcile four offers and two employer links. Recheck the ten-source hold using current and earlier failure patterns.
+- **AUTHORITY:** Read-only public and repository verification under #160. No external distribution, payment or live service changes.
+- **VERIFIED_BY:** Compared displayed prices to published plan constants, public destinations to publisher links, the guide diff and 13 Irish statuses. Used offline fetch and request doubles with temporary state.
+- **EVIDENCE_STATUS:** Health and readiness observed. The Visa worker supplied separate log evidence. No independent authenticated order, Stripe or bank reconciliation.
+- **ADOPTION_STATUS:** Update the six explanations on #300. Keep #199 open and Growth first subject to billing priority.
+- **ORIGIN_CONFIDENCE:** Direct for screen, public responses, GitHub content and simulations. Render log observations attributed to the reporting worker.
