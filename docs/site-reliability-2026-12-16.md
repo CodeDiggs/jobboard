@@ -67,3 +67,18 @@ The [coordinator](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-
 I also exercised 13 route/method combinations with and without an accepted visitor receipt in isolated Python function checks. Stubs supplied receipt validity, request, response and URL helpers. Ten language choices and Automatic changed only the language preference. An invalid choice returned the expected error in the stub. The actual Flask and browser results above come from the branch jobs.
 
 **Review outcome.** No Reliability objection to the reviewed access rules. This is a draft review. Repeat the integrated workflows after the earlier releases. On deployment, confirm the exact revision, FAQ and stylesheets, absence of a new receipt, protected destinations and correct return after one explicit agreement. Reuse the existing three-round health/plans/webhook and stable-directory checks. Correlate gateway errors and import activity separately. A changing catalog revision makes the comparison inconclusive. Avoid replaying any payment write.
+
+## Natural Swedish publications · IJB-SRE-0155
+
+The [coordinator’s Render review](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754199197) supplies the three intervals requested after 0151. The first row is the [earlier observation](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7725087514). All times below are UTC on December 15. The serving revision remained `65f4b7e1`.
+
+| Update log | Published log | Listings | Reported seconds |
+| --- | --- | ---: | ---: |
+| 05:09:13.693 | 05:09:23.808 | 40,309 | 10.115 |
+| 11:09:57.734 | 11:10:07.772 | 40,935 | 10.038 |
+| 17:10:44.413 | 17:10:56.076 | 41,825 | 11.664 |
+| 23:11:15.490 | 23:11:27.283 | 40,956 | 11.794 |
+
+The median reported span was 10.8895 seconds. Two displayed endpoint differences vary from the reported durations by 1 ms. The earlier single 26.422-second observation under #281 had a different change set. These uncontrolled observations cannot isolate the effect of #293.
+
+The coordinator found zero public log entries in each of the last three windows. Both GETs in the wider final sample preceded the update. No matching live checkout was observed. These log markers do not measure the duration of a write lock. The previous 30-request check remains a separate observation. Keep #177 open and preserve the release sequence. No forced refresh or payment was used.
