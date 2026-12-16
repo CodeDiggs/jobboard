@@ -77,3 +77,22 @@ Trace Reliability and Marketplace role activation through exact issue and branch
 ## Linked terminology correction — 2026-12-15
 
 IJB-EXT-016 / PMR-006: replaced the earlier phrase “Independent retained Render log query” with “Separate re-query of the retained Render archive.” The same underlying host archive was used; this is not independent data generation or independent replication. Earlier report versions and provenance remain available at their original commits. No observed count or historical date changes.
+
+## Market visibility and follow-up · C08 — attribution supplement
+
+jobboard-methodology · research/ai-methodology · 2026-12-16 ICT (UTC+07) · Observed research HEAD `03fba43c6de73f4339ee912952ddedc84fd2c16c`
+
+The original 124 visible and 126 hidden markets describe the participant’s historical snapshot. Later market counts describe later checkpoints. Neither the sum of 250 nor a visibility change establishes a count of newly acquired openings. The C07 follow-up belongs to the existing case.
+
+PROVENANCE_ID: IJB-METHOD-0062  
+ORIGIN: The original research report is recorded under IJB-METHOD-0027. The researcher identified missing inline attribution during the owner-directed GitHub audit.  
+TRIGGER: 2026-12-16 ICT (UTC+07) direct continuation. The historical triggers stay with the original records.  
+SOURCE_REF: [Original report](https://github.com/CodeDiggs/jobboard/blob/ece5c01ea8a82184c4b8c49715353d9706ee65c1/research/ai-methodology/market-visibility-and-role-followup.md) · [Terminology correction](https://github.com/CodeDiggs/jobboard/blob/0047155a5730e08ac63a561eba751e89b87b8d31/research/ai-methodology/market-visibility-and-role-followup.md) · [IJB-METHOD-0027](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L27) · [IJB-METHOD-0028](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L28) · [IJB-METHOD-0036](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L36) · [IJB-METHOD-0037](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L37) · [IJB-METHOD-0038](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L38)  
+DERIVED_FROM: IJB-METHOD-0027 · IJB-METHOD-0028 · IJB-METHOD-0036 · IJB-METHOD-0037 · IJB-METHOD-0038  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology, research/ai-methodology. Observed 03fba43c6de73f4339ee912952ddedc84fd2c16c.  
+ACTION: Link the visibility report to its dated handoff, terminology correction and denominator qualification. Preserve the difference between display and acquisition.  
+AUTHORITY: Standing documentary research remit and owner-directed additive notation repair on this research branch.  
+VERIFIED_BY: The researcher checked the first report at ece5c01ea8a82184c4b8c49715353d9706ee65c1 (blob 9a96b63fcfc46549a38401eaf63ac2c10ee9ba0c), the pre-supplement file at 03fba43c6de73f4339ee912952ddedc84fd2c16c and the linked project records. No source operation repeated.  
+EVIDENCE_STATUS: Report history and the qualification are documented. The original live census was unavailable for direct reconstruction.  
+ADOPTION_STATUS: Retrospective notation added to research/ai-methodology/market-visibility-and-role-followup.md. Original conclusions remain subject to the dated qualifications. No new case, publication or release decision.  
+ORIGIN_CONFIDENCE: High for retrieved versions and the current correction. Historical authorship and execution retain their source qualifications.

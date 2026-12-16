@@ -50,3 +50,22 @@ Two additional descriptive cases (C09/C10), total ten; C07 updated without rewri
 ## Linked terminology correction — 2026-12-15
 
 IJB-EXT-005/016 and PMR-006: references in this historical report to independent analysis, reproduction or verification of the same worker archive mean a separate same-provider re-execution, re-query, re-parsing or documentary check, not methodological independence. Positive evidence remains bounded by shared data, classification choices and tool access. No new underlying event or test execution is claimed. Original immutable versions and observations remain preserved. See the current reviewer-response record for additional denominator qualifications.
+
+## Role adoption and recovery · C07 and C09–C10 — attribution supplement
+
+jobboard-methodology · research/ai-methodology · 2026-12-16 ICT (UTC+07) · Observed research HEAD `03fba43c6de73f4339ee912952ddedc84fd2c16c`
+
+C09 retains both same-archive retrievals. A wider retrieval preserved 203 rows and found three additional rows inside the original windows. That reconciles the reported total of 206. The original caller’s event-by-event set and the reason for the retrieval difference remain unknown. The release interruption question remains separate.
+
+PROVENANCE_ID: IJB-METHOD-0063  
+ORIGIN: The original research report is recorded under IJB-METHOD-0034. The researcher identified missing inline attribution during the owner-directed GitHub audit.  
+TRIGGER: 2026-12-16 ICT (UTC+07) direct continuation. The historical triggers stay with the original records.  
+SOURCE_REF: [Original report](https://github.com/CodeDiggs/jobboard/blob/abf17823e970db45a0352bfd3d4f63c9abaae073/research/ai-methodology/role-adoption-and-operational-recovery.md) · [Terminology correction](https://github.com/CodeDiggs/jobboard/blob/893b9a08404c7a12ee1f17040487b77260c4e320/research/ai-methodology/role-adoption-and-operational-recovery.md) · [IJB-METHOD-0034](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L34) · [IJB-METHOD-0035](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L35) · [IJB-METHOD-0036](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L36) · [IJB-METHOD-0038](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L38) · [IJB-METHOD-0049](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L49) · [IJB-METHOD-0053](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L53)  
+DERIVED_FROM: IJB-METHOD-0034 · IJB-METHOD-0035 · IJB-METHOD-0036 · IJB-METHOD-0038 · IJB-METHOD-0049 · IJB-METHOD-0053  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology, research/ai-methodology. Observed 03fba43c6de73f4339ee912952ddedc84fd2c16c.  
+ACTION: Connect the initial 203-row result to the later 206-row reconciliation without replacing the earlier result. Preserve the C07 follow-up and original C09–C10 scope.  
+AUTHORITY: Standing documentary research remit and owner-directed additive notation repair on this research branch.  
+VERIFIED_BY: The researcher checked the first report at abf17823e970db45a0352bfd3d4f63c9abaae073 (blob a25dfb64690f8960e3af4b0c014b8049a4e14ab2), the pre-supplement file at 03fba43c6de73f4339ee912952ddedc84fd2c16c and the linked project records. No source operation repeated.  
+EVIDENCE_STATUS: The count has been reconciled. This supplement supplies no new runtime test, uninterrupted-availability claim or external adjudication.  
+ADOPTION_STATUS: Retrospective notation added to research/ai-methodology/role-adoption-and-operational-recovery.md. Original conclusions remain subject to the dated qualifications. No new case, publication or release decision.  
+ORIGIN_CONFIDENCE: High for retrieved versions and the current correction. Historical authorship and execution retain their source qualifications.

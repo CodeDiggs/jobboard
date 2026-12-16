@@ -124,3 +124,22 @@ Next justified investigation: visa directory's distinction between an automated 
 ## Linked terminology correction — 2026-12-15
 
 IJB-EXT-005/016 and PMR-006: references in this historical report to independent analysis, reproduction or verification of the same worker archive mean a separate same-provider re-execution, re-query, re-parsing or documentary check, not methodological independence. Positive evidence remains bounded by shared data, classification choices and tool access. No new underlying event or test execution is claimed. Original immutable versions and observations remain preserved. See the current reviewer-response record for additional denominator qualifications.
+
+## Publisher evidence · C04–C05 — attribution supplement
+
+jobboard-methodology · research/ai-methodology · 2026-12-16 ICT (UTC+07) · Observed research HEAD `03fba43c6de73f4339ee912952ddedc84fd2c16c`
+
+The C05 refresh count comes from another analysis of the same retained source. Of 45 feeds, 38 produced at least one nonempty publication and seven produced only empty publications. The 911 returned rows cover 728 publications and 183 failures. Repetition of that calculation cannot establish archive completeness.
+
+PROVENANCE_ID: IJB-METHOD-0060  
+ORIGIN: The original research report is recorded under IJB-METHOD-0014. The researcher identified missing inline attribution during the owner-directed GitHub audit.  
+TRIGGER: 2026-12-16 ICT (UTC+07) direct continuation. The historical triggers stay with the original records.  
+SOURCE_REF: [Original report](https://github.com/CodeDiggs/jobboard/blob/87bfbd9da36b903d9be80e8ecdbd33c245842a3b/research/ai-methodology/publisher-policy-and-refresh.md) · [Terminology correction](https://github.com/CodeDiggs/jobboard/blob/731810f55781c94978996d2bc56f438ee8a4708c/research/ai-methodology/publisher-policy-and-refresh.md) · [IJB-METHOD-0014](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L14) · [IJB-METHOD-0016](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L16) · [IJB-METHOD-0036](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L36) · [IJB-METHOD-0049](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L49)  
+DERIVED_FROM: IJB-METHOD-0014 · IJB-METHOD-0016 · IJB-METHOD-0036 · IJB-METHOD-0049  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology, research/ai-methodology. Observed 03fba43c6de73f4339ee912952ddedc84fd2c16c.  
+ACTION: Link the original publisher report, its terminology correction and later C05 response. Preserve the distinction between feed counts, publications and failures.  
+AUTHORITY: Standing documentary research remit and owner-directed additive notation repair on this research branch.  
+VERIFIED_BY: The researcher checked the first report at 87bfbd9da36b903d9be80e8ecdbd33c245842a3b (blob 3d54be35a8571619174d11a627c5dfc3da6f66c3), the pre-supplement file at 03fba43c6de73f4339ee912952ddedc84fd2c16c and the linked project records. No source operation repeated.  
+EVIDENCE_STATUS: The same-source evidence supports the bounded arithmetic. Publisher rights and historical job availability remain outside this check.  
+ADOPTION_STATUS: Retrospective notation added to research/ai-methodology/publisher-policy-and-refresh.md. Original conclusions remain subject to the dated qualifications. No new case, publication or release decision.  
+ORIGIN_CONFIDENCE: High for retrieved versions and the current correction. Historical authorship and execution retain their source qualifications.

@@ -95,3 +95,22 @@ The #164 production workflow metadata spans 01:18:09Z to 01:22:09Z (4 minutes), 
 Provisional cross-project findings: (1) project history and #160 support human-directed decomposition and persistent coordination artifacts; (2) bounded verification supports limited specialist success, with the log explicitly requiring independent semantic review; (3) subsequent release interruptions and an identified scope gap show that durable branch ownership is not sufficient for operational reliability. Compare these mechanisms against other project case studies without assuming performance superiority.
 
 Shared repository lookup and branch search returned 404/action failure and issue search returned 422. A 404 may mean absent repository or insufficient connection access; existence cannot be determined. No shared branch or replacement repository created; no director framework retrieved, no shared handoff delivered. This packet is retained here for eventual authorized reporting. No application branches changed or merged, no publisher contact, production operation, schedule or formal publication performed. See separate provenance register for actions and evidence classification.
+
+## Initial inventory · C01–C03 — attribution supplement
+
+jobboard-methodology · research/ai-methodology · 2026-12-16 ICT (UTC+07) · Observed research HEAD `03fba43c6de73f4339ee912952ddedc84fd2c16c`
+
+The opening inventory recorded a handoff that had yet to reach the shared repository. Action 0016 records the later submission of C01–C05 and 0017 records director receipt. Action 0055 clarifies the trigger for 0017. The early inventory still describes the earlier observation.
+
+PROVENANCE_ID: IJB-METHOD-0059  
+ORIGIN: The original research report is recorded under IJB-METHOD-0007. The researcher identified missing inline attribution during the owner-directed GitHub audit.  
+TRIGGER: 2026-12-16 ICT (UTC+07) direct continuation. The historical triggers stay with the original records.  
+SOURCE_REF: [Original report](https://github.com/CodeDiggs/jobboard/blob/3bda93f843b9521bb02a76a28989d922ab0709e5/research/ai-methodology/initial-inventory.md) · [IJB-METHOD-0007](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L7) · [IJB-METHOD-0016](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L16) · [IJB-METHOD-0017](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L17) · [IJB-METHOD-0055](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L55)  
+DERIVED_FROM: IJB-METHOD-0007 · IJB-METHOD-0016 · IJB-METHOD-0017 · IJB-METHOD-0055  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology, research/ai-methodology. Observed 03fba43c6de73f4339ee912952ddedc84fd2c16c.  
+ACTION: Separate the original inventory from later submission and receipt. Retain the initial three cases and the limits on inferring authorship from a shared account.  
+AUTHORITY: Standing documentary research remit and owner-directed additive notation repair on this research branch.  
+VERIFIED_BY: The researcher checked the first report at 3bda93f843b9521bb02a76a28989d922ab0709e5 (blob fb01ffe51f6ca09a8c8ef3a5e97506de99cb8c8f), the pre-supplement file at 03fba43c6de73f4339ee912952ddedc84fd2c16c and the linked project records. No source operation repeated.  
+EVIDENCE_STATUS: Original inventory and later delivery records located. No new historical attribution or causal finding.  
+ADOPTION_STATUS: Retrospective notation added to research/ai-methodology/initial-inventory.md. Original conclusions remain subject to the dated qualifications. No new case, publication or release decision.  
+ORIGIN_CONFIDENCE: High for retrieved versions and the current correction. Historical authorship and execution retain their source qualifications.

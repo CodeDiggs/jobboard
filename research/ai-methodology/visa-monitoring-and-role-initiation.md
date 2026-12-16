@@ -79,3 +79,22 @@ A bounded integration example: #159 changed five translation-only paths (workflo
 ## Next work and limitations
 
 Investigate the newly reported human directive to populate or hide empty job markets (#183/#184; #160 comment 7574541667): distinguish actual new vacancy acquisition from changes in visibility, test evidence from worker reports, and denominator of 250 versus visible 124. Follow up role authorization/pickup only if new artifacts establish it. No application changes, schedules, correspondence, legal review or public research publication performed. Keep research on permanent project branch; share only concise findings and evidence links on assigned shared branch. Director acknowledgment of this new pass remains separate from confirmed prior receipt.
+
+## Visa monitoring and role proposals · C06–C07 — attribution supplement
+
+jobboard-methodology · research/ai-methodology · 2026-12-16 ICT (UTC+07) · Observed research HEAD `03fba43c6de73f4339ee912952ddedc84fd2c16c`
+
+In C06, parsing a saved workflow result means examining the existing output again. No separate monitor ran for this check. For C07, distinguish a proposal from authorization and pickup. Action 0055 qualifies the trigger in 0017. The record supports direct continuation and supplies no evidence of scheduled execution.
+
+PROVENANCE_ID: IJB-METHOD-0061  
+ORIGIN: The original research report is recorded under IJB-METHOD-0021. The researcher identified missing inline attribution during the owner-directed GitHub audit.  
+TRIGGER: 2026-12-16 ICT (UTC+07) direct continuation. The historical triggers stay with the original records.  
+SOURCE_REF: [Original report](https://github.com/CodeDiggs/jobboard/blob/5efbb56278e423e772ead509758de63fb2cb3fb2/research/ai-methodology/visa-monitoring-and-role-initiation.md) · [IJB-METHOD-0017](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L17) · [IJB-METHOD-0021](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L21) · [IJB-METHOD-0022](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L22) · [IJB-METHOD-0037](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L37) · [IJB-METHOD-0055](https://github.com/CodeDiggs/jobboard/blob/03fba43c6de73f4339ee912952ddedc84fd2c16c/research/ai-methodology/provenance.jsonl#L55)  
+DERIVED_FROM: IJB-METHOD-0017 · IJB-METHOD-0021 · IJB-METHOD-0022 · IJB-METHOD-0037 · IJB-METHOD-0055  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology, research/ai-methodology. Observed 03fba43c6de73f4339ee912952ddedc84fd2c16c.  
+ACTION: Add the provenance for the Visa and organizational report and qualify the historical wording about parsing and the trigger.  
+AUTHORITY: Standing documentary research remit and owner-directed additive notation repair on this research branch.  
+VERIFIED_BY: The researcher checked the first report at 5efbb56278e423e772ead509758de63fb2cb3fb2 (blob f2b6c5db30c475ccaebbd14e06a25d5aae1c8205), the pre-supplement file at 03fba43c6de73f4339ee912952ddedc84fd2c16c and the linked project records. No source operation repeated.  
+EVIDENCE_STATUS: Pinned primary report and register checked. No new monitoring result, immigration judgment or confirmation of additional role activation.  
+ADOPTION_STATUS: Retrospective notation added to research/ai-methodology/visa-monitoring-and-role-initiation.md. Original conclusions remain subject to the dated qualifications. No new case, publication or release decision.  
+ORIGIN_CONFIDENCE: High for retrieved versions and the current correction. Historical authorship and execution retain their source qualifications.
