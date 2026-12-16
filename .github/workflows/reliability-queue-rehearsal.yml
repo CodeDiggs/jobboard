@@ -1,0 +1,57 @@
+name: Reliability queue rehearsal
+on:
+  push:
+    branches: [operations/site-reliability]
+    paths:
+      - '.github/workflows/reliability-queue-rehearsal.yml'
+      - 'docs/site-reliability/rehearse_queue_2026_12_16.py'
+permissions:
+  contents: read
+jobs:
+  combined:
+    if: >-
+      github.repository == 'CodeDiggs/jobboard' &&
+      startsWith(github.event.head_commit.message, '[rehearse queue]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble reviewed application revisions without changing any branch
+        run: python docs/site-reliability/rehearse_queue_2026_12_16.py "$RUNNER_TEMP/queue"
+      - name: Build with locked dependencies in a disposable worktree
+        run: |
+          cd "$RUNNER_TEMP/queue"
+          python -m pip install -r requirements.txt 'psycopg[binary]==3.3.10'
+          npm --prefix jobboard-frontend ci --include=dev
+          npm --prefix jobboard-frontend run build
+          python -m playwright install chromium
+      - name: Backend, including publication and checkout contention
+        run: |
+          cd "$RUNNER_TEMP/queue/backend"
+          python -m unittest discover -s tests -v
+      - name: Local regression suites and isolated storage recovery
+        run: |
+          cd "$RUNNER_TEMP/queue"
+          status=0
+          for suite in marketplace_checkout vacancy_links marketplace_placements marketplace_consent account_appearance hanoi_campaign faq_browser reading_language; do
+            echo "::group::$suite"
+            if python -u "jobboard-frontend/tests/$suite.py"; then
+              echo "PASS $suite"
+            else
+              echo "FAIL $suite"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          python -u jobboard-frontend/tests/live_visa_directory.py --local || status=1
+          python -u jobboard-frontend/tests/marketplace_storage.py || status=1
+          exit "$status"
