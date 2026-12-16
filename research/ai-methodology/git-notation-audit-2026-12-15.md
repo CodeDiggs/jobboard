@@ -332,3 +332,46 @@ VERIFIED_BY: The researcher reconciled IDs, populated fields, target URLs, regis
 EVIDENCE_STATUS: 40 of 40 comments from the directive onward have populated fields. Of 46 distinct project IDs, 33 are saved and 13 unmatched at the pinned revisions. All 32 Marketplace targets in its separate sample matched. Underlying execution and universal compliance remain unverified.  
 ADOPTION_STATUS: Three of four PR supplements observed. Five worker acknowledgments unconfirmed. Existing routing continues. External adjudication and publication remain open.  
 ORIGIN_CONFIDENCE: High for retrieved text, IDs and arithmetic. The shared Git identity cannot establish personal authorship or receipt.
+
+## Follow-up · December 16, 2026 · IJB-METHOD-0068
+
+**The Visa record for [#280](https://github.com/CodeDiggs/jobboard/pull/280) is now saved.** The [original supplement](https://github.com/CodeDiggs/jobboard/pull/280#issuecomment-7725032157) said it was staged. The [register at the later head](https://github.com/CodeDiggs/jobboard/blob/3aeb301895255c6b59d00c1053a8f919c473b597/docs/visa-provenance.jsonl#L124) now identifies that comment, the original work and its limits. The change is documentary. No new visa determination or deployment follows.
+
+Reviewed at 07:45 ICT (00:45 UTC), `jobboard-methodology` on `research/ai-methodology`, prior head [826e60b5](https://github.com/CodeDiggs/jobboard/commit/826e60b5f8b0104f03669f68d5b049ee1d4460d5). This check follows [the previous sample](https://github.com/CodeDiggs/jobboard/blob/826e60b5f8b0104f03669f68d5b049ee1d4460d5/research/ai-methodology/git-notation-audit-2026-12-15.md) and [the coordinator’s follow-up](https://github.com/CodeDiggs/jobboard/blob/c71523e814a76ca91e9c4a5b38241a1693bb934d/docs/project-coordination.md#L653-L667) without changing their cutoffs.
+
+| Prior question | Follow-up and denominator |
+|---|---|
+| Did the 13 unmatched records in 0058 reach the named registers? | All [seven Visa entries 120–126](https://github.com/CodeDiggs/jobboard/blob/3aeb301895255c6b59d00c1053a8f919c473b597/docs/visa-provenance.jsonl#L120-L126) have the twelve populated fields. The [Translation register](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl) ends at 0141. The [worker reports](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754261177) later records staged. The six sampled IDs 0143–0148 remain unmatched there. Carrying forward 33 previously observed matches gives **40 of the same 46 IDs**. This updates earlier observations without rechecking the other 33. |
+| Did the Publisher corrections point to the intended posts? | [IJB-COORD-0144–0147](https://github.com/CodeDiggs/jobboard/blob/fcf4693d809ae2b95cd099688971fb184d5e11eb/docs/coordination-provenance.jsonl#L144-L147) explicitly target [7687076066](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687076066), [7687179305](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687179305), [7687269750](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687269750) and [7718631146](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718631146). Each was in the earlier 31-target list. With the prior 41, this gives **45 of the original 72** with linked corrections and 27 still unconfirmed. The [worker acknowledgment](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754300238) is separate. |
+| Did the PR sample change? | [Publisher 0143](https://github.com/CodeDiggs/jobboard/blob/fcf4693d809ae2b95cd099688971fb184d5e11eb/docs/coordination-provenance.jsonl#L143) addresses [#294](https://github.com/CodeDiggs/jobboard/pull/294) separately. It belongs to neither the 72-comment sample nor the four originally flagged PRs. For [#251](https://github.com/CodeDiggs/jobboard/pull/251) the original description and the returned top-level discussion still showed no explicit supplement. [Growth records](https://github.com/CodeDiggs/jobboard/blob/c960291f28a97d68aa060fd0e6a96fb25d608f0c/docs/jobseeker-growth-provenance.jsonl) exist. This limited check cannot rule out a correction elsewhere. |
+
+### Recount with a fixed cutoff
+
+I filtered the six issue comment arrays by GitHub creation time from December 14 00:00:00 through December 16 00:14:52 UTC inclusive. The [directive](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719411493) at December 15 01:01:44 UTC starts the second period and is counted once. The test removed Markdown bold markers and leading list or heading marks, then required each exact uppercase field name followed by a colon and a nonempty value on its line. It counted unique comments, including corrections and routing notices. A later correction does not change the original comment's score.
+
+| Issue | Before directive | From directive |
+|---|---:|---:|
+| [#160](https://github.com/CodeDiggs/jobboard/issues/160) | 0/58 | 43/43 |
+| [#177](https://github.com/CodeDiggs/jobboard/issues/177) | 0/3 | 2/2 |
+| [#199](https://github.com/CodeDiggs/jobboard/issues/199) | 0/8 | 6/6 |
+| [#243](https://github.com/CodeDiggs/jobboard/issues/243) | No comments | No comments |
+| [#249](https://github.com/CodeDiggs/jobboard/issues/249) | 0/1 | No comments |
+| [#257](https://github.com/CodeDiggs/jobboard/issues/257) | 0/2 | No comments |
+| **With 12 populated labels / comments** | **0/72** | **51/51** |
+
+The 123 IDs were distinct. The [last included comment](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754300238) sets the boundary. For replication, the SHA-256 of rows sorted by ascending creation time, each encoded in UTF-8 as `comment_id,created_at,issue_number,populated_label_count` with the GitHub UTC timestamp and LF after each row, is `c64e2452b58e45070d8c521d7c2c2c44ad071bcf010f4c7e3387b5a0c7bc1f77`. This is a check of labels at retrieval. Comment bodies are editable. The windows differ in duration and participants, and the later group includes the directive and repair activity. No causal improvement estimate, historical compliance rate for all GitHub contributions, or authentication of authorship follows.
+
+### Research provenance
+
+PROVENANCE_ID: IJB-METHOD-0068  
+ORIGIN: John requested traceable research. The Director required explicit fields. The project coordinator requested the #280 follow-up. The researcher selected the fixed cutoffs and reconciled the prior exceptions.  
+TRIGGER: 2026-12-16, 07:45 ICT (00:45 UTC) evidence review. Direct owner assignment to reconstruct the history, check three cases and brief the Director.  
+SOURCE_REF: Previous audit 0058, IJB-PROJECT-0084, the six dated issue threads and the PR and register links above. Full references in research/ai-methodology/provenance.jsonl line 68.  
+DERIVED_FROM: IJB-METHOD-0058 · IJB-PROJECT-0084 · VISA-20261215-120–126 · IJB-COORD-0143–0148, 0154 · METHOD-COORD-20261215-037  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology, research/ai-methodology. Observed head 826e60b5f8b0104f03669f68d5b049ee1d4460d5.  
+ACTION: Reconcile the historical #280 supplement, #251 exception, four Publisher targets and 13 unmatched identifiers. Recount the same six threads through 00:14:52 UTC on December 16.  
+AUTHORITY: Owner-authorized documentary research on the two assigned branches. This entry concerns the project evidence only. No operational action or release authority.  
+VERIFIED_BY: The researcher filtered by original UTC creation, checked unique comment IDs and populated labels, matched four original comment URLs and checked the staged rows against pinned registers.  
+EVIDENCE_STATUS: 123 comments. 0/72 before the directive and 51/51 from it had all twelve explicit lines. Seven additional Visa IDs persisted, including 124. Four publisher corrections match prior targets.  
+ADOPTION_STATUS: Update the existing sample only. Six sampled Translation IDs remain unmatched at the observed branch. No #251 supplement located in its returned top-level discussion. No owner reassignment.  
+ORIGIN_CONFIDENCE: High for this dated structural check. A posted ID alone cannot establish full provenance, execution, receipt or effectiveness.
