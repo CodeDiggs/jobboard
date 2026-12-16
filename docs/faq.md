@@ -11,19 +11,21 @@ Owner: John Giles. Stream: `jobboard-faq-applicant-guidance`. Branch: `feature/f
 
 ## Review status on December 16, 2026 ICT
 
-Three reviews on [PR #302](https://github.com/CodeDiggs/jobboard/pull/302) apply to [the reviewed copy](https://github.com/CodeDiggs/jobboard/blob/fc0be87676e6caf0376ebcdae9b9e3c1bab5870d/backend/data/faq.json), Git blob `816165933775caea1381479d43ca17e933d10d2a`. They are scoped AI reviews. They do not establish legal certification, formal GitHub approval or release permission. The [IJB-FAQ-0012 evidence](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725017913) remains valid for its tested revision and isolated stylesheet comparison. Its review status missed the linguistic response posted just before it. See IJB-FAQ-0013 for the correction.
+The reviews on [PR #302](https://github.com/CodeDiggs/jobboard/pull/302) refer to [the earlier copy](https://github.com/CodeDiggs/jobboard/blob/10306ccfb305b446cdc7531bb91b96cf07fe67d0/backend/data/faq.json), Git blob `816165933775caea1381479d43ca17e933d10d2a`. The current copy, `781eecfb6a96c1001e3862173172ac315605b5ae`, changes 11 navigation labels. The six sections, all 420 question–answer pairs, notices and link destinations are unchanged. Translation needs to review the label changes. These scoped AI reviews do not confer legal certification, formal GitHub approval or release permission. IJB-FAQ-0013 corrected the review timing in the [earlier report](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725017913).
 
-| Subject | Source at base 65f4b7e1 | Decision or remaining work |
+| Subject | Evidence | Decision or remaining work |
 | --- | --- | --- |
 | Language | FAQ text and labels | [IJB-TR-0148](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725014633) accepted the wording after checking 102 changed localized pairs across 31 questions. Future changes need a fresh comparison. |
 | Applications and privacy | JobModal.tsx, ApplicantAccount.tsx, marketplace routes and terms | [IJB-MKT-0097](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725103400) checked 13 English and Vietnamese pairs covering application routes, consent, withdrawal, applicant services and paid ads. |
 | Immigration | Visa documentation, routes and terms | [VISA-20261215-125](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725032692) accepted general guidance and directory references after checking 90 localized visa answers and related material. |
-| Sources, availability and deadlines | Country filter, publisher collections, visitor terms and source coverage | Publisher Operations to confirm coverage, update descriptions and external routes. |
-| Safety and terms | Visitor terms and agreement middleware | [IJB-PROJECT-0080 and 0082](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7753983822) accept the informational scope. Reliability still needs to check guest access and recovery. |
-| Theme and navigation | Shared palette, App.tsx and TopNav.tsx | Recheck Growth navigation, Marketing wording and Marketplace appearance on the actual integrated revision. |
+| Sources, availability and deadlines | Country filter, publisher collections, visitor terms and source coverage | [IJB-COORD-0153](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754269777) accepted eight English and Vietnamese pairs on coverage, refresh and application routes. Recheck if directory, agreement or application behavior changes. |
+| Safety and terms | Visitor terms and agreement middleware | [Coordinator decision](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7753983822) and [IJB-SRE-0154](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754120002) cover guest access at the reviewed revision. Repeat on the integrated candidate and verify recovery after deployment. |
+| Theme and navigation | Shared palette, App.tsx and TopNav.tsx | [IJB-MKT-0100](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754034845) reports a passing rehearsal with Growth and Marketplace. Growth navigation and Marketing Strategy wording reviews are outstanding. |
 | Release | #160, #177 and #199 | Coordinate recovery checks with Reliability and obtain an exclusive release window from the coordinator. |
 
 ## Ongoing language checks
+
+Following [IJB-TR-0150](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754100468), the FAQ uses the board's visa directory, visa updates and employer labels. Check all instances, including links in answers. The Czech, Malay and Japanese terms links retain the opening words of their respective document titles. The visible language button already uses the shared catalog. The browser test checks every answer expanded at 320 and 1280 pixels, in addition to individual keyboard interactions.
 
 The FAQ is part of permanent Translation Audit coverage. The FAQ owner maintains the page and regression tests. Translation Audit reviews the English source and affected translations across all ten languages. Keep both Chinese scripts distinct and use natural Southern Vietnamese. Review changed questions, headings, notices, metadata, language controls, accessibility labels, navigation and linked journeys. Add each new question to every locale and update the inventory assertion. Recheck relevant source-owner decisions when product behavior or guidance changes.
 
@@ -35,13 +37,21 @@ Changes to shared language catalogs, navigation, the relevant templates and test
 
 The [test revision](https://github.com/CodeDiggs/jobboard/commit/be2597cf32638dea87708226879bfa9525f3009c) passed [FAQ](https://github.com/CodeDiggs/jobboard/actions/runs/49678606087/job/153021548640), [Translation](https://github.com/CodeDiggs/jobboard/actions/runs/49678606110), [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49678606113) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49678606095) on the PR test merge with `65f4b7e1`. The log confirms five FAQ unit tests, 20 guest language journeys across 320 and 1280 pixels and ten signed-in seeker journeys. The main change in [#301](https://github.com/CodeDiggs/jobboard/pull/301) updated only the coordinator register. IJB-FAQ-0015 adds an agreement test for identical public pages, language-only cookie writes and an unchanged acceptance record in all ten languages and automatic mode. Check the run for each new revision separately.
 
-- [x] Record Translation, Visa and Marketplace findings for the unchanged FAQ content above.
+### Combined test on December 16 (IJB-FAQ-0018)
+
+A disposable copy combined main `fcf4693d`, Growth `c960291f`, Marketplace `3fed10c9`, Translation `623613f4`, Visa `3aeb3018` and FAQ `10306ccf` with the label and test changes. The five overlapping edits across the marketplace workflow, App.tsx, TopNav.tsx and index.css combined cleanly using three-way merges. The Vite build and 119 selected tests passed. The six suites covered FAQ (7), visitor terms (5), hosting (13), Visa (23), occupation wording (41) and Marketplace (30).
+
+The local Flask test client followed the six destinations for each language after explicit agreement. All 60 returns preserved the receipt and the guide. Before agreement, the 50 protected links redirected to the correct agreement destinations and all ten jobs API checks required consent. The test also held a SQLite write transaction on each of the two temporary databases in turn. All 20 FAQ reads and language saves completed without a query on either application engine. These local checks used the compiled frontend and HTTP responses. Browser execution is tracked in the FAQ workflow on the PR base. Repeat on the actual integrated build before release.
+
+### Remaining release checks
+
+- [x] Record Translation, Visa, Marketplace, Publisher and Reliability reviews for their respective scopes at the earlier revision.
 - [x] Record the coordinator's decision on guest access and permanent Translation Audit coverage.
-- [ ] Confirm Publisher, Growth, Marketing Strategy and Reliability reviews and verify FAQ links on the integrated candidate.
+- [ ] Obtain the label comparison from Translation and the Growth and Marketing Strategy reviews. Recheck guest access, links and affected claims on the actual integrated revision.
 - [ ] FAQ unit and isolated hosted browser checks pass, including guest and signed-in, keyboard, mobile/desktop, language, appearance and agreement protections.
 - [ ] Existing marketplace, visitor agreement, translation and visa workflows pass on the exact candidate and actual current main integration.
 - [ ] Obtain an explicit release window after #251, #298, #296 and #300 under the [current order](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7753983822). Billing takes priority. No manual deployment.
-- [ ] Verify live revision, production links and guest/signed-in journeys; coordinate recovery and record evidence before returning the window.
+- [ ] Verify the deployed revision, FAQ stylesheet, guest and signed-in journeys, protected returns and agreement preservation. Coordinate the [Reliability checklist](https://github.com/CodeDiggs/jobboard/blob/0166d3f35b6b207b71e01855cf5d681529d412d3/docs/site-reliability-2026-12-16.md#draft-faq-review--ijb-sre-0154) and record the results before returning the window.
 
 No production deployment or worker approval claimed by the initial implementation.
 

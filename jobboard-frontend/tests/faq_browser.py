@@ -105,6 +105,29 @@ def check_faq(page, language):
     assert cookie(page.context, COOKIE) == language
 
 
+def check_expanded_guide(page, language):
+    # Open all native disclosures at once. The first answer alone cannot
+    # expose wrapping problems in later questions or their contextual links.
+    items = [item for section in DATA["sections"] for item in section["items"]]
+    questions = page.locator("details.faq-question")
+    expect(questions).to_have_count(len(items))
+    questions.evaluate_all("nodes => nodes.forEach(node => { node.open = true; })")
+    expect(page.locator(".faq-question > summary")).to_have_text([item["q"][language] for item in items])
+    expect(page.locator(".faq-answer > p:first-child")).to_have_text([item["a"][language] for item in items])
+    problems = page.locator("summary, .faq-answer, .faq-answer p, main a").evaluate_all("""nodes =>
+        nodes.filter(node => {
+            const rect = node.getBoundingClientRect();
+            return !node.checkVisibility({visibilityProperty: true, opacityProperty: true})
+                || !rect.width || !rect.height || rect.left < -1 || rect.right > innerWidth + 1
+                || node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1;
+        }).map(node => [node.closest("details")?.id, node.tagName, node.textContent.trim().slice(0, 45)])
+    """)
+    assert not problems, (language, page.viewport_size, problems)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), language
+    questions.evaluate_all("nodes => nodes.forEach(node => { node.open = false; })")
+    print(f"FAQ expanded: {len(items)} answers in {language} at {page.viewport_size['width']}px", flush=True)
+
+
 def check_guide(page, language, scheme):
     check_faq(page, language)
     assert_system_palette(page, scheme)
@@ -136,6 +159,7 @@ def check_guide(page, language, scheme):
     expect(question).not_to_be_visible()
     page.keyboard.press("Enter")
     expect(question).to_be_visible()
+    check_expanded_guide(page, language)
 
 
 def check_board(page, language, heading):

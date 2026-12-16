@@ -2,6 +2,7 @@ import json
 import unittest
 from html.parser import HTMLParser
 
+from bs4 import BeautifulSoup
 from markupsafe import escape
 
 from agreed_client import agreed_client
@@ -9,7 +10,8 @@ from app import create_app
 from extensions import db
 from models import VisitorAgreement
 from routes.faq import DATA
-from routes.visitor_terms import RECEIPT
+from routes.visa_directory import UI as VISA_UI
+from routes.visitor_terms import RECEIPT, TEXT as TERMS
 from utils.site_language import CATALOGS, COOKIE, LANGUAGES, messages
 
 
@@ -131,6 +133,32 @@ class FAQTests(unittest.TestCase):
                         self.assertIn("{name}", value)
                         value = value.format(name=LANGUAGES["en"])
                     self.assertIn(str(escape(value)), html)
+
+    def test_every_shared_link_matches_its_destination(self):
+        for lang in LANGUAGES:
+            with self.subTest(language=lang):
+                page = self.client.get("/faq", query_string={"lang": lang})
+                document = BeautifulSoup(page.data, "html.parser", from_encoding="utf-8")
+                catalog = messages(lang)
+
+                def label(key):
+                    return key if lang == "en" else catalog[key]
+
+                # These short titles follow the linked document's wording.
+                terms = {"cs": "Podmínky užívání", "ms": "Terma Penggunaan", "ja": "利用規約"}
+                if lang in terms:
+                    self.assertTrue(TERMS[lang]["title"].casefold().startswith(terms[lang].casefold()))
+                expected = {
+                    "/boards/visas": (VISA_UI[lang]["directory"], 11),
+                    "/boards/visas/updates": (VISA_UI[lang]["updates"], 2),
+                    "/?view=account": (label("My account"), 6),
+                    "/?view=employer": (label("For employers"), 2),
+                    "/terms": (terms.get(lang, label("Usage terms")), 2),
+                }
+                for href, (text, count) in expected.items():
+                    with self.subTest(href=href):
+                        links = document.find_all("a", href=href)
+                        self.assertEqual([link.get_text(strip=True) for link in links], [text] * count)
 
     def test_language_preview_keeps_saved_choice_and_agreement(self):
         for saved in LANGUAGES:
