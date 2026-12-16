@@ -4,10 +4,12 @@ from html.parser import HTMLParser
 
 from markupsafe import escape
 
+from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from models import VisitorAgreement
 from routes.faq import DATA
+from routes.visitor_terms import RECEIPT
 from utils.site_language import CATALOGS, COOKIE, LANGUAGES, messages
 
 
@@ -157,6 +159,35 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(self.client.post("/faq/language", data={"lang": "auto"}).status_code, 303)
         self.assertIsNone(self.client.get_cookie(COOKIE))
         self.assertEqual(self.client.get("/faq", headers={"Accept-Language": "de"}).headers["Content-Language"], "de")
+
+    def test_public_content_and_language_form_preserve_agreement(self):
+        def agreement_record():
+            with self.app.app_context():
+                row = db.session.query(VisitorAgreement).one()
+                return row.id, row.edition, row.language, row.accepted_at
+
+        accepted = agreed_client(self.app)
+        receipt = accepted.get_cookie(RECEIPT)
+        self.assertIsNotNone(receipt)
+        original = agreement_record()
+        for choice in (*LANGUAGES, "auto"):
+            with self.subTest(choice=choice):
+                pages = []
+                for client in (self.client, accepted):
+                    result = client.post("/faq/language", data={"lang": choice})
+                    self.assertEqual(result.status_code, 303)
+                    self.assertEqual(result.location, "/faq")
+                    changed = [header.split("=", 1)[0] for header in result.headers.getlist("Set-Cookie")]
+                    self.assertEqual(changed, [COOKIE])
+                    page = client.get("/faq", headers={"Accept-Language": "vi"})
+                    self.assertEqual(page.status_code, 200)
+                    self.assertEqual(page.headers["Content-Language"], "vi" if choice == "auto" else choice)
+                    self.assertNotIn("Set-Cookie", page.headers)
+                    pages.append(page.data)
+                self.assertEqual(pages[0], pages[1])
+                self.assertIsNone(self.client.get_cookie(RECEIPT))
+                self.assertEqual(accepted.get_cookie(RECEIPT), receipt)
+                self.assertEqual(agreement_record(), original)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ Owner: John Giles. Stream: `jobboard-faq-applicant-guidance`. Branch: `feature/f
 
 ## Design and evidence boundaries
 
-- `/faq` is public informational content, without an account or a visitor receipt, analogous to `/terms`. It serves no listings, personal data or API access, and does not change visitor agreement enforcement for the board, visa directory, accounts or applications. Coordinator/legal-policy confirmation of this access decision is required before release.
+- The coordinator [accepted informational access](https://github.com/CodeDiggs/jobboard/blob/1140404c27ae20895600483e3bd4afebbf1837a0/docs/project-coordination.md#L563-L584) to `/faq` without an account or a visitor receipt. The page serves no listings, personal data or API access. Reading it must leave agreement status untouched. The language form can change only the language preference. Keep the notice, terms link, original-source guidance and existing protections for the board, visa directory, accounts and applications.
 - The FAQ uses native disclosures, keyboard focus, shared theme tokens and system-only appearance, with no JavaScript or theme choice. The light token block mirrors palette.css; review it if the shared palette changes. The navigation links are added to the existing React header/footer. No other account or billing behavior is changed.
 - The six topics contain 42 questions in English, Vietnamese, Spanish, French, German, Czech, Malay, Japanese, Simplified Chinese and Traditional Chinese. All ten locales have complete answers and navigation labels. The template retains an explicit fallback for future use. The tests require complete translations for every language currently offered.
 - The FAQ links only to the board, maintained visa directory and updates, account/employer areas, current Terms of Use and the existing support address. It does not reproduce country-specific immigration rules or static employer pricing.
@@ -19,7 +19,7 @@ Three reviews on [PR #302](https://github.com/CodeDiggs/jobboard/pull/302) apply
 | Applications and privacy | JobModal.tsx, ApplicantAccount.tsx, marketplace routes and terms | [IJB-MKT-0097](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725103400) checked 13 English and Vietnamese pairs covering application routes, consent, withdrawal, applicant services and paid ads. |
 | Immigration | Visa documentation, routes and terms | [VISA-20261215-125](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725032692) accepted general guidance and directory references after checking 90 localized visa answers and related material. |
 | Sources, availability and deadlines | Country filter, publisher collections, visitor terms and source coverage | Publisher Operations to confirm coverage, update descriptions and external routes. |
-| Safety and terms | Visitor terms and agreement middleware | Coordinator to confirm informational access before agreement. The existing protected routes remain gated. |
+| Safety and terms | Visitor terms and agreement middleware | [IJB-PROJECT-0080 and 0082](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7753983822) accept the informational scope. Reliability still needs to check guest access and recovery. |
 | Theme and navigation | Shared palette, App.tsx and TopNav.tsx | Recheck Growth navigation, Marketing wording and Marketplace appearance on the actual integrated revision. |
 | Release | #160, #177 and #199 | Coordinate recovery checks with Reliability and obtain an exclusive release window from the coordinator. |
 
@@ -31,13 +31,16 @@ A `?lang=` link previews the FAQ in that language for one request. The language 
 
 Changes to shared language catalogs, navigation, the relevant templates and test fixtures trigger the FAQ workflow. Before release, check the FAQ and Translation workflows together, then verify representative mobile and desktop journeys on the deployed revision within the approved release scope.
 
-## Release checklist
+## Regression evidence and release checklist
+
+The [test revision](https://github.com/CodeDiggs/jobboard/commit/be2597cf32638dea87708226879bfa9525f3009c) passed [FAQ](https://github.com/CodeDiggs/jobboard/actions/runs/49678606087/job/153021548640), [Translation](https://github.com/CodeDiggs/jobboard/actions/runs/49678606110), [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49678606113) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49678606095) on the PR test merge with `65f4b7e1`. The log confirms five FAQ unit tests, 20 guest language journeys across 320 and 1280 pixels and ten signed-in seeker journeys. The main change in [#301](https://github.com/CodeDiggs/jobboard/pull/301) updated only the coordinator register. IJB-FAQ-0015 adds an agreement test for identical public pages, language-only cookie writes and an unchanged acceptance record in all ten languages and automatic mode. Check the run for each new revision separately.
 
 - [x] Record Translation, Visa and Marketplace findings for the unchanged FAQ content above.
-- [ ] Confirm outstanding source and policy decisions and verify FAQ links on the integrated candidate.
+- [x] Record the coordinator's decision on guest access and permanent Translation Audit coverage.
+- [ ] Confirm Publisher, Growth, Marketing Strategy and Reliability reviews and verify FAQ links on the integrated candidate.
 - [ ] FAQ unit and isolated hosted browser checks pass, including guest and signed-in, keyboard, mobile/desktop, language, appearance and agreement protections.
 - [ ] Existing marketplace, visitor agreement, translation and visa workflows pass on the exact candidate and actual current main integration.
-- [ ] Coordinator grants eligible release window after billing priority/recovery; no manual deployment.
+- [ ] Obtain an explicit release window after #251, #298, #296 and #300 under the [current order](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7753983822). Billing takes priority. No manual deployment.
 - [ ] Verify live revision, production links and guest/signed-in journeys; coordinate recovery and record evidence before returning the window.
 
 No production deployment or worker approval claimed by the initial implementation.
