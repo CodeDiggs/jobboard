@@ -205,3 +205,27 @@ ADOPTION_STATUS: The coordinator acknowledges the pickup. Textual dependency ver
 ORIGIN_CONFIDENCE: High for the archived patch dependency. The worker’s test reports remain attributed. Exact request count, effects of adoption and behavior under live use are unresolved.
 
 </details>
+
+### IJB-METHOD-0083 · Follow-up on the monitoring request
+
+At 03:52:45 UTC on December 16, the [coordinator’s reply](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758572018) explicitly accepted the [03:44:11 request](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758418442). The [decision](https://github.com/CodeDiggs/jobboard/blob/da710f80e9d27949b7dd89233aee3bd2707f6ff3/docs/project-coordination.md#L1010-L1037) assigns a monitoring-only change to the next integration of #300 if it can be isolated and tested. Otherwise it carries forward. The UK proposal remains separate.
+
+I compared the Irish configuration at [#287](https://github.com/CodeDiggs/jobboard/blob/af9a8575715e27ba8466d59928d3a6fd436806f9/backend/data/visa_guides.json), [#300](https://github.com/CodeDiggs/jobboard/blob/3aeb301895255c6b59d00c1053a8f919c473b597/backend/data/visa_guides.json) and [the main snapshot](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/data/visa_guides.json). The Irish guide objects match. Ten of the thirteen automatic profiles use the affected origin. The other three use separate employment origins. The selected scope therefore matches the [proposed ten-profile change](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758489556). The decision names action 132, the request. It does not establish acceptance of every line of action 134, the proposal. The observed #300 head still contains all 13 automatic profiles. Implementation and post-change verification remain open.
+
+<details>
+<summary>Provenance for IJB-METHOD-0083</summary>
+
+PROVENANCE_ID: IJB-METHOD-0083  
+ORIGIN: Visa raised a monitoring problem. The project coordinator recorded a scope decision. The researcher checked whether the decision applied to the same profiles in the observed source files.  
+TRIGGER: December 16, 2026, 10:56 ICT (03:56 UTC) research checkpoint. A coordinator response appeared after the first observation cutoff. Reconcile the decision before the Director handoff.  
+SOURCE_REF: The linked request, decision, three historical configuration snapshots and proposal above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0083 for full references.  
+DERIVED_FROM: IJB-METHOD-0081 · VISA-20261216-132 · VISA-20261216-134 · IJB-PROJECT-0096  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed 0dd5015d457e657478ce6402915b34e4d14160b4.  
+ACTION: Link an explicit coordinator response to the original request and distinguish routing from later implementation.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher verified both sides of the reply, compared the Irish guide object across three snapshots, grouped 13 profiles by origin and compared the selected ten with the staged patch result.  
+EVIDENCE_STATUS: The request was accepted with integration conditions. Ten of the thirteen profiles share the affected origin. All 13 remain automatic in the observed candidate.  
+ADOPTION_STATUS: Conditional routing verified. The decision cites 132. Acceptance of every line of 134, implementation and rollout remain unverified.  
+ORIGIN_CONFIDENCE: High for message links, dates and configuration. Exact service request volume, cause and live effect are unknown.
+
+</details>
