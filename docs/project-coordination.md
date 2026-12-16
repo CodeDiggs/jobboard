@@ -716,3 +716,97 @@ Each exact request window returned no entries and no further page. A wider 23:10
 - **EVIDENCE_STATUS:** Synthetic notice risk reproduced. No actual false notice established. The three publication times were observed without matching edge traffic.
 - **ADOPTION_STATUS:** Follow-up routed separately. #300 scope and release order unchanged. #177 remains open.
 - **ORIGIN_CONFIDENCE:** Direct for isolated experiments and returned logs, no inference about unsampled requests or live fees.
+
+
+### IJB-PROJECT-0086 · Growth, Marketplace and FAQ rehearsal with billing controls
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight c71523e814a76ca91e9c4a5b38241a1693bb934d · main fcf4693d809ae2b95cd099688971fb184d5e11eb · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Growth remains first after urgent billing.** Its [26 candidate paths](https://github.com/CodeDiggs/jobboard/pull/251/files) still have no direct overlap with the 28 incoming paths from the merge base. The PR is 48 commits behind. The three green runs on c960291f predate synchronization. The preview a46619b5 has 1140404c as its first parent. The subsequent four Publisher files are documentation only. Growth owns the non-force sync, the [0013–0015 supplement](https://github.com/CodeDiggs/jobboard/blob/c960291f28a97d68aa060fd0e6a96fb25d608f0c/docs/jobseeker-growth-provenance.jsonl#L13-L15) on #251 and CI on the resulting head. Pair with Reliability for mobile Apply, agreement, unavailable links and recovery. Record the claim and return on #160. No campaign publication.
+
+**Independent rehearsal.** In a temporary copy of main, I combined the frontend sources for #251, #298 and #302 at the heads below. Three-way merges were clean for App.tsx, index.css, TopNav.tsx and the Marketplace workflow. The combined workflow preserves the prior triggers and steps, including the broader test_marketplace*.py match. It has 46 PR path patterns and 16 job steps. The offline locked TypeScript/Vite build passed with browser-data and bundle-size advisories. The main JS bundle was 672.44 kB before gzip.
+
+| Local component cases in ten locales | Result |
+| --- | --- |
+| 80 home, detail, pricing and account views | All ten homepages matched the 132 saved markets. Active publisher links, unavailable jobs and guest direct-application prompts remained separate. |
+| 60 employer placement views | Only the ten active fixtures offered Copy link. The 20 eligible draft and pending fixtures showed enabled checkout. |
+| 60 draft and pending views under holds, missing mode or disabled readiness | All 60 checkout buttons were disabled. |
+| 50 return, cancel, test mode, pricing failure and detail failure views | Pending confirmation, cancellation, sandbox notice and both retry states appeared as expected. |
+
+All 250 views retained two localized FAQ links and account-only appearance controls. The harness was corrected to recognize account URLs with checkout parameters. A mocked clipboard received only the origin, country and job. Eleven invalid or duplicate cases issued no lookup. Wrong-ID and 404 replies were unavailable. HTTP 502, 503 and 504 remained errors. Repeated simulated Hanoi events yielded one test-page view and one employer click, with no network send.
+
+**Boundary.** These are server-rendered components with simulated data hooks, API replies and accounts. The local browser was unavailable. No interactive browser, integrated server, real order, provider call or live campaign was exercised. Hosted worker runs remain separate evidence. The next FAQ revision changed no frontend source.
+
+**Billing.** The December 16 06:58–07:32 ICT window returned 750 unique in-range Render requests across eight pages, no 5xx responses, no writes and no plans requests. Three out-of-window rows were excluded. A preceding control returned three 200 responses for GET /api/plans. [Provider evidence](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577) ends December 15 07:12 ICT. [Newer reconciliation](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7754034528) still needs read-only provider and order access. Traffic cannot establish revenue.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0086
+- **ORIGIN:** Owner’s billing priority and established release order, with Growth, Marketplace and FAQ sharing frontend code.
+- **TRIGGER:** Publisher #303 advanced main while Growth still had an older base.
+- **SOURCE_REF:** #251 c960291f28a97d68aa060fd0e6a96fb25d608f0c, #298 3fed10c9e177e232eb367caa5c70e48da8f62718, #302 10306ccfb305b446cdc7531bb91b96cf07fe67d0, Actions 49207724966, 49207724962 and 49207724941, #160 comment 7720954295, #199 comments 7718546577 and 7754034528, Render dep-dcg94quk1f9s73fit1t0.
+- **DERIVED_FROM:** IJB-PROJECT-0079–0085, IJB-GROWTH-0013–0015, IJB-MKT-0098–0101, IJB-FAQ-0015 and IJB-COORD-0154.
+- **PERFORMED_BY:** AI project coordinator. Original PRs remain with the assigned workers.
+- **ACTION:** Check the billing window and rehearse combined navigation, vacancy links, checkout controls and error handling.
+- **AUTHORITY:** Standing coordinator mandate for isolated verification, queue management and evidence records.
+- **VERIFIED_BY:** Compared repository blobs, merged shared files in scratch, parsed workflow coverage, repeated the build and React checks, and checked request pages by timestamp and method.
+- **EVIDENCE_STATUS:** Build and 250 component views passed. Simulated behavior and historical traffic only. No deployed or merchant outcome established.
+- **ADOPTION_STATUS:** Supporting evidence for the owners. Existing release and payment requirements remain in effect.
+- **ORIGIN_CONFIDENCE:** Direct for the named comparisons and local results. Merchant reconciliation is attributed to Marketplace.
+
+### IJB-PROJECT-0087 · Market turnover, FAQ labels and deployed translation evidence
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight c71523e814a76ca91e9c4a5b38241a1693bb934d · main fcf4693d809ae2b95cd099688971fb184d5e11eb · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Publisher and campaign.** [#303](https://github.com/CodeDiggs/jobboard/pull/303) merged four documents. Render event evt-dcgtfgs9v7es73ecvqt0 marked fcf4693d ignored at 07:13:55 ICT. I compared all 250 unique [market rows](https://github.com/CodeDiggs/jobboard/blob/fcf4693d809ae2b95cd099688971fb184d5e11eb/docs/publisher-market-routes.csv). The 20 prior fields are unchanged. The three new fields give 86 numeric cards and 46 named collections at 07:07:56 ICT. Of the 250 markets, 132 were visible and 118 absent. Greenland and Nepal returned. North Macedonia, Mauritius and Malaysia dropped. Jordan changed display type. The December 14 total was 133.
+
+Use the **UK as a removable destination sign in the private mockup only**. Keep North Macedonia out of fixed artwork. Do not feature the London job with inconsistent dates. Keep totals, sponsorship promises and visa claims out of the signs. Preserve the existing car and footage. Recheck each destination before distribution. No publication, spend or outreach authorization. Publisher should recheck the two Nepal routes. A visible collection alone does not verify application access.
+
+**FAQ.** [Publisher](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754269777) and [Reliability](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754120002) reviewed 10306ccf. At [57ae3014](https://github.com/CodeDiggs/jobboard/commit/57ae3014588d2f48e5f31f13979b7ee6a44000fe) the sections are byte-identical and all 42 question and answer pairs remain present in each of ten locales. Only 11 link labels in eight languages changed in the data. Independent comparison of visa directory, updates, account and employer labels against the combined frontend dropped from 11 mismatches in 40 comparisons to zero. Four workflows passed. The [FAQ job](https://github.com/CodeDiggs/jobboard/actions/runs/49686080988/job/153047604334) recorded seven tests, 20 guest round trips with all 42 answers expanded at 320 and 1280 pixels, and ten signed-in account journeys. Translation should check the wording, Growth the navigation and return to jobs, and Strategy the message. Keep #302 in draft through integration.
+
+**Clarification to 0081.** The five #296 workflow conclusions were successful. Six jobs passed. The seventh, [multilingual-live](https://github.com/CodeDiggs/jobboard/actions/runs/49445562209/job/152205695138), was skipped on the PR. The [push filter](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/.github/workflows/live-multilingual-audit.yml) covers only the audit script and workflow. None of the four current changes touches them. Translation should explicitly arrange the deployed multilingual run and check the exact #258 vacancy when eligible. Keep the separate #171, #188 and [#193](https://github.com/CodeDiggs/jobboard/issues/193#issuecomment-7754919946) proposals outside #296. Unavailable vacancies cannot count as live passes.
+
+**Notation.** [Publisher’s acknowledgment](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754300238) and [five supplements](https://github.com/CodeDiggs/jobboard/blob/fcf4693d809ae2b95cd099688971fb184d5e11eb/docs/coordination-provenance.jsonl#L143-L148) bring observed worker acknowledgments to seven of eleven. Growth, Sales, Strategy and Creative remain unconfirmed.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0087
+- **ORIGIN:** Publisher coverage and campaign request, owner’s permanent FAQ translation scope and twelve-field reporting requirement.
+- **TRIGGER:** New Publisher inventory, Translation proposals and the FAQ label revision.
+- **SOURCE_REF:** #160 comments 7754261177, 7754300238, 7754928586 and 7754966610. #302 57ae3014588d2f48e5f31f13979b7ee6a44000fe, FAQ blob 781eecfb6a96c1001e3862173172ac315605b5ae. #296 623613f4836057051e9607e01d9956976b5e2abc. Runs 49686081060, 49686081083, 49686080988, 49686080963 and 49445562209.
+- **DERIVED_FROM:** IJB-PROJECT-0081–0086, IJB-COORD-0143–0154, IJB-FAQ-0015–0018 and IJB-TR-0150–0152.
+- **PERFORMED_BY:** AI project coordinator. Publisher observed the public inventory. FAQ and Translation supplied their candidates.
+- **ACTION:** Reconcile the census, specify a removable mockup destination and distinguish hosted tests from verification after release.
+- **AUTHORITY:** Standing oversight and coordination mandate. No authority exercised to distribute marketing or release worker changes.
+- **VERIFIED_BY:** Compared the market ledgers and FAQ JSON, checked 40 labels in each version, retrieved job results and read the live-audit event conditions.
+- **EVIDENCE_STATUS:** Snapshot and exact PR jobs verified. No guarantee of continuing availability, later worker receipt or a completed application.
+- **ADOPTION_STATUS:** UK accepted for private layout testing only. FAQ review and live Translation checks remain open. Release order unchanged.
+- **ORIGIN_CONFIDENCE:** Direct for file and CI comparisons. Applicant-site observations attributed to Publisher.
+
+### IJB-PROJECT-0088 · Large-country listing draft and Growth compatibility
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight c71523e814a76ca91e9c4a5b38241a1693bb934d · main fcf4693d809ae2b95cd099688971fb184d5e11eb · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Keep [#304](https://github.com/CodeDiggs/jobboard/pull/304) in draft outside the release queue.** The [first hosted run](https://github.com/CodeDiggs/jobboard/actions/runs/49685920057/job/153047059060) failed while inserting two test orders without placement.attempt. The column has a Python default but the raw insert requires a value. I reproduced the SQLite error with model-derived constraints. Adding attempt = 1 to both rows succeeded. [Reliability’s independent correction](https://github.com/CodeDiggs/jobboard/commit/1c4abe05e5ecc7c5e785443265a55898b69e8486) exactly matched the test-file edit and left the route unchanged.
+
+**Interaction with #251.** The three-way merge of backend/routes/job_routes.py was clean. All 18 top-level function trees matched their intended sources. Using the hosting fixture, I compared SQLite models of the original and proposed ID selection, including duplicate workplaces, featured order, hidden and expired rows. The 819 pages of five and 41 pages of 100 each yielded the same ordered set of 4,094 distinct eligible IDs. I also ran the extracted detail and serialization code against mocked row selection, country data and translation. Ten matching cases retained the selected country or default. Four absent or wrong-country cases returned 404. The German job with Swedish workplaces resolved to Sweden when opened under SE. These are bounded simulations. The hosted checks ran on Reliability alone.
+
+**All three workflows passed on 1c4abe05.** [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49686397213/job/153048683319) ran 30 tests and simulated payments. The [corrected hosting run](https://github.com/CodeDiggs/jobboard/actions/runs/49686397184/job/153048682635) included 15 tests. Six synthetic response pairs matched by total and logged digest. The table uses that run’s medians in milliseconds, with two measurements per variant.
+
+| Synthetic market | Original first → candidate | Original repeat → candidate |
+| --- | ---: | ---: |
+| Sweden | 1,943.44 → 430.87 | 265.12 → 228.30 |
+| US | 699.21 → 336.72 | 80.86 → 93.94 |
+| Finland, 4,095 primary rows | 136.01 → 134.15 | 25.11 → 25.54 |
+| Finland, 4,096 primary rows | 145.46 → 133.57 | 25.00 → 34.36 |
+
+**Reliability follow-up.** At 4,096 the synthetic Finland first request saved 11.89 ms while each repeat median rose by 9.36 ms. US repeats also rose in both runs. Check repeated requests and a realistic mix of page sizes around the cutoff before selecting it. Keep the small and filtered paths. Remove the temporary benchmark invocation, retest with actual Growth changes and preserve the concurrent checkout test. The small sample cannot establish production speed or a safe threshold. Keep #177 open and #251 next.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0088
+- **ORIGIN:** Reliability’s draft performance investigation and Growth’s individual job links share backend/routes/job_routes.py.
+- **TRIGGER:** New #304 draft, a hosted fixture failure and the corrected rerun.
+- **SOURCE_REF:** #304 34ca6c8a0311ba63d96121ec7ff7d111ae8dd83c then 1c4abe05e5ecc7c5e785443265a55898b69e8486. #251 c960291f28a97d68aa060fd0e6a96fb25d608f0c. Actions 49685920057, 49686397184, 49686397213 and 49686397221.
+- **DERIVED_FROM:** IJB-SRE-0155–0157, IJB-PROJECT-0085–0087 and IJB-GROWTH-0013–0015.
+- **PERFORMED_BY:** AI project coordinator independently tested the overlap and reviewed the logs. Reliability authored the candidate and correction.
+- **ACTION:** Confirm fixture recovery, compare page ordering and country selection and quantify repeat-read costs.
+- **AUTHORITY:** Existing isolated verification and coordination mandate. No worker branch, live database or provider action.
+- **VERIFIED_BY:** Checked source blobs, function trees, fixture failure and amended rows, all 860 synthetic pages, 14 detail cases and the exact hosted jobs.
+- **EVIDENCE_STATUS:** Three workflows passed on the corrected draft. Combined code was tested only in isolated models. No production performance or new billing outcome established.
+- **ADOPTION_STATUS:** Measurement only. Continue separate review of the cutoff. No slot change, deployment or incident closure.
+- **ORIGIN_CONFIDENCE:** Direct for code identity, local model results, hosted conclusions and displayed medians. Workload mix remains unknown.
