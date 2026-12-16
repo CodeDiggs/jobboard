@@ -578,3 +578,9 @@ ADOPTION_STATUS: Prior description supplements for #247 and #251 still unconfirm
 ORIGIN_CONFIDENCE: High for the returned comments, explicit text and specified revisions. Timing of later registration and unexamined channels unknown.
 
 </details>
+
+### December 16 · IJB-METHOD-0092 follow-up
+
+At [Visa revision ef28fded](https://github.com/CodeDiggs/jobboard/blob/ef28fded4454250513bbecbc2b6195721809ae3d/docs/visa-provenance.jsonl#L140-L144) the first 139 register lines are unchanged. Five complete rows follow. Row 140 cites [the sampled post](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758789474). With the same 22 comments and 18 distinct IDs, **16 of 18** now match. [Translation](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl#L141) still ends at 0141. Primary IDs 0157 and 0158 remain unmatched there. This updates linkage only. The earlier count describes the older branch snapshot.
+
+See [the paired Visa follow-up](visa-monitoring-and-role-initiation.md#L264-L288) and canonical action IJB-METHOD-0092 in the project register for the twelve fields.

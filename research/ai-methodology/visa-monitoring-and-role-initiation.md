@@ -260,3 +260,29 @@ ADOPTION_STATUS: Implemented on the candidate and acknowledged by Visa. No evide
 ORIGIN_CONFIDENCE: High for the branch transition, suite result and response link. Individual simulated call counts are expectations in the test and attributed worker observations.
 
 </details>
+
+### IJB-METHOD-0092 · The six reasons changed after the combined run
+
+The [Visa report](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7773623473) preceded the [coordinator’s follow-up](https://github.com/CodeDiggs/jobboard/blob/4a57b9a736afd0c22461e15e18f576c80900a98b/docs/project-coordination.md#L1115-L1117) and [14:20:11 UTC Visa commit](https://github.com/CodeDiggs/jobboard/commit/ef28fded4454250513bbecbc2b6195721809ae3d) on December 16. This resolves the branch wording question in [0091](https://github.com/CodeDiggs/jobboard/blob/f7d025a5ebc4461e07e2ca1d063b86c4d2c506bf/research/ai-methodology/initial-inventory.md#L602-L615). The sequence cannot establish who prompted whom.
+
+Only six monitoring reasons changed in the full parsed guide dataset. Restoring the prior values for border, business, atypical, transit, study and stamps recovered the earlier data exactly. All ten manual flags and all three automatic Irish checks were retained. The four prior reasons remained unchanged.
+
+The [later #300 job](https://github.com/CodeDiggs/jobboard/actions/runs/49818284757/job/153493392281) checked out [764bf050](https://github.com/CodeDiggs/jobboard/commit/764bf050d958a5ac35ccf6c6b1cba752adc4ec14). Its [test](https://github.com/CodeDiggs/jobboard/blob/764bf050d958a5ac35ccf6c6b1cba752adc4ec14/backend/tests/test_visa_directory.py#L540-L620) and [data](https://github.com/CodeDiggs/jobboard/blob/764bf050d958a5ac35ccf6c6b1cba752adc4ec14/backend/data/visa_guides.json#L1752-L1891) match the new head. The directory suite again reported 24 passing tests. One method now covers zero, four and ten saved failures in subtests, each with the repeated-start checks. The total alone hides this change. The earlier 415-test queue exercised the previous version. No deployment observed.
+
+<details>
+<summary>Provenance for IJB-METHOD-0092</summary>
+
+PROVENANCE_ID: IJB-METHOD-0092  
+ORIGIN: Visa identified six later denials and changed its reasons and test. Oversight recorded a matching request. The researcher rechecked the fixed primary-ID sample at the new Visa revision.  
+TRIGGER: December 16, 2026, 21:22–21:23 ICT (UTC+07). Observe the next Visa commit after the earlier branch snapshot. Distinguish the new job from the coordinator’s pinned candidate.  
+SOURCE_REF: The two Visa revisions, oversight decision, later test merge and job, and the matching notation addendum. Full references in research/ai-methodology/provenance.jsonl at IJB-METHOD-0092.  
+DERIVED_FROM: IJB-METHOD-0089 · IJB-METHOD-0090 · IJB-METHOD-0091 · VISA-20261216-140 · VISA-20261216-141 · VISA-20261216-144 · IJB-PROJECT-0099  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed f7d025a5ebc4461e07e2ca1d063b86c4d2c506bf.  
+ACTION: Compare the new data, tests and role register with the earlier head. Reconcile the fixed sample without extending its comment interval.  
+AUTHORITY: Owner-authorized documentary research, offline checks and reporting on the assigned research branches only. No authority to operate or release the application.  
+VERIFIED_BY: Researcher restored the six prior strings in memory and recovered the entire earlier parsed dataset. Both test-merge blobs match the branch. Verified the job total, the 139-row register prefix, the five new populated rows, the direct pointer for 140 and the unchanged Translation register. Decoded job SHA-256 0047e616d6fcc01e79d18fa0ba9d08c75b620c7c2d882f8e342a5f2a08b46355.  
+EVIDENCE_STATUS: Six explanations changed, all ten manual flags retained. The same 24-test directory total now covers three simulated history states within one method. 16 of 18 fixed primary IDs matched at follow-up.  
+ADOPTION_STATUS: Wording correction and Visa 140 recorded on the candidate. Translation 0157 and 0158 remain unmatched in the named register. No later deployment or full queue retest verified here.  
+ORIGIN_CONFIDENCE: High for revisions, job, file equality and linkage. External access events remain attributed reports.
+
+</details>
