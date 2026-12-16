@@ -275,7 +275,7 @@ class MarketplaceTests(unittest.TestCase):
         order = self.draft("standard")
         app = self.hosted_app()
         employer, reader = agreed_client(app), agreed_client(app)
-        rows = [dict(id=str(i), title="Original", country="Sweden", region="Stockholm") for i in range(4097)]
+        rows = [dict(id=str(i), title="Original", country="Sweden", region="Stockholm") for i in range(16385)]
         locked, claiming, read_complete = Event(), Event(), Event()
         with app.app_context():
             import_jobs.publish_snapshot("platsbanken", rows, 1)
@@ -307,7 +307,7 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertTrue(claiming.wait(5))
                 self.assertTrue(reader.get("/api/plans").json["checkout_ready"])
                 page = reader.get("/api/jobs?country=SE&page=1&page_size=1").json
-                self.assertEqual((page["total"], page["jobs"][0]["title"]), (4097, "Original"))
+                self.assertEqual((page["total"], page["jobs"][0]["title"]), (16385, "Original"))
                 self.assertFalse(checkout.done())
             finally:
                 read_complete.set()
@@ -316,9 +316,9 @@ class MarketplaceTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             api.customers.create.assert_called_once()
             api.checkout.sessions.create.assert_called_once()
-            self.assertEqual([list(call.args[1]) for call in write.call_args_list], [["4096"]])
+            self.assertEqual([list(call.args[1]) for call in write.call_args_list], [["16384"]])
         page = reader.get("/api/jobs?country=SE&page=1&page_size=1").json
-        self.assertEqual((page["total"], page["jobs"][0]["title"]), (4097, "Revised"))
+        self.assertEqual((page["total"], page["jobs"][0]["title"]), (16385, "Revised"))
 
     def test_stripe_transport_writes_once_per_action_and_resumes_with_the_same_keys(self):
         order = self.draft("standard")

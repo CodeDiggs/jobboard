@@ -19,6 +19,7 @@ from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from rehearse_country_reads import populate, read_bytes
+from routes.job_routes import _LARGE_MARKET_ROWS
 
 
 def read(client, url):
@@ -89,16 +90,16 @@ def rehearse(root):
     populate(path)
     client = agreed_client(app)
     print("Fixture SQLite", sqlite3.sqlite_version, "catalog bytes", path.stat().st_size, flush=True)
-    for market, extra, optimized in (("SE", "", True), ("US", "", True),
+    for market, extra, optimized in (("SE", "", True), ("US", "", False),
                                      ("NC", "", False), ("SE", "&visa=sponsored", False)):
         compare(app, client, path, market, extra, optimized)
     # Vary the primary row count by one at the cutover. No secondary
     # workplace in this fixture names Finland. Keep the catalog size fixed.
-    for size in (4095, 4096):
+    for size in (4096, _LARGE_MARKET_ROWS - 1, _LARGE_MARKET_ROWS, 32768):
         with closing(sqlite3.connect(path)) as catalog, catalog:
             catalog.execute("UPDATE job SET country='Finland' WHERE id BETWEEN 60001 AND ?", (60000 + size,))
         print("Finland primary rows", size, flush=True)
-        compare(app, client, path, "FI", "", size == 4096)
+        compare(app, client, path, "FI", "", size >= _LARGE_MARKET_ROWS)
     with app.app_context():
         db.session.remove()
         for engine in db.engines.values():

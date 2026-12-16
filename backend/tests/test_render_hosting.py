@@ -76,18 +76,18 @@ class RenderTests(unittest.TestCase):
             engine = db.engine
         with closing(sqlite3.connect(engine.url.database)) as catalog, catalog:
             catalog.executescript("""
-                WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<4095)
+                WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<16383)
                 INSERT INTO job(id,title,country,region,description)
                     SELECT n, 'Role '||n, 'Sweden', 'North', 'Private to detail' FROM ids;
-                INSERT INTO job_deadline(job_id,expires_at) VALUES (4093,1);
+                INSERT INTO job_deadline(job_id,expires_at) VALUES (16381,1);
                 INSERT INTO job_origin(job_id,source,external_id,active)
-                    VALUES (4094,'platsbanken','old',0),(4095,'unapproved-fixture','hidden',1);
+                    VALUES (16382,'platsbanken','old',0),(16383,'unapproved-fixture','hidden',1);
                 INSERT INTO job(id,title,country,region,apply_url) VALUES
-                    (4097,'Also in Sweden','Germany','West',NULL),
-                    (4098,'Software Engineer','Japan','Tokyo','https://example.com/apply'),
-                    (4099,'Notice','Guadeloupe','East',NULL);
+                    (16385,'Also in Sweden','Germany','West',NULL),
+                    (16386,'Software Engineer','Japan','Tokyo','https://example.com/apply'),
+                    (16387,'Notice','Guadeloupe','East',NULL);
                 INSERT INTO job_place(job_id,country,region) VALUES
-                    (4097,'SE','North'),(4097,'Sweden','South'),(4098,'SE','North'),(3,'SE','West');
+                    (16385,'SE','North'),(16385,'Sweden','South'),(16386,'SE','North'),(3,'SE','West');
                 INSERT INTO user(id,email,password,role) VALUES (1,'fixture@example.invalid','unused','employer');
                 INSERT INTO placement(id,owner_id,job_id,plan,amount,days,status,title,company,description,created_at,attempt)
                     VALUES ('a',1,2,'featured',5900,30,'active','Role 2','Fixture','Detail',1,1),
@@ -103,18 +103,18 @@ class RenderTests(unittest.TestCase):
         event.listen(engine, "before_cursor_execute", trace)
         self.addCleanup(event.remove, engine, "before_cursor_execute", trace)
         url = "/api/jobs?country=SE&page_size=5"
-        self.assertEqual(client.get(url).json["total"], 4093)
+        self.assertEqual(client.get(url).json["total"], 16381)
         self.assertFalse(plans)
         with closing(sqlite3.connect(engine.url.database)) as catalog, catalog:
-            catalog.execute("INSERT INTO job(id,title,country,region) VALUES (4096,'Alias','SE','East')")
+            catalog.execute("INSERT INTO job(id,title,country,region) VALUES (16384,'Alias','SE','East')")
         for suffix in ("", "&page=2", "&page=99999"):
             with patch("routes.job_routes._large_market", return_value=False):
                 expected = client.get(url + suffix).json
             actual = client.get(url + suffix).json
             self.assertEqual(actual, expected)
-            self.assertEqual(actual["total"], 4094)
+            self.assertEqual(actual["total"], 16382)
             if not suffix:
-                self.assertEqual([row["id"] for row in actual["jobs"]], [3, 2, 4097, 4096, 4092])
+                self.assertEqual([row["id"] for row in actual["jobs"]], [3, 2, 16385, 16384, 16380])
                 self.assertEqual(actual["jobs"][2]["country"], "Sweden")
                 self.assertNotIn("description", actual["jobs"][0])
         self.assertEqual(len(plans), 3)

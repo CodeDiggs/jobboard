@@ -82,3 +82,12 @@ The [coordinator’s Render review](https://github.com/CodeDiggs/jobboard/issues
 The median reported span was 10.8895 seconds. Two displayed endpoint differences vary from the reported durations by 1 ms. The earlier single 26.422-second observation under #281 had a different change set. These uncontrolled observations cannot isolate the effect of #293.
 
 The coordinator found zero public log entries in each of the last three windows. Both GETs in the wider final sample preceded the update. No matching live checkout was observed. These log markers do not measure the duration of a write lock. The previous 30-request check remains a separate observation. Keep #177 open and preserve the release sequence. No forced refresh or payment was used.
+
+## FAQ label revision · IJB-SRE-0158
+
+The [five-file change](https://github.com/CodeDiggs/jobboard/compare/10306ccfb305b446cdc7531bb91b96cf07fe67d0...57ae3014588d2f48e5f31f13979b7ee6a44000fe) changed 11 UI labels in eight languages. The other four files are tests and records. Comparing the two JSON trees confirmed all 42 question and answer pairs in each of ten languages were unchanged. No change to destinations, routing or the agreement gate.
+
+- [FAQ](https://github.com/CodeDiggs/jobboard/actions/runs/49686080988/job/153047604334) passed seven tests. All 42 answers opened in each of the 20 language and width combinations. The same 20 guest journeys and ten signed-in journeys passed.
+- [Visa and visitor terms](https://github.com/CodeDiggs/jobboard/actions/runs/49686081060/job/153047604249) passed, including five agreement tests. [Translation](https://github.com/CodeDiggs/jobboard/actions/runs/49686081083/job/153047604307) passed all 13 hosting tests. [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49686080963/job/153047603807) passed 30 tests and the browser recovery check without replaying checkout.
+
+The access review still stands for draft #302 at `57ae3014`. Preserve the integrated and live checks in 0154.

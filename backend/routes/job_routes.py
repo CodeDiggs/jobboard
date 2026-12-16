@@ -75,13 +75,16 @@ def matching_country_names(country):
     return [name for name in stored_country_names() if location_country(name).casefold() == key]
 
 
+_LARGE_MARKET_ROWS = 16_384
+
+
 def _large_market(country_names):
     # A full location-index scan is expensive for small markets. Stop the
-    # primary-workplace probe as soon as we know there are 4,096 matches.
+    # primary-workplace probe at the threshold. This only chooses a plan.
     dialect = db.engine.dialect
     if dialect.name != "sqlite" or dialect.dbapi.sqlite_version_info < (3, 35, 0):
         return False
-    probe = db.select(Job.id).where(Job.country.in_(country_names)).limit(1).offset(4095)
+    probe = db.select(Job.id).where(Job.country.in_(country_names)).limit(1).offset(_LARGE_MARKET_ROWS - 1)
     return db.session.scalar(probe) is not None
 
 
