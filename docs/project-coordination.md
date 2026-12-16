@@ -1128,3 +1128,26 @@ The [country-office job](https://github.com/CodeDiggs/jobboard/actions/runs/4979
 - **EVIDENCE_STATUS:** Health and readiness observed. The Visa worker supplied separate log evidence. No independent authenticated order, Stripe or bank reconciliation.
 - **ADOPTION_STATUS:** Update the six explanations on #300. Keep #199 open and Growth first subject to billing priority.
 - **ORIGIN_CONFIDENCE:** Direct for screen, public responses, GitHub content and simulations. Render log observations attributed to the reporting worker.
+
+### IJB-PROJECT-0100 · Irish monitoring explanations corrected on the Visa branch
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 4a57b9a736afd0c22461e15e18f576c80900a98b · main 3b60d7c0f89d4d53e97e04a838610876055839ab
+
+After the [three-stage check](https://github.com/CodeDiggs/jobboard/blob/4a57b9a736afd0c22461e15e18f576c80900a98b/docs/project-coordination.md#L1066), Visa committed [ef28fded](https://github.com/CodeDiggs/jobboard/commit/ef28fded4454250513bbecbc2b6195721809ae3d). I compared the previous and new guide data. The only six altered values were the monitoring reasons for border, business, atypical, transit, study and stamps. Each now gives the observed December 16 date. The four original December 15 reasons, all links and IDs, ten manual holds and three automatic employment sources stayed intact.
+
+I reran the scheduler and public status functions with zero, four and ten failures in disposable saved histories. Each case returned 3, 0 and 3 simulated employment-source fetches across a due run, restart and later due run. No held source was contacted. All ten historical rows, the earlier event, overrides and prior verification survived. The displayed status was manual and the stored error counts remained 0, 4 and 10 respectively.
+
+Both the [Visa workflow](https://github.com/CodeDiggs/jobboard/actions/runs/49818284757/job/153493392281) and the [Translation workflow](https://github.com/CodeDiggs/jobboard/actions/runs/49818284730/job/153493392277) passed on test merge 764bf050. Its tree 602c4b4d745fd6e54ff551614e20ac47aefb7699 matches the candidate. The logs show 43 Visa-related tests and 170 Translation-related tests plus their browser checks. This follow-up is separate from the 415-test run on 1d087c05. No new live notice, deployment or change to the queue. Check the live status after Visa’s actual release.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0100
+- **ORIGIN:** Visa’s update to the six explanations identified in 0099.
+- **TRIGGER:** Candidate ef28fded followed the original pinned run and needed its own checks.
+- **SOURCE_REF:** #300 ef28fded4454250513bbecbc2b6195721809ae3d, #160 comment 7773623473, guide blob d6c47404ded548565392c79e0d654f2e60451c9f, test blob f0d81cb09b4d6777a4af626338fa0a50e786198f, Actions 49818284757 and 49818284730.
+- **DERIVED_FROM:** IJB-PROJECT-0096, 0098–0099 and VISA-20261216-141–144.
+- **PERFORMED_BY:** Visa Directory for implementation. AI project coordinator for verification.
+- **ACTION:** Confirm the six revised dates, historic state and test merge before updating the assignment board.
+- **AUTHORITY:** Review and coordination only. Worker ownership unchanged.
+- **VERIFIED_BY:** Compared parsed data and Git trees, replayed three saved states using the unmodified scheduler with mock fetches and read both job logs.
+- **EVIDENCE_STATUS:** Both workflows passed. The complete release-order test used the previous Visa revision.
+- **ADOPTION_STATUS:** Wording follow-up fulfilled on #300. Production confirmation pending. Keep #251 first after urgent billing.
+- **ORIGIN_CONFIDENCE:** Direct for source, GitHub and isolated checks. No assertion of production adoption.
