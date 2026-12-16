@@ -73,18 +73,25 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
   const [selected, setSelected] = useState("");
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<{ text: string; pendingPlacementId?: string }>();
   const [poll, setPoll] = useState(0);
   const returned = new URLSearchParams(window.location.search).get("checkout");
   const pending = orders.data?.some(o => o.status === "pending");
   const retryOrders = orders.retry;
+  useEffect(() => {
+    // A later checkout can reuse the same draft. Retire the old notice on a confirmed transition.
+    if (message?.pendingPlacementId && orders.data &&
+        !orders.data.some(o => o.id === message.pendingPlacementId && o.status === "pending")) {
+      setMessage(undefined);
+    }
+  }, [message, orders.data]);
   useEffect(() => {
     if (returned !== "return" || !pending || poll >= 6) return;
     const timer = window.setTimeout(() => { setPoll(v => v + 1); retryOrders(); }, 4000);
     return () => window.clearTimeout(timer);
   }, [returned, pending, poll, retryOrders]);
   async function openBilling(order?: Placement) {
-    setBusy("billing"); setError(""); setMessage("");
+    setBusy("billing"); setError(""); setMessage(undefined);
     try {
       const path = order ? "/placements/" + order.id + "/payment-document" : "/billing/portal";
       const result = await privateRequest<{url: string}>(path, order ? "GET" : "POST");
@@ -96,7 +103,7 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
   }
   async function action(o: Placement, name: "checkout" | "close") {
     if (name === "close" && !window.confirm(t("End this paid placement now? It will disappear from the board and unused time will be lost."))) return;
-    setBusy(o.id); setError(""); setMessage("");
+    setBusy(o.id); setError(""); setMessage(undefined);
     try {
       const purchase = name === "checkout" ? { checkout_mode: offers?.checkout_mode } : undefined;
       const result = await privateRequest<{ url?: string; message?: string }>("/placements/" + o.id + "/" + name, "POST", purchase);
@@ -104,7 +111,11 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
         const target = new URL(result.url);
         if (target.origin !== "https://checkout.stripe.com") throw new Error("Could not verify the checkout address.");
         window.location.assign(target.href);
-      } else { setMessage(result.message ?? "Placement closed."); }
+      } else if (name === "close") {
+        setMessage({ text: result.message ?? "Placement closed." });
+      } else if (result.message) {
+        setMessage({ text: result.message, pendingPlacementId: o.id });
+      }
     } catch (e) {
       if (e instanceof ApiError && e.code === "checkout_mode_changed") onModeChanged();
       else setError(errorText(e));
@@ -117,13 +128,15 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
     {returned === "return" && <p className="muted">{t("Payment status updates here after Stripe confirms the order.")}</p>}
     {returned === "cancel" && <p className="muted">{t("You left checkout. You can resume from your placement below.")}</p>}
     {error && <p className="error-text" role="alert">{feedback(error)}</p>}
-    {message && <p className="feedback" role="status">{feedback(message)}</p>}
+    {message && !message.pendingPlacementId && <p className="feedback" role="status">{feedback(message.text)}</p>}
     {orders.failed ? <p role="alert">{t("Placements could not be loaded.")}</p> : !orders.data ? <p>{t("Loading placements…")}</p> : !orders.data.length
       ? <p className="muted">{t("Your drafts, purchases, and applicants will appear here.")}</p> :
       <ul className="records">{orders.data.map(o => <li key={o.id}>
         <div className="panel-title"><strong>{o.title}</strong><span className="order-status">{known(o.status === "test_paid" ? "Test payment" : o.status)}</span></div>
         <p>{o.company} · {known(o.plan)} · {money(o.amount, language)} · {t("{count} days", { count: o.days })}{o.ends_at ? " · " + t("Ends {date}", { date: date(o.ends_at, language) }) : ""}</p>
         {o.checkout_hold && ["draft", "pending"].includes(o.status) && <p>{feedback(o.checkout_hold)}</p>}
+        {message?.pendingPlacementId === o.id && o.status === "pending" &&
+          <p className="feedback" role="status">{feedback(message.text)}</p>}
         <div className="record-actions">{o.status === "draft" &&
           <button className="secondary-button" onClick={() => onEdit(o)}>{t("Edit draft")}</button>}{["draft", "pending"].includes(o.status) &&
           <button className="secondary-button" disabled={!offers?.checkout_ready || !offers.checkout_mode || !!o.checkout_hold || !!busy} onClick={() => void action(o, "checkout")}>{t("Open checkout")}</button>}

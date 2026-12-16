@@ -6,6 +6,7 @@ from playwright.sync_api import expect
 from marketplace_consent import login, register, run_browser_case
 from agreed_client import agreed_client
 from extensions import db
+from test_marketplace import signed_test_event
 from utils import placement_billing
 
 
@@ -89,6 +90,90 @@ def exercise_release_recovery(browser, origin, app):
             assert api.get("/api/placements", headers=owner).json[0]["status"] == "draft"
     finally:
         context.close()
+
+
+def exercise_delayed_confirmation(browser, origin, app):
+    api, owner, password, order = employer_draft(app, "delayed")
+    other = api.post("/api/placements", headers=owner, json={
+        "plan": "standard", "title": "Other pending order", "company": "Fixture employer",
+        "description": "Second listing.", "country": "US", "region": "New Jersey",
+    })
+    assert other.status_code == 201
+    other = other.json["id"]
+    orders = origin + "/api/placements"
+    receiver = app.test_client(use_cookies=False)
+    processing = "Stripe is processing your payment. Your placement will update when it settles."
+    with browser.new_context(locale="en-US", viewport={"width": 390, "height": 844}) as context, \
+            patch("utils.placement_billing.stripe_client") as provider:
+        stripe = provider.return_value.v1
+        stripe.customers.create.return_value.id = "cus_delayed"
+        sessions = stripe.checkout.sessions
+        pending = {}
+        for key in (order, other):
+            session = dict(id="cs_live_" + key, mode="payment", livemode=True, status="open",
+                           url="https://checkout.stripe.com/c/pay/fixture", client_reference_id=key,
+                           metadata={"placement": key, "attempt": "1"})
+            sessions.create.return_value.to_dict.return_value = session
+            path = f"/api/placements/{key}/checkout"
+            assert api.post(path, headers=owner, json={"checkout_mode": "live"}).status_code == 200
+            pending[key] = {**session, "status": "complete", "payment_status": "unpaid"}
+        page = context.new_page()
+        login(page, origin, "/?view=employer", "delayed@example.invalid", password)
+        page.clock.install()
+        writes = []
+        page.on("request", lambda r: writes.append((r.method, r.url)) if r.method != "GET" else None)
+        page.goto(origin + "/?view=employer&checkout=return")
+        panel = page.locator("#my-placements")
+        first = panel.locator("li").filter(has_text="Private mode check")
+        second = panel.locator("li").filter(has_text="Other pending order")
+        notice = panel.get_by_text(processing, exact=True)
+        expect(first.locator(".order-status")).to_have_text("pending")
+        expect(second.locator(".order-status")).to_have_text("pending")
+
+        def resume(row, key):
+            sessions.retrieve.return_value.to_dict.return_value = pending[key]
+            row.get_by_role("button", name="Open checkout", exact=True).click()
+            expect(row.get_by_text(processing, exact=True)).to_be_visible()
+            expect(notice).to_have_count(1)
+            expect(row.locator(".order-status")).to_have_text("pending")
+            expect(row.get_by_role("button", name="Invoice or receipt")).to_have_count(0)
+
+        def deliver(kind, obj):
+            event = signed_test_event("checkout.session." + kind, obj)
+            for _ in range(2):
+                assert receiver.post("/api/billing/webhook", **event).status_code == 200
+
+        resume(first, order)
+        paid = {**pending[order], "payment_status": "paid", "currency": "usd",
+                "amount_total": 2900, "payment_intent": "pi_delayed"}
+        deliver("async_payment_succeeded", paid)
+        with page.expect_response(lambda r: r.url == orders and r.request.method == "GET"):
+            page.clock.fast_forward(4500)
+        expect(first.locator(".order-status")).to_have_text("active")
+        expect(first.get_by_role("button", name="Invoice or receipt")).to_be_enabled()
+        expect(second.locator(".order-status")).to_have_text("pending")
+        expect(notice).to_have_count(0)
+
+        resume(second, other)
+        deliver("async_payment_failed", pending[other])
+        panel.get_by_role("button", name="Refresh", exact=True).click()
+        expect(second.locator(".order-status")).to_have_text("draft")
+        expect(second.get_by_role("button", name="Edit draft")).to_be_enabled()
+        expect(notice).to_have_count(0)
+        # A different tab can start a fresh checkout on the same draft.
+        sessions.create.return_value.to_dict.return_value = {
+            **pending[other], "id": "cs_live_new_attempt", "status": "open",
+            "metadata": {"placement": other, "attempt": "2"},
+        }
+        assert api.post(f"/api/placements/{other}/checkout", headers=owner,
+                        json={"checkout_mode": "live"}).status_code == 200
+        panel.get_by_role("button", name="Refresh", exact=True).click()
+        expect(second.locator(".order-status")).to_have_text("pending")
+        expect(notice).to_have_count(0)
+        page.clock.fast_forward(30000)
+        assert writes == [("POST", f"{orders}/{key}/checkout") for key in pending]
+        assert sessions.create.call_count == 3 and sessions.retrieve.call_count == 2
+        stripe.customers.create.assert_called_once()
 
 
 def exercise_mode_change(browser, origin, app):
@@ -217,6 +302,8 @@ if __name__ == "__main__":
     run_browser_case(exercise)
     run_browser_case(exercise_mode_change)
     run_browser_case(exercise_release_recovery)
+    run_browser_case(exercise_delayed_confirmation)
     print("Passed employer checkout readiness, retry, invoice, billing history and refund controls.")
     print("Passed stale live and test dashboards, draft preservation, and deliberate checkout after a mode change.")
     print("Passed recovery of employer reads during replacement without replaying checkout.")
+    print("Passed delayed confirmation, failed payment and a fresh retry with two pending orders.")
