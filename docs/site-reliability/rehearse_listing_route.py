@@ -6,6 +6,7 @@ PYTHONPATH=backend:backend/tests python3 -B docs/site-reliability/rehearse_listi
 import hashlib
 import os
 import sqlite3
+import sys
 import tempfile
 import time
 from contextlib import closing, nullcontext
@@ -83,23 +84,74 @@ def compare(app, client, path, market, extra, optimized):
               "raw", [(round(a, 2), round(b, 2), c) for a, b, c in values], flush=True)
 
 
-def rehearse(root):
+def repeat_visits(client, label, market):
+    # Most requests use the web page's 25 cards. Include first and later
+    # pages, the API default and a small sample. This is a test mix only.
+    visits = [(1, 25), (1, 25), (2, 25), (3, 25), (1, 5),
+              (1, 25), (1, 100), (2, 25), (3, 25), (1, 25)]
+    reference = {}
+    for page, size in dict.fromkeys(visits):
+        url = f"/api/jobs?country={market}&page={page}&page_size={size}&lang=en"
+        with patch("routes.job_routes._large_market", return_value=False):
+            reference[page, size] = url, read(client, url)[0]
+        if read(client, url)[0] != reference[page, size][1]:
+            raise ValueError(f"Warmup mismatch for {label}")
+    timings = {"original": [], "candidate": []}
+    for branch in ("original", "candidate", "candidate", "original"):
+        mode = patch("routes.job_routes._large_market", return_value=False) if branch == "original" else nullcontext()
+        with mode:
+            for key in visits:
+                url, expected = reference[key]
+                data, _, elapsed, _ = read(client, url)
+                if data != expected:
+                    raise ValueError(f"Repeat mismatch for {label} {key}")
+                timings[branch].append(elapsed)
+    for branch, times in timings.items():
+        print("Repeat mix", label, branch, "count / total ms / median ms / second slowest ms",
+              len(times), round(sum(times), 2), round(median(times), 2), round(sorted(times)[-2], 2),
+              "samples", [round(t, 2) for t in times], flush=True)
+
+
+def rehearse(root, *, repeats=False):
     path = root / "catalog.sqlite"
-    app = create_app(dict(TESTING=True, JOBBOARD_ENV="production", PUBLIC_PREVIEW=False,
+    app = create_app(dict(TESTING=True, JOBBOARD_ENV="production", PUBLIC_PREVIEW=False, TRANSLATOR_KEY="",
                           SQLALCHEMY_DATABASE_URI="sqlite:///" + str(path), LOCAL_TRANSLATION_ENABLED=False))
     populate(path)
     client = agreed_client(app)
     print("Fixture SQLite", sqlite3.sqlite_version, "catalog bytes", path.stat().st_size, flush=True)
-    for market, extra, optimized in (("SE", "", True), ("US", "", False),
-                                     ("NC", "", False), ("SE", "&visa=sponsored", False)):
-        compare(app, client, path, market, extra, optimized)
+    if repeats:
+        for market in ("SE", "US"):
+            repeat_visits(client, market, market)
+    else:
+        for market, extra, optimized in (("SE", "", True), ("US", "", False),
+                                         ("NC", "", False), ("SE", "&visa=sponsored", False)):
+            compare(app, client, path, market, extra, optimized)
     # Vary the primary row count by one at the cutover. No secondary
     # workplace in this fixture names Finland. Keep the catalog size fixed.
-    for size in (4096, _LARGE_MARKET_ROWS - 1, _LARGE_MARKET_ROWS, 32768):
+    for size in sorted({4096, _LARGE_MARKET_ROWS - 1, _LARGE_MARKET_ROWS, 24576, 32768}):
         with closing(sqlite3.connect(path)) as catalog, catalog:
             catalog.execute("UPDATE job SET country='Finland' WHERE id BETWEEN 60001 AND ?", (60000 + size,))
         print("Finland primary rows", size, flush=True)
-        compare(app, client, path, "FI", "", size >= _LARGE_MARKET_ROWS)
+        if repeats:
+            repeat_visits(client, "FI-" + str(size), "FI")
+        else:
+            compare(app, client, path, "FI", "", size >= _LARGE_MARKET_ROWS)
+    # Temporary test for the isolated Growth and Reliability backend.
+    if repeats:
+        with closing(sqlite3.connect(path)) as catalog, catalog:
+            catalog.execute("INSERT INTO job(id,title,country,region) VALUES (120001,'Sample','Germany','West')")
+            catalog.execute("INSERT INTO job_place(job_id,country,region) VALUES (120001,'SE','North')")
+        cards = client.get("/api/jobs?country=SE&page=1&page_size=25&lang=en").json["jobs"]
+        assert cards[0]["id"] == 120001 and cards[0]["country"] == "Sweden"
+        link = "/api/jobs/120001"
+        assert app.test_client().get(link + "?country=SE").status_code == 428
+        for suffix, code, name in (("", "DE", "Germany"), ("?country=DE", "DE", "Germany"),
+                                   ("?country=SE", "SE", "Sweden"), ("?country=Sweden", "SE", "Sweden")):
+            data = client.get(link + suffix).json
+            assert (data["country_code"], data["country"]) == (code, name)
+        assert client.get(link + "?country=US").status_code == 404
+        assert client.get("/api/jobs/120002?country=SE").status_code == 404
+        print("Growth integration passed secondary card, agreement gate, four detail cases and two 404s", flush=True)
     with app.app_context():
         db.session.remove()
         for engine in db.engines.values():
@@ -108,4 +160,4 @@ def rehearse(root):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="ijb-pages-", dir=Path.cwd()) as directory:
-        rehearse(Path(directory))
+        rehearse(Path(directory), repeats="--repeats" in sys.argv)
