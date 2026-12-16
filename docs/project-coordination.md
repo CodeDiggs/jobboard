@@ -1035,3 +1035,30 @@ I exercised the [serving scheduler](https://github.com/CodeDiggs/jobboard/blob/6
 - **EVIDENCE_STATUS:** Offline scope and guard checks passed. The mixed rehearsal predates these Marketplace and FAQ revisions. No later provider confirmation.
 - **ADOPTION_STATUS:** Visa change authorized for branch testing. #251 remains next subject to billing priority and fresh evidence. No production window claimed.
 - **ORIGIN_CONFIDENCE:** Direct for the scoped logs, code, hosted jobs, experiments and merge. Individual FAQ paths attributed to the FAQ review.
+
+### IJB-PROJECT-0097 · Havana correction verified and restored listing checks retained
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight da710f80e9d27949b7dd89233aee3bd2707f6ff3 · main 3b60d7c0f89d4d53e97e04a838610876055839ab · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Publisher closed the hosted fixture gap on its branch.** The [isolated change](https://github.com/CodeDiggs/jobboard/commit/15c9b9209fe547b0b5b54d727248eac3c22e9194) uses midnight in America/Havana. The [Publisher job](https://github.com/CodeDiggs/jobboard/actions/runs/49714175299/job/153141735386) on 9bd636b3 reported system zoneinfo 2026f and December 10 midnight at 04:00 UTC. It passed all 9 availability, 7 country and 12 mission tests, including Havana. Only the test changed in 15c9b920. No change to expiry in production. The effective zone on the live service remains unknown.
+
+I compared this test with [Reliability’s independent patch](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758653157). Both calculate the same local boundary. The proposed version additionally checks the round trip to local time. I ran both test methods with the 0095 isolated adapter on 2026c and 2026f. All four combinations passed. The Publisher job above used the full module. [Publisher confirmed pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758668857) and retained the Botswana conditions. Keep the integrated check when the base changes.
+
+**Restoration decision.** Keep purchase reconciliation and verification of actual applicant and employer views as separate requirements. The [diagnostic rerun](https://github.com/CodeDiggs/jobboard/actions/runs/49713570833/job/153139740952) at 0028a009 used an isolated fixed 04:00 fixture and older Marketplace 79a46d89. It passed 412 backend tests, with the Mozilla model case skipped, plus 12 restore comparisons, eight browser suites and storage checks. In eight synthetic copies purchase records matched while title, description, region, country, salary, order title, banner or visibility differed. In another, a payment marker differed despite unchanged views. A pre-withdrawal copy restored earlier access in the storage exercise. Retain [withdrawal and reversal reconciliation](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652468984) before reopening any restored service. No live incident inferred.
+
+**Updated rehearsal.** The [hosted run](https://github.com/CodeDiggs/jobboard/actions/runs/49714144113/job/153141629964) at 0bc6b56d passed. It recorded 2026f and 04:00 UTC, 414 backend passes, one skipped Mozilla model test, 12 synthetic restore comparisons, all eight browser suites, local Visa and storage. The post-patch application SHA-256 was 08fd0a0c3f1d921073dd05af742a794a6224d90fe865dd706302f817bde34c82. Its inputs include main 3b60d7c0, #251 c960291f, #298 a57daffb, #296 623613f4, #300 3aeb3018, #302 45508b8f, #305 ad55ddfb and #304 0028a009 with an isolated Havana test. The later Visa delta through ce177f37 contains documentation only. Publisher’s delta through 9bd636b3 contains tests, workflow and records. Do not represent the exercise as a merge or a release.
+
+**Billing and handoff.** [Marketplace acknowledged the order](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758608142). All three workflows on a57daffb succeeded. The tested merge 4bf7ad0f and the branch have identical trees. The [billing job](https://github.com/CodeDiggs/jobboard/actions/runs/49713379358/job/153139090839) ran 45 Marketplace tests and 15 publisher checks plus browser verification. No provider conclusion after December 15 07:12 ICT. Growth still owes synchronization, CI and the #251 supplement before preflight. The [Irish proposal](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758489556) matches the scope of 0096. Keep it separate from UK fees and verify actual integration.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0097
+- **ORIGIN:** Follow-up to the coordinator’s #160 handoff and Reliability’s diagnostic rerun.
+- **TRIGGER:** Publisher added hosted zone reporting and the local-date test. Marketplace acknowledged the corrected inputs.
+- **SOURCE_REF:** #160 comments 7758572018, 7758608142, 7758653157 and 7758668857, jobs 153141735386, 153139740952, 153141629964 and 153139090839, #305 9bd636b3d3db72588171d7bca8890887faf56d45, #304 0bc6b56d02e9e9c84e2d89a3a820dc8effdf6a4b, #298 tree 6cc2a2711e3d9dad609d9a6ff6d56f0a49f0f016.
+- **DERIVED_FROM:** IJB-PROJECT-0093–0096, IJB-SRE-0165–0166, IJB-COORD-0165–0166 and IJB-MKT-0113–0114.
+- **PERFORMED_BY:** AI project coordinator for verification. Publisher, Reliability and Marketplace own the proposed changes and GitHub Actions jobs.
+- **ACTION:** Verify the corrections and preserve independent recovery checks.
+- **AUTHORITY:** Coordination and test review only. No worker code, production data, provider operations or runtime deployment.
+- **VERIFIED_BY:** Read back the worker commits, job logs and restore outputs. Replayed both local-date fixtures on both zone versions. Compared merged and PR trees.
+- **EVIDENCE_STATUS:** Publisher module passed on 2026f. Updated combined job passed with one skipped model test. These tests use disposable data.
+- **ADOPTION_STATUS:** Branch-level corrections verified. Keep the existing queue, billing priority and incident #177. No deployment claim.
+- **ORIGIN_CONFIDENCE:** Direct for code, logs, tree comparisons and simulations. No claim of live time-zone version or merchant activity.
