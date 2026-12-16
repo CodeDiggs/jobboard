@@ -158,3 +158,81 @@ Each cell shows reference → candidate in milliseconds. The final column is the
 The integrated Flask app selected Sweden on the list for a job based in Germany with a Swedish workplace. An unsigned request without agreement was gated. Default, German, Swedish code and Swedish name detail requests selected the correct location. Both a wrong country and missing job returned 404. The combined backend also passed the country-page and simultaneous first-checkout tests. The separate [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49687635304/job/153052938330) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49687635404/job/153052939578) jobs passed on the Reliability branch.
 
 This rehearsal did not combine the Growth frontend or test a live cutover. Keep #304 in draft outside the release queue, #251 next and #177 open. Repeat the integrated checks after Growth synchronizes. Confirm the serving revision, public agreement, stable catalog and billing readiness separately from merchant events. Do not replay payment actions.
+
+## Combined release checks · IJB-SRE-0162 through 0168
+
+**Decision.** Keep [#304](https://github.com/CodeDiggs/jobboard/pull/304) in draft outside the release order. [Growth owns the next preflight](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758572018). Checkout remains the priority. The tests below cover disposable copies of proposed changes. They do not measure a live deployment, eliminate the replacement gap in [#177](https://github.com/CodeDiggs/jobboard/issues/177) or establish settlement in [#199](https://github.com/CodeDiggs/jobboard/issues/199).
+
+**Public observations on December 16, approximately 10:38–10:40 ICT.** The signed-out browser already had a visitor agreement. [Health](https://ijoboard.com/health) returned ok with preview disabled. [Plans](https://ijoboard.com/api/plans) reported live mode and readiness for checkout and the portal. Three 30-day listings cost USD 29, 59 and 99. The seven-day sponsor cost USD 49. The homepage had 132 distinct market links. Sweden showed 40,867 listings across 1,635 pages, with 25 cards on [page one](https://ijoboard.com/?country=SE) and 25 on [page two](https://ijoboard.com/?country=SE&page=2). The totals agreed with the directory. No new acceptance, checkout, payment or forced import took place. These counts describe one observation, independent of the draft.
+
+### Revisions and test boundary
+
+[Rebuild the pinned sources](site-reliability/rehearse_queue_2026_12_16.py) in a new detached worktree using a full Git checkout. The script applies only backend, frontend and root requirements changes. It checks the common ancestor of each proposal and hashes all 331 tracked inputs by path and contents. It never updates a remote branch. Keep the main revision and all seven heads available.
+
+| Component | Revision for the final local check |
+| --- | --- |
+| Main | [3b60d7c0](https://github.com/CodeDiggs/jobboard/commit/3b60d7c0f89d4d53e97e04a838610876055839ab) |
+| Growth [#251](https://github.com/CodeDiggs/jobboard/pull/251) | [c960291f](https://github.com/CodeDiggs/jobboard/commit/c960291f28a97d68aa060fd0e6a96fb25d608f0c) |
+| Marketplace [#298](https://github.com/CodeDiggs/jobboard/pull/298) | [a57daffb](https://github.com/CodeDiggs/jobboard/commit/a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99) |
+| Translation [#296](https://github.com/CodeDiggs/jobboard/pull/296) | [623613f4](https://github.com/CodeDiggs/jobboard/commit/623613f4836057051e9607e01d9956976b5e2abc) |
+| Visa [#300](https://github.com/CodeDiggs/jobboard/pull/300) | [ce177f37](https://github.com/CodeDiggs/jobboard/commit/ce177f370b32c9abaa032e71683be127c41ff12a) |
+| FAQ draft [#302](https://github.com/CodeDiggs/jobboard/pull/302) | [45508b8f](https://github.com/CodeDiggs/jobboard/commit/45508b8fa012682437da53dc909e2df8654a9063) |
+| Conditional Publisher [#305](https://github.com/CodeDiggs/jobboard/pull/305) | [9bd636b3](https://github.com/CodeDiggs/jobboard/commit/9bd636b3d3db72588171d7bca8890887faf56d45) |
+| Reliability draft, isolated only [#304](https://github.com/CodeDiggs/jobboard/pull/304) | [0028a009](https://github.com/CodeDiggs/jobboard/commit/0028a0093d67d46e60873ab93369bbe4c6d1655f) |
+
+1. The [first hosted build](https://github.com/CodeDiggs/jobboard/actions/runs/49712414508/job/153135891665) reproduced the original digest. Of 411 tests, 409 passed, one skipped and one errored. Havana used a fixed 05:00 UTC in a test already present on main. Downstream stages did not run.
+2. A [diagnostic run](https://github.com/CodeDiggs/jobboard/actions/runs/49713570833/job/153139740952) with Marketplace `79a46d89` and FAQ `45508b8f` observed 04:00 UTC with 2026f. A fixed 04:00 test in this disposable copy confirmed the cause. The backend passed 412 of 413, with one skip. All eight browser suites, local Visa, 12 restore trials and the PostgreSQL recovery exercise passed. The fixed-hour diagnostic was superseded.
+3. The [hosted local-midnight run](https://github.com/CodeDiggs/jobboard/actions/runs/49714144113/job/153141629964) used Marketplace `a57daffb`, Publisher `ad55ddfb` and Visa `3aeb3018`. It verified the application hash before and after the [test-only proposal](https://github.com/CodeDiggs/jobboard/blob/0bc6b56d02e9e9c84e2d89a3a820dc8effdf6a4b/docs/site-reliability/havana-cutoff-2026f.patch). Effective zone data came from `/usr/share/zoneinfo`, version 2026f. Havana midnight was 04:00 UTC. **414 passed and one skipped out of 415**. The single skip requires the pinned Mozilla translation models. Both Botswana availability checks, the fractional reporting boundary, publication during checkout and the large-market read passed.
+4. The [Publisher version](https://github.com/CodeDiggs/jobboard/actions/runs/49714175299/job/153141735386) and Visa documentation update arrived during the run. Only `backend/tests/test_local_mission_vacancies.py` differed among the 331 paths relative to the hosted test copy. The final local combination above needed no test patch. With 2026f North America data it passed the same 414 cases, skipped the same model test and passed all 12 restore cases. The full hosted browser exercise used the preceding test-only variant.
+
+| Application tree | SHA-256 |
+| --- | --- |
+| Hosted before test change | `bf8ba751abc25d40cca077482e5fdbc87afa062612badf13aee0569711f298c3` |
+| Hosted with independent test | `08fd0a0c3f1d921073dd05af742a794a6224d90fe865dd706302f817bde34c82` |
+| Local using Publisher’s test | `4143ef4c5332f52f59389d98503beef4844366f07c3310a98cb2e0e78b22d1d8` |
+
+**Hosted flows.** All eight suites passed for checkout, vacancy links, placements, consent, account appearance, the Hanoi campaign, FAQ and reading language. This included stale saves and checkout refusal, preserved text during review, a second session between status reads, delayed payment confirmation and recovery without replaying checkout. The FAQ exercise logged 20 guest and 20 filtered-search cases at 320 and 1,280 pixels, plus ten signed-in languages. The separate local Visa applicant and feed checks and disposable PostgreSQL 16.16 exercise passed. These are fixture results, with no publication or provider charge.
+
+### Which midnight the test means
+
+The date-only notice closes at midnight in America/Havana. The [IANA 2026f change](https://data.iana.org/time-zones/tzdb/NEWS) leaves Cuba at UTC−04 in December. I compiled the [2026f North America source](https://github.com/eggert/tz/blob/2026f/northamerica) with `zic` and switched between the two rule sets in separate Python processes. The [test-only handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758653157) and [Publisher’s own implementation](https://github.com/CodeDiggs/jobboard/blob/9bd636b3d3db72588171d7bca8890887faf56d45/backend/tests/test_local_mission_vacancies.py#L287-L305) both use an independently specified calendar date and zone. They retain the checks for one second before close, exact expiry, wrong location, missing grant and unfunded placement. The application parser is unchanged.
+
+| Zone database | December 10 midnight in UTC | Original mission tests | Reliability proposal | Publisher version |
+| --- | --- | ---: | ---: | ---: |
+| Local 2026c | 05:00 | 12 passed | 12 passed | 12 passed |
+| Compiled 2026f | 04:00 | 11 passed, 1 error | 12 passed | 12 passed |
+
+[Publisher’s own hosted job](https://github.com/CodeDiggs/jobboard/actions/runs/49714175299/job/153141735386) separately reported 2026f and 04:00 UTC, with 9 availability, 7 directory and 12 mission tests passing. The production time-zone version was not observed. Before deciding whether a serving deadline needs correction, verify the effective zone file, its version and the date conversion in the serving process. No listing error in production has been established.
+
+### Payment and access recovery
+
+[Billing handoff](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7758673541) · [Synthetic drill](site-reliability/rehearse_paid_listing_restore.py) · [Purchase checker](https://github.com/CodeDiggs/jobboard/blob/a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99/backend/scripts/check_marketplace_restore.py)
+
+The synthetic drill used a Spotlight listing and a sponsor, two employer accounts and 16,384 additional primary jobs. It compared the cards, detail, banners, owner and other employer API responses. Only disposable copies served requests. The original and candidate snapshot hashes were unchanged after each trial. All 12 outcomes matched, including the unchanged control.
+
+| Controlled modification | Cases | Purchase and grant records differed | Visible API responses differed |
+| --- | ---: | --- | --- |
+| Unmodified copy | 1 | No | No |
+| Job title, description, region, country, salary, placement title, sponsor text or inactive source | 8 | No | Yes |
+| Deadline or employer | 2 | Yes | Yes |
+| Missing payment marker | 1 | Yes | No |
+
+A financial match cannot show that a customer’s listing still displays correctly. A visible listing cannot prove the payment marker survived. Check both independently. This fixture compares response data. It cannot certify a customer database, a provider balance or a payout.
+
+In the separate disposable PostgreSQL test, two workers enforced the same withdrawal and employer isolation. A backup made **before** withdrawal restored the previously readable application and résumé. The later backup kept the withdrawal and the permitted control document. A different encryption key made both remaining documents unavailable. Keep restored copies isolated until later withdrawals and payment reversals have been reconciled, and verify both permitted and denied reads before restoring access.
+
+### Reproduction
+
+Use a fresh environment with the project dependencies and no production credentials. Set `target` to a new path outside the checkout. The final pinned version uses the Publisher test directly. No fixture patch is needed.
+
+```bash
+set -e
+root="$PWD"
+target="$(mktemp -d)/queue"
+python3 -B docs/site-reliability/rehearse_queue_2026_12_16.py "$target"
+cd "$target"
+(cd backend && python3 -B -m unittest discover -s tests -v)
+PYTHONPATH=backend:backend/tests python3 -B "$root/docs/site-reliability/rehearse_paid_listing_restore.py"
+```
+
+The [archived workflow](https://github.com/CodeDiggs/jobboard/blob/0bc6b56d02e9e9c84e2d89a3a820dc8effdf6a4b/.github/workflows/reliability-queue-rehearsal.yml) records the hosted build and remaining browser and PostgreSQL commands. Its temporary trigger and separate test proposal have been retired from the branch. Keep the checkout and recovery checks separate from any production preflight.
