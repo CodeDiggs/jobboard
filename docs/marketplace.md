@@ -55,7 +55,7 @@ Japan’s existing launch review now also covers direct applications, résumé s
 ### Verify withdrawals and payment reversals after a SQLite restore
 
 1. Agree on the recovery cutoff with Site Reliability. Keep the candidate offline and select a separately verified, consistent copy of the same board through that cutoff. Withdrawal deletes the submitted application row. An older snapshot alone cannot tell which applicants subsequently withdrew. If the later withdrawal evidence is incomplete, keep the affected applications private and record the missing interval. [Earlier withdrawal rehearsal](#two-instance-storage-and-restore-rehearsal) · [Reliability’s payment reversal rehearsal](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7641807359)
-2. Run the checker against the two SQLite snapshots. It opens both read-only and prints aggregate counts. It compares the original application ID, applicant, placement and recipient employer, as well as reversed payment intents and linked placements. It also checks that each linked reversal ended its placement and any direct job. A refund or dispute received before fulfillment can have a payment marker with no linked order. [Checker](../backend/scripts/check_marketplace_restore.py) · [SQLite backup API](https://www.sqlite.org/backup.html)
+2. Run the [checker](../backend/scripts/check_marketplace_restore.py) against the two [SQLite snapshots](https://www.sqlite.org/backup.html). It opens both read-only and prints aggregate counts. The reference and the restore must cover the same cutoff. A check against two equally stale copies can miss the same purchase or withdrawal in both.
 
    ```sh
    python backend/scripts/check_marketplace_restore.py \
@@ -63,8 +63,17 @@ Japan’s existing launch review now also covers direct applications, résumé s
      --candidate /recovery/restored.db
    ```
 
-3. Exit `0` means grant identities and reversal state match. Exit `1` identifies differences. Candidate-only grants can expose withdrawn applications. Reference-only grants can indicate a missing new application, including a later reapplication by the same person. Reconcile withdrawals by original application ID. For payment differences, match the existing same-mode provider evidence to the payment intent, including full refunds and opened disputes. Preserve partial refunds and valid purchases. Recover the confirmed changes in the isolated candidate, then run the check again. Exit `2` means the inputs could not be compared. [Stripe event processing](https://docs.stripe.com/webhooks/process-undelivered-events)
-4. Verify the affected employer roster and withdrawn attachment, the guest job or banner, and a still-consented application through the board. Record the snapshot sources, cutoff and aggregate results with Reliability. The checker covers these two Marketplace recovery concerns. File integrity, account access, the rest of the catalog and the production cutover require their own evidence.
+3. Exit `0` means the compared records match and linked reversals passed the end-time checks. Exit `1` means review the differences below. Exit `2` means the inputs could not be compared. Keep the candidate offline until discrepancies are resolved.
+
+   | Count suffix | What to verify |
+   | --- | --- |
+   | `application_grants` | Compare the original application ID, applicant, placement and recipient employer. A candidate-only grant may restore withdrawn access. A reference-only grant may be a later reapplication by the same person. |
+   | `unreversed_payments` | Check the stored payment intent independently of the order. A payment record can be missing even when the placement survived. |
+   | `paid_placements` | Check the owner, checkout session, payment intent, plan, price, term, status, dates, target country, sponsor URL, linked job and deadline. This includes closed orders, expired terms and private test purchases. A sponsor or private test order can legitimately have no job. |
+   | `reversed_payments`, `reversed_placements`, `inconsistent_reversals` | Check that each linked reversal ended the placement and any direct job. A refund or dispute received before fulfillment can have a payment record with no linked order. |
+
+4. A changed placement can count once on **each** side. A missing purchase can affect both payment and placement counts. Do not add counts to estimate sales. Reconcile the original application ID or match existing [provider evidence](https://docs.stripe.com/webhooks/process-undelivered-events) to the payment intent in the correct mode. Preserve valid purchases and partial refunds. Apply confirmed corrections only to the isolated candidate and rerun the check.
+5. Verify the affected employer roster and withdrawn attachment, a still-consented application and the guest job or banner through the board. Record the sources, cutoff and counts with Reliability. A match alone cannot establish a Stripe charge, bank receipt, file integrity, account access or a safe production cutover.
 
 ## Render deployment
 

@@ -7,7 +7,7 @@ import sqlite3
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
+from contextlib import closing, redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
@@ -26,7 +26,7 @@ from app import create_app
 from extensions import db
 from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement, PlacementPayment
 from render_app import create_web_app
-from scripts.check_marketplace_restore import compare_restore
+from scripts.check_marketplace_restore import compare_restore, main as check_restore
 from utils.local_database import private_database
 
 
@@ -766,6 +766,88 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(self.client.get(download, headers=self.employer).status_code, 404)
         self.assertEqual(self.client.get(applications, headers=self.employer).json, [])
 
+    def snapshot(self, path):
+        source_path = Path(self.temp.name) / "test.db"
+        with closing(sqlite3.connect(source_path.as_uri() + "?mode=ro", uri=True)) as source:
+            with closing(sqlite3.connect(path)) as dest:
+                source.backup(dest)
+
+    def test_restore_preserves_purchases_and_reports_only_counts(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        paid = self.checkout(self.draft("spotlight"))
+        self.snapshot(candidate)
+        self.event("checkout.session.completed", paid)
+        self.snapshot(reference)
+
+        def check(expected):
+            before = [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)]
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = check_restore(["--reference", str(reference), "--candidate", str(candidate)])
+            self.assertEqual((code, err.getvalue()), (int(bool(expected)), ""))
+            self.assertEqual(before, [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)])
+            counts = {}
+            for line in out.getvalue().splitlines():
+                self.assertRegex(line, r"^(reference|candidate)_[a-z_]+=[0-9]+$")
+                name, value = line.split("=")
+                if int(value):
+                    counts[name] = int(value)
+            self.assertEqual(counts, expected)
+
+        # The old backup still has a pending order. Neither copy has a reversal or an application.
+        check({"reference_only_unreversed_payments": 1, "reference_only_paid_placements": 1})
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": False})
+        self.event("checkout.session.completed", paid)
+        self.snapshot(candidate)
+        check({})
+        with closing(sqlite3.connect(candidate)) as copy:
+            copy.execute("DELETE FROM placement_payment")
+            copy.commit()
+        check({"reference_only_unreversed_payments": 1})
+
+        for change in (
+            "UPDATE placement SET owner_id = owner_id + 1",
+            "UPDATE placement SET amount = amount + 1",
+            "UPDATE placement SET days = days - 1",
+            "UPDATE placement SET session_id = 'different-session'",
+            "UPDATE placement SET payment_intent = 'different-intent'",
+            "DELETE FROM job WHERE id IN (SELECT job_id FROM placement)",
+            "DELETE FROM job_deadline",
+            "UPDATE job_deadline SET expires_at = expires_at + 1",
+        ):
+            with self.subTest(change=change):
+                self.snapshot(candidate)
+                with closing(sqlite3.connect(candidate)) as copy:
+                    copy.execute(change)
+                    copy.commit()
+                check({"reference_only_paid_placements": 1, "candidate_only_paid_placements": 1})
+
+    def test_restore_distinguishes_sponsor_closure_and_private_test_orders(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        sponsor = self.draft("sponsor", "")
+        self.event("checkout.session.completed", self.checkout(sponsor))
+        self.app.config["JOBBOARD_ENV"] = "production"
+        self.event("checkout.session.completed", self.checkout(self.draft("standard")))
+        self.snapshot(candidate)
+        closed = self.client.post(f"/api/placements/{sponsor['id']}/close", headers=self.employer)
+        self.assertEqual(closed.status_code, 200)
+        self.snapshot(reference)
+        changed = {"reference_only_paid_placements": 1, "candidate_only_paid_placements": 1}
+        self.assertEqual({k: v for k, v in compare_restore(reference, candidate).items() if v}, changed)
+        self.snapshot(candidate)
+        self.assertFalse(any(compare_restore(reference, candidate).values()))
+        for change in ("UPDATE placement SET country = 'JP' WHERE status = 'closed'",
+                       "UPDATE placement SET url = 'https://different.example/' WHERE status = 'closed'",
+                       "UPDATE placement SET status = 'active' WHERE status = 'test_paid'"):
+            with self.subTest(change=change):
+                self.snapshot(candidate)
+                with closing(sqlite3.connect(candidate)) as copy:
+                    copy.execute(change)
+                    copy.commit()
+                self.assertEqual({k: v for k, v in compare_restore(reference, candidate).items() if v}, changed)
+
     def test_restore_withdrawal_and_payment_reversal(self):
         order = self.draft("spotlight")
         paid = self.checkout(order)
@@ -788,11 +870,6 @@ class MarketplaceTests(unittest.TestCase):
         folder = Path(self.temp.name)
         reference, candidate = folder / "verified copy.db", folder / "candidate.db"
 
-        def snapshot(path):
-            with closing(sqlite3.connect((folder / "test.db").as_uri() + "?mode=ro", uri=True)) as source:
-                with closing(sqlite3.connect(path)) as dest:
-                    source.backup(dest)
-
         def apply_changes(client):
             response = client.delete("/api/me/applications/" + withdrawn, headers=self.seeker)
             self.assertEqual(response.status_code, 200)
@@ -802,13 +879,15 @@ class MarketplaceTests(unittest.TestCase):
                               ("charge.dispute.created", {"payment_intent": "pi_fixture_unfulfilled"})):
                 self.assertEqual(client.post("/api/billing/webhook", **signed_test_event(kind, obj)).status_code, 200)
 
-        snapshot(candidate)
+        self.snapshot(candidate)
         apply_changes(self.client)
-        snapshot(reference)
+        self.snapshot(reference)
         before = [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)]
         differences = compare_restore(reference, candidate)
         self.assertEqual({k: v for k, v in differences.items() if v}, {
             "candidate_only_application_grants": 1,
+            "candidate_only_unreversed_payments": 1,
+            "candidate_only_paid_placements": 1,
             "reference_only_reversed_payments": 2,
             "reference_only_reversed_placements": 1,
         })
