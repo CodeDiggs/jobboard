@@ -1,4 +1,4 @@
-"""Compare application grants, purchases and reversals in two offline SQLite snapshots."""
+"""Compare grants, purchases, reversals and optional paid listing data in offline SQLite snapshots."""
 import argparse
 import sqlite3
 import sys
@@ -6,6 +6,8 @@ import time
 from contextlib import closing
 from pathlib import Path
 
+
+PAID_FILTER = "WHERE p.status IN ('active', 'closed', 'test_paid')"
 
 RECORDS = {
     "application_grants": """
@@ -25,14 +27,37 @@ RECORDS = {
         FROM {schema}.placement AS p
         LEFT JOIN {schema}.job AS j ON j.id = p.job_id
         LEFT JOIN {schema}.job_deadline AS deadline ON deadline.job_id = p.job_id
-        WHERE p.status IN ('active', 'closed', 'test_paid')
-    """,
+    """ + PAID_FILTER,
     "reversed_payments": """
         SELECT payment_intent FROM {schema}.placement_payment WHERE reversed = 1
     """,
     "reversed_placements": """
         SELECT id, payment_intent, job_id FROM {schema}.placement WHERE status = 'reversed'
     """,
+}
+
+# Employer orders and public jobs store separate copies of some fields. Compare each
+# with the same snapshot record, not with each other. A sponsor may have no job.
+LISTING_RECORDS = {
+    "paid_listing_content": """
+        SELECT p.id, p.title, p.company, p.description, p.region, p.salary_text,
+               j.id, j.title, j.description, j.country, j.region, j.apply_url,
+               j.salary, j.currency, j.visa_type, origin.source, origin.active
+        FROM {schema}.placement AS p
+        LEFT JOIN {schema}.job AS j ON j.id = p.job_id
+        LEFT JOIN {schema}.job_origin AS origin ON origin.job_id = j.id
+    """ + PAID_FILTER,
+    # Compare child rows separately so extra locations cannot multiply benefit counts.
+    "paid_listing_places": """
+        SELECT p.id, place.country, place.region
+        FROM {schema}.placement AS p
+        JOIN {schema}.job_place AS place ON place.job_id = p.job_id
+    """ + PAID_FILTER,
+    "paid_listing_support": """
+        SELECT p.id, fact.kind
+        FROM {schema}.placement AS p
+        JOIN {schema}.job_support_fact AS fact ON fact.job_id = p.job_id
+    """ + PAID_FILTER,
 }
 
 # A refund or dispute can arrive before fulfillment and have no linked placement yet.
@@ -48,7 +73,7 @@ INCONSISTENT_REVERSALS = """
 """
 
 
-def compare_restore(reference: Path, candidate: Path) -> dict[str, int]:
+def compare_restore(reference: Path, candidate: Path, *, include_listing_content=False) -> dict[str, int]:
     """Return aggregate differences against an independently verified reference."""
     if reference.samefile(candidate):
         raise ValueError("The reference and candidate must be separate files.")
@@ -61,7 +86,8 @@ def compare_restore(reference: Path, candidate: Path) -> dict[str, int]:
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
         now = int(time.time())
-        for name, query in RECORDS.items():
+        records = RECORDS | LISTING_RECORDS if include_listing_content else RECORDS
+        for name, query in records.items():
             for left, right in (("candidate", "reference"), ("reference", "candidate")):
                 difference = query.format(schema=left) + " EXCEPT " + query.format(schema=right)
                 counts[f"{left}_only_{name}"] = db.execute(
@@ -74,13 +100,15 @@ def compare_restore(reference: Path, candidate: Path) -> dict[str, int]:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
-        "Exit 0 for matching grants, purchases and reversals, 1 for differences, or 2 for unusable inputs."))
+        "Exit 0 for matching records, 1 for differences, or 2 for unusable inputs."))
     parser.add_argument("--reference", type=Path, required=True,
                         help="Trusted, consistent snapshot covering changes through the recovery cutoff")
     parser.add_argument("--candidate", type=Path, required=True, help="Separate, offline restored snapshot")
+    parser.add_argument("--include-listing-content", action="store_true",
+                        help="Also compare stored paid listings and banners. Verify rendered views separately.")
     args = parser.parse_args(argv)
     try:
-        counts = compare_restore(args.reference, args.candidate)
+        counts = compare_restore(args.reference, args.candidate, include_listing_content=args.include_listing_content)
     except ValueError as error:
         print(error, file=sys.stderr)
         return 2

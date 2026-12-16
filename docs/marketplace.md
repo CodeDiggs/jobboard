@@ -66,8 +66,11 @@ Japan’s existing launch review now also covers direct applications, résumé s
    ```sh
    python backend/scripts/check_marketplace_restore.py \
      --reference /recovery/verified-through-cutoff.db \
-     --candidate /recovery/restored.db
+     --candidate /recovery/restored.db \
+     --include-listing-content
    ```
+
+   Include the flag when checking paid listings. Without it, the checker keeps the original grant, purchase and reversal checks. In the [recovery rehearsal](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7758673541), those records still matched after a job disappeared from the applicant view. If a required table is missing, record the gap and obtain a compatible snapshot before accepting the result.
 
 3. Exit `0` means the compared records match and linked reversals passed the end-time checks. Exit `1` means review the differences below. Exit `2` means the inputs could not be compared. Keep the candidate offline until discrepancies are resolved.
 
@@ -76,10 +79,13 @@ Japan’s existing launch review now also covers direct applications, résumé s
    | `application_grants` | Compare the original application ID, applicant, placement and recipient employer. A candidate-only grant may restore withdrawn access. A reference-only grant may be a later reapplication by the same person. |
    | `unreversed_payments` | Check the stored payment intent independently of the order. A payment record can be missing even when the placement survived. |
    | `paid_placements` | Check the owner, checkout session, payment intent, plan, price, term, status, dates, target country, sponsor URL, linked job and deadline. This includes closed orders, expired terms and private test purchases. A sponsor or private test order can legitimately have no job. |
+   | `paid_listing_content` | With the flag, compare each paid order and linked job against its own reference. Check the title, employer, description, region, pay, country, application link, visa type and source name and active flag. Sponsor text is stored on the order. |
+   | `paid_listing_places`, `paid_listing_support` | With the flag, check each additional workplace and each recorded benefit or permit category for paid jobs. Drafts and unrelated publisher jobs are outside this comparison. |
    | `reversed_payments`, `reversed_placements`, `inconsistent_reversals` | Check that each linked reversal ended the placement and any direct job. A refund or dispute received before fulfillment can have a payment record with no linked order. |
 
 4. A changed placement can count once on **each** side. A missing purchase can affect both payment and placement counts. Do not add counts to estimate sales. Reconcile the original application ID or match existing [provider evidence](https://docs.stripe.com/webhooks/process-undelivered-events) to the payment intent in the correct mode. Preserve valid purchases and partial refunds. Apply confirmed corrections only to the isolated candidate and rerun the check.
-5. Verify the affected employer roster and withdrawn attachment, a still-consented application and the guest job or banner through the board. Record the sources, cutoff and counts with Reliability. A match alone cannot establish a Stripe charge, bank receipt, file integrity, account access or a safe production cutover.
+5. Verify the board separately on disposable copies with external calls disabled. Compare the guest card, job detail and banners for the target market, then the purchasing employer’s dashboard and an unrelated employer’s dashboard. Confirm that the withdrawn application and attachment remain inaccessible and that a still-consented application works. Matching stored content cannot prove that time limits, source policy or rendering will show the right ad.
+6. Record the sources, cutoff, counts and view results with Reliability. A match alone cannot establish a Stripe charge, bank receipt, file integrity, account access or a safe production cutover.
 
 ## Render deployment
 

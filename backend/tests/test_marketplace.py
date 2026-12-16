@@ -891,6 +891,23 @@ class MarketplaceTests(unittest.TestCase):
             with closing(sqlite3.connect(path)) as dest:
                 source.backup(dest)
 
+    def check_restore_counts(self, expected, *options):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        before = [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)]
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = check_restore(["--reference", str(reference), "--candidate", str(candidate), *options])
+        self.assertEqual((code, err.getvalue()), (int(bool(expected)), ""))
+        self.assertEqual(before, [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)])
+        counts = {}
+        for line in out.getvalue().splitlines():
+            self.assertRegex(line, r"^(reference|candidate)_[a-z_]+=[0-9]+$")
+            name, value = line.split("=")
+            counts[name] = int(value)
+        self.assertEqual({k: v for k, v in counts.items() if v}, expected)
+        return counts
+
     def test_restore_preserves_purchases_and_reports_only_counts(self):
         folder = Path(self.temp.name)
         reference, candidate = folder / "verified copy.db", folder / "candidate.db"
@@ -898,21 +915,7 @@ class MarketplaceTests(unittest.TestCase):
         self.snapshot(candidate)
         self.event("checkout.session.completed", paid)
         self.snapshot(reference)
-
-        def check(expected):
-            before = [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)]
-            out, err = io.StringIO(), io.StringIO()
-            with redirect_stdout(out), redirect_stderr(err):
-                code = check_restore(["--reference", str(reference), "--candidate", str(candidate)])
-            self.assertEqual((code, err.getvalue()), (int(bool(expected)), ""))
-            self.assertEqual(before, [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)])
-            counts = {}
-            for line in out.getvalue().splitlines():
-                self.assertRegex(line, r"^(reference|candidate)_[a-z_]+=[0-9]+$")
-                name, value = line.split("=")
-                if int(value):
-                    counts[name] = int(value)
-            self.assertEqual(counts, expected)
+        check = self.check_restore_counts
 
         # The old backup still has a pending order. Neither copy has a reversal or an application.
         check({"reference_only_unreversed_payments": 1, "reference_only_paid_placements": 1})
@@ -941,6 +944,86 @@ class MarketplaceTests(unittest.TestCase):
                     copy.execute(change)
                     copy.commit()
                 check({"reference_only_paid_placements": 1, "candidate_only_paid_placements": 1})
+
+    def test_restore_checks_paid_content_separately_from_purchases(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        for order in (self.draft("spotlight"), self.draft("sponsor", "")):
+            self.event("checkout.session.completed", self.checkout(order))
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        option = "--include-listing-content"
+        self.assertIn("candidate_only_paid_listing_content", self.check_restore_counts({}, option))
+        changed = {"candidate_only_paid_listing_content": 1, "reference_only_paid_listing_content": 1}
+        for change in (
+            "UPDATE job SET title='Different' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE job SET description='Different' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE job SET region='West' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE job SET country='Germany' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE job SET apply_url='https://different.example/' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE placement SET salary_text=NULL WHERE plan='spotlight'",
+            "UPDATE placement SET title='Different' WHERE plan='spotlight'",
+            "UPDATE placement SET company='Different' WHERE plan='sponsor'",
+            "UPDATE placement SET description='Different' WHERE plan='sponsor'",
+            "INSERT INTO job_origin(job_id,source,external_id,active) "
+            "SELECT job_id,'platsbanken','fixture',0 FROM placement WHERE plan='spotlight'",
+        ):
+            with self.subTest(change=change):
+                self.snapshot(candidate)
+                with closing(sqlite3.connect(candidate)) as copy, copy:
+                    self.assertEqual(copy.execute(change).rowcount, 1)
+                self.assertNotIn("candidate_only_paid_listing_content", self.check_restore_counts({}))
+                self.check_restore_counts(changed, option)
+
+        # An existing source can hide a previously visible job without changing its name.
+        for path, active in ((reference, 1), (candidate, 0)):
+            self.snapshot(path)
+            with closing(sqlite3.connect(path)) as copy, copy:
+                copy.execute("INSERT INTO job_origin(job_id,source,external_id,active) "
+                             "SELECT job_id,'platsbanken','fixture',? FROM placement WHERE plan='spotlight'",
+                             (active,))
+        self.check_restore_counts(changed, option)
+
+    def test_restore_limits_additional_locations_and_support_to_paid_listings(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        self.event("checkout.session.completed", self.checkout(self.draft("spotlight")))
+        self.draft("standard")
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        option = "--include-listing-content"
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            self.assertEqual(copy.execute("UPDATE placement SET title='Edited draft' WHERE status='draft'").rowcount, 1)
+            self.assertEqual(copy.execute("UPDATE job SET title='Unrelated' WHERE title='Legacy vacancy'").rowcount, 1)
+            copy.execute("INSERT INTO job_place(job_id,country,region) "
+                         "SELECT id,'Germany','Berlin' FROM job WHERE title='Unrelated'")
+            copy.execute("INSERT INTO job_support_fact(job_id,kind) SELECT id,'fixture' FROM job WHERE title='Unrelated'")
+        self.check_restore_counts({}, option)
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            copy.executemany("INSERT INTO job_place(job_id,country,region) "
+                             "SELECT job_id,'Germany',? FROM placement WHERE plan='spotlight'",
+                             [("Berlin",), ("Bonn",)])
+            copy.execute("INSERT INTO job_support_fact(job_id,kind) "
+                         "SELECT job_id,'fixture' FROM placement WHERE plan='spotlight'")
+            copy.execute("DELETE FROM placement_payment")
+        self.check_restore_counts({"candidate_only_paid_listing_places": 2,
+                                   "candidate_only_paid_listing_support": 1,
+                                   "reference_only_unreversed_payments": 1}, option)
+
+    def test_restore_missing_content_table_fails_only_when_requested(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            copy.execute("DROP TABLE job_origin")
+        self.check_restore_counts({})
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = check_restore(["--reference", str(reference), "--candidate", str(candidate),
+                                  "--include-listing-content"])
+        self.assertEqual((code, out.getvalue()), (2, ""))
+        self.assertEqual(err.getvalue().strip(), "Could not read the Marketplace tables from both snapshots.")
 
     def test_restore_distinguishes_sponsor_closure_and_private_test_orders(self):
         folder = Path(self.temp.name)
