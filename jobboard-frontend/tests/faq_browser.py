@@ -5,6 +5,8 @@ from playwright.sync_api import expect
 
 from marketplace_consent import run_browser_case, register, login
 from agreed_client import agreed_client
+from extensions import db
+from models import Job, JobSupportFact
 from routes.faq import DATA
 from routes.visa_directory import UI as VISA_UI
 from routes.visitor_terms import RECEIPT, TEXT as TERMS
@@ -182,6 +184,73 @@ def open_document(page, control, url, language):
     expect(page).to_have_url(url)
 
 
+def seed_search(app):
+    # The first (oldest) match is alone on page two. Each extra row would
+    # appear if the visitor lost one of the three filters on the way back.
+    def listing(number, region="Ontario", facts=("sponsored", "housing-offered")):
+        return Job(title=f"CA-{number:04d}", country="Canada", region=region,
+                   apply_url=f"https://employer.invalid/{number}",
+                   support_facts=[JobSupportFact(kind=kind) for kind in facts])
+
+    with app.app_context():
+        db.session.add_all([listing(n) for n in range(1, 27)])
+        db.session.add_all([listing(27, region="Alberta"), listing(28, facts=("sponsored",)),
+                            listing(29, facts=("housing-offered",))])
+        db.session.commit()
+
+
+def check_search_return(page, origin, language, receipt):
+    # Browse jobs starts a new search. Back from the guide must restore
+    # the exact results URL without copying filters into the public FAQ.
+    page.locator("#search > summary").click()
+    open_document(page, page.locator("#search a[href='/']"), origin + "/", language)
+    visa = page.locator('select[name="visa"]')
+    housing = page.locator('select[name="housing"]')
+    visa.select_option("sponsored")
+    housing.select_option("offered")
+    page.locator('a.country-card[href*="country=CA"]').click()
+    expect(page.locator(".page-heading h1")).to_be_visible()
+    if page.locator(".mobile-locations").is_visible():
+        page.locator(".mobile-locations").click()
+    page.get_by_role("button", name="Ontario", exact=True).click()
+    expect(page.locator(".breadcrumb")).to_contain_text("Ontario")
+    page.locator(".pagination").get_by_role("button", name=ui_text(language, "Next"), exact=True).click()
+    title = page.locator(".job-card .job-title")
+    expect(title).to_have_text(["CA-0001"])
+    results = page.url
+    assert parse_qs(urlsplit(results).query) == {
+        "country": ["CA"], "region": ["Ontario"], "visa": ["sponsored"], "housing": ["offered"], "page": ["2"],
+    }
+
+    for area, question in ((".workspace-header", "apply"), (".workspace-footer", "available")):
+        link = page.locator(f"{area} a[href='/faq']")
+        expect(link).to_be_in_viewport()
+        open_document(page, link, origin + "/faq", language)
+        check_faq(page, language)
+        page.locator(f"#{question} > summary").press("Enter")
+        expect(page.locator(f"#{question} .faq-answer")).to_be_visible()
+        page.go_back()
+        expect(page).to_have_url(results)
+        expect(page.locator("select.language-choice")).to_have_value(language)
+        expect(page.locator(".breadcrumb")).to_contain_text("Ontario")
+        expect(visa).to_have_value("sponsored")
+        expect(housing).to_have_value("offered")
+        expect(page.locator(".pagination span")).to_have_text(
+            ui_text(language, "Page {page} of {pages}", page=2, pages=2))
+        expect(title).to_have_text(["CA-0001"])
+        assert cookie(page.context, RECEIPT) == receipt
+
+    title.click()
+    dialog = page.get_by_role("dialog")
+    expect(dialog.locator("h2")).to_have_text("CA-0001")
+    expect(dialog.get_by_role("button", name=ui_text(language, "Log in to apply"), exact=True)).to_be_visible()
+    dialog.get_by_role("button", name=ui_text(language, "Close"), exact=True).click()
+    expect(page).to_have_url(results)
+    open_document(page, page.locator(".workspace-header a[href='/faq']"), origin + "/faq", language)
+    check_faq(page, language)
+    print(f"FAQ filtered jobs return passed: {language} at {page.viewport_size['width']}px", flush=True)
+
+
 def exercise_guest(context, origin, language, scheme):
     page = context.new_page()
     page.goto(origin + "/faq")
@@ -240,6 +309,7 @@ def exercise_guest(context, origin, language, scheme):
             "button", name=ui_text(language, "Log in"), exact=True)).to_be_visible()
         page.locator(f"{area} a[href='/faq']").click()
         check_faq(page, language)
+    check_search_return(page, origin, language, receipt)
     page.locator(".faq-language select").select_option("auto")
     page.locator(".faq-language button").click()
     expect(page.locator("html")).to_have_attribute("lang", "en")
@@ -272,6 +342,7 @@ def exercise_account(browser, origin, app):
 
 def exercise(browser, origin, app):
     assert set(SAMPLES) == set(LANGUAGES)
+    seed_search(app)
     exercise_system_only(browser, origin)
     for width, height, scheme in ((320, 740, "light"), (1280, 900, "dark")):
         for language in LANGUAGES:
