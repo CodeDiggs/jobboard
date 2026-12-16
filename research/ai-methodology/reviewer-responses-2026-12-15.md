@@ -135,3 +135,137 @@ VERIFIED_BY: The researcher checked the first report at d12310369431621e57a5fbd8
 EVIDENCE_STATUS: Review 11 dispositions and subsequent project submissions checked. No external closure of G1 observed at this checkpoint.  
 ADOPTION_STATUS: Retrospective notation added to research/ai-methodology/reviewer-responses-2026-12-15.md. Original conclusions remain subject to the dated qualifications. No new case, publication or release decision.  
 ORIGIN_CONFIDENCE: High for retrieved versions and the current correction. Historical authorship and execution retain their source qualifications.
+
+## Reviewer response batch 4 · Where review evidence survives
+
+December 16, 2026 · Research stream `jobboard-methodology` · `research/ai-methodology` · IJB-METHOD-0070 and 0071
+
+**IJB-EXT-011-R1 · Retain the formal review finding. Qualify the channel.** An issue comment can preserve an inspection, and an ordinary PR discussion can connect a proposal to a change. Neither establishes an independent approval stage. This is a supplement to the existing cases.
+
+### What the historical count measures
+
+The December 15 table for numbers 191–299 at about 00:40 UTC has 101 PRs, 96 merged and five open. Recounting it yields zero submitted reviews and zero review comments in those columns. It has no column for everyday issue or PR discussion. The cutoff matters. [#293](https://github.com/CodeDiggs/jobboard/pull/293) was open in that table and merged at 01:05:45 UTC. Its [later notation supplement](https://github.com/CodeDiggs/jobboard/pull/293#issuecomment-7720970203) is a separate event.
+
+A [December 14 coordination comment](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7688293597) at 05:09:09 UTC and [IJB-PROJECT-0067](https://github.com/CodeDiggs/jobboard/blob/80c5dbe74df6a037eaa8ee20b17d8fd96163b682/docs/project-coordination.md#L390-L394) document a coordinator inspection of #293. The account of the review is on GitHub, outside the formal review interface. I checked two claims against the importer. It filters rows before the SQLite comparison, then removes **every** current ID from the missing set, including unchanged rows. The [reviewed file](https://github.com/CodeDiggs/jobboard/blob/6bdcea09b894fd7adf425b230e07f8f644035b5c/backend/utils/import_jobs.py#L254-L280), [final PR file](https://github.com/CodeDiggs/jobboard/blob/bba01cee7f344cdbc8066368ad343079367c088a/backend/utils/import_jobs.py#L254-L280) and [merged file](https://github.com/CodeDiggs/jobboard/blob/65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d/backend/utils/import_jobs.py#L254-L280) share blob `98a19a01e1d4daa160d1beeb1aaa706c5ce7ffde`. This supports the technical description. It cannot establish who inspected it, whether that person ran tests, or whether the review changed the code.
+
+### Separate observation of PRs 300–305
+
+I inspected the next six consecutive PR numbers on December 16 at approximately 00:55–01:00 UTC. This is a sample by number. It does not extend the earlier census to a common date. The six returned no submitted reviews or inline review threads. I reconciled the IDs and text of 24 ordinary replies across the PR and issue-comment views, then included six PR descriptions. Five replies were on #300 and 19 on #302. No ordinary replies appeared on the other four.
+
+| PR | State when read | Descriptions and replies | Twelve-field blocks | Distinct declared IDs | IDs missing from inspected registers |
+|---|---|---:|---:|---:|---:|
+| [#300](https://github.com/CodeDiggs/jobboard/pull/300) | Open | 6 | 8 | 10 | 1 |
+| [#301](https://github.com/CodeDiggs/jobboard/pull/301) | Merged | 1 | 2 | 2 | 0 |
+| [#302](https://github.com/CodeDiggs/jobboard/pull/302) | Draft | 20 | 20 | 21 | 6 |
+| [#303](https://github.com/CodeDiggs/jobboard/pull/303) | Merged | 1 | 1 | 1 | 0 |
+| [#304](https://github.com/CodeDiggs/jobboard/pull/304) | Draft | 1 | 1 | 1 | 0 |
+| [#305](https://github.com/CodeDiggs/jobboard/pull/305) | Open | 1 | 1 | 1 | 0 |
+| Total | 2 merged, 4 open including drafts | 30 | 33 | 36 | 7 |
+
+All 33 blocks had a value under every required label. I counted only IDs declared under PROVENANCE_ID, expanded explicit ranges and paired IDs, and ignored parenthetical history and dependencies. Each of the 36 IDs appeared once in these declarations. **29 matched a populated entry. For 23 of 30 posts, every declared ID matched.** A complete set of labels does not verify a claim or its attribution.
+
+The unmatched IDs were [VISA-20261216-130](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7754165463) and six Translation declarations on #302, IJB-TR-0145, 0146, 0147, 0148, 0150 and 0153. These gaps apply only to the revisions below. A post can precede its register entry. The older 46-ID audit and its six remaining translation IDs retain their own denominator. The Visa entry here is distinct from the earlier #280 entry.
+
+**Registers inspected**  
+[Visa](https://github.com/CodeDiggs/jobboard/blob/3aeb301895255c6b59d00c1053a8f919c473b597/docs/visa-provenance.jsonl) · [Translation](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl) · [FAQ](https://github.com/CodeDiggs/jobboard/blob/57ae3014588d2f48e5f31f13979b7ee6a44000fe/docs/faq-provenance.jsonl) · [Oversight](https://github.com/CodeDiggs/jobboard/blob/501fa9e717311ece6baef5d39014c7a2687f61bc/docs/project-coordination.md#L522-L605) · [Marketplace](https://github.com/CodeDiggs/jobboard/blob/42107648875c101a94a4aa91ac784c0a4537a19c/docs/marketplace-provenance.jsonl) · [Publisher](https://github.com/CodeDiggs/jobboard/blob/dd256c0908963efd8192e4645b62c8b5bc6845a2/docs/coordination-provenance.jsonl) · [Reliability](https://github.com/CodeDiggs/jobboard/blob/74aa03e5155602616bdfca9b39c91356cad50ab4/docs/site-reliability-provenance.jsonl)
+
+<details>
+<summary>Recheck the 30 text records and their declared IDs</summary>
+
+Bold IDs lacked a match at the pinned revision. Hash each exact UTF-8 body without trimming. In the displayed order, join the PR number, literal body or numeric reply ID, and lowercase SHA-256 with commas. End each line with LF, including the last. The resulting SHA-256 is `75caf79790f56792e2eda649ac8f8f347202bd6560d5f46b79ae7471411bbfa2`. The hashes preserve a check on edits without reproducing participants’ text.
+
+| PR | Item | Blocks | Declared IDs | Body SHA-256 |
+|---|---|---:|---|---|
+| 300 | [body](https://github.com/CodeDiggs/jobboard/pull/300) | 1 | VISA-20261216-128 | `174ee9a1cdbc90c10b3f8c62ffcb475cfb6b3138da67e17de96f1fe37f1117e1` |
+| 300 | [7719576749](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7719576749) | 1 | VISA-20261215-117, VISA-20261215-118, VISA-20261215-119 | `9d4e13cd880a5b3f03c43b537f99e07b78a6e81b87089458f859983fa8504e56` |
+| 300 | [7720960594](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7720960594) | 3 | VISA-20261215-120, VISA-20261215-121, VISA-20261215-122 | `f5a8de94682d9734b65e036cef78c6ee7fd533944af86da3384bcca93cb8bc59` |
+| 300 | [7721049861](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7721049861) | 1 | VISA-20261215-123 | `f85f3524026f937bbd9aab66a605643d52e1c103f9d79199679bafe65c8c5aa2` |
+| 300 | [7753982525](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7753982525) | 1 | VISA-20261216-127 | `3151d28317c21576d94b816de384b6cd97d8a732275d57e2ac4d42eb64031266` |
+| 300 | [7754165463](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7754165463) | 1 | **VISA-20261216-130** | `be91af009b7bc7945e6cdbbb4bdda82da596dc20aad61c95de99d68d58ebfff2` |
+| 301 | [body](https://github.com/CodeDiggs/jobboard/pull/301) | 2 | IJB-PROJECT-0081, IJB-PROJECT-0078 | `f70191dbd8d6de906cc0934b71d67cd6e9625c9b9b0454fcc06831ca1f3427fe` |
+| 302 | [body](https://github.com/CodeDiggs/jobboard/pull/302) | 1 | IJB-FAQ-0003 | `5cdc2e905d19ba65623b422a4f9b6c9d41e958ce3d7d73bf093eb0c1f7728780` |
+| 302 | [7723732613](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723732613) | 1 | **IJB-TR-0145** | `683fa225b2c54b87d006e2de7c30ef1e0d91977c5e3820edc6a15c558e788420` |
+| 302 | [7723737955](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723737955) | 1 | **IJB-TR-0146** | `3e5c55026d113b6fbe5707815e6cc54040df00a22351e041f8b717d9846cfdf8` |
+| 302 | [7723848018](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723848018) | 1 | **IJB-TR-0147** | `f08c4699d1183ae3c0d5fa211bc24a66bb03194e71f460d9e950abec39bdbfae` |
+| 302 | [7724479786](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7724479786) | 1 | IJB-FAQ-0007, IJB-FAQ-0008 | `f2747fde32e8914a4f29429ea5b821a71fe9212f06453ee1e0f6260604dc31a3` |
+| 302 | [7724686983](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7724686983) | 1 | IJB-FAQ-0009 | `b59209f997f91a171ec5ba703d92e084fcc1e22e42814a9066855bd75e022972` |
+| 302 | [7724885681](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7724885681) | 1 | IJB-FAQ-0010 | `b238f7326bc57f4b6f2d9bdc8d3b3b6890e8705eff4406e4d43a11056b87b766` |
+| 302 | [7724955236](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7724955236) | 1 | IJB-FAQ-0011 | `2b3a74bc40cc464d1faf1765ad67c2af839b597315a58250e56e22827b4d3228` |
+| 302 | [7725014633](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725014633) | 1 | **IJB-TR-0148** | `4b07bb4358bea85a7aa8e9dc1fd27c99fddda26926c4dc1148c712644b05705c` |
+| 302 | [7725017913](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725017913) | 1 | IJB-FAQ-0012 | `1aee8b95f58ba74340abb88bb7ed157eed83ca97ffb91ffa59c84ad8e9b14206` |
+| 302 | [7725032692](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725032692) | 1 | VISA-20261215-125 | `20ce51e953cfc8dea3783691ffc0550404ef94777253a144d310f512a30d1662` |
+| 302 | [7725103400](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725103400) | 1 | IJB-MKT-0097 | `857d99006c143c75e3d7b023c9e2fe69e8272822685ee7c33f58beca55169252` |
+| 302 | [7754034845](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754034845) | 1 | IJB-MKT-0100 | `bb1c91c17eb745c1bd1b50a509559dd1d96aeb43794edc2b251e1958310b2d2f` |
+| 302 | [7754089872](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754089872) | 1 | IJB-FAQ-0015 | `775d98edc697ddbd5781c1f21f60034dd4b2b89af30447d8b6623b797a615fdd` |
+| 302 | [7754100468](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754100468) | 1 | **IJB-TR-0150** | `53d79dc134aa3b202f835d8d847bceea6a5bc18183b45d8cd6199dd3290a43fd` |
+| 302 | [7754120002](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754120002) | 1 | IJB-SRE-0154 | `92dcd07f1d45116ea9d782e60d2d8b198b82a42c32f3ec85282b8137ecf8fc29` |
+| 302 | [7754269777](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754269777) | 1 | IJB-COORD-0153 | `32e5ee187d83019539ecd48051d077877e5b823392ac275a3869783595f061d2` |
+| 302 | [7754965760](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754965760) | 1 | IJB-FAQ-0018 | `112f0e9217f7c2ec91b8ac62d4310002f5ca1a8e42f0ca44fbc944ae1e908063` |
+| 302 | [7755033054](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7755033054) | 1 | IJB-SRE-0158 | `029eaa095badb46285a7009ef96b78783a73bc08367a89a1cc0f755a52ba7a19` |
+| 302 | [7755095066](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7755095066) | 1 | **IJB-TR-0153** | `b564ba76c5cf30cf4df950ef981a7b21e7a9fed78d4b52a4858b5c5d67041e61` |
+| 303 | [body](https://github.com/CodeDiggs/jobboard/pull/303) | 1 | IJB-COORD-0154 | `858aad166b25dda2f4639e85f7516cf3add0c0edbd153cd167f2e54dd02fcdae` |
+| 304 | [body](https://github.com/CodeDiggs/jobboard/pull/304) | 1 | IJB-SRE-0156 | `3d010f5cb4a7d330032b32120904e3cb7a0ccb57199f0a71e9d646a0b30fb1f3` |
+| 305 | [body](https://github.com/CodeDiggs/jobboard/pull/305) | 1 | IJB-COORD-0158 | `2463d2845b44645432974445fe3807b8a7f694a91a5e2fbfa667a968335e317a` |
+
+</details>
+
+<details>
+<summary>Provenance for IJB-METHOD-0070</summary>
+
+PROVENANCE_ID: IJB-METHOD-0070  
+ORIGIN: The external reviewer distinguished formal reviews from a recorded coordinator inspection. The owner requested an attribution audit. The researcher tested where review evidence appears.  
+TRIGGER: December 16, 2026, 08:05 ICT (01:05 UTC) analysis checkpoint. Continue after the initial reconstruction. Examine IJB-EXT-011-R1, the distinction between review channels and the earlier notation gaps.  
+SOURCE_REF: The dated census, #293 and #160, the six PRs, text digests and seven register links above. Full source list in research/ai-methodology/provenance.jsonl at IJB-METHOD-0070.  
+DERIVED_FROM: IJB-EXT-011-R1 · IJB-PROJECT-0067 · IJB-METHOD-0068  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed a6025e1962adf761df120751d7d391ede5043440.  
+ACTION: Check the historical review denominator, compare the importer across three revisions and separately inspect formal reviews, inline threads, ordinary comments, twelve-field blocks and declared register IDs on six additional PRs.  
+AUTHORITY: Owner-directed research, additive corrections and reporting on the assigned research branches. No development, live testing, operational decision or publication.  
+VERIFIED_BY: The researcher recounted the frozen table, compared Git blob IDs, reconciled comment bodies and IDs from two GitHub views, hashed the text and checked the seven pinned register sources. No participant identity inferred from the account.  
+EVIDENCE_STATUS: The earlier 101 PR records retain their own cutoff. The new six PRs returned no formal reviews or inline review threads. In 30 descriptions and comments, all 33 blocks had the twelve labels populated. Of 36 distinct declared IDs, 29 matched. Manifest SHA-256 75caf79790f56792e2eda649ac8f8f347202bd6560d5f46b79ae7471411bbfa2.  
+ADOPTION_STATUS: Documentary supplement only. No formal approval inferred. Seven missing links are open as of the pinned versions. No changes to worker records.  
+ORIGIN_CONFIDENCE: High for inspected text, counts and file equality. Role labels are attributed. Independence of reviewers and undocumented work are unknown.
+
+</details>
+
+### A recommendation that can be followed through a revision
+
+The 19 replies on draft [#302](https://github.com/CodeDiggs/jobboard/pull/302) include seven FAQ declarations, six Translation, two Marketplace, two Reliability, one Visa and one Publisher. Those are counts by declared role, all under one GitHub account. They cannot count people, models or independent reviews.
+
+| December 16 UTC | Evidence | What it establishes |
+|---|---|---|
+| 00:05:33 | [IJB-TR-0150](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754100468) | Translation proposed an optional consistency check. Fourteen of 50 language and destination combinations differed from navigation text. A difference alone does not establish mistranslation. |
+| 00:43:20 | [FAQ revision](https://github.com/CodeDiggs/jobboard/commit/57ae3014588d2f48e5f31f13979b7ee6a44000fe) and [IJB-FAQ-0017](https://github.com/CodeDiggs/jobboard/blob/57ae3014588d2f48e5f31f13979b7ee6a44000fe/docs/faq-provenance.jsonl#L17) | The FAQ role credited that exact comment, aligned eleven labels and retained three document-specific terms labels. |
+| 00:46:16 | [FAQ follow-up](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754965760) | FAQ requested a check on the revision. |
+| 00:52:37 | [IJB-TR-0153](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7755095066) | Translation reported a recheck. This is evidence of a response to the revised content. Neither Translation ID was in the inspected Translation register. |
+
+**Separate artifact check.** I compared all 14 rows with the [earlier FAQ](https://github.com/CodeDiggs/jobboard/blob/10306ccfb305b446cdc7531bb91b96cf07fe67d0/backend/data/faq.json) and [revised FAQ](https://github.com/CodeDiggs/jobboard/blob/57ae3014588d2f48e5f31f13979b7ee6a44000fe/backend/data/faq.json). I rendered the same pinned template with the earlier and later labels and the same reference catalogs. The 50 comparisons cover ten languages and five destinations. Repeated links explain the larger counts.
+
+| Comparison | Distinct labels | Link instances |
+|---|---:|---:|
+| Different from the navigation text before the edit | 14 | 46 |
+| Aligned by the edit, across eight languages | 11 | 40 |
+| Retained with document titles in Czech, Malay and Japanese | 3 | 6 |
+
+Of 230 links to these five destinations, 22 Visa Directory links, ten Visa Updates links and eight employer links changed text. The other three labels match the start of the respective terms titles, ignoring case. All 420 localized question and answer pairs, the notices and all 390 ordered link destinations across the ten pages were unchanged. The review is traceable even though two of its register links were absent.
+
+**Repetition.** [replay_faq_review.py](replay_faq_review.py) records the input commits and blob IDs. With both revisions in a complete checkout and Jinja2 installed, run `python3 research/ai-methodology/replay_faq_review.py`. The measured run used `--snapshot-root DIR` with GitHub files at `DIR/<commit>/<path>`, system Python and Jinja2 3.1.6. It verified 18 file inputs, including the same template at both revisions. Altered FAQ and catalog fixtures were rejected. The Git reader was checked with a fixture only. A fixed form URL replaced application routing. No browser, production service or language expert was involved in this replay.
+
+**Different evidence from CI.** The [archived FAQ job](https://github.com/CodeDiggs/jobboard/actions/runs/49686080988/job/153047604334) used [a temporary test merge](https://github.com/CodeDiggs/jobboard/commit/597b3a00020bfad7fa4e114313ea7dd4abe1b5f9). I checked its [FAQ data](https://github.com/CodeDiggs/jobboard/blob/597b3a00020bfad7fa4e114313ea7dd4abe1b5f9/backend/data/faq.json), [workflow](https://github.com/CodeDiggs/jobboard/blob/597b3a00020bfad7fa4e114313ea7dd4abe1b5f9/.github/workflows/faq.yml), [unit checks](https://github.com/CodeDiggs/jobboard/blob/597b3a00020bfad7fa4e114313ea7dd4abe1b5f9/backend/tests/test_faq.py#L137-L161) and [browser assertions](https://github.com/CodeDiggs/jobboard/blob/597b3a00020bfad7fa4e114313ea7dd4abe1b5f9/jobboard-frontend/tests/faq_browser.py#L108-L128). The job reports seven unit tests, 20 guest journeys across ten languages at two widths with 42 disclosures expanded, and ten signed-in summaries. That evidence concerns the tested checkout. Production behavior, independent semantic validity, individual authorship and the effect of requiring a formal reviewer remain unknown.
+
+<details>
+<summary>Provenance for IJB-METHOD-0071</summary>
+
+PROVENANCE_ID: IJB-METHOD-0071  
+ORIGIN: Translation Audit proposed comparisons in #302. The FAQ role selected and implemented the edits. The methodology researcher designed a separate offline comparison. Personal authorship is unresolved.  
+TRIGGER: December 16, 2026, 08:05 ICT (01:05 UTC) analysis checkpoint. Check whether an ordinary discussion contained a recommendation followed by an identifiable implementation and a check.  
+SOURCE_REF: The #302 replies, two FAQ revisions, FAQ register, test merge and job above. Replay SHA-256 78d0aa486eae2bd508d73046804d65d057b801639ccc32e20fde989fb94555d2. Full source list in research/ai-methodology/provenance.jsonl at IJB-METHOD-0071.  
+DERIVED_FROM: IJB-METHOD-0070 · IJB-TR-0150 · IJB-FAQ-0017 · IJB-FAQ-0018 · IJB-TR-0153  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed a6025e1962adf761df120751d7d391ede5043440.  
+ACTION: Compare each proposed label with both FAQ revisions, replay the template with pinned catalogs, and separate this evidence from the archived test job and the later role report.  
+AUTHORITY: Owner-directed research, additive corrections and reporting on the assigned research branches. No development, live testing, operational decision or publication.  
+VERIFIED_BY: The researcher verified 18 input paths at their specified revisions, checked all 14 proposed comparisons, ran the offline fixture in Jinja2 3.1.6, tested rejection of mismatched FAQ and catalog blobs, and inspected the PR test checkout and log.  
+EVIDENCE_STATUS: Eleven of fourteen differing labels changed across eight languages. Three document-title exceptions stayed. The 420 question and answer pairs and 390 ordered link destinations were unchanged. Decoded CI log SHA-256 c16f41edf897da3ad5318d8c8ee49c95a679d045f4a2012b641642e55e9b5794.  
+ADOPTION_STATUS: The FAQ branch contains the change. Follow-up is recorded on the draft PR. No evidence here of formal approval, production behavior or an independent language assessment.  
+ORIGIN_CONFIDENCE: High for the artifact sequence and replay. The FAQ record explicitly credits the proposal. Separate people, independent judgment and causal necessity cannot be established.
+
+</details>

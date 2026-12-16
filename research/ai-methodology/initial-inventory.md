@@ -274,3 +274,49 @@ ADOPTION_STATUS: Extends C03 without creating a new case, declaring a service re
 ORIGIN_CONFIDENCE: High for recorded outputs and assertions. Applicant benefit, overall linguistic accuracy, reliability effects and causal origin remain unknown.
 
 </details>
+
+## C02 and C03 · What a successful job can conceal
+
+December 16, 2026 · IJB-METHOD-0072 · `jobboard-methodology` · `research/ai-methodology`
+
+**Correction to C02.** The earlier phrase “no reported workflow errors” is too broad. The [#164 push job](https://github.com/CodeDiggs/jobboard/actions/runs/48447223031/job/148813940546) logged HTTP 502 at 01:18:55, 01:19:15 and 01:19:36 UTC on December 10. It reported the expected translator revision at 01:19:56 and finished successfully with 20 EEAS rows and ten CNC rows. The final result and the earlier errors both belong in the record.
+
+The Director recorded review of IJB-METHOD-0069 in METHOD-COORD-20261216-038. The accepted scope for C01 keeps the December 1 conversation split attributed to the owner. For C02 the [#169 PR check](https://github.com/CodeDiggs/jobboard/actions/runs/48450463734/job/148825051378) is a pre-merge observation. For C03, thirteen of the fifteen #170 failures were logged before [#172](https://github.com/CodeDiggs/jobboard/pull/172) merged. That rules out its later merge as an explanation for all fifteen. The Director’s response applies to the earlier analysis.
+
+### Recount of the same nine archived jobs
+
+Two of five successful jobs logged 502s. All four failed jobs did too, but their terminal errors differed. For example, the #173 pay and authorization job logged seven unsuccessful revision probes. It emitted all 52 field results, yet two of those pairs failed the subsequent login-button check. Counting only the final errors would lose the probes, while attributing that job’s failure to the probes would misstate the evidence.
+
+| Trigger and check | Result | Revision probes with 502 | Transient 502 lines | Pay or authorization failures with 502 | Terminal assertions with 502 |
+|---|---|---:|---:|---:|---:|
+| [#164 push · multilingual](https://github.com/CodeDiggs/jobboard/actions/runs/48447223031/job/148813940546) | success | 3 | 0 | 0 | 0 |
+| [#169 PR · pay and authorization](https://github.com/CodeDiggs/jobboard/actions/runs/48450463734/job/148825051378) | success | 0 | 0 | 0 | 0 |
+| [#170 push · pay and authorization](https://github.com/CodeDiggs/jobboard/actions/runs/48453515018/job/148835453530) | failure | 0 | 16 | 8 | 0 |
+| [#173 PR · title](https://github.com/CodeDiggs/jobboard/actions/runs/48490154625/job/148958792047) | success | 0 | 0 | 0 | 0 |
+| [#173 push · title](https://github.com/CodeDiggs/jobboard/actions/runs/48490494719/job/148959919927) | success | 0 | 8 | 0 | 0 |
+| [#173 push · pay and authorization](https://github.com/CodeDiggs/jobboard/actions/runs/48490494608/job/148959919236) | failure | 7 | 0 | 0 | 0 |
+| [#173 push · Washington, first attempt](https://github.com/CodeDiggs/jobboard/actions/runs/48490494666/job/148959919623) | failure | 0 | 2 | 0 | 1 |
+| [#173 push · Washington, rerun](https://github.com/CodeDiggs/jobboard/actions/runs/48490494666/job/149224719206) | success | 0 | 0 | 0 | 0 |
+| [#187 push · pay and authorization](https://github.com/CodeDiggs/jobboard/actions/runs/48701761717/job/149702839407) | failure | 2 | 5 | 2 | 0 |
+
+**Counting rule.** Use the [nine archived job digests](https://github.com/CodeDiggs/jobboard/blob/a6025e1962adf761df120751d7d391ede5043440/research/ai-methodology/initial-inventory.md#L213-L230). Strip the first timestamp and space on each line. Count the exact line `EEAS REVISION PROBE HTTP 502`, the prefix `LIVE transient HTTP 502 at `, and lines containing `HTTP 502` starting with `PAY AUTH NOT VERIFIED ` or `AssertionError: `, in separate columns. Ignore repeated summaries such as `PAY AUTH RESULT`. Zeros describe these messages only. The remaining seven #170 failures were combined revision and language assertions.
+
+The Washington attempts share a workflow run and checkout. The first stopped after the retries and a final assertion. Its rerun succeeded. These are selected job attempts, including a repeat. Message counts cannot estimate independent incidents, service availability, recovery time or applicant experience. Keep this sample separate from the earlier 203/206 observation and the PR notation counts.
+
+<details>
+<summary>Provenance for IJB-METHOD-0072</summary>
+
+PROVENANCE_ID: IJB-METHOD-0072  
+ORIGIN: The Methodology Director flagged transient probe failures in the previous success description. The researcher extended that check to the nine previously archived jobs.  
+TRIGGER: December 16, 2026, 08:05 ICT (01:05 UTC) analysis checkpoint. Follow up on the recorded assessment of C01–C03 and qualify the earlier workflow wording.  
+SOURCE_REF: METHOD-COORD-20261216-038, the dated inventory, archived jobs linked above and #172. Full source list in research/ai-methodology/provenance.jsonl at IJB-METHOD-0072.  
+DERIVED_FROM: METHOD-COORD-20261216-038 · IJB-METHOD-0066 · IJB-METHOD-0067 · IJB-METHOD-0069  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed a6025e1962adf761df120751d7d391ede5043440.  
+ACTION: Preserve the Director response, distinguish probes, retries and terminal errors, and check how often a successful result concealed HTTP 502 messages in this fixed selection.  
+AUTHORITY: Owner-directed research, additive corrections and reporting on the assigned research branches. No development, live testing, operational decision or publication.  
+VERIFIED_BY: The researcher classified timestamped lines in the same nine decoded logs and checked their job outcomes and the archived digest list. Repeated JSON summaries were excluded. No new network checks against the site.  
+EVIDENCE_STATUS: Two of five successful jobs contained HTTP 502 lines. Four failed jobs also contained such lines, with different terminal reasons. These are log messages from a purposeful selection including a rerun.  
+ADOPTION_STATUS: The Director reviewed pass 06 and accepted bounded readings of the three cases. This added tabulation has no confirmed review. Original wording preserved and qualified.  
+ORIGIN_CONFIDENCE: High for recorded review, timestamps and counts. Unique service events, downtime, underlying cause, user impact and comparative effectiveness remain unknown.
+
+</details>
