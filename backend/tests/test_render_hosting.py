@@ -39,69 +39,6 @@ class RenderTests(unittest.TestCase):
         (self.frontend / "assets/app-test.js").write_text("export {}")
         self.enterContext(patch("render_app.FRONTEND", self.frontend))
 
-    def test_draft_route_measurement(self):
-        # Temporary isolated integration with Growth #251 at c960291f.
-        # The only backend delta is the following patch against main fcf4693d.
-        import hashlib
-        import shutil
-        import subprocess
-        import sys
-        root = Path(__file__).resolve().parents[2]
-        patch_data = """--- a/backend/routes/job_routes.py
-+++ b/backend/routes/job_routes.py
-@@ -23,6 +23,19 @@
- from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
- 
- job_bp = Blueprint("job", __name__)
-+
-+
-+@job_bp.post("/campaigns/hanoi_jobs/<placement>/<event>")
-+def hanoi_campaign_event(placement, event):
-+    if placement not in {"page", "group", "dav-alumni", "test-page", "test-group", "test-dav-alumni"}:
-+        abort(404)
-+    if event not in {"vacancy_view", "employer_click"}:
-+        abort(404)
-+    if request.headers.get("X-iJobBoard-Event") != "1" or request.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin":
-+        abort(403)
-+    # Render timestamps the line. Only the two allowlisted labels enter the campaign log.
-+    print(f"jobseeker_campaign hanoi_jobs {placement} {event}", flush=True)
-+    return "", 204
- 
- 
- def visible_jobs(*, indexed_demo=False):
-@@ -174,7 +187,11 @@
-     job = db.session.scalar(visible_jobs().where(Job.id == job_id))
-     if job is None:
-         abort(404)
--    result = job.to_dict(editions=source_editions())
-+    country = location_country(request.args.get("country"))
-+    result = job.to_dict(country=country, editions=source_editions())
-+    if country and result["country"].casefold() != country.casefold():
-+        abort(404)
-+    result["country_code"] = country_code(result["country"])
-     translate_listings([result], request.args.get("lang"))
-     return jsonify(result)
- 
-"""
-        with tempfile.TemporaryDirectory() as tmp:
-            work = Path(tmp)
-            shutil.copytree(root / "backend", work / "backend",
-                            ignore=shutil.ignore_patterns("__pycache__", ".venv", "instance"))
-            for asset in ("docs", "jobboard-frontend"):
-                (work / asset).symlink_to(root / asset, target_is_directory=True)
-            subprocess.run(["git", "apply", "-"], input=patch_data, text=True, cwd=work, check=True)
-            target = work / "backend/routes/job_routes.py"
-            digest = hashlib.sha256(target.read_bytes()).hexdigest()
-            self.assertEqual(digest, "08fa14ace89933b930c5cba95a2e7e099cfdd72ed28e4cab53635dc24512f94d")
-            print("Growth shared route SHA-256", digest, flush=True)
-            env = dict(os.environ, PYTHONPATH=str(work / "backend") + os.pathsep + str(work / "backend/tests"))
-            subprocess.run([sys.executable, "-B", "-m", "unittest", "-v",
-                            "test_render_hosting.RenderTests.test_large_country_pages_match_existing_cards_and_skip_filtered_searches",
-                            "test_marketplace.MarketplaceTests.test_first_checkout_during_repeat_publication_skips_unchanged_jobs"],
-                           cwd=work, env=env, check=True)
-            subprocess.run([sys.executable, "-B", "docs/site-reliability/rehearse_listing_route.py", "--repeats"],
-                           cwd=work, env=env, check=True)
-
     def test_web_api_and_storage_share_one_origin_and_survive_restart(self):
         app = create_web_app()
         client = agreed_client(app)

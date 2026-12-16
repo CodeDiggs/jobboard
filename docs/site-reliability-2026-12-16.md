@@ -91,3 +91,70 @@ The [five-file change](https://github.com/CodeDiggs/jobboard/compare/10306ccfb30
 - [Visa and visitor terms](https://github.com/CodeDiggs/jobboard/actions/runs/49686081060/job/153047604249) passed, including five agreement tests. [Translation](https://github.com/CodeDiggs/jobboard/actions/runs/49686081083/job/153047604307) passed all 13 hosting tests. [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49686080963/job/153047603807) passed 30 tests and the browser recovery check without replaying checkout.
 
 The access review still stands for draft #302 at `57ae3014`. Preserve the integrated and live checks in 0154.
+
+## Real listing route on disposable data · IJB-SRE-0156, 0157 and 0159
+
+[Draft #304](https://github.com/CodeDiggs/jobboard/pull/304) tests a read-only application change after the earlier model. This section covers the Reliability branch only. The [05:09 UTC publication observation](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7725087514), the [public page check](https://github.com/CodeDiggs/jobboard/actions/runs/49677944543/job/153019235061) and the following fixture results represent different observations.
+
+### Why the first cutoff changed
+
+The [first hosted job](https://github.com/CodeDiggs/jobboard/actions/runs/49685920057/job/153047059060) completed the application measurements but failed a separate hosting test. The two synthetic placements used raw SQL and omitted the required attempt field normally supplied by the ORM. [Correction](https://github.com/CodeDiggs/jobboard/commit/1c4abe05e5ecc7c5e785443265a55898b69e8486) supplied 1 on both rows. [All 15 hosting checks](https://github.com/CodeDiggs/jobboard/actions/runs/49686397184/job/153048682635) then passed, including the temporary measurement, together with [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49686397213/job/153048683319) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49686397221/job/153048682286).
+
+| Fixture at the initial 4,096 cutoff | First request, prior → candidate (ms) | Immediate repeat, prior → candidate (ms) |
+| --- | ---: | ---: |
+| Sweden, run 1 | 4,809.54 → 775.00 | 338.57 → 282.51 |
+| Sweden, run 2 | 1,943.44 → 430.87 | 265.12 → 228.30 |
+| US, run 1 | 2,369.82 → 686.13 | 105.35 → 109.59 |
+| US, run 2 | 699.21 → 336.72 | 80.86 → 93.94 |
+| Finland, 4,096 primary jobs, run 2 | 145.46 → 133.57 | 25.00 → 34.36 |
+
+The Swedish fixture had 41,951 primary rows and 54,165 visible jobs after secondary locations and eligibility. First-request disk reads fell from 258,306,048 to 16,048,128 bytes in both runs. The US fixture had 12,055 primary rows. Its repeat slowed in both runs. The 4,096-row repeat cost 37.4% more in the second job. This prompted the 16,384-row trial. The cutoff is a query choice based on primary rows, including hidden ones. It cannot grant visibility.
+
+### Reproduction and limits
+
+From the repository root with the backend dependencies on Linux, run `PYTHONPATH=backend:backend/tests python3 -B docs/site-reliability/rehearse_listing_route.py`. The [script](site-reliability/rehearse_listing_route.py) uses a fresh temporary directory, the existing synthetic catalog builder, an accepted test client and the Flask jobs endpoint. It never downloads listings. Both paths use the same visibility, consent, translation and collection rules. The reference forces the size check off. Each comparison uses the same route and data with page one and 20 cards. The returned body must match byte for byte on all eight reads per comparison. The synthetic country assignments test query behavior only.
+
+Each row shows the median of two observations per variant in original, candidate, candidate, original order. Before each first request, dispose the engines and request eviction of only the fixture database. An immediate repeat follows. Linux may retain pages. Byte counts are process reads during the first request from /proc/self/io. The test measures in-process responses on shared runners, without public network or proxy time. Compare variants within each job. Do not estimate production latency or a universal threshold from these small samples.
+
+## Trial at 16,384 primary jobs · IJB-SRE-0160
+
+The [revised route](https://github.com/CodeDiggs/jobboard/blob/0280002d4a4efe51629f98d6f7753970413627a1/backend/routes/job_routes.py#L78-L149) uses a bounded primary-location query on SQLite 3.35 or later. For an unfiltered paged country above or at the cutoff, a covering location index can supply each real job ID once even with multiple workplaces. The same rules still check approval, publication freshness, deadlines and the demo exception. The ordered selection and loading of the selected cards share one SQL statement. The count remains a separate statement as before. Other database engines, earlier SQLite, unpaged arrays, country-free queries, source or region restrictions, visa and housing filters, and special French territorial ordering retain the prior approach.
+
+The [hosted measurement](https://github.com/CodeDiggs/jobboard/actions/runs/49686978534/job/153050709028) used SQLite 3.45.1. All eight comparisons matched the reference bodies. SQLite reported a covering index scan and materialized page IDs for the selected cases. Controls showed no page-ID materialization. The same plan can still yield timing differences between requests.
+
+| Market and primary jobs | Eligible | Plan | First ms, prior → trial | Repeat ms, prior → trial | First MB, prior → trial |
+| --- | ---: | --- | ---: | ---: | ---: |
+| SE, 41,951 | 54,165 | Narrow | 2039.52 → 467.57 | 260.91 → 225.55 | 258.31 → 16.05 |
+| US, 12,055 | 14,687 | Existing | 718.47 → 746.96 | 80.64 → 81.28 | 83.53 → 83.53 |
+| NC, 6 | 5 | Existing | 111.62 → 108.21 | 10.24 → 10.67 | 4.54 → 4.54 |
+| SE, sponsored filter | 6,959 | Existing | 1426.56 → 1406.51 | 112.05 → 110.14 | 67.22 → 67.22 |
+| FI, 4,096 | 3,781 | Existing | 132.40 → 127.55 | 24.72 → 24.79 | 21.75 → 21.75 |
+| FI, 16,383 | 15,123 | Existing | 225.25 → 224.73 | 71.94 → 72.81 | 73.78 → 73.78 |
+| FI, 16,384 | 15,124 | Narrow | 223.84 → 163.81 | 72.13 → 53.61 | 73.78 → 6.30 |
+| FI, 32,768 | 30,246 | Narrow | 348.96 → 220.89 | 153.21 → 101.86 | 142.71 → 8.33 |
+
+[Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49686978554/job/153050708174) passed 30 tests and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49686978610/job/153050708470) passed the applicant journey. A repeat publication held the write transaction while the fixture employer made its first checkout claim. The plans and country page stayed readable, the prior card remained visible and checkout was still waiting. After release one job changed among 16,385. The revised card appeared and checkout completed. The mocked provider received exactly one customer creation and one session creation. The test uses a deliberate synchronization point, so it cannot measure live wait time.
+
+## Repeated browsing with the Growth backend · IJB-SRE-0161
+
+The [coordinator](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7755027415) requested more than one repeat. The [application](https://github.com/CodeDiggs/jobboard/blob/fcf4693d809ae2b95cd099688971fb184d5e11eb/jobboard-frontend/src/App.tsx#L54) requests 25 cards. Each ten-request block used eight pages of 25 across pages one through three, one page of five and one page of 100, in English. Each variant ran two blocks, with the order reversed for the second pair. The mix is illustrative. It was not taken from visitor histories.
+
+The [hosted combined test](https://github.com/CodeDiggs/jobboard/actions/runs/49687635305/job/153052939080) applied only the [Growth backend delta](https://github.com/CodeDiggs/jobboard/blob/c960291f28a97d68aa060fd0e6a96fb25d608f0c/backend/routes/job_routes.py) to a disposable copy. The SHA-256 of the resulting route was `08fa14ace89933b930c5cba95a2e7e099cfdd72ed28e4cab53635dc24512f94d`, matching an independent three-way merge. Growth owns the country-aware detail and campaign code. Neither the main checkout nor Growth was edited. The [temporary runner](https://github.com/CodeDiggs/jobboard/blob/74aa03e5155602616bdfca9b39c91356cad50ab4/backend/tests/test_render_hosting.py#L42) was removed after this check. Use the same script as above with `--repeats` to rerun the read comparison on the checked-out backend.
+
+Each cell shows reference → candidate in milliseconds. The final column is the change in total time across 20 requests per variant. Each Finnish row uses the indicated number of primary jobs in the same 120,000-job catalog. No response in the 280 timed requests differed from its reference.
+
+| Fixture | Total ms | Median ms | Second slowest ms | Total change |
+| --- | ---: | ---: | ---: | ---: |
+| SE | 5419.91 → 4630.06 | 267.92 → 229.94 | 285.32 → 237.25 | −14.6% |
+| US | 1686.00 → 1706.72 | 83.75 → 84.79 | 92.46 → 93.46 | +1.2% |
+| FI-4096 | 529.58 → 537.52 | 26.15 → 26.44 | 31.50 → 31.88 | +1.5% |
+| FI-16383 | 1502.26 → 1541.18 | 73.94 → 75.58 | 81.67 → 83.20 | +2.6% |
+| FI-16384 | 1501.56 → 1100.42 | 74.34 → 54.52 | 82.00 → 59.90 | −26.7% |
+| FI-24576 | 2127.39 → 1385.60 | 105.43 → 67.19 | 115.74 → 72.38 | −34.9% |
+| FI-32768 | 2822.98 → 2069.55 | 140.24 → 102.94 | 152.39 → 107.96 | −26.7% |
+
+**Decision for review.** Retain 16,384 as the draft threshold. Repeated visits to the four fixtures using the narrow query completed 14.6–34.9% faster. In the three groups below the threshold the candidate ran the probe and used the existing query. Totals rose 1.2–2.6%, with the largest difference just under the cutoff. The probe and runner variation may both contribute. The trial used synthetic job widths and workplace distributions on SQLite 3.45.1. The trigger counts all primary rows and does not predict the fraction eligible, cache state or total index size. Measure again if these change. No live speed claim.
+
+The integrated Flask app selected Sweden on the list for a job based in Germany with a Swedish workplace. An unsigned request without agreement was gated. Default, German, Swedish code and Swedish name detail requests selected the correct location. Both a wrong country and missing job returned 404. The combined backend also passed the country-page and simultaneous first-checkout tests. The separate [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49687635304/job/153052938330) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49687635404/job/153052939578) jobs passed on the Reliability branch.
+
+This rehearsal did not combine the Growth frontend or test a live cutover. Keep #304 in draft outside the release queue, #251 next and #177 open. Repeat the integrated checks after Growth synchronizes. Confirm the serving revision, public agreement, stable catalog and billing readiness separately from merchant events. Do not replay payment actions.

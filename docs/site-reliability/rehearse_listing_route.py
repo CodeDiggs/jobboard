@@ -2,6 +2,7 @@
 
 From the repository root, with the backend dependencies installed:
 PYTHONPATH=backend:backend/tests python3 -B docs/site-reliability/rehearse_listing_route.py
+Add --repeats for repeated visits with the frontend page size and two controls.
 """
 import hashlib
 import os
@@ -136,22 +137,6 @@ def rehearse(root, *, repeats=False):
             repeat_visits(client, "FI-" + str(size), "FI")
         else:
             compare(app, client, path, "FI", "", size >= _LARGE_MARKET_ROWS)
-    # Temporary test for the isolated Growth and Reliability backend.
-    if repeats:
-        with closing(sqlite3.connect(path)) as catalog, catalog:
-            catalog.execute("INSERT INTO job(id,title,country,region) VALUES (120001,'Sample','Germany','West')")
-            catalog.execute("INSERT INTO job_place(job_id,country,region) VALUES (120001,'SE','North')")
-        cards = client.get("/api/jobs?country=SE&page=1&page_size=25&lang=en").json["jobs"]
-        assert cards[0]["id"] == 120001 and cards[0]["country"] == "Sweden"
-        link = "/api/jobs/120001"
-        assert app.test_client().get(link + "?country=SE").status_code == 428
-        for suffix, code, name in (("", "DE", "Germany"), ("?country=DE", "DE", "Germany"),
-                                   ("?country=SE", "SE", "Sweden"), ("?country=Sweden", "SE", "Sweden")):
-            data = client.get(link + suffix).json
-            assert (data["country_code"], data["country"]) == (code, name)
-        assert client.get(link + "?country=US").status_code == 404
-        assert client.get("/api/jobs/120002?country=SE").status_code == 404
-        print("Growth integration passed secondary card, agreement gate, four detail cases and two 404s", flush=True)
     with app.app_context():
         db.session.remove()
         for engine in db.engines.values():
