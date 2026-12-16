@@ -1,0 +1,12 @@
+--- a/backend/tests/test_local_mission_vacancies.py
++++ b/backend/tests/test_local_mission_vacancies.py
+@@ -293,6 +293,8 @@
+                 '<div class="field--name-field-deadline"><time datetime="2026-12-10">10.12.2026</time></div>'
+                 '<p>Each selected trainee will receive a monthly grant.</p></article></body></html>')
+-        cutoff = int(datetime(2026, 12, 10, 5, tzinfo=timezone.utc).timestamp())
++        # IANA 2026f keeps Havana on UTC-04 through this local midnight.
++        cutoff = int(datetime(2026, 12, 10, 4, tzinfo=timezone.utc).timestamp())
+         job = eeas.detail(soup(html), "CU", url, cutoff - 1)
++        self.assertIsNotNone(job, "Expected the funded listing before Havana midnight")
+         self.assertEqual((job["country"], job["region"], job["apply_url"], job["expires_at"]),
+                          ("Cuba", "Habana", url, cutoff))

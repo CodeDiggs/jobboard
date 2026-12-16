@@ -34,14 +34,28 @@ jobs:
           npm --prefix jobboard-frontend ci --include=dev
           npm --prefix jobboard-frontend run build
           python -m playwright install chromium
-      - name: Backend, including publication and checkout contention
-        run: |
-          cd "$RUNNER_TEMP/queue/backend"
-          python -m unittest discover -s tests -v
-      - name: Local regression suites and isolated storage recovery
+      - name: Test the pinned queue with the proposed Havana fixture, then exercise restored copies and browser flows
         run: |
           cd "$RUNNER_TEMP/queue"
           status=0
+          head -n 1 /usr/share/zoneinfo/tzdata.zi || true
+          python - <<'PY' || status=1
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          cutoff = datetime(2026,12,10,tzinfo=ZoneInfo("America/Havana")).astimezone(timezone.utc)
+          print("OBSERVED Havana midnight in UTC", cutoff)
+          if cutoff != datetime(2026,12,10,4,tzinfo=timezone.utc):
+              raise SystemExit("Havana cutoff differs from IANA 2026f")
+          PY
+          git apply "$GITHUB_WORKSPACE/docs/site-reliability/havana-cutoff-2026f.patch"
+          PYTHONPATH="$GITHUB_WORKSPACE/docs/site-reliability" python -B - <<'PY'
+          import rehearse_queue_2026_12_16 as queue
+          from pathlib import Path
+          queue.EXPECTED = "540cf529cf100f0eb81870360fcd0e82f6951eabe183938c910f1743d3452de0"
+          queue.verify(Path.cwd())
+          PY
+          (cd backend && python -m unittest discover -s tests -v) || status=1
+          PYTHONPATH=backend:backend/tests python -B "$GITHUB_WORKSPACE/docs/site-reliability/rehearse_paid_listing_restore.py" || status=1
           for suite in marketplace_checkout vacancy_links marketplace_placements marketplace_consent account_appearance hanoi_campaign faq_browser reading_language; do
             echo "::group::$suite"
             if python -u "jobboard-frontend/tests/$suite.py"; then
