@@ -89,9 +89,9 @@ class RenderTests(unittest.TestCase):
                 INSERT INTO job_place(job_id,country,region) VALUES
                     (4097,'SE','North'),(4097,'Sweden','South'),(4098,'SE','North'),(3,'SE','West');
                 INSERT INTO user(id,email,password,role) VALUES (1,'fixture@example.invalid','unused','employer');
-                INSERT INTO placement(id,owner_id,job_id,plan,amount,days,status,title,company,description,created_at)
-                    VALUES ('a',1,2,'featured',5900,30,'active','Role 2','Fixture','Detail',1),
-                           ('b',1,3,'spotlight',9900,30,'active','Role 3','Fixture','Detail',1);
+                INSERT INTO placement(id,owner_id,job_id,plan,amount,days,status,title,company,description,created_at,attempt)
+                    VALUES ('a',1,2,'featured',5900,30,'active','Role 2','Fixture','Detail',1,1),
+                           ('b',1,3,'spotlight',9900,30,'active','Role 3','Fixture','Detail',1,1);
                 INSERT INTO job_support_fact(job_id,kind) VALUES (2,'sponsored'),(2,'housing-offered');
             """)
         plans = []

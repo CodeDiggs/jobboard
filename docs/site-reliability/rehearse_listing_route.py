@@ -92,6 +92,13 @@ def rehearse(root):
     for market, extra, optimized in (("SE", "", True), ("US", "", True),
                                      ("NC", "", False), ("SE", "&visa=sponsored", False)):
         compare(app, client, path, market, extra, optimized)
+    # Vary the primary row count by one at the cutover. No secondary
+    # workplace in this fixture names Finland. Keep the catalog size fixed.
+    for size in (4095, 4096):
+        with closing(sqlite3.connect(path)) as catalog, catalog:
+            catalog.execute("UPDATE job SET country='Finland' WHERE id BETWEEN 60001 AND ?", (60000 + size,))
+        print("Finland primary rows", size, flush=True)
+        compare(app, client, path, "FI", "", size == 4096)
     with app.app_context():
         db.session.remove()
         for engine in db.engines.values():
