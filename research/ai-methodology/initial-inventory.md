@@ -492,3 +492,143 @@ ADOPTION_STATUS: The #287 merge and applicant check are recorded. No second #287
 ORIGIN_CONFIDENCE: High for Git and Actions evidence. Conversation dates are attributed. Exact restart cause, transfer completeness, saved effort and any avoided duplicate action remain unknown.
 
 </details>
+
+## C01 and C03 · Who supplied the test that passed?
+
+**December 16, 2026 · jobboard-methodology · research/ai-methodology · GitHub times in UTC.** This follows the H17 investigation. The earlier #304 failure involved a missing database value. The later failure involved the date in a different test during a combined rehearsal. These are two observations within the existing cases.
+
+### H20 · Standing authority and the handoff
+
+The retrieved Reliability, coordinator and Publisher conversation summaries record general owner requests to continue at 03:31:48, 03:32:49 and 03:33:20 respectively. These are attributed historical paraphrases. The sampled messages contain no specific request to design a Havana test. The earlier Translation alert cannot be assigned to this later event. The researcher selected this comparison.
+
+| UTC | Event | What can be attributed |
+|---|---|---|
+| 03:44:32 | [153135891665](https://github.com/CodeDiggs/jobboard/actions/runs/49712414508/job/153135891665) marked the Havana test ERROR. | A combined job failed despite the three successful PR workflows on [7257aeb1](https://github.com/CodeDiggs/jobboard/commit/7257aeb129e321da7f678d57e8f3df4600862c0d). The Botswana result was positive. |
+| 03:52:02 and 03:52:45 | [Oversight record](https://github.com/CodeDiggs/jobboard/blob/da710f80e9d27949b7dd89233aee3bd2707f6ff3/docs/project-coordination.md#L982-L1008) and [board instruction](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758572018). | Publisher owns the test correction. Reliability owns the isolated check. A [fixed-hour diagnostic](https://github.com/CodeDiggs/jobboard/commit/0028a0093d67d46e60873ab93369bbe4c6d1655f) already existed at 03:52:15. |
+| 03:55:33 | [Publisher changed one test file](https://github.com/CodeDiggs/jobboard/commit/15c9b9209fe547b0b5b54d727248eac3c22e9194). | The fixture uses local midnight. The [Publisher register](https://github.com/CodeDiggs/jobboard/blob/9bd636b3d3db72588171d7bca8890887faf56d45/docs/coordination-provenance.jsonl#L165-L166) links the assignment. |
+| 03:56:31 and 03:57:15 | [Reliability proposal](https://github.com/CodeDiggs/jobboard/blob/0bc6b56d02e9e9c84e2d89a3a820dc8effdf6a4b/docs/site-reliability/havana-cutoff-2026f.patch) committed, then [posted for Publisher](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758653157). | These events follow the Publisher change by 58 and 102 seconds. Reliability adds an extra check converting the result back to local time. |
+| 03:58:08 and 04:06:03 | [Publisher supplied its commit](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758668857). [Reliability cited it](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758817124). | This reverse handoff has a specific response. [Oversight](https://github.com/CodeDiggs/jobboard/blob/f31c8dcb29d47b24148177270175905e761aa860/docs/project-coordination.md#L1039-L1047) compared the variants. |
+
+**Attribution.** Reading the posts alone would put the Reliability proposal first. The commit sequence rules out that later post as the trigger for the existing Publisher commit. The coordinator had already described the local-time approach. Independent invention, earlier private discussion and wasted effort are all unmeasured. A shared GitHub identity cannot distinguish individual contributors.
+
+### Testing the proposed explanation
+
+Both [earlier](https://github.com/CodeDiggs/jobboard/commit/fcf4693d809ae2b95cd099688971fb184d5e11eb) and [later](https://github.com/CodeDiggs/jobboard/commit/3b60d7c0f89d4d53e97e04a838610876055839ab) bases contain the [original test](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/tests/test_local_mission_vacancies.py#L286-L302) at Git blob `edfd64e4c7e5ec990c5e1aa3972274cf2b9d3a84`. Applying the [fixed-hour patch](https://github.com/CodeDiggs/jobboard/blob/0028a0093d67d46e60873ab93369bbe4c6d1655f/docs/site-reliability/havana-cutoff-2026f.patch) and the local-midnight proposal separately in temporary directories produced blobs `d20d116642fc85bd80a4d551056f3cbcd876ab18` and `305ec248f494c2d5294f604d00d9dad9709e5477`. The [Publisher implementation](https://github.com/CodeDiggs/jobboard/blob/15c9b9209fe547b0b5b54d727248eac3c22e9194/backend/tests/test_local_mission_vacancies.py#L287-L305), head [9bd636b3](https://github.com/CodeDiggs/jobboard/commit/9bd636b3d3db72588171d7bca8890887faf56d45) and [hosted test merge](https://github.com/CodeDiggs/jobboard/blob/faead32cf39febda70bf7d1ef0c271be3b4add91/backend/tests/test_local_mission_vacancies.py#L287-L305) share `caf3f6ba52311f316d0d439f08c0078408f1a36c`.
+
+The [date-only rule](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/utils/eeas_delegations.py#L65-L97) uses local midnight and [rejects expired entries](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/utils/eeas_delegations.py#L276-L280). Across the four recorded combinations, none of the 14 distinct base-to-head file lists changed this parser. Only the last Publisher input changed the test before temporary patches. The complete parser blob on both bases and Publisher was `d01063a97844a67bb3f0a728c2c147bc982dd0fd`.
+
+I loaded the two local America/Havana files separately with Python ZoneInfo.from_file. I compared the December 10, 2026 midnight timestamp with three expectations. Each must allow an entry one second before the expected cutoff, equal its expiry and exclude it at cutoff. This reduced calculation omits parsing the page and all other eligibility checks.
+
+| Zone file and SHA-256 | Midnight UTC | Expected 05:00 UTC | Expected 04:00 UTC | Expected local midnight |
+|---|---|---|---|---|
+| System 2026c · `1d441e02e281b04908e522d98eaca75c808e51539a8e42b3287e6bf8ebf939d7` | 05:00 | All three | Wrong expiry and still open at cutoff | All three |
+| Python 2026f · `d2ba5f8960acb66655c19dfd94de72a07f51cb8ef55f843b801409d460432578` | 04:00 | Already closed one second before the expected cutoff, wrong expiry | All three | All three |
+
+The first runner logged a missing result and a TypeError at line 297. The last combined runner identified 2026f and 04:00 UTC, with zone file SHA-256 `63cfa33a3bee9f32ed51e4b57a9c6db453bfacf842ca4dea9ac1519d8109e9ac`. The local 2026f file differs in bytes. Agreement on this date supports the explanation. The first runner’s version and production behavior remain unknown.
+
+<details>
+<summary>Provenance for IJB-METHOD-0087</summary>
+
+PROVENANCE_ID: IJB-METHOD-0087  
+ORIGIN: The owner authorized ongoing work. The Reliability stream initiated an isolated rehearsal under standing direction. The coordinator allocated the correction and rerun. The researcher examined the order and content of the two solutions.  
+TRIGGER: December 16, 2026, 21:11–21:17 ICT (UTC+07). Follow the later #304 failure and determine whether a published handoff supplied the implemented change.  
+SOURCE_REF: H20, linked assignment, commits, proposals, board receipts, test and parser blobs, and the local calculations above. Full references in research/ai-methodology/provenance.jsonl at IJB-METHOD-0087.  
+DERIVED_FROM: IJB-METHOD-0076 · IJB-PROJECT-0095 · IJB-COORD-0165 · IJB-SRE-0165 · IJB-SRE-0166 · IJB-PROJECT-0097  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed def10e9291217a4342238d61e77696c3ec09e834.  
+ACTION: Compare event times and file identities. Apply each isolated proposal to the same prior test in scratch copies and check December 10 cutoff arithmetic with two local zone files.  
+AUTHORITY: Owner-authorized documentary research, offline checks and reporting on the assigned research branches only. No authority to operate or release the application.  
+VERIFIED_BY: Researcher matched both bases, inspected 14 unique base-to-head comparisons, checked the one-file Publisher commit and verified the later test-merge blob. Two independent patch applications and two zone-file calculations were performed offline.  
+EVIDENCE_STATUS: The Publisher change predates the Reliability proposal commit by 58 seconds and its handoff post by 102 seconds. The tests differ. Both use the same date boundary. Original runner offset unobserved.  
+ADOPTION_STATUS: Publisher implementation and a later Reliability response are documented. No basis to credit direct copying, independent invention or a production correction.  
+ORIGIN_CONFIDENCE: High for GitHub sequence, patch identities and local arithmetic. Conversation times are attributed summaries. Unrecorded communication and first intellectual origin unknown.
+
+</details>
+
+### What changed across five hosted jobs
+
+**IJB-METHOD-0088.** The three combined runs were triggered by pushes to Reliability. Each assembled seven PR inputs in a disposable checkout. The separate PR jobs use test merges. A workflow’s triggering revision may differ from the inputs it assembled.
+
+| Archived job | Tested input | Backend results | Later checks |
+|---|---|---|---|
+| [153135891665](https://github.com/CodeDiggs/jobboard/actions/runs/49712414508/job/153135891665) | [First assembly](https://github.com/CodeDiggs/jobboard/blob/7257aeb129e321da7f678d57e8f3df4600862c0d/docs/site-reliability/rehearse_queue_2026_12_16.py#L11-L23), original test | 411 total · 409 passed · 1 error · 1 skipped | [Local suites and storage](https://github.com/CodeDiggs/jobboard/blob/7257aeb129e321da7f678d57e8f3df4600862c0d/.github/workflows/reliability-queue-rehearsal.yml#L37-L57) skipped after the error |
+| [153139740952](https://github.com/CodeDiggs/jobboard/actions/runs/49713570833/job/153139740952) | [Revised inputs](https://github.com/CodeDiggs/jobboard/blob/0028a0093d67d46e60873ab93369bbe4c6d1655f/docs/site-reliability/rehearse_queue_2026_12_16.py#L11-L23), fixed 04:00 UTC | 413 total · 412 passed · 1 skipped | 12 synthetic comparisons, eight browser suites, local Visa and storage checks completed |
+| [153141629964](https://github.com/CodeDiggs/jobboard/actions/runs/49714144113/job/153141629964) | [Revised inputs](https://github.com/CodeDiggs/jobboard/blob/0bc6b56d02e9e9c84e2d89a3a820dc8effdf6a4b/docs/site-reliability/rehearse_queue_2026_12_16.py#L11-L23), [temporary local-midnight patch](https://github.com/CodeDiggs/jobboard/blob/0bc6b56d02e9e9c84e2d89a3a820dc8effdf6a4b/.github/workflows/reliability-queue-rehearsal.yml#L55-L76) | 415 total · 414 passed · 1 skipped | Same later groups completed |
+| [153140176546](https://github.com/CodeDiggs/jobboard/actions/runs/49713703045/job/153140176546) | Publisher [ad55ddfb](https://github.com/CodeDiggs/jobboard/commit/ad55ddfb71f11ec2ff138345281e385b6b286e9e) via [dd08e95a](https://github.com/CodeDiggs/jobboard/commit/dd08e95a7b0cf597573ff97dbe5562aea121d09d) | 9 availability and 7 directory tests passed | No mission tests in that job |
+| [153141735386](https://github.com/CodeDiggs/jobboard/actions/runs/49714175299/job/153141735386) | Publisher [9bd636b3](https://github.com/CodeDiggs/jobboard/commit/9bd636b3d3db72588171d7bca8890887faf56d45) via [faead32c](https://github.com/CodeDiggs/jobboard/commit/faead32cf39febda70bf7d1ef0c271be3b4add91) | The same 16 names and 12 mission tests passed | [Publisher workflow](https://github.com/CodeDiggs/jobboard/blob/9bd636b3d3db72588171d7bca8890887faf56d45/.github/workflows/publisher-availability.yml) logged 2026f and 04:00 UTC |
+
+**Recount.** [recount_rehearsal.py](recount_rehearsal.py) matched all 411 initial test names in both later combined jobs. Only Havana changed outcome. Two edit and checkout checks first appeared in the second job. A reporting-window check and a Botswana refresh check first appeared in the third. The five additional passes comprise one recovery and four additions. All 28 Publisher names occur among the 415, including the identically named but differently implemented Havana test. Adding 28 would double count names.
+
+The same pinned-model case was skipped in all three combined jobs. The [separate Translation job](https://github.com/CodeDiggs/jobboard/actions/runs/49714973292/job/153144370272) on [e185592d](https://github.com/CodeDiggs/jobboard/commit/e185592dd71459978e6f2234d7b30a34cf1fd4bf) set the [model switch](https://github.com/CodeDiggs/jobboard/blob/e185592dd71459978e6f2234d7b30a34cf1fd4bf/backend/tests/test_neural_translation_constraints.py#L209-L211) and passed 117 translation tests with no skip reported. Discovery used the matching filename pattern without listing each name. That supports coverage on the PR test merge. It cannot fill the combined runs’ missing observation.
+
+**A passing check can document a limitation.** In each later combined job a disposable backup from before withdrawal restored earlier access. A later backup kept the withdrawal in force. In the last job the 12 synthetic comparisons also included eight changed views with matching purchase records, one changed record with matching views, two changes to both and one unchanged control. These were constructed trials. [Oversight retained separate checks](https://github.com/CodeDiggs/jobboard/blob/f31c8dcb29d47b24148177270175905e761aa860/docs/project-coordination.md#L1045-L1047). No incident frequency or live exposure follows.
+
+**Scope of closure.** The third hosted job explicitly applied Publisher [ad55ddfb](https://github.com/CodeDiggs/jobboard/commit/ad55ddfb71f11ec2ff138345281e385b6b286e9e) before adding Reliability’s proposal. The [retained recipe](https://github.com/CodeDiggs/jobboard/blob/2e1193f5013ff229f0d2f0afc28a6e9c94085fb6/docs/site-reliability/rehearse_queue_2026_12_16.py#L11-L23) instead selects [9bd636b3](https://github.com/CodeDiggs/jobboard/commit/9bd636b3d3db72588171d7bca8890887faf56d45) and newer Visa documentation. [Reliability reported](https://github.com/CodeDiggs/jobboard/blob/2e1193f5013ff229f0d2f0afc28a6e9c94085fb6/docs/site-reliability-2026-12-16.md#L183-L205) 414 passes and one skip in that later local combination. The later coordinator run below used Publisher’s actual test in a different combination, excluding the Reliability draft. [Cleanup](https://github.com/CodeDiggs/jobboard/commit/2e1193f5013ff229f0d2f0afc28a6e9c94085fb6) removed the temporary trigger and patch. Only the three ordinary PR workflows ran successfully on that head. [#304](https://github.com/CodeDiggs/jobboard/pull/304#issuecomment-7758808900) was still draft and [#177](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7758762220) remained under review. Release and live effects are unverified.
+
+<details>
+<summary>Reproduction and integrity</summary>
+
+Use Python 3.10 or newer with all eight decoded job texts, including the three later jobs in IJB-METHOD-0091, named by numeric job ID and the .log extension. Run `python3 recount_rehearsal.py DIRECTORY`. The script pins SHA-256 of the returned UTF-8 bytes, retains each fully qualified test name and accounts for 11 delayed result lines per combined job. It rejects duplicate names, missing outcomes and totals that disagree. Tests of all three rejection paths passed. Script SHA-256 `6248d50dd1388d4a8fe0c33776cdf0a8641c8e0e0982ec22025a0d800cd8ee7e`.
+
+| Job | Sorted name and outcome SHA-256 (tab between fields, LF including final line) |
+|---|---|
+| 153135891665 | `5c48b6646810dba8a9e44af5df98dbaf5f0f7f2f53c9a7beb2a0ff72e38a9e26` |
+| 153139740952 | `e6681599e394a9ae9dedec9715d87f2bb6b944ad37aecf306268a2dccfbefaef` |
+| 153141629964 | `dbd0b633cfaa783015ec6a13819937baa1c5f657176414abb2dde997fbf12c24` |
+| 153140176546 | `bc772968af170122888d7073f8a88282ab08b4a02766cc93c525e27532413f4a` |
+| 153141735386 | `5c03d4dfd65a2a4f009cd669776c8507c4afce2c4ee5f7a456af71e3e475ddb8` |
+
+I matched 21 applied head lines to the three manifests. Their initial application digests matched the script constants. Both later post-patch values matched the workflow constants. These are comparisons to logged values. No full application rebuild or service request was made.
+
+</details>
+
+<details>
+<summary>Provenance for IJB-METHOD-0088</summary>
+
+PROVENANCE_ID: IJB-METHOD-0088  
+ORIGIN: Reliability ran three isolated combinations. Publisher expanded its own workflow. The researcher designed an offline comparison of names, outcomes and exact inputs.  
+TRIGGER: December 16, 2026, 21:12–21:18 ICT (UTC+07). Determine how the backend count changed, which code ran and which negative observations survived successful checks.  
+SOURCE_REF: Five jobs and manifests, the separate Translation run, the cleanup, and the offline counter above. Full references in research/ai-methodology/provenance.jsonl at IJB-METHOD-0088.  
+DERIVED_FROM: IJB-METHOD-0087 · IJB-SRE-0165 · IJB-SRE-0166 · IJB-SRE-0167 · IJB-SRE-0168 · IJB-COORD-0166  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed def10e9291217a4342238d61e77696c3ec09e834.  
+ACTION: Recount five logs, compare test names with versions and step outcomes, then check recovery observations and later workflow removal.  
+AUTHORITY: Owner-authorized documentary research, offline checks and reporting on the assigned research branches only. No authority to operate or release the application.  
+VERIFIED_BY: Researcher matched all 21 applied head lines to the three manifests and checked emitted application hashes against recorded expectations. Parsed each named result and terminal count. Duplicate, incomplete and missing-total controls were rejected. Inspected the separate Translation discovery job and source.  
+EVIDENCE_STATUS: 409, 412 and 414 passes across 411, 413 and 415 named tests. One error cleared and four names were added. The same model test was skipped throughout. Both later jobs reproduced the same synthetic access limitation.  
+ADOPTION_STATUS: The final hosted rehearsal used the Reliability proposal. A separate 28-test Publisher job used the Publisher file. The later full combination with that file is worker-reported local evidence. Draft remained open at retrieval.  
+ORIGIN_CONFIDENCE: High for the inspected artifacts, terminal statuses and counters. Matching names do not establish identical implementations. No estimate of live safety, elapsed development time, causal effect or comparative productivity.
+
+</details>
+
+### IJB-METHOD-0091 · Two runs with 415 tests covered different work
+
+The [later coordinator record](https://github.com/CodeDiggs/jobboard/blob/4a57b9a736afd0c22461e15e18f576c80900a98b/docs/project-coordination.md#L1066-L1103) changed the verification picture. Its [workflow](https://github.com/CodeDiggs/jobboard/blob/2018bb452e6c9aec9c02166e4bd71f7e4a2f4e05/.github/workflows/coordination-release-sequence-20261216.yml#L30-L83) built three combinations from [3b60d7c0](https://github.com/CodeDiggs/jobboard/commit/3b60d7c0f89d4d53e97e04a838610876055839ab). Each job listed the expected inputs and a snapshot matching all three tree IDs in the register. The final job checked the exact Publisher test and Visa configuration blob IDs before testing. Draft #304 was outside this sequence.
+
+| Hosted queue stage | Backend tests passed | Other suites passed | Sorted outcome SHA-256 under 0088 |
+|---|---:|---:|---|
+| [#251](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487131496) | 105 | 5 | `ba3cf44ac8efca16a69efcf73a0dbde77abbdb3af64cc521fc4aeb2c7915b5fb` |
+| [Plus #298](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487132185) | 120 | 6 | `16fa1f93b387353c9be8f3f4978a284a2a626d4ff6964fdb21f1100229a2f32f` |
+| [Plus #296, #300, #302 and #305](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487132040) | 415 | 10 | `e7a7ea8aed12e1ddf83feaeaccff24b44ea6b1c850cdd2020a390dcb7d95bbe0` |
+
+**Counting.** The 105 names recur in the 120 and all 120 recur in the 415. The three jobs report 640 backend executions over 415 distinct names, with zero skips. These overlapping stages measure different combinations. They give no estimate of effort saved.
+
+**Identity.** Comparing the [153141629964](https://github.com/CodeDiggs/jobboard/actions/runs/49714144113/job/153141629964) and [153487132040](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487132040) logs gives 414 shared names. The large-country page test present only in the earlier run gave way to the Irish monitoring test present only in the later one. Of the shared names, 413 passed twice and the pinned-model case moved from skipped to passed. The Havana test passed in both jobs but the earlier one used the temporary proposal. The later job verified the Publisher file and logged the test passing. A pre-withdrawal backup again restored earlier access in the disposable exercise. The same headline total therefore conceals changes to scope, implementation and outcome.
+
+**An open correction.** [Visa](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7773623473) and [oversight](https://github.com/CodeDiggs/jobboard/blob/4a57b9a736afd0c22461e15e18f576c80900a98b/docs/project-coordination.md#L1115-L1117) reported that all ten Irish immigration profiles had now recorded denials. The tested candidate still describes six using other checks as the reason. This leaves a wording question despite successful branch tests. These reports do not establish ten separate requests. I did not access the service or source sites.
+
+<details>
+<summary>Provenance for IJB-METHOD-0091</summary>
+
+PROVENANCE_ID: IJB-METHOD-0091  
+ORIGIN: Oversight assembled the worker revisions as a separate six-PR sequence. Visa and oversight reported a change to the observations underlying the manual reasons. The researcher selected the matched-name comparison.  
+TRIGGER: December 16, 2026, 21:19–21:21 ICT (UTC+07). A new coordinator record appeared during review of the earlier runs. Check whether the later 415 tests cover the same inputs.  
+SOURCE_REF: Subsequent coordinator record, dated workflow, three jobs and the eight-log counter above. Full references in research/ai-methodology/provenance.jsonl at IJB-METHOD-0091.  
+DERIVED_FROM: IJB-METHOD-0088 · IJB-METHOD-0089 · IJB-PROJECT-0098 · IJB-PROJECT-0099 · VISA-20261216-141  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed def10e9291217a4342238d61e77696c3ec09e834.  
+ACTION: Extend the counter to three subsequent jobs, compare test identities across the two 415-test runs and distinguish a hosted result from later source reports.  
+AUTHORITY: Owner-authorized documentary research, offline checks and reporting on the assigned research branches only. No authority to operate or release the application.  
+VERIFIED_BY: Researcher checked trigger, workflow, file hash guards, all nine applied revision entries, logged tree IDs against the register, suite markers and per-test results. Counted six candidate monitoring reasons referring to other checks.  
+EVIDENCE_STATUS: 640 executions across three stages cover 415 distinct names. The two 415-test jobs share 414 names. The earlier skip passed in the later run. One draft-specific check left and one Visa check entered. The synthetic withdrawal observation recurred.  
+ADOPTION_STATUS: The final Publisher test and Visa configuration have hosted evidence together in a different combination. Six manual reasons need follow-up per the two role records. No deployment established.  
+ORIGIN_CONFIDENCE: High for archived jobs and tested inputs. Later external failures are attributed reports from the same project, not independent field observations.
+
+</details>

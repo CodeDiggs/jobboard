@@ -229,3 +229,34 @@ ADOPTION_STATUS: Conditional routing verified. The decision cites 132. Acceptanc
 ORIGIN_CONFIDENCE: High for message links, dates and configuration. Exact service request volume, cause and live effect are unknown.
 
 </details>
+
+### IJB-METHOD-0089 · From the monitoring decision to the tested candidate
+
+**December 16, 2026 · C06 · UTC.** The [request at 03:44:11](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758418442) and [patch at 03:48:08](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758489556) preceded the [coordinator decision at 03:52:45](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758572018). Visa committed [1d087c05](https://github.com/CodeDiggs/jobboard/commit/1d087c0519724c995d121c7649ea6be5ae9f1c6f) at 04:01:42 and [acknowledged the decision](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758789474) at 04:04:36. This updates the earlier observation without changing its cutoff.
+
+I checked the proposal’s UTF-8 diff with final LF against SHA-256 `715450254f64a4db1487e6f09658393209a3e6d1b66c5e5f213f013334de3876` and applied it to temporary copies at [ce177f37](https://github.com/CodeDiggs/jobboard/commit/ce177f370b32c9abaa032e71683be127c41ff12a). The two files have different histories.
+
+| File | Proposal compared with the implemented branch and PR test merge |
+|---|---|
+| [Guide configuration](https://github.com/CodeDiggs/jobboard/blob/1d087c0519724c995d121c7649ea6be5ae9f1c6f/backend/data/visa_guides.json#L1752-L1891) | Identical Git blob `8b380f6df97c3e466b78e4ccabca9994ec6f130a`. Removing only the manual flag and reason from ten profiles recovered the entire prior parsed dataset. All thirteen references remain. The three employment profiles retain automatic checks. |
+| [Directory regression test](https://github.com/CodeDiggs/jobboard/blob/1cf59629c3035c524358c37991128c5dd2ca1646/backend/tests/test_visa_directory.py#L540-L608) | The proposed blob `cf652f3e70a8078834683b7807b28c0a5333010a` became `dbb772ea6c7ba929a963900bc458398a4bb5b1d3`. The branch added 30 lines and removed seven relative to the proposal. It checks the active set, repeated starts, retained history and visible source labels. |
+
+The [hosted job](https://github.com/CodeDiggs/jobboard/actions/runs/49714849700/job/153143962461) checked out [1cf59629](https://github.com/CodeDiggs/jobboard/commit/1cf59629c3035c524358c37991128c5dd2ca1646), the test merge of the candidate into [3b60d7c0](https://github.com/CodeDiggs/jobboard/commit/3b60d7c0f89d4d53e97e04a838610876055839ab). The directory suite reported 24 tests and OK. The added test expects three simulated employment checks, zero on immediate restart, then three later. The log does not enumerate those calls. The [branch register](https://github.com/CodeDiggs/jobboard/blob/1d087c0519724c995d121c7649ea6be5ae9f1c6f/docs/visa-provenance.jsonl#L138-L139) describes local checks. At inspection #300 was open. The main Irish object matched the older candidate. No service behavior, publisher access or new guidance was verified here.
+
+<details>
+<summary>Provenance for IJB-METHOD-0089</summary>
+
+PROVENANCE_ID: IJB-METHOD-0089  
+ORIGIN: The Visa stream proposed a monitoring change. Oversight approved its scope. Visa implemented the change and expanded the test. The researcher compared the proposal with the later files.  
+TRIGGER: December 16, 2026, 21:14–21:19 ICT (UTC+07). Resolve the open implementation question in the prior Visa follow-up.  
+SOURCE_REF: The proposal, coordinator response, candidate, test merge, register and archived job above. Full references in research/ai-methodology/provenance.jsonl at IJB-METHOD-0089.  
+DERIVED_FROM: IJB-METHOD-0083 · IJB-METHOD-0085 · VISA-20261216-134 · IJB-PROJECT-0096 · VISA-20261216-139 · VISA-20261216-140  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed def10e9291217a4342238d61e77696c3ec09e834.  
+ACTION: Verify the posted patch hash. Apply its two files to the predecessor in scratch space. Compare the full configuration and test to branch, test merge and main.  
+AUTHORITY: Owner-authorized documentary research, offline checks and reporting on the assigned research branches only. No authority to operate or release the application.  
+VERIFIED_BY: Researcher verified proposal bytes, checked the two target blobs, reversed the field additions in memory and read the hosted command, checkout and terminal result. Decoded job SHA-256 9304e77396b8de8eb1aa295fd878a0a83bdc97867938ef0b7e657f7aac5ce18a.  
+EVIDENCE_STATUS: Proposed guide data matches the later branch exactly. Test coverage changed. The 24-test directory suite passed on the PR test merge. The main snapshot still has the earlier Irish configuration.  
+ADOPTION_STATUS: Implemented on the candidate and acknowledged by Visa. No evidence of a release or of reduced blocking in service.  
+ORIGIN_CONFIDENCE: High for the branch transition, suite result and response link. Individual simulated call counts are expectations in the test and attributed worker observations.
+
+</details>

@@ -537,3 +537,44 @@ ADOPTION_STATUS: Registration verified for these Visa items. Historical staged w
 ORIGIN_CONFIDENCE: High for observed revisions, linkage and the dated reconciliation. No inference about the next update or operational effect.
 
 </details>
+
+## December 16 · Do complete posts have matching records?
+
+**IJB-METHOD-0090.** I continued the same 14-thread check from just after 03:24:01 UTC through [the closing Reliability post](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758817124) at 04:06:03 UTC inclusive. The first returned post was at 03:38:47 UTC. This fixed interval excludes later posts. No entry in this set had different creation and update times at retrieval.
+
+| Observation | Recount |
+|---|---|
+| Ordinary comments | #160 × 10, #177 × 1, #199 × 3, #298 × 3, #300 × 3, #302 × 1, #304 × 1. The other seven threads had zero in this interval. |
+| All twelve labels and values | 22 of 22 comments. Same parsing and exclusions as 0082. |
+| Matching primary IDs | 15 of 18 unique IDs at the specified register revisions. Three exceptions below. |
+| Eight PR descriptions inspected separately | #296, #300, #302, #304 and #305 passed directly. [A #298 supplement](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7721036285) remains. [#247](https://github.com/CodeDiggs/jobboard/pull/247) and [#251](https://github.com/CodeDiggs/jobboard/pull/251) returned no ordinary discussion comments. |
+
+I used the leading ID expression in PROVENANCE_ID, expanded the Marketplace range 0111–0114 and explicit pairs, ignored parenthetical references to other work and deduplicated IDs across posts. A match requires a populated twelve-field record under the ID in the named register. This tests traceability. One ID may appear in several posts and the linked record can describe an earlier stage.
+
+| Role and reference | Primary IDs found | Missing from this snapshot |
+|---|---|---|
+| [Reliability](https://github.com/CodeDiggs/jobboard/blob/2e1193f5013ff229f0d2f0afc28a6e9c94085fb6/docs/site-reliability-provenance.jsonl#L164-L168) | 0164, 0166, 0168 | None |
+| [Marketplace](https://github.com/CodeDiggs/jobboard/blob/a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99/docs/marketplace-provenance.jsonl#L111-L114) | 0111–0114 | None |
+| [Publisher](https://github.com/CodeDiggs/jobboard/blob/9bd636b3d3db72588171d7bca8890887faf56d45/docs/coordination-provenance.jsonl#L166), [FAQ](https://github.com/CodeDiggs/jobboard/blob/45508b8fa012682437da53dc909e2df8654a9063/docs/faq-provenance.jsonl#L20), [oversight](https://github.com/CodeDiggs/jobboard/blob/f31c8dcb29d47b24148177270175905e761aa860/docs/project-coordination.md#L1026-L1037) | 0166, 0020, 0096 respectively | None |
+| [Translation](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl#L141) | None from this interval | [0157](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7758461470) and [0158](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758489537) |
+| [Visa](https://github.com/CodeDiggs/jobboard/blob/1d087c0519724c995d121c7649ea6be5ae9f1c6f/docs/visa-provenance.jsonl#L131-L139) | 131–135 | [140](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758789474), posted after the observed head |
+
+Comment index SHA-256 under the 0082 convention is `4acdf4ed78961d3de8dc6feb0606a88de0b82265f313612fc4e38c7df0f555c1`. Keep the previous list of 15 Translation IDs from 0142 through 0156 separate. A missing branch row does not erase the post. The post alone cannot verify implementation, correctness or receipt.
+
+<details>
+<summary>Provenance for IJB-METHOD-0090</summary>
+
+PROVENANCE_ID: IJB-METHOD-0090  
+ORIGIN: The owner requested consistent GitHub notation. The researcher extended the previous fixed sample to the end of the rehearsal exchange.  
+TRIGGER: December 16, 2026, 21:14–21:21 ICT (UTC+07). Check whether populated post labels lead to records on the assigned role branches.  
+SOURCE_REF: The 0082 thread list, dated endpoints, linked register revisions and comment index above. Full references in research/ai-methodology/provenance.jsonl at IJB-METHOD-0090.  
+DERIVED_FROM: IJB-METHOD-0082 · IJB-METHOD-0085 · IJB-PROJECT-0094  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed def10e9291217a4342238d61e77696c3ec09e834.  
+ACTION: Reapply the earlier label check to subsequent ordinary comments across the same 14 threads and trace their primary identifiers to seven role registers. Check the eight descriptions separately.  
+AUTHORITY: Owner-authorized documentary research, offline checks and reporting on the assigned research branches only. No authority to operate or release the application.  
+VERIFIED_BY: Researcher tested each body for twelve nonempty uppercase fields, grouped repeated primary IDs, expanded the leading range, checked branch records and hashed the ordered comment index. Rechecked #247 and #251 discussions.  
+EVIDENCE_STATUS: 22 of 22 comments passed the label check. 15 of 18 unique primary IDs matched populated records. Translation 0157 and 0158 and Visa 140 were missing in the inspected registers. Five of eight descriptions passed directly.  
+ADOPTION_STATUS: Prior description supplements for #247 and #251 still unconfirmed. A registration gap may be temporary. No relabeling, worker instruction or attribution to an individual.  
+ORIGIN_CONFIDENCE: High for the returned comments, explicit text and specified revisions. Timing of later registration and unexamined channels unknown.
+
+</details>
