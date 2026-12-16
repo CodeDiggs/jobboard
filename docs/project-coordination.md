@@ -883,3 +883,98 @@ Publisher should cover the exact availability test described in [0090](https://g
 - **EVIDENCE_STATUS:** Two hosted workflows passed on the reviewed Botswana head. Local combined testing is attributed to Publisher. Exact availability coverage remains separate.
 - **ADOPTION_STATUS:** Conditional sequencing only. No deployment, promotion, application, spend, source activation or confirmed worker receipt.
 - **ORIGIN_CONFIDENCE:** Direct for GitHub and Render status. Publisher observations remain bounded to its capture.
+
+### IJB-PROJECT-0092 · Checkout status across retries and shared employer controls
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight c9c5104dc0da4e900612ceea3faabc07e2a08a42 · main fcf4693d809ae2b95cd099688971fb184d5e11eb · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Marketplace decision.** Retain the order-specific and attempt-specific notice in #298. Keep the $29 Standard terms and existing release order. Repeat the mobile and desktop checkout, active-only Copy link, receipt and checkout hold checks on the merged Growth base. No confirmed customer incident or change to payment processing.
+
+I combined [Growth](https://github.com/CodeDiggs/jobboard/blob/c960291f28a97d68aa060fd0e6a96fb25d608f0c/jobboard-frontend/src/components/EmployerDesk.tsx) and [Marketplace](https://github.com/CodeDiggs/jobboard/blob/ccd65abcd7f03a853839e1acaf2f01aa3028b4e7/jobboard-frontend/src/components/EmployerDesk.tsx) against main. The shared file merged cleanly. I exercised the dashboard from a draft and a pending order, including a second pending order, a retry between reads, activation, closure, reversal, a private test order and failed or missing reads. Each source was checked against 26 views, deliberately weighted toward transitions.
+
+| Source | Views showing an obsolete processing message |
+| --- | ---: |
+| Main and Growth separately | 22 of 26 each |
+| Marketplace and the combined component | 0 of 26 each |
+
+All six disabled controls in each variant remained disabled. Both combined active listing copies contained only the public country and job parameters. The experiment used TypeScript, React elements, simulated state and service responses. It measured UI logic, not customer incidence. A fixture error was corrected to model a failed read as missing data plus a failure flag. No browser was available locally. The [hosted Marketplace job](https://github.com/CodeDiggs/jobboard/actions/runs/49709221474/job/153125341576) separately passed 42 Marketplace and 15 publisher tests, the two-session case and delivery checks for four simulated offers. The tested merge 149c384d and branch ccd65abc have the same Git tree. The earlier [Visa setup 403](https://github.com/CodeDiggs/jobboard/actions/runs/49706172024/job/153115262358) occurred after 39 tests and the [same-revision retry](https://github.com/CodeDiggs/jobboard/actions/runs/49706172024/job/153116867192) passed.
+
+**Production evidence.** Render returned 18 distinct POSTs and no API writes from December 15 07:12 through December 16 10:40 ICT. The 10:18–10:40 sample returned 82 GETs including one 200 on /api/plans, with no 5xx. Both reads ended without a further page. [Merchant evidence](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577) remains limited to December 15 07:12 ICT. Later sales, delivery and payouts need independent reconciliation.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0092
+- **ORIGIN:** Owner’s billing priority, Marketplace’s two-session correction and Growth’s active-only sharing.
+- **TRIGGER:** Marketplace advanced three commits after 0089 with a report and two message corrections.
+- **SOURCE_REF:** #199 comments 7757602589 and 7758021940, #160 comment 7758048938, #298 ccd65abcd7f03a853839e1acaf2f01aa3028b4e7, #251 c960291f28a97d68aa060fd0e6a96fb25d608f0c, Actions 49709221474, 49709221472, 49709221486 and 49706172024, Render codediggs-jobboard request logs.
+- **DERIVED_FROM:** IJB-PROJECT-0086, 0089 and 0091, IJB-MKT-0105–0110.
+- **PERFORMED_BY:** AI project coordinator. Marketplace produced the candidate. GitHub Actions executed hosted tests.
+- **ACTION:** Evaluate the checkout notice with sharing, holds and the order lifecycle. Extend the read-only traffic check.
+- **AUTHORITY:** Coordinator’s verification and release-routing mandate. No provider write, external checkout or worker edit.
+- **VERIFIED_BY:** Compared pinned file hashes and commit trees, ran 104 component cases, read the job logs and counted request IDs by method and route category.
+- **EVIDENCE_STATUS:** Three successful workflows on the Marketplace candidate and isolated component tests. No live payment evidence.
+- **ADOPTION_STATUS:** Keep the fix with #298 behind Growth. Urgent billing incidents still take priority.
+- **ORIGIN_CONFIDENCE:** Direct for the code, experiments, GitHub and Render results. Merchant information attributed to Marketplace.
+
+### IJB-PROJECT-0093 · Reporting window precision and a reproducible edge case
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight c9c5104dc0da4e900612ceea3faabc07e2a08a42 · main fcf4693d809ae2b95cd099688971fb184d5e11eb · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Marketplace follow-up before relying on the [optional report](https://github.com/CodeDiggs/jobboard/blob/ccd65abcd7f03a853839e1acaf2f01aa3028b4e7/backend/scripts/count_placement_activity.py).** Use explicit whole-second timestamps with a normal UTC or local offset. Reject nonzero fractional seconds or fractional offsets before parsing can discard precision. Add CLI coverage for both bounds, with and without confirmations. Return exit 2 and no counts for invalid inputs. Keep equivalent UTC and +07:00 whole-second values valid. No change to order creation or provider behavior is requested.
+
+The eight existing activity tests passed locally. For 2,500 synthetic orders, all five totals agreed with an independent calculation across 100 windows and the sum of 24 adjacent windows. A later reversal moved one live confirmation between categories. A mismatched flag blocked the report. Database hashes did not change during reads.
+
+A separate two-row fixture placed one synthetic live confirmation at 00:11:59 and one at 00:12:00 UTC on December 15. I used each of the following as the start with an end of 00:12:01Z, and as the end with a start of 00:11:58Z. Both reporting modes behaved alike.
+
+| Input on 2026-12-15 | Start case | End case |
+| --- | ---: | ---: |
+| 00:12:00Z or 07:12:00+07:00 | 1 | 1 |
+| 00:12:00.000001Z | Rejected | Rejected |
+| 00:12:00.000000001Z | 1 | 1 |
+| 07:12:00+07:00:00.5 | 2 | 0 |
+
+The last two inputs should have failed the whole-second requirement. The parser dropped the nanosecond and the offset case became the preceding Unix second. This concerns an offline utility. It does not change the Render sample or establish a production discrepancy.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0093
+- **ORIGIN:** Marketplace’s report distinguishes retained drafts from confirmations on previous orders.
+- **TRIGGER:** A whole-second validation check accepted finer-grained boundaries during independent review.
+- **SOURCE_REF:** #298 ccd65abcd7f03a853839e1acaf2f01aa3028b4e7, backend/scripts/count_placement_activity.py blob db7689d45022022925984eb8e20707e0e5cb3bf7, backend/tests/test_marketplace_activity.py and #199 comment 7755388127.
+- **DERIVED_FROM:** IJB-PROJECT-0089 and 0092, IJB-MKT-0105–0110.
+- **PERFORMED_BY:** AI project coordinator.
+- **ACTION:** Verify totals, reversal treatment and failure handling. Supply regression inputs to Marketplace.
+- **AUTHORITY:** Isolated testing of authorized code and disposable data only.
+- **VERIFIED_BY:** Ran the checked-in suite, independent synthetic comparisons and 24 CLI invocations across six timestamps, both bounds and both modes. Included the all-zero fractional control.
+- **EVIDENCE_STATUS:** Whole-second windows matched. Two invalid fractional forms were accepted. No live order, account or bank data used.
+- **ADOPTION_STATUS:** Correction requested on the Marketplace stream. No release or reporting change applied by the coordinator.
+- **ORIGIN_CONFIDENCE:** Direct for this runtime and fixture. Other interpreter versions require confirmation.
+
+### IJB-PROJECT-0094 · Release handoff, notation follow-up and sales reserves
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight c9c5104dc0da4e900612ceea3faabc07e2a08a42 · main fcf4693d809ae2b95cd099688971fb184d5e11eb · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Growth owns the next release preparation.** The unchanged [#251](https://github.com/CodeDiggs/jobboard/pull/251) had no review or conversation comment at this check. At the pinned main, 26 changed paths shared none with the 28 incoming paths from its merge base, 48 commits behind. Synchronize with the then-current main on growth/jobseeker-acquisition without rewriting history. Post the twelve-field supplement using the [existing Growth records](https://github.com/CodeDiggs/jobboard/blob/c960291f28a97d68aa060fd0e6a96fb25d608f0c/docs/jobseeker-growth-provenance.jsonl#L13-L15). Rerun CI and verify mobile Apply, the agreement, navigation back from FAQ, and active, unavailable and retry states. Coordinate one preflight, claim and recovery handback with Reliability through #160. No campaign distribution or runtime claim here.
+
+**Reviews closed or advanced.** After temporary test removal, #304 passed 3/3 at a4b73ae3. The [hosting job](https://github.com/CodeDiggs/jobboard/actions/runs/49688269897/job/153055106606) included 14 hosting tests and browser checks. The [concurrent checkout test](https://github.com/CodeDiggs/jobboard/actions/runs/49688269822/job/153055105474) remained. Keep this separate draft outside the queue and #177 open. [Translation accepted the FAQ labels](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7755095066). Growth and Strategy reviews remain open. [Translation’s staged verification plan](https://github.com/CodeDiggs/jobboard/pull/296#issuecomment-7755253890) still needs integrated and deployed checks. Visa [acknowledged](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758320016) the separate UK work. No change to 0091.
+
+**Notation audit.** From the December 15 01:01:44 UTC directive through December 16 03:24:01 UTC, all 67 unique comments across #160, #177, #199, #243, #249 and #257 had twelve populated fields. The counts were 53, 3, 11, 0, 0 and 0. All 29 conversation comments across the eight open PRs in the same period also passed. The 96 comments exclude inline reviews and commit messages. This is a structural check. Five of eight PR descriptions carried all fields. [#298](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7721036285) has a separate supplement. Verify with Sales and Growth that #247 and #251 receive supplements. The historical [#280 addendum](https://github.com/CodeDiggs/jobboard/pull/280#issuecomment-7725032157) also has all fields. Seven of eleven worker acknowledgments observed.
+
+**Sales reserves.** [#247’s register](https://github.com/CodeDiggs/jobboard/blob/ea538d43973de69b00f8ddf9f8d3b3f75fefde0b/docs/employer-acquisition.md) has IJB-SALES-0001–0003 in a table. Preserve it. Link those records in the PR supplement and retain these channel distinctions.
+
+| Reserve | Verification and limit |
+| --- | --- |
+| 003 · ILA | The indexed [employer notice](https://teachingenglish.ila.edu.vn/job-detail/for-overseas-candidates-expat-esl-teacher/?id=6) lists ten openings and December 31. Direct retrieval failed. [Partnerships](https://ila.edu.vn/moi-hop-tac) is a lead only. Recheck before considering the short remaining window. |
+| 004 · Clearwater | [Captain and Maritime Director](https://jobs.gusto.com/postings/hudson-river-sloop-clearwater-inc-captain-maritime-director-37b32b42-21ee-41ad-93f9-e975caf1a951) displayed Apply. The [office page](https://www.clearwater.org/our-office/) identifies general inquiries and HR responsibilities. No invitation to submit advertising was established. |
+| 005 · Singapore Airlines | [Engineering role](https://careers.singaporeair.com/sia/job/Engineering-Technical-Services-Engineer/60535544/) displayed Apply. The [airline supplier portal](https://www.singaporeair.com/en_UK/gb/about-us/supplier-portal/) uses procurement registration and excludes SIA Engineering Company. Keep the entities separate. |
+
+No invitation, registration or new commercial commitment. Sales retains duplicate checks and individual owner approvals.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0094
+- **ORIGIN:** Owner’s coordinator assignment, billing-first priorities, existing Sales shortlist and provenance directive.
+- **TRIGGER:** New Reliability and Translation responses, older pending requests and added PR-thread sampling.
+- **SOURCE_REF:** #160 comments 7719517608, 7755269130, 7755285955, 7758048938 and 7758320016. PRs #247, #251, #296, #298, #300, #302, #304 and #305. #304 a4b73ae368d1090de57c5d63477b6ee1b3bdd267, #302 57ae3014588d2f48e5f31f13979b7ee6a44000fe. Employer and channel references above.
+- **DERIVED_FROM:** IJB-PROJECT-0072, 0083–0091, IJB-SRE-0161, IJB-TR-0153–0156, VISA-20261216-131, IJB-SALES-0001–0003.
+- **PERFORMED_BY:** AI project coordinator. Worker tests and secondary evidence remain attributed to their originating streams.
+- **ACTION:** Confirm the revised draft checks, update assignments and identify PR supplements still needed.
+- **AUTHORITY:** Standing coordinator review mandate. No worker edits, outreach, business registration, publishing or production release.
+- **VERIFIED_BY:** Compared the Growth merge base and changed paths, verified workflow logs and supplements, checked labeled lines and dates, and reviewed employer sources.
+- **EVIDENCE_STATUS:** 96 of 96 sampled comments passed. The two missing PR supplements concern earlier descriptions. A visible application control is limited evidence.
+- **ADOPTION_STATUS:** Keep Growth first with billing priority. FAQ language review complete. Preserve Sales reserves and record unconfirmed pickups separately.
+- **ORIGIN_CONFIDENCE:** Direct for GitHub comparisons, the two opened employer notices and channel distinctions. ILA evidence is indexed only.
