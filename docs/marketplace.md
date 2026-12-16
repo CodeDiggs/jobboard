@@ -381,3 +381,22 @@ python backend/scripts/count_placement_activity.py --database /var/data/jobboard
 ```
 
 Through **07:12 Vietnam time on December 15** (00:12 UTC), Stripe recorded two expired unpaid live sessions and zero completed sessions, live charges, refunds or payouts since the December 11 baseline. The production board on `38bc5f27` had zero live paid orders, linked paid jobs or active paid banners. Its private sandbox payment remained reversed with no linked job. All six hosted checks at 07:13 returned HTTP 200. Plans reported live checkout and the billing portal ready at the four published prices. [Billing receipts](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577) · [Serving release](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcfmlovlk1mc73av01lg)
+
+### Count payment confirmations for previously saved drafts
+
+An employer can save a draft on Monday and pay on Tuesday. Tuesday can then have zero new orders and one confirmation. Add `--include-confirmations` to the [placement counter](../backend/scripts/count_placement_activity.py) to check both dates in one read-only SQLite snapshot. This example starts at the December 15 merchant cutoff. Substitute the actual bounds of the review.
+
+```sh
+python backend/scripts/count_placement_activity.py --database /var/data/jobboard.db \
+  --since 2026-12-15T00:12:00Z --until 2026-12-16T00:12:00Z --include-confirmations
+```
+
+| Output | What it counts |
+| --- | --- |
+| `retained_placements` | Orders created in the interval and still present, including drafts. This remains the default report. |
+| `live_unreversed`, `live_reversed` | Orders the board confirmed in the interval with a live-mode session, split by the reversal flag at the time of the read. |
+| `test_unreversed`, `test_reversed` | The same counts for test-mode sessions. Private test purchases remain separate from live activity. |
+
+The counter uses `created_at` for orders and `starts_at` for confirmations. Both windows include the start and exclude the end. The [board records the start](../backend/utils/placement_billing.py) when it processes the paid session. A reversal received before confirmation has no placement start yet. A later reversal can move an earlier confirmation into the reversed column on a subsequent read. A partial refund leaves the order unreversed.
+
+The optional report checks payment links, modes, stored times and reversal flags across retained records. Inconsistent or unreadable data stops the report with exit code `2` and no counts. Match results to the same-mode provider records and verify delivery separately. These counts cannot establish a charge date, refund date, public visibility, payout or bank receipt.

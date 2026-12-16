@@ -27,6 +27,7 @@ from extensions import db
 from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement, PlacementPayment
 from render_app import create_web_app
 from scripts.check_marketplace_restore import compare_restore, main as check_restore
+from scripts.count_placement_activity import count_activity
 from utils.local_database import private_database
 
 
@@ -633,6 +634,39 @@ class MarketplaceTests(unittest.TestCase):
         self.event("checkout.session.async_payment_succeeded", paid2)
         self.event("checkout.session.async_payment_failed", {**paid2, "payment_status": "unpaid"})
         self.assertEqual(len(self.client.get("/api/banners").json), 1)
+
+    def test_confirmation_window_includes_a_previously_saved_draft_once(self):
+        self.app.config["JOBBOARD_ENV"] = "production"
+        order = self.draft("standard")
+        with self.app.app_context():
+            saved = db.session.get(Placement, order["id"])
+            saved.created_at -= 86400
+            db.session.commit()
+            created = saved.created_at
+        paid = self.checkout(order)
+        database = Path(self.temp.name) / "test.db"
+
+        def report(second):
+            return count_activity(database, second, second + 1, include_confirmations=True)
+
+        self.event("checkout.session.completed", {**paid, "payment_status": "unpaid"})
+        self.assertEqual(report(created), dict(retained_placements=1, live_unreversed=0, live_reversed=0,
+                                               test_unreversed=0, test_reversed=0))
+        for _ in range(2):
+            self.event("checkout.session.async_payment_succeeded", paid)
+        with self.app.app_context():
+            start = db.session.get(Placement, order["id"]).starts_at
+        self.assertGreater(start, created)
+        expected = dict(retained_placements=0, live_unreversed=0, live_reversed=0,
+                        test_unreversed=1, test_reversed=0)
+        self.assertEqual(report(start), expected)
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": False})
+        self.assertEqual(report(start), expected)
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": True})
+        self.event("checkout.session.async_payment_succeeded", paid)
+        self.assertEqual(report(start), {**expected, "test_unreversed": 0, "test_reversed": 1})
+        self.assertEqual(report(created)["test_reversed"], 0)
+        self.assertEqual(self.client.get("/api/banners").json, [])
 
     def test_live_checkout_requires_the_mode_the_employer_reviewed(self):
         order = self.draft("standard")
