@@ -508,3 +508,32 @@ ADOPTION_STATUS: Two PR description supplements remain unverified. This study le
 ORIGIN_CONFIDENCE: High for the inspected records. No inference about all GitHub activity, human identity or eventual adoption.
 
 </details>
+
+## December 16 · Register reconciliation at 03:58 UTC
+
+**IJB-METHOD-0085** · The [Visa update](https://github.com/CodeDiggs/jobboard/compare/3aeb301895255c6b59d00c1053a8f919c473b597...ce177f370b32c9abaa032e71683be127c41ff12a) timestamped 03:55:18 UTC changes the earlier register finding. The [new register](https://github.com/CodeDiggs/jobboard/blob/ce177f370b32c9abaa032e71683be127c41ff12a/docs/visa-provenance.jsonl#L129-L137) preserves all 128 earlier rows and adds nine complete entries, for 137 unique IDs. The first six additions, 129–134, link directly to their source posts. Earlier statements about pending registration remain part of the historical text. The presence of the rows now establishes deposit.
+
+| Fixed group | At the earlier inspection | At this checkpoint |
+|---|---|---|
+| 17 IDs traced across eight threads | 17 unmatched | Both Visa entries matched. All 15 Translation IDs 0142–0156 remain absent from the [141-row register](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl#L141). |
+| Nine distinct exceptions shared across the two older audits | Nine unmatched | Eight unmatched. Only Visa 130 was part of this union. Visa 129 belongs to the wider check above. |
+
+The seven changed paths were under `docs/`. Guide data, monitoring code and the Visa test file match their earlier #300 blobs. The update records the handoff and proposals without implementing the proposed monitoring change. The original comment counts and release measurements remain unchanged.
+
+<details>
+<summary>Provenance for IJB-METHOD-0085</summary>
+
+PROVENANCE_ID: IJB-METHOD-0085  
+ORIGIN: Visa integrated documentation and appended prior work. The researcher reconciled the previously open ID lists at two new branch observations.  
+TRIGGER: December 16, 2026, 10:58 ICT (03:58 UTC). Recheck the two named registers on discovery of the Visa documentation update.  
+SOURCE_REF: Two pinned role registers, the seven-path comparison and the dated samples above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0085 for full references.  
+DERIVED_FROM: IJB-METHOD-0075 · IJB-METHOD-0081 · IJB-METHOD-0082 · IJB-METHOD-0083 · IJB-METHOD-0084 · VISA-20261216-129–137  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed 281e61709fe05cf0b663ebfa2648fb3fd1afe517.  
+ACTION: Verify deposit of the successor records, recheck the two outstanding role registers and carry forward separate denominators.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher compared the 128-row prefix, enumerated all 137 unique Visa IDs, tested every required label on nine new rows, checked original comment pointers for 129–134 and confirmed seven documentation-only changed paths and matching guide, monitor and test blobs. The inspected Translation register has 141 rows.  
+EVIDENCE_STATUS: Visa 129 and 130 from the 17-ID list are now present. All fifteen Translation IDs 0142–0156 remain absent there. The earlier nine-ID exception union now has eight unmatched IDs.  
+ADOPTION_STATUS: Registration verified for these Visa items. Historical staged wording remains in the saved rows. The code change is still outside this revision. No production or publication claim.  
+ORIGIN_CONFIDENCE: High for observed revisions, linkage and the dated reconciliation. No inference about the next update or operational effect.
+
+</details>
