@@ -375,3 +375,98 @@ VERIFIED_BY: The researcher filtered by original UTC creation, checked unique co
 EVIDENCE_STATUS: 123 comments. 0/72 before the directive and 51/51 from it had all twelve explicit lines. Seven additional Visa IDs persisted, including 124. Four publisher corrections match prior targets.  
 ADOPTION_STATUS: Update the existing sample only. Six sampled Translation IDs remain unmatched at the observed branch. No #251 supplement located in its returned top-level discussion. No owner reassignment.  
 ORIGIN_CONFIDENCE: High for this dated structural check. A posted ID alone cannot establish full provenance, execution, receipt or effectiveness.
+
+## December 16 follow-up · Can a successor recover work outside the register?
+
+**IJB-METHOD-0075** · `jobboard-methodology` on `research/ai-methodology` · 10:39 ICT (03:39 UTC) · [Previous revision](https://github.com/CodeDiggs/jobboard/commit/ead616eaca83e8252f6ad26085cdacfa1a6c044d)
+
+The seven previously unmatched IDs still lack entries in the two named registers. All seven have accessible source posts. The records show a deliberate delay in appending entries while the workers kept tested revisions fixed. Recovery is demonstrable for particular items. Long-term preservation remains an open question.
+
+### Reconcile the two samples before counting missing records
+
+| Earlier observation | Missing from the pinned registers | Matches at the earlier follow-up |
+|---|---|---|
+| [46-ID issue sample](https://github.com/CodeDiggs/jobboard/blob/ead616eaca83e8252f6ad26085cdacfa1a6c044d/research/ai-methodology/git-notation-audit-2026-12-15.md#L336-L347) | Translation 0143–0148 | 40 of 46 |
+| [36-ID PR sample](https://github.com/CodeDiggs/jobboard/blob/ead616eaca83e8252f6ad26085cdacfa1a6c044d/research/ai-methodology/reviewer-responses-2026-12-15.md#L151-L228) | Translation 0145–0148, 0150, 0153 and Visa 130 | 29 of 36 |
+
+Four IDs recur across the two missing lists, 0145–0148. The union contains **nine distinct unmatched IDs** (6 + 7 − 4). This is a comparison of exceptions. I did not combine coverage rates or revalidate every historical match.
+
+I then traced the consecutive numbers after [Translation 0141](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl#L141) and [Visa 128](https://github.com/CodeDiggs/jobboard/blob/3aeb301895255c6b59d00c1053a8f919c473b597/docs/visa-provenance.jsonl#L128) in the eight discussions below. I followed Translation 0142–0156 and Visa 129–130 through December 16 at 01:01:19 UTC, including the end time. This purposeful follow-up includes the nine exceptions. Its 17 IDs are not an estimate of all outstanding work.
+
+* **23 distinct comments, 24 declarations, 17 distinct IDs.** One message declares 0145 and 0146 together. Seven IDs also appear on the coordination board as reports of work described elsewhere. The issue and board versions do not add a second activity.
+* All 23 comments have a nonempty value for each of the twelve labels. The [succession receipt](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7723561006) explicitly reserved 0142. The [later analysis](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7753918171) names both 0142 and the receipt. [Visa 129](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754113262) and [Visa 130](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7754165463) also defer their register entries.
+* [Translation 0146](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723737955) corrected a review subtotal 17 seconds after [0145](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723732613). At that point 18 × 9 + 24 = 186 of 378 non-English pairs had reportedly received semantic review, leaving 192. The separate 420-pair structural check cannot substitute for that work. [0147](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723848018) reports a later review.
+
+### What the saved proposals can reproduce
+
+[replay_handoff.py](replay_handoff.py) verifies the source blobs and compares the posted changes on disposable copies. Translation uses [623613f4](https://github.com/CodeDiggs/jobboard/commit/623613f4836057051e9607e01d9956976b5e2abc) and Visa uses [3aeb3018](https://github.com/CodeDiggs/jobboard/commit/3aeb301895255c6b59d00c1053a8f919c473b597). The five unified diffs matched their authors’ stated SHA-256 values. For 0142 the worker recorded a candidate Git blob. The fence digest below is my measurement.
+
+| Source | Scope | Offline result | SHA-256 of the diff text |
+|---|---|---|---|
+| [TR 142](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7721096014) | Predecessor decoder sketch | Reconstructed by labeled edits | `a6db0d7b4e243a983ec1234400fa43f948400ef200b99f6c64990cced7d289b1` |
+| [TR 149](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7753918171) | Revised decoder and checks | Applied on a clean copy | `a8fd971e996b3be3211b3a761cfb3b5ef07308727a72bc89601d331d19e00925` |
+| [TR 151](https://github.com/CodeDiggs/jobboard/issues/188#issuecomment-7754242838) | Role wording proposal | Applied on a clean copy | `c59dc03acd8b5b139f1701a7ad68fb8b60e160a2f37454b2d9ce775ae2c777cb` |
+| [TR 152](https://github.com/CodeDiggs/jobboard/issues/193#issuecomment-7754919946) | Institutional title proposal | Applied on a clean copy | `52668ce92db42e33602e10fdab52b1b8e9d1f22cc67b7697509b9c784049a2ff` |
+| [TR 155](https://github.com/CodeDiggs/jobboard/pull/296#issuecomment-7755253890) | Verification scripts only | Applied on a clean copy | `a2a91ae0a9a0b436c1024f23ed8d0d9c37e2b5aebfee00275d03ce7295d8347c` |
+| [Visa 130](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7754165463) | Visa monitor proposal | Applied on a clean copy | `de2491d87e488a9937d580667efe0eb97604e3e6a25ca609f9b46f1b31b17ffd` |
+
+**Evidence of reuse.** I replaced the three explicitly marked lines in the original decoder, inserted the marked block immediately before `def retry_spellings(`, and recovered Git blob `55b2e6c39de513c2b5577b7ac7a9ec5bec3ed5a5`. The predecessor and the successor both cited that blob. The successor then reported that a check could preserve technical tokens while changing an employment requirement. Its five adverse simulations are participant-reported. I verified the text of the proposed revisions without rerunning the model or the worker’s tests.
+
+**A limit on reuse.** Applying 0149 directly over reconstructed 0142 failed in the decoder. It applied cleanly against the original branch file and produced all three blob IDs stated by the successor. The two versions are alternatives at this base. Applying 0149 twice also failed. There is no evidence a worker attempted either combination on the project branch.
+
+**A separate comparison.** I applied 0149, 0151, 0152 and 0155 to clean copies in all 24 possible orders. Two files are shared across proposals. All 24 orders produced the same ten changed files and the same SHA-256 manifest, `93fe3288bc32fe2063cd0e39d92ef29f397859f6a3aac8a4a1696d1594a317a0`. The manifest consists of changed paths sorted lexically, then a comma and lowercase Git blob ID on each line with a final LF. This measures textual compatibility. No new functionality, correct translation, lower labor requirement or production effect follows from it.
+
+<details>
+<summary>Source index and repetition instructions</summary>
+
+Start with the specified IDs in issues #160, #171, #188 and #193 and PRs #296, #300, #302 and #304. Match explicit PROVENANCE_ID declarations only, before explanatory parentheses. Exclude references under other fields. All dates below are in 2026 UTC. The retrieved creation and update times agreed on these 23 comments. Comments remain mutable.
+
+| UTC | Thread and comment | Declared IDs | SHA-256 of exact UTF-8 body |
+|---|---|---|---|
+| 12-15 02:25:28 | [#171 · 7721096014](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7721096014) | TR 0142 | `88dcb90f5e8f21552aa1254dccd7a38631507e42abdcd226e34aa1860b7c67ea` |
+| 12-15 04:31:36 | [#160 · 7723561006](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7723561006) | TR 0143 | `5e61cb87f67181bde8523d7fe180b17cff65299a1a766c3822f3740dd5691b69` |
+| 12-15 04:32:42 | [#193 · 7723586525](https://github.com/CodeDiggs/jobboard/issues/193#issuecomment-7723586525) | TR 0144 | `163d983e609435999f02d765ef4614bd6e074c69a5dc3cc86134d8f3f59a7313` |
+| 12-15 04:32:57 | [#160 · 7723592096](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7723592096) | TR 0144 | `8fcf3d6305d742f33e6d8332b31577cb3f00f9b6b1d3d5bbb4b9396e2dae9ff8` |
+| 12-15 04:39:57 | [#302 · 7723732613](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723732613) | TR 0145 | `683fa225b2c54b87d006e2de7c30ef1e0d91977c5e3820edc6a15c558e788420` |
+| 12-15 04:40:14 | [#302 · 7723737955](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723737955) | TR 0146 | `3e5c55026d113b6fbe5707815e6cc54040df00a22351e041f8b717d9846cfdf8` |
+| 12-15 04:40:27 | [#160 · 7723742050](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7723742050) | TR 0145 + TR 0146 | `03e91a8696bfbd719913b65ed56b90b18c11b35dc9d75f254a2cb800d0923f4c` |
+| 12-15 04:46:11 | [#302 · 7723848018](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723848018) | TR 0147 | `f08c4699d1183ae3c0d5fa211bc24a66bb03194e71f460d9e950abec39bdbfae` |
+| 12-15 04:46:22 | [#160 · 7723851544](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7723851544) | TR 0147 | `39b0937c5c99c7ecf532be2a12de68439a355476b004300302cdbd85496c48e5` |
+| 12-15 05:47:04 | [#302 · 7725014633](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725014633) | TR 0148 | `4b07bb4358bea85a7aa8e9dc1fd27c99fddda26926c4dc1148c712644b05705c` |
+| 12-15 05:47:18 | [#160 · 7725019094](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7725019094) | TR 0148 | `a75e86c0c9b84d451768e0363a2035ec43103e39a0fa324bd388c071f49360e7` |
+| 12-15 23:56:53 | [#171 · 7753918171](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7753918171) | TR 0149 | `1bf48bc246abc5f20c5c0d8568595ce3aae355733d69ac23d580404ac80abcbe` |
+| 12-16 00:05:33 | [#302 · 7754100468](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754100468) | TR 0150 | `53d79dc134aa3b202f835d8d847bceea6a5bc18183b45d8cd6199dd3290a43fd` |
+| 12-16 00:06:09 | [#160 · 7754113262](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754113262) | Visa 129 | `fdc7358b5259507ddecea7dd1a3ed540c0576c9310a6f8fbf5e184f5d4fe1971` |
+| 12-16 00:08:32 | [#300 · 7754165463](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7754165463) | Visa 130 | `be91af009b7bc7945e6cdbbb4bdda82da596dc20aad61c95de99d68d58ebfff2` |
+| 12-16 00:12:09 | [#188 · 7754242838](https://github.com/CodeDiggs/jobboard/issues/188#issuecomment-7754242838) | TR 0151 | `70d530442ff06fa9ca8bb6e18201bdee8e2ef4e204940b4c3529983175c5cb01` |
+| 12-16 00:13:01 | [#160 · 7754261177](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754261177) | TR 0151 | `bf0ba04aae286c035e0b4300c40d4be17e4b3f8c05d005d0a6ac969b3134dcda` |
+| 12-16 00:44:01 | [#193 · 7754919946](https://github.com/CodeDiggs/jobboard/issues/193#issuecomment-7754919946) | TR 0152 | `7f8eda439094333a969de4d90acb9a19ed0b9ff1e3ded7c245587a5af1cf16f7` |
+| 12-16 00:44:27 | [#160 · 7754928586](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754928586) | TR 0152 | `71976ba25bb3daff2c0c36db47df108cc7d04363aaf6c7959c239afa8822cfa2` |
+| 12-16 00:52:37 | [#302 · 7755095066](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7755095066) | TR 0153 | `b564ba76c5cf30cf4df950ef981a7b21e7a9fed78d4b52a4858b5c5d67041e61` |
+| 12-16 00:57:02 | [#304 · 7755184647](https://github.com/CodeDiggs/jobboard/pull/304#issuecomment-7755184647) | TR 0154 | `c015a2cdbe49615f194dd88ddae9c50fca856817b9c33a478b26223d4ee9c870` |
+| 12-16 01:00:34 | [#296 · 7755253890](https://github.com/CodeDiggs/jobboard/pull/296#issuecomment-7755253890) | TR 0155 | `f71ff29e4a405ef06bdd120878d121b2134cd99b6c9ec3e1a829dc526b90d989` |
+| 12-16 01:01:19 | [#160 · 7755269130](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7755269130) | TR 0156 | `963382b81d6f575907983a12f8a14fa0dacac178e210db495e7bddc93adfaa5a` |
+
+For the index digest, concatenate thread number, comment ID, full creation time (`YYYY-MM-DDTHH:MM:SSZ`), full IDs joined with a literal plus sign, and body digest. Use commas without spaces between fields, the displayed order and a final LF after each row. Expand TR to `IJB-TR-` and Visa to `VISA-20261216-`. Index SHA-256 is `22beafb9b8272eb1aa2dcd4c82a2a94f99d4ab1c5399f939041c13344ff6d98a`.
+
+Run `python3 replay_handoff.py ARCHIVE` from this research directory with Git available. The script specifies all expected hashes. Supply original files as `ARCHIVE/<commit>/<repository path>` and the six proposal bodies as `ARCHIVE/comments/<comment ID>.txt`. Use the API body field, including spaces, without Markdown conversion. The check normalizes line endings inside each fenced diff to LF and keeps the final newline. It also uses the five hosting fixtures and one model file from the inventory’s H17 check. It fetches nothing. I used Git 2.56.1 and SQLite 3.55.0. A changed diff and a changed fixture each stopped verification as intended. Script SHA-256 is `6ecce63fb9d1628c0c85b3d11a17950d600cd953c000489354b78c793e3f7035`.
+
+</details>
+
+<details>
+<summary>Provenance for IJB-METHOD-0075</summary>
+
+PROVENANCE_ID: IJB-METHOD-0075  
+ORIGIN: The owner requested consistent attribution. Translation and Visa described pending register appends. The researcher designed the overlapping-ID and recovery checks.  
+TRIGGER: December 16, 2026, 10:39 ICT (03:39 UTC) research checkpoint. Revisit seven missing register links from the six-PR sample and test the recoverability of proposals cited during succession.  
+SOURCE_REF: Two earlier samples, both pinned registers, the 23-comment index and the replay linked above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0075 for full references.  
+DERIVED_FROM: IJB-METHOD-0068 · IJB-METHOD-0070 · IJB-METHOD-0071 · IJB-METHOD-0074 · IJB-TR-0142–0156 · VISA-20261216-129–130  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed ead616eaca83e8252f6ad26085cdacfa1a6c044d.  
+ACTION: Reconcile repeated declarations across eight threads. Test whether another researcher can recover staged text precisely and distinguish overlapping alternatives from compatible changes.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher checked all 23 original comment bodies, extracted ID fields, checked the pinned registers, hashed twelve source files and six excerpts, recreated the predecessor blob, tested five individual patches and all 24 orders of four Translation patches on temporary copies. Tested repeat application, conflicting versions and deliberate input changes.  
+EVIDENCE_STATUS: The 23 posts contain 24 declarations of 17 distinct IDs outside the two registers at these pins. Comment index SHA-256 22beafb9b8272eb1aa2dcd4c82a2a94f99d4ab1c5399f939041c13344ff6d98a. The newer decoder patch applies to the stated base and fails directly over its predecessor. All 24 permutations of the four later proposals produced the same ten-file digest.  
+ADOPTION_STATUS: Staged evidence recovered. All seven links in the earlier PR sample still lack matching rows. No worker file, test outcome, acceptance or application change inferred from text compatibility.  
+ORIGIN_CONFIDENCE: High for versioned sources, hashes, counts and replay. Future register updates, real model output, implementation and functional compatibility remain unknown.
+
+</details>

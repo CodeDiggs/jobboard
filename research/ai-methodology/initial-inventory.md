@@ -320,3 +320,128 @@ ADOPTION_STATUS: The Director reviewed pass 06 and accepted bounded readings of 
 ORIGIN_CONFIDENCE: High for recorded review, timestamps and counts. Unique service events, downtime, underlying cause, user impact and comparative effectiveness remain unknown.
 
 </details>
+
+## Translation succession and the limits of an alert · December 15–16, 2026
+
+**C01 follow-up with two verification checks** · `jobboard-methodology` on `research/ai-methodology` · December 16 at 10:39 ICT (03:39 UTC) · [Previous revision](https://github.com/CodeDiggs/jobboard/commit/ead616eaca83e8252f6ad26085cdacfa1a6c044d)
+
+The Translation successor identified a specific uncommitted proposal, kept its ID and later reported a weakness in it. The proposal could be recovered even though the formal register still ended at 0141. This is evidence of continuity for **one piece of work**. It cannot measure how much conversation history was lost.
+
+### H15–H17 · Historical prompts and interventions
+
+Times are UTC. The owner instructions below are paraphrases from available conversation excerpts and summaries. The coordinator’s generated handoff and the owner’s subsequent use of a successor prompt are separate observations. No new prompt is presented as historical.
+
+| ID | Reported human action | What the subsequent record supports |
+|---|---|---|
+| H15 · Dec 15 | At 04:28:15 the owner requested a Translation restart prompt. The coordinator response is recorded at 04:28:37. At 04:30:17 a user-supplied prompt assigned the successor the existing branch, history and #296. | The [04:31:36 receipt](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7723561006) cites the branch, candidate, exact decoder blob and predecessor’s [02:25:28 proposal](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7721096014). The 79-second gap between reported prompt and board receipt is a timestamp difference. It cannot measure time worked or the speed of full recovery. |
+| H16 · Dec 15 | At 05:45:51 the owner explicitly included the new FAQ in Translation’s continuing remit. | The [first review at 04:39:57](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7723732613) and the [reported edits at 05:19:08](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7724479786) predate this instruction. Translation [accepted continuing coverage at 05:47:04](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7725014633) and [routed it at 05:47:18](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7725019094). The [written ownership decision](https://github.com/CodeDiggs/jobboard/blob/d7e036c51a217129384dd86977b060c9e1f06878/docs/project-coordination.md#L565-L583) and [coordinator response](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7753983822) explicitly cover ten locales and linked journeys. FAQ retains page ownership. |
+| H17 · Dec 16 | At 00:45:44 the owner asked Translation to investigate a Git failure and continue. No run number was supplied. | Translation identified a failed workflow on the Reliability draft [#304](https://github.com/CodeDiggs/jobboard/pull/304), [documented the mechanism](https://github.com/CodeDiggs/jobboard/pull/304#issuecomment-7755184647) and [reported back](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7755269130). The first correction and the start of its check precede the reported request. The intended alert remains uncertain. |
+
+**Evidence of succession.** The original and successor references point to `audit/mixed-language-title-salary-2026-12-04` at [623613f4](https://github.com/CodeDiggs/jobboard/commit/623613f4836057051e9607e01d9956976b5e2abc). The successor used the next ID, 0143, reserving 0142 for its predecessor. [The subsequent critique](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7753918171) explicitly cites both. [The recovery check](git-notation-audit-2026-12-15.md#L379) reproduced the earlier file from its comment and found that the two proposed versions cannot simply be applied in sequence. The records do not establish an identical transfer of prompt text, the technical cause of this particular restart, separate human authors or full recovery. The shared GitHub account cannot resolve those questions.
+
+<details>
+<summary>Provenance for IJB-METHOD-0074</summary>
+
+PROVENANCE_ID: IJB-METHOD-0074  
+ORIGIN: The owner requested a new Translation conversation and later specified continuing FAQ coverage. Oversight drafted the prompt. The receiving role reported what it recovered. The researcher traced that sequence.  
+TRIGGER: December 16, 2026, 10:39 ICT (03:39 UTC) research checkpoint. Continue the C01 succession investigation and check the scope of the owner’s intervention.  
+SOURCE_REF: H15–H16, the predecessor comment, the successor receipt, the dated FAQ discussion and the pinned coordination decision above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0074 for full references.  
+DERIVED_FROM: IJB-METHOD-0065 · IJB-METHOD-0071 · IJB-TR-0142–0148 · IJB-PROJECT-0080  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed ead616eaca83e8252f6ad26085cdacfa1a6c044d.  
+ACTION: Extend the historical prompt and intervention register. Compare reported succession with a predecessor proposal, an explicit receipt, the retained candidate and the subsequent standing assignment.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher compared available message summaries with dated GitHub comments, a pinned coordination entry, branch and PR heads. Prompt generation and a subsequent user-supplied handoff are distinct observations.  
+EVIDENCE_STATUS: Specific prior work survived the handoff. FAQ review preceded the later standing instruction. The written assignment and recheck support continuing scope at that checkpoint.  
+ADOPTION_STATUS: C01 supplement. Scope recorded by oversight. The draft remained open at observation. No proof that a platform outage caused this restart or that all prior work survived.  
+ORIGIN_CONFIDENCE: High for linked artifacts. Conversation timing and roles are attributed. Exact prompt identity, full state recovery and individual authorship remain unknown.
+
+</details>
+
+### H17 · The correction preceded the reported request
+
+**Timing.** On December 16 the [original job](https://github.com/CodeDiggs/jobboard/actions/runs/49685920057/job/153047059060) recorded a SQLite error at 00:43:43.680. The [Reliability correction](https://github.com/CodeDiggs/jobboard/commit/1c4abe05e5ecc7c5e785443265a55898b69e8486) is timestamped 00:45:21. The [replacement job](https://github.com/CodeDiggs/jobboard/actions/runs/49686397184/job/153048682635) emitted its first line at 00:45:32 and checked out [the corrected test merge](https://github.com/CodeDiggs/jobboard/commit/a753acd65de9e816ac6abe37050b3fb5a84eea4f) at 00:45:38. The reported owner message follows at 00:45:44. The replacement hosting suite reported 15 tests at 00:46:36. This sequence distinguishes the correction from a later investigation while verification was underway. It relies on timestamps from different systems without calibrated clock offsets.
+
+**Roles.** [IJB-SRE-0157](https://github.com/CodeDiggs/jobboard/blob/a4b73ae368d1090de57c5d63477b6ee1b3bdd267/docs/site-reliability-provenance.jsonl#L157) records the fixture omission and repair. [Oversight](https://github.com/CodeDiggs/jobboard/blob/c9c5104dc0da4e900612ceea3faabc07e2a08a42/docs/project-coordination.md#L782-L810) described its own local check and [kept the draft outside the release queue](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7755027415). Translation posted its diagnosis at 00:57:02, citing the earlier correction through `74aa03e5`. [Reliability](https://github.com/CodeDiggs/jobboard/pull/304#issuecomment-7755263894) and [Translation](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7755269130) separately reported the later revision at 01:01:03 and 01:01:19. These reports overlap in subject. I found no second implementation in this sequence. They cannot establish whether parallel checking was necessary or how much labor it cost.
+
+**Mechanism.** The [model](https://github.com/CodeDiggs/jobboard/blob/34ca6c8a0311ba63d96121ec7ff7d111ae8dd83c/backend/models.py#L224-L227) declares a required attempt number with an application-side default. The [original raw insert](https://github.com/CodeDiggs/jobboard/blob/34ca6c8a0311ba63d96121ec7ff7d111ae8dd83c/backend/tests/test_render_hosting.py#L92-L94) omitted the value. The [correction](https://github.com/CodeDiggs/jobboard/blob/1c4abe05e5ecc7c5e785443265a55898b69e8486/backend/tests/test_render_hosting.py#L92-L94) supplies 1 for each row. In that test file the insert accounts for the entire change between those revisions. The same commit also touched a measurement helper and a register.
+
+I ran [replay_handoff.py](replay_handoff.py) on these sources. In a reduced in-memory SQLite table with a required attempt and no database default, the original statement raised the recorded error and inserted zero rows. The four later statements were identical and each inserted two rows with attempt 1. As a control, a database default of 1 allowed all five to succeed. That control is hypothetical. The check did not load the application or access live data.
+
+| Reliability revision | Translation workflow job | Hosting suite | Result |
+|---|---|---:|---|
+| [34ca6c8a](https://github.com/CodeDiggs/jobboard/commit/34ca6c8a0311ba63d96121ec7ff7d111ae8dd83c) | [153047059060](https://github.com/CodeDiggs/jobboard/actions/runs/49685920057/job/153047059060) | 15 | One setup error in the large-country test |
+| [1c4abe05](https://github.com/CodeDiggs/jobboard/commit/1c4abe05e5ecc7c5e785443265a55898b69e8486) | [153048682635](https://github.com/CodeDiggs/jobboard/actions/runs/49686397184/job/153048682635) | 15 | Success after correction |
+| [0280002d](https://github.com/CodeDiggs/jobboard/commit/0280002d4a4efe51629f98d6f7753970413627a1) | [153050709028](https://github.com/CodeDiggs/jobboard/actions/runs/49686978534/job/153050709028) | 15 | Success with a higher threshold |
+| [74aa03e5](https://github.com/CodeDiggs/jobboard/commit/74aa03e5155602616bdfca9b39c91356cad50ab4) | [153052939080](https://github.com/CodeDiggs/jobboard/actions/runs/49687635305/job/153052939080) | 15 | Success, including a named pass in a separate rehearsal |
+| [a4b73ae3](https://github.com/CodeDiggs/jobboard/commit/a4b73ae368d1090de57c5d63477b6ee1b3bdd267) | [153055106606](https://github.com/CodeDiggs/jobboard/actions/runs/49688269897/job/153055106606) | 14 | Success after removal of the temporary measurement test |
+
+The fall from 15 hosting tests to 14 is explained by removal of `test_draft_route_measurement`. The [large-country regression remains](https://github.com/CodeDiggs/jobboard/blob/a4b73ae368d1090de57c5d63477b6ee1b3bdd267/backend/tests/test_render_hosting.py#L64-L87). All five jobs first recorded separate suites of 117 and 40 tests. In the fourth job the additional two-test rehearsal is separate from the 15. The final [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49688269822/job/153055105474) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49688269819/job/153055105625) jobs also succeeded. Each replacement ran on a new revision. The initial failure remains part of the history. There is no evidence here of a production incident or a completed release.
+
+<details>
+<summary>PR 304 checkout and job evidence</summary>
+
+Each log identifies the checkout under `refs/remotes/pull/304/merge`. Each tested merge names the associated head and base `fcf4693d809ae2b95cd099688971fb184d5e11eb`. Comparing the five heads to their corresponding test merges returned zero changed files. SHA-256 below covers decoded UTF-8 log text, preserving the initial byte order mark and line breaks.
+
+| Job | Test merge | SHA-256 |
+|---|---|---|
+| [153047059060](https://github.com/CodeDiggs/jobboard/actions/runs/49685920057/job/153047059060) | [3baea9f7](https://github.com/CodeDiggs/jobboard/commit/3baea9f7d4ba6a9a70394d03cde481ae73e45fef) | `52e99be407901dd5bfe56f17610fc4edba9c0875f8f869ee7e075a6ef5b02261` |
+| [153048682635](https://github.com/CodeDiggs/jobboard/actions/runs/49686397184/job/153048682635) | [a753acd6](https://github.com/CodeDiggs/jobboard/commit/a753acd65de9e816ac6abe37050b3fb5a84eea4f) | `a4e6de5d323de19b7e5ba6d06b9027d36bfb818304319c9c4a09c65860a7afff` |
+| [153050709028](https://github.com/CodeDiggs/jobboard/actions/runs/49686978534/job/153050709028) | [20779ad1](https://github.com/CodeDiggs/jobboard/commit/20779ad1323c8edae0fec01049f751355bf080de) | `7fe21c01a162cc78f3c55c4ae7c28ecd89fa4708ea9d6999a9e68aec7f942a0d` |
+| [153052939080](https://github.com/CodeDiggs/jobboard/actions/runs/49687635305/job/153052939080) | [b350a688](https://github.com/CodeDiggs/jobboard/commit/b350a688ba7fa97d67ffe20c759317e848ca9249) | `2134d021d5097e6573722e3ea8f3f6f254778274ff182fa47e8eff4b32f45c8f` |
+| [153055106606](https://github.com/CodeDiggs/jobboard/actions/runs/49688269897/job/153055106606) | [182f7d24](https://github.com/CodeDiggs/jobboard/commit/182f7d24851e6537a6d3e865ad6227cc0ffd54f0) | `7f0351e697512b2af3b25560eb0567a1780184e7aa112d55c0f5ad12ffef47b1` |
+| [153055105474](https://github.com/CodeDiggs/jobboard/actions/runs/49688269822/job/153055105474) | [182f7d24](https://github.com/CodeDiggs/jobboard/commit/182f7d24851e6537a6d3e865ad6227cc0ffd54f0) | `74bf7028172cb8fee007ce9f96760198d32a3136c81816f51fea5d52a4ed4010` |
+| [153055105625](https://github.com/CodeDiggs/jobboard/actions/runs/49688269819/job/153055105625) | [182f7d24](https://github.com/CodeDiggs/jobboard/commit/182f7d24851e6537a6d3e865ad6227cc0ffd54f0) | `b44d72311b9a4c56b202c2c33e4a6845cf5a193d24bdbc8c073aa22e7353a673` |
+
+</details>
+
+<details>
+<summary>Provenance for IJB-METHOD-0076</summary>
+
+PROVENANCE_ID: IJB-METHOD-0076  
+ORIGIN: Reliability recorded a test data defect and correction. The owner reported an unspecified Git failure to Translation. Oversight and Translation documented separate diagnostic work. The researcher checked sequence and mechanism.  
+TRIGGER: December 16, 2026, 10:39 ICT (03:39 UTC) research checkpoint. Test H17 against the original run, subsequent checkouts and role reports. Distinguish a requested investigation from authorship of an existing fix.  
+SOURCE_REF: H17, Reliability revisions and register, seven retained jobs, coordinator and worker reports above. Replay SHA-256 6ecce63fb9d1628c0c85b3d11a17950d600cd953c000489354b78c793e3f7035. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0076 for full references.  
+DERIVED_FROM: IJB-METHOD-0074 · IJB-METHOD-0075 · IJB-SRE-0156–0161 · IJB-PROJECT-0088 · IJB-TR-0154 · IJB-TR-0156  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed ead616eaca83e8252f6ad26085cdacfa1a6c044d.  
+ACTION: Compare the recorded owner prompt time with the correction and runner times. Reconstruct the failing insert and the four later versions in an isolated table. Check whether the failed test was removed.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher compared five temporary test merges to the five PR revisions, reviewed seven archived logs and their outcomes, compared test methods and used SQLite 3.55.0 in memory with and without a database default. Changed-source rejection tested.  
+EVIDENCE_STATUS: Failure logged at 00:43:43 UTC. Correction timestamp 00:45:21, runner output 00:45:32 and checkout 00:45:38 precede the reported prompt time. Missing required value reproduced on the first insert alone. The same regression remained in the last draft.  
+ADOPTION_STATUS: Correction on the Reliability draft and subsequent diagnostic reporting verified. No credit to the later request for initiating the earlier fix. No rollout or live result established.  
+ORIGIN_CONFIDENCE: High for Git artifacts, machine log times and reduced control. Chat timestamp is attributed. Exact alert target, clock agreement and independence of diagnostics remain unresolved.
+
+</details>
+
+### What the successor inherited on #296
+
+The [handoff report](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7723561006) correctly counted five successful workflow conclusions. On the same PR head I found **seven jobs, six successful and one skipped**. The [coordinator’s qualification](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7755027415) and [Translation response](https://github.com/CodeDiggs/jobboard/pull/296#issuecomment-7755253890) agree with the recorded job states.
+
+| Workflow | Job evidence |
+|---|---|
+| Translation regression tests | [translations · success](https://github.com/CodeDiggs/jobboard/actions/runs/49445562108/job/152205692208) |
+| Live six-occupation audit | [guest · success](https://github.com/CodeDiggs/jobboard/actions/runs/49445562160/job/152205692548) · [source · success](https://github.com/CodeDiggs/jobboard/actions/runs/49445562160/job/152205693077) |
+| Visa directory regression tests | [visa · success](https://github.com/CodeDiggs/jobboard/actions/runs/49445562124/job/152205692161) |
+| Live multilingual applicant audit | [multilingual-syntax · success](https://github.com/CodeDiggs/jobboard/actions/runs/49445562209/job/152205692501) · [multilingual-live · skipped](https://github.com/CodeDiggs/jobboard/actions/runs/49445562209/job/152205695138) |
+| Institutional title live audit | [exact-eeas · success](https://github.com/CodeDiggs/jobboard/actions/runs/49445562310/job/152205692896) |
+
+The recorded syntax and guest checkouts were [the same PR test merge](https://github.com/CodeDiggs/jobboard/commit/9266f1cb85775a3a8b220a1557708376b4a17e36). The [multilingual workflow](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/.github/workflows/live-multilingual-audit.yml#L13-L39) enables syntax checks for a PR and skips the live job for that event. The [six-occupation workflow](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/.github/workflows/live-six-occupations.yml#L27-L38) ran the guest check in baseline mode. The log for listing 177097 recorded the earlier Dutch title. That shows what the service returned at check time.
+
+In the [four-file comparison](https://github.com/CodeDiggs/jobboard/compare/65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d...623613f4836057051e9607e01d9956976b5e2abc), the six-occupation test file matched its main-push paths. Neither of the two multilingual push paths appeared. A later integration can change that set. The five successful conclusions cannot establish deployment or verification of the proposed title correction.
+
+<details>
+<summary>Provenance for IJB-METHOD-0077</summary>
+
+PROVENANCE_ID: IJB-METHOD-0077  
+ORIGIN: The successor reported five successful workflows. Oversight and Translation later highlighted a skipped job. The researcher audited the job breakdown and trigger rules.  
+TRIGGER: December 16, 2026, 10:39 ICT (03:39 UTC) research checkpoint. Resolve what the candidate inherited at succession had actually tested.  
+SOURCE_REF: The dated #296 comparison, merge, workflow definitions, seven jobs and linked role reports above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0077 for full references.  
+DERIVED_FROM: IJB-METHOD-0074 · IJB-TR-0143 · IJB-TR-0155 · IJB-PROJECT-0088  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed ead616eaca83e8252f6ad26085cdacfa1a6c044d.  
+ACTION: Inspect all jobs within the five workflow runs, test the path match on the dated comparison, and identify what the successful guest baseline recorded.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher matched the archived syntax and guest checkouts to the PR head and its earlier base. Compared workflow event conditions and the four changed paths. Checked a baseline record for job 177097.  
+EVIDENCE_STATUS: Five successful workflow conclusions, seven jobs, six successes and one skip. The multilingual syntax job ran. Its live partner was skipped by design. The separate guest run recorded the prior title. Decoded syntax and guest log SHA-256 values a04322b80a226afac6c478463fd4d2a4693b14bf4d6358a57246805aa107e125 and 81ecaa79240de5e586a9d80286fc5b664bbe444460a39977ebd9a277e1bcb131.  
+ADOPTION_STATUS: The inherited PR stayed open at inspection. The check proposal was present in discussion. Deployed behavior of the candidate remains unverified.  
+ORIGIN_CONFIDENCE: High for observed status, conditions, diff and logs. Actual future merge contents, runtime execution and applicant effects are unknown.
+
+</details>
