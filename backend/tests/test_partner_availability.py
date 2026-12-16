@@ -76,6 +76,35 @@ class PartnerAvailabilityTests(unittest.TestCase):
             refresh(app, boards)
             self.assertNotIn("CD", available_collections(app))
 
+    def test_botswana_collection_needs_a_current_local_result(self):
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        client = agreed_client(app)
+        boards = {"BW": directory_boards()["BW"]}
+        url = "https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light"
+        self.assertEqual(list(widget_routes(boards)), [("BW", UN, "botswana", url)])
+
+        def botswana(filters=""):
+            rows = client.get("/api/countries?view=directory" + filters).json
+            return next(row for row in rows if row["code"] == "BW")
+
+        self.assertIsNone(botswana()["available_collection"])
+        future = (datetime.now(timezone.utc) + timedelta(days=4)).strftime("Closes %d %b %Y")
+        local = self.un_frame("Botswana", "Gaborone, Botswana", future).encode()
+        with patch("requests.Session.get") as get:
+            response = get.return_value.__enter__.return_value
+            response.status_code, response.content = 200, local
+            refresh(app, boards)
+            self.assertEqual(get.call_args.args[0], url)
+            row = botswana()
+            self.assertEqual((row["count"], row["available_collection"]), (0, UN))
+            self.assertIn("https://www.botswajob.com/", [board["url"] for board in row["boards"]])
+            self.assertIsNone(botswana("&visa=sponsored")["available_collection"])
+            self.assertEqual(client.get("/api/jobs?country=BW&page=1").json["jobs"], [])
+
+            response.content = self.un_frame("Botswana", "Windhoek, Namibia", future).encode()
+            refresh(app, boards)
+            self.assertIsNone(botswana()["available_collection"])
+
     def test_scoped_frame_requires_an_open_local_vacancy(self):
         html = ('<h1>Latest UN jobs in Ghana</h1><a class="job" href="https://unvacancies.org/jobs/one">'
                 '<span class="t">Finance Associate</span><span class="m">Employer · Accra, Ghana</span>'

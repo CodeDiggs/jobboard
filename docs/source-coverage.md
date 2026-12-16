@@ -2,6 +2,27 @@
 
 Reviewed December 12, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## Botswana partner check and publisher follow-up · December 16, 2026
+
+At 00:40 UTC the signed-out [Botswana page](https://ijoboard.com/?country=BW) had one referral to botswajob.com, zero board listings and no homepage card. The proposed second link uses the existing unvacancies.org integration. Botswana becomes eligible for a homepage card only while a country-specific check finds an open local opportunity. The earlier 132-market observation below remains unchanged.
+
+### What the publisher and employer showed
+
+- The [partner kit](https://unvacancies.org/partners) offered Botswana in its duty-station selector. Its five-place [preview](https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light) showed one FAO role in Gaborone. The publisher credit and the [country directory](https://unvacancies.org/jobs/location/botswana) stay visible.
+- The [partner listing](https://unvacancies.org/jobs/natural-resources-and-land-degradation-neutrality-expert--2602511) linked to [FAO job 2602511](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602511), Natural Resources and Land Degradation Neutrality Expert. The employer gave Gaborone, December 30, 2026 and a device-dependent closing time. Apply Online opened the FAO login with a new-user option. No account was created and no application was submitted.
+- The employer mentions residents with a work permit in one requirement and requires citizenship elsewhere. Keep the original notice available and avoid any claim that residents or foreign applicants qualify. No sponsorship inferred.
+- The worker used the existing [availability check](../backend/utils/partner_availability.py). The first request timed out and left the market hidden. At 00:48 UTC a repeat with the same client returned HTTP 200, matched Botswana and set a two-hour availability limit. Both checks ran against an isolated local database. Production still needs its own positive check.
+
+The board checks the frame hourly. It clears eligibility on a failed check or loss of the last qualifying item. A date-only December 30 label stops qualifying at 00:00 UTC that day, even if the employer accepts applications later. The publisher’s lag after an early withdrawal remains unknown. This integration uses the credited, publisher-hosted list and retains only its availability deadline. It adds no native vacancy, external translation, public API republication or new Debswana permission.
+
+### Other publisher decisions
+
+| Market | Result at this check |
+| --- | --- |
+| [Nepal](https://ijoboard.com/?country=NP) | Both partner details still led to the expected employer IDs. [UNDP 35811](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/35811) and [UNFPA 38568](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/38568) both returned HTTP 200 in the browser but rendered no application content. Keep both routes unverified. |
+| Mauritius | [IMF 26-R10076](https://imf.wd5.myworkdayjobs.com/IMF/job/Mauritius/Public-Financial-Management-Resident-Advisor---AFRITAC-South--based-in-Mauritius_26-R10076) listed December 16, while the [partner](https://unvacancies.org/jobs/public-financial-management-resident-advisor-afritac-south-based-in-mauritius-6-R10076) listed December 15. The earlier date explains why this particular item ceased to qualify. No extension or separate withdrawal event was verified. |
+| Eswatini | A single inquiry to the [published contact](https://jobs.eswazi.org/contact-us/) was confirmed delivered to the receiving server. Written permission is pending. No new content is enabled. |
+
 ## What applicants could see on December 16, 2026
 
 The unfiltered [homepage](https://ijoboard.com/) showed **132 of 250 markets** at 00:07:56 UTC (07:07 in Vietnam). A signed-out visitor using Vietnamese saw 86 cards with a number and 46 with a collection name. The other 118 codes in the December 14 roster had no card. A missing card says nothing about hiring outside the connected sources.
