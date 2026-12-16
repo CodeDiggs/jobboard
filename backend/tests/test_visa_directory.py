@@ -419,6 +419,69 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"HK", self.client.get("/boards/visas?q=Hong+Kong").data)
             self.assertEqual(self.client.get("/boards/visas/ZZ").status_code, 404)
 
+    def test_iceland_search_and_study_rules_in_both_languages(self):
+        claims = {c["topic"]: c for c in GUIDES["IS"]["claims"]}
+        phrases = {
+            "visit": (("continuous stay", "other Schengen countries", "wait outside Iceland"),
+                      ("lưu trú liên tục", "các nước Schengen khác", "ở ngoài Iceland")),
+            "business": (("90 days per calendar year", "each assignment"),
+                         ("90 ngày trong một năm dương lịch", "Mỗi đợt công tác")),
+            "search": (("one year to find another expert job", "six months under the labour-shortage route",
+                        "less than one month", "18 months from graduation"),
+                       ("một năm để tìm việc khác đúng chuyên môn", "sáu tháng nếu thuộc diện thiếu lao động",
+                        "dưới một tháng", "18 tháng kể từ ngày tốt nghiệp")),
+            "transit": (("two non-Schengen flights", "border control"),
+                        ("khu vực quốc tế", "qua cửa khẩu")),
+            "study": (("60% of full-time across all employers", "limited to that placement"),
+                      ("60%", "tính chung tất cả nơi làm", "chỉ được làm công việc trong chương trình đó")),
+            "work": (("within three months of arrival", "six-month job search"),
+                     ("trong vòng ba tháng kể từ ngày đến", "tìm việc ban đầu sáu tháng")),
+            "fees": (("EUR 90", "ISK 80,000", "ISK 70,000", "ISK 12,200"),
+                     ("90 EUR", "80.000 ISK", "70.000 ISK", "12.200 ISK")),
+        }
+        self.assertEqual(set(claims), set(phrases))
+        for topic, pair in phrases.items():
+            for lang, expected in zip(("en", "vi"), pair):
+                with self.subTest(topic=topic, lang=lang):
+                    for phrase in expected:
+                        self.assertIn(phrase, claims[topic]["text"][lang])
+        self.assertIn("is-foreign-law", claims["search"]["sources"])
+        self.assertTrue({"is-foreign-law", "is-work-law", "is-student-docs"} <= set(claims["study"]["sources"]))
+
+    def test_iceland_manual_sources_and_translated_guest_pages(self):
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+
+        with patch("requests.Session.request", side_effect=AssertionError("No remote lookups while browsing")):
+            data = self.client.get("/api/visa-directory").get_json()
+            country = next(d for d in data["destinations"] if d["code"] == "IS")
+            self.assertTrue(country["verified"])
+            self.assertEqual(country["status"], "manual")
+            self.assertIsNone(country["last_success"])
+            sources = {s["id"]: s for s in country["sources"]}
+            self.assertEqual(len(sources), 19)
+            self.assertTrue(all(s["status"] == "manual" and s["monitoring_reason"] for s in sources.values()))
+            claims = GUIDES["IS"]["claims"]
+            self.assertEqual({sid for c in claims for sid in c["sources"]}, set(sources))
+            for lang, content in (("en", "en"), ("vi", "vi"), ("fr", "en")):
+                with self.subTest(language=lang):
+                    page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                            data={"lang": lang, "mode": "guide", "code": "IS"})
+                    self.assertEqual(page.status_code, 200)
+                    self.assertEqual(page.headers["Content-Language"], lang)
+                    doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                    self.assertIn(UI[lang]["manual"], doc.get_text())
+                    self.assertEqual(UI[lang]["fallback"] in doc.get_text(), content != lang)
+                    articles = doc.select("article")
+                    self.assertEqual(len(articles), 7)
+                    for article, claim in zip(articles, claims):
+                        self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                        self.assertEqual({a["href"] for a in article.select("a[href]")},
+                                         {sources[sid]["url"] for sid in claim["sources"]})
+            feed = self.app.test_client().get("/visa-updates.atom?country=IS")
+            self.assertEqual(feed.status_code, 200)
+            self.assertFalse(ET.fromstring(feed.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
     def test_language_and_visitor_agreement(self):
         anonymous = self.app.test_client()
         self.assertEqual(anonymous.get("/boards/visas/GB").status_code, 303)

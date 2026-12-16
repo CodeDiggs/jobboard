@@ -138,6 +138,46 @@ def atom(context, origin, query=""):
     return parse_atom(response)
 
 
+def exercise_iceland(page, context, origin, data, *, local):
+    """Verify translated claims separately from the surrounding interface."""
+    labels = json.loads((ROOT / "jobboard-frontend/src/i18n/visa_ui.json").read_text(encoding="utf-8"))
+    country = next(d for d in data["destinations"] if d["code"] == "IS")
+    assert country["status"] == "manual" and country["last_success"] is None
+    assert len(country["sources"]) == 19 and all(s["status"] == "manual" for s in country["sources"])
+    open_page(page, origin + "/boards/visas/IS")
+    # End in Vietnamese to preserve the preceding guest's language choice.
+    languages = ["en", "fr", "vi"]
+    if local:
+        languages = ["en", *(lang for lang in labels if lang not in {"en", "vi"}), "vi"]
+    for lang in languages:
+        page.locator('select[name="lang"]').select_option(lang)
+        follow(page, page.locator(".visa-language button"))
+        expect(page.locator("html")).to_have_attribute("lang", lang)
+        expect(page.locator(".visa-guest")).to_contain_text(labels[lang]["guest"])
+        expect(page.locator("main section li")).to_have_count(19)
+        expect(page.locator("main section li").filter(has_text=labels[lang]["manual"])).to_have_count(19)
+        content = lang if lang in {"en", "vi"} else "en"
+        expect(page.get_by_text(labels[lang]["fallback"], exact=True)).to_have_count(int(content != lang))
+        paragraphs = page.locator(f'article > p[lang="{content}"]')
+        expect(paragraphs).to_have_count(7)
+        if local:
+            expect(paragraphs).to_have_text([claim["text"][content] for claim in GUIDES["IS"]["claims"]])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"IS overflow in {lang}"
+
+    follow(page, page.locator('a[href="/boards/visas/updates?country=IS"]'))
+    expect(page.locator("html")).to_have_attribute("lang", "vi")
+    expect(page.locator('select[name="country"]')).to_have_value("IS")
+    expect(page.locator('a[href="/visa-updates.atom?country=IS"]')).to_be_visible()
+    feed = atom(context, origin, "?country=IS")
+    assert feed.findtext("a:id", namespaces=NS) == ORIGIN + "/visa-updates.atom?country=IS"
+    entries = feed.findall("a:entry", NS)
+    assert all(entry.find("a:category", NS).get("term") == "IS" for entry in entries)
+    if local:
+        assert not entries, "A new guide must not create a historical change notice"
+        expect(page.get_by_text(labels["vi"]["empty"], exact=True)).to_be_visible()
+    print(f"ICELAND PASSED: {len(languages)} locales, EN/VI, English fallback, manual labels, updates and Atom", flush=True)
+
+
 def exercise_applicant(browser, origin, *, local=False):
     context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
     try:
@@ -203,6 +243,7 @@ def exercise_applicant(browser, origin, *, local=False):
             for source in guide["sources"]:
                 assert source["url"] in links, f"{code}: source missing: {source['id']}"
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{code}: mobile guide overflows"
+        exercise_iceland(page, context, origin, data, local=local)
         print("APPLICANT PATH PASSED: mobile guest directory, agreement, search, all guides, source links, language persistence, header/vacancy links and filtered Atom", flush=True)
 
         if local:

@@ -3580,5 +3580,317 @@
         "locators": {}
       }
     ]
+  },
+  "IS": {
+    "verified": "2026-12-15",
+    "checker": "https://island.is/en/do-you-need-a-visa",
+    "attribution": {
+      "name": "Icelandic authorities and Alþingi — original factual summaries and official links",
+      "license": "Act 73/1972, article 9, covers official legal texts. Other site material may have separate terms",
+      "url": "https://www.althingi.is/lagas/nuna/1972073.html"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Commission — Migration and Home Affairs",
+        "license": "CC BY 4.0 for EU-owned material unless otherwise indicated",
+        "url": "https://commission.europa.eu/legal-notice_en"
+      }
+    ],
+    "sources": [
+      {
+        "id": "is-checker",
+        "url": "https://island.is/en/do-you-need-a-visa",
+        "heading": "Ísland.is — passport-specific visa checker",
+        "anchor": "Check if you need a visa to travel to Iceland",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-entry",
+        "url": "https://island.is/en/entry-requirements-to-iceland",
+        "heading": "Ísland.is — travel documents and short-stay entry",
+        "anchor": "Entry requirements to Iceland",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-visa-law",
+        "url": "https://www.althingi.is/altext/stjt/2026.037.html",
+        "heading": "Alþingi — Visa Act 37/2026",
+        "anchor": "Lög um vegabréfsáritanir",
+        "language": "is",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-visa-transfer",
+        "url": "https://island.is/en/o/directorate-of-immigration/news/visa-services-transferred-to-the-ministry-for-foreign-affairs",
+        "heading": "Directorate of Immigration — May 2026 transfer of visa functions",
+        "anchor": "Visa services transferred to the Ministry for Foreign Affairs",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-schengen",
+        "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "heading": "European Commission — Schengen visa, main destination and fees",
+        "anchor": "Applying for a Schengen visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-short-law",
+        "url": "https://www.reglugerd.is/reglugerdir/eftir-raduneytum/dmr/nr/25018",
+        "heading": "Regulation 725/2026 — short-term residence, arts 3–7",
+        "anchor": "Skammtímadvalarleyfi",
+        "language": "is",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-short",
+        "url": "https://island.is/en/short-term-residence-permit",
+        "heading": "Directorate of Immigration — eligible extended visits and application",
+        "anchor": "Short-term residence permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-short-rights",
+        "url": "https://island.is/en/short-term-residence-permit/rights-and-obligations",
+        "heading": "Directorate of Immigration — short-term permit limits and rights",
+        "anchor": "Rights and obligations",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-foreign-law",
+        "url": "https://www.althingi.is/lagas/nuna/2016080.html",
+        "heading": "Alþingi — Foreign Nationals Act 80/2016, arts 61–62, 65, 83–85 and 89",
+        "anchor": "Lög um útlendinga",
+        "language": "is",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-work-law",
+        "url": "https://www.althingi.is/lagas/nuna/2002097.html",
+        "heading": "Alþingi — Foreign Nationals’ Right to Work Act 97/2002, arts 13 and 23",
+        "anchor": "Lög um atvinnuréttindi útlendinga",
+        "language": "is",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-work-reform",
+        "url": "https://island.is/en/o/directorate-of-immigration/news/new-residence-and-work-permit-rules-take-effect",
+        "heading": "Directorate of Immigration — July 8, 2026 reforms",
+        "anchor": "New residence and work permit rules take effect",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-work-rights",
+        "url": "https://island.is/en/permit-based-on-work/rights",
+        "heading": "Directorate of Immigration — work-based residence conditions",
+        "anchor": "Residence permit based on work",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-eea",
+        "url": "https://island.is/en/registration-of-eea-efta-foreign-nationals",
+        "heading": "Registers Iceland — EEA/EFTA registration",
+        "anchor": "Registration of EEA/EFTA citizens at Registers Iceland",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-transit",
+        "url": "https://island.is/en/do-you-need-a-visa/airport-transit-visa",
+        "heading": "Ísland.is — airport transit and document-specific exceptions",
+        "anchor": "Airport Transit Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-student",
+        "url": "https://island.is/en/residence-permit-students",
+        "heading": "Directorate of Immigration — student applications",
+        "anchor": "Residence permit for students",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-student-rights",
+        "url": "https://island.is/en/residence-permit-students/residence-rights",
+        "heading": "Directorate of Immigration — student employment and residence rights",
+        "anchor": "Right to renewal after graduation",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-student-docs",
+        "url": "https://island.is/en/residence-permit-students/document-requirements",
+        "heading": "Directorate of Immigration — student and internship application evidence",
+        "anchor": "Confirmation of studies",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-student-reform",
+        "url": "https://island.is/en/o/directorate-of-immigration/news/student-residence-permits-work-permits-no-longer-required",
+        "heading": "Directorate of Immigration — student employment reform",
+        "anchor": "Student permit holders no longer need work permits",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "is-fees",
+        "url": "https://island.is/en/o/directorate-of-immigration/fees",
+        "heading": "Directorate of Immigration — residence permit application fees",
+        "anchor": "Fees",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "is-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Use Iceland’s visa checker for your travel document. The usual short-stay limit is 90 days in any 180 across Schengen. The Ministry for Foreign Affairs handles visas. For a longer visit to close family, or certain visits by artists, scientists or athletes who need no work permit, ask the Directorate of Immigration about a separate short-term residence permit. It can be granted once in 12 months. The 180-day maximum for a continuous stay includes time in other Schengen countries. If you need a visa, normally apply and wait outside Iceland. Filing an application does not extend your lawful stay.",
+          "vi": "Bạn hãy tra theo giấy tờ đi lại trên trang chính thức của Iceland. Thông thường, bạn được ở tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cả khối Schengen. Bộ Ngoại giao phụ trách thị thực. Nếu muốn thăm người thân trong gia đình lâu hơn, hãy hỏi Cục Di trú về giấy phép cư trú ngắn hạn riêng. Một số nghệ sĩ, nhà khoa học và vận động viên được miễn giấy phép lao động cũng có thể xin theo diện này. Giấy phép chỉ được cấp một lần trong 12 tháng. Giới hạn 180 ngày lưu trú liên tục tính cả thời gian ở các nước Schengen khác. Nếu cần thị thực, thông thường bạn phải ở ngoài Iceland khi nộp hồ sơ và chờ kết quả. Nộp hồ sơ không tự động kéo dài thời gian được phép ở lại."
+        },
+        "sources": [
+          "is-checker",
+          "is-entry",
+          "is-schengen",
+          "is-visa-law",
+          "is-visa-transfer",
+          "is-short-law",
+          "is-short",
+          "is-short-rights"
+        ],
+        "locators": {
+          "is-short-law": {
+            "label": "Regulation 725/2026, articles 3–7 — who qualifies and how to count a stay"
+          }
+        }
+      },
+      {
+        "id": "is-business",
+        "topic": "business",
+        "text": {
+          "en": "Tell the consulate what you plan to do and check which documents to bring. Certain business representatives qualify for a work permit exemption for up to 90 days per calendar year under article 23 of Act 97/2002. Check eligibility before travel. For each assignment, notify the Directorate of Immigration by the day work starts. Entry requirements still apply. Check separately before taking a local job or doing a trial shift.",
+          "vi": "Hãy nói rõ mục đích chuyến công tác với cơ quan lãnh sự và hỏi cần mang theo giấy tờ gì. Theo Điều 23 Luật 97/2002, một số người đại diện doanh nghiệp đi công tác được miễn giấy phép lao động tối đa 90 ngày trong một năm dương lịch. Bạn nên xác nhận mình có thuộc diện này trước khi đi. Mỗi đợt công tác, bạn phải báo cho Cục Di trú chậm nhất vào ngày bắt đầu làm việc. Bạn vẫn phải đáp ứng điều kiện nhập cảnh. Trước khi nhận việc tại Iceland hay làm thử một ca, hãy kiểm tra riêng quyền làm việc."
+        },
+        "sources": [
+          "is-schengen",
+          "is-visa-law",
+          "is-work-law",
+          "is-short-rights"
+        ],
+        "locators": {
+          "is-work-law": {
+            "label": "Act 97/2002, article 23 — short assignments and reporting"
+          }
+        }
+      },
+      {
+        "id": "is-search",
+        "topic": "search",
+        "text": {
+          "en": "Eligible EEA/EFTA job seekers can initially stay for up to six months from arrival. If you lose the job tied to your residence permit, contact the Directorate of Immigration promptly. When it revokes that permit because employment ended, it may grant one year to find another expert job or six months under the labour-shortage route. If less than one month remains on a permit that would otherwise be revoked, you can apply for the relevant search permit. Neither grant is automatic. Separately, eligible graduates with an Icelandic bachelor’s, master’s or doctoral degree can apply to renew student residence to seek work in their field for up to 18 months from graduation. Check your authorization before starting a job.",
+          "vi": "Người thuộc EEA/EFTA đủ điều kiện tìm việc ban đầu có thể ở lại tối đa sáu tháng kể từ ngày đến. Nếu mất công việc gắn với giấy phép cư trú, bạn nên liên hệ ngay với Cục Di trú. Khi thu hồi giấy phép vì việc làm chấm dứt, cơ quan này có thể cho bạn ở lại một năm để tìm việc khác đúng chuyên môn hoặc sáu tháng nếu thuộc diện thiếu lao động. Nếu giấy phép thuộc diện sẽ bị thu hồi và còn hạn dưới một tháng, bạn có thể nộp đơn xin ở lại tìm việc theo diện tương ứng. Cả hai trường hợp đều cần được xét duyệt. Riêng người đủ điều kiện có bằng cử nhân, thạc sĩ hoặc tiến sĩ của một trường đại học ở Iceland có thể xin gia hạn cư trú diện du học để tìm việc đúng ngành tối đa 18 tháng kể từ ngày tốt nghiệp. Hãy kiểm tra quyền làm việc trước khi bắt đầu."
+        },
+        "sources": [
+          "is-foreign-law",
+          "is-work-reform",
+          "is-work-rights",
+          "is-student-rights"
+        ],
+        "locators": {
+          "is-foreign-law": {
+            "label": "Act 80/2016, articles 61–62, 65 and 83 — job loss, graduation and EEA/EFTA job search"
+          }
+        }
+      },
+      {
+        "id": "is-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Check Iceland’s airport transit list and exemptions for your nationality, documents and entire itinerary. An airport transit visa covers staying airside between two non-Schengen flights. If you need to collect bags past border control or fly onward within Schengen, check entry requirements as well. Ask the consulate about refugee travel documents even if you plan to stay airside.",
+          "vi": "Hãy tra danh sách các nước cần thị thực quá cảnh sân bay và các trường hợp được miễn theo quốc tịch, giấy tờ và toàn bộ hành trình của bạn. Thị thực quá cảnh sân bay chỉ cho phép bạn ở trong khu vực quốc tế khi bay từ một nước ngoài Schengen sang một nước khác cũng ngoài Schengen. Nếu phải qua cửa khẩu để lấy hành lý hoặc bay tiếp trong khối Schengen, bạn cần kiểm tra thêm điều kiện nhập cảnh. Nếu dùng giấy tờ đi lại dành cho người tị nạn, hãy hỏi cơ quan lãnh sự ngay cả khi bạn chỉ ở khu vực quá cảnh."
+        },
+        "sources": [
+          "is-transit",
+          "is-entry",
+          "is-visa-law",
+          "is-schengen"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "is-study",
+        "topic": "study",
+        "text": {
+          "en": "Check admission, funds, insurance and the document list. Wait for your first student residence permit before working. During term, ordinary student permit holders may work as employees without a separate work permit up to 60% of full-time across all employers combined. Self-employment is prohibited. Exceptions to the hours limit include scheduled breaks, qualifying graduate job searches and formal workplace training. If your residence is based on an internship, work is limited to that placement. Article 65 and the application checklist address a separate work permit for this route. Confirm the paperwork with the Directorate of Immigration before starting. Report employment when renewing.",
+          "vi": "Hãy kiểm tra giấy báo nhập học, khả năng tự trang trải, bảo hiểm và danh sách giấy tờ. Nếu xin cư trú diện du học lần đầu, bạn phải chờ được cấp phép rồi mới đi làm. Trong học kỳ, du học sinh diện thông thường được làm công ăn lương mà không cần giấy phép lao động riêng, tối đa 60% thời giờ làm việc toàn thời gian, tính chung tất cả nơi làm. Bạn không được tự kinh doanh. Có ngoại lệ về giờ làm trong kỳ nghỉ theo lịch học, khi tìm việc sau tốt nghiệp nếu đủ điều kiện và khi tham gia chương trình thực tập chính thức. Nếu được cấp phép cư trú theo diện thực tập, bạn chỉ được làm công việc trong chương trình đó. Điều 65 và danh sách hồ sơ có quy định riêng về giấy phép lao động cho diện này. Hãy hỏi Cục Di trú cần nộp giấy tờ gì trước khi bắt đầu. Khi xin gia hạn, bạn phải khai thông tin việc làm."
+        },
+        "sources": [
+          "is-foreign-law",
+          "is-work-law",
+          "is-student",
+          "is-student-rights",
+          "is-student-docs",
+          "is-student-reform",
+          "is-work-reform"
+        ],
+        "locators": {
+          "is-foreign-law": {
+            "label": "Act 80/2016, article 65 — student and placement applications"
+          },
+          "is-work-law": {
+            "label": "Act 97/2002, article 13 — employment limits while studying"
+          }
+        }
+      },
+      {
+        "id": "is-work",
+        "topic": "work",
+        "text": {
+          "en": "EEA/EFTA citizens have separate free movement rights. For stays over three months covered by articles 84–85 of Act 80/2016, register with Registers Iceland within three months of arrival. The initial six-month job search rule is separate. Other applicants generally need both residence and work authorization before starting. The Directorate of Immigration handles work permits. Ask whether your role qualifies under the expert or labour-shortage route. Work permits generally name the employer, so check permission before changing jobs. A vacancy alone does not confirm sponsorship.",
+          "vi": "Công dân EEA/EFTA có quyền tự do đi lại theo quy định riêng. Nếu ở trên ba tháng theo Điều 84–85 Luật 80/2016, bạn phải đăng ký với cơ quan đăng ký dân cư Iceland trong vòng ba tháng kể từ ngày đến. Thời gian tìm việc ban đầu sáu tháng là quy định riêng. Người thuộc diện khác thường phải có cả quyền cư trú lẫn quyền làm việc trước khi bắt đầu. Cục Di trú phụ trách giấy phép lao động. Hãy hỏi xem công việc có thuộc diện chuyên môn hay thiếu lao động không. Giấy phép thường gắn với một chủ lao động cụ thể, nên bạn cần kiểm tra trước khi đổi việc. Có tin tuyển dụng chưa có nghĩa là doanh nghiệp sẽ bảo lãnh cho bạn."
+        },
+        "sources": [
+          "is-foreign-law",
+          "is-work-law",
+          "is-work-reform",
+          "is-work-rights",
+          "is-eea"
+        ],
+        "locators": {
+          "is-foreign-law": {
+            "label": "Act 80/2016, articles 84–85 and 89 — registration for longer stays"
+          }
+        }
+      },
+      {
+        "id": "is-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The standard adult Schengen visa application fee is EUR 90. Iceland lists ISK 80,000 for a first work-based residence application, ISK 70,000 for a first student residence application and ISK 12,200 for a short-term residence application. Each fee applies to a different application. Check the latest tariff, exemptions, reductions and any service centre fees before you pay.",
+          "vi": "Phí xin thị thực Schengen thông thường cho người lớn là 90 EUR. Iceland công bố phí xin cư trú lần đầu là 80.000 ISK cho diện lao động và 70.000 ISK cho diện du học. Phí xin cư trú ngắn hạn là 12.200 ISK. Mỗi mức phí áp dụng cho một loại hồ sơ riêng. Trước khi trả tiền, bạn nên kiểm tra biểu phí mới nhất, các trường hợp được miễn, giảm và phí dịch vụ của trung tâm tiếp nhận hồ sơ."
+        },
+        "sources": [
+          "is-schengen",
+          "is-fees",
+          "is-student",
+          "is-short"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }
