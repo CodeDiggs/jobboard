@@ -3,6 +3,7 @@ import time
 import unittest
 from unittest.mock import patch
 
+import requests
 from bs4 import BeautifulSoup
 
 from agreed_client import agreed_client
@@ -78,6 +79,9 @@ class PartnerAvailabilityTests(unittest.TestCase):
 
     def test_botswana_collection_needs_a_current_local_result(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        guest = app.test_client()
+        self.assertEqual(guest.get("/api/countries?view=directory").status_code, 428)
+        self.assertEqual(guest.get("/api/jobs?country=BW&page=1").status_code, 428)
         client = agreed_client(app)
         boards = {"BW": directory_boards()["BW"]}
         url = "https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light"
@@ -101,9 +105,58 @@ class PartnerAvailabilityTests(unittest.TestCase):
             self.assertIsNone(botswana("&visa=sponsored")["available_collection"])
             self.assertEqual(client.get("/api/jobs?country=BW&page=1").json["jobs"], [])
 
-            response.content = self.un_frame("Botswana", "Windhoek, Namibia", future).encode()
+            response.content = b"<h1>Latest UN jobs in Botswana</h1>"
             refresh(app, boards)
             self.assertIsNone(botswana()["available_collection"])
+            self.assertEqual(botswana()["count"], 0)
+
+    def test_botswana_refresh_clears_previous_confirmation_on_failure_or_mismatch(self):
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        boards = {"BW": directory_boards()["BW"]}
+        now = datetime(2026, 12, 16, 12, tzinfo=timezone.utc).timestamp()
+        local = self.un_frame("Botswana", "Gaborone, Botswana", "Closes 30 Dec 2026").encode()
+        cases = {
+            "other heading": local.replace(b"in Botswana", b"in Namibia"),
+            "other workplace": local.replace(b"Gaborone, Botswana", b"Windhoek, Namibia"),
+            "conflicting country": local.replace(b"Gaborone, Botswana", b"Gaborone, Botswana, Namibia"),
+            "remote": local.replace(b"Gaborone", b"Remote"),
+            "expired": local.replace(b"30 Dec", b"15 Dec"),
+            "closing day": local.replace(b"30 Dec", b"16 Dec"),
+            "relative date only": local.replace(b"30 Dec 2026", b"tomorrow"),
+            "procurement": local.replace(b"Finance Officer", b"Request for proposals"),
+        }
+        with patch("requests.Session.get") as get, patch("utils.partner_availability.time.time", return_value=now) as clock:
+            response = get.return_value.__enter__.return_value
+
+            def confirm():
+                response.status_code, response.content = 200, local
+                refresh(app, boards)
+                self.assertEqual(available_collections(app).get("BW"), UN)
+
+            confirm()
+            with patch.dict(app.config, {"PUBLIC_PREVIEW": True}):
+                self.assertNotIn("BW", available_collections(app))
+            clock.return_value = now + 7199
+            self.assertEqual(available_collections(app).get("BW"), UN)
+            clock.return_value = now + 7200
+            self.assertNotIn("BW", available_collections(app))
+            clock.return_value = now
+            for name, body in cases.items():
+                with self.subTest(reason=name):
+                    confirm()
+                    response.content = body
+                    refresh(app, boards)
+                    self.assertNotIn("BW", available_collections(app))
+            for status in (403, 429, 500):
+                with self.subTest(status=status):
+                    confirm()
+                    response.status_code = status
+                    refresh(app, boards)
+                    self.assertNotIn("BW", available_collections(app))
+            confirm()
+            get.side_effect = requests.Timeout()
+            refresh(app, boards)
+            self.assertNotIn("BW", available_collections(app))
 
     def test_scoped_frame_requires_an_open_local_vacancy(self):
         html = ('<h1>Latest UN jobs in Ghana</h1><a class="job" href="https://unvacancies.org/jobs/one">'
