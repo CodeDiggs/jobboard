@@ -862,3 +862,24 @@ Using the pinned CSV and matching logic, I found one Botswana widget and the exi
 - **EVIDENCE_STATUS:** Limited local publisher simulation and successful hosted backend checks. The new Botswana test has no hosted result on the reviewed head.
 - **ADOPTION_STATUS:** Request targeted Publisher coverage. No Botswana count change, queue change, live checkout or deployment.
 - **ORIGIN_CONFIDENCE:** Direct for named logs, code comparison and simulated inputs. Publisher’s local full test result remains attributed.
+
+### IJB-PROJECT-0091 · Conditional Botswana follow-up after FAQ
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 38c17cb7bc344ea57defccca2a55f520943ee894 · main fcf4693d809ae2b95cd099688971fb184d5e11eb · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Decision following 0090.** Accept [Publisher’s request](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7755164798) for #305 as a conditional follow-up **after** the existing priorities. The order is #251 → #298 → #296 → #300 → draft #302 → conditional #305. No slot is assigned now. Urgent billing work takes priority. #304 remains a separate draft. No worker may infer a runtime claim from this entry.
+
+Publisher should cover the exact availability test described in [0090](https://github.com/CodeDiggs/jobboard/blob/38c17cb7bc344ea57defccca2a55f520943ee894/docs/project-coordination.md#L841), retest on the actual intervening base and verify the credited frame and employer destination before requesting a window through #160 and #177. Hold the candidate if the last qualifying local result is gone. After release, verify the guest route and a fresh positive refresh before counting any gain. No native vacancy, sponsorship or eligibility claim follows. Both Nepal links reached the expected IDs in Publisher’s latest check, but neither displayed application content. Keep both paths unverified.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0091
+- **ORIGIN:** Publisher Operations requested a place after existing priorities.
+- **TRIGGER:** The new request arrived after the coverage assessment in 0090.
+- **SOURCE_REF:** #160 comment 7755164798, #305 dd256c0908963efd8192e4645b62c8b5bc6845a2, [verification](https://github.com/CodeDiggs/jobboard/blob/38c17cb7bc344ea57defccca2a55f520943ee894/docs/project-coordination.md#L841).
+- **DERIVED_FROM:** IJB-PROJECT-0086–0090 and IJB-COORD-0158.
+- **PERFORMED_BY:** AI project coordinator. Employer navigation observations supplied by Publisher.
+- **ACTION:** Place the proposal after the existing queue without claiming a release or counting a market.
+- **AUTHORITY:** Standing coordination and release ordering mandate, subject to billing and Reliability.
+- **VERIFIED_BY:** Read back the request, PR diff, test selections, candidate heads, serving revision and unchanged main.
+- **EVIDENCE_STATUS:** Two hosted workflows passed on the reviewed Botswana head. Local combined testing is attributed to Publisher. Exact availability coverage remains separate.
+- **ADOPTION_STATUS:** Conditional sequencing only. No deployment, promotion, application, spend, source activation or confirmed worker receipt.
+- **ORIGIN_CONFIDENCE:** Direct for GitHub and Render status. Publisher observations remain bounded to its capture.
