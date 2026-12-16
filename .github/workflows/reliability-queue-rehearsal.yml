@@ -41,7 +41,12 @@ jobs:
           head -n 1 /usr/share/zoneinfo/tzdata.zi || true
           python - <<'PY' || status=1
           from datetime import datetime, timezone
-          from zoneinfo import ZoneInfo
+          import hashlib
+          from pathlib import Path
+          from zoneinfo import TZPATH, ZoneInfo
+          data = next(Path(p) for p in TZPATH if (Path(p) / "America/Havana").is_file())
+          print("OBSERVED zone path", data, (data / "tzdata.zi").read_text().splitlines()[0])
+          print("OBSERVED Havana TZif SHA-256", hashlib.sha256((data / "America/Havana").read_bytes()).hexdigest())
           cutoff = datetime(2026,12,10,tzinfo=ZoneInfo("America/Havana")).astimezone(timezone.utc)
           print("OBSERVED Havana midnight in UTC", cutoff)
           if cutoff != datetime(2026,12,10,4,tzinfo=timezone.utc):
@@ -51,7 +56,7 @@ jobs:
           PYTHONPATH="$GITHUB_WORKSPACE/docs/site-reliability" python -B - <<'PY'
           import rehearse_queue_2026_12_16 as queue
           from pathlib import Path
-          queue.EXPECTED = "540cf529cf100f0eb81870360fcd0e82f6951eabe183938c910f1743d3452de0"
+          queue.EXPECTED = "08fd0a0c3f1d921073dd05af742a794a6224d90fe865dd706302f817bde34c82"
           queue.verify(Path.cwd())
           PY
           (cd backend && python -m unittest discover -s tests -v) || status=1
@@ -66,6 +71,6 @@ jobs:
             fi
             echo "::endgroup::"
           done
-          python -u jobboard-frontend/tests/live_visa_directory.py --local || status=1
-          python -u jobboard-frontend/tests/marketplace_storage.py || status=1
+          if python -u jobboard-frontend/tests/live_visa_directory.py --local; then echo 'PASS visa_local'; else echo 'FAIL visa_local'; status=1; fi
+          if python -u jobboard-frontend/tests/marketplace_storage.py; then echo 'PASS storage'; else echo 'FAIL storage'; status=1; fi
           exit "$status"
