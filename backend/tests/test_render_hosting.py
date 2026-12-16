@@ -11,6 +11,7 @@ from threading import Event
 from unittest.mock import AsyncMock, patch
 
 from cryptography.fernet import Fernet
+from sqlalchemy import event
 from sqlalchemy.exc import OperationalError
 
 from agreed_client import agreed_client
@@ -38,6 +39,14 @@ class RenderTests(unittest.TestCase):
         (self.frontend / "assets/app-test.js").write_text("export {}")
         self.enterContext(patch("render_app.FRONTEND", self.frontend))
 
+    def test_draft_route_measurement(self):
+        # Temporary measurement for the draft. Remove before review.
+        import subprocess
+        import sys
+        root = Path(__file__).resolve().parents[2]
+        subprocess.run([sys.executable, "-B", "docs/site-reliability/rehearse_listing_route.py"],
+                       cwd=root, check=True, env=dict(os.environ, PYTHONPATH="backend:backend/tests"))
+
     def test_web_api_and_storage_share_one_origin_and_survive_restart(self):
         app = create_web_app()
         client = agreed_client(app)
@@ -58,6 +67,64 @@ class RenderTests(unittest.TestCase):
             db.engine.dispose()
         again = agreed_client(create_web_app())
         self.assertEqual(again.get("/api/jobs?country=US&page=1").json["total"], 1)
+
+    @unittest.skipIf(sqlite3.sqlite_version_info < (3, 35), "SQLite lacks materialized CTEs")
+    def test_large_country_pages_match_existing_cards_and_skip_filtered_searches(self):
+        app = create_web_app()
+        client = agreed_client(app)
+        with app.app_context():
+            engine = db.engine
+        with closing(sqlite3.connect(engine.url.database)) as catalog, catalog:
+            catalog.executescript("""
+                WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<4095)
+                INSERT INTO job(id,title,country,region,description)
+                    SELECT n, 'Role '||n, 'Sweden', 'North', 'Private to detail' FROM ids;
+                INSERT INTO job_deadline(job_id,expires_at) VALUES (4093,1);
+                INSERT INTO job_origin(job_id,source,external_id,active)
+                    VALUES (4094,'platsbanken','old',0),(4095,'unapproved-fixture','hidden',1);
+                INSERT INTO job(id,title,country,region,apply_url) VALUES
+                    (4097,'Also in Sweden','Germany','West',NULL),
+                    (4098,'Software Engineer','Japan','Tokyo','https://example.com/apply'),
+                    (4099,'Notice','Guadeloupe','East',NULL);
+                INSERT INTO job_place(job_id,country,region) VALUES
+                    (4097,'SE','North'),(4097,'Sweden','South'),(4098,'SE','North'),(3,'SE','West');
+                INSERT INTO user(id,email,password,role) VALUES (1,'fixture@example.invalid','unused','employer');
+                INSERT INTO placement(id,owner_id,job_id,plan,amount,days,status,title,company,description,created_at)
+                    VALUES ('a',1,2,'featured',5900,30,'active','Role 2','Fixture','Detail',1),
+                           ('b',1,3,'spotlight',9900,30,'active','Role 3','Fixture','Detail',1);
+                INSERT INTO job_support_fact(job_id,kind) VALUES (2,'sponsored'),(2,'housing-offered');
+            """)
+        plans = []
+
+        def trace(conn, cursor, sql, params, context, many):
+            if "page_ids AS MATERIALIZED" in sql:
+                plans.append(sql)
+
+        event.listen(engine, "before_cursor_execute", trace)
+        self.addCleanup(event.remove, engine, "before_cursor_execute", trace)
+        url = "/api/jobs?country=SE&page_size=5"
+        self.assertEqual(client.get(url).json["total"], 4093)
+        self.assertFalse(plans)
+        with closing(sqlite3.connect(engine.url.database)) as catalog, catalog:
+            catalog.execute("INSERT INTO job(id,title,country,region) VALUES (4096,'Alias','SE','East')")
+        for suffix in ("", "&page=2", "&page=99999"):
+            with patch("routes.job_routes._large_market", return_value=False):
+                expected = client.get(url + suffix).json
+            actual = client.get(url + suffix).json
+            self.assertEqual(actual, expected)
+            self.assertEqual(actual["total"], 4094)
+            if not suffix:
+                self.assertEqual([row["id"] for row in actual["jobs"]], [3, 2, 4097, 4096, 4092])
+                self.assertEqual(actual["jobs"][2]["country"], "Sweden")
+                self.assertNotIn("description", actual["jobs"][0])
+        self.assertEqual(len(plans), 3)
+        with patch("routes.job_routes._large_market", side_effect=AssertionError("unexpected size probe")):
+            self.assertEqual(client.get(url + "&region=West").json["total"], 1)
+            self.assertEqual(client.get(url + "&visa=sponsored&housing=offered").json["total"], 1)
+            self.assertEqual(client.get("/api/jobs?country=GP&page=1").json["total"], 1)
+            self.assertEqual(client.get("/api/jobs?page_size=1").status_code, 200)
+        self.assertEqual(client.get(url + "&page=0").status_code, 400)
+        self.assertEqual(app.test_client().get(url).status_code, 428)
 
     def test_fresh_visitor_can_accept_while_catalog_writer_holds_lock(self):
         app = create_web_app()

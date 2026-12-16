@@ -75,13 +75,27 @@ def matching_country_names(country):
     return [name for name in stored_country_names() if location_country(name).casefold() == key]
 
 
+def _large_market(country_names):
+    # A full location-index scan is expensive for small markets. Stop the
+    # primary-workplace probe as soon as we know there are 4,096 matches.
+    dialect = db.engine.dialect
+    if dialect.name != "sqlite" or dialect.dbapi.sqlite_version_info < (3, 35, 0):
+        return False
+    probe = db.select(Job.id).where(Job.country.in_(country_names)).limit(1).offset(4095)
+    return db.session.scalar(probe) is not None
+
+
 def listing_response(source=None):
     facts = requested_facts(request.args)
-    query = matching_facts(visible_jobs(), facts)
     editions = source_editions()
     country = location_country(request.args.get("country"))
     country_names = matching_country_names(country) if country else ()
     region = request.args.get("region", "").strip()
+    paged = "page" in request.args or "page_size" in request.args
+    narrow = (paged and source is None and not facts and not region and bool(country_names)
+              and country not in COUNTRY_DEPARTMENTS and _large_market(country_names))
+    base = matching_facts(visible_jobs(indexed_demo=narrow), facts)
+    query = base
     terms = ()
     if region:
         terms = region_terms(region) if not country or country.casefold() == "japan" else (region,)
@@ -93,10 +107,14 @@ def listing_response(source=None):
             if terms:
                 filters.append(db.or_(*(model.region.icontains(t, autoescape=True) for t in terms)))
             return db.and_(*filters)
-        # Look up candidate IDs by workplace before applying publication and expiry rules.
-        primary = db.select(Job.id).where(place_match(Job))
         additional = db.select(JobPlace.job_id).where(place_match(JobPlace))
-        query = query.where(Job.id.in_(db.union_all(primary, additional)))
+        if narrow:
+            # Walk the covering location index once per query. An OR here
+            # can make SQLite fetch the wide job row for every matching ID.
+            query = query.where(db.case((place_match(Job), True), else_=Job.id.in_(additional)))
+        else:
+            primary = db.select(Job.id).where(place_match(Job))
+            query = query.where(Job.id.in_(db.union_all(primary, additional)))
     if source:
         query = query.where(JobOrigin.source == source)
     featured = Job.placement.has(Placement.plan.in_(("featured", "spotlight")))
@@ -105,7 +123,7 @@ def listing_response(source=None):
         verified_notice = db.and_(JobOrigin.source == "choisirpublic", Job.apply_url.is_not(None))
         ordering.append(db.case((verified_notice, 1), else_=0).desc())
     ordering.append(Job.id.desc())
-    if "page" in request.args or "page_size" in request.args:
+    if paged:
         try:
             page = int(request.args.get("page", "1"))
             page_size = int(request.args.get("page_size", "100"))
@@ -116,8 +134,16 @@ def listing_response(source=None):
         total = db.session.scalar(query.with_only_columns(db.func.count(Job.id)))
         pages = max(1, (total + page_size - 1) // page_size)
         page = min(page, pages)
-        summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(*ordering)
-        jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
+        offset = (page - 1) * page_size
+        if narrow:
+            # Choose eligible IDs and load their cards in one SQL statement.
+            # IN does not preserve the inner order, so sort the page again.
+            chosen = (query.with_only_columns(Job.id).order_by(*ordering).limit(page_size)
+                      .offset(offset).cte("page_ids").prefix_with("MATERIALIZED"))
+            summaries = base.where(Job.id.in_(db.select(chosen.c.id))).order_by(*ordering)
+        else:
+            summaries = query.order_by(*ordering).limit(page_size).offset(offset)
+        jobs = db.session.scalars(summaries.options(defer(Job.description), defer(Job.apply_url)))
         result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in jobs],
                   "total": total, "page": page, "pages": pages}
         language = request.args.get("lang")
