@@ -1782,7 +1782,7 @@
         "heading": "ISD — entry documents and permitted stay",
         "anchor": "What happens if you are allowed to enter?",
         "monitoring": "manual",
-        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
+        "monitoring_reason": "The automated check recorded HTTP 403 on 16 December 2026. Verify manually until access is confirmed."
       },
       {
         "id": "ie-business",
@@ -1793,7 +1793,7 @@
           "14 days or less"
         ],
         "monitoring": "manual",
-        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
+        "monitoring_reason": "The automated check recorded HTTP 403 on 16 December 2026. Verify manually until access is confirmed."
       },
       {
         "id": "ie-atypical",
@@ -1804,7 +1804,7 @@
           "Highly Skilled Job interview authorisation initiative"
         ],
         "monitoring": "manual",
-        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
+        "monitoring_reason": "The automated check recorded HTTP 403 on 16 December 2026. Verify manually until access is confirmed."
       },
       {
         "id": "ie-transit",
@@ -1812,7 +1812,7 @@
         "heading": "ISD — transit and transfer visa requirements",
         "anchor": "Transit Visa Required Countries",
         "monitoring": "manual",
-        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
+        "monitoring_reason": "The automated check recorded HTTP 403 on 16 December 2026. Verify manually until access is confirmed."
       },
       {
         "id": "ie-study",
@@ -1823,7 +1823,7 @@
           "90 days"
         ],
         "monitoring": "manual",
-        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
+        "monitoring_reason": "The automated check recorded HTTP 403 on 16 December 2026. Verify manually until access is confirmed."
       },
       {
         "id": "ie-stamps",
@@ -1835,7 +1835,7 @@
           "40 hours per week"
         ],
         "monitoring": "manual",
-        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
+        "monitoring_reason": "The automated check recorded HTTP 403 on 16 December 2026. Verify manually until access is confirmed."
       },
       {
         "id": "ie-general-permit",

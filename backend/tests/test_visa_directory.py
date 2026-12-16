@@ -539,18 +539,30 @@ class VisaDirectoryTests(unittest.TestCase):
 
     def test_irish_origin_hold_preserves_history_and_other_authorities(self):
         from urllib.parse import urlsplit
+
+        sources = GUIDES["IE"]["sources"]
+        first = {"ie-entry-body", "ie-visitor-body", "ie-long-work-body", "ie-fees-body"}
+        later = {"ie-border", "ie-business", "ie-atypical", "ie-transit", "ie-study", "ie-stamps"}
+        held = {s["id"] for s in sources if urlsplit(s["url"]).hostname == "www.irishimmigration.ie"}
+        active = {"ie-general-permit", "ie-critical-permit", "ie-critical-list"}
+        self.assertEqual(held, first | later)
+        self.assertEqual({s["id"] for s in sources if s.get("monitoring") == "manual"}, held)
+        self.assertEqual({s["id"] for s in sources} - held, active)
+        for src in sources:
+            if src["id"] in held:
+                day = 15 if src["id"] in first else 16
+                self.assertIn(f"HTTP 403 on {day} December 2026", src["monitoring_reason"])
+        # A restart may load an older snapshot. The manual labels must never
+        # manufacture a failure or erase a successful check in that snapshot.
+        for recorded in (set(), first, held):
+            with self.subTest(recorded_failures=len(recorded)):
+                self._check_irish_state(sources, held, active, recorded)
+
+    def _check_irish_state(self, sources, held, active, recorded):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
         path = Path(self.app.config["VISA_STATE_PATH"])
-        sources = GUIDES["IE"]["sources"]
-        recorded = {"ie-entry-body", "ie-visitor-body", "ie-long-work-body", "ie-fees-body"}
-        held = {s["id"] for s in sources if urlsplit(s["url"]).hostname == "www.irishimmigration.ie"}
-        active = {"ie-general-permit", "ie-critical-permit", "ie-critical-list"}
-        self.assertEqual(len(held), 10)
-        self.assertTrue(recorded < held)
-        self.assertEqual({s["id"] for s in sources if s.get("monitoring") == "manual"}, held)
-        self.assertEqual({s["id"] for s in sources} - held, active)
         state, now = empty_state(), 1796774400
         for src in sources:
             apply_success(state, "IE", src, "a" * 64, now)
@@ -585,7 +597,7 @@ class VisaDirectoryTests(unittest.TestCase):
                 self.assertEqual(src["status"], "manual")
                 self.assertEqual(src["last_success"], state["sources"][key]["last_success"])
                 self.assertEqual(src.get("error"), "HTTP 403" if key in recorded else None)
-                self.assertEqual("other checks" in src["monitoring_reason"], key not in recorded)
+                self.assertIn("HTTP 403", src["monitoring_reason"])
             else:
                 self.assertEqual(src["status"], "ok")
         for lang in ("en", "vi", "de"):
