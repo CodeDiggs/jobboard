@@ -537,6 +537,76 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"Manual verification required", response.data)
         self.assertIn(b"Automated access denied (HTTP 403", response.data)
 
+    def test_irish_origin_hold_preserves_history_and_other_authorities(self):
+        from urllib.parse import urlsplit
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+
+        path = Path(self.app.config["VISA_STATE_PATH"])
+        sources = GUIDES["IE"]["sources"]
+        recorded = {"ie-entry-body", "ie-visitor-body", "ie-long-work-body", "ie-fees-body"}
+        held = {s["id"] for s in sources if urlsplit(s["url"]).hostname == "www.irishimmigration.ie"}
+        active = {"ie-general-permit", "ie-critical-permit", "ie-critical-list"}
+        self.assertEqual(len(held), 10)
+        self.assertTrue(recorded < held)
+        self.assertEqual({s["id"] for s in sources if s.get("monitoring") == "manual"}, held)
+        self.assertEqual({s["id"] for s in sources} - held, active)
+        state, now = empty_state(), 1796774400
+        for src in sources:
+            apply_success(state, "IE", src, "a" * 64, now)
+            if src["id"] in recorded:
+                apply_success(state, "IE", src, "b" * 64, now + 1, [])
+                apply_failure(state, "IE", src, CheckFailure("HTTP 403", 86400), now + 2)
+        save_state(path, state)
+        calls = []
+
+        def fake_fetch(session, src, cache):
+            calls.append(src["id"])
+            return "a" * 64
+
+        with patch.dict(GUIDES, {"IE": GUIDES["IE"]}, clear=True):
+            # Each run reloads the state file. An immediate restart must respect the due time.
+            for day, expected in ((2, active), (2, set()), (4, active)):
+                calls.clear()
+                run_due(path, clock=lambda: now + day * 86400, fetch=fake_fetch)
+                self.assertCountEqual(calls, expected)
+        persisted = load_state(path)
+        data = self.client.get("/api/visa-directory").get_json()
+        ie = next(d for d in data["destinations"] if d["code"] == "IE")
+        self.assertEqual(len(ie["sources"]), 13)
+        self.assertEqual(ie["status"], "manual")
+        self.assertEqual(data["published"], 0)
+        for key in ("overrides", "verified", "updates"):
+            self.assertEqual(persisted[key], state[key])
+        for src in ie["sources"]:
+            key = src["id"]
+            if key in held:
+                self.assertEqual(persisted["sources"][key], state["sources"][key])
+                self.assertEqual(src["status"], "manual")
+                self.assertEqual(src["last_success"], state["sources"][key]["last_success"])
+                self.assertEqual(src.get("error"), "HTTP 403" if key in recorded else None)
+                self.assertEqual("other checks" in src["monitoring_reason"], key not in recorded)
+            else:
+                self.assertEqual(src["status"], "ok")
+        for lang in ("en", "vi", "de"):
+            page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                    data={"mode": "guide", "code": "IE", "lang": lang})
+            self.assertEqual(page.status_code, 200)
+            doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+            rows = doc.select("main section li")
+            self.assertEqual(len(rows), 13)
+            for row, src in zip(rows, sources):
+                self.assertEqual(row.a["href"], src["url"])
+                label = "manual" if src["id"] in held else "checking"
+                self.assertIn(UI[lang][label], row.get_text())
+                if label == "manual":
+                    self.assertIn(src["monitoring_reason"], row.get_text())
+                    self.assertIn(state["sources"][src["id"]]["last_success"], row.get_text())
+        for query in ("", "?country=IE"):
+            response = self.app.test_client().get("/visa-updates.atom" + query)
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
     def test_us_access_denials_preserved_and_legal_source_candidate(self):
         data = self.client.get("/api/visa-directory").get_json()
         us = next(d for d in data["destinations"] if d["code"] == "US")

@@ -1759,7 +1759,9 @@
           "Irish Residence Permit",
           "Residence card of a family member"
         ],
-        "root_selector": "body"
+        "root_selector": "body",
+        "monitoring": "manual",
+        "monitoring_reason": "The automated check recorded HTTP 403 on 15 December 2026. Verify manually until access is confirmed."
       },
       {
         "id": "ie-visitor-body",
@@ -1770,13 +1772,17 @@
           "Short Stay",
           "EUFAM card"
         ],
-        "root_selector": "body"
+        "root_selector": "body",
+        "monitoring": "manual",
+        "monitoring_reason": "The automated check recorded HTTP 403 on 15 December 2026. Verify manually until access is confirmed."
       },
       {
         "id": "ie-border",
         "url": "https://www.irishimmigration.ie/at-the-border/entry-for-non-eu-non-eea-non-swiss-and-non-uk-nationals/",
         "heading": "ISD — entry documents and permitted stay",
-        "anchor": "What happens if you are allowed to enter?"
+        "anchor": "What happens if you are allowed to enter?",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
       },
       {
         "id": "ie-business",
@@ -1785,7 +1791,9 @@
         "anchor": "Short stay business visa",
         "required": [
           "14 days or less"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
       },
       {
         "id": "ie-atypical",
@@ -1794,13 +1802,17 @@
         "anchor": "Atypical Working Scheme",
         "required": [
           "Highly Skilled Job interview authorisation initiative"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
       },
       {
         "id": "ie-transit",
         "url": "https://www.irishimmigration.ie/at-the-border/transit-including-transfer-visa-advice/",
         "heading": "ISD — transit and transfer visa requirements",
-        "anchor": "Transit Visa Required Countries"
+        "anchor": "Transit Visa Required Countries",
+        "monitoring": "manual",
+        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
       },
       {
         "id": "ie-study",
@@ -1809,7 +1821,9 @@
         "anchor": "Coming to study in Ireland",
         "required": [
           "90 days"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
       },
       {
         "id": "ie-stamps",
@@ -1819,7 +1833,9 @@
         "required": [
           "20 hours per week",
           "40 hours per week"
-        ]
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Automated checks on this site are paused after other checks recorded HTTP 403 on 15 December 2026. Verify manually."
       },
       {
         "id": "ie-general-permit",
@@ -1854,7 +1870,9 @@
           "long stay visa",
           "relevant work permission"
         ],
-        "root_selector": "body"
+        "root_selector": "body",
+        "monitoring": "manual",
+        "monitoring_reason": "The automated check recorded HTTP 403 on 15 December 2026. Verify manually until access is confirmed."
       },
       {
         "id": "ie-fees-body",
@@ -1867,7 +1885,9 @@
           "Transit",
           "cannot be refunded"
         ],
-        "root_selector": "body"
+        "root_selector": "body",
+        "monitoring": "manual",
+        "monitoring_reason": "The automated check recorded HTTP 403 on 15 December 2026. Verify manually until access is confirmed."
       }
     ],
     "claims": [
