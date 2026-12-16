@@ -31,7 +31,10 @@ class PlacementActivityTests(unittest.TestCase):
         if confirmations:
             args.append("--include-confirmations")
         with redirect_stdout(stdout), redirect_stderr(stderr):
-            code = main(args)
+            try:
+                code = main(args)
+            except SystemExit as exc:
+                code = exc.code
         return code, stdout.getvalue(), stderr.getvalue()
 
     def seed_confirmations(self):
@@ -124,9 +127,35 @@ class PlacementActivityTests(unittest.TestCase):
 
     def test_rejects_bounds_without_a_whole_second_and_offset(self):
         for since, until in [("2026-12-14T03:59:00", self.end), ("2026-12-14T03:59:00.5Z", self.end)]:
-            with self.subTest(since=since, until=until), self.assertRaises(SystemExit) as error:
-                self.run_count(since, until)
-            self.assertEqual(error.exception.code, 2)
+            with self.subTest(since=since, until=until):
+                self.assertEqual(self.run_count(since, until)[:2], (2, ""))
+
+    def test_cli_preserves_exact_seconds_and_rejects_fractional_bounds(self):
+        self.seed_confirmations()
+        before = hashlib.sha256(self.database.read_bytes()).digest()
+        valid = ("2026-12-14T03:59:00Z", "2026-12-14T10:59:00+07:00",
+                 "2026-12-14T03:59:00.000000000Z", "2026-12-13T22:59:00-05:00")
+        invalid = ("2026-12-14T03:59:00.000001Z", "2026-12-14T03:59:00.000000001Z",
+                   "2026-12-14T03:59:00,000000001Z", "2026-12-14T10:59:00+07:00:00.5",
+                   "2026-12-14T03:59:00+00:00:00.000000001", "2026-12-13T22:59:00-05:00:00,5",
+                   "2026-12-14T10:59:00+07:00:00.0")
+        for confirmations in (False, True):
+            for bound in (0, 1):
+                args = ["2026-12-14T03:58:58Z", "2026-12-14T03:59:02Z"]
+                args[bound] = valid[0]
+                expected = self.run_count(*args, confirmations=confirmations)
+                self.assertEqual(expected[0], 0)
+                for value in valid[1:]:
+                    with self.subTest(bound=bound, value=value, confirmations=confirmations):
+                        args[bound] = value
+                        self.assertEqual(self.run_count(*args, confirmations=confirmations), expected)
+                for value in invalid:
+                    with self.subTest(bound=bound, value=value, confirmations=confirmations):
+                        args[bound] = value
+                        code, output, error = self.run_count(*args, confirmations=confirmations)
+                        self.assertEqual((code, output), (2, ""))
+                        self.assertIn("whole seconds", error)
+        self.assertEqual(hashlib.sha256(self.database.read_bytes()).digest(), before)
 
     def test_sql_boundary_rejects_date_text_and_empty_or_reversed_windows(self):
         self.seed([1797220740])

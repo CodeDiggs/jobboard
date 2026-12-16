@@ -12,20 +12,21 @@ function ListingForm({ plan, countries, draft, onCancel, onSave, onConflict }: {
 }) {
   const { t, known, language, feedback } = useLocale();
   const banner = plan.id === "sponsor";
-  const [error, setError] = useState("");
+  const [error, setError] = useState<{ text: string; conflict: boolean }>();
   const [busy, setBusy] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    setBusy(true); setError("");
+    setBusy(true); setError(undefined);
     try {
       await privateRequest(draft ? "/placements/" + draft.id : "/placements", draft ? "PUT" : "POST",
         { ...data, plan: plan.id }, { ifMatch: draft?.draft_version });
       form.reset(); onSave();
     } catch (e) {
-      setError(errorText(e));
-      if (draft && e instanceof ApiError && [409, 412].includes(e.status)) onConflict();
+      const conflict = !!draft && e instanceof ApiError && [409, 412].includes(e.status);
+      setError({ text: conflict && e.status === 412 ? "This placement has changed." : errorText(e), conflict });
+      if (conflict) onConflict();
     } finally { setBusy(false); }
   }
   return <section className="market-panel" id="placement-editor"><h2>{t(draft ? "Edit draft" : banner ? "Create a banner" : "Create a job listing")}</h2>
@@ -42,7 +43,10 @@ function ListingForm({ plan, countries, draft, onCancel, onSave, onConflict }: {
       <div className="form-footer full-span"><span>{known(plan.name)} · {money(draft?.amount ?? plan.amount, language)} · {t("{count} days", { count: draft?.days ?? plan.days })}</span>
         {draft && <button type="button" className="text-button" onClick={onCancel}>{t("Cancel edit")}</button>}
         <button className="primary-button" disabled={busy}>{t(busy ? "Saving…" : draft ? "Save changes" : "Save draft")}</button></div>
-      {error && <p className="error-text full-span" role="alert">{feedback(error)}</p>}
+      {error && <p className="error-text full-span" role="alert">{feedback(error.text)}
+        {error.conflict && <>{" "}{t("Copy any edits you want to keep before choosing “{cancel}”. Then check “{placements}” for the latest version.",
+          { cancel: t("Cancel edit"), placements: t("My placements") })}</>}
+      </p>}
     </form></section>;
 }
 
@@ -125,7 +129,7 @@ function MyPlacements({ identity, offers, version, editingId, onEdit, onModeChan
       <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling()}>{t("Billing history")}</button>}
       <button className="text-button" onClick={orders.retry}>{t("Refresh")}</button></div></div>
     {returned === "return" && <p className="muted">{t("Payment status updates here after Stripe confirms the order.")}</p>}
-    {returned === "cancel" && <p className="muted">{t("You left checkout. You can resume from your placement below.")}</p>}
+    {returned === "cancel" && !!orders.data?.length && <p className="muted">{t("You left checkout. Check your placement status below.")}</p>}
     {error && <p className="error-text" role="alert">{feedback(error)}</p>}
     {message && !message.checkout && <p className="feedback" role="status">{feedback(message.text)}</p>}
     {orders.failed ? <p role="alert">{t("Placements could not be loaded.")}</p> : !orders.data ? <p>{t("Loading placements…")}</p> : !orders.data.length

@@ -1,5 +1,6 @@
 """Count retained placement creations and optionally board confirmations in a SQLite time window."""
 import argparse
+import re
 import sqlite3
 import sys
 from contextlib import closing
@@ -9,6 +10,11 @@ from pathlib import Path
 
 def epoch_second(value):
     try:
+        # fromisoformat can truncate fractions past six places or discard them on a zero offset.
+        # Check the original digits first. Only the clock may have an all-zero fractional part.
+        zone = re.search(r"(?:Z|[+-][0-9]{2}(?::?[0-5][0-9])?)\Z", value)
+        if not zone or re.search(r"[.,]0*[1-9]", value):
+            raise ValueError
         instant = datetime.fromisoformat(value)
         if instant.utcoffset() is None or instant.microsecond:
             raise ValueError

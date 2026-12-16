@@ -381,6 +381,8 @@ The December 14 noon report compared SQLite’s integer `placement.created_at` t
 
 Run the counter against an existing SQLite file on the host or a snapshot. It opens the database read-only, converts timestamps with explicit offsets to integer Unix seconds, includes the start and excludes the end. Its count covers placement records still present at the time of the read. [Counter and tests](https://github.com/CodeDiggs/jobboard/commit/ad7785c8b74fc1d633e143456670e3b3fa1a350d)
 
+Use whole seconds for both bounds. `2026-12-15T00:12:00Z` and `2026-12-15T07:12:00+07:00` represent the same boundary. Trailing fractional zeros on the clock are allowed. A nonzero fraction, even one nanosecond, or a fractional UTC offset stops either reporting mode with exit code 2 and no counts.
+
 ```sh
 python backend/scripts/count_placement_activity.py --database /var/data/jobboard.db \
   --since 2026-12-14T05:00:00Z --until 2026-12-15T00:12:00Z

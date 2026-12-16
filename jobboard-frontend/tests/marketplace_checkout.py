@@ -1,4 +1,6 @@
 """Exercise the signed-in employer's payment controls with an isolated provider."""
+import json
+from pathlib import Path
 from unittest.mock import patch
 
 from playwright.sync_api import expect
@@ -278,6 +280,16 @@ def exercise_draft_review(browser, origin, app):
             save.click()
         assert stale.value.status == 412
         expect(editor.get_by_role("alert")).to_contain_text("This placement has changed.")
+        alert = editor.get_by_role("alert")
+        expect(alert).to_contain_text("Cancel edit")
+        expect(alert).to_contain_text("My placements")
+        language = page.locator("select.language-choice")
+        language.select_option("vi")
+        expect(alert).to_contain_text("Hủy chỉnh sửa")
+        expect(alert).to_contain_text("Tin đăng của tôi")
+        language.select_option("en")
+        expect(title).to_have_value("Unsaved local edit")
+        expect(button).to_be_disabled()
         expect(panel.get_by_text("Revised position", exact=True)).to_be_visible()
         edit.click()
         expect(title).to_have_value("Unsaved local edit")
@@ -362,6 +374,32 @@ def exercise_mode_change(browser, origin, app):
         context.close()
 
 
+def check_cancel_return(page, desk):
+    # The shared cancellation URL can be revisited after an order has changed.
+    # It identifies neither a placement nor a checkout attempt.
+    key = "You left checkout. Check your placement status below."
+    root = Path(__file__).resolve().parents[1] / "src" / "i18n"
+    languages = json.loads((root / "languages.json").read_text(encoding="utf-8"))
+    panel = page.locator("#my-placements")
+    picker = page.locator("select.language-choice")
+    page.goto(desk + "&checkout=cancel")
+    expect(panel.locator(".order-status")).to_have_text("reversed")
+    for lang in languages:
+        messages = {} if lang == "en" else json.loads(
+            (root / "messages" / f"{lang}.json").read_text(encoding="utf-8"))
+        picker.select_option(lang)
+        notice = key if lang == "en" else messages[key]
+        status = "reversed" if lang == "en" else messages["reversed"]
+        button = "Open checkout" if lang == "en" else messages["Open checkout"]
+        expect(panel.locator(".order-status")).to_have_text(status)
+        expect(panel.get_by_text(notice, exact=True)).to_be_visible()
+        expect(panel.get_by_role("button", name=button, exact=True)).to_have_count(0)
+    picker.select_option("en")
+    page.goto(desk)
+    expect(panel.locator(".order-status")).to_have_text("reversed")
+    expect(panel.get_by_text(key, exact=True)).to_have_count(0)
+
+
 def exercise(browser, origin, app):
     api = agreed_client(app)
     _, headers, password = register(api, "employer", "dashboard-purchaser")
@@ -429,6 +467,8 @@ def exercise(browser, origin, app):
             expect(page.get_by_text("reversed", exact=True)).to_be_visible()
             expect(checkout_button).to_have_count(0)
             expect(page.get_by_role("button", name="Invoice or receipt")).to_be_enabled()
+            check_cancel_return(page, desk)
+            stripe.checkout.sessions.create.assert_called_once()
     finally:
         context.close()
 
