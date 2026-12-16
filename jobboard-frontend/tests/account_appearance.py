@@ -27,6 +27,44 @@ def sign_in(page, email, password):
     expect(header.get_by_role("button", name="Log out", exact=True)).to_be_visible()
 
 
+def check_shared_device(seeker, origin, seeker_password, employer_password):
+    # Tabs share the device's saved preferences, but each login belongs to its own tab.
+    other_seeker, employer, guest = [seeker.context.new_page() for _ in range(3)]
+    try:
+        for tab in (other_seeker, employer, guest):
+            tab.goto(origin + "/?view=account")
+            expect(tab.locator("header").get_by_role("button", name="Log in", exact=True)).to_be_visible()
+            expect(tab.locator("[data-appearance-choice]")).to_have_count(0)
+            theme(tab, "light")
+
+        sign_in(other_seeker, "theme-seeker@example.invalid", seeker_password)
+        sign_in(employer, "theme-employer@example.invalid", employer_password)
+        theme(other_seeker, "dark", "dark")
+        employer.emulate_media(color_scheme="dark")
+        theme(employer, "dark")
+        employer_control = employer.get_by_role("combobox", name="Color theme", exact=True)
+        employer_control.select_option("light")
+        theme(employer, "light", "light")
+
+        # A reset removes the stored choice. A later manual change must sync in reverse too.
+        other_seeker.locator("[data-appearance-choice]").select_option("system")
+        theme(seeker, "light")
+        expect(seeker.locator("[data-appearance-choice]")).to_have_value("system")
+        seeker.locator("[data-appearance-choice]").select_option("dark")
+        theme(other_seeker, "dark", "dark")
+        expect(other_seeker.locator("[data-appearance-choice]")).to_have_value("dark")
+        theme(employer, "light", "light")
+        expect(employer_control).to_have_value("light")
+        theme(guest, "light")
+        expect(guest.locator("[data-appearance-choice]")).to_have_count(0)
+        employer_control.select_option("system")
+        theme(employer, "dark")
+        theme(seeker, "dark", "dark")
+    finally:
+        for tab in (other_seeker, employer, guest):
+            tab.close()
+
+
 def contrast(element, background_selector=None):
     return element.evaluate("""(element, backgroundSelector) => {
       function luminance(color) {
@@ -147,6 +185,7 @@ def exercise(browser, origin, app):
         page.unroute("**/api/profile")
         expect(control).to_be_visible()
         theme(page, "dark", "dark")
+        check_shared_device(page, origin, seeker_password, employer_password)
         with page.expect_response(lambda resp: resp.url.endswith("/api/logout") and resp.status == 200):
             page.get_by_role("button", name="Log out", exact=True).click()
         theme(page, "light")
@@ -203,4 +242,5 @@ if __name__ == "__main__":
     with patch("routes.acer_website.collect", return_value=[]), patch("routes.workinbelize_website.collect", return_value=[]):
         run_browser_case(exercise)
     print("Passed guest system appearance, verified account preferences, account switches, logout and expiry.")
+    print("Passed two-way preference sync between applicant tabs with a separate employer and guest.")
     print("Passed desktop and mobile controls, keyboard, contrast, standalone publisher and visa pages.")
