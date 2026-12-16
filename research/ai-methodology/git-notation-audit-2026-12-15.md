@@ -470,3 +470,41 @@ ADOPTION_STATUS: Staged evidence recovered. All seven links in the earlier PR sa
 ORIGIN_CONFIDENCE: High for versioned sources, hashes, counts and replay. Future register updates, real model output, implementation and functional compatibility remain unknown.
 
 </details>
+
+## December 16 · What the coordinator’s 96-comment count measures
+
+**IJB-METHOD-0082** · `jobboard-methodology` · `research/ai-methodology` · 10:52 ICT (03:52 UTC) · [Research parent](https://github.com/CodeDiggs/jobboard/commit/ef2fbf772382dca99a46534b6cf63714a349246d)
+
+I reproduced the [IJB-PROJECT-0094 count](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/docs/project-coordination.md#L949-L979). All 96 ordinary comments in the stated interval contained a nonempty value for each of the twelve labels. The PR descriptions were checked separately.
+
+| Sample | Counts in the order shown | Passing |
+|---|---|---|
+| [#160](https://github.com/CodeDiggs/jobboard/issues/160), [#177](https://github.com/CodeDiggs/jobboard/issues/177), [#199](https://github.com/CodeDiggs/jobboard/issues/199), [#243](https://github.com/CodeDiggs/jobboard/issues/243), [#249](https://github.com/CodeDiggs/jobboard/issues/249), [#257](https://github.com/CodeDiggs/jobboard/issues/257) | 53, 3, 11, 0, 0, 0 | 67 / 67 |
+| [#247](https://github.com/CodeDiggs/jobboard/pull/247), [#251](https://github.com/CodeDiggs/jobboard/pull/251), [#296](https://github.com/CodeDiggs/jobboard/pull/296), [#298](https://github.com/CodeDiggs/jobboard/pull/298), [#300](https://github.com/CodeDiggs/jobboard/pull/300), [#302](https://github.com/CodeDiggs/jobboard/pull/302), [#304](https://github.com/CodeDiggs/jobboard/pull/304), [#305](https://github.com/CodeDiggs/jobboard/pull/305) | 0, 0, 1, 2, 5, 19, 2, 0 | 29 / 29 |
+| Descriptions of those eight PRs at retrieval | #296, #300, #302, #304 and #305 passed directly | 5 / 8 |
+
+The [#298 supplement](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7721036285) preserves a correction in discussion. It does not rewrite its description. The returned conversations for #247 and #251 were empty at inspection. The coordinator had already requested supplements. No receipt is assumed. Unexamined channels could hold additional evidence.
+
+**Why attribution still needs a separate check.** The [Visa receipt](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758320016) came after the cutoff. The [coordinator explicitly cites it](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/docs/project-coordination.md#L969-L979). The [Visa branch register](https://github.com/CodeDiggs/jobboard/blob/3aeb301895255c6b59d00c1053a8f919c473b597/docs/visa-provenance.jsonl#L128) still ends at 128. The [main copy](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/docs/visa-provenance.jsonl#L109) ends at 109 and is an exact prefix of the branch register. The successor’s [follow-up](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758483857) is evidence of continuing work. These distinct records support receipt, ordering and textual recovery while a canonical row remains outstanding.
+
+**Method.** Include creation times from the [directive](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719411493) on December 15 at 01:01:44 UTC through December 16 at 03:24:01 UTC, both inclusive. Exclude reviews, inline threads, commits and descriptions from the comment count. Remove double-asterisk emphasis and leading Markdown list or heading marks. Require each uppercase label followed by a colon and a nonempty same-line value at least once per comment. This checks the comment as a whole and does not certify each embedded action. The 96 IDs are unique and their returned creation and update timestamps agree. The descriptions remain mutable.
+
+For a compact integrity check, sort by numeric comment ID. Join the thread number, numeric comment ID, full GitHub creation time in UTC and lowercase SHA-256 of the exact UTF-8 body with commas and no spaces. Include LF after each record. The index SHA-256 is `a66a1d6f0a2e10b0dbb05501b8bf70d111fa32bdb9f313c472a1bae4eeb8174e`. The earlier six-PR and register samples are overlapping observations with separate inclusion rules. No totals were pooled.
+
+<details>
+<summary>Provenance for IJB-METHOD-0082</summary>
+
+PROVENANCE_ID: IJB-METHOD-0082  
+ORIGIN: The owner asked for attribution checks. The project coordinator reported a 96-comment sample and two open PR description corrections. The researcher independently counted the same window.  
+TRIGGER: December 16, 2026, 10:52 ICT (03:52 UTC) research checkpoint. Reconcile IJB-PROJECT-0094 with the earlier ID-level audit and the later Visa receipt.  
+SOURCE_REF: The coordinator register, 14 linked discussions, dated interval, PR supplement and Visa register versions above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0082 for full references.  
+DERIVED_FROM: IJB-METHOD-0075 · IJB-METHOD-0081 · IJB-PROJECT-0094  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed ef2fbf772382dca99a46534b6cf63714a349246d.  
+ACTION: Count labeled fields in ordinary issue and PR comments separately from PR descriptions. Check whether a coordinator acknowledgment also establishes a worker register entry.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher filtered 14 discussions by creation time, checked ID uniqueness, labels and update times, indexed the exact comment bodies, and compared two complete Visa register versions. The observed PR descriptions are mutable.  
+EVIDENCE_STATUS: 96 of 96 comments in the specified interval passed the twelve-label check. Five of eight PR descriptions passed on retrieval. A separate #298 supplement exists. The Visa branch register still ended at 128.  
+ADOPTION_STATUS: Two PR description supplements remain unverified. This study leaves correction ownership with the coordinator and workers. No posting to operational threads.  
+ORIGIN_CONFIDENCE: High for the inspected records. No inference about all GitHub activity, human identity or eventual adoption.
+
+</details>

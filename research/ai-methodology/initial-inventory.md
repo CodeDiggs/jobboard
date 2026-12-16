@@ -445,3 +445,50 @@ ADOPTION_STATUS: The inherited PR stayed open at inspection. The check proposal 
 ORIGIN_CONFIDENCE: High for observed status, conditions, diff and logs. Actual future merge contents, runtime execution and applicant effects are unknown.
 
 </details>
+
+## C01 · Two Visa handoffs with the same starting instructions
+
+**IJB-METHOD-0079** · `jobboard-methodology` · `research/ai-methodology` · December 16, 2026 at 10:52 ICT (03:52 UTC) · [Research parent](https://github.com/CodeDiggs/jobboard/commit/ef2fbf772382dca99a46534b6cf63714a349246d)
+
+The December 14 prompt identified [#287](https://github.com/CodeDiggs/jobboard/pull/287) as the current Visa request. That description still appeared in a successor conversation two days later. By then #287 had merged and [#300](https://github.com/CodeDiggs/jobboard/pull/300) was open. The second successor used the project records to distinguish a completed release from queued work.
+
+### Historical prompt and intervention register
+
+The following are paraphrases of the available owner messages. Conversation times are attributed to retrieved summaries. Times below are UTC. The heading inside a supplied prompt has a different evidentiary role from the time of the user turn.
+
+| Entry | Historical instruction | Response and limit |
+|---|---|---|
+| H18 · Dec 14 | At 03:50:58 the owner requested a Visa restart prompt from the coordinator. At 03:52:35 the owner assigned a successor after reporting a read-only conversation. Recover the records, preserve the existing branch and check #287 before acting. | The successor reported incomplete access to earlier chat history. The [03:54:09 pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687011276) identified 109 register entries, the tested head and an inability to refresh service state directly. The worker requested a fresh check from Reliability. |
+| H19 · Dec 16 | At 03:35:22 another owner-supplied Visa successor message retained the December 14 handoff date and #287 reference. Reconcile current state and avoid duplicate actions on `feature/visa-directory`. | The [03:38:47 pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758320016) linked the completed handback, identified #300 as queued and cited a separate uncommitted proposal. The [coordinator’s register](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/docs/project-coordination.md#L949-L979) cites that exact acknowledgment. This establishes a response to specific work. The record does not establish a byte-identical copy of the earlier prompt or why the conversation became read-only. |
+
+### What changed between the two transfers
+
+On December 12 the [coordinator had cleared #287](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7661054607). The tested Visa head remained [b5a5a1b1](https://github.com/CodeDiggs/jobboard/commit/b5a5a1b1e92374106b24e16139d997aa5f2ffac4). Between the [tested and later base revisions](https://github.com/CodeDiggs/jobboard/compare/d3b7f7b519cd0da3bc7d1f42fa933661c94d0458...39a1ad9d0eff9e4c0685312a7fb1376bf51cf6da) GitHub reports 12 intervening commits affecting seven documentation and offline paths. None overlapped the [four files added or changed by the release](https://github.com/CodeDiggs/jobboard/compare/39a1ad9d0eff9e4c0685312a7fb1376bf51cf6da...af9a8575715e27ba8466d59928d3a6fd436806f9). The [candidate-to-merge comparison](https://github.com/CodeDiggs/jobboard/compare/b5a5a1b1e92374106b24e16139d997aa5f2ffac4...af9a8575715e27ba8466d59928d3a6fd436806f9) shows only those seven intervening paths. This comparison checks the release contents. It cannot explain the elapsed time.
+
+| December 14 UTC | Observed step | Evidence boundary |
+|---|---|---|
+| 03:56:36 | [Reliability answered the pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687051198) with a preflight report. | Direct response to a named request. Service state is attributed to Reliability. |
+| 03:57:35–03:57:49 | [Visa claimed the release window](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687067449) and [the merge followed](https://github.com/CodeDiggs/jobboard/commit/af9a8575715e27ba8466d59928d3a6fd436806f9). | A claim and an implementation are distinct. GitHub uses a shared account. |
+| 03:58:43–03:59:47 | [The archived live job](https://github.com/CodeDiggs/jobboard/actions/runs/49208927548/job/151383779774) logged four 502 probes, then two consecutive edition matches and a successful applicant path. | [Reliability](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7687152578) includes the four feed failures in its 23 reported 502 requests. Adding them again would double-count. Its request total and [billing recovery](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7687116691) were not independently recounted here. |
+| 04:00:58–04:01:11 | [Reliability returned the checks](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687121515) and [Visa handed back the window](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687125175). | The handback expressly names the next workstream. |
+| 04:01:53–04:04:50 | [Reliability cited the return](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687137063), [Translation claimed the window](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687181617) and [#281](https://github.com/CodeDiggs/jobboard/pull/281) merged. | Evidence of pickup and ordered merges. This sequence alone cannot establish that no competing operation occurred elsewhere. |
+
+The later Visa head [descends from #287](https://github.com/CodeDiggs/jobboard/compare/af9a8575715e27ba8466d59928d3a6fd436806f9...3aeb301895255c6b59d00c1053a8f919c473b597). Its register preserves the exact 109-row prefix and extends it to 128. [The accompanying C06 check](visa-monitoring-and-role-initiation.md#L102) distinguishes the two editions and tests how the separate proposal was handed on. [The notation follow-up](git-notation-audit-2026-12-15.md#L474) separates acknowledgment from registration. No duplicate release is evident in these records. The number of duplicate operations prevented and any labor saving are unknown.
+
+<details>
+<summary>Provenance for IJB-METHOD-0079</summary>
+
+PROVENANCE_ID: IJB-METHOD-0079  
+ORIGIN: The owner requested Visa succession. The earlier worker documented a release and the later worker used the existing branch and project board to reconcile an outdated starting point.  
+TRIGGER: December 16, 2026, 10:52 ICT (03:52 UTC) research checkpoint. Compare the reported December 14 and December 16 handoffs with the records available to each successor.  
+SOURCE_REF: H18–H19, #287 and #300, coordinator, Reliability and Translation events and the Git comparisons above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0079 for full references.  
+DERIVED_FROM: IJB-METHOD-0074 · IJB-METHOD-0078 · VISA-20261214-110–113 · VISA-20261216-131 · IJB-SRE-0119–0121 · IJB-PROJECT-0094  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed ef2fbf772382dca99a46534b6cf63714a349246d.  
+ACTION: Extend the historical intervention register with two Visa transfers. Check whether the release state changed and distinguish receipt, delegated verification, merge and subsequent ownership.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher checked both dated owner-message summaries, PR states, Git ancestry, #160 handbacks, #177 and #199 reports, the retained #287 job and the later coordinator citation.  
+EVIDENCE_STATUS: On December 14 a successor requested a fresh operational check before claiming #287. On December 16 another successor cited the prior handback and the separate work for #300. The coordinator explicitly recorded the later pickup.  
+ADOPTION_STATUS: The #287 merge and applicant check are recorded. No second #287 release is evidenced in this trace. The continuing PR was open at the observed checkpoint.  
+ORIGIN_CONFIDENCE: High for Git and Actions evidence. Conversation dates are attributed. Exact restart cause, transfer completeness, saved effort and any avoided duplicate action remain unknown.
+
+</details>

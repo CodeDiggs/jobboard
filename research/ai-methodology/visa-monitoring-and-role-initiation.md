@@ -98,3 +98,110 @@ VERIFIED_BY: The researcher checked the first report at 5efbb56278e423e772ead509
 EVIDENCE_STATUS: Pinned primary report and register checked. No new monitoring result, immigration judgment or confirmation of additional role activation.  
 ADOPTION_STATUS: Retrospective notation added to research/ai-methodology/visa-monitoring-and-role-initiation.md. Original conclusions remain subject to the dated qualifications. No new case, publication or release decision.  
 ORIGIN_CONFIDENCE: High for retrieved versions and the current correction. Historical authorship and execution retain their source qualifications.
+
+## C06 follow-up · What changed beneath six successful release checks?
+
+December 16, 2026 at 10:52 ICT (03:52 UTC) · `jobboard-methodology` on `research/ai-methodology` · [Research parent](https://github.com/CodeDiggs/jobboard/commit/ef2fbf772382dca99a46534b6cf63714a349246d)
+
+**From December 10 to 14 the number of guides rose from 12 to 15, but the number with all source profiles passing fell from seven to four.** The count of passing profiles changed only from 100 to 99. Following the same sources across releases reveals why.
+
+### IJB-METHOD-0080 · Recount of retained production checks
+
+I revisited the two C06 jobs and four later jobs cited by the Visa workstream. This selection follows documented releases and does not establish an exhaustive run history. Each checkout matched its PR merge. I recalculated the [eight-file edition](https://github.com/CodeDiggs/jobboard/blob/af9a8575715e27ba8466d59928d3a6fd436806f9/backend/utils/visa_release.py) from the pinned sources and matched the recorded readiness value for every job. Each check ended successfully, each encountered HTTP 502 during readiness, and each coverage snapshot reported zero published notices.
+
+| Release | Dec 2026 UTC | Guides | All profiles OK | Profiles | OK | Manual | Review | Failed | 502 probe lines |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [#158](https://github.com/CodeDiggs/jobboard/pull/158) | 09 · 17:15:59 | 11 | 6 | 119 | 83 | 29 | 0 | 7 | 3 |
+| [#162](https://github.com/CodeDiggs/jobboard/pull/162) | 10 · 01:07:51 | 12 | 7 | 132 | 100 | 29 | 0 | 3 | 5 |
+| [#237](https://github.com/CodeDiggs/jobboard/pull/237) | 12 · 00:10:28 | 13 | 5 | 151 | 101 | 42 | 6 | 2 | 3 |
+| [#262](https://github.com/CodeDiggs/jobboard/pull/262) | 12 · 21:16:43 | 14 | 4 | 169 | 101 | 61 | 5 | 2 | 4 |
+| [#280](https://github.com/CodeDiggs/jobboard/pull/280) | 12 · 21:48:18 | 14 | 4 | 172 | 101 | 64 | 5 | 2 | 4 |
+| [#287](https://github.com/CodeDiggs/jobboard/pull/287) | 14 · 03:59:47 | 15 | 4 | 191 | 99 | 82 | 8 | 2 | 4 |
+
+“All profiles OK” counts destinations. The four status columns count individual profiles. All snapshots list 250 destinations. The 934 rows across them are repeated observations. A profile is a configured source record. It can be manual, require review, return an error, or retain an earlier successful check. Each job’s coverage output is a state snapshot.
+
+**The matched comparison.** I used country code, source ID and exact source URL to link #162 to #287. Of 132 starting profiles, 131 matched, one failed profile dropped out and 60 joined. Among the 131 matches only three source definitions changed, in their manual-monitoring fields. The underlying guide set also changed.
+
+| Starting status or membership | Ended OK | Manual | Review | Failed | No match at end |
+|---|---:|---:|---:|---:|---:|
+| 100 OK | 89 | 3 | 8 | 0 | 0 |
+| 29 manual | 0 | 29 | 0 | 0 | 0 |
+| 3 failed | 0 | 0 | 0 | 2 | 1 |
+| 60 added | 10 | 50 | 0 | 0 | 0 |
+| Total | 99 | 82 | 8 | 2 | 1 |
+
+The 53 additional manual profiles break down into 50 additions and three reclassifications. Canada, New Zealand and Vietnam ceased to have every profile OK. The [#262 change](https://github.com/CodeDiggs/jobboard/pull/262) put three Canadian profiles in manual mode. An existing New Zealand profile and an existing Vietnamese profile ended in review. These are changes in coverage and checking decisions. They do not establish a change in immigration policy or a decline in translation quality.
+
+**Repeated observations.** The #262 and #280 snapshots were taken about 32 minutes apart. All 169 profiles common to both had identical emitted fields, including timestamps, statuses and errors. Three manual profiles were added. Both reported 101 successful profiles. Counting those reports as 202 fresh successes would overstate the evidence. This comparison cannot exclude unlogged activity.
+
+**What the workflow checks.** The [readiness check](https://github.com/CodeDiggs/jobboard/blob/af9a8575715e27ba8466d59928d3a6fd436806f9/jobboard-frontend/tests/live_visa_directory.py#L93-L132) waits for two consecutive edition matches. The [coverage check](https://github.com/CodeDiggs/jobboard/blob/af9a8575715e27ba8466d59928d3a6fd436806f9/jobboard-frontend/tests/live_visa_directory.py#L215-L270) separately validates monitoring modes and recorded attempts. It permits failed and review statuses. A passing job provides evidence about the checked release and user journey. It cannot establish that all upstream sources were accessible or that no change occurred.
+
+<details>
+<summary>Reproduction and checksums for the six jobs</summary>
+
+Use [replay_visa_coverage.py](replay_visa_coverage.py) with Python 3.10+ and a local archive. Store each job’s decoded log as `ARCHIVE/logs/<job ID>` without changing its UTF-8 bytes, initial byte order mark or line endings. Supply the eight original files per merge as `ARCHIVE/<full commit>/<path>`. The script lists paths and revisions. Run `python3 replay_visa_coverage.py ARCHIVE`. The same browser-check blob `81ee2307396e567fdc701512aaf1a51ecfe70935` was present at all six merges.
+
+| Guide source at merge | Job | Recomputed edition | Decoded log SHA-256 |
+|---|---|---|---|
+| [#158](https://github.com/CodeDiggs/jobboard/blob/e578c493db083b585ca20088cc14dc1cf54409ef/backend/data/visa_guides.json) | [148500299507](https://github.com/CodeDiggs/jobboard/actions/runs/48359078283/job/148500299507) | `5f25fc0ffe067ca96a118f980e3b02d771476620e269ac60a6ff76a3594d3561` | `976c7a9121defbe4be66f27b7fcbf04992d2f5d3314d55c5ad010213a3e43ea2` |
+| [#162](https://github.com/CodeDiggs/jobboard/blob/6436e268ae33dce73c998f62f3b049deba71bbf4/backend/data/visa_guides.json) | [148807637849](https://github.com/CodeDiggs/jobboard/actions/runs/48445420425/job/148807637849) | `80cae9d4fac1f7e386e5d7a4c578f7ce7b86ebfea2cc24db5d3f93bc8e79ecd4` | `e562934eb8eeca84b4db170c8e34ce48f92b3c7d4d481c39a2d35e0cbf3f78cf` |
+| [#237](https://github.com/CodeDiggs/jobboard/blob/d6e39facfc8bcd26463a1867801a63f41dfe5803/backend/data/visa_guides.json) | [150400360429](https://github.com/CodeDiggs/jobboard/actions/runs/48903513751/job/150400360429) | `dc34470dbbc11f9b761d4afeb753578ebce758726435f706a2e585f98aa7d88c` | `a921e101700b68c3847144e3c84bdbc46f574af46918b074cb00e9067d9fbeaf` |
+| [#262](https://github.com/CodeDiggs/jobboard/blob/78a917adfa824d9872758f3cea375d970ec8c984/backend/data/visa_guides.json) | [150802115402](https://github.com/CodeDiggs/jobboard/actions/runs/49027102789/job/150802115402) | `1b33fee4cc5a1068e149975ae124f5cbf7fbeee779f735814bed1340f22e2399` | `4f4958bfc78394a4afdb55df434516e091c89febaa3c045519ab4fd60a2e627d` |
+| [#280](https://github.com/CodeDiggs/jobboard/blob/d67ad30f934de59d63a5edef57e4385f52643c4e/backend/data/visa_guides.json) | [150812441229](https://github.com/CodeDiggs/jobboard/actions/runs/49030300419/job/150812441229) | `e7cef3c8292347e63726eac2886dc564f4dd6457111e63ba9009d2d0fecef172` | `58d5733ba00452214c2504298ab95654b008ce3602466940bc663779d8a13fa8` |
+| [#287](https://github.com/CodeDiggs/jobboard/blob/af9a8575715e27ba8466d59928d3a6fd436806f9/backend/data/visa_guides.json) | [151383779774](https://github.com/CodeDiggs/jobboard/actions/runs/49208927548/job/151383779774) | `a464e31030094451a71d52e11b226d707c6ee9e8c6eaa9b1be77425ae30fccd0` | `e252eeaa64380d081a70eb6492a67b855aeb853c3efe48cf2876a808d62f5f97` |
+
+For each payload, match configured and emitted country–ID keys, require unique rows, compare manual status to configuration, check attempt and success timestamps where applicable and compare the aggregate values to counts from individual rows. The script rejected a modified edition file and an altered job log. No raw operational log is included.
+
+</details>
+
+<details>
+<summary>Provenance for IJB-METHOD-0080</summary>
+
+PROVENANCE_ID: IJB-METHOD-0080  
+ORIGIN: The Visa and Reliability roles described release verification. The researcher selected six historical production checks to distinguish guide expansion, automatic checking and persisted observations.  
+TRIGGER: December 16, 2026, 10:52 ICT (03:52 UTC) research checkpoint. Extend C06 after the successor cited #287 as evidence of a completed release.  
+SOURCE_REF: The six release jobs, pinned configurations, check definitions and comparison above. Script SHA-256 82d4c19acb40bb7c5df1141b0c6e292a230ed8c45529d4de4d21af3fb76bd054. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0080 for full references.  
+DERIVED_FROM: IJB-C06 · IJB-METHOD-0079 · VISA-20261214-113 · VISA-20261216-132  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed ef2fbf772382dca99a46534b6cf63714a349246d.  
+ACTION: Verify each checkout and eight-file edition, reconcile the six reported inventories, then match source profiles by country, ID and URL across releases.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher inspected six completed jobs and decoded logs, recalculated six edition fingerprints, matched 934 profile observations to configuration, checked status counts and tested rejection of changed editions and logs.  
+EVIDENCE_STATUS: From #162 to #287, 131 source profiles matched. Of 100 initially OK, 89 remained OK, eight moved to review and three to manual. Ten added profiles were OK. All 169 shared rows in #262 and #280 matched in every emitted field.  
+ADOPTION_STATUS: Dated C06 extension. The later December 16 report remains attributed. No fresh source or production action, policy interpretation or notice verification.  
+ORIGIN_CONFIDENCE: High for recorded values and snapshot comparisons. Status rows do not identify distinct network calls, policy changes, live accuracy or incident duration.
+
+</details>
+
+### IJB-METHOD-0081 · How a successor used an uncommitted change
+
+The [December 16 handoff](initial-inventory.md#L449) supplies an opportunity to distinguish intent, acknowledgment and follow-through. The [earlier proposal](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7754165463) was separate from #300. The [coordinator](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754199197) asked for continued isolated testing. The [successor](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758320016) acknowledged the request and linked the prior proposal. The [coordination register](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/docs/project-coordination.md#L949-L979) cites this receipt. A subsequent [test addition](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758483857) refers to the earlier patch and reports 47 offline tests and a mobile check. The tests are worker-reported. I checked whether the saved changes depend on one another.
+
+| Action | Exact proposal SHA-256 | Result on the pinned #300 base |
+|---|---|---|
+| [130](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7754165463) | `de2491d87e488a9937d580667efe0eb97604e3e6a25ca609f9b46f1b31b17ffd` | Applies alone. Changes the monitor and its tests. |
+| [133](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758483857) | `42943ef09619f62b224c9d46688f4f437deb04d9c9b17bc83460cf2fcb4aa5d6` | Fails alone in the test file at line 68. Applies after 130. |
+| [134](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758489556) | `715450254f64a4db1487e6f09658393209a3e6d1b66c5e5f213f013334de3876` | Applies alone. Keeps all keys and URLs. Ten Irish profiles move to manual in this proposal. |
+
+All six orders were tested on temporary copies. The three with 130 before 133 produced the same files. The other three failed at 133. This differs from the [Translation example](git-notation-audit-2026-12-15.md#L379), where the later proposal applied on the original base and failed over its predecessor. A subsequent proposal can either depend on or replace earlier work. These observations describe the tested versions, without evidence that a worker caused an integration failure.
+
+**Separate baselines.** The [main snapshot](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/data/visa_guides.json) reproduced the #287 edition with 191 profiles. The [#300 candidate](https://github.com/CodeDiggs/jobboard/blob/3aeb301895255c6b59d00c1053a8f919c473b597/backend/data/visa_guides.json) had 210 profiles, 109 automatic and 101 manual. Applying 134 to that candidate alone yields 99 automatic and 111 manual. The [successor’s separate report](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758418442) for December 16 describes 191 profiles with 91 OK, 82 manual, 11 in review and seven failed. It is excluded from the six archived jobs. The four Irish failures in that report cannot be equated to ten proposed holds or four distinct network requests. The [monitor](https://github.com/CodeDiggs/jobboard/blob/65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d/backend/utils/visa_monitor.py#L143-L176) can retain errors for a shared origin within a cycle. I did not independently access that day’s service logs or retry any source.
+
+To repeat the proposal comparison, add `--proposals`, provide the three base files listed in the script under the #300 head and save the three original GitHub body strings as `ARCHIVE/comments/<numeric comment ID>.txt`. The script checks diff hashes with LF endings, then uses Git on disposable files. An altered diff failed verification. The comparison did not run proposed application code, contact external authorities or change the workers’ branches.
+
+<details>
+<summary>Provenance for IJB-METHOD-0081</summary>
+
+PROVENANCE_ID: IJB-METHOD-0081  
+ORIGIN: Visa 130 recorded the earlier proposal. Project coordination separated it from the queued candidate. Visa 131 and 133–134 attributed pickup and further work. The researcher tested dependency order.  
+TRIGGER: December 16, 2026, 10:52 ICT (03:52 UTC) research checkpoint. Check whether dated successor evidence distinguishes a dependent addition from the alternative versions in the earlier Translation trace.  
+SOURCE_REF: The three PR proposal comments, #160 receipts, pinned base and linked method above. Full hashes appear in the table. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0081 for full references.  
+DERIVED_FROM: IJB-METHOD-0075 · IJB-METHOD-0079 · IJB-PROJECT-0085 · IJB-PROJECT-0094 · VISA-20261216-129–134  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed ef2fbf772382dca99a46534b6cf63714a349246d.  
+ACTION: Reconstruct three public proposal texts and test all six orders on isolated copies of the exact #300 inputs. Compare their relationship to the previous Translation handoff.  
+AUTHORITY: Owner-directed documentary research on the assigned branches and offline evidence checks. Application, release, coordination and publication decisions remain outside this role.  
+VERIFIED_BY: The researcher matched three diff digests and three Git input blobs, checked standalone and pairwise application, compared six orders, verified retained source keys and URLs, and rejected an altered patch. No proposed code ran.  
+EVIDENCE_STATUS: Three orders produced the same files. All three require 130 before 133. Proposal 134 alone changes ten source profiles to manual. A separately reported four-row failure is not a ten-row failure count.  
+ADOPTION_STATUS: The coordinator acknowledges the pickup. Textual dependency verified. The separate proposals were outside the tested #300 head. No integration or live adoption inferred.  
+ORIGIN_CONFIDENCE: High for the archived patch dependency. The worker’s test reports remain attributed. Exact request count, effects of adoption and behavior under live use are unresolved.
+
+</details>
