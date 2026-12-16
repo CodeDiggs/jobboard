@@ -837,3 +837,28 @@ All three #304 workflows passed at 0280002d. The [hosted measurement](https://gi
 - **EVIDENCE_STATUS:** Six workflow successes across two separate heads. Purchase checks do not establish identical listing text or a real payment. Timing samples are synthetic.
 - **ADOPTION_STATUS:** Higher threshold supported for review. #304 remains a draft. Growth still owns the next release after urgent billing work.
 - **ORIGIN_CONFIDENCE:** Direct for CI, code and local observations. No production or transfer-of-funds inference.
+
+### IJB-PROJECT-0090 · Botswana test coverage and combined listing-route evidence
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 501fa9e717311ece6baef5d39014c7a2687f61bc · main fcf4693d809ae2b95cd099688971fb184d5e11eb · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Publisher follow-up.** [Botswana #305](https://github.com/CodeDiggs/jobboard/pull/305) adds a country-specific partner collection with the existing referral retained. Keep it outside the current release order. It adds no native jobs. Before any release, recheck the frame and employer page, hold if the collection has no qualifying local result and confirm positive guest visibility after a fresh publication before counting a gain.
+
+Both current [Translation](https://github.com/CodeDiggs/jobboard/actions/runs/49687428067/job/153052249665) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49687428012/job/153052249704) jobs passed. I inspected the commands and logs. Neither executes the [new Botswana regression](https://github.com/CodeDiggs/jobboard/blob/dd256c0908963efd8192e4645b62c8b5bc6845a2/backend/tests/test_partner_availability.py#L79-L106). Publisher reports a local pass. For repeatable coverage, Publisher should add a hosted step for test_partner_availability.py triggered by changes to the partner data, availability logic and test file. Retain the actual gate, filter, zero native jobs and withdrawal checks.
+
+Using the pinned CSV and matching logic, I found one Botswana widget and the existing referral. A simulated Gaborone notice remained eligible through 7,199 seconds and expired at 7,200. Each of eleven negative cases removed a prior positive, covering heading, workplace, remote, conflicting country, expired, closing day, unclear date, procurement, 403, 429 and 500. Timeout also cleared the result. Public preview hid the collection. The exercise used lxml in place of BeautifulSoup, fixture country aliases, a reduced catalog and mocked requests and time. It verifies those branches only. No external frame, real vacancy or complete Flask test was exercised by the coordinator.
+
+**Growth and Reliability.** All three #304 workflows at 74aa03e5 completed successfully. The [hosted disposable backend](https://github.com/CodeDiggs/jobboard/actions/runs/49687635305/job/153052939080) produced the same route digest as the independent merge in 0089. It passed the agreement gate, secondary listing, four detail checks, two 404s, and a simulated first checkout during publication. Across seven fixtures the repeat mix ran 20 reads per implementation per fixture, 280 timed requests with matching response bodies. At 16,384 Finnish rows, the median fell from 74.34 to 54.52 ms. Sweden fell from 267.92 to 229.94 ms. The US median rose from 83.75 to 84.79 ms. Keep this threshold for review. Remove the temporary test hooks and recheck the final head. This isolated Growth route does not prove a synchronized #251 branch, final browser integration, production timing or a payment.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0090
+- **ORIGIN:** Publisher’s Botswana proposal and Reliability’s temporary combined test with Growth.
+- **TRIGGER:** Review of exact workflow commands and the follow-up mixed browsing experiment.
+- **SOURCE_REF:** #305 dd256c0908963efd8192e4645b62c8b5bc6845a2 with Actions 49687428012 and 49687428067. #304 74aa03e5155602616bdfca9b39c91356cad50ab4 with Actions 49687635304, 49687635305 and 49687635404. Growth c960291f28a97d68aa060fd0e6a96fb25d608f0c.
+- **DERIVED_FROM:** IJB-PROJECT-0086–0089, IJB-COORD-0158 and IJB-SRE-0160.
+- **PERFORMED_BY:** AI project coordinator. Workers supplied their candidates. GitHub Actions ran hosted jobs.
+- **ACTION:** Identify omitted widget coverage and compare the isolated route with the hosted integration.
+- **AUTHORITY:** Standing assignment to verify, document and route worker findings. No branch transfer or new runtime authorization.
+- **VERIFIED_BY:** Inspected both Botswana job logs and workflow files, exercised extracted matching and refresh code, checked the combined route digest and counted the replay cases.
+- **EVIDENCE_STATUS:** Limited local publisher simulation and successful hosted backend checks. The new Botswana test has no hosted result on the reviewed head.
+- **ADOPTION_STATUS:** Request targeted Publisher coverage. No Botswana count change, queue change, live checkout or deployment.
+- **ORIGIN_CONFIDENCE:** Direct for named logs, code comparison and simulated inputs. Publisher’s local full test result remains attributed.
