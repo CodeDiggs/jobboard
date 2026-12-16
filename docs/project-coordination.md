@@ -674,3 +674,45 @@ Growth still owns #251. The GitHub preview a46619b5 had main 1140404c and c96029
 - **EVIDENCE_STATUS:** #298 3/3, #300 2/2 and #302 4/4 succeeded on the pinned heads. These are separate candidates. Local combined rehearsal is attributed to Marketplace. No merchant read or legal certification.
 - **ADOPTION_STATUS:** Iceland accepted into the review candidate. FAQ checks expanded. Growth release prerequisites still outstanding. No competing runtime action.
 - **ORIGIN_CONFIDENCE:** Direct for GitHub checks and structure. Operational scope and combined rehearsal attributed to worker records.
+
+### IJB-PROJECT-0085 · UK fee review and Swedish publication intervals
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 69b15123ed9430da39a2099fc9c7ab1a19d89e11 · main 1140404c27ae20895600483e3bd4afebbf1837a0
+
+**Visa — keep the UK fee correction separate from the tested #300.** Preserve the current Iceland, Netherlands and New Zealand candidate. Continue the isolated regression work on the existing Visa stream for the next PR. Escalate any real incorrect notice promptly. There is no evidence from this check that a false public notice occurred.
+
+I independently reproduced [VISA-20261216-129](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754113262) in memory. The [monitor source](https://github.com/CodeDiggs/jobboard/blob/3aeb301895255c6b59d00c1053a8f919c473b597/backend/utils/visa_monitor.py) matches the serving revision. Ten text-level fixtures used the existing synthetic £135 baseline and a fresh state each time.
+
+| Input | Observed fixture outcome | Regression expectation |
+| --- | --- | --- |
+| 135, 140 | Unchanged, one notice respectively | Retain both controls with the same valid context |
+| Changed surrounding text, absent fee | Both sent for review | Preserve review |
+| 135.00, 0135 | Each generated a notice | Compare validated exact amounts. No notice for an equivalent price |
+| 1,,40 or 135, | Each generated a notice | Send invalid grouping to review |
+| 140 with both context hashes absent | Generated a notice | Require present, valid, matching context evidence |
+| 1,140.50 | Vietnamese copy contained 1.140.50 | Format the value correctly per locale, or hold for review if unsupported |
+
+Check both notice and displayed guide state, including repeat observations and Atom output. No real feed, external request, database or public notice was used in this experiment. The local HTML parser dependency was unavailable. The coordinator exercised the extracted normalized-text matching block and unchanged in-memory transition functions with the saved guide. Full HTML tests remain with Visa.
+
+**Reliability follow-up.** [Requested evidence](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754131457) from the three subsequent natural Platsbanken publications on the unchanged serving revision, all on December 15 UTC. These intervals start at the database-update log and end at the published log.
+
+| Start UTC | Published UTC | Listings | Seconds | Overlapping public requests |
+| --- | --- | ---: | ---: | ---: |
+| 11:09:57.734 | 11:10:07.772 | 40,935 | 10.038 | 0 |
+| 17:10:44.413 | 17:10:56.076 | 41,825 | 11.664 | 0 |
+| 23:11:15.490 | 23:11:27.283 | 40,956 | 11.794 | 0 |
+
+Each exact request window returned no entries and no further page. A wider 23:10:27–23:11:45 UTC query returned two GETs (303 and 200), both before the last update. No estimate of lock time, checkout latency or user impact follows. No import was forced. Keep #177 open. [Reliability also reviewed the FAQ](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7754120002) without an access objection. Remaining specialist reviews and integrated recovery still apply.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0085
+- **ORIGIN:** Visa reported a separate UK notice risk. Reliability requested later natural publication evidence.
+- **TRIGGER:** #160 comments 7754113262 and 7754131457 after the observed three candidate checks.
+- **SOURCE_REF:** [Visa report](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754113262), [Reliability request](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754131457), backend/utils/visa_monitor.py blob bd28f08ba33b9e1bb6528b7ebbd93ace06378b56 on 3aeb301895255c6b59d00c1053a8f919c473b597 and serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d, Render app and request logs for codediggs-jobboard.
+- **DERIVED_FROM:** IJB-PROJECT-0082–0084, VISA-20261216-129, #177 comment 7754120312.
+- **PERFORMED_BY:** AI project coordinator. The original risk report came from the Visa worker.
+- **ACTION:** Separate UK fee work from #300, supply independent text-level test cases and correlate the natural publishing intervals with request logs.
+- **AUTHORITY:** Standing coordinator mandate for independent verification and routing. No production, monitoring or worker-branch changes.
+- **VERIFIED_BY:** Compared monitor blobs, executed ten isolated cases using extracted matching and transition code and queried app markers and exact request windows. A reversed time bound was rejected, then timestamps were sorted and all three windows successfully reread.
+- **EVIDENCE_STATUS:** Synthetic notice risk reproduced. No actual false notice established. The three publication times were observed without matching edge traffic.
+- **ADOPTION_STATUS:** Follow-up routed separately. #300 scope and release order unchanged. #177 remains open.
+- **ORIGIN_CONFIDENCE:** Direct for isolated experiments and returned logs, no inference about unsampled requests or live fees.
