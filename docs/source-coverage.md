@@ -2,6 +2,25 @@
 
 Reviewed December 12, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## Three more country directories · December 16, 2026
+
+At 03:37 UTC the signed-out Vietnamese homepage still showed 132 distinct markets. Malaysia, The Gambia and Madagascar were absent. The [partner directory](https://unvacancies.org/jobs/location) offered country pages for all three. The [widget builder](https://unvacancies.org/partners) offered none of the three in its duty-station selector. Use credited links under **Search local job boards** on the country pages. Keep their existing Humanitaires Jobs frames. The three links alone qualify no homepage card and add no vacancy to the board.
+
+| Country page and proposed destination | Sample checked with the employer | What the applicant reached |
+| --- | --- | --- |
+| [Malaysia](https://ijoboard.com/?country=MY) · [country directory](https://unvacancies.org/jobs/location/malaysia?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [UNHCR JR2670402](https://unvacancies.org/jobs/psp-assistant-admin-R2670402), Kuala Lumpur · [employer](https://unhcr.wd3.myworkdayjobs.com/External/job/Kuala-Lumpur-Malaysia/PSP-Assistant--Admin-_JR2670402-1) · January 9, 2027 | PSP Assistant (Admin) opened the Workday account or sign-in step. |
+| [The Gambia](https://ijoboard.com/?country=GM) · [country directory](https://unvacancies.org/jobs/location/gambia?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [UN 288935](https://unvacancies.org/jobs/head-of-resident-coordinator-office-N-288935), Banjul · [employer](https://careers.un.org/jobSearchDescription/288935?language=en) · January 12, 2027 | Head of Resident Coordinator Office led to the Inspira login for job 288935. |
+| [Madagascar](https://ijoboard.com/?country=MG) · [country directory](https://unvacancies.org/jobs/location/madagascar?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [WFP JR129195](https://unvacancies.org/jobs/programme-policy-officer-resilience-infrastructures-62082615), Antananarivo · [employer](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Antananarivo-Madagascar-The-Democratic/Programme-Policy-Officer---Resilience-Infrastructures_JR129195-1) · December 27, 2026 | Programme Policy Officer opened the Workday account or sign-in step. |
+
+Each exact partner link showed the sample checked. The dates above are application deadlines. The destination is a changing country directory. The employer controls eligibility and submission. No account or application was created. No listing text, translated copy or vacancy data enters the board through these links. The publisher controls removals. Recheck the country selection and original employer route before release. Remove any link that drops its country filter or misdirects applicants.
+
+### Other checks
+
+- The [Botswana frame](https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light) still showed the Gaborone FAO role at 03:43 UTC. A fresh employer check and a successful production refresh remain necessary before reporting a new market.
+- Both Nepal employer pages below remained blank in the browser. [UNFPA Nepal](https://nepal.unfpa.org/en/vacancies/national-consultant-programme-assistant-mental-health-programme-msp-node-position) confirms that job 38568 requires the online application. Its notice alone does not establish that the form worked. No expiry was inferred.
+- The Tajikistan directory showed an opening in Dushanbe, but the employer page failed to load. Defer that link until a complete application route can be verified.
+- The two earlier inquiries to Jobs Eswatini and Darussalam Assets still showed delivered. The checked mail showed no new grant. No repeat inquiry was sent.
+
 ## Botswana partner check and publisher follow-up · December 16, 2026
 
 At 00:40 UTC the signed-out [Botswana page](https://ijoboard.com/?country=BW) had one referral to botswajob.com, zero board listings and no homepage card. The proposed second link uses the existing unvacancies.org integration. Botswana becomes eligible for a homepage card only while a country-specific check finds an open local opportunity. The earlier 132-market observation below remains unchanged.

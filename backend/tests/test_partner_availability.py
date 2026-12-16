@@ -125,6 +125,8 @@ class PartnerAvailabilityTests(unittest.TestCase):
         self.assertIn(("HK", "Jobee"), pairs)
         self.assertIn(("GH", UN), pairs)
         self.assertFalse(any(code in ("IR", "LK", "BF", "GL") for code, *_ in routes))
+        for code in ("GM", "MG", "MY"):
+            self.assertNotIn((code, UN), pairs)
 
     def test_partner_and_website_visibility_tracks_expiry_and_withdrawal(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})

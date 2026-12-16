@@ -53,7 +53,8 @@ class CountryDirectoryTests(unittest.TestCase):
         self.assertEqual(directory["DE"]["boards"][0]["name"], "Bundesagentur für Arbeit Jobsuche")
         country_referrals = (
             ("AL", "albania"), ("BF", "burkina-faso"), ("FM", "micronesia"),
-            ("GE", "georgia"), ("GN", "guinea"), ("LK", "sri-lanka"),
+            ("GE", "georgia"), ("GM", "gambia"), ("GN", "guinea"),
+            ("LK", "sri-lanka"), ("MG", "madagascar"), ("MY", "malaysia"),
             ("PS", "state-of-palestine"),
         )
         for code, slug in country_referrals:
@@ -64,7 +65,7 @@ class CountryDirectoryTests(unittest.TestCase):
                 self.assertEqual(partner[0]["url"].split("?")[0], f"https://unvacancies.org/jobs/location/{slug}")
                 self.assertIs(partner[0]["referral_only"], True)
                 self.assertEqual(country["count"], 0)
-                self.assertEqual(country["has_domestic_source"], code in {"GN", "LK"})
+                self.assertEqual(country["has_domestic_source"], code in {"GN", "LK", "MY"})
         self.assertFalse(any("suli.gl" in board["url"] for board in directory["GL"]["boards"]))
         self.assertFalse(any("debswana" in board["url"] for board in directory["BW"]["boards"]))
         guernsey = directory["GG"]
