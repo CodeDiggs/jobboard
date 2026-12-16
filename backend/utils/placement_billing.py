@@ -216,10 +216,11 @@ def checkout_session(order, *, expected_mode):
         abort(409, "The previous checkout expired. Open checkout again.")
     if session.get("status") == "complete":
         if session.get("payment_status") == "unpaid":
-            return {"message": "Stripe is processing your payment. Your placement will update when it settles."}
+            return {"message": "Stripe is processing your payment. Your placement will update when it settles.",
+                    "checkout_attempt": attempt}
         fulfill(session)
         db.session.commit()
-        return {"message": "Checkout completed. Refresh your placements for its status."}
+        return {"message": "Checkout completed. Refresh your placements for its status.", "checkout_attempt": attempt}
     if session.get("status") != "open" or not stripe_url(session.get("url"), {"checkout.stripe.com"}):
         abort(503, "A hosted checkout could not be opened.")
     pending = (Placement.id == key, Placement.attempt == attempt, Placement.status == "pending")

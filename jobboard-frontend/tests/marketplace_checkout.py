@@ -176,6 +176,65 @@ def exercise_delayed_confirmation(browser, origin, app):
         stripe.customers.create.assert_called_once()
 
 
+def exercise_unseen_retry(browser, origin, app):
+    """Another signed-in dashboard can reopen the order between two reads."""
+    api, owner, password, key = employer_draft(app, "two-tabs")
+    checkout = f"/api/placements/{key}/checkout"
+    destination = "https://checkout.stripe.com/c/pay/fixture"
+    session = dict(id="cs_live_first", mode="payment", livemode=True, status="open", url=destination,
+                   client_reference_id=key, metadata={"placement": key, "attempt": "1"})
+    processing = "Stripe is processing your payment. Your placement will update when it settles."
+    with browser.new_context(locale="en-US", viewport={"width": 390, "height": 844}) as mobile, \
+            browser.new_context(locale="en-US") as desktop, \
+            patch("utils.placement_billing.stripe_client") as provider:
+        stripe = provider.return_value.v1
+        stripe.customers.create.return_value.id = "cus_two_tabs"
+        sessions = stripe.checkout.sessions
+        sessions.create.return_value.to_dict.return_value = session
+        assert api.post(checkout, headers=owner, json={"checkout_mode": "live"}).status_code == 200
+        page = mobile.new_page()
+        login(page, origin, "/?view=employer", "two-tabs@example.invalid", password)
+        panel = page.locator("#my-placements")
+        notice = panel.get_by_text(processing, exact=True)
+        refresh = panel.get_by_role("button", name="Refresh", exact=True)
+        writes = []
+
+        def observe(request):
+            if request.method != "GET":
+                writes.append((request.method, request.url))
+
+        page.on("request", observe)
+        waiting = {**session, "status": "complete", "payment_status": "unpaid"}
+        sessions.retrieve.return_value.to_dict.return_value = waiting
+        panel.get_by_role("button", name="Open checkout").click()
+        expect(notice).to_be_visible()
+        with page.expect_response(origin + "/api/placements"):
+            refresh.click()
+        expect(notice).to_be_visible()
+
+        # This dashboard never sees the intervening draft. The next read is pending again.
+        event = signed_test_event("checkout.session.async_payment_failed", waiting)
+        assert app.test_client(use_cookies=False).post("/api/billing/webhook", **event).status_code == 200
+        desktop.route(destination, lambda route: route.fulfill(content_type="text/html", body="Provider fixture"))
+        retry = desktop.new_page()
+        login(retry, origin, "/?view=employer", "two-tabs@example.invalid", password)
+        expect(retry.locator("#my-placements .order-status")).to_have_text("draft")
+        retry.on("request", observe)
+        sessions.create.return_value.to_dict.return_value = {
+            **session, "id": "cs_live_second", "metadata": {"placement": key, "attempt": "2"},
+        }
+        follow(retry, "Open checkout", origin + checkout, "POST", destination)
+        with page.expect_response(origin + "/api/placements") as current:
+            refresh.click()
+        assert current.value.json()[0]["status"] == "pending"
+        expect(panel.locator(".order-status")).to_have_text("pending")
+        expect(notice).to_have_count(0)
+        expect(panel.get_by_role("button", name="Open checkout")).to_be_enabled()
+        assert writes == [("POST", origin + checkout)] * 2
+        assert sessions.create.call_count == 2 and sessions.retrieve.call_count == 1
+        stripe.customers.create.assert_called_once()
+
+
 def exercise_mode_change(browser, origin, app):
     api, owner, password, order = employer_draft(app, "mode-switch")
     endpoint = origin + "/api/placements/" + order + "/checkout"
@@ -303,7 +362,9 @@ if __name__ == "__main__":
     run_browser_case(exercise_mode_change)
     run_browser_case(exercise_release_recovery)
     run_browser_case(exercise_delayed_confirmation)
+    run_browser_case(exercise_unseen_retry)
     print("Passed employer checkout readiness, retry, invoice, billing history and refund controls.")
     print("Passed stale live and test dashboards, draft preservation, and deliberate checkout after a mode change.")
     print("Passed recovery of employer reads during replacement without replaying checkout.")
     print("Passed delayed confirmation, failed payment and a fresh retry with two pending orders.")
+    print("Passed a fresh checkout in a second session between reads of the same pending order.")

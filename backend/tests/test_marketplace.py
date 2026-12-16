@@ -635,6 +635,42 @@ class MarketplaceTests(unittest.TestCase):
         self.event("checkout.session.async_payment_failed", {**paid2, "payment_status": "unpaid"})
         self.assertEqual(len(self.client.get("/api/banners").json), 1)
 
+    def test_checkout_feedback_follows_the_pending_attempt_only(self):
+        order = self.draft("standard")
+        self.assertIsNone(order["checkout_attempt"])
+        path = f'/api/placements/{order["id"]}/checkout'
+        other = self.register("another-employer", "employer")
+
+        def current():
+            row, = self.client.get("/api/placements", headers=self.employer).json
+            self.assertFalse({"session_id", "payment_intent"} & row.keys())
+            return row["status"], row["checkout_attempt"]
+
+        paid = self.checkout(order)
+        self.assertEqual(current(), ("pending", 1))
+        self.assertEqual(self.client.get("/api/placements", headers=other).json, [])
+        self.assertEqual(self.client.post(path, headers=other).status_code, 404)
+        with patch("utils.placement_billing.stripe_client") as provider:
+            sessions = provider.return_value.v1.checkout.sessions
+            waiting = {**paid, "payment_status": "unpaid"}
+            sessions.retrieve.return_value.to_dict.return_value = waiting
+            first = self.client.post(path, headers=self.employer).json
+            self.assertEqual(set(first), {"checkout_attempt", "message"})
+            self.assertEqual(first["checkout_attempt"], 1)
+            self.event("checkout.session.async_payment_failed", waiting)
+            self.assertEqual(current(), ("draft", None))
+            second = {**paid, "id": "cs_test_retry", "payment_intent": "pi_retry",
+                      "metadata": {"placement": order["id"], "attempt": "2"}}
+            sessions.create.return_value.to_dict.return_value = {**second, "status": "open"}
+            self.assertEqual(self.client.post(path, headers=self.employer).json, {"url": second["url"]})
+            self.assertEqual(current(), ("pending", 2))
+            sessions.retrieve.return_value.to_dict.return_value = second
+            done = self.client.post(path, headers=self.employer).json
+            self.assertEqual(set(done), {"checkout_attempt", "message"})
+            self.assertEqual(done["checkout_attempt"], 2)
+            self.assertEqual(current(), ("active", None))
+            sessions.create.assert_called_once()
+
     def test_confirmation_window_includes_a_previously_saved_draft_once(self):
         self.app.config["JOBBOARD_ENV"] = "production"
         order = self.draft("standard")

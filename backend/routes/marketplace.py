@@ -147,6 +147,7 @@ def order_data(order):
                 days=order.days, country=order.country, status=billing.remaining_status(order), job_id=order.job_id,
                 starts_at=order.starts_at, ends_at=order.ends_at, description=order.description, region=order.region,
                 salary_text=order.salary_text, url=order.url, checkout_hold=checkout_hold(order),
+                checkout_attempt=order.attempt if order.status == "pending" else None,
                 has_payment_document=employer_billing.has_payment_document(order))
 
 
