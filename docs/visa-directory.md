@@ -170,3 +170,28 @@ The Iceland guide has seven topics in English and Vietnamese. It distinguishes s
 All 19 added sources require manual review. Fourteen Ísland.is pages were checked through official indexed text. The three parliamentary texts, Regulation 725/2026 and the European Commission page were read directly. The legal-text exception in article 9 of Act 73/1972 does not establish rights to automate access to a website. Recheck publisher conditions, current legal text and operational links before activation. Existing fingerprints and the transition list remain unchanged. This initial guide does not generate a change notice.
 
 The candidate has 16 guides, 112 topics and 210 profiles across 250 destinations. Of those profiles 101 require manual review and 109 are configured for automated checks. Use fresh production state to measure actual success. Run the full Visa workflow, including guest mobile navigation, on each integrated revision.
+
+## December 16, 2026 · Production and release queue
+
+The [Denmark release](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687125175) completed on December 14. [Reliability](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7687152578) counted 23 gateway failures during that replacement, including the four Visa samples. The [billing checks](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7687116691) recovered. Keep the signed [Danish order](https://www.lovtidende.dk/api/pdf/257883) and its [retrieval evidence](https://github.com/CodeDiggs/jobboard/pull/287#issuecomment-7661033605) separate from the unverified automated harvest and statutory feed.
+
+The [December 16 live check](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758418442) covered all 15 guides and 105 topics on serving revision 65f4b7e1. Both the global and Denmark feeds opened with no entries. The 109 distinct automatic checks in the December 15 03:30 to December 16 03:39 UTC log window match the rendered source totals.
+
+| Production source status | Count | Scope |
+| --- | ---: | --- |
+| Successful | 91 | Only GB and HK passed every check |
+| Manual | 82 | Includes 18 of Denmark’s 19 references |
+| Review | 11 | NL 6, SE 2, AU 1, VN 1, NZ 1 |
+| Failed | 7 | IE 4 with HTTP 403, US 2 with HTTP 302, VN 1 with insufficient text |
+| Total | 191 | 250 destinations, 15 published guides |
+
+The Iceland, Netherlands and New Zealand candidate in #300 still has 16 guides and 210 profiles. It retains the same runtime files as 3aeb3018. Reconcile the base again after the earlier releases. Billing has priority. Follow [the coordinator’s order](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/docs/project-coordination.md#L866-L870) and verify a fresh handback before taking a window.
+
+### Separate work awaiting integration
+
+- [UK fee tests](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758483857) extend the [isolated patch](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7754165463). Repeated and malformed values, lost context and equal prices must leave the public guide and feed intact. Check the effective date and applicability independently before a real announcement. No false public notice was observed.
+- [Irish access hold](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758489556) distinguishes four observed failures from six precautionary holds on the same origin. The checker can share an error across a host during a cycle. Preserve all history and the three separate Enterprise checks. The proposed hold is awaiting routing. Do not probe the denied host.
+- [Australia and Sweden](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758571849) have separate bilingual drafts. The [Australian instrument](https://www.legislation.gov.au/F2026L01742/asmade/2026-12-15/text/original/pdf) and [application provisions](https://www.legislation.gov.au/F2026L01742/asmade/2026-12-15/text/original/pdf#page=17) distinguish December 16 changes, some covering earlier undecided cases, from the July 1, 2027 points table. The [Swedish completion exception](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/utlanningsforordning-200697_sfs-2006-97/) predates the baseline. No broad fingerprint was cleared or assigned to these findings.
+- [Greenland’s December 15 announcement](https://naalakkersuisut.gl/Nyheder/2026/12/1512_gebyr?sc_lang=da) gives January 1, 2027 as the planned start for specified residence application fees. Verify the implementing instrument, amounts and applicable exceptions separately. The residence-card discrepancy in the Danish and territorial guidance remains open. Keep Greenland and the Faroe Islands separately pending.
+
+VISA-20261216-129 through 137 preserve the handoff, checks and evidence. The proposed changes above are stored separately in the PR discussion. They do not alter the active source list or publish an event.

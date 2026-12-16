@@ -2,9 +2,49 @@
 
 Reviewed December 12, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## What applicants could see on December 16, 2026
+
+The unfiltered [homepage](https://ijoboard.com/) showed **132 of 250 markets** at 00:07:56 UTC (07:07 in Vietnam). A signed-out visitor using Vietnamese saw 86 cards with a number and 46 with a collection name. The other 118 codes in the December 14 roster had no card. A missing card says nothing about hiring outside the connected sources.
+
+The [market ledger](publisher-market-routes.csv) keeps all 20 previous columns. The three columns dated `2026_12_16_0007z` record presence (1 or 0), the displayed number when present and the displayed partner name when present. Empty labels mean the card did not show that label. The check covered the rendered homepage and selected country pages. It did not fetch 250 fresh API records or classify every hidden route.
+
+Compared with [December 14](https://github.com/CodeDiggs/jobboard/blob/6bdcea09b894fd7adf425b230e07f8f644035b5c/docs/site-reliability/directory-2026-12-14.csv), 133 became 132. The same 132 codes appeared at 23:51 UTC on December 15 and 00:07 UTC on December 16. During that interval four numbers changed. Chile rose from 238 to 239 and the Netherlands from 1,083 to 1,095. Sweden fell from 40,847 to 40,846 and the UK from 5,868 to 5,808.
+
+| Market | Change from December 14 | Evidence and decision |
+| --- | --- | --- |
+| [Greenland](https://ijoboard.com/?country=GL) | Returned with 2 | USAJOBS displayed a cook and a bar assistant in Greenland. |
+| [Nepal](https://ijoboard.com/?country=NP) | Returned through unvacancies.org | The credited Kathmandu widget showed UNDP 35811 and UNFPA 38568. [UNFPA Nepal](https://nepal.unfpa.org/en/vacancies/national-consultant-programme-assistant-mental-health-programme-msp-node-position) confirms the national consultancy and December 28 deadline. The two outbound paths gave a blank page and HTTP 429 respectively. Neither application was verified end to end. |
+| [North Macedonia](https://ijoboard.com/?country=MK) | 1 to absent | Zero board jobs and two directory links. The [EEAS notice](https://www.eeas.europa.eu/delegations/north-macedonia/funded-traineeship-young-graduates-eu-delegation-north-macedonia_en) gives December 16 without a closing hour. The [collector](https://github.com/CodeDiggs/jobboard/blob/65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d/backend/utils/eeas_delegations.py#L65-L97) uses the start of that day in Skopje, December 15 at 23:00 UTC. The timing fits the loss. A specific withdrawal event was not observed. |
+| [Malaysia](https://ijoboard.com/?country=MY) | 1 to absent | Zero board jobs. The [EEAS driver role](https://www.eeas.europa.eu/delegations/malaysia/vacancy-notice-driver_en) closed December 15. The country page still offered external resources. No extension verified. |
+| [Mauritius](https://ijoboard.com/?country=MU) | Collection to absent | Zero board jobs. The hosted section remained on the country page. Why its availability changed is unknown. |
+| [Jordan](https://ijoboard.com/?country=JO) | 1 to collection label | The card still appeared with unvacancies.org. Count this market once. |
+
+Saint Barthélemy, Brunei, Ecuador and Namibia remained absent. Their country pages each showed zero board jobs. The [UNN employer portal](https://careers.da.com.bn/go/Unified-National-Networks-(UNN)/670044/) listed eight Brunei notices. A single fee-free permission inquiry was marked delivered on December 16 at 00:02 UTC. The [outreach ledger](publisher-outreach.csv) tracks the pending decision. Neither this inquiry nor the two replies about HeadHunter and Platsbanken authorized a new source.
+
+### Destination checks for Strategy and Creative
+
+Use the United Kingdom as a candidate to replace North Macedonia. Recheck the final destinations before distribution. Numbers can change during a single session.
+
+| Destination | Board count | Sample seen on the signed-out detail page | Application control shown |
+| --- | ---: | --- | --- |
+| [United States](https://ijoboard.com/?country=US) | 13,434 | Store Worker, Defense Commissary Agency, California | Sign in |
+| [Germany](https://ijoboard.com/?country=DE) | 1,252 | Press spokesperson, LBF NRW | [Publisher link](https://karriere.nrw/stellenausschreibung/d6c61c83-ad5c-45b2-8a15-1b89ed60e756) |
+| [Japan](https://ijoboard.com/?country=JP) | 284 | Recreation Assistant, Pacific Air Forces | [Publisher link](https://www.usajobs.gov/job/896636200) |
+| [Moldova](https://ijoboard.com/?country=MD) | 435 | Principal inspector, national probation inspectorate, Chișinău | Sign in |
+| [United Kingdom](https://ijoboard.com/?country=GB) | 5,808 | Teaching Partner, Ark All Saints Academy, London | Sign in |
+| [North Macedonia](https://ijoboard.com/?country=MK) | 0 | No qualifying vacancy visible | Directory only |
+
+The quantities above are displayed country totals consistent with indexed inventory for these six markets. The deployed [display calculation](https://github.com/CodeDiggs/jobboard/blob/65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d/jobboard-frontend/src/App.tsx#L95-L108), [collection routes](https://github.com/CodeDiggs/jobboard/blob/65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d/backend/routes/job_routes.py#L127-L153) and [source catalogue](https://github.com/CodeDiggs/jobboard/blob/65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d/backend/data/listing_sources.json) exclude the separate Belgian, Polish, NAV and Get on Board additions here. Himalayas was under review. Embedded boards render separately. Other markets can mix counted sources.
+
+The [UK employer notice](https://teaching-vacancies.service.gov.uk/jobs/teaching-partner-65fce5d0-ce3f-4489-b018-ef2fcebc945e) explicitly excludes sponsorship. Its start and interview dates are inconsistent with its closing date. Use the market as an inventory example only. The Germany and Japan links were visible in the dialogs but their destination pages could not be independently read in this check. No application was submitted and no market count establishes visa eligibility.
+
+### Signed-out Vietnamese title check for [#193](https://github.com/CodeDiggs/jobboard/issues/193)
+
+At approximately 00:04 UTC, [Guinea](https://ijoboard.com/?country=GN) and [Cabo Verde](https://ijoboard.com/?country=CV) each had one EEAS job. The card, detail heading and application target matched the [French Guinea notice](https://www.eeas.europa.eu/delegations/guinea/stage-subventionne-pour-jeunes-diplomes-au-sein-de-la-delegation-de-lue-en-republique-de-guinee_en) and [English Cabo Verde notice](https://www.eeas.europa.eu/delegations/cabo-verde/trainee-political-press-and-information-section-eu-delegation-cabo-verde_en) respectively. Both views indicated that the original was already displayed. Neither offered a translation toggle. Guinea retained the citizenship restriction and grant. Cabo Verde directed readers to the original description. The historical IDs 177238 and 170101 come from earlier publisher checks. The current dialogs did not expose numeric IDs. The earlier Vietnamese wording could not be reproduced in this session.
+
 ## Independent December 14 market census and December 15 recheck
 
-Site Reliability's [250-code snapshot](https://github.com/CodeDiggs/jobboard/blob/6bdcea09b894fd7adf425b230e07f8f644035b5c/docs/site-reliability/directory-2026-12-14.csv) at 04:04:41–46 UTC on December 14 is the most recent complete rendered homepage comparison available to Publisher. It showed 88 positive directory counts and 45 additional available collections, 133 visible markets, 115 hidden markets with board links and two without a route. The [dated census columns](publisher-market-routes.csv) preserve all 14 earlier columns, with six new observations per country. The SRE export does not split positive counts into indexed and website-only vacancies, or hidden markets with links into referrals and unverified widgets. Do not replace the earlier six-class observation with a guessed breakdown.
+Site Reliability's [250-code snapshot](https://github.com/CodeDiggs/jobboard/blob/6bdcea09b894fd7adf425b230e07f8f644035b5c/docs/site-reliability/directory-2026-12-14.csv) at 04:04:41–46 UTC on December 14 was the latest complete comparison available at that time. It showed 88 positive directory counts and 45 additional available collections, 133 visible markets, 115 hidden markets with board links and two without a route. The [dated census columns](publisher-market-routes.csv) preserve all 14 earlier columns, with six new observations per country. The SRE export does not split positive counts into indexed and website-only vacancies, or hidden markets with links into referrals and unverified widgets. Do not replace the earlier six-class observation with a guessed breakdown.
 
 The exact five lost markets were Saint Barthélemy (previously 5 indexed), Brunei (1 indexed), Ecuador (2 website-only), Namibia and Nepal (previously available widgets). There were no gains. This accounts for the decrease from 138 to 133. Brunei 134846 returned 404 and its homepage card was absent. [SRE evidence](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687231143)
 
