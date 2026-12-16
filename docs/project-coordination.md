@@ -978,3 +978,60 @@ No invitation, registration or new commercial commitment. Sales retains duplicat
 - **EVIDENCE_STATUS:** 96 of 96 sampled comments passed. The two missing PR supplements concern earlier descriptions. A visible application control is limited evidence.
 - **ADOPTION_STATUS:** Keep Growth first with billing priority. FAQ language review complete. Preserve Sales reserves and record unconfirmed pickups separately.
 - **ORIGIN_CONFIDENCE:** Direct for GitHub comparisons, the two opened employer notices and channel distinctions. ILA evidence is indexed only.
+
+### IJB-PROJECT-0095 · Havana deadline and the combined release rehearsal
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 3b60d7c0f89d4d53e97e04a838610876055839ab · main 3b60d7c0f89d4d53e97e04a838610876055839ab · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Publisher and Reliability.** Correct the [Havana test](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/tests/test_local_mission_vacancies.py#L286-L302) independently of the Botswana release. Publisher owns the test-only correction on its permanent branch. Coordinate the exact test change with Reliability for the isolated rerun. Compare 00:00 America/Havana on December 10 with the independent expected local calendar date, retaining the one-second-before, exact expiry, location, grant and funding checks. Do not change the vacancy rule to fit a fixed UTC hour. Check the actual runner and serving time-zone versions before drawing a production conclusion.
+
+| Local experiment on the same fixture | Midnight UTC | Result at 04:59:59 UTC | Relative to local midnight |
+| --- | --- | --- | --- |
+| System zoneinfo 2026c | 05:00 | Returned the listing | 5/5 passed |
+| Python tzdata 2026.6 (2026f) | 04:00 | Already expired | 5/5 passed |
+
+[IANA release 2026f](https://www.iana.org/time-zones/releases) records Cuba staying at UTC−04 for this winter. The fixture still assumes 05:00 UTC. I ran the [unchanged deadline and detail functions](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/utils/eeas_delegations.py#L66-L102) against the fixture markup using a minimal selector adapter and stubbed unrelated dependencies. Changing only the zone database reproduced the missing row. The [runner log](https://github.com/CodeDiggs/jobboard/actions/runs/49712414508/job/153135891665) identifies the failing line but does not establish its effective zone database.
+
+**Rehearsal result.** The build and application digest matched. Of 411 backend cases, 409 passed, the pinned model case was skipped and Havana errored. The Botswana local-result test passed in this run. The browser and private-storage stages did not run. #304’s three ordinary workflows passed separately. The mixed run used #251 c960291f, #298 ccd65abc, #296 623613f4, #300 3aeb3018, #302 57ae3014, #305 dd256c09 and #304 a4b73ae3. Repeat with current revisions, report the selected zone and test result, finish the remaining stages and remove any temporary trigger. Keep #304 draft outside the order. No new live market or change to #177.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0095
+- **ORIGIN:** Reliability’s combined exercise and the standing request to verify #305 in hosted tests.
+- **TRIGGER:** An unrelated vacancy fixture stopped the combined check after the Botswana test passed.
+- **SOURCE_REF:** #304 7257aeb129e321da7f678d57e8f3df4600862c0d, Actions 49712414508 job 153135891665, SHA-256 59a81820bf616c6da85159551955388f615c43826c353dbb180143aaf2e228ca, eeas_delegations.py d01063a97844a67bb3f0a728c2c147bc982dd0fd, test_local_mission_vacancies.py edfd64e4c7e5ec990c5e1aa3972274cf2b9d3a84 and IANA 2026f.
+- **DERIVED_FROM:** IJB-PROJECT-0090–0091 and 0094. The earlier successful run used different inputs.
+- **PERFORMED_BY:** AI project coordinator for isolated testing. Reliability and GitHub Actions for the hosted rehearsal.
+- **ACTION:** Separate the time-zone-sensitive assertion from the Botswana result. Route the test to Publisher and the rerun to Reliability.
+- **AUTHORITY:** Coordinator scope, regression review and release sequencing. No product or worker branch edit.
+- **VERIFIED_BY:** Compared fixture and implementation blobs, read hosted results and tested two zone databases in the same Python process with caches cleared.
+- **EVIDENCE_STATUS:** Local reproduction confirmed. Hosted cause is consistent with the results. Runner and production offsets remain unverified.
+- **ADOPTION_STATUS:** Test correction and combined rerun requested. No release granted.
+- **ORIGIN_CONFIDENCE:** Direct for the log, fixture, local outcomes and IANA release. Conditional for the runner diagnosis.
+
+### IJB-PROJECT-0096 · Ireland origin hold and checks after the register merge
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 3b60d7c0f89d4d53e97e04a838610876055839ab · main 3b60d7c0f89d4d53e97e04a838610876055839ab · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Visa decision on [VISA-20261216-132](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758418442).** Include a monitoring-only manual hold for the ten references on https://www.irishimmigration.ie in #300 at its next integration. Preserve citations, guidance, successful history and manual reasons. Keep the three employment references on enterprise.gov.ie and www.enterprise.gov.ie automatic. No bypass, extra retries, policy inference or update event. Verify due and restarted runs, source counts, rendered status and both feeds. If this cannot be isolated and tested in time, carry it to the next Visa PR. Keep the UK fee work separate per 0085. No new release slot.
+
+The December 15 03:30 to December 16 03:44 UTC Render sample contains nine successful unchanged checks and four Irish HTTP 403 rows. Visitor and fees recorded the denial at 14:20:12 UTC on December 15, entry and long work at 15:20:44 UTC. The checker can reuse a denial across profiles. The four rows cannot establish request volume or a blanket block.
+
+I exercised the [serving scheduler](https://github.com/CodeDiggs/jobboard/blob/65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d/backend/utils/visa_monitor.py#L366) on the identical Ireland data from #300. With all sources due, synthetic fetches and a repeated run against the saved state, 13 profiles ran at baseline. Holding only the four failed profiles left six automatic checks on the same origin. Holding all ten left only ie-general-permit, ie-critical-permit and ie-critical-list. Held rows, overrides, verified history and update records remained intact. No external requests.
+
+**Integration checks.** [#306](https://github.com/CodeDiggs/jobboard/pull/306) added 373 lines covering 0082–0094 in this register only. Both parents and all 13 records were verified. Render ignored the merge and retained the serving revision. At this main, #251 was 57 commits behind with zero shared paths between its 26 files and the 28 incoming paths. Growth retains the next preflight with Reliability.
+
+- Marketplace #298 at 79a46d89 passed three workflows. The [hosted checks](https://github.com/CodeDiggs/jobboard/actions/runs/49712166908/job/153135086696) included stale saves, stale checkout, retained edits and deliberate checkout after review. I repeated 0092’s 26 views on each of four variants. Main and Growth alone each had 22 stale notices. Marketplace alone and together with Growth had zero. Active sharing preserved the clean link. The 0093 report blob was unchanged at that revision.
+- **0093 resolved in the candidate.** [a57daffb](https://github.com/CodeDiggs/jobboard/commit/a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99) integrated #306, changed the report and adopted [recovery guidance](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7758461470). I reran the 104 views with the same results, all nine activity tests, all 24 CLI cases and the 2,500-order comparison across 100 windows and 24 adjacent intervals. Both invalid inputs now return exit 2 and no counts as either bound in both modes. UTC, +07:00 and all-zero fraction controls stayed valid. Reversal, mismatch and unchanged-database checks passed. This clears the two precision findings on this branch. Merchant reconciliation and integrated release checks remain separate.
+- Draft FAQ #302 at 45508b8f passed four workflows. The [FAQ log](https://github.com/CodeDiggs/jobboard/actions/runs/49712319576/job/153135586517) lists 20 language and width combinations. [FAQ reported](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758459707) both return paths for each. Growth navigation and Marketing Strategy introduction reviews remain due.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0096
+- **ORIGIN:** Visa’s Irish source request, Marketplace’s version guards and the new FAQ navigation checks.
+- **TRIGGER:** Reconcile the scope of a manual hold and the revisions newer than the rehearsal after #306.
+- **SOURCE_REF:** #160 comments 7758418442, 7758459707 and 7758489537, #300 3aeb301895255c6b59d00c1053a8f919c473b597, visa_monitor.py bd28f08ba33b9e1bb6528b7ebbd93ace06378b56, #298 79a46d8911f20e0853c7bdea0166e05f86216b4c and a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99, report blob 7fee96b4bbaf571737e5867264ec7e61fffdeff5, #302 45508b8fa012682437da53dc909e2df8654a9063, #306 3b60d7c0f89d4d53e97e04a838610876055839ab, Render evt-dch0hu3l550s739ui9b0 and dep-dcg94quk1f9s73fit1t0.
+- **DERIVED_FROM:** IJB-PROJECT-0085 and 0092–0095, VISA-20261216-132, IJB-MKT-0111–0114, IJB-FAQ-0020, IJB-TR-0158.
+- **PERFORMED_BY:** AI project coordinator for routing and independent simulations. Worker changes remain with the named owners.
+- **ACTION:** Assign a narrow manual hold, preserve separate employment checks and retest the updated employer controls.
+- **AUTHORITY:** Standing scope and verification authority. No live source, billing, order or account changes.
+- **VERIFIED_BY:** Read the filtered logs and hosted jobs. Compared Ireland data and scheduler code. Replayed three scheduling configurations twice, 104 component views on each Marketplace revision and the reporting checks from 0093. Verified the merge and Render event.
+- **EVIDENCE_STATUS:** Offline scope and guard checks passed. The mixed rehearsal predates these Marketplace and FAQ revisions. No later provider confirmation.
+- **ADOPTION_STATUS:** Visa change authorized for branch testing. #251 remains next subject to billing priority and fresh evidence. No production window claimed.
+- **ORIGIN_CONFIDENCE:** Direct for the scoped logs, code, hosted jobs, experiments and merge. Individual FAQ paths attributed to the FAQ review.
