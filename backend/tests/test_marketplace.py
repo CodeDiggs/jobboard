@@ -522,6 +522,55 @@ class MarketplaceTests(unittest.TestCase):
             saved = db.session.get(Placement, order["id"])
             self.assertEqual((saved.title, saved.status), ("Edited", "draft"))
 
+    def test_reviewed_draft_must_match_before_save_or_checkout(self):
+        with patch("utils.placement_billing.stripe_client") as provider:
+            for plan, changes in (
+                ("standard", {"description": "Revised duties", "salary_text": "USD 72,000"}),
+                ("sponsor", {"url": "https://sponsor.example/new"}),
+            ):
+                with self.subTest(plan=plan):
+                    draft = self.draft(plan)
+                    path = "/api/placements/" + draft["id"]
+                    original = {**self.employer, "If-Match": f'"{draft["draft_version"]}"'}
+                    updated = self.client.put(path, headers=original, json={**draft, **changes})
+                    self.assertEqual(updated.status_code, 200)
+                    self.assertNotEqual(updated.json["draft_version"], draft["draft_version"])
+                    stale = self.client.put(path, headers=original, json={**draft, "title": "Older tab"})
+                    self.assertEqual(stale.status_code, 412)
+                    for tag in (original["If-Match"], f'W/"{updated.json["draft_version"]}"'):
+                        refused = self.client.post(path + "/checkout", headers={**self.employer, "If-Match": tag})
+                        self.assertEqual(refused.status_code, 412)
+                        self.assertNotIn("url", refused.json)
+                    rows = self.client.get("/api/placements", headers=self.employer).json
+                    self.assertEqual(next(row for row in rows if row["id"] == draft["id"]), updated.json)
+                    self.assertEqual(updated.json["status"], "draft")
+            provider.assert_not_called()
+        with self.app.app_context():
+            self.assertEqual(EmployerBillingCustomer.query.count(), 0)
+
+    def test_edit_cannot_overwrite_a_change_committed_while_waiting(self):
+        draft = self.draft("standard")
+        app = self.hosted_app()
+        client = agreed_client(app)
+        editing = Event()
+        with app.app_context():
+            @event.listens_for(db.engine, "before_cursor_execute")
+            def observe(connection, cursor, statement, params, context, many):
+                if statement.lower().startswith("update placement set"):
+                    editing.set()
+
+        headers = {**self.employer, "If-Match": f'"{draft["draft_version"]}"'}
+        with ThreadPoolExecutor(1) as pool:
+            with closing(sqlite3.connect(Path(self.temp.name) / "test.db")) as writer, writer:
+                writer.execute("UPDATE placement SET description = 'New duties' WHERE id = ?", (draft["id"],))
+                future = pool.submit(client.put, "/api/placements/" + draft["id"], headers=headers,
+                                     json={**draft, "title": "Older tab"})
+                self.assertTrue(editing.wait(3))
+            self.assertEqual(future.result(timeout=5).status_code, 409)
+        saved, = self.client.get("/api/placements", headers=self.employer).json
+        self.assertEqual((saved["title"], saved["description"], saved["status"]),
+                         (draft["title"], "New duties", "draft"))
+
     def test_webhook_retry_after_catalog_write_and_worker_replacement(self):
         order = self.draft("standard")
         paid = self.checkout(order)

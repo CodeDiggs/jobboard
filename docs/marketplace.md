@@ -19,6 +19,12 @@ Employers can save and edit drafts before checkout. Opening checkout locks the c
 
 The employer dashboard passes the payment mode it displayed to the checkout request. API clients should read `checkout_mode` from `GET /api/plans` and include that value in the JSON body of `POST /api/placements/<id>/checkout`. If the mode changed, the board returns HTTP 409 with code `checkout_mode_changed` before it locks the draft or contacts Stripe. Refresh the plans and let the employer review the current mode before another checkout request. Older clients that omit the mode can still open sandbox checkout. To open live checkout they must send `{"checkout_mode":"live"}`.
 
+### Review a saved draft before checkout
+
+An employer can edit a listing on one device while another device still shows an earlier version. The dashboard disables checkout for the draft being edited until the employer saves or cancels. If another session saved a change first, the editor keeps the unsaved text and refreshes **My placements**. Copy any text you want to keep before choosing **Cancel edit**. Choose **Edit draft** on the refreshed row to review the saved version.
+
+For API clients, the private placements response includes `draft_version` for draft and pending orders. It identifies the saved content and purchase terms. Send that value in double quotes in the `If-Match` header on both `PUT /api/placements/<id>` and `POST /api/placements/<id>/checkout`. Keep sending the reviewed checkout mode. A stale version returns HTTP 412 before a save or a provider request. A concurrent update during the database write can return HTTP 409. Read the placements again and have the employer review the change before retrying. Clients that omit the header retain the earlier behavior and cannot detect changes made before their request.
+
 ## Stripe implementation plan
 
 CodeDiggs sells its own ad space to employers and advertisers. The employer chooses a placement on the board and pays CodeDiggs through a server-created Stripe Checkout Session. Each order covers exactly one term from the offers above. Applicants use the board for free. Any future subscription would require separate renewal terms and employer enrollment.

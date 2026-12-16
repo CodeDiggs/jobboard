@@ -7,8 +7,8 @@ import { useResource } from "../hooks/useResource";
 import { date, downloadPdf, errorText, getCandidates, getOffers, getPlacements, money, privateRequest, type Offer, type Plan, type Placement } from "../market";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
 
-function ListingForm({ plan, countries, draft, onCancel, onSave }: {
-  plan: Plan; countries: Country[]; draft?: Placement; onCancel: () => void; onSave: () => void;
+function ListingForm({ plan, countries, draft, onCancel, onSave, onConflict }: {
+  plan: Plan; countries: Country[]; draft?: Placement; onCancel: () => void; onSave: () => void; onConflict: () => void;
 }) {
   const { t, known, language, feedback } = useLocale();
   const banner = plan.id === "sponsor";
@@ -20,9 +20,13 @@ function ListingForm({ plan, countries, draft, onCancel, onSave }: {
     const data = Object.fromEntries(new FormData(form));
     setBusy(true); setError("");
     try {
-      await privateRequest(draft ? "/placements/" + draft.id : "/placements", draft ? "PUT" : "POST", { ...data, plan: plan.id });
+      await privateRequest(draft ? "/placements/" + draft.id : "/placements", draft ? "PUT" : "POST",
+        { ...data, plan: plan.id }, { ifMatch: draft?.draft_version });
       form.reset(); onSave();
-    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+    } catch (e) {
+      setError(errorText(e));
+      if (draft && e instanceof ApiError && [409, 412].includes(e.status)) onConflict();
+    } finally { setBusy(false); }
   }
   return <section className="market-panel" id="placement-editor"><h2>{t(draft ? "Edit draft" : banner ? "Create a banner" : "Create a job listing")}</h2>
     <form className="auth-form employer-form" onSubmit={submit}>
@@ -65,8 +69,8 @@ function Candidates({ order }: { order: Placement }) {
   </section>;
 }
 
-function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
-  identity: string; offers?: Offer; version: number; onEdit: (order: Placement) => void; onModeChanged: () => void;
+function MyPlacements({ identity, offers, version, editingId, onEdit, onModeChanged }: {
+  identity: string; offers?: Offer; version: number; editingId?: string; onEdit: (order: Placement) => void; onModeChanged: () => void;
 }) {
   const { t, language, known, feedback } = useLocale();
   const orders = useResource(getPlacements, identity + "/" + version, undefined, gatewayReadDelay);
@@ -101,7 +105,7 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
     try {
       const purchase = name === "checkout" ? { checkout_mode: offers?.checkout_mode } : undefined;
       const result = await privateRequest<{ url?: string; message?: string; checkout_attempt?: number }>(
-        "/placements/" + o.id + "/" + name, "POST", purchase);
+        "/placements/" + o.id + "/" + name, "POST", purchase, { ifMatch: name === "checkout" ? o.draft_version : undefined });
       if (result.url) {
         const target = new URL(result.url);
         if (target.origin !== "https://checkout.stripe.com") throw new Error("Could not verify the checkout address.");
@@ -133,8 +137,10 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
         {message?.checkout?.id === o.id && o.status === "pending" && message.checkout.attempt === o.checkout_attempt &&
           <p className="feedback" role="status">{feedback(message.text)}</p>}
         <div className="record-actions">{o.status === "draft" &&
-          <button className="secondary-button" onClick={() => onEdit(o)}>{t("Edit draft")}</button>}{["draft", "pending"].includes(o.status) &&
-          <button className="secondary-button" disabled={!offers?.checkout_ready || !offers.checkout_mode || !!o.checkout_hold || !!busy} onClick={() => void action(o, "checkout")}>{t("Open checkout")}</button>}
+          <button className="secondary-button" disabled={!!busy} onClick={() => { setError(""); onEdit(o); }}>{t("Edit draft")}</button>}
+          {["draft", "pending"].includes(o.status) &&
+          <button className="secondary-button" disabled={editingId === o.id || !offers?.checkout_ready || !offers.checkout_mode || !!o.checkout_hold || !!busy}
+            onClick={() => void action(o, "checkout")}>{t("Open checkout")}</button>}
           {o.has_payment_document && <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling(o)}>{t("Invoice or receipt")}</button>}
           {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>{t("Applicants")}</button>}
           {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>{t("End placement")}</button>}</div>
@@ -177,13 +183,19 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
       {offers.data?.checkout_mode === "test" && <p className="merchant-note" role="status">{t("Stripe test mode is active. Use a test payment method. No money is collected.")}</p>}
       {previousOffers && offers.data?.checkout_mode === "live" && <p className="merchant-note" role="alert">{t("Checkout is now live. Paying will charge your payment method.")}</p>}
       {catalog.public_preview ? <p className="merchant-note">{t("Employer accounts and paid placements will open after the public preview.")}</p> : user?.role === "employer" && plan ? <>
-        <ListingForm key={draft?.id ?? plan.id} plan={plan} draft={draft} onCancel={() => setDraft(undefined)} countries={countries} onSave={() => {
-          setVersion(v => v + 1); setDraft(undefined); setMessage("Draft saved to My placements.");
-          document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
-        }} />
+        <ListingForm key={draft?.id ?? plan.id} plan={plan} draft={draft} countries={countries}
+          onCancel={() => {
+            setDraft(undefined);
+            document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
+          }}
+          onConflict={() => setVersion(v => v + 1)} onSave={() => {
+            setVersion(v => v + 1); setDraft(undefined); setMessage("Draft saved to My placements.");
+            document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
+          }} />
         {message && <p className="feedback" role="status">{feedback(message)}</p>}
-        <MyPlacements identity={String(user.id)} offers={offers.data} version={version} onModeChanged={refreshMode} onEdit={order => {
-          setSelected(order.plan); setDraft(order); setMessage("");
+        <MyPlacements identity={String(user.id)} offers={offers.data} version={version} editingId={draft?.id} onModeChanged={refreshMode} onEdit={order => {
+          // Scrolling back to an open editor must preserve the version its inputs came from.
+          if (draft?.id !== order.id) { setSelected(order.plan); setDraft(order); setMessage(""); }
           document.getElementById("placement-editor")?.scrollIntoView({ block: "start" });
         }} />
       </> : user ? <p className="market-panel">{t("You’re signed in as a job seeker. Use an employer account to post a listing or sponsor a banner.")}</p> :

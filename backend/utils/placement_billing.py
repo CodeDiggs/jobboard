@@ -1,4 +1,6 @@
 """One-time Checkout purchases. Serialize publishing and reversals per payment."""
+import hashlib
+import json
 import time
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -145,14 +147,30 @@ def create_session(sessions, client, order, base):
         abort(409, "Checkout is temporarily unavailable. Retry this placement.")
 
 
+def draft_fields(order):
+    # The saved creative and terms can be reviewed independently of the payment attempt.
+    fields = ("id", "plan", "amount", "days", "title", "company", "description", "country", "region", "salary_text", "url")
+    return {name: getattr(order, name) for name in fields}
+
+
+def draft_version(order):
+    snapshot = json.dumps(draft_fields(order), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(snapshot.encode()).hexdigest()
+
+
+def check_draft_version(order):
+    # Older clients did not send a precondition. Ownership is checked by the route.
+    if "If-Match" in request.headers and not request.if_match.contains(draft_version(order)):
+        abort(412, "This placement has changed. Refresh your placements.")
+
+
+def draft_update(order):
+    # Also catch an edit committed after our read, while this writer waited for the database.
+    return db.update(Placement).filter_by(status="draft", attempt=order.attempt, **draft_fields(order))
+
+
 def reserve_draft(order):
-    # An employer may edit the draft in another tab while the writer is busy.
-    # Reserve exactly the version we checked, or ask them to refresh.
-    fields = ("title", "company", "description", "country", "region", "salary_text", "url")
-    reviewed = {name: getattr(order, name) for name in fields}
-    claim = db.update(Placement).filter_by(
-        id=order.id, status="draft", attempt=order.attempt, **reviewed
-    ).values(status="pending")
+    claim = draft_update(order).values(status="pending")
     if db.engine.dialect.name != "sqlite" or current_app.config["JOBBOARD_ENV"] != "production":
         return db.session.execute(claim).rowcount
 
@@ -177,6 +195,7 @@ def checkout_session(order, *, expected_mode):
     if expected_mode != stripe_mode():
         return {"code": "checkout_mode_changed",
                 "message": "Checkout mode changed. Refresh the page before opening checkout again."}, 409
+    check_draft_version(order)
     key = order.id
     if order.status == "pending" and order.session_id:
         if stripe_mode() == "test" and order.session_id.startswith("cs_live_"):
@@ -186,6 +205,7 @@ def checkout_session(order, *, expected_mode):
                 Placement.session_id == order.session_id).values(status="draft", session_id=None, attempt=Placement.attempt + 1))
             db.session.commit()
             db.session.refresh(order)
+            check_draft_version(order)
     attempt = order.attempt
     if order.status == "draft" and not reserve_draft(order):
         db.session.rollback()

@@ -133,10 +133,12 @@ def create_order(user):
 @account("employer")
 def edit_draft(user, order_id):
     order = owner_order(user, order_id)
+    billing.check_draft_version(order)
     fields = placement_fields(payload(), order.plan)
-    updated = db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "draft")
-                                 .values(**fields))
+    updated = db.session.execute(billing.draft_update(order).values(**fields))
     if not updated.rowcount:
+        if order.status == "draft":
+            abort(409, "This placement has changed. Refresh your placements.")
         abort(409, "Only a draft can be edited. Refresh your placements.")
     db.session.commit()
     return order_data(order)
@@ -147,6 +149,7 @@ def order_data(order):
                 days=order.days, country=order.country, status=billing.remaining_status(order), job_id=order.job_id,
                 starts_at=order.starts_at, ends_at=order.ends_at, description=order.description, region=order.region,
                 salary_text=order.salary_text, url=order.url, checkout_hold=checkout_hold(order),
+                draft_version=billing.draft_version(order) if order.status in ("draft", "pending") else None,
                 checkout_attempt=order.attempt if order.status == "pending" else None,
                 has_payment_document=employer_billing.has_payment_document(order))
 

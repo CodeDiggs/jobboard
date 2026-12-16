@@ -235,6 +235,82 @@ def exercise_unseen_retry(browser, origin, app):
         stripe.customers.create.assert_called_once()
 
 
+def exercise_draft_review(browser, origin, app):
+    api, owner, password, key = employer_draft(app, "draft-review")
+    path = "/api/placements/" + key
+    checkout = origin + path + "/checkout"
+    destination = "https://checkout.stripe.com/c/pay/review"
+
+    def change_elsewhere(title):
+        current, = api.get("/api/placements", headers=owner).json
+        result = api.put(path, headers=owner, json={**current, "title": title})
+        assert result.status_code == 200
+        return result.json
+
+    with browser.new_context(locale="en-US", viewport={"width": 390, "height": 844}) as context, \
+            patch("utils.placement_billing.stripe_client") as provider:
+        context.route(destination, lambda route: route.fulfill(content_type="text/html", body="Provider fixture"))
+        page = context.new_page()
+        login(page, origin, "/?view=employer", "draft-review@example.invalid", password)
+        panel = page.locator("#my-placements")
+        editor = page.locator("#placement-editor")
+        edit = panel.get_by_role("button", name="Edit draft")
+        save = editor.get_by_role("button", name="Save changes")
+        title = editor.get_by_label("Job title")
+        button = panel.get_by_role("button", name="Open checkout")
+        expect(button).to_be_enabled()
+        writes = []
+        page.on("request", lambda r: writes.append(r.method) if r.method != "GET" else None)
+
+        change_elsewhere("New position")
+        with page.expect_response(checkout) as first:
+            button.click()
+        assert first.value.status == 412
+        expect(panel.get_by_role("alert")).to_contain_text("This placement has changed.")
+        expect(panel.get_by_text("New position", exact=True)).to_be_visible()
+        edit.click()
+        expect(panel.get_by_role("alert")).to_have_count(0)
+        expect(title).to_have_value("New position")
+        title.fill("Unsaved local edit")
+        expect(button).to_be_disabled()
+        latest = change_elsewhere("Revised position")
+        with page.expect_response(origin + path) as stale:
+            save.click()
+        assert stale.value.status == 412
+        expect(editor.get_by_role("alert")).to_contain_text("This placement has changed.")
+        expect(panel.get_by_text("Revised position", exact=True)).to_be_visible()
+        edit.click()
+        expect(title).to_have_value("Unsaved local edit")
+        expect(button).to_be_disabled()
+        with page.expect_response(origin + path) as still_stale:
+            save.click()
+        assert still_stale.value.status == 412
+        expect(panel.get_by_text("Revised position", exact=True)).to_be_visible()
+        assert api.get("/api/placements", headers=owner).json == [latest]
+        provider.assert_not_called()
+
+        editor.get_by_role("button", name="Cancel edit").click()
+        edit.click()
+        expect(title).to_have_value("Revised position")
+        title.fill("Reviewed position")
+        with page.expect_response(origin + path) as accepted:
+            save.click()
+        assert accepted.value.status == 200
+        expect(panel.get_by_text("Reviewed position", exact=True)).to_be_visible()
+        expect(button).to_be_enabled()
+        stripe = provider.return_value.v1
+        stripe.customers.create.return_value.id = "cus_reviewed"
+        stripe.checkout.sessions.create.return_value.to_dict.return_value = {
+            "id": "cs_live_reviewed", "livemode": True, "status": "open", "url": destination,
+        }
+        follow(page, "Open checkout", checkout, "POST", destination)
+        assert writes == ["POST", "PUT", "PUT", "PUT", "POST"]
+        saved, = api.get("/api/placements", headers=owner).json
+        assert (saved["title"], saved["status"]) == ("Reviewed position", "pending")
+        stripe.customers.create.assert_called_once()
+        stripe.checkout.sessions.create.assert_called_once()
+
+
 def exercise_mode_change(browser, origin, app):
     api, owner, password, order = employer_draft(app, "mode-switch")
     endpoint = origin + "/api/placements/" + order + "/checkout"
@@ -363,8 +439,10 @@ if __name__ == "__main__":
     run_browser_case(exercise_release_recovery)
     run_browser_case(exercise_delayed_confirmation)
     run_browser_case(exercise_unseen_retry)
+    run_browser_case(exercise_draft_review)
     print("Passed employer checkout readiness, retry, invoice, billing history and refund controls.")
     print("Passed stale live and test dashboards, draft preservation, and deliberate checkout after a mode change.")
     print("Passed recovery of employer reads during replacement without replaying checkout.")
     print("Passed delayed confirmation, failed payment and a fresh retry with two pending orders.")
     print("Passed a fresh checkout in a second session between reads of the same pending order.")
+    print("Passed stale save and checkout rejection, unsaved text preservation and deliberate checkout after review.")

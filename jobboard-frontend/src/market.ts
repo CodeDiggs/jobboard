@@ -6,7 +6,7 @@ export type Plan = { id: string; name: string; days: number; amount: number; cur
 export type Offer = { plans: Plan[]; public_preview?: boolean; checkout_ready: boolean; checkout_mode: "test" | "live" | null; billing_portal_ready: boolean };
 export type Placement = { id: string; plan: string; title: string; company: string; amount: number; days: number;
   description: string; region: string; salary_text: string; url: string | null;
-  checkout_hold?: string | null; checkout_attempt: number | null; has_payment_document: boolean;
+  checkout_hold?: string | null; checkout_attempt: number | null; draft_version?: string | null; has_payment_document: boolean;
   status: string; job_id: number | null; country: string | null; ends_at: number | null };
 export type Banner = { id: string; title: string; company: string; text: string; url: string | null; job_id: number | null; ends_at: number };
 export type Resume = { version: string; filename: string; updated_at: number };
@@ -40,18 +40,20 @@ async function authorized(path: string, method: string, data?: unknown, options:
   }
 }
 
-export async function privateRequest<T>(path: string, method = "GET", data?: unknown, signal?: AbortSignal): Promise<T> {
-  return (await authorized(path, method, data, { signal })).json() as Promise<T>;
+export async function privateRequest<T>(path: string, method = "GET", data?: unknown,
+  { signal, ifMatch }: { signal?: AbortSignal; ifMatch?: string | null } = {}): Promise<T> {
+  const headers = ifMatch ? { "If-Match": `"${ifMatch}"` } : undefined;
+  return (await authorized(path, method, data, { signal, headers })).json() as Promise<T>;
 }
 
 export const getResume = (_key: string, signal: AbortSignal) =>
-  privateRequest<{ resume: Resume | null }>("/me/resume", "GET", undefined, signal);
+  privateRequest<{ resume: Resume | null }>("/me/resume", "GET", undefined, { signal });
 export const getApplications = (_key: string, signal: AbortSignal) =>
-  privateRequest<Application[]>("/me/applications", "GET", undefined, signal);
+  privateRequest<Application[]>("/me/applications", "GET", undefined, { signal });
 export const getPlacements = (_key: string, signal: AbortSignal) =>
-  privateRequest<Placement[]>("/placements", "GET", undefined, signal);
+  privateRequest<Placement[]>("/placements", "GET", undefined, { signal });
 export const getCandidates = (id: string, signal: AbortSignal) =>
-  privateRequest<Candidate[]>("/placements/" + id + "/applications", "GET", undefined, signal);
+  privateRequest<Candidate[]>("/placements/" + id + "/applications", "GET", undefined, { signal });
 
 export async function downloadPdf(path: string, filename: string, version?: string) {
   const headers = version ? { "If-Match": `"${version}"` } : undefined;
