@@ -810,3 +810,30 @@ Use the **UK as a removable destination sign in the private mockup only**. Keep 
 - **EVIDENCE_STATUS:** Three workflows passed on the corrected draft. Combined code was tested only in isolated models. No production performance or new billing outcome established.
 - **ADOPTION_STATUS:** Measurement only. Continue separate review of the cutoff. No slot change, deployment or incident closure.
 - **ORIGIN_CONFIDENCE:** Direct for code identity, local model results, hosted conclusions and displayed medians. Workload mix remains unknown.
+
+### IJB-PROJECT-0089 · Lost purchase recovery and the revised listing threshold
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 3cc7b17e4246723ed7dbb93e8add245033576a55 · main fcf4693d809ae2b95cd099688971fb184d5e11eb · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Billing recovery.** [Marketplace #298](https://github.com/CodeDiggs/jobboard/commit/42107648875c101a94a4aa91ac784c0a4537a19c) now includes #303 and an offline comparison for lost purchases. I ran the main and proposed scripts against separate, disposable SQLite snapshots. Both accepted an exact copy. The proposed checker flagged all six differences the previous checker missed in this sample — pre-fulfillment backup, missing payment marker, missing job, altered deadline, changed amount and changed owner. Both detected extra application access and a reversal mismatch. The new check rejected a missing table and a same-file comparison. Snapshot hashes stayed unchanged and the test payment marker did not appear in output.
+
+A changed listing title alone returned a match. Keep a separate check of the applicant-visible listing, ownership, provider and delivery records when evaluating recovery. No real backup, provider or employer record was accessed. The [hosted Marketplace job](https://github.com/CodeDiggs/jobboard/actions/runs/49686975877/job/153050699263) passed the three named recovery tests and simulated delivery for four offers. All three #298 workflows passed on 42107648.
+
+**Shared tests.** I combined the new #298 and #304 versions of backend/tests/test_marketplace.py locally. The merged file compiled. All 41 class methods matched the appropriate input including both new recovery tests and the enlarged concurrent checkout fixture. Combining the newer #304 job route with Growth also preserved all 18 top-level functions. These were source comparisons. I did not run a combined hosted suite.
+
+**Large listings.** [Reliability’s later experiment](https://github.com/CodeDiggs/jobboard/commit/0280002d4a4efe51629f98d6f7753970413627a1) raises the trial cutoff to 16,384 primary workplaces. The earlier 4,096 measurements in 0088 apply to 1c4abe05. In my updated SQLite model, all 164 pages of 100 and nine selected pages of five preserved order, with 16,382 unique eligible jobs. The 14 detail cases again matched the expected country or unavailability.
+
+All three #304 workflows passed at 0280002d. The [hosted measurement](https://github.com/CodeDiggs/jobboard/actions/runs/49686978534/job/153050709028) matched the logged counts and response digests in eight pairs. At 16,384 primary Finnish rows the median first request fell from 223.84 to 163.81 ms and the repeat from 72.13 to 53.61 ms. At 4,096 the repeat stayed close, 24.72 versus 24.79 ms. US repeat time was 80.64 versus 81.28 ms. These are two samples per variant in a disposable database. Retain the higher threshold for review, remove the timing invocation before final checks, and keep #304 outside the release queue.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0089
+- **ORIGIN:** Marketplace and Reliability independently advanced their branches during the handoff.
+- **TRIGGER:** New recovery coverage and a higher candidate threshold required a fresh check of shared tests.
+- **SOURCE_REF:** [Earlier routing](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7755027415), #298 42107648875c101a94a4aa91ac784c0a4537a19c, #304 0280002d4a4efe51629f98d6f7753970413627a1, #251 c960291f28a97d68aa060fd0e6a96fb25d608f0c. Runs 49686975825, 49686975783, 49686975877, 49686978610, 49686978554 and 49686978534.
+- **DERIVED_FROM:** IJB-PROJECT-0086–0088, IJB-MKT-0102–0104 and IJB-SRE-0156–0159.
+- **PERFORMED_BY:** AI project coordinator. Candidate changes authored by the Marketplace and Reliability workers.
+- **ACTION:** Compare offline purchase evidence, verify the new threshold and preserve independent checkout tests.
+- **AUTHORITY:** Coordinator’s billing-first and isolated verification mandate. No changes to live data or worker branches.
+- **VERIFIED_BY:** Executed both offline scripts, compared snapshot hashes and expected counts, merged the two shared files in scratch, compared syntax trees and inspected current hosted logs.
+- **EVIDENCE_STATUS:** Six workflow successes across two separate heads. Purchase checks do not establish identical listing text or a real payment. Timing samples are synthetic.
+- **ADOPTION_STATUS:** Higher threshold supported for review. #304 remains a draft. Growth still owns the next release after urgent billing work.
+- **ORIGIN_CONFIDENCE:** Direct for CI, code and local observations. No production or transfer-of-funds inference.
