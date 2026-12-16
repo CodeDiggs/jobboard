@@ -178,8 +178,11 @@ class PartnerAvailabilityTests(unittest.TestCase):
         self.assertIn(("HK", "Jobee"), pairs)
         self.assertIn(("GH", UN), pairs)
         self.assertFalse(any(code in ("IR", "LK", "BF", "GL") for code, *_ in routes))
-        for code in ("GM", "MG", "MY"):
+        for code in ("BJ", "GM", "HN", "LA", "MG", "MM", "MY"):
             self.assertNotIn((code, UN), pairs)
+        # Even without tracking parameters a referral is ineligible for a widget.
+        referral = {"url": "https://unvacancies.org/jobs/location/benin", "referral_only": True}
+        self.assertEqual(list(widget_routes({"BJ": [referral]})), [])
 
     def test_partner_and_website_visibility_tracks_expiry_and_withdrawal(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})

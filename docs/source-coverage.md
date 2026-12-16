@@ -1,6 +1,37 @@
 # Vacancy sources and permissions
 
-Reviewed December 12, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+Updated December 16, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+
+## Four additional country directories · December 16, 2026
+
+The signed-out Vietnamese [homepage](https://ijoboard.com/) showed **132 of 250 markets** at 14:14 UTC. The same markets appeared at 00:07 UTC. The [market ledger](publisher-market-routes.csv) preserves all 23 earlier fields and adds the three columns dated `2026_12_16_1414z`. These are homepage observations. A blank label means that type of label was absent.
+
+| Homepage display | 00:07 UTC | 14:14 UTC |
+| --- | ---: | ---: |
+| Job count | 86 | 85 |
+| Publisher name | 46 | 47 |
+| No card | 118 | 118 |
+
+[Panama](https://ijoboard.com/?country=PA) switched from **2** to **unvacancies.org**. At 14:24 UTC the country page displayed the Panama City collection, with one hosted frame and no separate job cards. The reason for the switch is unknown. No homepage card appeared for Botswana or any of the seven proposed referrals.
+
+### Applicant destinations checked from 14:14 to 14:21 UTC
+
+Each tagged directory retained its country and showed a current sample. The [partner kit](https://unvacancies.org/partners) invites credited links. Its 92 duty-station choices omitted these countries and the sampled cities. The four links belong under **Search local job boards**. Their existing Humanitaires Jobs frames stay in place.
+
+| Country page and external directory | Publisher detail and original employer | Employer deadline in 2026 | Last screen verified |
+| --- | --- | --- | --- |
+| [Benin](https://ijoboard.com/?country=BJ) · [directory](https://unvacancies.org/jobs/location/benin?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Cotonou](https://unvacancies.org/jobs/fao-representative-in-benin--2602378) · [FAO 2602378](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602378) | December 22 | Login with a new-user option |
+| [Honduras](https://ijoboard.com/?country=HN) · [directory](https://unvacancies.org/jobs/location/honduras?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Tegucigalpa](https://unvacancies.org/jobs/senior-protection-associate-R2670400) · [UNHCR JR2670400](https://unhcr.wd3.myworkdayjobs.com/External/job/Tegucigalpa-Honduras/Senior-Protection-Associate_JR2670400-2) | December 28 | Workday application options |
+| [Laos](https://ijoboard.com/?country=LA) · [directory](https://unvacancies.org/jobs/location/laos?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Vientiane](https://unvacancies.org/jobs/logistics-officer-capacity-strengthening-sc8-based-in-vientiane-capital-51303513) · [WFP JR129244](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Vientiane-Laos-The-Peoples-Dem-Re/Logistics-Officer--Capacity-Strengthening--SC8-based-in-Vientiane-Capital_JR129244) | December 28, 23:59 ICT | Workday application options |
+| [Myanmar](https://ijoboard.com/?country=MM) · [directory](https://unvacancies.org/jobs/location/myanmar?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Yangon](https://unvacancies.org/jobs/management-support-associate-R2670412) · [UNHCR JR2670412](https://unhcr.wd3.myworkdayjobs.com/External/job/Yangon-Myanmar/Management-Support-Associate_JR2670412-1) | December 28 | Workday application options |
+
+The Workday checks ended at **Start Your Application**. No applicant data was entered or submitted. Eligibility and later application steps remain unverified. The country directories can change as vacancies close. Recheck the country filter and a current employer destination before release. These links add no native jobs, refresh probes, translations or distribution rights.
+
+### Routes still on hold
+
+- [Tajikistan](https://unvacancies.org/jobs/location/tajikistan) did not show [OSCE 5196](https://vacancies.osce.org/jobs/storekeeper-g4-5196) among its 13 results. The [IOM 24470 destination](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24470) rendered no application content. An independent employer notice alone cannot validate the directory path.
+- [Mongolia](https://unvacancies.org/jobs/location/mongolia) linked to [FAO 2602492](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602492). The employer gave Mongolia and December 22. Apply Online returned HTTP 403 in this browser. No expiry or general service failure inferred.
+- Nepal remains unverified. The Botswana release still requires a current local vacancy, working employer destination and coordinated window. Verify the first positive production refresh before counting any gain.
 
 ## Three more country directories · December 16, 2026
 

@@ -52,19 +52,21 @@ class CountryDirectoryTests(unittest.TestCase):
         self.assertEqual([b["name"] for b in directory["MX"]["boards"][:3]], ["Indeed", "Computrabajo", "OCC"])
         self.assertEqual(directory["DE"]["boards"][0]["name"], "Bundesagentur für Arbeit Jobsuche")
         country_referrals = (
-            ("AL", "albania"), ("BF", "burkina-faso"), ("FM", "micronesia"),
-            ("GE", "georgia"), ("GM", "gambia"), ("GN", "guinea"),
-            ("LK", "sri-lanka"), ("MG", "madagascar"), ("MY", "malaysia"),
-            ("PS", "state-of-palestine"),
+            ("AL", "albania"), ("BF", "burkina-faso"), ("BJ", "benin"),
+            ("FM", "micronesia"), ("GE", "georgia"), ("GM", "gambia"),
+            ("GN", "guinea"), ("HN", "honduras"), ("LA", "laos"),
+            ("LK", "sri-lanka"), ("MG", "madagascar"), ("MM", "myanmar"),
+            ("MY", "malaysia"), ("PS", "state-of-palestine"),
         )
         for code, slug in country_referrals:
             with self.subTest(country=code):
                 country = directory[code]
                 partner = [b for b in country["boards"] if "unvacancies.org" in b["url"]]
                 self.assertEqual(len(partner), 1)
-                self.assertEqual(partner[0]["url"].split("?")[0], f"https://unvacancies.org/jobs/location/{slug}")
+                self.assertEqual(partner[0]["url"], f"https://unvacancies.org/jobs/location/{slug}"
+                                 "?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit")
                 self.assertIs(partner[0]["referral_only"], True)
-                self.assertEqual(country["count"], 0)
+                self.assertEqual((country["count"], country["available_collection"]), (0, None))
                 self.assertEqual(country["has_domestic_source"], code in {"GN", "LK", "MY"})
         self.assertFalse(any("suli.gl" in board["url"] for board in directory["GL"]["boards"]))
         self.assertFalse(any("debswana" in board["url"] for board in directory["BW"]["boards"]))
