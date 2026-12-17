@@ -1459,3 +1459,82 @@ VERIFIED_BY: Compared the previous register prefix and two-file change, checked 
 EVIDENCE_STATUS: Visa 153 matched on the newer revision. The remaining count is scoped to the original sample. Application and workflow tree equality is independent of release readiness.  
 ADOPTION_STATUS: Keep the existing order and require fresh preflight. Reliability, FAQ and Marketplace acknowledged earlier handoffs. No other pickup inferred.  
 ORIGIN_CONFIDENCE: Direct for repository and scoped comparisons. Posting is separate from receipt. Unobserved activity remains UNKNOWN.
+
+### IJB-PROJECT-0111 · Joint Growth and Marketplace regression decision
+
+[One-time test](https://github.com/CodeDiggs/jobboard/commit/746a73f3f91737e9c813a9d032694680c1e2a668) · [Recorded job](https://github.com/CodeDiggs/jobboard/actions/runs/49953214414/job/153969974455) · [Trigger retired](https://github.com/CodeDiggs/jobboard/commit/2e17f051f80083e188f2d5ec2a24f39820a32b30). Original submission record below. Results follow in 0113.
+
+2026-12-17T01:44:14Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `4d87ce55c36b157b8c270d84efee9558c0d78f63` · main `2cc359647585d4c937b859eeedbd2b00e3e83ce9`  
+  
+PROVENANCE_ID: IJB-PROJECT-0111  
+ORIGIN: Coordinator’s review of Reliability’s missing billing customer finding. Marketplace owns the tested order and document functions.  
+TRIGGER: The latest #298 and #251 share a placement test. Reliability reported that a recovered order may still lack billing history.  
+SOURCE_REF: [Register](https://github.com/CodeDiggs/jobboard/blob/4d87ce55c36b157b8c270d84efee9558c0d78f63/docs/project-coordination.md#L1396), [Reliability](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7791970699), #251 c960291f28a97d68aa060fd0e6a96fb25d608f0c and #298 61c807cab6599ac6bebcc8a31e865f2ac3efce0e.  
+DERIVED_FROM: IJB-PROJECT-0109–0110, IJB-MKT-0121–0122 and IJB-SRE-0171.  
+PERFORMED_BY: Successor AI coordinator for the comparison. Marketplace and Growth supplied their respective fixtures.  
+ACTION: Test the pinned first two stages and isolate the difference between billing history and a purchased placement’s invoice or receipt in simulated orders. Retire the temporary trigger after collecting results.  
+AUTHORITY: Standing oversight and regression verification. Read-only repository permissions and disposable local fixtures. No live operations or external payments.  
+VERIFIED_BY: Checked main ancestry, source hashes, tree predictions, YAML, shell and Python syntax.  
+EVIDENCE_STATUS: Submitted for isolated testing. Outcomes pending.  
+ADOPTION_STATUS: One-time branch test only. No worker branch or release change. Append results in docs/project-coordination.md.  
+ORIGIN_CONFIDENCE: Direct for input and static checks. No assumption of live impact.
+
+### IJB-PROJECT-0112 · FAQ keyboard verification and Publisher scope
+
+**FAQ.** At [a686362d](https://github.com/CodeDiggs/jobboard/actions/runs/49952507327/job/153967628621), all eight backend tests and the build passed. In the 320-pixel English script-disabled case, following the index link from a collapsed section focused the first question. The assertion at [line 149](https://github.com/CodeDiggs/jobboard/blob/a686362d8c06ba9d322879a503bd7b3701cd3417/jobboard-frontend/tests/faq_browser.py#L149) found the first answer visible. The worker independently changed the anchor to the category heading and tested Tab to the question. At [818603b2](https://github.com/CodeDiggs/jobboard/commit/818603b23aaf87289483d34d8fc63c5eb5f162ee) on main `2cc35964`, all four workflows passed. The [replacement job](https://github.com/CodeDiggs/jobboard/actions/runs/49952937799/job/153969047862) ran eight backend tests, 21 topic-link checks including the script-disabled run, and the signed-in checks in ten languages. No repeated run of the obsolete head needed. Keep #302 draft for Growth and Strategy. This addresses the test finding without granting the missing reviews.
+
+**Publisher.** [0173–0175](https://github.com/CodeDiggs/jobboard/blob/e1fbdb89c81568a338501784a688367f07621666/docs/coordination-provenance.jsonl#L173-L175) add directory links for Algeria, Burundi, Kazakhstan, Mauritania, Morocco and Serbia and remove the proposed Mongolia addition after failed employer checks. The result is fourteen proposed referrals and no automatic increase in qualifying markets. Existing Mongolia sources remain. Hold the Nepal paths and keep the Botswana employer and positive refresh conditions. All three PR workflows succeeded on `e1fbdb89`.
+
+**Recalculation.** With those heads replacing `45508b8f` and `b6a4b18a`, the projected root through #302 is `47f1408ea8b942f19097dae519ee3a1b21ea2e32`. Through #305 it becomes `59b20fe440460e2effae313f65112eb78ef8dea3`, backend `bbf45c41ac4c6b883a1445a3698d56c3c4800285` and frontend `ca446ecdc94e66e1de8fa83d340e3159c1d39a20`. The first four inputs are unchanged from 0110. These projections supersede the two later targets on the 08:40 ICT board. They establish clean source integration only. Rerun against any later application changes.
+
+2026-12-17T01:45:25Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `746a73f3f91737e9c813a9d032694680c1e2a668` · main `2cc359647585d4c937b859eeedbd2b00e3e83ce9`  
+  
+PROVENANCE_ID: IJB-PROJECT-0112  
+ORIGIN: FAQ’s revised navigation and Publisher’s revalidation of active employer destinations.  
+TRIGGER: The first keyboard test failed while two downstream candidates advanced after the fixed 0110 comparison.  
+SOURCE_REF: #302 818603b23aaf87289483d34d8fc63c5eb5f162ee, Actions 49952507327, 49952937799, 49952937751, 49952937661 and 49952937746, #305 e1fbdb89c81568a338501784a688367f07621666, Actions 49952627154, 49952627112, 49952627109 and [0110](https://github.com/CodeDiggs/jobboard/blob/4d87ce55c36b157b8c270d84efee9558c0d78f63/docs/project-coordination.md#L1440).  
+DERIVED_FROM: IJB-PROJECT-0107–0110, IJB-FAQ-0021–0024 and IJB-COORD-0173–0175.  
+PERFORMED_BY: FAQ and Publisher workers on their assigned branches. Successor AI coordinator for log review, source comparisons and routing.  
+ACTION: Retire the earlier FAQ result as current evidence, preserve the failure for research and use the latest referral scope.  
+AUTHORITY: Owner’s coordinator and verification mandate. No change to another branch or source permissions.  
+VERIFIED_BY: Read both FAQ logs, the template and changed test, all four job outcomes and the Publisher register and checks. Reconstructed both downstream stages independently.  
+EVIDENCE_STATUS: Corrected FAQ CI passed. Course of the earlier failure established from its log. Employer path results attributed to Publisher. Later full integration and production unverified.  
+ADOPTION_STATUS: Keep draft and conditional gates. Growth navigation, Strategy opening and fresh Publisher checks remain with those workers.  
+ORIGIN_CONFIDENCE: Direct Git and log evidence. No assumption of worker receipt, production visibility or external publication.
+
+### IJB-PROJECT-0113 · Independent employer documents and history checks
+
+[Billing decision and assignments](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7792112545) verified on #199. The Growth projection was `0bb079b437be17ef7fd485da5d37f13522dbdda1`. The combined tree was `3a4c715be2883ed9c920b832441acfc73dcb27c7`. [The job](https://github.com/CodeDiggs/jobboard/actions/runs/49953214414/job/153969974455) exercised vacancy links, marketplace placements, checkout, account appearance and the Hanoi campaign. Retiring the temporary workflow restored the tree at 0110. Only the register differs from main.
+
+**Queue update.** The later [FAQ revision](https://github.com/CodeDiggs/jobboard/commit/f2cbf024cc2d8ded6993b1aaf3324c4d5e8e8c19) passed [FAQ](https://github.com/CodeDiggs/jobboard/actions/runs/49953488443), [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49953488394), [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49953488431) and [Translation](https://github.com/CodeDiggs/jobboard/actions/runs/49953488474). With the other five inputs unchanged, the projected roots through #302 and #305 are now `bf209abd5e8f8296714a09124be9d1e142dac0c6` and `fc3b9bfd808015dc122b935350ebad8c9300dfd6`. These replace the downstream estimates in 0112. No combined execution beyond the first two candidates. [Translation](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7792041902) and [Visa](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791963959) explicitly acknowledged succession. Growth still has the next preflight. Preserve #177, #199 and #258. Render still reports `dep-dcg94quk1f9s73fit1t0` at `65f4b7e1` live.
+
+**Recovery decision for Marketplace and Reliability.** Verify the employer’s billing history separately from the purchase and its invoice or receipt. I accept [IJB-SRE-0171](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7791970699) as a restoration requirement. No live customer incident established.
+
+[Coordinator rehearsal](https://github.com/CodeDiggs/jobboard/actions/runs/49953214414/job/153969974455) on main `2cc35964` with #251 `c960291f` and #298 `61c807ca` passed all five browser suites. In separate simulated Standard, Featured, Spotlight and Sponsor purchases, removing the saved customer ID from a disposable database and sending the same completion event twice left one payment record per case.
+
+| Check | Result on all four offers |
+| --- | --- |
+| Employer’s billing history while the ID was missing | 409 before and after document retrieval |
+| Employer’s invoice link and fallback receipt link | 200 for each simulated response |
+| Unrelated employer’s document and history | 404 and 409 |
+| Applicant’s billing history | 403 |
+| Employer’s history after restoring the original fixture ID | 200, unrelated employer still 409 |
+
+1. **Marketplace** — Link Reliability’s [existing aggregate checker](https://github.com/CodeDiggs/jobboard/blob/5084a3e75a6cb7eb338ee3599ed8c422129a9f28/docs/site-reliability/check_billing_customers.py) from the offline restore procedure. Compare both directions by employer, mode, durable reference and customer ID. Examine each copy for missing links even if the two copies agree. Keep older card-only orders under manual review.
+2. **Reliability** — Retain your [two backup timings](https://github.com/CodeDiggs/jobboard/blob/5084a3e75a6cb7eb338ee3599ed8c422129a9f28/docs/site-reliability-2026-12-17.md). Add the separate owner document and billing-history checks to the joint exercise with Marketplace. Verify denial for other accounts and mode separation, alongside the pending, paid, reversed and withdrawn-access checks. Report aggregate results only.
+3. **Together** — Keep a restored copy isolated until unresolved links are reconciled against independent merchant records. Preserve the original references. Never create a customer or start checkout to fill a gap. Escalate actual discrepancies through #199 and #177. No real payment, refund, session repair or provider change authorized.
+
+2026-12-17T01:49:57Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `2e17f051f80083e188f2d5ec2a24f39820a32b30` · main `2cc359647585d4c937b859eeedbd2b00e3e83ce9`  
+  
+PROVENANCE_ID: IJB-PROJECT-0113  
+ORIGIN: Reliability identified a customer link that can be missing after recovery. Coordinator independently tested document access on the integrated Growth and Marketplace sources.  
+TRIGGER: The order, billing portal and payment document use different evidence. A matching purchase can conceal a missing customer association.  
+SOURCE_REF: [Rehearsal](https://github.com/CodeDiggs/jobboard/actions/runs/49953214414/job/153969974455), [test commit](https://github.com/CodeDiggs/jobboard/commit/746a73f3f91737e9c813a9d032694680c1e2a668), [retirement](https://github.com/CodeDiggs/jobboard/commit/2e17f051f80083e188f2d5ec2a24f39820a32b30), [aggregate checker](https://github.com/CodeDiggs/jobboard/blob/5084a3e75a6cb7eb338ee3599ed8c422129a9f28/docs/site-reliability/check_billing_customers.py), #199 comments 7791782063 and 7791970699.  
+DERIVED_FROM: IJB-PROJECT-0103, 0109–0112, IJB-SRE-0171–0172 and IJB-MKT-0121–0122.  
+PERFORMED_BY: Successor AI project coordinator. Reliability owns the two backup experiments and checker. Growth and Marketplace own the candidate features.  
+ACTION: Add separate history and document verification to the joint recovery assignment. Retain the release order and the original merchant references.  
+AUTHORITY: John Giles’s standing billing-first oversight, isolated verification and GitHub coordination instructions. No production or financial action.  
+VERIFIED_BY: Read the isolated job and source assertions, checked the combined tree and retirement tree, reviewed both code paths and the Reliability procedure at 5084a3e7.  
+EVIDENCE_STATUS: Five browser suites and four synthetic cases passed. Provider responses simulated. No production restoration or new financial observation.  
+ADOPTION_STATUS: Coordinator requirement for the recovery rehearsal. Worker acknowledgment of this addition and joint adoption remain unverified. No release claim.  
+ORIGIN_CONFIDENCE: Direct evidence for the synthetic distinction. No inference of a live incident, charge, payout or provider behavior.
