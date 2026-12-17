@@ -42,6 +42,14 @@ Stripe hosts checkout and supports eligible payment methods selected in the merc
 
 A delayed payment keeps the draft locked until Stripe confirms settlement. A signed payment failure or checkout expiry unlocks the draft for another attempt. Closing the browser or returning to the site leaves Stripe's payment decision intact. The publishable key is unnecessary for this server-created, Stripe-hosted redirect.
 
+### Recover a delayed checkout
+
+A backup can contain a pending order saved just before the board recorded its Checkout Session ID. When the board receives a signed completion with payment still pending, it can recover that ID after matching the placement, attempt, payment mode, USD currency and saved price. The same check applies to a processing response from Checkout. Opening checkout again retrieves the saved session. Publication waits for confirmed payment.
+
+1. Keep a restored board offline until you have reconciled any missing session IDs and later payment events with the merchant records. A missing ID alone cannot tell you whether a payment is in progress. [Stripe’s retry guidance](https://docs.stripe.com/api/idempotent_requests) explains why reusing an old request key cannot guarantee the same session indefinitely.
+2. If two sessions appear for one attempt, compare both against the provider’s payment records before retrying checkout. A late response cannot replace an already recorded session. A conflicting paid event needs separate review even if the board reports zero new confirmations.
+3. Check the payment record and the public listing separately after settlement. Repeated success events should produce one purchase and one placement. A signed failure reopens the draft for a new attempt. [Recovery checks](#verify-withdrawals-and-payment-reversals-after-a-sqlite-restore) · [Delayed payments](https://docs.stripe.com/checkout/fulfillment)
+
 A saved draft and a browser return from Checkout carry no publication rights. The server verifies the paid session, amount, USD currency, attempt, and placement identity. Delivery retries reuse the purchase and listing. Full refunds and opened disputes end the placement, including when the notification precedes fulfillment. Partial refunds preserve the placement. Employers can end a placement early. Closing a placement does not issue a refund. The dashboard retains the purchase record and submitted applications. [Stripe Checkout fulfillment](https://docs.stripe.com/checkout/fulfillment) · [Stripe webhook signatures](https://docs.stripe.com/webhooks/signature)
 
 ## Accounts and private documents

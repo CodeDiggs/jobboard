@@ -230,32 +230,52 @@ def checkout_session(order, *, expected_mode):
         abort(503, "Checkout is temporarily unavailable. Retry this placement.")
     if session.get("livemode") is not (stripe_mode() == "live"):
         abort(503, "The checkout environment does not match this board.")
+    session_id = session.get("id")
+    if not isinstance(session_id, str) or not session_id or (saved_session_id and saved_session_id != session_id):
+        abort(409, "This placement has changed. Refresh your placements.")
+    if session.get("status") in ("complete", "expired") and session.get("client_reference_id") != key:
+        abort(409, "This placement has changed. Refresh your placements.")
     if session.get("status") == "expired":
         reopen_draft(session)
         db.session.commit()
         abort(409, "The previous checkout expired. Open checkout again.")
-    if session.get("status") == "complete":
-        if session.get("payment_status") == "unpaid":
-            return {"message": "Stripe is processing your payment. Your placement will update when it settles.",
-                    "checkout_attempt": attempt}
-        fulfill(session)
+    processing = session.get("status") == "complete" and session.get("payment_status") == "unpaid"
+    if processing:
+        if not completed_order(session):
+            abort(409, "This placement has changed. Refresh your placements.")
+    elif session.get("status") == "complete":
+        if not fulfill(session):
+            abort(409, "This placement has changed. Refresh your placements.")
         db.session.commit()
         return {"message": "Checkout completed. Refresh your placements for its status.", "checkout_attempt": attempt}
-    if session.get("status") != "open" or not stripe_url(session.get("url"), {"checkout.stripe.com"}):
+    elif session.get("status") != "open" or not stripe_url(session.get("url"), {"checkout.stripe.com"}):
         abort(503, "A hosted checkout could not be opened.")
-    pending = (Placement.id == key, Placement.attempt == attempt, Placement.status == "pending")
     if saved_session_id:
         # The provider read may have overlapped an expiry or payment. Recheck in a fresh transaction.
         db.session.commit()
-        current_id = db.session.scalar(db.select(Placement.session_id).where(*pending))
-        still_pending = current_id == saved_session_id == session.get("id")
+        current_id = db.session.scalar(db.select(Placement.session_id).where(
+            Placement.id == key, Placement.attempt == attempt, Placement.status == "pending"))
+        still_pending = current_id == session_id
     else:
-        updated = db.session.execute(db.update(Placement).where(*pending).values(session_id=session["id"]))
+        still_pending = save_pending_session(key, attempt, session_id)
         db.session.commit()
-        still_pending = updated.rowcount == 1
     if not still_pending:
         abort(409, "This placement has changed. Refresh your placements.")
+    if processing:
+        return {"message": "Stripe is processing your payment. Your placement will update when it settles.",
+                "checkout_attempt": attempt}
     return {"url": session["url"]}
+
+
+def pending_update(key, attempt, session_id):
+    # A webhook and a returning provider request can race to fill a missing ID.
+    # Never replace a different session that has already claimed this attempt.
+    return db.update(Placement).where(Placement.id == key, Placement.status == "pending",
+        Placement.attempt == attempt, db.or_(Placement.session_id.is_(None), Placement.session_id == session_id))
+
+
+def save_pending_session(key, attempt, session_id):
+    return db.session.execute(pending_update(key, attempt, session_id).values(session_id=session_id)).rowcount == 1
 
 
 def session_order(session):
@@ -263,18 +283,33 @@ def session_order(session):
     order = db.session.get(Placement, meta.get("placement")) if meta.get("placement") else None
     if (not order or session.get("client_reference_id") != order.id or session.get("mode") != "payment"
             or session.get("livemode") is not (stripe_mode() == "live")
-            or not session.get("id") or str(order.attempt) != meta.get("attempt")
+            or not isinstance(session.get("id"), str) or not session["id"] or str(order.attempt) != meta.get("attempt")
             or (order.session_id and order.session_id != session["id"])):
         return None
     return order
 
 
+def completed_order(session):
+    order = session_order(session)
+    if (order and order.status == "pending" and session.get("status") == "complete"
+            and session.get("currency") == "usd" and session.get("amount_total") == order.amount):
+        return order
+    return None
+
+
+def remember_processing_session(session):
+    # A recovered reservation may predate the original checkout response. A signed
+    # completion can recover the link before settlement without granting a placement.
+    order = completed_order(session)
+    if order and not order.session_id and session.get("payment_status") == "unpaid":
+        save_pending_session(order.id, order.attempt, session["id"])
+
+
 def reopen_draft(session):
     order = session_order(session)
     if order:
-        db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "pending",
-            Placement.attempt == order.attempt, db.or_(Placement.session_id.is_(None), Placement.session_id == session["id"])
-            ).values(status="draft", attempt=Placement.attempt + 1, session_id=None))
+        db.session.execute(pending_update(order.id, order.attempt, session["id"]).values(
+            status="draft", attempt=Placement.attempt + 1, session_id=None))
 
 
 def lock_payment(intent):
@@ -292,12 +327,10 @@ def lock_payment(intent):
 
 
 def fulfill(session):
-    order = session_order(session)
+    order = completed_order(session)
     intent = session.get("payment_intent")
-    if (not order or order.status != "pending" or not isinstance(intent, str) or not intent
-            or session.get("payment_status") != "paid" or session.get("status") != "complete"
-            or session.get("currency") != "usd" or session.get("amount_total") != order.amount):
-        return
+    if not order or not isinstance(intent, str) or not intent or session.get("payment_status") != "paid":
+        return False
     payment = lock_payment(intent)
     now = int(time.time())
     ends = now + order.days * 86400
@@ -306,15 +339,20 @@ def fulfill(session):
         status = "reversed"
     elif current_app.config["JOBBOARD_ENV"] == "production" and not session["livemode"]:
         status = "test_paid"
-    updated = db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "pending",
-        Placement.attempt == order.attempt).values(status=status,
+    updated = db.session.execute(pending_update(order.id, order.attempt, session["id"]).values(status=status,
         session_id=session["id"], payment_intent=intent, starts_at=now, ends_at=now if payment.reversed else ends))
-    if updated.rowcount and status == "active":
+    if not updated.rowcount:
+        # Another transaction changed the attempt while we awaited the payment lock.
+        # Do not commit an unlinked payment marker from this confirmation.
+        db.session.rollback()
+        return False
+    if status == "active":
         mark_listings_changed()
-    if updated.rowcount and status == "active" and order.plan != "sponsor":
+    if status == "active" and order.plan != "sponsor":
         job = Job(title=order.title, country=COUNTRIES[order.country].name, region=order.region or "",
                   description=order.description, deadline=JobDeadline(expires_at=ends))
         order.job = job
+    return True
 
 
 def end_placement(order, status):

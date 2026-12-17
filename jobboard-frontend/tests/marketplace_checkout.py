@@ -118,7 +118,8 @@ def exercise_delayed_confirmation(browser, origin, app):
             sessions.create.return_value.to_dict.return_value = session
             path = f"/api/placements/{key}/checkout"
             assert api.post(path, headers=owner, json={"checkout_mode": "live"}).status_code == 200
-            pending[key] = {**session, "status": "complete", "payment_status": "unpaid"}
+            pending[key] = {**session, "status": "complete", "payment_status": "unpaid",
+                            "amount_total": app.config["PLACEMENT_PRICES"]["standard"], "currency": "usd"}
         page = context.new_page()
         login(page, origin, "/?view=employer", "delayed@example.invalid", password)
         page.clock.install()
@@ -206,7 +207,8 @@ def exercise_unseen_retry(browser, origin, app):
                 writes.append((request.method, request.url))
 
         page.on("request", observe)
-        waiting = {**session, "status": "complete", "payment_status": "unpaid"}
+        waiting = {**session, "status": "complete", "payment_status": "unpaid",
+                   "amount_total": app.config["PLACEMENT_PRICES"]["standard"], "currency": "usd"}
         sessions.retrieve.return_value.to_dict.return_value = waiting
         panel.get_by_role("button", name="Open checkout").click()
         expect(notice).to_be_visible()

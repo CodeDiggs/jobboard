@@ -684,6 +684,137 @@ class MarketplaceTests(unittest.TestCase):
         self.event("checkout.session.async_payment_failed", {**paid2, "payment_status": "unpaid"})
         self.assertEqual(len(self.client.get("/api/banners").json), 1)
 
+    def pending_without_session(self):
+        # Simulate a snapshot taken between reservation and saving the provider response.
+        order = self.draft("spotlight")
+        paid = self.checkout(order)
+        with self.app.app_context():
+            db.session.get(Placement, order["id"]).session_id = None
+            db.session.commit()
+        return order, paid, {**paid, "payment_status": "unpaid"}
+
+    def test_delayed_confirmation_recovers_the_original_session_without_a_new_checkout(self):
+        order, paid, waiting = self.pending_without_session()
+        path = f"/api/placements/{order['id']}/checkout"
+        for mismatch in ({"currency": "eur"}, {"amount_total": order["amount"] + 1}, {"status": "open"},
+                         {"client_reference_id": "other"}, {"mode": "setup"}, {"id": ""},
+                         {"metadata": {"placement": order["id"], "attempt": "2"}}):
+            self.event("checkout.session.completed", {**waiting, **mismatch})
+        with self.app.app_context():
+            self.assertIsNone(db.session.get(Placement, order["id"]).session_id)
+        self.event("checkout.session.completed", waiting)
+        self.event("checkout.session.completed", waiting)
+        self.event("checkout.session.completed", {**waiting, "id": "cs_test_different"})
+        with self.app.app_context():
+            row = db.session.get(Placement, order["id"])
+            self.assertEqual((row.status, row.session_id, row.payment_intent, row.job_id),
+                             ("pending", paid["id"], None, None))
+            self.assertEqual(PlacementPayment.query.count(), 0)
+        with patch("utils.placement_billing.stripe_client") as provider:
+            sessions = provider.return_value.v1.checkout.sessions
+            sessions.retrieve.return_value.to_dict.return_value = waiting
+            result = self.client.post(path, headers=self.employer)
+            self.assertEqual(result.status_code, 200)
+            self.assertEqual(set(result.json), {"message", "checkout_attempt"})
+            sessions.retrieve.assert_called_once_with(paid["id"])
+            sessions.create.assert_not_called()
+        self.assertEqual(self.client.get("/api/banners").json, [])
+        for _ in range(2):
+            self.event("checkout.session.async_payment_succeeded", paid)
+        self.event("checkout.session.completed", waiting)
+        self.assertEqual(len(self.client.get("/api/banners").json), 1)
+        with self.app.app_context():
+            self.assertEqual(PlacementPayment.query.count(), 1)
+            self.assertEqual(Job.query.count(), 2)  # The paid listing and the pre-existing vacancy.
+
+    def test_processing_response_persists_session_and_failure_reopens_once(self):
+        order, _, waiting = self.pending_without_session()
+        path = f"/api/placements/{order['id']}/checkout"
+        with patch("utils.placement_billing.stripe_client") as provider:
+            sessions = provider.return_value.v1.checkout.sessions
+            sessions.create.return_value.to_dict.return_value = waiting
+            sessions.retrieve.return_value.to_dict.return_value = waiting
+            for _ in range(2):
+                result = self.client.post(path, headers=self.employer)
+                self.assertIn("processing", result.json["message"])
+            sessions.create.assert_called_once()
+            sessions.retrieve.assert_called_once_with(waiting["id"])
+        for _ in range(2):
+            self.event("checkout.session.async_payment_failed", waiting)
+        self.event("checkout.session.completed", waiting)
+        with self.app.app_context():
+            row = db.session.get(Placement, order["id"])
+            self.assertEqual((row.status, row.session_id, row.attempt), ("draft", None, 2))
+            self.assertEqual(PlacementPayment.query.count(), 0)
+
+    def test_overlapping_open_response_cannot_replace_recovered_processing_session(self):
+        order, paid, waiting = self.pending_without_session()
+        body = self.event_body("checkout.session.completed", waiting)
+        with patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
+            def late_response():
+                future = pool.submit(self.app.test_client().post, "/api/billing/webhook", **body)
+                self.assertEqual(future.result(timeout=5).status_code, 200)
+                return {**waiting, "id": "cs_test_other", "status": "open"}
+
+            sessions = provider.return_value.v1.checkout.sessions
+            sessions.create.return_value.to_dict.side_effect = late_response
+            result = self.client.post(f"/api/placements/{order['id']}/checkout", headers=self.employer)
+            self.assertEqual(result.status_code, 409)
+            self.assertNotIn("url", result.json)
+        self.event("checkout.session.async_payment_succeeded", paid)
+        self.assertEqual(len(self.client.get("/api/banners").json), 1)
+
+    def test_late_payment_cannot_replace_a_different_session_or_leave_an_orphan_marker(self):
+        order, paid, _ = self.pending_without_session()
+        app = self.hosted_app()
+        locking = Event()
+        with app.app_context():
+            @event.listens_for(db.engine, "before_cursor_execute")
+            def observe(connection, cursor, statement, params, context, many):
+                if statement.lower().startswith("update placement_payment set"):
+                    locking.set()
+
+        body = self.event_body("checkout.session.async_payment_succeeded", paid)
+        path = Path(self.temp.name) / "test.db"
+        with ThreadPoolExecutor(1) as pool:
+            with closing(sqlite3.connect(path)) as writer, writer:
+                writer.execute("UPDATE placement SET session_id = 'cs_test_current' WHERE id = ?", (order["id"],))
+                future = pool.submit(app.test_client().post, "/api/billing/webhook", **body)
+                self.assertTrue(locking.wait(3))
+            self.assertEqual(future.result(timeout=5).status_code, 200)
+        with self.app.app_context():
+            row = db.session.get(Placement, order["id"])
+            self.assertEqual((row.status, row.session_id, row.payment_intent, row.job_id),
+                             ("pending", "cs_test_current", None, None))
+            self.assertEqual(PlacementPayment.query.count(), 0)
+        report = count_activity(path, 0, int(time.time()) + 1, include_confirmations=True)
+        self.assertEqual(sum(report.values()), 1)  # Only the original order.
+
+    def test_stale_checkout_feedback_is_suppressed_during_delayed_payment(self):
+        order = self.draft("standard")
+        paid = self.checkout(order)
+        waiting = {**paid, "payment_status": "unpaid"}
+        with patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
+            sessions = provider.return_value.v1.checkout.sessions
+            path = f"/api/placements/{order['id']}/checkout"
+            for incorrect in ({**waiting, "id": "cs_test_other"}, {**paid, "amount_total": 1},
+                              {**waiting, "client_reference_id": "other"}):
+                sessions.retrieve.return_value.to_dict.return_value = incorrect
+                self.assertEqual(self.client.post(path, headers=self.employer).status_code, 409)
+
+            def settle_before_response():
+                body = self.event_body("checkout.session.async_payment_succeeded", paid)
+                future = pool.submit(self.app.test_client().post, "/api/billing/webhook", **body)
+                self.assertEqual(future.result(timeout=5).status_code, 200)
+                return waiting
+
+            sessions.retrieve.return_value.to_dict.side_effect = settle_before_response
+            result = self.client.post(path, headers=self.employer)
+            self.assertEqual(result.status_code, 409)
+            self.assertNotIn("checkout_attempt", result.json)
+            sessions.create.assert_not_called()
+        self.assertEqual(self.client.get("/api/placements", headers=self.employer).json[0]["status"], "active")
+
     def test_checkout_feedback_follows_the_pending_attempt_only(self):
         order = self.draft("standard")
         self.assertIsNone(order["checkout_attempt"])

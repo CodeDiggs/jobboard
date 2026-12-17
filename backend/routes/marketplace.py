@@ -213,7 +213,9 @@ def webhook():
         abort(400, "Payment notification environment mismatch.")
     kind = event["type"]
     obj = event["data"]["object"]
-    if kind in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
+    if kind == "checkout.session.completed" and obj.get("payment_status") == "unpaid":
+        billing.remember_processing_session(obj)
+    elif kind in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
         billing.fulfill(obj)
     elif kind == "checkout.session.expired" and obj.get("status") == "expired":
         billing.reopen_draft(obj)
