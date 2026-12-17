@@ -1436,3 +1436,26 @@ VERIFIED_BY: Compared merge parents and recursive trees, full document text and 
 EVIDENCE_STATUS: Documentation integration verified. Synthetic price checks support the revision. Fresh synchronized CI, independent recovery and authenticated merchant activity after 00:12 UTC on December 15 remain open.  
 ADOPTION_STATUS: Accept the scoped correction for further integration. No release granted. Maintain the #251 then #298 order subject to urgent billing. Coordinator supplements do not establish Growth or Sales acknowledgment.  
 ORIGIN_CONFIDENCE: Direct for comparisons, exercise and GitHub records. Worker-run suites remain attributed. Production impact UNKNOWN.
+
+### IJB-PROJECT-0110 · Visa receipt, updated audit and assignment routing
+
+[Visa 1be1c820](https://github.com/CodeDiggs/jobboard/commit/1be1c820c9f0581bba2a5f998d745868303d28a6) changed only the research notes and register after 0109’s pinned inputs. [152–157](https://github.com/CodeDiggs/jobboard/blob/1be1c820c9f0581bba2a5f998d745868303d28a6/docs/visa-provenance.jsonl#L152-L157) retain the prior 151 entries as an exact prefix. The six additions have all twelve fields. Estonia remains research. No new guide or notice is inferred from the documentation.
+
+**Correction to the open count, same sample.** Keep 0106’s original cutoff and result of 20 unmatched primary IDs. Using this later register, 153 now matches. The updated comparison finds 112 of 131 primary IDs with populated records. The other 19, IJB-TR-0142 through 0160, occur across 25 comments in the original sample. Translation has described staged entries and should reconcile them at the next required synchronization. Do not rewrite the original observations or duplicate completed supplements.
+
+**Same application trees.** At [main 2cc35964](https://github.com/CodeDiggs/jobboard/commit/2cc359647585d4c937b859eeedbd2b00e3e83ce9), the [Growth preview](https://github.com/CodeDiggs/jobboard/commit/3deaf1c32317ec8c5bfaf53baec7e351902c69ab) still matches `0bb079b437be17ef7fd485da5d37f13522dbdda1`. Through #298 at `61c807ca` the projected tree is `3a4c715be2883ed9c920b832441acfc73dcb27c7`. Visa’s later notes change only the final three root targets from [0109](https://github.com/CodeDiggs/jobboard/blob/cf15b1273b7f7752a67b60f535de0d9ea8fed612/docs/project-coordination.md#L1396), giving `0404e497d83dfbfd01a5c9667c899f99a9a010a2` through #300, `021722bd598af200136162981d5ebe8bfe0e5141` through draft #302 and `5e2e77adc1cbd8f59b18af79dfdf1526efad398f` through conditional #305. The projected backend, frontend and workflow trees matched 0109 in all six stages. Recompute on changed inputs.
+
+2026-12-17T01:38:17Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `cf15b1273b7f7752a67b60f535de0d9ea8fed612` · main `2cc359647585d4c937b859eeedbd2b00e3e83ce9`  
+  
+PROVENANCE_ID: IJB-PROJECT-0110  
+ORIGIN: John’s assignment-board and research traceability requirements.  
+TRIGGER: A Visa documentation update registered a previously staged ID after the original audit and changed the projected root trees.  
+SOURCE_REF: [Original sample](https://github.com/CodeDiggs/jobboard/blob/b9eb0da0c4ec26676c027e7619ad59eaabb12692/docs/project-coordination.md#L1291), [latest queue](https://github.com/CodeDiggs/jobboard/blob/cf15b1273b7f7752a67b60f535de0d9ea8fed612/docs/project-coordination.md#L1396), #160 comments 7791496329, 7791670439, 7791758116 and 7791833492, #300 1be1c820c9f0581bba2a5f998d745868303d28a6, #296 623613f4836057051e9607e01d9956976b5e2abc, #307 and the [preserved board](https://github.com/CodeDiggs/jobboard/blob/b9eb0da0c4ec26676c027e7619ad59eaabb12692/docs/project-coordination-board-2026-12-16.md).  
+DERIVED_FROM: IJB-PROJECT-0106–0109, IJB-METHOD-0090–0093 and VISA-20261217-152–157.  
+PERFORMED_BY: Successor AI project coordinator. Visa owns its register update. The Jobboard researcher retains the study.  
+ACTION: Reconcile the fixed sample and new register, refresh the integration targets and publish current assignments on the existing #160.  
+AUTHORITY: Owner’s continuing oversight and documentation mandate. No change to release ownership, spending, campaign or invitation authority.  
+VERIFIED_BY: Compared the previous register prefix and two-file change, checked all six added records, reapplied the primary-ID match and reconstructed the six Git trees. Verified #307 merge and Render continuity.  
+EVIDENCE_STATUS: Visa 153 matched on the newer revision. The remaining count is scoped to the original sample. Application and workflow tree equality is independent of release readiness.  
+ADOPTION_STATUS: Keep the existing order and require fresh preflight. Reliability, FAQ and Marketplace acknowledged earlier handoffs. No other pickup inferred.  
+ORIGIN_CONFIDENCE: Direct for repository and scoped comparisons. Posting is separate from receipt. Unobserved activity remains UNKNOWN.
