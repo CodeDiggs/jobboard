@@ -52,12 +52,14 @@ class CountryDirectoryTests(unittest.TestCase):
         self.assertEqual([b["name"] for b in directory["MX"]["boards"][:3]], ["Indeed", "Computrabajo", "OCC"])
         self.assertEqual(directory["DE"]["boards"][0]["name"], "Bundesagentur für Arbeit Jobsuche")
         country_referrals = (
-            ("AL", "albania"), ("BF", "burkina-faso"), ("BJ", "benin"),
+            ("AL", "albania"), ("BF", "burkina-faso"), ("BI", "burundi"),
+            ("BJ", "benin"), ("DZ", "algeria"),
             ("FM", "micronesia"), ("GE", "georgia"), ("GM", "gambia"),
-            ("GN", "guinea"), ("HN", "honduras"), ("LA", "laos"),
-            ("LK", "sri-lanka"), ("MG", "madagascar"), ("MM", "myanmar"),
-            ("MN", "mongolia"), ("MY", "malaysia"), ("PS", "state-of-palestine"),
-            ("TJ", "tajikistan"),
+            ("GN", "guinea"), ("HN", "honduras"), ("KZ", "kazakhstan"),
+            ("LA", "laos"), ("LK", "sri-lanka"), ("MA", "morocco"),
+            ("MG", "madagascar"), ("MM", "myanmar"), ("MR", "mauritania"),
+            ("MY", "malaysia"), ("PS", "state-of-palestine"),
+            ("RS", "serbia"), ("TJ", "tajikistan"),
         )
         for code, slug in country_referrals:
             with self.subTest(country=code):
@@ -69,6 +71,10 @@ class CountryDirectoryTests(unittest.TestCase):
                 self.assertIs(partner[0]["referral_only"], True)
                 self.assertEqual((country["count"], country["available_collection"]), (0, None))
                 self.assertEqual(country["has_domestic_source"], code in {"GN", "LK", "MY"})
+        mongolia = {board["url"] for board in directory["MN"]["boards"]}
+        self.assertIn("https://www.zangia.mn/", mongolia)
+        self.assertIn("https://humanitairejobs.org/en/country/mongolia/", mongolia)
+        self.assertFalse(any("unvacancies.org" in url for url in mongolia))
         self.assertFalse(any("suli.gl" in board["url"] for board in directory["GL"]["boards"]))
         self.assertFalse(any("debswana" in board["url"] for board in directory["BW"]["boards"]))
         guernsey = directory["GG"]

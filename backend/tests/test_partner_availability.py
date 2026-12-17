@@ -205,11 +205,20 @@ class PartnerAvailabilityTests(unittest.TestCase):
         self.assertIn(("HK", "Jobee"), pairs)
         self.assertIn(("GH", UN), pairs)
         self.assertFalse(any(code in ("IR", "LK", "BF", "GL") for code, *_ in routes))
-        for code in ("BJ", "GM", "HN", "LA", "MG", "MM", "MN", "MY", "TJ"):
-            self.assertNotIn((code, UN), pairs)
-        # Even without tracking parameters a referral is ineligible for a widget.
-        referral = {"url": "https://unvacancies.org/jobs/location/benin", "referral_only": True}
-        self.assertEqual(list(widget_routes({"BJ": [referral]})), [])
+
+    def test_country_referrals_stay_out_of_refresh_without_tracking_parameters(self):
+        # A link's status must protect it even if its URL matches the widget pattern.
+        boards = directory_boards()
+        for code, entries in boards.items():
+            referrals = [dict(board, url=board["url"].split("?", 1)[0])
+                         for board in entries if board.get("referral_only")]
+            if not referrals:
+                continue
+            with self.subTest(country=code):
+                self.assertEqual(list(widget_routes({code: referrals})), [])
+        # Mali has a national referral and a separate, approved city widget.
+        routes = widget_routes({"ML": boards["ML"]})
+        self.assertEqual([(publisher, slug) for _, publisher, slug, _ in routes], [(UN, "bamako")])
 
     def test_partner_and_website_visibility_tracks_expiry_and_withdrawal(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
