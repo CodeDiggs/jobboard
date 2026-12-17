@@ -233,7 +233,7 @@ def checkout_session(order, *, expected_mode):
     session_id = session.get("id")
     if not isinstance(session_id, str) or not session_id or (saved_session_id and saved_session_id != session_id):
         abort(409, "This placement has changed. Refresh your placements.")
-    if session.get("status") in ("complete", "expired") and session.get("client_reference_id") != key:
+    if session.get("client_reference_id") != key:
         abort(409, "This placement has changed. Refresh your placements.")
     if session.get("status") == "expired":
         reopen_draft(session)
@@ -241,7 +241,7 @@ def checkout_session(order, *, expected_mode):
         abort(409, "The previous checkout expired. Open checkout again.")
     processing = session.get("status") == "complete" and session.get("payment_status") == "unpaid"
     if processing:
-        if not completed_order(session):
+        if not priced_pending_order(session, status="complete"):
             abort(409, "This placement has changed. Refresh your placements.")
     elif session.get("status") == "complete":
         if not fulfill(session):
@@ -250,6 +250,10 @@ def checkout_session(order, *, expected_mode):
         return {"message": "Checkout completed. Refresh your placements for its status.", "checkout_attempt": attempt}
     elif session.get("status") != "open" or not stripe_url(session.get("url"), {"checkout.stripe.com"}):
         abort(503, "A hosted checkout could not be opened.")
+    # A restored ID can point to a real open session for different terms. Check
+    # the same reservation and price as fulfillment before saving or sharing it.
+    elif session.get("payment_status") != "unpaid" or not priced_pending_order(session, status="open"):
+        abort(409, "A hosted checkout could not be opened.")
     if saved_session_id:
         # The provider read may have overlapped an expiry or payment. Recheck in a fresh transaction.
         db.session.commit()
@@ -279,9 +283,12 @@ def save_pending_session(key, attempt, session_id):
 
 
 def session_order(session):
-    meta = session.get("metadata") or {}
-    order = db.session.get(Placement, meta.get("placement")) if meta.get("placement") else None
-    if (not order or session.get("client_reference_id") != order.id or session.get("mode") != "payment"
+    meta = session.get("metadata")
+    key = session.get("client_reference_id")
+    if not isinstance(key, str) or not isinstance(meta, dict) or meta.get("placement") != key:
+        return None
+    order = db.session.get(Placement, key)
+    if (not order or session.get("mode") != "payment"
             or session.get("livemode") is not (stripe_mode() == "live")
             or not isinstance(session.get("id"), str) or not session["id"] or str(order.attempt) != meta.get("attempt")
             or (order.session_id and order.session_id != session["id"])):
@@ -289,10 +296,11 @@ def session_order(session):
     return order
 
 
-def completed_order(session):
+def priced_pending_order(session, *, status):
     order = session_order(session)
-    if (order and order.status == "pending" and session.get("status") == "complete"
-            and session.get("currency") == "usd" and session.get("amount_total") == order.amount):
+    if (order and order.status == "pending" and session.get("status") == status
+            and session.get("currency") == "usd" and type(session.get("amount_total")) is int
+            and session["amount_total"] == order.amount):
         return order
     return None
 
@@ -300,7 +308,7 @@ def completed_order(session):
 def remember_processing_session(session):
     # A recovered reservation may predate the original checkout response. A signed
     # completion can recover the link before settlement without granting a placement.
-    order = completed_order(session)
+    order = priced_pending_order(session, status="complete")
     if order and not order.session_id and session.get("payment_status") == "unpaid":
         save_pending_session(order.id, order.attempt, session["id"])
 
@@ -327,7 +335,7 @@ def lock_payment(intent):
 
 
 def fulfill(session):
-    order = completed_order(session)
+    order = priced_pending_order(session, status="complete")
     intent = session.get("payment_intent")
     if not order or not isinstance(intent, str) or not intent or session.get("payment_status") != "paid":
         return False

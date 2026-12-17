@@ -8,7 +8,7 @@ from playwright.sync_api import expect
 from marketplace_consent import login, register, run_browser_case
 from agreed_client import agreed_client
 from extensions import db
-from test_marketplace import signed_test_event
+from test_marketplace import open_checkout_session, signed_test_event
 from utils import placement_billing
 
 
@@ -112,9 +112,7 @@ def exercise_delayed_confirmation(browser, origin, app):
         sessions = stripe.checkout.sessions
         pending = {}
         for key in (order, other):
-            session = dict(id="cs_live_" + key, mode="payment", livemode=True, status="open",
-                           url="https://checkout.stripe.com/c/pay/fixture", client_reference_id=key,
-                           metadata={"placement": key, "attempt": "1"})
+            session = open_checkout_session(key, app.config["PLACEMENT_PRICES"]["standard"], "cs_live_" + key, live=True)
             sessions.create.return_value.to_dict.return_value = session
             path = f"/api/placements/{key}/checkout"
             assert api.post(path, headers=owner, json={"checkout_mode": "live"}).status_code == 200
@@ -184,8 +182,8 @@ def exercise_unseen_retry(browser, origin, app):
     api, owner, password, key = employer_draft(app, "two-tabs")
     checkout = f"/api/placements/{key}/checkout"
     destination = "https://checkout.stripe.com/c/pay/fixture"
-    session = dict(id="cs_live_first", mode="payment", livemode=True, status="open", url=destination,
-                   client_reference_id=key, metadata={"placement": key, "attempt": "1"})
+    session = open_checkout_session(key, app.config["PLACEMENT_PRICES"]["standard"], "cs_live_first",
+                                    live=True, url=destination)
     processing = "Stripe is processing your payment. Your placement will update when it settles."
     with browser.new_context(locale="en-US", viewport={"width": 390, "height": 844}) as mobile, \
             browser.new_context(locale="en-US") as desktop, \
@@ -314,9 +312,8 @@ def exercise_draft_review(browser, origin, app):
         expect(button).to_be_enabled()
         stripe = provider.return_value.v1
         stripe.customers.create.return_value.id = "cus_reviewed"
-        stripe.checkout.sessions.create.return_value.to_dict.return_value = {
-            "id": "cs_live_reviewed", "livemode": True, "status": "open", "url": destination,
-        }
+        stripe.checkout.sessions.create.return_value.to_dict.return_value = open_checkout_session(
+            key, app.config["PLACEMENT_PRICES"]["standard"], "cs_live_reviewed", live=True, url=destination)
         follow(page, "Open checkout", checkout, "POST", destination)
         assert writes == ["POST", "PUT", "PUT", "PUT", "POST"]
         saved, = api.get("/api/placements", headers=owner).json
@@ -364,10 +361,8 @@ def exercise_mode_change(browser, origin, app):
             expect(sandbox).to_have_count(0)
             stripe = provider.return_value.v1
             stripe.customers.create.return_value.id = "cus_live_fixture"
-            stripe.checkout.sessions.create.return_value.to_dict.return_value = {
-                "id": "cs_live_fixture", "livemode": True, "mode": "payment", "status": "open", "url": checkout,
-                "client_reference_id": order, "metadata": {"placement": order, "attempt": "1"},
-            }
+            stripe.checkout.sessions.create.return_value.to_dict.return_value = open_checkout_session(
+                order, app.config["PLACEMENT_PRICES"]["standard"], "cs_live_fixture", live=True, url=checkout)
             follow(page, "Open checkout", endpoint, "POST", checkout)
             stripe.checkout.sessions.create.assert_called_once()
             saved = api.get("/api/placements", headers=owner).json[0]
@@ -416,8 +411,7 @@ def exercise(browser, origin, app):
     checkout = "https://checkout.stripe.com/c/pay/fixture"
     invoice = "https://invoice.stripe.com/i/fixture"
     portal = "https://billing.stripe.com/p/session/fixture"
-    session = dict(id="cs_test_fixture", mode="payment", livemode=False, status="open",
-                   url=checkout, client_reference_id=order, metadata={"placement": order, "attempt": "1"})
+    session = open_checkout_session(order, draft.json["amount"], "cs_test_fixture", url=checkout)
     context = browser.new_context(locale="en-US")
     try:
         # All provider traffic is intercepted. The board and its authenticated endpoints run normally.
@@ -439,11 +433,21 @@ def exercise(browser, origin, app):
             stripe = provider.return_value.v1
             stripe.customers.create.return_value.id = "cus_ui_fixture"
             stripe.checkout.sessions.create.return_value.to_dict.return_value = session
+            follow(page, "Open checkout", path + "/checkout", "POST", checkout)
+            page.goto(desk)
+            # The saved session ID matches, but the provider's total has changed.
+            stripe.checkout.sessions.retrieve.return_value.to_dict.return_value = {**session, "amount_total": 5900}
+            with page.expect_response(path + "/checkout") as mismatch:
+                checkout_button.click()
+            assert mismatch.value.status == 409 and "url" not in mismatch.value.json()
+            expect(page).to_have_url(desk)
+            expect(page.get_by_text("A hosted checkout could not be opened.", exact=True)).to_be_visible()
+            stripe.checkout.sessions.retrieve.assert_called_once_with(session["id"])
             stripe.checkout.sessions.retrieve.return_value.to_dict.return_value = session
-            for _ in range(2):
-                follow(page, "Open checkout", path + "/checkout", "POST", checkout)
-                page.goto(desk)
+            follow(page, "Open checkout", path + "/checkout", "POST", checkout)
+            page.goto(desk)
             stripe.checkout.sessions.create.assert_called_once()
+            assert stripe.checkout.sessions.retrieve.call_count == 2
             expect(page.get_by_role("button", name="Invoice or receipt")).to_have_count(0)
 
             paid = {**session, "status": "complete", "payment_status": "paid", "currency": "usd",
@@ -482,7 +486,7 @@ if __name__ == "__main__":
     run_browser_case(exercise_delayed_confirmation)
     run_browser_case(exercise_unseen_retry)
     run_browser_case(exercise_draft_review)
-    print("Passed employer checkout readiness, retry, invoice, billing history and refund controls.")
+    print("Passed employer checkout readiness, total mismatch, retry, invoice, billing history and refund controls.")
     print("Passed stale live and test dashboards, draft preservation, and deliberate checkout after a mode change.")
     print("Passed recovery of employer reads during replacement without replaying checkout.")
     print("Passed delayed confirmation, failed payment and a fresh retry with two pending orders.")

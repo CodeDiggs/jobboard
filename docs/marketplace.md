@@ -44,6 +44,10 @@ A delayed payment keeps the draft locked until Stripe confirms settlement. A sig
 
 ### Recover a delayed checkout
 
+Before showing a payment link, the board checks the [Checkout Session](https://docs.stripe.com/api/checkout/sessions/object) against the pending order. The placement reference, metadata, attempt, payment mode, live or test environment, USD currency and saved price must agree. The session must be open and unpaid. This applies to a first checkout, a repeated request after a lost response and a stored session retrieved from Stripe.
+
+If a session conflicts with the order, the board withholds the link and keeps the reservation pending. Compare the provider record with the saved order before retrying. A refused link alone cannot establish whether an earlier payment went through.
+
 A backup can contain a pending order saved just before the board recorded its Checkout Session ID. When the board receives a signed completion with payment still pending, it can recover that ID after matching the placement, attempt, payment mode, USD currency and saved price. The same check applies to a processing response from Checkout. Opening checkout again retrieves the saved session. Publication waits for confirmed payment.
 
 1. Keep a restored board offline until you have reconciled any missing session IDs and later payment events with the merchant records. A missing ID alone cannot tell you whether a payment is in progress. [Stripe’s retry guidance](https://docs.stripe.com/api/idempotent_requests) explains why reusing an old request key cannot guarantee the same session indefinitely.

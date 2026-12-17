@@ -56,6 +56,12 @@ def provider_response(status, body, **headers):
     return response
 
 
+def open_checkout_session(key, amount, session_id, *, live=False, url="https://checkout.stripe.com/c/pay/fixture"):
+    return dict(object="checkout.session", id=session_id, livemode=live, mode="payment", status="open",
+                payment_status="unpaid", currency="usd", amount_total=amount, url=url,
+                client_reference_id=key, metadata={"placement": key, "attempt": "1"})
+
+
 class MarketplaceTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()
@@ -84,8 +90,7 @@ class MarketplaceTests(unittest.TestCase):
         return r.json
 
     def checkout(self, order):
-        session = dict(id="cs_test_" + order["id"], livemode=False, mode="payment", status="open", url="https://checkout.stripe.com/c/pay/test",
-                       client_reference_id=order["id"], metadata={"placement": order["id"], "attempt": "1"})
+        session = open_checkout_session(order["id"], order["amount"], "cs_test_" + order["id"])
         with patch("utils.placement_billing.stripe.StripeClient") as client:
             client.return_value.v1.customers.create.return_value.id = "cus_purchaser"
             sessions = client.return_value.v1.checkout.sessions
@@ -248,7 +253,7 @@ class MarketplaceTests(unittest.TestCase):
                 patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
             api = provider.return_value.v1
             api.customers.create.return_value.id = "cus_fixture"
-            checkout = dict(id="cs_test_fixture", livemode=False, status="open", url="https://checkout.stripe.com/c/pay/test")
+            checkout = open_checkout_session(order["id"], order["amount"], "cs_test_fixture")
             api.checkout.sessions.create.return_value.to_dict.return_value = checkout
             refresh = pool.submit(hosted_refresh.refresh_due, app, group="bulk", retry_after=retry)
             self.assertTrue(writing.wait(5))
@@ -299,8 +304,8 @@ class MarketplaceTests(unittest.TestCase):
                 patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
             api = provider.return_value.v1
             api.customers.create.return_value.id = "cus_fixture"
-            api.checkout.sessions.create.return_value.to_dict.return_value = dict(
-                id="cs_test_fixture", livemode=False, status="open", url="https://checkout.stripe.com/c/pay/test")
+            api.checkout.sessions.create.return_value.to_dict.return_value = open_checkout_session(
+                order["id"], order["amount"], "cs_test_fixture")
             writer = pool.submit(replacement)
             self.assertTrue(locked.wait(5))
             self.assertTrue(reader.get("/api/plans").json["checkout_ready"])
@@ -317,8 +322,7 @@ class MarketplaceTests(unittest.TestCase):
         order = self.draft("standard")
         path = f"/api/placements/{order['id']}/checkout"
         customer = provider_response(200, {"object": "customer", "id": "cus_fixture"})
-        opened = provider_response(200, dict(object="checkout.session", id="cs_test_fixture",
-            status="open", livemode=False, url="https://checkout.stripe.com/c/pay/test"))
+        opened = provider_response(200, open_checkout_session(order["id"], order["amount"], "cs_test_fixture"))
         unavailable = provider_response(503, {"error": {"type": "api_error", "message": "Busy"}},
                                         **{"Stripe-Should-Retry": "true"})
 
@@ -372,8 +376,7 @@ class MarketplaceTests(unittest.TestCase):
             key = req.headers["Idempotency-Key"]
             attempts.append((key, req.body))
             if key not in sessions:
-                sessions[key] = dict(object="checkout.session", id="cs_test_lost", livemode=False,
-                                     status="open", url="https://checkout.stripe.com/c/pay/test")
+                sessions[key] = open_checkout_session(order["id"], order["amount"], "cs_test_lost")
                 raise requests.ReadTimeout("The provider saved the session before the response was lost")
             return provider_response(200, sessions[key])
 
@@ -394,15 +397,15 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertEqual(db.session.query(PlacementPayment).count(), 0)
 
     def test_stripe_transport_legacy_parameters_require_a_second_action_for_that_attempt(self):
-        key = self.draft("standard")["id"]
+        order = self.draft("standard")
+        key = order["id"]
         path = f"/api/placements/{key}/checkout"
         with self.app.app_context():
             db.session.get(Placement, key).status = "pending"
             db.session.commit()
         customer = provider_response(200, {"object": "customer", "id": "cus_fixture"})
         conflict = provider_response(400, {"error": {"type": "idempotency_error", "message": "Conflict"}})
-        existing = provider_response(200, dict(object="checkout.session", id="cs_test_existing", livemode=False,
-                                              status="open", url="https://checkout.stripe.com/c/pay/test"))
+        existing = provider_response(200, open_checkout_session(key, order["amount"], "cs_test_existing"))
         with patch.object(requests.adapters.HTTPAdapter, "send", side_effect=[customer, conflict, existing]) as send:
             result = self.client.post(path, headers=self.employer)
             self.assertEqual(result.status_code, 409)
@@ -610,6 +613,63 @@ class MarketplaceTests(unittest.TestCase):
             self.assertEqual(restored.status, "reversed")
             self.assertIsNone(restored.job_id)
             self.assertTrue(db.session.get(PlacementPayment, paid["payment_intent"]).reversed)
+
+    def test_new_checkout_rejects_wrong_order_before_saving_the_session(self):
+        order = self.draft("standard")
+        other = self.draft("standard")
+        path = f"/api/placements/{order['id']}/checkout"
+        existing = self.checkout(other)
+        wrong = open_checkout_session(other["id"], other["amount"], existing["id"])
+        right = open_checkout_session(order["id"], order["amount"], "cs_test_right")
+        with patch("utils.placement_billing.stripe_client") as provider:
+            api = provider.return_value.v1
+            sessions = api.checkout.sessions
+            sessions.create.return_value.to_dict.side_effect = [wrong, right]
+            response = self.client.post(path, headers=self.employer)
+            self.assertEqual(response.status_code, 409)
+            self.assertNotIn("url", response.json)
+            sessions.create.assert_called_once()
+            with self.app.app_context():
+                pending = db.session.get(Placement, order["id"])
+                self.assertEqual((pending.status, pending.session_id, pending.attempt), ("pending", None, 1))
+                untouched = db.session.get(Placement, other["id"])
+                self.assertEqual((untouched.status, untouched.session_id), ("pending", existing["id"]))
+            self.assertEqual(self.client.post(path, headers=self.employer).json, {"url": right["url"]})
+            first, retry = sessions.create.call_args_list
+            self.assertEqual(first, retry)
+            api.customers.create.assert_not_called()
+            sessions.retrieve.assert_not_called()
+
+    def test_resume_checks_open_checkout_terms_and_identity_before_returning_a_link(self):
+        order = self.draft("standard")
+        key = order["id"]
+        path = f"/api/placements/{key}/checkout"
+        saved = self.checkout(order)
+        opened = open_checkout_session(key, order["amount"], saved["id"])
+        mismatches = [
+            {"client_reference_id": "other"}, {"metadata": {"placement": "other", "attempt": "1"}},
+            {"metadata": {"placement": key, "attempt": "2"}}, {"metadata": None}, {"metadata": ["invalid"]},
+            {"mode": "subscription"}, {"currency": "eur"}, {"amount_total": order["amount"] + 1},
+            {"amount_total": None}, {"amount_total": float(order["amount"])},
+            {"payment_status": "paid"}, {"payment_status": "no_payment_required"},
+        ]
+        with patch("utils.placement_billing.stripe_client") as provider:
+            sessions = provider.return_value.v1.checkout.sessions
+            for changes in mismatches:
+                with self.subTest(changes=changes):
+                    sessions.retrieve.return_value.to_dict.return_value = {**opened, **changes}
+                    response = self.client.post(path, headers=self.employer)
+                    self.assertEqual(response.status_code, 409)
+                    self.assertNotIn("url", response.json)
+                    self.assertNotIn(opened["id"], response.get_data(as_text=True))
+            sessions.retrieve.return_value.to_dict.return_value = opened
+            self.assertEqual(self.client.post(path, headers=self.employer).json, {"url": opened["url"]})
+            self.assertEqual(sessions.retrieve.call_count, len(mismatches) + 1)
+            sessions.create.assert_not_called()
+        with self.app.app_context():
+            row = db.session.get(Placement, key)
+            self.assertEqual((row.status, row.attempt, row.session_id, row.job_id), ("pending", 1, saved["id"], None))
+            self.assertEqual(PlacementPayment.query.count(), 0)
 
     def test_resume_saved_checkout_while_catalog_transaction_is_open(self):
         order = self.draft("standard")
@@ -841,7 +901,7 @@ class MarketplaceTests(unittest.TestCase):
             self.assertEqual(current(), ("draft", None))
             second = {**paid, "id": "cs_test_retry", "payment_intent": "pi_retry",
                       "metadata": {"placement": order["id"], "attempt": "2"}}
-            sessions.create.return_value.to_dict.return_value = {**second, "status": "open"}
+            sessions.create.return_value.to_dict.return_value = {**second, "status": "open", "payment_status": "unpaid"}
             self.assertEqual(self.client.post(path, headers=self.employer).json, {"url": second["url"]})
             self.assertEqual(current(), ("pending", 2))
             sessions.retrieve.return_value.to_dict.return_value = second
@@ -1249,6 +1309,7 @@ class MarketplaceTests(unittest.TestCase):
         order = self.draft("spotlight")
         paid = self.checkout(order)
         self.event("checkout.session.completed", paid)
+        _, _, waiting = self.pending_without_session()
         job = self.client.get("/api/banners").json[0]["job_id"]
         control = self.register("still-consenting", "seeker")
         applications = f"/api/placements/{order['id']}/applications"
@@ -1261,6 +1322,7 @@ class MarketplaceTests(unittest.TestCase):
             return sent.json["id"]
 
         withdrawn, retained = submit(self.seeker, 1), submit(control, 2)
+        withdrawn_file = f"{applications}/{withdrawn}/resume"
         control_file = f"{applications}/{retained}/resume"
         expected_pdf = self.client.get(control_file, headers=self.employer).data
         self.assertTrue(expected_pdf.startswith(b"%PDF-"))
@@ -1273,28 +1335,33 @@ class MarketplaceTests(unittest.TestCase):
             refund = {"refunded": True, "payment_intent": paid["payment_intent"]}
             for kind, obj in (("charge.refunded", refund), ("charge.refunded", refund),
                               ("checkout.session.completed", paid),
+                              ("checkout.session.completed", waiting),
                               ("charge.dispute.created", {"payment_intent": "pi_fixture_unfulfilled"})):
                 self.assertEqual(client.post("/api/billing/webhook", **signed_test_event(kind, obj)).status_code, 200)
 
         self.snapshot(candidate)
         apply_changes(self.client)
         self.snapshot(reference)
-        before = [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)]
-        differences = compare_restore(reference, candidate)
-        self.assertEqual({k: v for k, v in differences.items() if v}, {
+        changes = {
             "candidate_only_application_grants": 1,
             "candidate_only_unreversed_payments": 1,
             "candidate_only_paid_placements": 1,
             "reference_only_reversed_payments": 2,
             "reference_only_reversed_placements": 1,
-        })
-        self.assertEqual(before, [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)])
+        }
+        self.check_restore_counts(changes)
+        options = ("--include-listing-content", "--include-pending-checkouts")
+        self.check_restore_counts({**changes, "candidate_only_paid_listing_content": 1,
+                                   "candidate_only_pending_checkouts": 1, "reference_only_pending_checkouts": 1,
+                                   "candidate_pending_review": 1}, *options)
 
         restored = create_app({**self.app.config, "SQLALCHEMY_DATABASE_URI": "sqlite:///" + str(candidate)})
         client = agreed_client(restored)
+        # An isolated pre-withdrawal copy still grants access until the later changes are replayed.
+        self.assertEqual(client.get(withdrawn_file, headers=self.employer).status_code, 200)
         apply_changes(client)
-        self.assertFalse(any(compare_restore(reference, candidate).values()))
-        self.assertEqual(client.get(f"{applications}/{withdrawn}/resume", headers=self.employer).status_code, 404)
+        self.check_restore_counts({}, *options)
+        self.assertEqual(client.get(withdrawn_file, headers=self.employer).status_code, 404)
         self.assertEqual(client.get(control_file, headers=self.employer).data, expected_pdf)
         self.assertEqual(client.get(f"/api/jobs/{job}").status_code, 404)
         self.assertEqual(client.get("/api/banners").json, [])
