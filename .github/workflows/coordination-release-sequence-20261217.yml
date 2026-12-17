@@ -1,0 +1,201 @@
+name: Coordinator release sequence 0101
+on:
+  push:
+    branches: [coordination/project-oversight]
+    paths: ['.github/workflows/coordination-release-sequence-20261217.yml']
+permissions:
+  contents: read
+jobs:
+  staged:
+    if: github.repository == 'CodeDiggs/jobboard' && startsWith(github.event.head_commit.message, '[IJB-PROJECT-0101]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        through: [298, 305]
+    env:
+      THROUGH: ${{ matrix.through }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble pinned changes in a disposable local checkout
+        run: |
+          set -euo pipefail
+          base=3b60d7c0f89d4d53e97e04a838610876055839ab
+          cd "$GITHUB_WORKSPACE"
+          git worktree add --detach "$RUNNER_TEMP/candidate" "$base"
+          cd "$RUNNER_TEMP/candidate"
+          while read -r number ancestor head; do
+            test "$(git merge-base "$base" "$head")" = "$ancestor"
+            git diff --full-index --binary "$ancestor" "$head" -- | git apply --3way --index -
+            echo "Applied #$number $head"
+            if [ "$number" = 251 ]; then
+              test "$(git write-tree)" = "$(git merge-tree --write-tree "$base" "$head")"
+              echo "Growth matches independent Git merge"
+            fi
+            if [ "$number" = "$THROUGH" ]; then break; fi
+          done <<'PINS'
+          251 a96f3e54a6b63db07698c1a522cd82b373cfc936 c960291f28a97d68aa060fd0e6a96fb25d608f0c
+          298 3b60d7c0f89d4d53e97e04a838610876055839ab 5a4d076d417298553dc4a1390ae453c4f9746935
+          296 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d 623613f4836057051e9607e01d9956976b5e2abc
+          300 3b60d7c0f89d4d53e97e04a838610876055839ab ec876aee00017d89c9af8705316b912727a2c7b8
+          302 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d 45508b8fa012682437da53dc909e2df8654a9063
+          305 3b60d7c0f89d4d53e97e04a838610876055839ab b6a4b18aeee2126deb03410735d1b06742c8b1aa
+          PINS
+          test "$number" = "$THROUGH"
+          test -z "$(git ls-files -u)"
+          git diff --exit-code
+          tree=$(git write-tree)
+          echo "Snapshot $THROUGH root=$tree backend=$(git rev-parse "$tree":backend) frontend=$(git rev-parse "$tree":jobboard-frontend)"
+          if [ "$THROUGH" = 305 ]; then
+            test "$(git hash-object backend/data/visa_guides.json)" = "$(git rev-parse ec876aee00017d89c9af8705316b912727a2c7b8:backend/data/visa_guides.json)"
+            test "$(git hash-object backend/tests/test_local_mission_vacancies.py)" = "$(git rev-parse b6a4b18aeee2126deb03410735d1b06742c8b1aa:backend/tests/test_local_mission_vacancies.py)"
+          fi
+          test "$(git hash-object backend/utils/placement_billing.py)" = "$(git rev-parse f2b50f330bab4cdd0738a2794b899fbe91e46635:backend/utils/placement_billing.py)"
+          test "$(git hash-object backend/scripts/check_marketplace_restore.py)" = "854f05100c35244b56798f786a105390129427b2"
+      - name: Build from the lockfile and prepare local suites
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/candidate"
+          python -m pip install --quiet -r requirements.txt 'psycopg[binary]==3.3.10'
+          npm --prefix jobboard-frontend ci --include=dev --no-audit --no-fund
+          npm --prefix jobboard-frontend run build
+          python -m playwright install chromium
+      - name: Replay delayed checkout, repeated settlement, stale failure and refunds on isolated SQLite fixtures
+        id: replay
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/replay.py" <<'PY'
+          import sys
+          from unittest.mock import patch
+          from test_marketplace import MarketplaceTests, Placement, PlacementPayment, Job, db
+          
+          stage = sys.argv[1]
+          baseline = stage in ("serving-source", "previous")
+          def check(plan, reverse_first=False):
+              case = MarketplaceTests()
+              try:
+                  case.setUp()
+                  order = case.draft(plan, "" if plan == "sponsor" else "US")
+                  paid = case.checkout(order)
+                  key = order["id"]
+                  waiting = dict(paid, payment_status="unpaid")
+                  with case.app.app_context():
+                      db.session.get(Placement, key).session_id = None
+                      db.session.commit()
+                  confirm = "checkout.session.completed"
+                  succeeded = "checkout.session.async_payment_succeeded"
+                  refund = {"payment_intent": paid["payment_intent"], "refunded": True}
+                  case.event(confirm, waiting)
+                  case.event(confirm, waiting)
+                  with patch("utils.placement_billing.stripe_client") as client:
+                      sessions = client.return_value.v1.checkout.sessions
+                      sessions.retrieve.return_value.to_dict.return_value = waiting
+                      sessions.create.return_value.to_dict.return_value = dict(waiting, id="cs_test_alternate", status="open")
+                      result = case.client.post("/api/placements/" + key + "/checkout", headers=case.employer)
+                      case.assertEqual(result.status_code, 200)
+                      calls = (sessions.create.call_count, sessions.retrieve.call_count)
+                      case.assertEqual(calls, (1, 0) if baseline else (0, 1))
+                      case.assertEqual("url" in result.json, baseline)
+                      if not baseline:
+                          sessions.retrieve.assert_called_once_with(paid["id"])
+                  def counts():
+                      with case.app.app_context():
+                          row = db.session.get(Placement, key)
+                          case.assertEqual(row.attempt, 1)
+                          case.assertEqual(row.session_id, "cs_test_alternate" if baseline else paid["id"])
+                          status, payments, jobs = row.status, PlacementPayment.query.count(), Job.query.count() - 1
+                      banners = len(case.client.get("/api/banners").json)
+                      public = case.client.get("/api/jobs?page=1").json["total"] - 1
+                      return status, payments, jobs, public, banners
+                  case.assertEqual(counts(), ("pending", 0, 0, 0, 0))
+                  if reverse_first:
+                      case.event("charge.refunded", refund)
+                  case.event(succeeded, paid)
+                  first = counts()
+                  case.event(succeeded, paid)
+                  case.event(confirm, waiting)
+                  case.event("checkout.session.async_payment_failed", waiting)
+                  case.assertEqual(counts(), first)
+                  job = int(plan != "sponsor")
+                  banner = int(plan != "standard")
+                  expected = ("pending", 0, 0, 0, 0) if baseline else ("active", 1, job, job, banner)
+                  if reverse_first:
+                      expected = ("reversed", 1, 0, 0, 0)
+                  case.assertEqual(first, expected)
+                  if not baseline:
+                      case.event("charge.refunded", refund)
+                      case.event(succeeded, paid)
+                      case.assertEqual(counts(), ("reversed", 1, 0 if reverse_first else job, 0, 0))
+                  print("REPLAY", stage, plan, "refund-first" if reverse_first else "settlement-first",
+                        "create/retrieve", *calls, "status/payments/jobRows/visibleJobs/banners", *first, "OK")
+              finally:
+                  case.doCleanups()
+          
+          with patch("requests.sessions.Session.send", side_effect=AssertionError("network disabled for payment replay")):
+              for plan in ("standard", "spotlight", "sponsor"):
+                  check(plan)
+                  if not baseline:
+                      check(plan, reverse_first=True)
+          PY
+          run_replay() {
+            (cd "$RUNNER_TEMP/$1/backend" && PYTHONPATH=.:tests python -B "$RUNNER_TEMP/replay.py" "$2")
+          }
+          if [ "$THROUGH" = 298 ]; then
+            git worktree add --detach "$RUNNER_TEMP/serving-source" 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+            git worktree add --detach "$RUNNER_TEMP/previous" 14294b11853c7db9bf889d8c32eec91906ea6788
+            run_replay serving-source serving-source
+            run_replay previous previous
+          fi
+          run_replay candidate "through-$THROUGH"
+      - name: Check stages individually and run full discovery on the final combination
+        id: backend
+        if: success() || failure() && steps.replay.outcome == 'failure'
+        env:
+          JOBBOARD_TEST_NEURAL_MODELS: '1'
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/candidate/backend"
+          if [ "$THROUGH" = 305 ]; then
+            python -m unittest discover -v -s tests
+          else
+            python -m unittest discover -v -s tests -p 'test_marketplace*.py'
+            for group in listings visitor_terms billing_release publisher_updates live_updates neural_translation_constraints visa_directory; do
+              python -m unittest discover -v -s tests -p "test_$group.py"
+            done
+          fi
+      - name: Verify applicant links and checkout transitions against local fixtures
+        if: always() && !cancelled() && (steps.backend.outcome == 'failure' || steps.backend.outcome == 'success')
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/candidate"
+          status=0
+          suites='vacancy_links hanoi_campaign marketplace_consent marketplace_checkout marketplace_placements'
+          if [ "$THROUGH" != 251 ]; then suites="$suites account_appearance"; fi
+          if [ "$THROUGH" = 305 ]; then suites="$suites faq_browser reading_language marketplace_storage"; fi
+          for suite in $suites; do
+            if python -u "jobboard-frontend/tests/$suite.py"; then
+              echo "PASSED $suite"
+            else
+              echo "FAILED $suite"
+              status=1
+            fi
+          done
+          if [ "$THROUGH" = 305 ]; then
+            if python -u jobboard-frontend/tests/live_visa_directory.py --local; then
+              echo 'PASSED visa_local'
+            else
+              echo 'FAILED visa_local'
+              status=1
+            fi
+          fi
+          exit "$status"
