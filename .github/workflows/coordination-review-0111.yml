@@ -1,0 +1,111 @@
+name: Coordinator integrated checkout and receipt checks 0111
+on:
+  push:
+    branches: [coordination/project-oversight]
+    paths: ['.github/workflows/coordination-review-0111.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.repository == 'CodeDiggs/jobboard' && startsWith(github.event.head_commit.message, '[IJB-PROJECT-0111]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Recreate the two current application trees in a disposable checkout
+        run: |
+          set -euo pipefail
+          base=2cc359647585d4c937b859eeedbd2b00e3e83ce9
+          git worktree add --detach "$RUNNER_TEMP/pair" "$base"
+          cd "$RUNNER_TEMP/pair"
+          growth=c960291f28a97d68aa060fd0e6a96fb25d608f0c
+          market=61c807cab6599ac6bebcc8a31e865f2ac3efce0e
+          test "$(git merge-base "$base" "$growth")" = "a96f3e54a6b63db07698c1a522cd82b373cfc936"
+          git diff --binary --full-index "$(git merge-base "$base" "$growth")" "$growth" -- | git apply --3way --index -
+          test "$(git write-tree)" = "0bb079b437be17ef7fd485da5d37f13522dbdda1"
+          test "$(git write-tree)" = "$(git merge-tree --write-tree "$base" "$growth")"
+          echo "Verified Growth tree $(git write-tree)"
+          test "$(git merge-base "$base" "$market")" = "3b60d7c0f89d4d53e97e04a838610876055839ab"
+          git diff --binary --full-index "$(git merge-base "$base" "$market")" "$market" -- | git apply --3way --index -
+          test "$(git write-tree)" = "3a4c715be2883ed9c920b832441acfc73dcb27c7"
+          test "$(git hash-object jobboard-frontend/tests/marketplace_placements.py)" = "b859c1c1a9e8394f6523ae1e9cf98d2dc7e34872"
+          git diff --exit-code
+          echo "Verified pair tree $(git write-tree)"
+          python -m pip install --quiet -r requirements.txt
+          npm --prefix jobboard-frontend ci --include=dev --no-audit --no-fund
+          npm --prefix jobboard-frontend run build
+          python -m playwright install chromium
+      - name: Check account preferences and shared checkout fixture in local browsers
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/pair"
+          for suite in vacancy_links marketplace_placements marketplace_checkout account_appearance hanoi_campaign; do
+            python -u "jobboard-frontend/tests/$suite.py"
+            echo "PASSED $suite"
+          done
+      - name: Distinguish billing history from a single paid document after isolated replay
+        if: always() && !cancelled()
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/pair/backend"
+          PYTHONPATH=.:tests python -B - <<'PY'
+          from unittest.mock import patch
+          from test_marketplace import MarketplaceTests, db
+          from models import EmployerBillingCustomer, PlacementPayment
+          
+          for plan in ("standard", "featured", "spotlight", "sponsor"):
+              case = MarketplaceTests()
+              try:
+                  with patch("requests.sessions.Session.send",side_effect=AssertionError("external transport disabled")):
+                      case.setUp()
+                      other = case.register("another", "employer")
+                      order = case.draft(plan, "" if plan == "sponsor" else "US")
+                      paid = case.checkout(order)
+                      path = "/api/placements/" + order["id"] + "/payment-document"
+                      with case.app.app_context():
+                          row = EmployerBillingCustomer.query.one()
+                          original = (row.owner_id, row.livemode, row.reference, row.customer_id)
+                          row.customer_id = None
+                          db.session.commit()
+                      for _ in range(2):
+                          case.event("checkout.session.completed", paid)
+                      with patch("utils.employer_billing.stripe_client") as client:
+                          provider = client.return_value.v1
+                          sessions = provider.checkout.sessions
+                          portal = provider.billing_portal.sessions.create
+                          portal.return_value.url = "https://billing.stripe.com/p/session/test"
+                          def history(who):
+                              return case.client.post("/api/billing/portal", headers=who).status_code
+                          assert history(case.employer) == history(other) == 409
+                          assert history(case.seeker) == 403
+                          portal.assert_not_called()
+                          assert case.client.get(path, headers=other).status_code == 404
+                          intent = {"id":paid["payment_intent"],"latest_charge":{"receipt_url":"https://pay.stripe.com/receipts/test"}}
+                          invoice = {"status":"paid","hosted_invoice_url":"https://invoice.stripe.com/i/test"}
+                          for doc,url in [(invoice,invoice["hosted_invoice_url"]),(None,intent["latest_charge"]["receipt_url"])]:
+                              sessions.retrieve.return_value.to_dict.return_value = {**paid,"invoice":doc,"payment_intent":intent}
+                              result = case.client.get(path,headers=case.employer)
+                              assert result.status_code == 200 and result.json["url"] == url
+                          assert history(case.employer) == 409
+                          with case.app.app_context():
+                              row = EmployerBillingCustomer.query.one()
+                              assert (row.owner_id, row.livemode, row.reference, row.customer_id) == (*original[:3],None)
+                              assert PlacementPayment.query.count() == 1
+                              row.customer_id = original[3]
+                              db.session.commit()
+                          assert history(case.employer) == 200 and history(other) == 409
+                          assert portal.call_count == 1 and portal.call_args.args[0]["customer"] == original[3]
+                          provider.customers.create.assert_not_called()
+                          print("ISOLATED",plan,"portal missing 409, document invoice and receipt 200, unrelated document 404, restored portal 200, one marker")
+              finally:
+                  case.doCleanups()
+          PY
