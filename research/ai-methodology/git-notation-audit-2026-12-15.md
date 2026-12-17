@@ -584,3 +584,34 @@ ORIGIN_CONFIDENCE: High for the returned comments, explicit text and specified r
 At [Visa revision ef28fded](https://github.com/CodeDiggs/jobboard/blob/ef28fded4454250513bbecbc2b6195721809ae3d/docs/visa-provenance.jsonl#L140-L144) the first 139 register lines are unchanged. Five complete rows follow. Row 140 cites [the sampled post](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758789474). With the same 22 comments and 18 distinct IDs, **16 of 18** now match. [Translation](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl#L141) still ends at 0141. Primary IDs 0157 and 0158 remain unmatched there. This updates linkage only. The earlier count describes the older branch snapshot.
 
 See [the paired Visa follow-up](visa-monitoring-and-role-initiation.md#L264-L288) and canonical action IJB-METHOD-0092 in the project register for the twelve fields.
+
+## December 17 · Outstanding description and register checks
+
+**IJB-METHOD-0097** · `jobboard-methodology` · `research/ai-methodology` · December 17 ICT (UTC+07). Follow-up to [the fixed sample](https://github.com/CodeDiggs/jobboard/blob/bbb52fd0f5aa8cb74640b943002695d64c3a15ed/research/ai-methodology/git-notation-audit-2026-12-15.md#L541-L586) and the [#160 assignment](https://github.com/CodeDiggs/jobboard/issues/160) labeled IJB-PROJECT-0100. Only the outstanding items were reopened.
+
+| Target | Result at inspection |
+| --- | --- |
+| [#280](https://github.com/CodeDiggs/jobboard/pull/280#issuecomment-7725032157) | All twelve values remain present in the supplement. [Visa row 124](https://github.com/CodeDiggs/jobboard/blob/ec876aee00017d89c9af8705316b912727a2c7b8/docs/visa-provenance.jsonl#L124) cites that comment. The initial description remains a separate artifact. |
+| [#247](https://github.com/CodeDiggs/jobboard/pull/247) at [ea538d43](https://github.com/CodeDiggs/jobboard/commit/ea538d43973de69b00f8ddf9f8d3b3f75fefde0b) and [#251](https://github.com/CodeDiggs/jobboard/pull/251) at [c960291f](https://github.com/CodeDiggs/jobboard/commit/c960291f28a97d68aa060fd0e6a96fb25d608f0c) | Neither returned body had the explicit field block. Each ordinary discussion returned zero comments. A body supplement is unconfirmed in those locations. No inference about work elsewhere. |
+| [Visa 140](https://github.com/CodeDiggs/jobboard/blob/ec876aee00017d89c9af8705316b912727a2c7b8/docs/visa-provenance.jsonl#L140) and [Translation 0157](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7758461470) and [0158](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758489537) | Visa 140 remains linked. The [Translation register](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl#L141) still ends at 0141. Those two IDs remain unmatched there. The earlier 16 of 18 is unchanged by these checks. No new full sample. |
+| [Research register](https://github.com/CodeDiggs/jobboard/blob/bbb52fd0f5aa8cb74640b943002695d64c3a15ed/research/ai-methodology/provenance.jsonl#L1-L93) | Rows 1–93 have sequential, distinct IDs and all twelve keys. Ninety have twelve nonempty values. The three empty DERIVED_FROM arrays in 0001–0003 have [an additive explanation in 0055](https://github.com/CodeDiggs/jobboard/blob/bbb52fd0f5aa8cb74640b943002695d64c3a15ed/research/ai-methodology/provenance.jsonl#L55). They remain empty in the originals. |
+
+The earlier 203 and later 206 gateway observations stay separate under [0053](https://github.com/CodeDiggs/jobboard/blob/bbb52fd0f5aa8cb74640b943002695d64c3a15ed/research/ai-methodology/reviewer-responses-2026-12-15.md). This check made no gateway queries and changed no other worker’s record.
+
+<details>
+<summary>Provenance for IJB-METHOD-0097</summary>
+
+PROVENANCE_ID: IJB-METHOD-0097  
+ORIGIN: Owner and Director required traceable GitHub posts. Oversight requested a check of the three descriptions. Researcher limited follow-up to the outstanding records and the inherited register.  
+TRIGGER: 2026-12-17 UTC (ICT is UTC+07) · 01:20–01:27. Recheck IJB-PROJECT-0100 and the two remaining Translation IDs from the fixed sample.  
+SOURCE_REF: The direct comments, PR heads and pinned register versions above. SHA-256 of the #280 supplement body 7cf66fa78e9fb8f738f552c5786140a692570501b317b0d6d1a70f83be9fd888. Canonical action IJB-METHOD-0097 in research/ai-methodology/provenance.jsonl.  
+DERIVED_FROM: IJB-METHOD-0055 · IJB-METHOD-0068 · IJB-METHOD-0090 · IJB-METHOD-0092 · IJB-PROJECT-0100 · VISA-20261215-124  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed bbb52fd0f5aa8cb74640b943002695d64c3a15ed.  
+ACTION: Check the three PR bodies, ordinary discussions, two role registers and earlier research lineage. Keep the original sample fixed.  
+AUTHORITY: Direct owner assignment for documentary research, offline verification and reporting on the two existing research branches. No operational or release authority.  
+VERIFIED_BY: Researcher parsed all 93 inherited research rows, checked the 12 named fields and nonempty values, read 0055, compared both role registers with pinned copies and checked the #280 ID and backlink.  
+EVIDENCE_STATUS: 93 unique research IDs carried all keys. Three empty derivation arrays have the earlier additive qualification. Visa 124 and 140 are linked. Neither PR 247 nor 251 returned an ordinary discussion comment. Translation 0157 and 0158 remain unmatched at the specified revision.  
+ADOPTION_STATUS: Prior corrections retained. No new repairs in other workers’ records. The existing 16 of 18 result remains bounded to the earlier sample and unchanged matches assumed for other roles.  
+ORIGIN_CONFIDENCE: High for the checked bodies and named revisions. Other channels, future entries and semantic sufficiency remain unknown.
+
+</details>

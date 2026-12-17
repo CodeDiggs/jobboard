@@ -632,3 +632,142 @@ ADOPTION_STATUS: The final Publisher test and Visa configuration have hosted evi
 ORIGIN_CONFIDENCE: High for archived jobs and tested inputs. Later external failures are attributed reports from the same project, not independent field observations.
 
 </details>
+
+## December 17, 2026 · What changed before specialization and during succession
+
+**A listing correction preceded the documented division of work.** On identical saved data, the original Tokyo selector returned zero jobs and the first 2026 revision returned 39. Later, the coordinator’s successor preserved ownership while one merge status went out of date. These are different outcomes. Neither supplies a comparison of developer productivity.
+
+`jobboard-methodology` · `research/ai-methodology` · [starting revision](https://github.com/CodeDiggs/jobboard/commit/bbb52fd0f5aa8cb74640b943002695d64c3a15ed) · December 17 ICT (UTC+07). Historical times below are UTC. **V** is an inspected artifact or a stated replay result, **P** an attributed account, **I** an inference and **U** an unresolved question. The [December 10 inventory](https://github.com/CodeDiggs/jobboard/blob/bbb52fd0f5aa8cb74640b943002695d64c3a15ed/research/ai-methodology/initial-inventory.md#L1-L97) and its [later handoff correction](https://github.com/CodeDiggs/jobboard/blob/bbb52fd0f5aa8cb74640b943002695d64c3a15ed/research/ai-methodology/initial-inventory.md#L99-L116) remain intact. This pass follows C01–C03 within the existing ten cases.
+
+### C01 · Historical instructions, technical proposals and adoption
+
+These entries extend H01 and H10–H14. They paraphrase retrieved conversation summaries. Exact wording, full transcripts and the identity of each code author remain unavailable.
+
+| Intervention and source date | Human direction or report (P) | Assistant contribution (P) and artifact check (V) |
+| --- | --- | --- |
+| H21 · Nov 4–6, 2025 | Start with React, TypeScript and Vite, then Flask. Keep both parts in one repository. Selecting a country should show its jobs immediately. At 21:58:19 on Nov 6, the owner asked for the Japan source to follow regional selection. | The owner reported running commands locally. The assistant helped with setup and reported a working connection. [First layout](https://github.com/CodeDiggs/jobboard/commit/9759abd579843a268855de4e92bfeacb633b225d), [integration](https://github.com/CodeDiggs/jobboard/commit/4c69c3ba280c4fcf2008d9e8a0edc416edb739b1) and [regional code](https://github.com/CodeDiggs/jobboard/commit/70e039af109d416817c75e40ad58acbf1f0ef8be) survive. A successful request could coexist with sample data elsewhere. |
+| H22 · Nov 30, 2026 | At 14:36:52 the owner asked to resume work and address existing problems. The recovered account also records acceptance of a common site design. | At 14:43:04 the assistant suggested database-backed browsing and separate imports. Its 15:08:10 report described [PR 1](https://github.com/CodeDiggs/jobboard/pull/1). The [merge](https://github.com/CodeDiggs/jobboard/commit/386657d0bc97cde635e123d32a35f4506d22c66a) followed at 15:10:40. The reported approval is separate from the Git event. |
+| H23 · Dec 1–2, 2026 | On Dec 1 at 17:13:44 the owner reported moving translation into another conversation. On Dec 2 at 03:08:51 he proposed grouping publisher research by country, contacting sources, then integrating eligible ones. | The earlier workflow continued with publisher work. [PR 34](https://github.com/CodeDiggs/jobboard/pull/34) already credited [PR 33](https://github.com/CodeDiggs/jobboard/pull/33) on Dec 1 and [used the language helper](https://github.com/CodeDiggs/jobboard/blob/027478e12f38631a002ccadc64f8d5d217d5bec1/backend/routes/getonboard_website.py#L1-L10). The Dec 2 proposal cannot explain that earlier implementation. No outreach totals or rights conclusions follow. |
+
+The ten commits in the inspected 2025 ancestry form one parent chain. [Nov 26](https://github.com/CodeDiggs/jobboard/commit/7484dfbbc9341ccdd0a7cb4721df9b80eb502204) is both the parent of the [PR 1 change](https://github.com/CodeDiggs/jobboard/commit/2b5aa34cfee1169d2b32b6a5128a03c1edbdae29) and the first parent of its merge. This locates a technical transition in the recorded history. Activity elsewhere during the gap is unknown.
+
+**When ownership changed.** The Dec 1 translation PR used `feat/site-and-listing-translation`. Its [helper](https://github.com/CodeDiggs/jobboard/blob/ecdb2fbd12139f6e5751cdffeca40516a2480232/backend/utils/site_language.py) and the [publisher copy](https://github.com/CodeDiggs/jobboard/blob/027478e12f38631a002ccadc64f8d5d217d5bec1/backend/utils/site_language.py) share blob `3b2b9f9b0d0d19d5ccf8cebfc85c8deacb6ee05a`. The enduring audit branch appears on [Dec 4 in #95](https://github.com/CodeDiggs/jobboard/pull/95). [Visa work](https://github.com/CodeDiggs/jobboard/pull/123) merged on Dec 9 at 00:17:59, before the [branch rule was recorded](https://github.com/CodeDiggs/jobboard/blob/7b8b01c148be39c21aaa4d56ba055c9343db7735/docs/coordination-provenance.jsonl#L22) at 01:26:58. The record attributes the rule to the owner and the choice to document it in AGENTS.md to the coordinator.
+
+The Dec 9 17:12:40 oversight instruction (P, H14) precedes [#160](https://github.com/CodeDiggs/jobboard/issues/160) at 17:15:37, or Dec 10 at 00:15:37 ICT. Its retained opening assigns decisions and review to `coordination/project-oversight`. Publisher owns sources and application routes on `coordination/publisher-coverage`, Translation owns vacancy wording and shared controls on `audit/mixed-language-title-salary-2026-12-04`, and Visa owns guidance, including its translations, on `feature/visa-directory`. [Publisher](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7570621645) and [Translation](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7570778166) separately recorded pickup before the Dec 10 successor handoff.
+
+The [expanded responsibility map](https://github.com/CodeDiggs/jobboard/blob/bbb52fd0f5aa8cb74640b943002695d64c3a15ed/research/ai-methodology/initial-inventory.md#L151-L172) still accounts for all 11 worker roles on 10 project branches in the board section dated Dec 16 at 21:23 ICT. Count Strategy and Creative separately on [their shared branch](https://github.com/CodeDiggs/jobboard/blob/c2bd684b0ab586184afe4a05f5882f09cc65be48/docs/project-coordination.md#L380-L388). Exclude oversight and the shared research branch. SHA-256 of the UTF-8 board body before the first literal `<details>` was `4ebf6a9d6a237ee264116a484cce11f888a6118d914c5181b1640defcd4dd881`. This counts assignments only.
+
+<details>
+<summary>Provenance for IJB-METHOD-0094</summary>
+
+PROVENANCE_ID: IJB-METHOD-0094  
+ORIGIN: The owner requested the history and the original role split. Earlier assistants proposed technical changes and the oversight mechanism. The researcher chose the ancestry and responsibility checks.  
+TRIGGER: 2026-12-17 UTC (ICT is UTC+07) · 01:17–01:26. Resume the assigned work and check whether the original inventory already exists.  
+SOURCE_REF: H21–H23, the linked commits, board snapshot and assignment map above. Exact references in research/ai-methodology/provenance.jsonl at IJB-METHOD-0094.  
+DERIVED_FROM: IJB-METHOD-0003 · IJB-METHOD-0059 · IJB-METHOD-0065 · IJB-METHOD-0093 · IJB-COORD-0022 · IJB-PROJECT-0001 · IJB-PROJECT-0066 · IJB-PROJECT-0100  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed bbb52fd0f5aa8cb74640b943002695d64c3a15ed.  
+ACTION: Resume the existing stream, check governance and earlier receipt, extend the intervention register and trace the change from direct development to assigned work.  
+AUTHORITY: Direct owner assignment for documentary research, offline verification and reporting on the two existing research branches. No operational or release authority.  
+VERIFIED_BY: Researcher read the pinned inventories, project rules, shared guidance, Director checkpoint and board. Checked parent links through PR 1, the helper blob at two merges, the branch rule and the marketing exception.  
+EVIDENCE_STATUS: Ten commits form the examined 2025 chain. PR 1 was built directly on its tip. The December 1 owner report and shared helper precede the December 9 rule and board. Eleven worker assignments on ten project branches in the retained December 16 21:23 ICT section.  
+ADOPTION_STATUS: Extends C01 in place. The existing initial handoff was received later. No new branch or inferred worker receipt.  
+ORIGIN_CONFIDENCE: High for repository chronology and explicit assignments. The original conversational sequence is attributed. First-ever split and personal code authorship remain unknown.
+
+</details>
+
+
+### C01 baseline · The same 80 listings under two filters
+
+**What was replayed.** The [November 2025 page](https://github.com/CodeDiggs/jobboard/blob/386657d0bc97cde635e123d32a35f4506d22c66a/backend/gaijinpot_dump.html) and [PR 1 page](https://github.com/CodeDiggs/jobboard/blob/386657d0bc97cde635e123d32a35f4506d22c66a/backend/gaijinpot_dump.html) have Git blob `4cb31c04e3b498396328a0c7113d7bd6ad495e6a`. The [offline script](replay_initial_workflow.py) reads the saved HTML without running it. It found 81 cards and 80 distinct IDs. The duplicate agreed on title and location. Both filters received the same 80 rows. This controls for the input and isolates the selection rule. The earlier application could combine additional results and did not necessarily deduplicate them.
+
+| Test | [Nov 26, 2025 filter](https://github.com/CodeDiggs/jobboard/blob/7484dfbbc9341ccdd0a7cb4721df9b80eb502204/jobboard-frontend/src/App.tsx#L84-L103) | [Nov 30, 2026 filter](https://github.com/CodeDiggs/jobboard/blob/386657d0bc97cde635e123d32a35f4506d22c66a/jobboard-frontend/src/App.tsx#L39-L43) |
+| --- | ---: | ---: |
+| Tokyo using the corresponding menu input | 0 of 80 IDs | 39 of 80 IDs |
+| At least one of the 47 prefectures | 0 of 80 IDs | 74 of 80 IDs |
+| Synthetic row with matching location name only, one per prefecture | 0 of 47 | 47 of 47 |
+| Matching location code only | 47 of 47 | 47 of 47 |
+| Code in title only, unrelated location | 47 of 47 | 0 of 47 |
+
+The [earlier menu](https://github.com/CodeDiggs/jobboard/blob/7484dfbbc9341ccdd0a7cb4721df9b80eb502204/jobboard-frontend/src/components/LeftNav.tsx#L96-L103) sent `JP-13` for [Tokyo](https://github.com/CodeDiggs/jobboard/blob/7484dfbbc9341ccdd0a7cb4721df9b80eb502204/jobboard-frontend/src/data/japanRegions.ts#L28). The filter searched the raw location and title for that code. The [later menu](https://github.com/CodeDiggs/jobboard/blob/386657d0bc97cde635e123d32a35f4506d22c66a/jobboard-frontend/src/components/LeftNav.tsx#L16-L18) passed both name and code, and the new filter searched location alone. As a diagnostic, substituting the name in the old predicate gave **41** hits. Two came from titles alone. This substitution was a researcher control. It is not a historical fix.
+
+Of 80 IDs, 73 matched one prefecture, one matched two and six matched none. Four of the six said nationwide and two named only the country. Thus 75 row–prefecture matches describe 74 distinct IDs. This is string matching on one saved page. It does not validate employer locations. The replay agrees with [PR 1’s Tokyo assertion](https://github.com/CodeDiggs/jobboard/blob/386657d0bc97cde635e123d32a35f4506d22c66a/backend/tests/test_listings.py#L82-L92) through a different path. The eight test methods and the reported suite result are separate evidence. The original suite was not rerun.
+
+**Two ways to see examples.** H11 described an apparent return to sample listings. The API helper and the server could each supply them.
+
+| Controlled call to the archived list helper | [Nov 10](https://github.com/CodeDiggs/jobboard/blob/70e039af109d416817c75e40ad58acbf1f0ef8be/jobboard-frontend/src/api.ts#L68-L90) | [Nov 26](https://github.com/CodeDiggs/jobboard/blob/7484dfbbc9341ccdd0a7cb4721df9b80eb502204/jobboard-frontend/src/api.ts#L89-L143) | [PR 1](https://github.com/CodeDiggs/jobboard/blob/386657d0bc97cde635e123d32a35f4506d22c66a/jobboard-frontend/src/api.ts#L29-L62) |
+| --- | --- | --- | --- |
+| Configured provider returns a successful empty list | Empty | Empty | Empty |
+| Configured provider returns 503 or rejects the request | Sample | Empty | Error propagated |
+| No configured base URL, relative request would return 503 | Sample without a request | Sample without a request | Relative request, then error |
+| Local list request returns 503 | Sample | Sample | Error propagated |
+
+The earlier [JapanJobs route](https://github.com/CodeDiggs/jobboard/blob/7484dfbbc9341ccdd0a7cb4721df9b80eb502204/backend/routes/external/japanjobs_routes.py#L7-L39) supplied two fixed rows on a cache miss. The [general route](https://github.com/CodeDiggs/jobboard/blob/7484dfbbc9341ccdd0a7cb4721df9b80eb502204/backend/routes/job_routes.py#L35-L53) inserted an example when its table was empty, without applying the country filter. PR 1 [routed JapanJobs through the database](https://github.com/CodeDiggs/jobboard/blob/386657d0bc97cde635e123d32a35f4506d22c66a/backend/routes/external/japanjobs_routes.py) and [excluded the known example from visible results](https://github.com/CodeDiggs/jobboard/blob/386657d0bc97cde635e123d32a35f4506d22c66a/backend/routes/job_routes.py#L11-L32). These are source observations. A bad regional match and a sample listing are distinguishable mechanisms. Without the original response, environment and browser state, the path actually experienced remains U.
+
+**Reproduce from a full checkout** with Python 3.12, lxml and Node 24 by running `python3 research/ai-methodology/replay_initial_workflow.py`. The three pinned commits must be available locally. The alternative input directory layout is in the script. The replay checks ten blobs, runs extracted predicates and API helpers with simulated responses, and makes no network calls. Script SHA-256 `657f22dad908e54adb0100f7d73ae003092aa7d48df5b9dbc3f03e527e7c7f4d`. Output SHA-256 `5203ce2c40fc0d4edb647a387dafd5f03574759f007f7982ce4073785c1995fc`.
+
+<details>
+<summary>Provenance for IJB-METHOD-0095</summary>
+
+PROVENANCE_ID: IJB-METHOD-0095  
+ORIGIN: The owner requested country and regional browsing and later requested work on existing issues. The assistant proposed database-backed browsing. The researcher designed an offline comparison of filters and error handling.  
+TRIGGER: 2026-12-17 UTC (ICT is UTC+07) · 01:19–01:26. Test the historical symptom in H11 and the first 2026 repair against retained inputs.  
+SOURCE_REF: The ten pinned inputs and hashes in replay_initial_workflow.py, linked server routes, PR 1 and H11, H21–H22. Full manifest references under IJB-METHOD-0095 in research/ai-methodology/provenance.jsonl.  
+DERIVED_FROM: IJB-METHOD-0094 · IJB-METHOD-0065 · H11 · H21 · H22  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed bbb52fd0f5aa8cb74640b943002695d64c3a15ed.  
+ACTION: Extract the two archived filter expressions and three API helpers. Compare identical input rows, prefecture controls and controlled failures. Examine separate server-side sample paths.  
+AUTHORITY: Direct owner assignment for documentary research, offline verification and reporting on the two existing research branches. No operational or release authority.  
+VERIFIED_BY: Researcher checked ten Git blob IDs, duplicate ID consistency, equal prefecture maps, a deliberate hash mismatch and replay assertions with Python 3.12.16, lxml 6.1.0 and Node 24.24.0. No original full suite or live system ran.  
+EVIDENCE_STATUS: Same fixture, 81 cards and 80 distinct IDs. Tokyo selection returned 0 then 39. Old filter with a name substituted gave 41 including two title-only hits. The client and server had distinct paths to example rows.  
+ADOPTION_STATUS: PR 1 merged. The recorded predicate changed before the documented role split. No evidence of a 2025 user session, deployment or performance effect follows.  
+ORIGIN_CONFIDENCE: High for code, fixture and replay. The exact cause of the reported symptom and authorship of the implementation remain unknown.
+
+</details>
+
+### Three outcomes at the December 10 handoff
+
+| Case | Verified outcome | Limit |
+| --- | --- | --- |
+| C01 · Organizational continuity | The [first direction check](https://github.com/CodeDiggs/jobboard/commit/1a1b5c0181de612bf51aec0df9b10ba45b1bd1e7) is the direct parent of the [successor record](https://github.com/CodeDiggs/jobboard/commit/1128958a2ef3ff36ab9bb7db50475b924f8fb413). They use the same stream and cite the same board. The successor named one editor and a second reviewer for shared files. | The conversation failure is a participant report. Retaining assignments did not keep every status current. |
+| C02 · A successful specialist check | [PR 169’s job](https://github.com/CodeDiggs/jobboard/actions/runs/48450463734/job/148825051378) ended at 01:49:42, **42 seconds before** the [merge](https://github.com/CodeDiggs/jobboard/pull/169) at 01:50:24. The job reported 32 pay and 20 authorization checks across seven IDs with no target failures. | The job tested the then-served revision. It could not certify a later deployment. The same records flagged other missing fields on 31 of 32 pay and 12 of 20 authorization reads. |
+| C03 · Interrupted release verification | The [PR 170 push job](https://github.com/CodeDiggs/jobboard/actions/runs/48453515018/job/148835453530) ended in failure at 02:13:07. It logged 22 pay and 15 authorization results, seven revision/language failures and eight HTTP 502 responses. | The 15 interruptions leave those readings unverified. They establish neither 15 translation errors nor a single service cause. |
+
+**An assignment survived while its status changed.** Five successive revisions from the [starting tree](https://github.com/CodeDiggs/jobboard/commit/e578c493db083b585ca20088cc14dc1cf54409ef) through [0002](https://github.com/CodeDiggs/jobboard/commit/1a1b5c0181de612bf51aec0df9b10ba45b1bd1e7), [0003](https://github.com/CodeDiggs/jobboard/commit/1128958a2ef3ff36ab9bb7db50475b924f8fb413), [0004](https://github.com/CodeDiggs/jobboard/commit/6b35159b87fe5df4cf2fb346b013b069568530c7) and [0005](https://github.com/CodeDiggs/jobboard/commit/e9d2980dcd2adcbe40deaf4d360a959750f60335) share tree `312dcc61d154b57a0bc43e0e30a9b669a85577e2`. Their messages preserve decisions. A comparison of changed files alone would miss all four records.
+
+| UTC | Source and event | Cumulative #170 log entries at the cutoff |
+| --- | --- | --- |
+| 02:08:30 | [Publisher PR 172 merged](https://github.com/CodeDiggs/jobboard/pull/172). | 9 exact, 13 interrupted |
+| 02:08:52 | The [successor posted](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7572477488) with instructions to follow deployment and import. The post correctly treated #170 as pending. | 11 exact, 13 interrupted, 28 of 52 without either marker |
+| 02:09:29 | [Publisher reported the merge](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7572489038), 37 seconds after the handoff post. | 13 exact, 13 interrupted |
+| 02:09:32 | [The successor’s commit](https://github.com/CodeDiggs/jobboard/commit/1128958a2ef3ff36ab9bb7db50475b924f8fb413) still described #172 as open, 62 seconds after the merge. The commit and earlier posted instructions are separate artifacts. | 13 exact, 13 interrupted |
+| 02:13:07 | The targeted job finished. The workflow metadata updated one second later. | 37 exact, 15 interrupted |
+| 02:13:13–02:13:57 | The [next oversight comment](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7572562932) explicitly updated the earlier snapshot and reported the failed checks. These are its creation and edit times. The [02:14:46 commit](https://github.com/CodeDiggs/jobboard/commit/e9d2980dcd2adcbe40deaf4d360a959750f60335) preserves the correction. | Final result available. The sentence first added at each edit is unknown. |
+
+The [successor post](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7572477488) and [Publisher post](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7572489038) have matching creation and update times individually. There is no timestamp for drafting, reading or delivery to another conversation. The ordering shows a stale status followed by a documented correction. It does not identify who had seen the merge, whether any work was duplicated or how much effort was saved.
+
+**Deployment boundary.** [Oversight](https://github.com/CodeDiggs/jobboard/commit/e9d2980dcd2adcbe40deaf4d360a959750f60335) and [Reliability](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7604984314) report the #172 revision live at 02:09:52. The last two HTTP 502 messages in the #170 job were logged at 02:09:37 and 02:09:53. The other thirteen interruptions preceded the merge. The live time is a report about the same underlying host, without a new direct host check. Log emission time cannot identify a request’s serving revision. The [later worker explanation](https://github.com/CodeDiggs/jobboard/pull/170#issuecomment-7572606913) attributes seven failures to the prior revision. The [combined assertion](https://github.com/CodeDiggs/jobboard/blob/ea165aef2402eeb35fd75c0c69193b594ce82f65/jobboard-frontend/tests/live_pay_authorization.py#L81-L87) cannot isolate that condition from language mismatch.
+
+The successor proposed [Marketplace](https://github.com/CodeDiggs/jobboard/commit/6b35159b87fe5df4cf2fb346b013b069568530c7) and [Reliability](https://github.com/CodeDiggs/jobboard/commit/e9d2980dcd2adcbe40deaf4d360a959750f60335). The [owner’s reported intervention](https://github.com/CodeDiggs/jobboard/blob/c2bd684b0ab586184afe4a05f5882f09cc65be48/docs/project-coordination.md#L93-L102) and the Dec 11 [Reliability](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7604883369) and [Marketplace](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7604978833) acknowledgments distinguish proposal, authorization and pickup. The incident [#177](https://github.com/CodeDiggs/jobboard/issues/177) remained open at inspection.
+
+**Recount.** Parse timestamped `PAY EXACT`, `AUTH EXACT` and `PAY AUTH NOT VERIFIED` JSON rows emitted before each cutoff. Match failures in order against the terminal result. For these two jobs the exact and interrupted sets are disjoint. The [earlier key convention](https://github.com/CodeDiggs/jobboard/blob/bbb52fd0f5aa8cb74640b943002695d64c3a15ed/research/ai-methodology/initial-inventory.md#L230) gives the same 52 unique keys and SHA-256 `864b31efe47c39a1276403c14f2ba2a4d6824353533c4a11b127b311aea9eab3` for both jobs. Counts at a cutoff describe logged messages, without assuming visibility to workers. In the separate [#164 push log](https://github.com/CodeDiggs/jobboard/actions/runs/48447223031/job/148813940546), three HTTP 502 revision probes preceded the successful result with 20 EEAS and ten CNC rows. The result still required semantic review.
+
+SHA-256 of the UTF-8 comment bodies, in event order, was `82931a331f3c2e14bd767ff71e9424e94537c33485e18d4df3a2098a4400afc9` for the handoff, `70e3a3da4ef049560da9e0ba03ed1e371d69cf4b6b8c3df820890df6ca56fa80` for Publisher and `25375fc60af95c6c64d1755eebca2f00a7a2803aa006f1293e6fde6c3502e0aa` for the updated oversight comment. The register stores decoded log hashes.
+
+**Open questions.** Which earlier conversations or local changes are absent from Git? Which request produced the reported regional symptom? When was the open-PR status observed? No evidence here measures person-hours, downtime, superiority over a different workflow or independent replication.
+
+<details>
+<summary>Provenance for IJB-METHOD-0096</summary>
+
+PROVENANCE_ID: IJB-METHOD-0096  
+ORIGIN: The owner assigned oversight, reported loss of the previous conversation and retained scope decisions. The successor recorded the assignments and proposals. The researcher compared the handoff with concurrent work.  
+TRIGGER: 2026-12-17 UTC (ICT is UTC+07) · 01:20–01:27. Reconcile the three initial cases at the December 10 handoff, including an outdated status in IJB-PROJECT-0003.  
+SOURCE_REF: Linked sequence IJB-PROJECT-0002 through 0005 and 0019, PRs 164, 169, 170 and 172, the three named archived jobs and comment hashes above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0096.  
+DERIVED_FROM: IJB-METHOD-0065 · IJB-METHOD-0066 · IJB-METHOD-0067 · IJB-METHOD-0094 · IJB-PROJECT-0002 · IJB-PROJECT-0003 · IJB-PROJECT-0004 · IJB-PROJECT-0005 · IJB-PROJECT-0019  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed bbb52fd0f5aa8cb74640b943002695d64c3a15ed.  
+ACTION: Compare the coordinator’s recorded status to merge, posting and update times. Recount translation results at the handoff and at completion. Distinguish reported deployment from a verified user outcome.  
+AUTHORITY: Direct owner assignment for documentary research, offline verification and reporting on the two existing research branches. No operational or release authority.  
+VERIFIED_BY: Researcher checked four consecutive parent links and five identical trees, read comments with both timestamps, retrieved jobs and logs, matched the two 52-key sets and compared each interruption with the terminal array. Deployment timing comes from archived role reports. No live deployment query or rerun.  
+EVIDENCE_STATUS: The #172 merge preceded the handoff post by 22 seconds and the successor commit by 62 seconds. Publisher and oversight subsequently recorded the merge. At posting, #170 had 11 exact and 13 interrupted pairs logged. It finished with 37 and 15. The 52-check #169 pass preceded merge.  
+ADOPTION_STATUS: C01 continuity, C02 bounded success and C03 interrupted verification retained. Later update documented. Pickup is separate from recommendation. No claim of lossless context, service cause or efficiency.  
+ORIGIN_CONFIDENCE: High for GitHub ordering and logs. Drafting time, individual observation, host status at any user request and causality remain unresolved.
+
+</details>
