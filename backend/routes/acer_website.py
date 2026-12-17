@@ -14,6 +14,7 @@ import requests
 
 from utils.feed_common import AGENT, public_url
 from utils.notice_documents import plain
+from utils.reader_pages import embedded_color_scheme
 from utils.site_language import LANGUAGE_VARY, formatting_locale, reading_language, ui_text
 
 acer = Blueprint("acer", __name__)
@@ -174,7 +175,7 @@ def vacancies():
     return current_app.jinja_env.get_template("acer.html").render(
         index=INDEX, accessed=stamp.strftime("%Y-%m") if stamp else "",
         jobs=[job for job in jobs or () if job["deadline"] > now], available=jobs is not None,
-        language=language, theme="dark" if request.args.get("theme") == "dark" else "light",
+        language=language, theme=embedded_color_scheme(),
         format_deadline=lambda d: format_datetime(d, format="long", tzinfo=LOCAL_ZONE, locale=formatting_locale(language)),
         t=lambda key, **values: ui_text(language, key, **values),
     ), {"Cache-Control": "no-store", "Vary": LANGUAGE_VARY, "Content-Security-Policy": "frame-ancestors 'self'",
