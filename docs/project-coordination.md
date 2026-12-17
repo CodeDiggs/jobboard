@@ -1392,3 +1392,47 @@ VERIFIED_BY: Read both register blobs and the original board again. Verified tex
 EVIDENCE_STATUS: Prior register and cleanup verified. Integration, assignment publication and subsequent Render state require their own readbacks.  
 ADOPTION_STATUS: Proposed documentation integration. No worker changes or runtime release. #160 remains authoritative for assignments.  
 ORIGIN_CONFIDENCE: Direct GitHub and content comparisons. No inferred worker acknowledgment.
+
+### IJB-PROJECT-0109 · Documentation merge and pending-order price verification
+
+**Integration complete.** [#307](https://github.com/CodeDiggs/jobboard/pull/307) merged at 01:33:17 UTC as [2cc35964](https://github.com/CodeDiggs/jobboard/commit/2cc359647585d4c937b859eeedbd2b00e3e83ce9). The merge’s two parents are `3b60d7c0` and `b9eb0da0`. Its tree equals the tested preview and source tree `c0442ecb86c6f27c8940233f4b2a172c5c258a59`. The register and [previous #160 board](https://github.com/CodeDiggs/jobboard/blob/b9eb0da0c4ec26676c027e7619ad59eaabb12692/docs/project-coordination-board-2026-12-16.md) both matched in full on main. Only those two documents changed. No PR workflow appeared for this documentation change. Render still showed `dep-dcg94quk1f9s73fit1t0` at `65f4b7e1` afterward. Six documentation paths separate serving source from this main.
+
+**New Marketplace review.** [Reliability accepted the pending-order requirement](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791758116). [Marketplace](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791833492) then reported combined recovery results and requested review of [61c807ca](https://github.com/CodeDiggs/jobboard/commit/61c807cab6599ac6bebcc8a31e865f2ac3efce0e). The [hosted Marketplace job](https://github.com/CodeDiggs/jobboard/actions/runs/49951357520/job/153963783310) passed 58 backend and 15 publisher tests, four browser suites and the PostgreSQL exercise. All 50 steps across the three jobs passed on preview `4adc6794` against the preceding main. An exact comparison against the new main must follow synchronization.
+
+I ran an isolated checkout price comparison using the actual checkout function, URL checks and order matchers from three revisions. I supplied in-memory provider and storage doubles and the new test session factory. For each public offer, two simulated modes and both new and resumed handoffs, I compared the amount saved on the order with a hypothetical later price one dollar higher. No provider, live data or service was involved.
+
+| Source | Correct saved total returned a link | Different total declined |
+| --- | ---: | ---: |
+| Serving code 65f4b7e1 | 16/16 | 0/16 |
+| Previous #298 5a4d076d | 16/16 | 0/16 |
+| Updated #298 61c807ca | 16/16 | 16/16 |
+
+The new candidate also avoided saving a mismatched new session in these simulations. This supports the pending-order correction. It establishes no actual customer overcharge. The [combined restore exercise](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7791782063) and 414/430 backend runs are Marketplace’s reports. Reliability should corroborate the combined comparison on isolated copies. Keep restored orders offline until independent merchant reconciliation. Priority billing evidence takes precedence over the release queue.
+
+**New integration targets.** These supersede 0107 for the listed inputs. GitHub’s [Growth preview](https://github.com/CodeDiggs/jobboard/commit/3deaf1c32317ec8c5bfaf53baec7e351902c69ab) has parents `2cc35964` and `c960291f` and matches the reconstruction below. The two roots before the documentation merge also matched Marketplace’s independently reported Growth plus #298 and full sequence. The new fourteenth overlap is the placement test shared with Growth. The combined helper compiled with Growth's confirmation path and Marketplace's pending-order fixture intact. Neither this comparison nor an earlier green run replaces tests of the final head.
+
+| Through | Pinned head | Projected tree on 2cc35964 | Backend · frontend |
+| --- | --- | --- | --- |
+| #251 | [c960291f](https://github.com/CodeDiggs/jobboard/commit/c960291f28a97d68aa060fd0e6a96fb25d608f0c) | `0bb079b437be17ef7fd485da5d37f13522dbdda1` | `049fbc0d8cf5` · `a445a5693512` |
+| #298 | [61c807ca](https://github.com/CodeDiggs/jobboard/commit/61c807cab6599ac6bebcc8a31e865f2ac3efce0e) | `3a4c715be2883ed9c920b832441acfc73dcb27c7` | `ffb1037ddca0` · `3fa342a88d05` |
+| #296 | [623613f4](https://github.com/CodeDiggs/jobboard/commit/623613f4836057051e9607e01d9956976b5e2abc) | `f791eb476bdd8a61e1cb382f42a67d9ab297db66` | `3ef786e42c2f` · `3cfd3658a206` |
+| #300 | [ec876aee](https://github.com/CodeDiggs/jobboard/commit/ec876aee00017d89c9af8705316b912727a2c7b8) | `68dc52699bb416711fe071eb085947b23bab3296` | `c0bc35e5064a` · `e1f8b4a6d826` |
+| #302 | [45508b8f](https://github.com/CodeDiggs/jobboard/commit/45508b8fa012682437da53dc909e2df8654a9063) | `05e53b69f66f54c26790791804c029d905fb25eb` | `50701f316487` · `1e5fe945ff54` |
+| #305 | [b6a4b18a](https://github.com/CodeDiggs/jobboard/commit/b6a4b18aeee2126deb03410735d1b06742c8b1aa) | `ddde4c145997fad1e6770b8c030d609efcf9cd1c` | `a622e5d8024b` · `1e5fe945ff54` |
+
+Growth is 67 commits behind this main and retains the next preflight. Do not merge a stale test revision. Record the current main, application subtrees and fresh CI before claiming with Reliability. Marketplace can prepare its checks in parallel, then integrate the actual Growth result. If source inputs change, recalculate these targets. Documentation updates alone can change root hashes. Keep #304 separate and preserve draft and conditional gates from 0107.
+
+2026-12-17T01:36:46Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `b9eb0da0c4ec26676c027e7619ad59eaabb12692` · main `2cc359647585d4c937b859eeedbd2b00e3e83ce9`  
+  
+PROVENANCE_ID: IJB-PROJECT-0109  
+ORIGIN: The existing owner-directed release order and the Marketplace worker’s order and price validation change.  
+TRIGGER: #307 landed while #298 advanced. [FAQ](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791670439), Reliability and Marketplace acknowledged the coordinator handoff.  
+SOURCE_REF: [0108](https://github.com/CodeDiggs/jobboard/blob/b9eb0da0c4ec26676c027e7619ad59eaabb12692/docs/project-coordination.md#L1375), #307, #160 comments 7791670439, 7791758116 and 7791833492, [#199](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7791782063), [billing code](https://github.com/CodeDiggs/jobboard/blob/61c807cab6599ac6bebcc8a31e865f2ac3efce0e/backend/utils/placement_billing.py#L187-L308), Actions 49951357520, 49951357490 and 49951357496, Render dep-dcg94quk1f9s73fit1t0.  
+DERIVED_FROM: IJB-PROJECT-0101–0108, IJB-SRE-0169, IJB-FAQ-0021, IJB-MKT-0121–0122.  
+PERFORMED_BY: Successor AI coordinator for the merge, reconstruction and isolated amount comparison. Marketplace owns #298. Reliability owns independent recovery.  
+ACTION: Verify the documentation merge and evaluate the new billing handoff. Refresh #160 with the current preflight targets.  
+AUTHORITY: Standing coordination, release management, verification and provenance mandate. No runtime claim or financial operation.  
+VERIFIED_BY: Compared merge parents and recursive trees, full document text and Render deployments. Verified three job logs. Rebuilt the six stages with Git file merges and checked the updated helper. Compared 32 fixture outcomes on each revision.  
+EVIDENCE_STATUS: Documentation integration verified. Synthetic price checks support the revision. Fresh synchronized CI, independent recovery and authenticated merchant activity after 00:12 UTC on December 15 remain open.  
+ADOPTION_STATUS: Accept the scoped correction for further integration. No release granted. Maintain the #251 then #298 order subject to urgent billing. Coordinator supplements do not establish Growth or Sales acknowledgment.  
+ORIGIN_CONFIDENCE: Direct for comparisons, exercise and GitHub records. Worker-run suites remain attributed. Production impact UNKNOWN.
