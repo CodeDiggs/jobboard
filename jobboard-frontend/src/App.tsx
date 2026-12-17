@@ -1,5 +1,6 @@
 import { useLocale } from "./i18n/locale";
 import visaUI from "./i18n/visa_ui.json";
+import faqLabels from "./i18n/faq_labels.json";
 import { useEffect, useRef, useState } from "react";
 import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, type Region } from "./api";
 import { useAuth } from "./context/auth";
@@ -201,7 +202,7 @@ export default function App() {
     </main>
     {auth && <AuthDialog mode={auth} onClose={() => setAuth(null)} />}
     <footer className="workspace-footer"><span>© {new Date().getFullYear()} CodeDiggs</span>
-      <nav aria-label={t("CodeDiggs links")}><a href="/terms">{t("Usage terms")}</a><a href="https://codediggs.com/">{t("Made by CodeDiggs")}</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:support@ijoboard.com">{t("Support")}</a></nav>
+      <nav aria-label={t("CodeDiggs links")}><a href="/faq">{faqLabels[language]}</a><a href="/terms">{t("Usage terms")}</a><a href="https://codediggs.com/">{t("Made by CodeDiggs")}</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:support@ijoboard.com">{t("Support")}</a></nav>
     </footer>
   </div></ListingUpdates.Provider>;
 }
