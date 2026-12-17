@@ -133,18 +133,21 @@ def check_expanded_guide(page, language):
 
 
 def check_topic_links(page, language):
-    # Navigate from the index to a collapsed section. The browser should
-    # reveal its questions and focus the first one without opening the answer.
+    # Focus the category itself. Linking inside a question can open its answer.
     topics = page.locator(".faq-topics a")
     for index, section in enumerate(DATA["sections"]):
         category = page.locator(f'#{section["id"]}')
         first = category.locator(".faq-question > summary").first
         answer = category.locator(".faq-answer").first
-        category.locator(":scope > summary").press("Space")
+        heading = category.locator(":scope > summary")
+        heading.press("Space")
         expect(first).not_to_be_visible()
         topic = topics.nth(index)
         topic.press("Enter")
-        expect(first).to_be_in_viewport()
+        expect(heading).to_be_in_viewport()
+        expect(heading).to_be_focused()
+        expect(first).to_be_visible()
+        page.keyboard.press("Tab")
         expect(first).to_be_focused()
         expect(answer).not_to_be_visible()
         page.keyboard.press("Enter")
