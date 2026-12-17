@@ -615,3 +615,76 @@ ADOPTION_STATUS: Prior corrections retained. No new repairs in other workers’ 
 ORIGIN_CONFIDENCE: High for the checked bodies and named revisions. Other channels, future entries and semantic sufficiency remain unknown.
 
 </details>
+
+## December 17 · Later evidence for the outstanding items
+
+**Two coordinator supplements are now verified. All 19 named Translation IDs have source posts. One proposal can be traced through adoption even though the originating register still ends at 0141.** This extends [0097](https://github.com/CodeDiggs/jobboard/blob/fe876e47db2ebb08e1fab151dc9e915ef9a8397a/research/ai-methodology/git-notation-audit-2026-12-15.md#L588-L617) with a second observation. Times are UTC.
+
+### Supplement reconciliation · IJB-METHOD-0098
+
+The first read of #247 and #251 returned no discussion comments. The second read at 01:32 found one on each. The descriptions and PR heads were unchanged. Both new comments have twelve populated fields. Their entire bodies occur in the [oversight register](https://github.com/CodeDiggs/jobboard/blob/b9eb0da0c4ec26676c027e7619ad59eaabb12692/docs/project-coordination.md#L1230-L1290).
+
+| PR | Comment posted Dec 17 | Coordinator record | SHA-256 of body |
+| --- | --- | --- | --- |
+| [#247](https://github.com/CodeDiggs/jobboard/pull/247#issuecomment-7791650021) | 01:26:21 | IJB-PROJECT-0105 | `d32eab37c57d6dc779d389171dd570327e6f294846cc14610ae1d05ba24edf1b` |
+| [#251](https://github.com/CodeDiggs/jobboard/pull/251#issuecomment-7791650288) | 01:26:22 | IJB-PROJECT-0104 | `62f530dd563a867f3623d721402b3e6bad3708e523916d82698dee6979c51ad3` |
+
+The [oversight sample](https://github.com/CodeDiggs/jobboard/blob/b9eb0da0c4ec26676c027e7619ad59eaabb12692/docs/project-coordination.md#L1291-L1307) ended at 00:59:05, before these comments. Their absence in that sample is consistent with their later presence. This closes the two linkage questions only. A coordinator supplement does not establish a worker acknowledgment, formal review or release.
+
+**Translation.** The [previous source index](https://github.com/CodeDiggs/jobboard/blob/fe876e47db2ebb08e1fab151dc9e915ef9a8397a/research/ai-methodology/git-notation-audit-2026-12-15.md#L419-L448) contains 21 Translation posts declaring 0142–0156 and two separate Visa posts. I retrieved the 21 Translation posts and matched their saved hashes. I then checked the two earlier exceptions 0157–0158 and the two later records 0159–0160 below. Keep the original [22-comment, 18-ID sample](https://github.com/CodeDiggs/jobboard/blob/fe876e47db2ebb08e1fab151dc9e915ef9a8397a/research/ai-methodology/git-notation-audit-2026-12-15.md#L541-L586) separate.
+
+| Declared ID | Dec 16 UTC and source | SHA-256 of body |
+| --- | --- | --- |
+| IJB-TR-0157 | [03:46:34 · #298](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7758461470) | `921505566b90a464858ad3d21b40da720508b9c6ef1fc36e134ca363a3da214c` |
+| IJB-TR-0158 | [03:48:08 · #160](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758489537) | `3d044bd25b5a38a1d57b2a5323a52b6b7e39e85cc402a9cebb085727713a3e80` |
+| IJB-TR-0159 | [14:18:40 · #296](https://github.com/CodeDiggs/jobboard/pull/296#issuecomment-7773812674) | `0a636badd1cab55f6f6b64b9bd20354ea146924d950efdbcd755978590d59253` |
+| IJB-TR-0160 | [14:19:02 · #160](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7773825083) | `889d00152b2725b2393f8f5aa377f0088bdd9da2bb587fa682eff5d91d7508ea` |
+
+All 25 comments had twelve nonempty same-line fields. Count only explicit IJB-TR numbers before the first parenthesis on the PROVENANCE_ID line. One comment declared two IDs. Repeated declarations give **26 occurrences and 19 unique IDs on eight threads**. The inspected [Translation file](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl#L141) had 141 rows and no entry for 0142–0160. The last two posts explicitly defer registration until synchronization. The register check covers this selected list only.
+
+For each exact UTF-8 body without an added newline, hash with SHA-256. Sort by numeric comment ID. Join each ID, a comma, lowercase body digest and LF, including the last LF. Index SHA-256 `c1c38bfd99aed7bc89600c5837804867a4500a4dad186c8e99873e05fcecd807`.
+
+<details>
+<summary>Provenance for IJB-METHOD-0098</summary>
+
+PROVENANCE_ID: IJB-METHOD-0098  
+ORIGIN: The Director requested reconciliation of Translation 0159–0160 and the two PR supplements. Project oversight authored the supplements. The researcher compared the original observations and subsequent records.  
+TRIGGER: 2026-12-17 UTC (ICT is UTC+07) · 01:31–01:33. The later Director checkpoint was observed after the 0097 commit. Its private locator stays off the project branch.  
+SOURCE_REF: The earlier index, four additional comments, two PR bodies and dated supplements, pinned Translation and oversight registers above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0098.  
+DERIVED_FROM: IJB-METHOD-0085 · IJB-METHOD-0090 · IJB-METHOD-0092 · IJB-METHOD-0097 · IJB-PROJECT-0104 · IJB-PROJECT-0105 · IJB-PROJECT-0106 · IJB-TR-0159 · IJB-TR-0160  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed fe876e47db2ebb08e1fab151dc9e915ef9a8397a.  
+ACTION: Extend the existing linkage check to all 19 named Translation IDs. Retain separate cutoffs. Compare newly posted supplements with both original PRs and the coordinator register.  
+AUTHORITY: Direct owner assignment for documentary research, offline verification and reporting on the two existing research branches. No operational or release authority.  
+VERIFIED_BY: Researcher retrieved 25 specific bodies, verified earlier hashes, checked explicit primary IDs and twelve populated fields, and compared 141 Translation rows. Re-read both PRs and discussions. Matched supplement bodies verbatim with the pinned oversight file.  
+EVIDENCE_STATUS: 26 declarations in 25 comments across eight threads correspond to 19 IDs, all absent at Translation 623613f4. Both supplements appeared after the first read. The PR heads and descriptions were unchanged.  
+ADOPTION_STATUS: Updates 0097. Both supplements verified as linked coordinator records. Worker acknowledgment and full historical repair remain open. Retain the earlier 203 and later 206 gateway samples separately.  
+ORIGIN_CONFIDENCE: High for observed bodies and equality. Pending registration is explicit. Future synchronization, downstream receipt and review outcomes remain unknown.
+
+</details>
+
+
+### C01 · A proposal adopted before the originating register caught up
+
+[Translation 0157](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7758461470) proposed improved employer messages at 03:46:34 on Dec 16. The [Marketplace commit](https://github.com/CodeDiggs/jobboard/commit/a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99) at 03:50:47 has the proposal’s [base](https://github.com/CodeDiggs/jobboard/commit/79a46d8911f20e0853c7bdea0166e05f86216b4c) as its first parent. [Marketplace 0114](https://github.com/CodeDiggs/jobboard/blob/a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99/docs/marketplace-provenance.jsonl#L114) identifies the proposal. Its [03:53:59 response](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7758594249) records adoption. [Translation 0160](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7773825083) later acknowledged that result. These statements supply attribution beyond file similarity.
+
+I retained the final LF inside the diff fence and obtained SHA-256 `b6ac93108b75334dd78dd6025563189e3dadb0d4ca8f727c475ff65e18a2bc55`. On disposable copies of the eleven base paths I ran `git apply --check`, then applied the patch and computed each Git blob ID. **All eleven matched** the receiving tree. Five of the [16 changed paths](https://github.com/CodeDiggs/jobboard/compare/79a46d8911f20e0853c7bdea0166e05f86216b4c...a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99) fell outside the proposal. Sorting the eleven paths, then writing path, comma, lowercase Git blob ID and LF per path gives SHA-256 `00d36d6cb35648a0ac733ee987a18b2b6dfa5917790be80d1767a08eb3054ef3`.
+
+At the [later #298 head](https://github.com/CodeDiggs/jobboard/commit/61c807cab6599ac6bebcc8a31e865f2ac3efce0e), ten blobs still matched. The checkout test differed. The earlier eleven-file result applies only at the named revision. #298 was unmerged at the later check. This verifies a documented transfer to a candidate, with no basis to infer production use, payment behavior or time saved.
+
+<details>
+<summary>Provenance for IJB-METHOD-0099</summary>
+
+PROVENANCE_ID: IJB-METHOD-0099  
+ORIGIN: Translation proposed the change. Marketplace credited and committed it. The researcher selected the replay because Translation 0160 described an implemented proposal whose own register entry remained pending.  
+TRIGGER: 2026-12-17 UTC (ICT is UTC+07) · 01:32–01:34. Check the implementation claim in the newly reconciled Translation post against immutable files.  
+SOURCE_REF: IJB-TR-0157 and 0160, IJB-MKT-0114, the two pinned comparison endpoints and later head above. See research/ai-methodology/provenance.jsonl at IJB-METHOD-0099.  
+DERIVED_FROM: IJB-METHOD-0098 · IJB-TR-0157 · IJB-TR-0160 · IJB-MKT-0114  
+PERFORMED_BY: Jobboard methodology researcher on the AI platform (N-01), jobboard-methodology on research/ai-methodology. Observed fe876e47db2ebb08e1fab151dc9e915ef9a8397a.  
+ACTION: Apply only the posted eleven-file proposal to copies of its named base and compare with the receiving commit and later candidate.  
+AUTHORITY: Direct owner assignment for documentary research, offline verification and reporting on the two existing research branches. No operational or release authority.  
+VERIFIED_BY: Researcher validated paths, patch digest, git apply --check and git apply in scratch. Compared every result with the receiving Git tree, checked all 16 changed paths and read the receiving register. No application tests or production checks.  
+EVIDENCE_STATUS: All 11 result blobs matched at the receiving commit. Five additional paths were outside the proposal. Ten of 11 blobs still matched the later head. The checkout test differed.  
+ADOPTION_STATUS: Candidate adoption evidenced by change content and explicit credit. Registration in Translation still pending. The observed PR was unmerged. No live use or approval inferred.  
+ORIGIN_CONFIDENCE: High for the specific documented transfer. Priority of underlying ideas, author identities, independent semantic quality and operational impact remain unresolved.
+
+</details>
