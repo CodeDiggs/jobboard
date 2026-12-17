@@ -59,7 +59,10 @@ class MarketplaceTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.app = create_app(dict(TESTING=True, SQLALCHEMY_DATABASE_URI="sqlite:///" + self.temp.name + "/test.db",
+        # Hosting tests can load Config while the process is set to production.
+        # Only the explicit hosted cases should suppress fixture placements.
+        self.app = create_app(dict(TESTING=True, JOBBOARD_ENV="development",
+            SQLALCHEMY_DATABASE_URI="sqlite:///" + self.temp.name + "/test.db",
             JWT_SECRET_KEY="fixture-key-for-jobboard-accounts-testing", RESUME_ENCRYPTION_KEY=Fernet.generate_key(),
             STRIPE_SECRET_KEY="sk_test_fixture", STRIPE_WEBHOOK_SECRET="whsec_fixture", STRIPE_BILLING_PORTAL_CONFIGURATION="bpc_fixture",
             PUBLIC_APP_URL="https://board.example"))
@@ -275,8 +278,8 @@ class MarketplaceTests(unittest.TestCase):
         order = self.draft("standard")
         app = self.hosted_app()
         employer, reader = agreed_client(app), agreed_client(app)
-        rows = [dict(id=str(i), title="Original", country="Sweden", region="Stockholm") for i in range(501)]
-        locked, claiming = Event(), Event()
+        rows = [dict(id=str(i), title="Original", country="Sweden", region="Stockholm") for i in range(16385)]
+        locked, claiming, read_complete = Event(), Event(), Event()
         with app.app_context():
             import_jobs.publish_snapshot("platsbanken", rows, 1)
 
@@ -289,28 +292,36 @@ class MarketplaceTests(unittest.TestCase):
             with app.app_context():
                 def edition():
                     locked.set()
-                    self.assertTrue(claiming.wait(5))
+                    self.assertTrue(read_complete.wait(5))
                     yield from rows[:-1]
                     yield dict(rows[-1], title="Revised")
                 return import_jobs.publish_snapshot("platsbanken", edition(), 2)
 
         with patch.object(import_jobs, "write_batch", wraps=import_jobs.write_batch) as write, \
-                patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
+                patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(2) as pool:
             api = provider.return_value.v1
             api.customers.create.return_value.id = "cus_fixture"
             api.checkout.sessions.create.return_value.to_dict.return_value = dict(
                 id="cs_test_fixture", livemode=False, status="open", url="https://checkout.stripe.com/c/pay/test")
             writer = pool.submit(replacement)
             self.assertTrue(locked.wait(5))
-            self.assertTrue(reader.get("/api/plans").json["checkout_ready"])
-            response = employer.post(f"/api/placements/{order['id']}/checkout", headers=self.employer)
+            checkout = pool.submit(employer.post, f"/api/placements/{order['id']}/checkout", headers=self.employer)
+            try:
+                self.assertTrue(claiming.wait(5))
+                self.assertTrue(reader.get("/api/plans").json["checkout_ready"])
+                page = reader.get("/api/jobs?country=SE&page=1&page_size=1").json
+                self.assertEqual((page["total"], page["jobs"][0]["title"]), (16385, "Original"))
+                self.assertFalse(checkout.done())
+            finally:
+                read_complete.set()
             self.assertTrue(writer.result(timeout=5))
+            response = checkout.result(timeout=5)
             self.assertEqual(response.status_code, 200)
             api.customers.create.assert_called_once()
             api.checkout.sessions.create.assert_called_once()
-            self.assertEqual([list(call.args[1]) for call in write.call_args_list], [["500"]])
+            self.assertEqual([list(call.args[1]) for call in write.call_args_list], [["16384"]])
         page = reader.get("/api/jobs?country=SE&page=1&page_size=1").json
-        self.assertEqual((page["total"], page["jobs"][0]["title"]), (501, "Revised"))
+        self.assertEqual((page["total"], page["jobs"][0]["title"]), (16385, "Revised"))
 
     def test_stripe_transport_writes_once_per_action_and_resumes_with_the_same_keys(self):
         order = self.draft("standard")
