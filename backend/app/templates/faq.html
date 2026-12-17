@@ -31,21 +31,24 @@
     <section class="faq-intro" aria-label="{{ ui.guide }}">
       <h2>{{ ui.tagline }}</h2>
       <p>{{ ui.intro }}</p>
-      <nav aria-label="{{ ui.guide }}" class="faq-actions">
+      <div class="faq-actions">
         <a class="faq-primary" href="/">{{ ui.browse }}</a>
         <a href="/boards/visas">{{ ui.visa }}</a>
         <a href="/boards/visas/updates">{{ ui.updates }}</a>
-      </nav>
+      </div>
     </section>
     <nav class="faq-topics" aria-label="{{ ui.contents }}">
-      {% for section in sections %}<a href="#{{ section.id }}">{{ section.title[content_language] }}</a>{% endfor %}
+      {% for section in sections %}
+      <a id="topic-{{ section.id }}" href="#{{ section.id }}-start">{{ section.title[content_language] }}</a>
+      {% endfor %}
     </nav>
     {% for section in sections %}
     <details class="faq-category" id="{{ section.id }}" open>
       <summary><h2>{{ section.title[content_language] }}</h2></summary>
       {% for item in section['items'] %}
       <details class="faq-question" id="{{ item.id }}">
-        <summary>{{ item.q[content_language] }}</summary>
+        {# Target a focusable child so fragment navigation reopens a collapsed category. #}
+        <summary{% if loop.first %} id="{{ section.id }}-start"{% endif %}>{{ item.q[content_language] }}</summary>
         <div class="faq-answer"><p>{{ item.a[content_language] }}</p>
           {% if item.id in ("search", "apply", "available") %}<p><a href="/">{{ ui.browse }}</a></p>{% endif %}
           {% if item.id in ("account", "resume", "after", "private", "withdraw") %}<p><a href="/?view=account">{{ ui.account }}</a></p>{% endif %}
@@ -55,6 +58,7 @@
         </div>
       </details>
       {% endfor %}
+      <a class="faq-back" href="#topic-{{ section.id }}"><span aria-hidden="true">↑</span> {{ ui.contents }}</a>
     </details>
     {% endfor %}
     <aside class="faq-notice"><p>{{ ui.notice }}</p><a href="/terms">{{ ui.terms }}</a></aside>

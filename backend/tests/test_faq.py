@@ -1,5 +1,6 @@
 import json
 import unittest
+from collections import Counter
 from html.parser import HTMLParser
 
 from bs4 import BeautifulSoup
@@ -159,6 +160,31 @@ class FAQTests(unittest.TestCase):
                     with self.subTest(href=href):
                         links = document.find_all("a", href=href)
                         self.assertEqual([link.get_text(strip=True) for link in links], [text] * count)
+
+    def test_complete_link_inventory_and_keyboard_targets(self):
+        for language in LANGUAGES:
+            with self.subTest(language=language):
+                page = self.client.get("/faq", query_string={"lang": language})
+                doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                ids = [node["id"] for node in doc.select("[id]")]
+                self.assertEqual(len(ids), len(set(ids)))
+                self.assertEqual(doc.select_one('link[rel="canonical"]')["href"], "https://ijoboard.com/faq")
+                self.assertEqual([css["href"] for css in doc.select('link[rel="stylesheet"]')],
+                                 ["/theme/palette.css", "/theme/publisher.css", "/theme/faq.css"])
+                expected = Counter({"/": 6, "/boards/visas": 11, "/boards/visas/updates": 2,
+                                    "/?view=account": 6, "/?view=employer": 2, "/terms": 2,
+                                    "mailto:support@ijoboard.com": 4})
+                for section in DATA["sections"]:
+                    category = doc.find(id=section["id"])
+                    topic = doc.select_one(f'.faq-topics a#topic-{section["id"]}')
+                    self.assertIsNotNone(topic)
+                    first = category.select_one(".faq-question > summary")
+                    self.assertEqual(topic["href"], "#" + first["id"])
+                    back = category.select_one(".faq-back")
+                    self.assertEqual(back["href"], "#" + topic["id"])
+                    self.assertEqual(back.get_text(strip=True).lstrip("↑"), DATA["ui"][language]["contents"])
+                    expected.update([topic["href"], back["href"]])
+                self.assertEqual(Counter(a["href"] for a in doc.select("a")), expected)
 
     def test_language_preview_keeps_saved_choice_and_agreement(self):
         for saved in LANGUAGES:

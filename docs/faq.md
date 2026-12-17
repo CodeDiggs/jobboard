@@ -51,6 +51,14 @@ Use the header to read the application answer and the footer to read about avail
 
 The [Marketplace rehearsal](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758048938) reported 409 backend tests and seven browser suites on a disposable combination with FAQ `57ae3014`. That rehearsal predates this filtered-search test. Growth owns the navigation review and Marketing Strategy owns the messaging review.
 
+### Keyboard navigation and link inventory (IJB-FAQ-0021–0023)
+
+On December 17, 2026 ICT, [FAQ resumed the existing draft](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791670439). In a signed-out Vietnamese session, the six destination pages rendered and the support link matched the address in the published terms. No email was sent. Production returned 404 for `/faq` before release.
+
+The topic index points to the first question's native summary inside each category. This gives the browser a focusable target inside a previously collapsed section. The return link uses the existing localized Topics label and takes the reader back to that specific index entry. The six original category IDs and all question IDs stay intact. The introduction keeps its links in the named guidance section, leaving distinct navigation landmarks for the topic index and footer.
+
+The link test checks 45 anchors per language. They include 12 local jumps, 29 links to six site destinations and four addresses for the same support mailbox. The test also checks the canonical URL and three stylesheet paths. In the browser test, collapse each category, follow the index by keyboard, open and close the first answer and return to the same index link. Tab should reach the following topic where one exists. Repeat with scripts disabled in English. Check the hosted result on the actual candidate.
+
 ### Remaining release checks
 
 - [x] Record Translation, Visa, Marketplace, Publisher and Reliability reviews for their respective scopes at the earlier revision.

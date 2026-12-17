@@ -85,6 +85,8 @@ def exercise_system_only(browser, origin):
         question.focus()
         page.keyboard.press("Enter")
         expect(page.locator("#what .faq-answer")).to_be_visible()
+        page.keyboard.press("Space")
+        check_topic_links(page, "en")
         page.locator("select[name=lang]").select_option("vi")
         page.locator(".faq-language button").click()
         expect(page.get_by_role("heading", name="Câu hỏi thường gặp")).to_be_visible()
@@ -130,6 +132,35 @@ def check_expanded_guide(page, language):
     print(f"FAQ expanded: {len(items)} answers in {language} at {page.viewport_size['width']}px", flush=True)
 
 
+def check_topic_links(page, language):
+    # Navigate from the index to a collapsed section. The browser should
+    # reveal its questions and focus the first one without opening the answer.
+    topics = page.locator(".faq-topics a")
+    for index, section in enumerate(DATA["sections"]):
+        category = page.locator(f'#{section["id"]}')
+        first = category.locator(".faq-question > summary").first
+        answer = category.locator(".faq-answer").first
+        category.locator(":scope > summary").press("Space")
+        expect(first).not_to_be_visible()
+        topic = topics.nth(index)
+        topic.press("Enter")
+        expect(first).to_be_in_viewport()
+        expect(first).to_be_focused()
+        expect(answer).not_to_be_visible()
+        page.keyboard.press("Enter")
+        expect(answer).to_be_visible()
+        page.keyboard.press("Space")
+        expect(answer).not_to_be_visible()
+        back = category.get_by_role("link", name=DATA["ui"][language]["contents"], exact=True)
+        back.press("Enter")
+        expect(topic).to_be_in_viewport()
+        expect(topic).to_be_focused()
+        if index + 1 < len(DATA["sections"]):
+            page.keyboard.press("Tab")
+            expect(topics.nth(index + 1)).to_be_focused()
+    print(f"FAQ topic links passed: {language} at {page.viewport_size['width']}px", flush=True)
+
+
 def check_guide(page, language, scheme):
     check_faq(page, language)
     assert_system_palette(page, scheme)
@@ -162,6 +193,7 @@ def check_guide(page, language, scheme):
     page.keyboard.press("Enter")
     expect(question).to_be_visible()
     check_expanded_guide(page, language)
+    check_topic_links(page, language)
 
 
 def check_board(page, language, heading):
