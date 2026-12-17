@@ -140,6 +140,9 @@ def check_topic_links(page, language):
         first = category.locator(".faq-question > summary").first
         answer = category.locator(".faq-answer").first
         heading = category.locator(":scope > summary")
+        # Prove that the inner answer is closed before its parent can hide it.
+        expect(first).to_be_visible()
+        expect(answer).not_to_be_visible()
         heading.press("Space")
         expect(first).not_to_be_visible()
         topic = topics.nth(index)
@@ -152,16 +155,26 @@ def check_topic_links(page, language):
         expect(answer).not_to_be_visible()
         page.keyboard.press("Enter")
         expect(answer).to_be_visible()
+
+        # A reader who chose to leave the answer open should find it unchanged.
+        back = category.get_by_role("link", name=DATA["ui"][language]["contents"], exact=True)
+        back.press("Enter")
+        expect(topic).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(heading).to_be_focused()
+        expect(answer).to_be_visible()
+        page.keyboard.press("Tab")
+        expect(first).to_be_focused()
         page.keyboard.press("Space")
         expect(answer).not_to_be_visible()
-        back = category.get_by_role("link", name=DATA["ui"][language]["contents"], exact=True)
         back.press("Enter")
         expect(topic).to_be_in_viewport()
         expect(topic).to_be_focused()
         if index + 1 < len(DATA["sections"]):
             page.keyboard.press("Tab")
             expect(topics.nth(index + 1)).to_be_focused()
-    print(f"FAQ topic links passed: {language} at {page.viewport_size['width']}px", flush=True)
+    print(f"FAQ topic links passed: {language} at {page.viewport_size['width']}px "
+          f"({len(DATA['sections'])} closed and open answers preserved)", flush=True)
 
 
 def check_guide(page, language, scheme):

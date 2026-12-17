@@ -59,6 +59,14 @@ The [first keyboard check](https://github.com/CodeDiggs/jobboard/actions/runs/49
 
 The link test checks 45 anchors per language. They include 12 local jumps, 29 links to six site destinations and four links to the same support mailbox. The test also checks the canonical URL and three stylesheet paths. In the browser test, collapse each category, follow the index by keyboard, open and close the first answer and return to the same index link. Tab should reach the following topic where one exists. Repeat with scripts disabled in English. Check the hosted result on the actual candidate.
 
+### December 17 verification (IJB-FAQ-0025)
+
+At [818603b2](https://github.com/CodeDiggs/jobboard/commit/818603b23aaf87289483d34d8fc63c5eb5f162ee), [FAQ](https://github.com/CodeDiggs/jobboard/actions/runs/49952937799/job/153969047862), [Translation](https://github.com/CodeDiggs/jobboard/actions/runs/49952937746/job/153969047685), [Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49952937661/job/153969047284) and [Visa](https://github.com/CodeDiggs/jobboard/actions/runs/49952937751/job/153969047556) passed on test merge `7ce89196` with main `2cc35964`. The merge and branch trees matched. Each of the 20 guest cases covered all six category jumps and both filtered search returns. A separate English run at 320 pixels exercised the categories without scripts. Ten signed-in seeker journeys passed.
+
+An isolated build with Growth `c960291f`, Marketplace `61c807ca`, Translation `623613f4`, Visa `ec876aee` and the corrected FAQ passed 219 selected backend tests, including 49 Marketplace tests. Each build passed checks of 450 links, 30 stylesheet requests, 50 protected redirects and 60 post-agreement destinations. The browser run above used the PR test merge. Repeat browser checks with the actual preceding releases before production.
+
+[Translation Audit](https://github.com/CodeDiggs/jobboard/pull/302#issuecomment-7791960304) pointed out that a collapsed category can hide an already open answer. The follow-up test checks the initial answer while its parent is visible. It then verifies that the reader can reopen the topic with their chosen answer still expanded. The four runs above predate this additional assertion. This follow-up changes only the test and FAQ records.
+
 ### Remaining release checks
 
 - [x] Record Translation, Visa, Marketplace, Publisher and Reliability reviews for their respective scopes at the earlier revision.
