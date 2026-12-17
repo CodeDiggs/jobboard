@@ -1,6 +1,40 @@
 # Vacancy sources and permissions
 
-Updated December 16, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+Updated December 17, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+
+## December 17, 2026 · Tajikistan and Mongolia, plus a volunteer-only collection check
+
+At 00:31 UTC (07:31 ICT) the [signed-out Vietnamese homepage](https://ijoboard.com/) showed **132 of 250 markets**. Compared with December 16 at 14:14 UTC, [Portugal](https://ijoboard.com/?country=PT) left and [Mauritius](https://ijoboard.com/?country=MU) returned. Portugal had zero listings and three directory links. Its previous card showed one listing. The reason for its removal is unknown. The [market ledger](publisher-market-routes.csv) appends three columns dated `2026_12_17_0031z` and preserves all 26 earlier fields.
+
+| Homepage label | Dec 16, 14:14 UTC | Dec 17, 00:31 UTC |
+| --- | ---: | ---: |
+| Numeric count | 85 | 84 |
+| Publisher name | 47 | 48 |
+| No country card | 118 | 118 |
+
+### Two additional credited directories
+
+Both countries were absent from the homepage. Neither appears among the 92 named choices in the [partner widget builder](https://unvacancies.org/partners). The candidate adds a credited link under **Search local job boards** and keeps the existing national link and Humanitaires Jobs frame for each country. Neither referral authorizes copying, triggers a widget check or creates a homepage card.
+
+| Proposed destination | Employer check on December 17 | Where the check stopped |
+| --- | --- | --- |
+| [Tajikistan](https://unvacancies.org/jobs/location/tajikistan?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Dushanbe listing](https://unvacancies.org/jobs/chief-education-p-4-ft-139369-dushanbe-tajikistan-F-597367) · [UNICEF 597367](https://jobs.unicef.org/jobs/chief-education-p-4-ft-139369-dushanbe-tajikistan-tajikistan) · December 21, 2026, 23:55 PKT | The public application section showed the name and email fields and the Apply button, separately from job alerts. |
+| [Mongolia](https://unvacancies.org/jobs/location/mongolia?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Ulaanbaatar listing](https://unvacancies.org/jobs/data-management-and-information-systems-specialist--2602495) · [FAO 2602495](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602495) · December 23, 2026 | Apply Online reached FAO login with a new-user option. This is a different position from 2602492, which previously returned HTTP 403. |
+
+No applicant details were entered. The other seven proposed directories still linked to the previously checked examples and their recorded employer URLs. Their later application screens were not retested in this pass. Recheck each directory with a current example on the actual release base.
+
+### Which listings can establish a job opening
+
+The [UN Volunteer Conditions of Service](https://toolkit.unv.org/sites/default/files/2026-04/Conditions%20of%20Service_EN.pdf) distinguish assignment allowances from remuneration for work. The publisher identifies these assignments with **UNV** before the separator in the organization and location line. A volunteer assignment can have a staff-like title. A staff position can mention volunteers.
+
+- [Port Louis](https://unvacancies.org/jobs/project-support-associate-21273644) was the only item in the Mauritius frame. Its publisher detail identified an 86-day [volunteer assignment](https://app.unv.org/opportunities/1784888021273644). The existing check accepted it.
+- The [Bamako item](https://unvacancies.org/jobs/assistant-public-information-21274523) was a 12-month [volunteer assignment](https://app.unv.org/opportunities/1784888021274523). [Mali](https://ijoboard.com/?country=ML) also showed two board listings. It still qualifies through those listings while they remain current.
+- The [Botswana frame](https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light) had a [Ghanzi assignment](https://unvacancies.org/jobs/el-nino-preparedness-and-response-support-volunteer-21274926) and [FAO 2602511](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602511) in Gaborone. The latter showed a December 30 deadline and reached login. Keep the earlier citizenship caution. Botswana still needs a coordinated release and a positive production refresh.
+- A [Dakar staff role involving volunteer management](https://unvacancies.org/jobs/operations-associate-volunteer-lifecycle-management-open-to-tier-0-1-2-DP-38612) is classified as UNDP G-6. The proposed check uses the UNV source label only. It leaves titles, the publisher’s own frames and all other collections unchanged.
+
+At 00:36–00:37 UTC an isolated refresh compared both checks in memory against the same responses. Of 72 routes, 71 returned a usable response for comparison. The old rule accepted 68 and the revised one accepted 66. Only Mauritius and Mali lost the widget signal. Hanoi was inconclusive on that pass and passed both rules on a separate check at 00:39 UTC. These are widget results. They cannot establish a live homepage gain or loss. A fresh check is required after any release.
+
+[Kathmandu](https://unvacancies.org/jobs/location/kathmandu) still offered [UNDP 35811](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/35811) and [UNFPA 38568](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/38568). The employer pages rendered no job or application content in this browser. Treat both application paths as unverified. No expiry inferred.
 
 ## Four additional country directories · December 16, 2026
 

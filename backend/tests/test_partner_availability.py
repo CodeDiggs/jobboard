@@ -15,9 +15,9 @@ from utils.partner_availability import MAX_AGE, UN, available_collections, refre
 
 
 class PartnerAvailabilityTests(unittest.TestCase):
-    def un_frame(self, heading, workplace, deadline):
+    def un_frame(self, heading, workplace, deadline, agency="Employer", title="Finance Officer"):
         html = (f'<h1>Latest UN jobs in {heading}</h1><a class="job" href="https://unvacancies.org/jobs/example">'
-                f'<span class="t">Finance Officer</span><span class="m">Employer · {workplace}</span>'
+                f'<span class="t">{title}</span><span class="m">{agency} · {workplace}</span>'
                 f'<span class="dl" title="{deadline}"></span></a>')
         return BeautifulSoup(html, "html.parser")
 
@@ -53,6 +53,33 @@ class PartnerAvailabilityTests(unittest.TestCase):
             with self.subTest(title=title):
                 page = self.un_frame("Ghana", "Accra, Ghana", title)
                 self.assertEqual(widget_until(page, "GH", UN, "ghana", closes - 1), 0)
+
+    def test_un_volunteer_assignments_cannot_extend_a_staff_vacancy(self):
+        closes = datetime(2026, 12, 23, tzinfo=timezone.utc).timestamp()
+        city = "Dakar, Senegal"
+        staff = self.un_frame("Dakar", city, "Closes 23 Dec 2026", "UNDP", "Volunteer Programme Officer")
+        assignment = self.un_frame("Dakar", city, "Closes 30 Dec 2026", "UNV", "Project Support Associate")
+        staff.append(assignment.select_one("a.job"))
+        self.assertEqual(widget_until(staff, "SN", UN, "dakar", closes - 60), closes)
+        self.assertLessEqual(widget_until(staff, "SN", UN, "dakar", closes), closes)
+
+    def test_un_volunteer_only_refresh_clears_confirmation_but_keeps_directory(self):
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        client = agreed_client(app)
+        boards = {"MU": directory_boards()["MU"]}
+        now = datetime(2026, 12, 17, tzinfo=timezone.utc).timestamp()
+        frame = self.un_frame("Mauritius", "Port Louis, Mauritius", "Closes 30 Dec 2026",
+                              "UNV", "Project Support Associate")
+        app.extensions["partner_widgets"] = {("MU", UN): now + MAX_AGE, ("BW", UN): now + MAX_AGE}
+        with patch("requests.Session.get") as get, patch("utils.partner_availability.time.time", return_value=now):
+            response = get.return_value.__enter__.return_value
+            response.status_code, response.content = 200, frame.encode()
+            refresh(app, boards)
+            self.assertEqual(available_collections(app), {"BW": UN})
+        rows = client.get("/api/countries?view=directory").json
+        country = next(row for row in rows if row["code"] == "MU")
+        self.assertEqual((country["count"], country["available_collection"]), (0, None))
+        self.assertIn("https://unvacancies.org/jobs/location/mauritius", [b["url"] for b in country["boards"]])
 
     def test_un_widget_refresh_expires_and_withdraws_without_creating_native_jobs(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
@@ -178,7 +205,7 @@ class PartnerAvailabilityTests(unittest.TestCase):
         self.assertIn(("HK", "Jobee"), pairs)
         self.assertIn(("GH", UN), pairs)
         self.assertFalse(any(code in ("IR", "LK", "BF", "GL") for code, *_ in routes))
-        for code in ("BJ", "GM", "HN", "LA", "MG", "MM", "MY"):
+        for code in ("BJ", "GM", "HN", "LA", "MG", "MM", "MN", "MY", "TJ"):
             self.assertNotIn((code, UN), pairs)
         # Even without tracking parameters a referral is ineligible for a widget.
         referral = {"url": "https://unvacancies.org/jobs/location/benin", "referral_only": True}

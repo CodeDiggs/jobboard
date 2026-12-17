@@ -56,7 +56,8 @@ class CountryDirectoryTests(unittest.TestCase):
             ("FM", "micronesia"), ("GE", "georgia"), ("GM", "gambia"),
             ("GN", "guinea"), ("HN", "honduras"), ("LA", "laos"),
             ("LK", "sri-lanka"), ("MG", "madagascar"), ("MM", "myanmar"),
-            ("MY", "malaysia"), ("PS", "state-of-palestine"),
+            ("MN", "mongolia"), ("MY", "malaysia"), ("PS", "state-of-palestine"),
+            ("TJ", "tajikistan"),
         )
         for code, slug in country_referrals:
             with self.subTest(country=code):
