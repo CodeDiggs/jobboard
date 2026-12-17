@@ -75,7 +75,11 @@ def un_deadline(page, code, slug):
     for row in page.select('a.job[href^="https://unvacancies.org/jobs/"]'):
         title = row.select_one(".t")
         date = row.select_one(".dl[title]")
-        if not title or NON_VACANCY.search(title.get_text(" ", strip=True)) or not date or not workplace(row.select_one(".m"), places, code):
+        meta = row.select_one(".m")
+        if not title or NON_VACANCY.search(title.get_text(" ", strip=True)) or not date or not meta:
+            continue
+        # The UNV feed lists volunteer assignments. Staff posts can still mention volunteers in the title.
+        if re.match(r"^UNV\s*·", meta.get_text(" ", strip=True), re.I) or not workplace(meta, places, code):
             continue
         closing_date = UN_DEADLINE.fullmatch(date["title"].strip())
         if not closing_date:

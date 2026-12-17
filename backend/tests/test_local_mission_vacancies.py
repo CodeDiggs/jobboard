@@ -1,6 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
@@ -292,8 +293,10 @@ class LocalMissionTests(unittest.TestCase):
                 '<div class="field--name-field-location-text"><div class="field__item">Habana, Cuba</div></div>'
                 '<div class="field--name-field-deadline"><time datetime="2026-12-10">10.12.2026</time></div>'
                 '<p>Each selected trainee will receive a monthly grant.</p></article></body></html>')
-        cutoff = int(datetime(2026, 12, 10, 5, tzinfo=timezone.utc).timestamp())
+        # A date-only notice expires at Havana midnight, whose UTC offset depends on tzdata.
+        cutoff = int(datetime(2026, 12, 10, tzinfo=ZoneInfo("America/Havana")).timestamp())
         job = eeas.detail(soup(html), "CU", url, cutoff - 1)
+        self.assertIsNotNone(job)
         self.assertEqual((job["country"], job["region"], job["apply_url"], job["expires_at"]),
                          ("Cuba", "Habana", url, cutoff))
         for updated in (html.replace("Habana, Cuba", "Brussels"), html.replace("monthly grant", "certificate"),

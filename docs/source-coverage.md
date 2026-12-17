@@ -1,6 +1,144 @@
 # Vacancy sources and permissions
 
-Reviewed December 12, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+Updated December 17, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+
+## December 17, 2026 · Six directories added and Mongolia held after employer checks
+
+At 01:25 UTC (08:25 ICT) the signed-out Vietnamese [homepage](https://ijoboard.com/) showed the same 132 markets as the [00:31 UTC observation](publisher-market-routes.csv). There were 84 numeric cards and 48 publisher labels. None of the 14 proposed referrals or Botswana had a card. All 1,006 publisher mappings on main remain in place.
+
+### Six new destinations
+
+The [partner kit](https://unvacancies.org/partners) supports credited country links. The 92 named choices in its widget builder omitted these six countries and their sampled cities. Each directory linked to the employer notice shown here. The checks stopped at the public form, application choices or login. No applicant information was entered. Deadlines are in 2026 unless noted.
+
+| Country and proposed link | Publisher detail and original employer | Employer deadline | Last screen verified |
+| --- | --- | --- | --- |
+| [Algeria](https://ijoboard.com/?country=DZ) · [directory](https://unvacancies.org/jobs/location/algeria?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Algiers](https://unvacancies.org/jobs/management-services-assistant-sc5-78707231) · [WFP JR129186](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Algiers-Algeria-The-People-DemRe/Management-Services-Assistant-SC5_JR129186-1) | December 28, 23:59 CET | Workday application options |
+| [Burundi](https://ijoboard.com/?country=BI) · [directory](https://unvacancies.org/jobs/location/burundi?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Bujumbura](https://unvacancies.org/jobs/consultant-national-en-sauvegarde-environnementale-et-sociale-bujumbura-burundi-sur-site-avec-missio-F-597468) · [UNICEF 597468](https://jobs.unicef.org/jobs/consultant-national-en-sauvegarde-environnementale-et-sociale-bujumbura-burundi-sur-site-avec-missions-de-terrain-13-mois-597468-burundi) | December 22, 23:55 CAT | Public application form |
+| [Kazakhstan](https://ijoboard.com/?country=KZ) · [directory](https://unvacancies.org/jobs/location/kazakhstan?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Almaty](https://unvacancies.org/jobs/deputy-director-p4--2129363) · [UNU Deputy Director](https://careers.unu.edu/o/deputy-director-p4) | January 10, 2027 | Public application form with a P11 upload |
+| [Mauritania](https://ijoboard.com/?country=MR) · [directory](https://unvacancies.org/jobs/location/mauritania?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Nouakchott](https://unvacancies.org/jobs/programme-associate-action-anticipatoire-et-services-climatiques-98764011) · [WFP JR129311](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Nouakchott-Mauritania-The-Islamic-Re/Programme-Associate--Action-Anticipatoire-et-Services-Climatiques_JR129311) | December 30, 23:59 GMT | Workday application options |
+| [Morocco](https://ijoboard.com/?country=MA) · [directory](https://unvacancies.org/jobs/location/morocco?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Rabat](https://unvacancies.org/jobs/expert-e-en-ingenierie-et-structuration-financiere-de-projets-dadaptation-cdn-3-0-maroc-P-290623) · [UNEP 290623](https://careers.un.org/jobSearchDescription/290623?language=en) | December 29 | Inspira applicant login |
+| [Serbia](https://ijoboard.com/?country=RS) · [directory](https://unvacancies.org/jobs/location/serbia?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Belgrade](https://unvacancies.org/jobs/programme-assistant-finance-C-290239) · [UNODC 290239](https://careers.un.org/jobSearchDescription/290239?language=en) | December 29 | Inspira applicant login |
+
+For Morocco, UNEP’s notice lists Paris under **Duty Station** and Rabat under **Work Location**. The latter matches the [publisher’s Rabat listing](https://unvacancies.org/jobs/expert-e-en-ingenierie-et-structuration-financiere-de-projets-dadaptation-cdn-3-0-maroc-P-290623). This supports linking to the Morocco directory only. No residence, visa or sponsorship conclusion follows from either field.
+
+### Changes since the earlier check
+
+- **Benin stays in the proposal.** [FAO 2602378](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602378) still displayed the Cotonou notice. Apply Online returned HTTP 403 in this browser. The [same directory](https://unvacancies.org/jobs/location/benin?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) also listed [a different Cotonou role](https://unvacancies.org/jobs/partnerships-officer-no-2-ta-10-months-139629-cotonou-benin-wcar-F-597487). [UNICEF 597487](https://jobs.unicef.org/jobs/partnerships-officer-no-2-ta-10-months-139629-cotonou-benin-wcar-benin) showed a public application form and a December 27 deadline at 23:55 CET.
+- **Hold the new Mongolia link.** [FAO 2602495](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602495) previously reached login. The December 17 recheck at 01:33 UTC returned HTTP 403 after Apply Online. The [Mongolia directory](https://unvacancies.org/jobs/location/mongolia?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) also offered [land use](https://unvacancies.org/jobs/land-use-and-spatial-planning-analyst-open-to-internal-and-external-applicants-DP-38458) and [energy](https://unvacancies.org/jobs/renewable-energy-analyst-open-to-internal-and-external-applicants-DP-38459) roles. [UNDP 38458](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38458) and [UNDP 38459](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38459) showed no application content. Keep [Zangia](https://www.zangia.mn/) and the existing Humanitaires Jobs frame. Reconsider the additional link when a current employer path can be verified.
+- **Nepal remains unverified.** The [UNFPA Nepal notice](https://nepal.unfpa.org/en/vacancies/national-consultant-programme-assistant-mental-health-programme-msp-node-position) pointed to the same [38568 portal](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/38568) as the directory. It and [UNDP 35811](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/35811) again rendered no job or application content here. None of these browser results establishes expiry or a general outage.
+
+From 01:29 to 01:33 UTC the seven other retained links below led to the original employers. Honduras, Laos, Myanmar, Malaysia and Madagascar opened Workday application choices. The Gambia reached Inspira login. Tajikistan showed UNICEF’s application form. The [Botswana frame](https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light) still contained [FAO 2602511](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602511) in Gaborone. The notice showed December 30 and Apply Online reached login. Its citizenship wording remains unresolved.
+
+### Release checks
+
+The proposal now adds **14 credited links** under **Search local job boards** and one separate Botswana collection. The directories preserve the national links and existing frames. They create no native vacancies, data reuse rights, widget requests or homepage cards. The candidate has 72 UN Vacancies widgets and 22 country referrals across 93 markets. Mali has both a Bamako widget and a national referral.
+
+Before release, coordinate through [#160](https://github.com/CodeDiggs/jobboard/issues/160) and [#177](https://github.com/CodeDiggs/jobboard/issues/177). Check the actual base, country filters and a current employer path for each directory. Hold Botswana if a qualifying local notice or the employer link fails. Confirm signed-out access, a fresh positive refresh and withdrawal behavior before reporting any production gain.
+
+## December 17, 2026 · Tajikistan and Mongolia, plus a volunteer-only collection check
+
+At 00:31 UTC (07:31 ICT) the [signed-out Vietnamese homepage](https://ijoboard.com/) showed **132 of 250 markets**. Compared with December 16 at 14:14 UTC, [Portugal](https://ijoboard.com/?country=PT) left and [Mauritius](https://ijoboard.com/?country=MU) returned. Portugal had zero listings and three directory links. Its previous card showed one listing. The reason for its removal is unknown. The [market ledger](publisher-market-routes.csv) appends three columns dated `2026_12_17_0031z` and preserves all 26 earlier fields.
+
+| Homepage label | Dec 16, 14:14 UTC | Dec 17, 00:31 UTC |
+| --- | ---: | ---: |
+| Numeric count | 85 | 84 |
+| Publisher name | 47 | 48 |
+| No country card | 118 | 118 |
+
+### Two additional credited directories
+
+Both countries were absent from the homepage. Neither appears among the 92 named choices in the [partner widget builder](https://unvacancies.org/partners). The candidate adds a credited link under **Search local job boards** and keeps the existing national link and Humanitaires Jobs frame for each country. Neither referral authorizes copying, triggers a widget check or creates a homepage card.
+
+| Proposed destination | Employer check on December 17 | Where the check stopped |
+| --- | --- | --- |
+| [Tajikistan](https://unvacancies.org/jobs/location/tajikistan?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Dushanbe listing](https://unvacancies.org/jobs/chief-education-p-4-ft-139369-dushanbe-tajikistan-F-597367) · [UNICEF 597367](https://jobs.unicef.org/jobs/chief-education-p-4-ft-139369-dushanbe-tajikistan-tajikistan) · December 21, 2026, 23:55 PKT | The public application section showed the name and email fields and the Apply button, separately from job alerts. |
+| [Mongolia](https://unvacancies.org/jobs/location/mongolia?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Ulaanbaatar listing](https://unvacancies.org/jobs/data-management-and-information-systems-specialist--2602495) · [FAO 2602495](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602495) · December 23, 2026 | Apply Online reached FAO login with a new-user option. This is a different position from 2602492, which previously returned HTTP 403. |
+
+No applicant details were entered. The other seven proposed directories still linked to the previously checked examples and their recorded employer URLs. Their later application screens were not retested in this pass. Recheck each directory with a current example on the actual release base.
+
+### Which listings can establish a job opening
+
+The [UN Volunteer Conditions of Service](https://toolkit.unv.org/sites/default/files/2026-04/Conditions%20of%20Service_EN.pdf) distinguish assignment allowances from remuneration for work. The publisher identifies these assignments with **UNV** before the separator in the organization and location line. A volunteer assignment can have a staff-like title. A staff position can mention volunteers.
+
+- [Port Louis](https://unvacancies.org/jobs/project-support-associate-21273644) was the only item in the Mauritius frame. Its publisher detail identified an 86-day [volunteer assignment](https://app.unv.org/opportunities/1784888021273644). The existing check accepted it.
+- The [Bamako item](https://unvacancies.org/jobs/assistant-public-information-21274523) was a 12-month [volunteer assignment](https://app.unv.org/opportunities/1784888021274523). [Mali](https://ijoboard.com/?country=ML) also showed two board listings. It still qualifies through those listings while they remain current.
+- The [Botswana frame](https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light) had a [Ghanzi assignment](https://unvacancies.org/jobs/el-nino-preparedness-and-response-support-volunteer-21274926) and [FAO 2602511](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602511) in Gaborone. The latter showed a December 30 deadline and reached login. Keep the earlier citizenship caution. Botswana still needs a coordinated release and a positive production refresh.
+- A [Dakar staff role involving volunteer management](https://unvacancies.org/jobs/operations-associate-volunteer-lifecycle-management-open-to-tier-0-1-2-DP-38612) is classified as UNDP G-6. The proposed check uses the UNV source label only. It leaves titles, the publisher’s own frames and all other collections unchanged.
+
+At 00:36–00:37 UTC an isolated refresh compared both checks in memory against the same responses. Of 72 routes, 71 returned a usable response for comparison. The old rule accepted 68 and the revised one accepted 66. Only Mauritius and Mali lost the widget signal. Hanoi was inconclusive on that pass and passed both rules on a separate check at 00:39 UTC. These are widget results. They cannot establish a live homepage gain or loss. A fresh check is required after any release.
+
+[Kathmandu](https://unvacancies.org/jobs/location/kathmandu) still offered [UNDP 35811](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/35811) and [UNFPA 38568](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/38568). The employer pages rendered no job or application content in this browser. Treat both application paths as unverified. No expiry inferred.
+
+## Four additional country directories · December 16, 2026
+
+The signed-out Vietnamese [homepage](https://ijoboard.com/) showed **132 of 250 markets** at 14:14 UTC. The same markets appeared at 00:07 UTC. The [market ledger](publisher-market-routes.csv) preserves all 23 earlier fields and adds the three columns dated `2026_12_16_1414z`. These are homepage observations. A blank label means that type of label was absent.
+
+| Homepage display | 00:07 UTC | 14:14 UTC |
+| --- | ---: | ---: |
+| Job count | 86 | 85 |
+| Publisher name | 46 | 47 |
+| No card | 118 | 118 |
+
+[Panama](https://ijoboard.com/?country=PA) switched from **2** to **unvacancies.org**. At 14:24 UTC the country page displayed the Panama City collection, with one hosted frame and no separate job cards. The reason for the switch is unknown. No homepage card appeared for Botswana or any of the seven proposed referrals.
+
+### Applicant destinations checked from 14:14 to 14:21 UTC
+
+Each tagged directory retained its country and showed a current sample. The [partner kit](https://unvacancies.org/partners) invites credited links. Its 92 duty-station choices omitted these countries and the sampled cities. The four links belong under **Search local job boards**. Their existing Humanitaires Jobs frames stay in place.
+
+| Country page and external directory | Publisher detail and original employer | Employer deadline in 2026 | Last screen verified |
+| --- | --- | --- | --- |
+| [Benin](https://ijoboard.com/?country=BJ) · [directory](https://unvacancies.org/jobs/location/benin?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Cotonou](https://unvacancies.org/jobs/fao-representative-in-benin--2602378) · [FAO 2602378](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602378) | December 22 | Login with a new-user option |
+| [Honduras](https://ijoboard.com/?country=HN) · [directory](https://unvacancies.org/jobs/location/honduras?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Tegucigalpa](https://unvacancies.org/jobs/senior-protection-associate-R2670400) · [UNHCR JR2670400](https://unhcr.wd3.myworkdayjobs.com/External/job/Tegucigalpa-Honduras/Senior-Protection-Associate_JR2670400-2) | December 28 | Workday application options |
+| [Laos](https://ijoboard.com/?country=LA) · [directory](https://unvacancies.org/jobs/location/laos?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Vientiane](https://unvacancies.org/jobs/logistics-officer-capacity-strengthening-sc8-based-in-vientiane-capital-51303513) · [WFP JR129244](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Vientiane-Laos-The-Peoples-Dem-Re/Logistics-Officer--Capacity-Strengthening--SC8-based-in-Vientiane-Capital_JR129244) | December 28, 23:59 ICT | Workday application options |
+| [Myanmar](https://ijoboard.com/?country=MM) · [directory](https://unvacancies.org/jobs/location/myanmar?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [Yangon](https://unvacancies.org/jobs/management-support-associate-R2670412) · [UNHCR JR2670412](https://unhcr.wd3.myworkdayjobs.com/External/job/Yangon-Myanmar/Management-Support-Associate_JR2670412-1) | December 28 | Workday application options |
+
+The Workday checks ended at **Start Your Application**. No applicant data was entered or submitted. Eligibility and later application steps remain unverified. The country directories can change as vacancies close. Recheck the country filter and a current employer destination before release. These links add no native jobs, refresh probes, translations or distribution rights.
+
+### Routes still on hold
+
+- [Tajikistan](https://unvacancies.org/jobs/location/tajikistan) did not show [OSCE 5196](https://vacancies.osce.org/jobs/storekeeper-g4-5196) among its 13 results. The [IOM 24470 destination](https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/24470) rendered no application content. An independent employer notice alone cannot validate the directory path.
+- [Mongolia](https://unvacancies.org/jobs/location/mongolia) linked to [FAO 2602492](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602492). The employer gave Mongolia and December 22. Apply Online returned HTTP 403 in this browser. No expiry or general service failure inferred.
+- Nepal remains unverified. The Botswana release still requires a current local vacancy, working employer destination and coordinated window. Verify the first positive production refresh before counting any gain.
+
+## Three more country directories · December 16, 2026
+
+At 03:37 UTC the signed-out Vietnamese homepage still showed 132 distinct markets. Malaysia, The Gambia and Madagascar were absent. The [partner directory](https://unvacancies.org/jobs/location) offered country pages for all three. The [widget builder](https://unvacancies.org/partners) offered none of the three in its duty-station selector. Use credited links under **Search local job boards** on the country pages. Keep their existing Humanitaires Jobs frames. The three links alone qualify no homepage card and add no vacancy to the board.
+
+| Country page and proposed destination | Sample checked with the employer | What the applicant reached |
+| --- | --- | --- |
+| [Malaysia](https://ijoboard.com/?country=MY) · [country directory](https://unvacancies.org/jobs/location/malaysia?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [UNHCR JR2670402](https://unvacancies.org/jobs/psp-assistant-admin-R2670402), Kuala Lumpur · [employer](https://unhcr.wd3.myworkdayjobs.com/External/job/Kuala-Lumpur-Malaysia/PSP-Assistant--Admin-_JR2670402-1) · January 9, 2027 | PSP Assistant (Admin) opened the Workday account or sign-in step. |
+| [The Gambia](https://ijoboard.com/?country=GM) · [country directory](https://unvacancies.org/jobs/location/gambia?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [UN 288935](https://unvacancies.org/jobs/head-of-resident-coordinator-office-N-288935), Banjul · [employer](https://careers.un.org/jobSearchDescription/288935?language=en) · January 12, 2027 | Head of Resident Coordinator Office led to the Inspira login for job 288935. |
+| [Madagascar](https://ijoboard.com/?country=MG) · [country directory](https://unvacancies.org/jobs/location/madagascar?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit) | [WFP JR129195](https://unvacancies.org/jobs/programme-policy-officer-resilience-infrastructures-62082615), Antananarivo · [employer](https://wd3.myworkdaysite.com/recruiting/wfp/job_openings/job/Antananarivo-Madagascar-The-Democratic/Programme-Policy-Officer---Resilience-Infrastructures_JR129195-1) · December 27, 2026 | Programme Policy Officer opened the Workday account or sign-in step. |
+
+Each exact partner link showed the sample checked. The dates above are application deadlines. The destination is a changing country directory. The employer controls eligibility and submission. No account or application was created. No listing text, translated copy or vacancy data enters the board through these links. The publisher controls removals. Recheck the country selection and original employer route before release. Remove any link that drops its country filter or misdirects applicants.
+
+### Other checks
+
+- The [Botswana frame](https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light) still showed the Gaborone FAO role at 03:43 UTC. A fresh employer check and a successful production refresh remain necessary before reporting a new market.
+- Both Nepal employer pages below remained blank in the browser. [UNFPA Nepal](https://nepal.unfpa.org/en/vacancies/national-consultant-programme-assistant-mental-health-programme-msp-node-position) confirms that job 38568 requires the online application. Its notice alone does not establish that the form worked. No expiry was inferred.
+- The Tajikistan directory showed an opening in Dushanbe, but the employer page failed to load. Defer that link until a complete application route can be verified.
+- The two earlier inquiries to Jobs Eswatini and Darussalam Assets still showed delivered. The checked mail showed no new grant. No repeat inquiry was sent.
+
+## Botswana partner check and publisher follow-up · December 16, 2026
+
+At 00:40 UTC the signed-out [Botswana page](https://ijoboard.com/?country=BW) had one referral to botswajob.com, zero board listings and no homepage card. The proposed second link uses the existing unvacancies.org integration. Botswana becomes eligible for a homepage card only while a country-specific check finds an open local opportunity. The earlier 132-market observation below remains unchanged.
+
+### What the publisher and employer showed
+
+- The [partner kit](https://unvacancies.org/partners) offered Botswana in its duty-station selector. Its five-place [preview](https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light) showed one FAO role in Gaborone. The publisher credit and the [country directory](https://unvacancies.org/jobs/location/botswana) stay visible.
+- The [partner listing](https://unvacancies.org/jobs/natural-resources-and-land-degradation-neutrality-expert--2602511) linked to [FAO job 2602511](https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2602511), Natural Resources and Land Degradation Neutrality Expert. The employer gave Gaborone, December 30, 2026 and a device-dependent closing time. Apply Online opened the FAO login with a new-user option. No account was created and no application was submitted.
+- The employer mentions residents with a work permit in one requirement and requires citizenship elsewhere. Keep the original notice available and avoid any claim that residents or foreign applicants qualify. No sponsorship inferred.
+- The worker used the existing [availability check](../backend/utils/partner_availability.py). The first request timed out and left the market hidden. At 00:48 UTC a repeat with the same client returned HTTP 200, matched Botswana and set a two-hour availability limit. Both checks ran against an isolated local database. Production still needs its own positive check.
+
+The board checks the frame hourly. It clears eligibility on a failed check or loss of the last qualifying item. A date-only December 30 label stops qualifying at 00:00 UTC that day, even if the employer accepts applications later. The publisher’s lag after an early withdrawal remains unknown. This integration uses the credited, publisher-hosted list and retains only its availability deadline. It adds no native vacancy, external translation, public API republication or new Debswana permission.
+
+### Other publisher decisions
+
+| Market | Result at this check |
+| --- | --- |
+| [Nepal](https://ijoboard.com/?country=NP) | Both partner details still led to the expected employer IDs. [UNDP 35811](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/35811) and [UNFPA 38568](https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/38568) both returned HTTP 200 in the browser but rendered no application content. Keep both routes unverified. |
+| Mauritius | [IMF 26-R10076](https://imf.wd5.myworkdayjobs.com/IMF/job/Mauritius/Public-Financial-Management-Resident-Advisor---AFRITAC-South--based-in-Mauritius_26-R10076) listed December 16, while the [partner](https://unvacancies.org/jobs/public-financial-management-resident-advisor-afritac-south-based-in-mauritius-6-R10076) listed December 15. The earlier date explains why this particular item ceased to qualify. No extension or separate withdrawal event was verified. |
+| Eswatini | A single inquiry to the [published contact](https://jobs.eswazi.org/contact-us/) was confirmed delivered to the receiving server. Written permission is pending. No new content is enabled. |
 
 ## What applicants could see on December 16, 2026
 
