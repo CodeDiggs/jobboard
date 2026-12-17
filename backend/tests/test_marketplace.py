@@ -59,7 +59,10 @@ class MarketplaceTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.app = create_app(dict(TESTING=True, SQLALCHEMY_DATABASE_URI="sqlite:///" + self.temp.name + "/test.db",
+        # Hosting tests can load Config while the process is set to production.
+        # Only the explicit hosted cases should suppress fixture placements.
+        self.app = create_app(dict(TESTING=True, JOBBOARD_ENV="development",
+            SQLALCHEMY_DATABASE_URI="sqlite:///" + self.temp.name + "/test.db",
             JWT_SECRET_KEY="fixture-key-for-jobboard-accounts-testing", RESUME_ENCRYPTION_KEY=Fernet.generate_key(),
             STRIPE_SECRET_KEY="sk_test_fixture", STRIPE_WEBHOOK_SECRET="whsec_fixture", STRIPE_BILLING_PORTAL_CONFIGURATION="bpc_fixture",
             PUBLIC_APP_URL="https://board.example"))

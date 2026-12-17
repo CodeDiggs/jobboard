@@ -54,3 +54,59 @@ Retain access decisions by origin independently of the current source result, or
 ## Branch reconciliation · IJB-SRE-0174
 
 Main `2cc35964` added only two coordination documents relative to the fork point of this draft. Both main versions were retained. No application files changed in this cycle. The existing guest workflow is requested once to sample the deployed site. Its single synthetic agreement is separate from the earlier signed-out browser checks. No release claimed. [Growth #251](https://github.com/CodeDiggs/jobboard/pull/251) retains the next preflight under billing priority. [#304](https://github.com/CodeDiggs/jobboard/pull/304) stays in draft outside the queue.
+
+## Public recovery · IJB-SRE-0175
+
+The [guest workflow](https://github.com/CodeDiggs/jobboard/actions/runs/49953579658/job/153971169342) passed between 08:46:52 and 08:47:11 ICT. The 30 responses included the expected initial 303 redirect and 428 agreement requirement. The other 28 returned 200, including a single synthetic guest agreement. All ten comparisons matched at catalog revision `fc22b16395e13b94cc500ab8`. Three rounds verified health, all four offers, live checkout and portal flags, preview off and webhook OPTIONS allowing POST. No webhook payload or payment was sent.
+
+| Guest request | Result | Elapsed at client |
+| --- | ---: | ---: |
+| Sweden page one | 20 of 41,590 | 5,804 ms |
+| US page one | 20 of 13,814 | 386 ms |
+| Belgium page one | 20 of 23,787 | 232 ms |
+| New Caledonia page one | 3 of 3 | 180 ms |
+| Brunei page one | 0 of 0 | 254 ms |
+
+These are public response totals including collections when present. Brunei’s empty page matched the directory. No new replacement occurred as part of the check. The job produced 30 distinct request IDs. Independent Render matching is pending. The [three branch checks](https://github.com/CodeDiggs/jobboard/commit/5084a3e75a6cb7eb338ee3599ed8c422129a9f28) passed. [Hosted storage checks](https://github.com/CodeDiggs/jobboard/actions/runs/49953588608/job/153971198462) included PostgreSQL withdrawal, retained access and wrong-key denial.
+
+## Testing in hosting-first order · IJB-SRE-0176
+
+A fresh process running the large-country hosting test first could import `config.Config` under the hosted fixture’s production setting. The environment reverted to development, but a subsequent default Marketplace app retained production. The simulated payment correctly became `test_paid` under that setting and the listing stayed hidden. Preloading the configuration before the hosted fixture restored the expected active placement. Set development explicitly on the ordinary test app. Retain the dedicated hosted and mode tests.
+
+| Isolated suite | Before | After the test-only correction |
+| --- | --- | --- |
+| Draft #304, hosting first | 7 tests, 2 failures and 2 errors | 7 passed |
+| Growth + Marketplace + draft, hosting first | 10 tests, 9 failures including subtests and 2 errors | 10 passed |
+
+Reproduce in a fresh interpreter from the backend directory with the hosting test first.
+
+```sh
+PYTHONPATH=.:tests python3 -B -m unittest \
+  test_render_hosting.RenderTests.test_large_country_pages_match_existing_cards_and_skip_filtered_searches \
+  test_marketplace.MarketplaceTests.test_parallel_webhook_delivery_has_one_job \
+  test_marketplace.MarketplaceTests.test_delayed_settlement_and_retry \
+  test_marketplace.MarketplaceTests.test_hosted_sandbox_purchases_and_mode_mismatch \
+  test_marketplace.MarketplaceTests.test_private_immutable_application_and_withdrawal \
+  test_marketplace.MarketplaceTests.test_restore_withdrawal_and_payment_reversal \
+  test_marketplace.MarketplaceTests.test_first_checkout_during_repeat_publication_skips_unchanged_jobs
+```
+
+## Joint recovery procedure · IJB-SRE-0177
+
+[Coordinator decision](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7792112545) · [Extended rehearsal](site-reliability/rehearse_billing_customer_restore.py) · [Aggregate customer comparison](site-reliability/check_billing_customers.py)
+
+The reproduction command above now exercises both simulated modes. The development fixture uses synthetic keys and a mocked transport. Outbound connections are blocked. Three backend combinations passed independently. The first used Growth `c960291f` over Marketplace `61c807ca` with main `2cc35964`. The second included the draft page query and fixture change. The third used the Reliability draft alone. These are local backend exercises, separate from the coordinator’s browser tests. No changes were made to other branches.
+
+Each combination covered eight synthetic orders across three phases and three copies. The table shows counts for the Growth and Marketplace pair alone. The sponsor offer has no applicant workflow.
+
+| Required control | Observation |
+| --- | --- |
+| Owner history before and after document retrieval | All 24 original and 24 later phases returned 200. All 24 earlier phases returned 409 without a portal call. |
+| Pending document | All 24 copies returned 404. |
+| Paid and reversed documents | All 48 returned the mocked invoice link and then the fallback receipt link separately. History remained unchanged. |
+| Other accounts | Unrelated employer document 404 and history 409. Seeker document and history 403. |
+| Opposite mode without a matching customer | Document 404 and history 409 without a provider call. |
+| Private submissions | All 18 direct-job cases served the expected bytes only to the authorized employer. Withdrawal returned the employer view to 404, including after refund. The applicant retained their own profile copy. |
+| Aggregate comparison | All 48 order comparisons passed with both options. All 24 earlier copies required customer review. All 24 later copies cleared the customer comparison. |
+
+**Restore checklist addition.** Apply these controls on throwaway copies with a simulated provider. Check owner history separately before and after the invoice and receipt paths. Verify unrelated employer, applicant and opposite-mode denials. Test a retained document and a withdrawn grant. Verify the payment marker, listing, banner and reversal across replays. A 409 on the early copy demonstrates the recovery gap. It is an expected observation in this exercise and a reason to hold an affected restore. Do not create a new checkout or customer as a repair. Marketplace verifies original customer references and transaction history privately before access returns.

@@ -6,6 +6,7 @@ Uses application fixtures and simulated provider events only. No input database.
 from contextlib import closing, contextmanager
 import hashlib
 import inspect
+import io
 import os
 from pathlib import Path
 import sqlite3
@@ -17,7 +18,7 @@ from agreed_client import agreed_client
 from app import create_app
 from extensions import db
 from scripts.check_marketplace_restore import compare_restore
-from test_marketplace import MarketplaceTests, signed_test_event
+from test_marketplace import MarketplaceTests, pdf, signed_test_event
 from check_billing_customers import compare_customers
 
 
@@ -55,9 +56,76 @@ def portal(case, client, linked):
         return response.status_code
 
 
-def first_checkout(case, order, early, later):
+def fixture_key(mode):
+    return "sk_" + mode + "_fixture"
+
+
+def documents(case, client, other, paid, phase, linked):
+    """Document lookup and portal access use independent evidence."""
+    path = "/api/placements/" + paid["client_reference_id"] + "/payment-document"
+    code = portal(case, client, linked)
+    with patch("utils.employer_billing.stripe_client") as provider:
+        case.assertEqual(client.post("/api/billing/portal", headers=other).status_code, 409)
+        case.assertEqual(client.get(path, headers=other).status_code, 404)
+        case.assertEqual(client.get(path, headers=case.seeker).status_code, 403)
+        # This employer has a customer only in the original fixture mode.
+        opposite = "test" if paid["livemode"] else "live"
+        with patch.dict(client.application.config, STRIPE_SECRET_KEY=fixture_key(opposite)):
+            case.assertEqual(client.get(path, headers=case.employer).status_code, 404)
+            case.assertEqual(client.post("/api/billing/portal", headers=case.employer).status_code, 409)
+        provider.assert_not_called()
+        if phase == "pending":
+            case.assertEqual(client.get(path, headers=case.employer).status_code, 404)
+            provider.assert_not_called()
+        else:
+            invoice = {"status": "paid", "hosted_invoice_url": "https://invoice.stripe.com/i/fixture"}
+            charge = {"receipt_url": "https://pay.stripe.com/receipts/fixture"}
+            intent = {"id": paid["payment_intent"], "latest_charge": charge}
+            retrieve = provider.return_value.v1.checkout.sessions.retrieve
+            for document, url in ((invoice, invoice["hosted_invoice_url"]), (None, charge["receipt_url"])):
+                retrieve.return_value.to_dict.return_value = {
+                    **paid, "invoice": document, "payment_intent": intent}
+                result = client.get(path, headers=case.employer)
+                case.assertEqual(result.status_code, 200)
+                case.assertEqual(result.json, {"url": url})
+                case.assertEqual(retrieve.call_args.args[0], paid["id"])
+                provider.assert_called_with(read_only=True)
+            case.assertEqual(retrieve.call_count, 2)
+            provider.return_value.v1.billing_portal.sessions.create.assert_not_called()
+    # Neither invoice nor receipt retrieval should create a customer link.
+    case.assertEqual(portal(case, client, linked), code)
+    return code
+
+
+def withdraw_fixture(case, client, other, order_id, job_id):
+    """Check a real fixture upload, employer grant and withdrawal before refund."""
+    content = pdf()
+    response = client.put("/api/me/resume", headers=case.seeker,
+                          data={"resume": (io.BytesIO(content), "fixture.pdf")})
+    case.assertEqual(response.status_code, 200)
+    original = client.get("/api/me/resume/download", headers=case.seeker)
+    case.assertEqual(original.status_code, 200)
+    case.assertTrue(original.data.startswith(b"%PDF-"))
+    sent = client.post(f"/api/jobs/{job_id}/applications", headers=case.seeker, json={
+        "name": "Fixture", "consent": True, "resume_version": response.json["resume"]["version"]})
+    case.assertEqual(sent.status_code, 201)
+    app_id = sent.json["id"]
+    link = f"/api/placements/{order_id}/applications/{app_id}/resume"
+    document = client.get(link, headers=case.employer)
+    case.assertEqual(document.status_code, 200)
+    case.assertEqual(document.data, original.data)
+    case.assertEqual(document.headers["Cache-Control"], "private, no-store")
+    case.assertEqual(client.get(link, headers=other).status_code, 404)
+    case.assertEqual(client.get(link, headers=case.seeker).status_code, 403)
+    case.assertEqual(client.delete("/api/me/applications/" + app_id, headers=case.seeker).status_code, 200)
+    case.assertEqual(client.get(link, headers=case.employer).status_code, 404)
+    case.assertEqual(client.get("/api/me/resume/download", headers=case.seeker).data, original.data)
+    return link
+
+
+def first_checkout(case, order, early, later, mode):
     source = Path(case.temp.name) / "test.db"
-    opened = dict(id="cs_test_fixture", status="open", mode="payment", livemode=False,
+    opened = dict(id=f"cs_{mode}_fixture", status="open", mode="payment", livemode=(mode == "live"),
                   client_reference_id=order["id"], metadata={"placement": order["id"], "attempt": "1"},
                   payment_status="unpaid", amount_total=order["amount"], currency="usd",
                   customer="cus_fixture", url="https://checkout.stripe.com/c/pay/fixture")
@@ -77,7 +145,8 @@ def first_checkout(case, order, early, later):
         api = provider.return_value.v1
         api.customers.create.side_effect = customer
         api.checkout.sessions.create.side_effect = session
-        response = case.client.post(f"/api/placements/{order['id']}/checkout", headers=case.employer)
+        response = case.client.post(f"/api/placements/{order['id']}/checkout", headers=case.employer,
+                                    json={"checkout_mode": mode})
         case.assertEqual(response.status_code, 200)
         api.customers.create.assert_called_once()
         api.checkout.sessions.create.assert_called_once()
@@ -99,11 +168,14 @@ def compare(case, reference, candidate, linked, extended):
     case.assertEqual(before, digests())
 
 
-def rehearse(case, plan):
+def rehearse(case, plan, mode):
+    case.app.config["STRIPE_SECRET_KEY"] = fixture_key(mode)
+    other = case.register("unrelated", "employer")
+    withdrawals = {}
     root = Path(case.temp.name)
     early, later = root / "early.db", root / "later.db"
     order = case.draft(plan, "" if plan == "sponsor" else "US")
-    waiting = first_checkout(case, order, early, later)
+    waiting = first_checkout(case, order, early, later, mode)
     paid = {**waiting, "payment_status": "paid"}
     extended = "include_pending_checkouts" in inspect.signature(compare_restore).parameters
     # Keep entitlement timestamps equal. This fixture isolates the customer link.
@@ -120,7 +192,7 @@ def rehearse(case, plan):
             ("pending", [("checkout.session.completed", waiting)] * 2),
             ("paid", [("checkout.session.async_payment_succeeded", paid)] * 2 +
                      [("checkout.session.async_payment_failed", waiting)]),
-            ("reversed", [("charge.refunded", {"refunded": True, "payment_intent": "pi_fixture"})] * 2 +
+            ("reversed", [("charge.refunded", {"refunded": True, "payment_intent": "pi_fixture", "livemode": paid["livemode"]})] * 2 +
                          [("checkout.session.async_payment_succeeded", paid)]),
         ):
             files, codes = [], []
@@ -130,9 +202,9 @@ def rehearse(case, plan):
                 copy = root / f"{phase}-{index}.db"
                 snapshot(path, copy)
                 files.append(copy)
-                codes.append(portal(case, client, index != 1))
+                codes.append(documents(case, client, other, paid, phase, index != 1))
                 with closing(sqlite3.connect(copy)) as store:
-                    status, session_id = store.execute("SELECT status, session_id FROM placement").fetchone()
+                    status, session_id, job_id = store.execute("SELECT status, session_id, job_id FROM placement").fetchone()
                     markers = store.execute("SELECT reversed FROM placement_payment").fetchall()
                     case.assertEqual(status, "active" if phase == "paid" else phase)
                     case.assertEqual(markers, [] if phase == "pending" else [(int(phase == "reversed"),)])
@@ -143,12 +215,17 @@ def rehearse(case, plan):
                 case.assertEqual(len(banners), int(active and plan in ("spotlight", "sponsor")))
                 cards = client.get("/api/jobs?country=US&page=1&page_size=25").get_json()
                 case.assertEqual(cards["total"], 1 + int(active and plan != "sponsor"))
+                if phase == "paid" and plan != "sponsor":
+                    withdrawals[index] = withdraw_fixture(case, client, other, order["id"], job_id)
+                if phase == "reversed" and plan != "sponsor":
+                    case.assertEqual(client.get(withdrawals[index], headers=case.employer).status_code, 404)
+                    case.assertEqual(client.get(f"/api/jobs/{job_id}", headers=case.employer).status_code, 404)
             for index in (1, 2):
                 # Old versions lack both the pending checker and delayed-session recovery.
                 if extended or phase != "pending":
                     compare(case, files[0], files[index], index == 2, extended)
-            print(plan, phase, "portal reference/early/later", *codes, "extended checks", extended)
-    print("PASS", plan, "only the earlier snapshot needs customer reconciliation")
+            print("simulated", mode, plan, phase, "portal reference/early/later", *codes, "extended checks", extended)
+    print("PASS simulated", mode, plan, "only the earlier snapshot needs customer reconciliation")
 
 
 if __name__ == "__main__":
@@ -157,10 +234,11 @@ if __name__ == "__main__":
     with patch.dict(os.environ, {"JOBBOARD_ENV": "development", "JOBBOARD_PUBLIC_PREVIEW": "false",
                                  "AZURE_TRANSLATOR_KEY": ""}), \
             patch("socket.socket.connect", side_effect=AssertionError("Unexpected network connection")):
-        for offer in ("standard", "featured", "spotlight", "sponsor"):
-            test = MarketplaceTests()
-            try:
-                test.setUp()
-                rehearse(test, offer)
-            finally:
-                test.doCleanups()
+        for environment in ("test", "live"):
+            for offer in ("standard", "featured", "spotlight", "sponsor"):
+                test = MarketplaceTests()
+                try:
+                    test.setUp()
+                    rehearse(test, offer, environment)
+                finally:
+                    test.doCleanups()
