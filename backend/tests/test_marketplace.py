@@ -1076,6 +1076,70 @@ class MarketplaceTests(unittest.TestCase):
                     copy.commit()
                 check({"reference_only_paid_placements": 1, "candidate_only_paid_placements": 1})
 
+    def test_restore_checks_pending_checkout_identity_terms_and_content(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        order = self.draft("standard")
+        self.checkout(order)
+        self.draft("spotlight")
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        option = "--include-pending-checkouts"
+        self.assertIn("candidate_only_pending_checkouts", self.check_restore_counts({}, option))
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            copy.execute("UPDATE placement SET title='Unrelated edit' WHERE status='draft'")
+        self.check_restore_counts({}, option)
+        for change in ("owner_id=owner_id+1", "session_id='cs_live_different'", "attempt=attempt+1",
+                       "amount=amount+1", "days=days-1", "plan='featured'", "country='CA'",
+                       "title='Other'", "description='Changed'", "salary_text=NULL"):
+            with self.subTest(change=change):
+                self.snapshot(candidate)
+                with closing(sqlite3.connect(candidate)) as copy, copy:
+                    self.assertEqual(copy.execute("UPDATE placement SET " + change + " WHERE status='pending'").rowcount, 1)
+                self.assertNotIn("candidate_only_pending_checkouts", self.check_restore_counts({}))
+                self.check_restore_counts({"candidate_only_pending_checkouts": 1,
+                                           "reference_only_pending_checkouts": 1}, option, "--include-listing-content")
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            copy.execute("UPDATE placement SET status='draft', session_id=NULL WHERE status='pending'")
+        self.check_restore_counts({"reference_only_pending_checkouts": 1}, option)
+
+    def test_restore_flags_missing_pending_session_until_signed_recovery(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        _, paid, waiting = self.pending_without_session()
+        option = "--include-pending-checkouts"
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        self.check_restore_counts({})
+        self.check_restore_counts({"reference_pending_review": 1, "candidate_pending_review": 1}, option)
+        self.event("checkout.session.completed", waiting)
+        self.snapshot(reference)
+        self.check_restore_counts({"candidate_pending_review": 1, "reference_only_pending_checkouts": 1,
+                                   "candidate_only_pending_checkouts": 1}, option)
+        self.snapshot(candidate)
+        self.check_restore_counts({}, option)
+        self.event("checkout.session.async_payment_succeeded", paid)
+        self.snapshot(reference)
+        self.check_restore_counts({"candidate_only_pending_checkouts": 1, "reference_only_unreversed_payments": 1,
+                                   "reference_only_paid_placements": 1, "reference_only_paid_listing_content": 1},
+                                  option, "--include-listing-content")
+        self.snapshot(candidate)
+        self.check_restore_counts({}, option, "--include-listing-content")
+
+    def test_restore_identical_pending_rows_can_still_need_review(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        self.checkout(self.draft("sponsor", ""))
+        for change in ("session_id=''", "session_id='unknown'", "attempt=0", "payment_intent='pi_unmatched'",
+                       "starts_at=1", "ends_at=1", "job_id=1"):
+            with self.subTest(change=change):
+                for path in (reference, candidate):
+                    self.snapshot(path)
+                    with closing(sqlite3.connect(path)) as copy, copy:
+                        self.assertEqual(copy.execute("UPDATE placement SET " + change).rowcount, 1)
+                self.check_restore_counts({"reference_pending_review": 1, "candidate_pending_review": 1},
+                                          "--include-pending-checkouts")
+
     def test_restore_checks_paid_content_separately_from_purchases(self):
         folder = Path(self.temp.name)
         reference, candidate = folder / "verified copy.db", folder / "candidate.db"

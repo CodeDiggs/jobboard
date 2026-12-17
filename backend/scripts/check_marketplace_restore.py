@@ -1,4 +1,4 @@
-"""Compare grants, purchases, reversals and optional paid listing data in offline SQLite snapshots."""
+"""Compare Marketplace records, optionally including pending checkouts and paid ads, in offline SQLite snapshots."""
 import argparse
 import sqlite3
 import sys
@@ -60,6 +60,23 @@ LISTING_RECORDS = {
     """ + PAID_FILTER,
 }
 
+# The reservation locks the ad and terms before the first provider request.
+PENDING_CHECKOUTS = """
+    SELECT id, owner_id, attempt, session_id, created_at, plan, amount, days, country,
+           title, company, description, region, salary_text, url, payment_intent, starts_at, ends_at, job_id
+    FROM {schema}.placement WHERE status = 'pending'
+"""
+
+# Matching snapshots can share the same gap between reservation and saving the
+# session. Flag these for reconciliation without inferring a charge or failure.
+PENDING_REVIEW = """
+    SELECT count(*) FROM {schema}.placement WHERE status = 'pending'
+      AND (typeof(session_id) <> 'text'
+           OR (session_id NOT GLOB 'cs_live_?*' AND session_id NOT GLOB 'cs_test_?*')
+           OR typeof(attempt) <> 'integer' OR attempt < 1
+           OR payment_intent IS NOT NULL OR starts_at IS NOT NULL OR ends_at IS NOT NULL OR job_id IS NOT NULL)
+"""
+
 # A refund or dispute can arrive before fulfillment and have no linked placement yet.
 # Once linked, the payment marker, placement status and public job deadline must agree.
 INCONSISTENT_REVERSALS = """
@@ -73,7 +90,8 @@ INCONSISTENT_REVERSALS = """
 """
 
 
-def compare_restore(reference: Path, candidate: Path, *, include_listing_content=False) -> dict[str, int]:
+def compare_restore(reference: Path, candidate: Path, *, include_listing_content=False,
+                    include_pending_checkouts=False) -> dict[str, int]:
     """Return aggregate differences against an independently verified reference."""
     if reference.samefile(candidate):
         raise ValueError("The reference and candidate must be separate files.")
@@ -86,7 +104,11 @@ def compare_restore(reference: Path, candidate: Path, *, include_listing_content
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
         now = int(time.time())
-        records = RECORDS | LISTING_RECORDS if include_listing_content else RECORDS
+        records = RECORDS.copy()
+        if include_listing_content:
+            records.update(LISTING_RECORDS)
+        if include_pending_checkouts:
+            records["pending_checkouts"] = PENDING_CHECKOUTS
         for name, query in records.items():
             for left, right in (("candidate", "reference"), ("reference", "candidate")):
                 difference = query.format(schema=left) + " EXCEPT " + query.format(schema=right)
@@ -95,20 +117,25 @@ def compare_restore(reference: Path, candidate: Path, *, include_listing_content
         for schema in ("candidate", "reference"):
             counts[f"{schema}_inconsistent_reversals"] = db.execute(
                 INCONSISTENT_REVERSALS.format(schema=schema), {"now": now}).fetchone()[0]
+            if include_pending_checkouts:
+                counts[f"{schema}_pending_review"] = db.execute(PENDING_REVIEW.format(schema=schema)).fetchone()[0]
     return counts
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
-        "Exit 0 for matching records, 1 for differences, or 2 for unusable inputs."))
+        "Exit 0 for matching records with no flags, 1 for differences or review flags, or 2 for unusable inputs."))
     parser.add_argument("--reference", type=Path, required=True,
                         help="Trusted, consistent snapshot covering changes through the recovery cutoff")
     parser.add_argument("--candidate", type=Path, required=True, help="Separate, offline restored snapshot")
     parser.add_argument("--include-listing-content", action="store_true",
                         help="Also compare stored paid listings and banners. Verify rendered views separately.")
+    parser.add_argument("--include-pending-checkouts", action="store_true",
+                        help="Also compare locked orders and flag missing sessions or inconsistent pending state.")
     args = parser.parse_args(argv)
     try:
-        counts = compare_restore(args.reference, args.candidate, include_listing_content=args.include_listing_content)
+        counts = compare_restore(args.reference, args.candidate, include_listing_content=args.include_listing_content,
+                                 include_pending_checkouts=args.include_pending_checkouts)
     except ValueError as error:
         print(error, file=sys.stderr)
         return 2

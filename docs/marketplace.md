@@ -75,25 +75,28 @@ Japan’s existing launch review now also covers direct applications, résumé s
    python backend/scripts/check_marketplace_restore.py \
      --reference /recovery/verified-through-cutoff.db \
      --candidate /recovery/restored.db \
-     --include-listing-content
+     --include-listing-content --include-pending-checkouts
    ```
 
-   Include the flag when checking paid listings. Without it, the checker keeps the original grant, purchase and reversal checks. In the [recovery rehearsal](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7758673541), those records still matched after a job disappeared from the applicant view. If a required table is missing, record the gap and obtain a compatible snapshot before accepting the result.
+   The flags work independently. The default compares grants, purchases and reversals. Add `--include-listing-content` for [stored paid ads](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7758673541) and `--include-pending-checkouts` for [orders awaiting payment](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7790781078). If a required table or column is missing, obtain compatible snapshots before accepting the result.
 
-3. Exit `0` means the compared records match and linked reversals passed the end-time checks. Exit `1` means review the differences below. Exit `2` means the inputs could not be compared. Keep the candidate offline until discrepancies are resolved.
+3. Exit `0` means the selected records match and the selected checks raised no flags. Exit `1` means one or more differences or review flags need attention. Exit `2` means the inputs could not be compared. Keep the candidate offline until discrepancies are resolved.
 
    | Count suffix | What to verify |
    | --- | --- |
    | `application_grants` | Compare the original application ID, applicant, placement and recipient employer. A candidate-only grant may restore withdrawn access. A reference-only grant may be a later reapplication by the same person. |
    | `unreversed_payments` | Check the stored payment intent independently of the order. A payment record can be missing even when the placement survived. |
+   | `pending_checkouts` | With the pending option, compare the reservation, owner, attempt, session ID, creation time, locked terms and ad content. An order can appear on just one side if the other copy still has a draft or already records a purchase. |
+   | `pending_review` | With the pending option, check each snapshot separately for missing or unrecognized session IDs, invalid attempt numbers, or pending orders already linked to payment, term dates or a job. Identical copies can both raise this flag. |
    | `paid_placements` | Check the owner, checkout session, payment intent, plan, price, term, status, dates, target country, sponsor URL, linked job and deadline. This includes closed orders, expired terms and private test purchases. A sponsor or private test order can legitimately have no job. |
    | `paid_listing_content` | With the flag, compare each paid order and linked job against its own reference. Check the title, employer, description, region, pay, country, application link, visa type and source name and active flag. Sponsor text is stored on the order. |
    | `paid_listing_places`, `paid_listing_support` | With the flag, check each additional workplace and each recorded benefit or permit category for paid jobs. Drafts and unrelated publisher jobs are outside this comparison. |
    | `reversed_payments`, `reversed_placements`, `inconsistent_reversals` | Check that each linked reversal ended the placement and any direct job. A refund or dispute received before fulfillment can have a payment record with no linked order. |
 
-4. A changed placement can count once on **each** side. A missing purchase can affect both payment and placement counts. Do not add counts to estimate sales. Reconcile the original application ID or match existing [provider evidence](https://docs.stripe.com/webhooks/process-undelivered-events) to the payment intent in the correct mode. Preserve valid purchases and partial refunds. Apply confirmed corrections only to the isolated candidate and rerun the check.
-5. Verify the board separately on disposable copies with external calls disabled. Compare the guest card, job detail and banners for the target market, then the purchasing employer’s dashboard and an unrelated employer’s dashboard. Confirm that the withdrawn application and attachment remain inaccessible and that a still-consented application works. Matching stored content cannot prove that time limits, source policy or rendering will show the right ad.
-6. Record the sources, cutoff, counts and view results with Reliability. A match alone cannot establish a Stripe charge, bank receipt, file integrity, account access or a safe production cutover.
+4. A pending order can legitimately lack a session ID during reservation. Follow the [delayed checkout procedure](#recover-a-delayed-checkout) before retrying it. The checker recognizes live and test ID prefixes locally. Only provider records can confirm the session and its outcome.
+5. A changed placement can count once on **each** side. A missing purchase can affect both payment and placement counts. Do not add counts to estimate sales. Reconcile the original application ID or match existing [provider evidence](https://docs.stripe.com/webhooks/process-undelivered-events) to the payment intent in the correct mode. Preserve valid purchases and partial refunds. Apply confirmed corrections only to the isolated candidate and rerun the check.
+6. Verify the board separately on disposable copies with external calls disabled. Compare the guest card, job detail and banners for the target market, then the purchasing employer’s dashboard and an unrelated employer’s dashboard. Confirm that the withdrawn application and attachment remain inaccessible and that a still-consented application works. Matching stored content cannot prove that time limits, source policy or rendering will show the right ad.
+7. Record the sources, cutoff, counts and view results with Reliability. A match alone cannot establish a Stripe charge, bank receipt, file integrity, account access or a safe production cutover.
 
 ## Render deployment
 
