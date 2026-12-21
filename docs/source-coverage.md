@@ -1,6 +1,17 @@
 # Vacancy sources and permissions
 
-Updated December 17, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+Updated December 21, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
+
+## December 21, 2026 · Brunei expiry confirmed and 250-market census refresh
+
+**Brunei.** At 11:03 UTC, after accepting the current visitor agreement as a signed-out guest, `/api/jobs/134846` returned 404, `/api/jobs?country=Brunei` returned an empty list and the directory gave Brunei a count of 0 with no available collection. Brunei is hidden from the homepage. The DFAT requisition 2197 deadline (December 13, 23:30 Brunei time) has passed and the listing stays expired. No restoration.
+
+**Census.** The production directory (`/api/countries?view=directory`) returned 250 markets. Applying the homepage rule (a positive count, or an available collection when no benefit filter is set) gives **127 visible and 123 hidden** markets: 79 with a positive directory count, 48 with an available collection only, 121 hidden markets with board links and 2 with no route. This is down from 132 visible at 00:31 UTC on December 17.
+
+- Lost (7): Curaçao (previously 4), Guinea (1), Guyana (1), New Zealand (1), Saint Pierre and Miquelon (1), Slovakia (1) and Mayotte (5). Each now has a count of 0 and no collection. The causes (expiry, withdrawal or importer failure) are NOT VERIFIED.
+- Gained (2): Marshall Islands (one directory listing) and Jamaica (an unvacancies.org collection). Neither has been checked through the applicant journey. If Jamaica's collection is volunteer-only, the proposed UNV rule in #305 would hide it again.
+
+The new columns in the [census](publisher-market-routes.csv) are `observed_2026_12_21_1103z_home_card`, `_home_count_label` and `_home_collection_label`. They follow the December 16–17 format, and every earlier cell is kept. Like the December 14 SRE export, the directory API does not separate indexed vacancies from website-only vacancies, or referrals from unverified widgets, so the older six-class table is not re-derived. The production revision being served was not visible from the public API.
 
 ## December 17, 2026 · Six directories added and Mongolia held after employer checks
 
