@@ -1,5 +1,5 @@
 import { useListingTranslation } from "../hooks/useListingTranslation";
-import { useContext, useMemo, useState } from "react";
+import { useContext, useMemo, useRef, useState } from "react";
 import { useLocale } from "../i18n/locale";
 import ListingLanguage from "./ListingLanguage";
 import { getLocalizedJob, type Job } from "../api";
@@ -8,8 +8,9 @@ import { ListingUpdates } from "../hooks/useListingUpdates";
 import { useResource } from "../hooks/useResource";
 import { supportLabels } from "../data/browseFilters";
 import { jobLocation, jobPay } from "../data/jobs";
-import { DirectApplication } from "./ApplicantAccount";
-import AuthDialog from "./AuthDialog";
+import { DirectApplication, ResumeEditor } from "./ApplicantAccount";
+import AuthDialog, { type AuthMode } from "./AuthDialog";
+import { privateRequest } from "../market";
 import Modal from "./Modal";
 
 function applicationUrl(value?: string | null) {
@@ -38,23 +39,57 @@ function carryCardTranslation(current: Job | null, card: Job | undefined, langua
     original_title_qualifier_language: missing.includes("title") ? base.original_title_qualifier_language : undefined } };
 }
 
+/** Imported listings whose application iJobBoard controls: an account and a résumé come first. */
+function GatedApplication({ job, url, onResume, onAuth }: {
+  job: Job; url?: string; onResume: () => void; onAuth: (mode: AuthMode) => void;
+}) {
+  const { t } = useLocale();
+  const { user } = useAuth();
+  const seen = useRef<string | null>(null);
+  const [opened, setOpened] = useState(false);
+  if (!user) return <>
+    <button className="primary-button" onClick={() => onAuth("register")}>{t("Create a free account to apply")}</button>
+    <button className="text-button" onClick={() => onAuth("login")}>{t("Already have an account? Log in")}</button>
+  </>;
+  if (user.role !== "seeker") return <p className="muted">{t("Applicants can apply with a job seeker account.")}</p>;
+  if (!url) return <div className="direct-apply">
+    <p><strong>{t("Upload your résumé to apply")}</strong></p>
+    <ResumeEditor identity={String(user.id)} applying onReady={version => {
+      // Reload the listing once a résumé is on file to receive the application link.
+      if (version && version !== seen.current) { seen.current = version; onResume(); }
+    }} />
+  </div>;
+  return <>
+    <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer" onClick={() => {
+      setOpened(true);
+      void privateRequest("/jobs/" + job.id + "/apply", "POST").catch(() => { /* The link still opens. */ });
+    }}>{t("Apply on employer’s site")} <span aria-hidden="true">↗</span></a>
+    {opened
+      ? <p className="feedback" role="status">{t("Saved to My applications. Finish your application on the employer’s site.")}</p>
+      : <p className="muted">{t("Your résumé stays on iJobBoard. The employer receives only what you submit on their site.")}</p>}
+  </>;
+}
+
 export default function JobModal({ job, openedCard, onClose, original, toggleOriginal }: {
   job: Job | null; openedCard?: Job; onClose: () => void; original?: boolean; toggleOriginal?: () => void;
 }) {
   const { t, language } = useLocale();
   const [localOriginal, setLocalOriginal] = useState(false);
   const showOriginal = original ?? localOriginal;
-  const [signingIn, setSigningIn] = useState(false);
+  const [signingIn, setSigningIn] = useState<AuthMode | null>(null);
+  const [resumeRevision, setResumeRevision] = useState(0);
   const { user } = useAuth();
-  const needsDetail = job != null && job.description === undefined;
+  const needsDetail = job != null && (job.description === undefined || (job.apply_gate === "account_resume" && user?.role === "seeker"));
   const revision = useContext(ListingUpdates);
-  const detail = useResource(getLocalizedJob, needsDetail ? new URLSearchParams({ id: String(job.id), lang: language }).toString() : null, revision);
+  const detail = useResource(getLocalizedJob, needsDetail ? new URLSearchParams({ id: String(job.id), lang: language,
+    viewer: `${user?.id ?? ""}/${resumeRevision}` }).toString() : null, revision);
   const full = needsDetail ? detail.data : job;
   const shown = useMemo(() => carryCardTranslation(full ?? job, openedCard, language), [full, job, openedCard, language]);
   const { translation } = useListingTranslation(shown, language);
   if (!job || !shown) return null;
-  if (signingIn) return <AuthDialog mode="login" onClose={() => setSigningIn(false)} />;
+  if (signingIn) return <AuthDialog mode={signingIn} onClose={() => setSigningIn(null)} />;
   const url = applicationUrl(full?.apply_url);
+  const gated = full?.apply_gate === "account_resume";
   const publisherOnly = full?.application_method === "publisher";
   const fields = showOriginal ? {} : translation?.fields ?? {};
   const title = fields.title ?? shown.title;
@@ -78,15 +113,17 @@ export default function JobModal({ job, openedCard, onClose, original, toggleOri
       full === undefined ? <p role="status">{t("Loading job details…")}</p> :
       full === null ? <p role="status">{t("This listing is no longer available.")}</p> :
       full.description ? <p className="description">{fields.description ?? full.description}</p> :
-      publisherOnly && url && <p className="muted">{t("See the publisher’s notice for the job description.")}</p>}
+      publisherOnly && (url || gated) && <p className="muted">{t("See the publisher’s notice for the job description.")}</p>}
+    {full && gated ? <GatedApplication job={full} url={url} onAuth={setSigningIn} onResume={() => setResumeRevision(value => value + 1)} /> : <>
     {url && (publisherOnly || user?.role === "seeker") && <a className="primary-button" href={url} target="_blank" rel="noopener noreferrer">{t("Apply on original site")} <span aria-hidden="true">↗</span></a>}
     {full?.application_method === "direct" && (user?.role === "seeker"
       ? <DirectApplication key={`${user.id}/${full.id}`} id={full.id} company={full.company ?? t("this employer")} />
       : user && <p className="muted">{t("Applicants can apply with a job seeker account.")}</p>)}
     {full?.application_method === "paused" && <p className="muted">{t("Direct applications are paused for this listing.")}</p>}
-    {((url && !publisherOnly) || full?.application_method === "direct") && !user && <button className="primary-button" onClick={() => setSigningIn(true)}>{t("Log in to apply")}</button>}
+    {((url && !publisherOnly) || full?.application_method === "direct") && !user && <button className="primary-button" onClick={() => setSigningIn("login")}>{t("Log in to apply")}</button>}
     {full && !url && (!full.application_method || publisherOnly) && (job.source_url
       ? <a className="secondary-button" href={job.source_url} target="_blank" rel="noopener noreferrer">{t("Find this listing on {source}", { source: job.source_name ?? job.source ?? "" })} ↗</a>
       : <p className="muted">{t("An application link is unavailable for this listing.")}</p>)}
+    </>}
   </Modal>;
 }

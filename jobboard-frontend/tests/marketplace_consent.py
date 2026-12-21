@@ -16,7 +16,7 @@ from werkzeug.serving import make_server
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "backend"), str(ROOT / "backend/tests")]
-from agreed_client import agreed_client
+from agreed_client import agreed_client, signup
 from extensions import db
 from models import Job, Placement
 from render_app import create_web_app
@@ -26,7 +26,7 @@ from test_marketplace import pdf
 def register(client, role, name):
     email = name + "@example.invalid"
     password = secrets.token_urlsafe(24)
-    result = client.post("/api/register", json={"role": role, "email": email, "password": password})
+    result = client.post("/api/register", json=signup(client, role=role, email=email, password=password))
     assert result.status_code == 201
     return result.json["user"]["id"], {"Authorization": "Bearer " + result.json["access_token"]}, password
 
@@ -53,9 +53,8 @@ def upload(client, headers, pages):
 
 
 def login(page, origin, path, email, password):
+    # Guests browse without the entry gate. The Terms of Use are accepted at signup.
     page.goto(origin + path)
-    page.get_by_role("checkbox").check()
-    page.get_by_role("button", name="I agree and continue").click()
     page.locator("header").get_by_role("button", name="Log in", exact=True).click()
     dialog = page.get_by_role("dialog")
     dialog.get_by_label("Email", exact=True).fill(email)

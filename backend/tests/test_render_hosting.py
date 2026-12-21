@@ -72,7 +72,8 @@ class RenderTests(unittest.TestCase):
             writer.execute("BEGIN IMMEDIATE")
             self.assertEqual(returning.get("/health").json["status"], "ok")
             listing = returning.get("/api/jobs?country=US&page=1").json["jobs"][0]
-            self.assertEqual(fresh.get("/").status_code, 303)
+            # Guests browse without the entry gate. An explicit choice still works during the write.
+            self.assertEqual(fresh.get("/").status_code, 200)
             terms = fresh.get("/terms?format=json&lang=en").json
             decision = {"decision": "accept", "agree": True, "lang": "en",
                         "edition": terms["edition"], "challenge": terms["challenge"]}
@@ -115,7 +116,8 @@ class RenderTests(unittest.TestCase):
         failure = fresh.post("/agreement", json=data)
         self.assertEqual(failure.status_code, 503)
         self.assertIsNone(fresh.get_cookie(RECEIPT))
-        self.assertEqual(fresh.get("/api/jobs").status_code, 428)
+        self.assertEqual(fresh.get("/api/jobs").status_code, 200)
+        self.assertEqual(fresh.post("/api/placements").status_code, 428)
         with app.app_context(), db.engines["agreements"].begin() as storage:
             storage.exec_driver_sql("ALTER TABLE unavailable RENAME TO visitor_agreement")
         self.assertEqual(fresh.post("/agreement", json=data).status_code, 200)

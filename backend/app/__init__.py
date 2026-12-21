@@ -48,6 +48,7 @@ def create_app(config=None):
     from utils.import_jobs import refresh_jobs, upgrade_usajobs_places
     from utils.coverage import source_coverage
     from utils.employer_billing import setup_billing_portal
+    from utils.resume_retention import resume_retention
 
     app.register_blueprint(agreement)
     app.register_blueprint(visa)
@@ -69,6 +70,7 @@ def create_app(config=None):
     app.cli.add_command(refresh_jobs)
     app.cli.add_command(source_coverage)
     app.cli.add_command(setup_billing_portal)
+    app.cli.add_command(resume_retention)
     with app.app_context():
         from models import deadline_index, job_location_index
         db.create_all()

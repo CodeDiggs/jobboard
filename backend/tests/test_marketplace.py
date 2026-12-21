@@ -21,7 +21,7 @@ from cryptography.fernet import Fernet
 from sqlalchemy import event
 from stripe.billing_portal import Configuration
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, signup
 from app import create_app
 from extensions import db
 from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement, PlacementPayment
@@ -78,7 +78,7 @@ class MarketplaceTests(unittest.TestCase):
             db.session.commit()
 
     def register(self, name, role):
-        r = self.client.post("/api/register", json=dict(role=role, email=name+"@example.invalid", password="long-fixture-password"))
+        r = self.client.post("/api/register", json=signup(self.client, role=role, email=name+"@example.invalid", password="long-fixture-password"))
         self.assertEqual(r.status_code, 201, r.data)
         return {"Authorization": "Bearer " + r.json["access_token"]}
 
@@ -1423,7 +1423,8 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 1)
         second = self.client.post("/api/login", json={"email":"applicant@example.invalid","password":"long-fixture-password"})
         self.assertEqual(self.client.post("/api/logout", headers=self.seeker).status_code, 200)
-        self.assertEqual(self.client.get("/api/profile", headers=self.seeker).status_code, 428)
+        # Reads no longer need the visitor receipt. The revoked session alone refuses access.
+        self.assertEqual(self.client.get("/api/profile", headers=self.seeker).status_code, 401)
         self.client = agreed_client(self.app)
         self.assertEqual(self.client.get("/api/profile", headers=self.seeker).status_code, 401)
         self.assertEqual(self.client.get("/api/profile", headers={"Authorization":"Bearer "+second.json["access_token"]}).status_code, 200)

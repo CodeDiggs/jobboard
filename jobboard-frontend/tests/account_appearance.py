@@ -1,6 +1,6 @@
 """Exercise account-scoped appearance against the board build on disposable SQLite."""
 from unittest.mock import patch
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 from bs4 import BeautifulSoup
 from playwright.sync_api import expect
@@ -85,7 +85,8 @@ def exercise(browser, origin, app):
     no_script = browser.new_context(java_script_enabled=False, locale="en-US", color_scheme="light")
     try:
         gate = no_script.new_page()
-        gate.goto(origin + "/boards/visas")
+        # Browsing is open. The explicit acceptance page remains for visitors who choose it.
+        gate.goto(origin + "/agreement?next=/boards/visas")
         expect(gate.locator("html")).to_have_css("color-scheme", "light")
 
         # Declining in another tab makes the original form stale. The server displays its retry message.
@@ -131,7 +132,7 @@ def exercise(browser, origin, app):
         def no_control():
             expect(page.locator("[data-appearance-choice]")).to_have_count(0)
 
-        agreement = page.goto(origin + "/?view=account")
+        agreement = page.goto(origin + "/agreement?next=" + quote("/?view=account"))
         assert "connect-src" not in agreement.headers["content-security-policy"]
         theme(page, "light")
         no_control()

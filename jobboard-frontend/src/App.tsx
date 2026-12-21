@@ -204,6 +204,7 @@ export default function App() {
     </main>
     {auth && <AuthDialog mode={auth} onClose={() => setAuth(null)} />}
     <footer className="workspace-footer"><span>© {new Date().getFullYear()} CodeDiggs</span>
+      {!user && <span>{t("Using this site means you accept the Terms of Use.")}</span>}
       <nav aria-label={t("CodeDiggs links")}><a href="/terms">{t("Usage terms")}</a><a href="https://codediggs.com/">{t("Made by CodeDiggs")}</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:support@ijoboard.com">{t("Support")}</a></nav>
     </footer>
   </div></ListingUpdates.Provider>;

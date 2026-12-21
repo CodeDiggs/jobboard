@@ -6,7 +6,7 @@ from unittest.mock import patch
 from bs4 import BeautifulSoup
 from click import ClickException
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, ready_applicant
 from app import create_app
 from extensions import db
 from models import SourceRefresh
@@ -98,7 +98,8 @@ class NewCaledoniaTests(unittest.TestCase):
             portal.return_value = BeautifulSoup(html, "html.parser")
             document.side_effect = lambda url: FORM_TEXT if url == nc.FORM else doc
             refresh()
-            original = details()
+            with ready_applicant():
+                original = details()
             self.assertEqual((original["application_method"], original["source_date"], original["apply_url"]), ("publisher", "2026-12-12", PDF))
             document.side_effect = PublisherHTTPError("data.gouv.nc", 503)
             with self.assertRaises(ClickException):

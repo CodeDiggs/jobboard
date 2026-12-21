@@ -65,21 +65,43 @@ def signed_in_browser():
     return has_agreement(current_app, request.cookies.get(RECEIPT))
 
 
+# Signup carries its own acceptance. Account holders accepted at signup or at the former entry gate.
+OWN_ACCEPTANCE = {"market.webhook", "auth.register", "auth.login", "auth.reset_password"}
+
+
 def protected():
     return (request.endpoint is not None and request.method != "OPTIONS" and
             request.endpoint != "market.webhook" and
             (request.path == "/" or request.path.startswith(("/boards/", "/api/"))))
 
 
+def requires_agreement():
+    """Guests browse freely. Anonymous writes still need the Terms of Use accepted first."""
+    return (protected() and request.method not in ("GET", "HEAD") and request.path.startswith("/api/")
+            and request.endpoint not in OWN_ACCEPTANCE
+            and not request.headers.get("Authorization", "").startswith("Bearer "))
+
+
 @agreement.before_app_request
 def require_agreement():
-    if not protected() or signed_in_browser():
+    if not requires_agreement() or signed_in_browser():
         return None
-    if request.path.startswith("/api/") or request.method not in ("GET", "HEAD"):
-        return jsonify(message="Review and accept the current iJobBoard Terms of Use to continue.",
-                       terms="/terms", version=VERSION), 428
-    target = destination(request.full_path.removesuffix("?"))
-    return redirect(url_for("agreement.show", next=target, lang=request.args.get("lang")), 303)
+    return jsonify(message="Review and accept the current iJobBoard Terms of Use to continue.",
+                   terms="/terms", version=VERSION), 428
+
+
+def record_acceptance(language, seed):
+    """Store an anonymous acceptance receipt and return its ID and signed cookie value."""
+    receipt_id = hashlib.sha256(f"{seed}/{EDITION}/{language}".encode()).hexdigest()[:32]
+    if not current_app.config.get("PUBLIC_PREVIEW") and db.session.get(VisitorAgreement, receipt_id) is None:
+        db.session.add(VisitorAgreement(id=receipt_id, edition=EDITION, language=language, accepted_at=int(time.time())))
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            if db.session.get(VisitorAgreement, receipt_id) is None:
+                raise
+    return receipt_id, signer(current_app).dumps([EDITION, receipt_id, language])
 
 
 @agreement.after_app_request
@@ -179,16 +201,7 @@ def decide():
 
     language = lang or reading_language().effective
     # Replaying the same displayed form, including a double click, records one choice.
-    receipt_id = hashlib.sha256(f"{challenge}/{EDITION}/{language}".encode()).hexdigest()[:32]
-    if not current_app.config.get("PUBLIC_PREVIEW") and db.session.get(VisitorAgreement, receipt_id) is None:
-        db.session.add(VisitorAgreement(id=receipt_id, edition=EDITION, language=language, accepted_at=int(time.time())))
-        try:
-            db.session.commit()
-        except IntegrityError:
-            db.session.rollback()
-            if db.session.get(VisitorAgreement, receipt_id) is None:
-                raise
-    receipt = signer(current_app).dumps([EDITION, receipt_id, language])
+    _, receipt = record_acceptance(language, challenge)
     response = jsonify(accepted=True, version=VERSION) if request.is_json else redirect(target, 303)
     response.set_cookie(RECEIPT, receipt, **cookie_options())
     if data.get("manual") in ("yes", True) and lang:

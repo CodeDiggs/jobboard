@@ -1,6 +1,12 @@
 """Use the real anonymous acceptance flow in application feature fixtures."""
 
 
+def signup(client, **form):
+    """Signup form fields: accept the current Terms of Use and confirm the minimum age."""
+    edition = client.get("/terms?format=json&lang=en").get_json()["edition"]
+    return {"terms_edition": edition, "agree_terms": True, "minimum_age": True, "lang": "en", **form}
+
+
 def agreed_client(app):
     client = app.test_client()
     terms = client.get("/terms?format=json&lang=en").get_json()
@@ -8,3 +14,9 @@ def agreed_client(app):
                                              "edition": terms["edition"], "challenge": terms["challenge"]})
     assert result.status_code == 200, result.get_data(as_text=True)
     return client
+
+
+def ready_applicant():
+    """Request job details as a signed-in job seeker with a résumé, who sees gated application links."""
+    from unittest.mock import patch
+    return patch("routes.job_routes.applicant_ready", return_value=True)

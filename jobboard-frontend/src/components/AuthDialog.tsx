@@ -9,7 +9,7 @@ export type AuthMode = "login" | "register" | "reset";
 export default function AuthDialog({ mode: initialMode, onClose, role = "seeker" }: {
   mode: AuthMode; onClose: () => void; role?: "seeker" | "employer";
 }) {
-  const { t, feedback } = useLocale();
+  const { t, feedback, language } = useLocale();
   const [mode, setMode] = useState(initialMode);
   const { signIn } = useAuth();
   const [error, setError] = useState("");
@@ -35,9 +35,17 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
         if (!controller.signal.aborted) { setMode("login"); setNotice("Password reset. Log in with your new password."); }
         return;
       }
+      const fields: Record<string, unknown> = Object.fromEntries(form);
+      if (registering) {
+        // Signup is where the Terms of Use are accepted, for the edition on display now.
+        const terms = await apiRequest<{ edition: string }>("/terms?format=json&" + new URLSearchParams({ lang: language }),
+          { signal: controller.signal, cache: "no-store" });
+        Object.assign(fields, { terms_edition: terms.edition, agree_terms: form.get("agree_terms") === "yes",
+          minimum_age: form.get("minimum_age") === "yes", lang: language });
+      }
       const session = await apiRequest<Session>("/api/" + mode, {
         method: "POST", signal: controller.signal, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(form)),
+        body: JSON.stringify(fields),
       });
       if (controller.signal.aborted) return;
       signIn(session);
@@ -57,6 +65,10 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
       {resetting && <label>{t("Recovery code")}<input name="code" autoComplete="off" required /></label>}
       <label>{t(resetting ? "New password" : "Password")}<input name="password" type="password" minLength={registering || resetting ? 12 : undefined} placeholder={registering || resetting ? t("At least 12 characters") : undefined} autoComplete={registering || resetting ? "new-password" : "current-password"} required /></label>
       {registering && <label>{t("Account type")}<select name="role" defaultValue={role}><option value="seeker">{t("Job seeker")}</option><option value="employer">{t("Employer or advertiser")}</option></select></label>}
+      {registering && <label className="consent"><input name="agree_terms" type="checkbox" value="yes" required />
+        <span>{t("I accept the Terms of Use.")} <a href={"/terms?" + new URLSearchParams({ lang: language })} target="_blank" rel="noopener noreferrer">{t("Read the terms")}</a></span></label>}
+      {registering && <label className="consent"><input name="minimum_age" type="checkbox" value="yes" required />
+        <span>{t("I am 16 or older")}</span></label>}
       {error && <p className="error-text" role="alert">{feedback(error)}</p>}
       <button className="primary-button" disabled={busy}>{busy ? t("Please wait…") : title}</button>
     </form>

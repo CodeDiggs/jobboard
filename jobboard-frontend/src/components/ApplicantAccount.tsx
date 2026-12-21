@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ApiError } from "../api";
 import { useAuth } from "../context/auth";
 import { useResource } from "../hooks/useResource";
-import { date, downloadPdf, errorText, getApplications, getResume, privateRequest } from "../market";
+import { date, downloadPdf, errorText, getApplications, getHandoffs, getResume, privateRequest } from "../market";
 
 function resumeChanged(error: unknown) {
   return error instanceof ApiError && error.code === "resume_changed";
@@ -111,12 +111,18 @@ export function DirectApplication({ id, company }: { id: string | number; compan
 export default function ApplicantAccount({ identity, email }: { identity: string; email: string }) {
   const { t, language, feedback } = useLocale();
   const list = useResource(getApplications, identity);
+  const opened = useResource(getHandoffs, identity);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
   async function withdraw(id: string) {
     if (!window.confirm(t("Withdraw this application? The employer will lose access here. Copies already downloaded remain with the employer."))) return;
     setBusy(id); setError("");
     try { await privateRequest("/me/applications/" + id, "DELETE"); list.retry(); }
+    catch (e) { setError(errorText(e)); } finally { setBusy(""); }
+  }
+  async function forget(job: number) {
+    setBusy(String(job)); setError("");
+    try { await privateRequest("/me/handoffs/" + job, "DELETE"); opened.retry(); }
     catch (e) { setError(errorText(e)); } finally { setBusy(""); }
   }
   return <><header className="page-heading"><h1>{t("Applicant account")}</h1><p>{email}</p></header>
@@ -127,5 +133,13 @@ export default function ApplicantAccount({ identity, email }: { identity: string
         <ul className="records">{list.data.map(a => <li key={a.id}><strong>{a.title}</strong><p>{a.company} · {date(a.created_at, language)}</p>
           <small>{a.filename}</small><button className="detail-link" disabled={!!busy} onClick={() => void withdraw(a.id)}>{t("Withdraw application")}</button></li>)}</ul>}
       {error && <p className="error-text" role="alert">{feedback(error)}</p>}
+      <h3>{t("Opened on employer sites")}</h3>
+      {opened.failed ? <button className="secondary-button" onClick={opened.retry}>{t("Retry applications")}</button> :
+        !opened.data ? <p>{t("Loading applications…")}</p> : !opened.data.length
+          ? <p className="muted">{t("Jobs you open with Apply on employer’s site appear here with their deadlines.")}</p> :
+        <ul className="records">{opened.data.map(h => <li key={h.job_id}><strong>{h.title}</strong>
+          <p>{h.company ? h.company + " · " : ""}{t("Opened {date}", { date: date(h.opened_at, language) })}</p>
+          {h.expires_at && <small>{t("Closes {date}", { date: date(h.expires_at, language) })}</small>}
+          <button className="detail-link" disabled={!!busy} onClick={() => void forget(h.job_id)}>{t("Remove from list")}</button></li>)}</ul>}
     </section></div></>;
 }

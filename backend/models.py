@@ -2,7 +2,7 @@ from flask import current_app
 
 from extensions import db
 from utils.countries import location_country
-from utils.application_policy import publisher_only
+from utils.application_policy import ACCOUNT_RESUME, apply_gated, publisher_only
 from utils.source_policy import CATALOG, attribution
 
 
@@ -39,7 +39,7 @@ class Job(db.Model):
     support_facts = db.relationship("JobSupportFact", cascade="all, delete-orphan", order_by="JobSupportFact.kind")
     deadline = db.relationship("JobDeadline", uselist=False, cascade="all, delete-orphan")
 
-    def to_dict(self, *, summary=False, country="", terms=(), editions=None):
+    def to_dict(self, *, summary=False, country="", terms=(), editions=None, applicant_ready=False):
         locations = list(dict.fromkeys([(location_country(self.country), self.region),
                                         *((location_country(p.country), p.region) for p in self.places)]))
         selected = next(((c, r) for c, r in locations if (not country or c.casefold() == country.casefold())
@@ -64,6 +64,11 @@ class Job(db.Model):
                 data["source_date"] = editions[self.origin.source]
         if not summary:
             data.update(description=self.description, apply_url=self.apply_url)
+            if not self.placement and apply_gated(self.origin and self.origin.source, (c for c, _ in locations)):
+                # The credit and source notice stay public. Only applying through the board is gated.
+                data["apply_gate"] = ACCOUNT_RESUME
+                if not applicant_ready:
+                    data["apply_url"] = None
             publisher_link = self.origin and CATALOG.get(self.origin.source, {}).get("publisher_apply")
             if not self.placement and (publisher_link or current_app.config.get("PUBLIC_PREVIEW") or any(publisher_only(c) for c, _ in locations)):
                 data["application_method"] = "publisher"
@@ -268,3 +273,30 @@ class AccountAccess(db.Model):
     user_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
     generation = db.Column(db.Integer, nullable=False, default=0)
     recovery_hash = db.Column(db.String(64), unique=True)
+
+
+class AccountTerms(db.Model):
+    """The Terms of Use acceptance and age confirmation recorded at signup."""
+    user_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    receipt_id = db.Column(db.String(32), nullable=False)
+    edition = db.Column(db.String(80), nullable=False)
+    language = db.Column(db.String(12), nullable=False)
+    accepted_at = db.Column(db.BigInteger, nullable=False)
+    minimum_age = db.Column(db.Integer, nullable=False)
+
+
+class AccountActivity(db.Model):
+    """Last sign-in, used for the résumé retention period."""
+    user_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    last_sign_in = db.Column(db.BigInteger, nullable=False, index=True)
+
+
+class ApplicationHandoff(db.Model):
+    """An imported job the applicant opened from iJobBoard. No résumé or form data is sent anywhere."""
+    applicant_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    job_id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(255), nullable=False)
+    company = db.Column(db.String(255))
+    source = db.Column(db.String(40), nullable=False)
+    expires_at = db.Column(db.BigInteger)
+    opened_at = db.Column(db.BigInteger, nullable=False)

@@ -9,9 +9,12 @@ from flask_jwt_extended import create_access_token, get_jwt, get_jwt_identity, j
 from sqlalchemy.exc import IntegrityError
 
 from extensions import bcrypt, db, jwt
-from models import AccountAccess, RevokedSession, User
+from models import AccountAccess, AccountActivity, AccountTerms, RevokedSession, User
+from routes.visitor_terms import EDITION, RECEIPT, cookie_options, record_acceptance
+from utils.site_language import LANGUAGES, reading_language
 
 auth_bp = Blueprint("auth", __name__)
+MINIMUM_AGE = 16
 
 
 @auth_bp.after_request
@@ -53,16 +56,50 @@ def register():
         return jsonify(message="Choose job seeker or employer."), 400
     if len(password.encode("utf-8")) > 72:
         return jsonify(message="This password exceeds the 72-byte limit."), 400
+    data = request.get_json(silent=True)
+    if request.headers.get("Sec-Fetch-Site") == "cross-site":
+        return jsonify(message="Open the signup form on iJobBoard to create an account."), 403
+    if data.get("terms_edition") != EDITION:
+        return jsonify(code="terms_changed", message="The Terms of Use changed. Review them and try again.",
+                       terms="/terms"), 409
+    if data.get("agree_terms") is not True:
+        return jsonify(message="Accept the Terms of Use to create an account."), 400
+    if data.get("minimum_age") is not True:
+        return jsonify(message="You must be 16 or older to create an account."), 400
     if db.session.scalar(db.select(User.id).where(db.func.lower(User.email) == email.lower())):
         return jsonify(message="User already exists"), 400
+    language = data.get("lang") if data.get("lang") in LANGUAGES else reading_language().effective
+    receipt_id, receipt = record_acceptance(language, secrets.token_urlsafe(24))
+    now = int(time.time())
     user = User(email=email.lower(), password=bcrypt.generate_password_hash(password).decode(), role=role)
     db.session.add(user)
     try:
+        db.session.flush()
+        db.session.add(AccountTerms(user_id=user.id, receipt_id=receipt_id, edition=EDITION, language=language,
+                                    accepted_at=now, minimum_age=MINIMUM_AGE))
+        db.session.add(AccountActivity(user_id=user.id, last_sign_in=now))
         db.session.commit()
     except IntegrityError:
         db.session.rollback()
         return jsonify(message="User already exists"), 400
-    return jsonify(message="User registered successfully", **session_response(user)), 201
+    response = jsonify(message="User registered successfully", **session_response(user))
+    response.set_cookie(RECEIPT, receipt, **cookie_options())
+    return response, 201
+
+
+def record_sign_in(user_id):
+    now = int(time.time())
+    activity = db.session.get(AccountActivity, user_id)
+    if activity is None:
+        db.session.add(AccountActivity(user_id=user_id, last_sign_in=now))
+    elif activity.last_sign_in < now - 3600:
+        activity.last_sign_in = now
+    else:
+        return
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
 
 
 @auth_bp.post("/login")
@@ -73,6 +110,7 @@ def login():
     user, generation = row if row else (None, 0)
     if not user or not password or len(password.encode("utf-8")) > 72 or not bcrypt.check_password_hash(user.password, password):
         return jsonify(message="Invalid credentials"), 401
+    record_sign_in(user.id)
     return jsonify(session_response(user, generation or 0))
 
 

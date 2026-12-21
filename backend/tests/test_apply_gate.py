@@ -1,0 +1,163 @@
+"""Open browsing, Terms of Use at signup, and an account plus résumé before applying through iJobBoard."""
+import io
+import time
+import unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from cryptography.fernet import Fernet
+
+from agreed_client import signup
+from app import create_app
+from extensions import db
+from models import (AccountActivity, AccountTerms, ApplicantResume, ApplicationHandoff, Job, JobDeadline, JobOrigin,
+                    VisitorAgreement)
+from routes.visitor_terms import EDITION, RECEIPT
+from test_marketplace import pdf
+from utils.resume_retention import MONTH, retention_counts
+from utils.source_policy import CATALOG
+
+APPLY = "https://arbetsformedlingen.example/apply/1"
+
+
+class ApplyGateTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.app = create_app(dict(TESTING=True, SQLALCHEMY_DATABASE_URI="sqlite:///" + self.temp.name + "/test.db",
+                                   JWT_SECRET_KEY="fixture-key-for-jobboard-apply-gate", RESUME_ENCRYPTION_KEY=Fernet.generate_key(),
+                                   JAPAN_PUBLISHER_APPLICATIONS_ONLY=True))
+        self.client = self.app.test_client()  # A guest who never saw the Terms of Use.
+        with self.app.app_context():
+            gated = Job(title="Lagerarbetare", country="Sweden", region="Stockholm", apply_url=APPLY,
+                        origin=JobOrigin(source="platsbanken", external_id="gated", company="Lager AB", active=True),
+                        deadline=JobDeadline(expires_at=int(time.time()) + 86400))
+            japan = Job(title="国家公務員", country="Japan", region="Tokyo", apply_url="https://www.jinji.example/apply",
+                        origin=JobOrigin(source="jinji", external_id="jp", active=True))
+            db.session.add_all([gated, japan])
+            db.session.commit()
+            self.gated, self.japan = gated.id, japan.id
+
+    def register(self, email, role="seeker", **changes):
+        return self.client.post("/api/register", json={**signup(self.client, email=email, role=role,
+                                                                password="long-fixture-password"), **changes})
+
+    def seeker(self, email="seeker@example.invalid", resume=True):
+        result = self.register(email)
+        self.assertEqual(result.status_code, 201, result.data)
+        headers = {"Authorization": "Bearer " + result.json["access_token"]}
+        if resume:
+            upload = self.client.put("/api/me/resume", headers=headers,
+                                     data={"resume": (io.BytesIO(pdf()), "cv.pdf", "application/pdf")})
+            self.assertEqual(upload.status_code, 200, upload.data)
+        return headers
+
+    def test_guests_browse_without_the_terms_gate(self):
+        self.assertEqual(self.client.get("/api/jobs?page=1").status_code, 200)
+        self.assertEqual(self.client.get("/api/countries").status_code, 200)
+        page = self.client.get("/boards/visas")
+        self.assertNotEqual(page.status_code, 303)
+        self.assertNotIn("/agreement", page.headers.get("Location", ""))
+        # Personal reads still need an account. Anonymous writes still need the Terms of Use.
+        self.assertEqual(self.client.get("/api/me/resume").status_code, 401)
+        self.assertEqual(self.client.post("/api/placements", json={}).status_code, 428)
+        with self.app.app_context():
+            self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
+
+    def test_signup_records_terms_and_age(self):
+        for changes, status in (({"agree_terms": False}, 400), ({"agree_terms": "true"}, 400),
+                                ({"minimum_age": False}, 400), ({"terms_edition": "2026-01-01.old"}, 409)):
+            self.assertEqual(self.register("refused@example.invalid", **changes).status_code, status, changes)
+        self.assertEqual(self.client.post("/api/register", headers={"Sec-Fetch-Site": "cross-site"}, json=signup(
+            self.client, email="x@example.invalid", password="long-fixture-password")).status_code, 403)
+        with self.app.app_context():
+            self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
+        result = self.register("new@example.invalid", lang="vi")
+        self.assertEqual(result.status_code, 201)
+        self.assertTrue(self.client.get_cookie(RECEIPT).http_only)
+        self.assertTrue(self.client.get("/agreement/status").json["accepted"])
+        with self.app.app_context():
+            terms = db.session.get(AccountTerms, result.json["user"]["id"])
+            receipt = db.session.get(VisitorAgreement, terms.receipt_id)
+            self.assertEqual((terms.edition, terms.language, terms.minimum_age), (EDITION, "vi", 16))
+            self.assertEqual((receipt.edition, receipt.language), (EDITION, "vi"))
+            self.assertIsNotNone(db.session.get(AccountActivity, result.json["user"]["id"]))
+
+    def test_apply_link_needs_a_seeker_account_with_a_resume(self):
+        guest = self.client.get(f"/api/jobs/{self.gated}").json
+        self.assertEqual(guest["apply_gate"], "account_resume")
+        self.assertIsNone(guest["apply_url"])
+        # The publisher credit and source notice stay public.
+        self.assertTrue(guest["source_url"] and guest["credit"] and guest["terms_url"])
+        listing = self.client.get("/api/jobs").json
+        self.assertEqual([job["apply_url"] for job in listing if job["id"] == self.gated], [None])
+        self.assertIsNone(self.client.get(f"/api/jobs/{self.gated}", headers={"Authorization": "Bearer forged"}).json["apply_url"])
+
+        employer = {"Authorization": "Bearer " + self.register("hire@example.invalid", "employer").json["access_token"]}
+        self.assertIsNone(self.client.get(f"/api/jobs/{self.gated}", headers=employer).json["apply_url"])
+        self.assertEqual(self.client.post(f"/api/jobs/{self.gated}/apply", headers=employer).status_code, 403)
+
+        no_resume = self.seeker("new@example.invalid", resume=False)
+        self.assertIsNone(self.client.get(f"/api/jobs/{self.gated}", headers=no_resume).json["apply_url"])
+        refused = self.client.post(f"/api/jobs/{self.gated}/apply", headers=no_resume)
+        self.assertEqual((refused.status_code, refused.json["code"]), (412, "resume_required"))
+
+        ready = self.seeker()
+        self.assertEqual(self.client.get(f"/api/jobs/{self.gated}", headers=ready).json["apply_url"], APPLY)
+        for _ in range(2):
+            opened = self.client.post(f"/api/jobs/{self.gated}/apply", headers=ready)
+            self.assertEqual(opened.json, {"apply_url": APPLY})
+        tracked = self.client.get("/api/me/handoffs", headers=ready).json
+        self.assertEqual(len(tracked), 1)
+        self.assertEqual((tracked[0]["title"], tracked[0]["company"], tracked[0]["source"]), ("Lagerarbetare", "Lager AB", "platsbanken"))
+        self.assertGreater(tracked[0]["expires_at"], time.time())
+        self.assertEqual(self.client.get("/api/me/handoffs", headers=no_resume).json, [])
+        self.assertEqual(self.client.delete(f"/api/me/handoffs/{self.gated}", headers=no_resume).status_code, 404)
+        self.assertEqual(self.client.delete(f"/api/me/handoffs/{self.gated}", headers=ready).status_code, 200)
+        self.assertEqual(self.client.get("/api/me/handoffs", headers=ready).json, [])
+
+    def test_open_sources_japan_and_preview_keep_the_publisher_link(self):
+        japan = self.client.get(f"/api/jobs/{self.japan}").json
+        self.assertEqual((japan["application_method"], japan["apply_url"]), ("publisher", "https://www.jinji.example/apply"))
+        self.assertNotIn("apply_gate", japan)
+        ready = self.seeker()
+        self.assertEqual(self.client.post(f"/api/jobs/{self.japan}/apply", headers=ready).status_code, 409)
+        # A source awaiting written re-clearance carries no apply_gate flag and keeps its open link.
+        with patch.dict(CATALOG["platsbanken"]):
+            del CATALOG["platsbanken"]["apply_gate"]
+            self.assertEqual(self.client.get(f"/api/jobs/{self.gated}").json["apply_url"], APPLY)
+        self.app.config["PUBLIC_PREVIEW"] = True
+        self.assertEqual(self.client.get(f"/api/jobs/{self.gated}").json["apply_url"], APPLY)
+
+    def test_gated_sources_match_the_approved_design(self):
+        gated = {key for key, item in CATALOG.items() if item.get("apply_gate") == "account_resume"}
+        self.assertEqual(len(gated), 53)
+        self.assertTrue(all(CATALOG[key]["access"] == "open" for key in gated))
+        # Japan waits for its launch review. Re-clearance sources and hosted widgets stay open.
+        self.assertTrue(gated.isdisjoint({"jinji", "workinbelize", "getonboard", "solidjobs", "nav", "ajiraplex"}))
+
+    def test_retention_counts_inactive_resumes_only(self):
+        ready = self.seeker()
+        now = int(time.time())
+        with self.app.app_context():
+            self.assertEqual(retention_counts(now), {"resumes": 1, "untracked": 0, "reminder_due": 0, "past_retention": 0})
+            activity = db.session.scalar(db.select(AccountActivity).join(
+                ApplicantResume, ApplicantResume.owner_id == AccountActivity.user_id))
+            activity.last_sign_in = now - 24 * MONTH + 86400
+            db.session.commit()
+            self.assertEqual(retention_counts(now)["reminder_due"], 1)
+            activity.last_sign_in = now - 24 * MONTH - 1
+            db.session.commit()
+            self.assertEqual(retention_counts(now)["past_retention"], 1)
+        # Signing in again resets the clock.
+        self.client.post("/api/login", json={"email": "seeker@example.invalid", "password": "long-fixture-password"})
+        with self.app.app_context():
+            self.assertEqual(retention_counts(now)["past_retention"], 0)
+        self.assertTrue(ready)
+        result = self.app.test_cli_runner().invoke(args=["resume-retention"])
+        self.assertEqual(result.exit_code, 0)
+        self.assertIn("past_retention=0", result.output)
+
+
+if __name__ == "__main__":
+    unittest.main()

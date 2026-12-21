@@ -6,10 +6,13 @@ from threading import Lock
 from urllib.parse import urlsplit
 
 from flask import Blueprint, Response, abort, current_app, jsonify, request, stream_with_context, url_for
+from flask_jwt_extended import get_jwt_identity, verify_jwt_in_request
+from flask_jwt_extended.exceptions import JWTExtendedException
+from jwt.exceptions import PyJWTError
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
-from models import GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
+from models import ApplicantResume, User, GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
 from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
 from utils import forem, getonboard, himalayas, nav_feed, solid_jobs
 from utils.browse_filters import country_geography, matching_facts, requested_facts
@@ -174,9 +177,22 @@ def get_job_detail(job_id):
     job = db.session.scalar(visible_jobs().where(Job.id == job_id))
     if job is None:
         abort(404)
-    result = job.to_dict(editions=source_editions())
+    result = job.to_dict(editions=source_editions(), applicant_ready=applicant_ready())
     translate_listings([result], request.args.get("lang"))
     return jsonify(result)
+
+
+def applicant_ready():
+    """A signed-in job seeker with a résumé on file sees gated application links."""
+    if not request.headers.get("Authorization"):
+        return False
+    try:
+        verify_jwt_in_request(optional=True)
+        identity = get_jwt_identity()
+    except (JWTExtendedException, PyJWTError):
+        return False
+    user = identity is not None and db.session.get(User, int(identity))
+    return bool(user) and user.role == "seeker" and db.session.get(ApplicantResume, user.id) is not None
 
 
 def visible_places(facts=()):

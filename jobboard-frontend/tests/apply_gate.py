@@ -1,0 +1,69 @@
+"""Guest browsing, signup with the Terms of Use, and an account plus résumé before applying through iJobBoard."""
+import time
+
+from playwright.sync_api import expect
+
+from marketplace_consent import run_browser_case
+from extensions import db
+from models import Job, JobDeadline, JobOrigin
+from test_marketplace import pdf
+
+APPLY = "https://arbetsformedlingen.example/platsbanken/annonser/1"
+
+
+def exercise(browser, origin, app):
+    with app.app_context():
+        db.session.add(Job(title="Lagerarbetare", country="Sweden", region="Stockholm", apply_url=APPLY,
+                           description="En svensk beskrivning.",
+                           origin=JobOrigin(source="platsbanken", external_id="gate-1", company="Lager AB", active=True),
+                           deadline=JobDeadline(expires_at=int(time.time()) + 7 * 86400)))
+        db.session.commit()
+    context = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844})
+    context.route("https://arbetsformedlingen.example/**", lambda route: route.fulfill(body="Employer form"))
+    try:
+        page = context.new_page()
+        page.goto(origin + "/?country=SE")
+        expect(page.get_by_text("Using this site means you accept the Terms of Use.")).to_be_visible()
+        page.locator(".job-card").filter(has_text="Lager AB").get_by_role("button", name="View details").click()
+        dialog = page.get_by_role("dialog")
+        # The publisher credit and source notice stay public.
+        expect(dialog.get_by_role("link", name="Arbetsförmedlingen", exact=False)).to_be_visible()
+        expect(dialog.get_by_role("link", name="Apply on employer’s site")).to_have_count(0)
+        dialog.get_by_role("button", name="Create a free account to apply").click()
+
+        signup = page.get_by_role("dialog")
+        signup.get_by_label("Email", exact=True).fill("gate-seeker@example.invalid")
+        signup.get_by_label("Password", exact=True).fill("long-browser-password")
+        create = signup.get_by_role("button", name="Create an account")
+        create.click()  # The required boxes stop the form.
+        expect(signup.get_by_label("Email", exact=True)).to_be_visible()
+        signup.get_by_label("I accept the Terms of Use.").check()
+        signup.get_by_label("I am 16 or older").check()
+        create.click()
+
+        dialog = page.get_by_role("dialog")
+        expect(dialog.get_by_text("Upload your résumé to apply")).to_be_visible()
+        expect(dialog.get_by_role("link", name="Apply on employer’s site")).to_have_count(0)
+        dialog.locator('input[type="file"]').set_input_files(
+            files=[{"name": "cv.pdf", "mimeType": "application/pdf", "buffer": pdf()}])
+        dialog.get_by_role("button", name="Save résumé").click()
+        apply = dialog.get_by_role("link", name="Apply on employer’s site")
+        expect(apply).to_have_attribute("href", APPLY)
+        with context.expect_page() as employer_tab, page.expect_response(
+                lambda r: r.url.endswith("/apply") and r.request.method == "POST") as handoff:
+            apply.click()
+        assert handoff.value.status == 200
+        expect(employer_tab.value).to_have_url(APPLY)
+        expect(dialog.get_by_text("Saved to My applications.", exact=False)).to_be_visible()
+
+        page.goto(origin + "/?view=account")
+        expect(page.get_by_text("Using this site means you accept the Terms of Use.")).to_have_count(0)
+        expect(page.get_by_role("heading", name="Opened on employer sites")).to_be_visible()
+        expect(page.locator(".records li").filter(has_text="Lagerarbetare")).to_contain_text("Lager AB")
+    finally:
+        context.close()
+
+
+if __name__ == "__main__":
+    run_browser_case(exercise)
+    print("Passed guest browsing, signup with Terms of Use and age, résumé before Apply, and the employer-site handoff.")

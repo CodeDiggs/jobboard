@@ -1,6 +1,6 @@
-import { apiRequest, apiResponse, ApiError } from "./api";
+import { apiRequest, apiResponse, ApiError, tokenKey } from "./api";
 
-export const tokenKey = "codediggs.jobboard.token";
+export { tokenKey };
 export const expiredEvent = "jobboard-session-expired";
 export type Plan = { id: string; name: string; days: number; amount: number; currency: string; description: string };
 export type Offer = { plans: Plan[]; public_preview?: boolean; checkout_ready: boolean; checkout_mode: "test" | "live" | null; billing_portal_ready: boolean };
@@ -11,6 +11,7 @@ export type Placement = { id: string; plan: string; title: string; company: stri
 export type Banner = { id: string; title: string; company: string; text: string; url: string | null; job_id: number | null; ends_at: number };
 export type Resume = { version: string; filename: string; updated_at: number };
 export type Application = { id: string; job_id: number; title: string; company: string; filename: string; created_at: number };
+export type Handoff = { job_id: number; title: string; company: string | null; source: string; expires_at: number | null; opened_at: number };
 export type Candidate = { id: string; name: string; email: string; filename: string; created_at: number };
 
 export const getOffers = (_key: string, signal: AbortSignal) => apiRequest<Offer>("/api/plans", { signal });
@@ -50,6 +51,8 @@ export const getResume = (_key: string, signal: AbortSignal) =>
   privateRequest<{ resume: Resume | null }>("/me/resume", "GET", undefined, { signal });
 export const getApplications = (_key: string, signal: AbortSignal) =>
   privateRequest<Application[]>("/me/applications", "GET", undefined, { signal });
+export const getHandoffs = (_key: string, signal: AbortSignal) =>
+  privateRequest<Handoff[]>("/me/handoffs", "GET", undefined, { signal });
 export const getPlacements = (_key: string, signal: AbortSignal) =>
   privateRequest<Placement[]>("/placements", "GET", undefined, { signal });
 export const getCandidates = (id: string, signal: AbortSignal) =>

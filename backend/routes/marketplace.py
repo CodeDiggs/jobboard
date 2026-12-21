@@ -11,12 +11,12 @@ from sqlalchemy.orm import undefer
 from werkzeug.exceptions import HTTPException
 
 from extensions import db
-from models import ApplicantResume, JobApplication, Placement, User
+from models import ApplicantResume, ApplicationHandoff, Job, JobApplication, Placement, User
 from utils import placement_billing as billing
 from utils import employer_billing
 from utils import resumes
 from utils.countries import find_country
-from utils.application_policy import checkout_hold, publisher_only
+from utils.application_policy import apply_gated, checkout_hold, publisher_only
 
 market = Blueprint("market", __name__)
 
@@ -328,6 +328,61 @@ def withdraw(user, application_id):
         abort(404, "Application unavailable.")
     db.session.commit()
     return {"message": "Application withdrawn."}
+
+
+@market.post("/jobs/<int:job_id>/apply")
+@account("seeker")
+def open_employer_application(user, job_id):
+    """Hand a ready applicant to an imported job's own application and keep it in My applications.
+
+    Nothing is sent to the employer or publisher. The applicant applies on their site.
+    """
+    from routes.job_routes import visible_jobs
+    job = db.session.scalar(visible_jobs().where(Job.id == job_id))
+    if job is None or job.placement is not None:
+        abort(404, "This listing is no longer available.")
+    places = [job.country, *(p.country for p in job.places)]
+    if not apply_gated(job.origin and job.origin.source, places) or not job.apply_url:
+        abort(409, "Apply on the publisher’s site for this listing.")
+    if db.session.get(ApplicantResume, user.id) is None:
+        return jsonify(code="resume_required", message="Upload your résumé to apply."), 412
+    now = int(time.time())
+    record = db.session.get(ApplicationHandoff, (user.id, job.id))
+    if record is None:
+        record = ApplicationHandoff(applicant_id=user.id, job_id=job.id)
+        db.session.add(record)
+    record.title, record.company, record.source = job.title[:255], (job.origin.company or "")[:255] or None, job.origin.source
+    record.expires_at = job.deadline.expires_at if job.deadline else None
+    record.opened_at = now
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+    return {"apply_url": job.apply_url}
+
+
+def handoff_info(h):
+    return dict(job_id=h.job_id, title=h.title, company=h.company, source=h.source,
+                expires_at=h.expires_at, opened_at=h.opened_at)
+
+
+@market.get("/me/handoffs")
+@account("seeker")
+def my_handoffs(user):
+    rows = db.session.scalars(db.select(ApplicationHandoff).where(ApplicationHandoff.applicant_id == user.id)
+                              .order_by(ApplicationHandoff.opened_at.desc()))
+    return jsonify([handoff_info(h) for h in rows])
+
+
+@market.delete("/me/handoffs/<int:job_id>")
+@account("seeker")
+def forget_handoff(user, job_id):
+    deleted = db.session.execute(db.delete(ApplicationHandoff).where(ApplicationHandoff.applicant_id == user.id,
+                                                                      ApplicationHandoff.job_id == job_id))
+    if not deleted.rowcount:
+        abort(404, "Application unavailable.")
+    db.session.commit()
+    return {"message": "Removed from My applications."}
 
 
 @market.get("/placements/<order_id>/applications")

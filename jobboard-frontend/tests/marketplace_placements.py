@@ -118,9 +118,7 @@ def exercise(browser, origin, app, *, via_webhook=False):
             expect(row.get_by_role("button", name="Open checkout")).to_be_disabled()
 
         page = guest.new_page()
-        page.goto(origin + "/?country=CA")
-        page.get_by_role("checkbox").check()
-        page.get_by_role("button", name="I agree and continue").click()
+        page.goto(origin + "/?country=CA")  # Guests browse without the entry gate.
         cards = page.locator(".job-card")
         expect(cards).to_have_count(3)
         assert set(cards.locator(".job-title").all_text_contents()[:2]) == {"Featured opening", "Spotlight opening"}

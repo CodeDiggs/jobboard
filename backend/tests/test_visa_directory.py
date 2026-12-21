@@ -421,8 +421,9 @@ class VisaDirectoryTests(unittest.TestCase):
 
     def test_language_and_visitor_agreement(self):
         anonymous = self.app.test_client()
-        self.assertEqual(anonymous.get("/boards/visas/GB").status_code, 303)
-        self.assertEqual(anonymous.get("/api/visa-directory").status_code, 428)
+        # Guests read the directory without first accepting the Terms of Use.
+        self.assertEqual(anonymous.get("/boards/visas/GB").status_code, 200)
+        self.assertNotEqual(anonymous.get("/api/visa-directory").status_code, 428)
         self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "HK"})
         response = self.client.get("/boards/visas/HK")
         self.assertEqual(response.headers["Content-Language"], "vi")
@@ -434,8 +435,7 @@ class VisaDirectoryTests(unittest.TestCase):
         # The real acceptance flow creates a receipt, not a user account or JWT.
         from extensions import db
         from models import User, VisitorAgreement
-        guest = self.app.test_client()
-        self.assertEqual(guest.get("/boards/visas").status_code, 303)
+        self.assertEqual(self.app.test_client().get("/boards/visas").status_code, 200)
         guest = agreed_client(self.app)
         with self.app.app_context():
             self.assertEqual(db.session.query(User).count(), 0)
