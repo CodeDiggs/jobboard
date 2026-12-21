@@ -2,6 +2,15 @@
 
 Updated December 21, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## December 21–22, 2026 · Headcount Labs Vietnam collection (code ready, not live)
+
+John accepted Headcount Labs' terms for Vietnam free-tier use after Headcount waived the business-user indemnity (§17) in writing (IJB-COORD-0183, 0184). The collector is `backend/utils/headcount.py` with the page at `/boards/headcount/VN`. It is a website-only collection and stays separate from the board's Job records and public JSON API. That keeps ODbL share-alike from reaching any export.
+
+- **Scope.** Vietnam only, with `source_class` `employer-site` and `ats` (employer-controlled postings). A job shows only while it is `current`, not `stale`, has a `listed` posting located in VN (not remote) and has no `closed` or `broken` application check.
+- **Fields.** Title, city, posting date, the original posting link and the application link. Employer names, logos and descriptions are never requested (`fields` excludes them) or stored, because the licence does not cover them. Each page shows Headcount's full credit line. Where a posting's `attribution.required` is true, its own credit is shown too. A required credit that we cannot show excludes the posting.
+- **Freshness and budget.** A full pull runs weekly and `updated_since` pulls run hourly, removing jobs that become `not_current`. An offer is hidden 36 hours after its last successful confirmation. A local monthly budget of 60,000 records stops requests well before the 100,000 free allowance, and overage stays off at Headcount. HTTP 401 or 403 waits 15 minutes, the same as NAV. Nothing touches `backend/utils/import_jobs.py`.
+- **Activation.** The collection runs only when `HEADCOUNT_API_KEY` is set in Render (John creates the key). It is then counted as a Vietnam collection on the homepage. Release goes through #160 behind billing. Gains are NOT VERIFIED until a signed-out check after deployment.
+
 ## December 21, 2026 · Brunei expiry confirmed and 250-market census refresh
 
 **Brunei.** At 11:03 UTC, after accepting the current visitor agreement as a signed-out guest, `/api/jobs/134846` returned 404, `/api/jobs?country=Brunei` returned an empty list and the directory gave Brunei a count of 0 with no available collection. Brunei is hidden from the homepage. The DFAT requisition 2197 deadline (December 13, 23:30 Brunei time) has passed and the listing stays expired. No restoration.
