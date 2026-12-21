@@ -97,10 +97,27 @@ Japan’s existing launch review now also covers direct applications, résumé s
    | `paid_listing_places`, `paid_listing_support` | With the flag, check each additional workplace and each recorded benefit or permit category for paid jobs. Drafts and unrelated publisher jobs are outside this comparison. |
    | `reversed_payments`, `reversed_placements`, `inconsistent_reversals` | Check that each linked reversal ended the placement and any direct job. A refund or dispute received before fulfillment can have a payment record with no linked order. |
 
-4. A pending order can legitimately lack a session ID during reservation. Follow the [delayed checkout procedure](#recover-a-delayed-checkout) before retrying it. The checker recognizes live and test ID prefixes locally. Only provider records can confirm the session and its outcome.
-5. A changed placement can count once on **each** side. A missing purchase can affect both payment and placement counts. Do not add counts to estimate sales. Reconcile the original application ID or match existing [provider evidence](https://docs.stripe.com/webhooks/process-undelivered-events) to the payment intent in the correct mode. Preserve valid purchases and partial refunds. Apply confirmed corrections only to the isolated candidate and rerun the check.
-6. Verify the board separately on disposable copies with external calls disabled. Compare the guest card, job detail and banners for the target market, then the purchasing employer’s dashboard and an unrelated employer’s dashboard. Confirm that the withdrawn application and attachment remain inaccessible and that a still-consented application works. Matching stored content cannot prove that time limits, source policy or rendering will show the right ad.
-7. Record the sources, cutoff, counts and view results with Reliability. A match alone cannot establish a Stripe charge, bank receipt, file integrity, account access or a safe production cutover.
+4. Run Site Reliability's [customer-link check](https://github.com/CodeDiggs/jobboard/blob/f5dfaa17be1bf971e15c9f8767921687e57d185b/docs/site-reliability/check_billing_customers.py) on the same two snapshots. The Marketplace checker above does not read `employer_billing_customer`, so its options can all report zero while an employer's billing history is still unavailable. A backup taken after the board saved the customer reference but before Stripe returned the customer ID restores an order that recovers normally while billing history answers 409. [Reliability's backup timing exercise](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7792187998) · [December 21 re-run](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7910385081)
+
+   ```sh
+   python docs/site-reliability/check_billing_customers.py \
+     --reference /recovery/verified-through-cutoff.db \
+     --candidate /recovery/restored.db
+   ```
+
+   The script is on `operations/site-reliability` until #304 merges. Use it from that branch with both snapshots closed. It prints counts only and uses the same exit codes as the Marketplace checker.
+
+   | Count suffix | What to verify |
+   | --- | --- |
+   | `_only_links` | Compare the employer, payment mode, durable customer reference and customer ID in both directions. A link present on one side only needs the merchant's record for that employer and mode. |
+   | `_links_for_review` | Checked in each copy separately. The owner is not an employer, the mode is not live or test, the reference is blank, or the customer ID is missing or unrecognized. Two copies can agree and both raise this flag. |
+   | `_orders_without_link` | Checked in each copy separately. An order with a Checkout Session has no customer for its owner in the same mode. A link in the other mode cannot resolve it. Older card-only purchases made before dedicated customers can legitimately appear here. Keep them under manual review with Marketplace rather than treating them as failures. |
+
+   Reconcile every flag against independent merchant records and keep the original reference. Never create a customer or open a checkout to fill a gap. Then confirm separately on the disposable copy that the owner's billing history and invoice or receipt links open, and that an unrelated employer, the opposite mode and an applicant are still refused.
+5. A pending order can legitimately lack a session ID during reservation. Follow the [delayed checkout procedure](#recover-a-delayed-checkout) before retrying it. The checker recognizes live and test ID prefixes locally. Only provider records can confirm the session and its outcome.
+6. A changed placement can count once on **each** side. A missing purchase can affect both payment and placement counts. Do not add counts to estimate sales. Reconcile the original application ID or match existing [provider evidence](https://docs.stripe.com/webhooks/process-undelivered-events) to the payment intent in the correct mode. Preserve valid purchases and partial refunds. Apply confirmed corrections only to the isolated candidate and rerun the check.
+7. Verify the board separately on disposable copies with external calls disabled. Compare the guest card, job detail and banners for the target market, then the purchasing employer’s dashboard and an unrelated employer’s dashboard. Confirm that the withdrawn application and attachment remain inaccessible and that a still-consented application works. Matching stored content cannot prove that time limits, source policy or rendering will show the right ad.
+8. Record the sources, cutoff, counts and view results with Reliability. A match alone cannot establish a Stripe charge, bank receipt, file integrity, account access or a safe production cutover.
 
 ## Render deployment
 
