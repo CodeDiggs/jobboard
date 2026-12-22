@@ -2,6 +2,15 @@
 
 Updated December 21, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
+## December 22, 2026 · EU Delegations to Lao PDR and Paraguay (code ready, not live)
+
+Both markets were hidden in the December 21 census. The EEAS vacancy index on December 22 listed one current notice for each, under the same EU reuse notice as the other delegation sources (IJB-COORD-0186).
+
+- **Laos (`eeasla`, site 183).** A funded traineeship in the Political, Press and Information Section in the delegation, closing 22 January 2027. The notice gives the country but no city, so it is accepted only when the title and the section text both name the EU Delegation to Lao PDR, a monthly grant is stated and no other location is given. The notice limits applications to residents of Lao PDR holding a residence permit, so the listing carries that condition and is withheld if the sentence changes.
+- **Paraguay (`eeaspy`, site 193).** A Local Agent secretary post, closing 8 January 2027. The location field is blank. The listing is accepted only when the notice names "The EU Delegation to Paraguay in Asunción" and gives no other location.
+- **Deadlines.** Both notices are date-only for the collector, so each closes at 00:00 local time on its deadline day (the Guinea policy question in #160 applies here too). This is earlier than the publisher's deadline, never later.
+- **Status.** Checked live against both notices from the container. Fixture tests cover the wrong host, location, residency and grant. Neither market counts as recovered until the release ships through #160 and a signed-out check shows the listing.
+
 ## December 21–22, 2026 · Headcount Labs Vietnam collection (code ready, not live)
 
 John accepted Headcount Labs' terms for Vietnam free-tier use after Headcount waived the business-user indemnity (§17) in writing (IJB-COORD-0183, 0184). The collector is `backend/utils/headcount.py` with the page at `/boards/headcount/VN`. It is a website-only collection and stays separate from the board's Job records and public JSON API. That keeps ODbL share-alike from reaching any export.

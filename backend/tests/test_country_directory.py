@@ -70,7 +70,7 @@ class CountryDirectoryTests(unittest.TestCase):
                                  "?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit")
                 self.assertIs(partner[0]["referral_only"], True)
                 self.assertEqual((country["count"], country["available_collection"]), (0, None))
-                self.assertEqual(country["has_domestic_source"], code in {"GN", "LK", "MY"})
+                self.assertEqual(country["has_domestic_source"], code in {"GN", "LA", "LK", "MY"})
         mongolia = {board["url"] for board in directory["MN"]["boards"]}
         self.assertIn("https://www.zangia.mn/", mongolia)
         self.assertIn("https://humanitairejobs.org/en/country/mongolia/", mongolia)

@@ -28,12 +28,14 @@ OFFICES = {
     "GY": ("guyana", "Georgetown", "America/Guyana"),
     "IS": ("iceland", "Reykjavík", "Atlantic/Reykjavik"),
     "JO": ("jordan", "Amman", "Asia/Amman"),
+    "LA": ("lao-pdr", "Vientiane", "Asia/Vientiane"),
     "LK": ("sri-lanka", "Colombo", "Asia/Colombo"),
     "MD": ("moldova", "Chisinau", "Europe/Chisinau"),
     "MK": ("north-macedonia", "Skopje", "Europe/Skopje"),
     "MY": ("malaysia", "Kuala Lumpur", "Asia/Kuala_Lumpur"),
     "NO": ("norway", "Oslo", "Europe/Oslo"),
     "NZ": ("aotearoa-new-zealand", "Wellington", "Pacific/Auckland"),
+    "PY": ("paraguay", "Asunción", "America/Asuncion"),
     "US": ("united-states-america", "Washington, D.C.", "America/New_York"),
 }
 CATEGORY = ".field--name-field-category .field__item"
@@ -263,16 +265,26 @@ def detail(soup, code, url, now, *, office=None):
                 return None
     country_only = location.casefold() in {"", country.casefold()}
     city_in_notice = country_only and re.search(r"\bLOCATION\s*:\s*" + re.escape(city) + r"\b", notice, re.I)
-    if city.casefold() not in location.casefold() and not city_in_notice:
+    # Asunción's notices leave the location blank and name the hiring office in their opening text.
+    paraguay_host = (code == "PY" and not location and not re.search(r"\bLOCATION\s*:", notice, re.I)
+                     and re.search(r"\bThe EU Delegation to Paraguay in Asunción\b", notice))
+    if city.casefold() not in location.casefold() and not city_in_notice and not paraguay_host:
         # These funded placements name the host in the notice without giving a city.
         guyana_host = (code == "GY" and location.casefold() == "guyana"
                        and re.search(r"\bof the EU Delegation in Guyana\b", notice, re.I))
         macedonian_host = (code == "MK" and country_only
                            and re.search(r"\bat the EU Delegation to North Macedonia\b", title, re.I)
                            and re.search(r"\bwithin the [^.!?]{1,100}?section of the EU Delegation to North Macedonia\b", notice, re.I))
-        if not funded or not (guyana_host or macedonian_host) or re.search(r"\bLOCATION\s*:", notice, re.I):
+        lao_host = (code == "LA" and country_only
+                    and re.search(r"\bat the EU Delegation to Lao PDR\b", title, re.I)
+                    and re.search(r"\bwithin the [^.!?]{1,100}?\bof the EU Delegation to Lao PDR\b", notice, re.I))
+        if not funded or not (guyana_host or macedonian_host or lao_host) or re.search(r"\bLOCATION\s*:", notice, re.I):
             return None
         city = ""
+        if lao_host:
+            if not re.search(r"\bonly applicants currently residing in Lao PDR and holding a residential permit\b", notice, re.I):
+                return None
+            extra = {"description": "Open only to applicants currently residing in Lao PDR with a residence permit. A monthly grant is provided."}
     until = closing_time(article, code, timezone_name)
     if not until or until <= now:
         return None

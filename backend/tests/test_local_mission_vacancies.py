@@ -284,6 +284,58 @@ class LocalMissionTests(unittest.TestCase):
             self.assertIsNone(eeas.detail(soup(changed), "MK", url, cutoff - 1))
         self.assertIsNone(eeas.detail(soup(html), "MK", url, cutoff))
 
+    def test_lao_traineeship_needs_host_residency_and_grant_when_the_city_is_missing(self):
+        url = eeas.HOST + "/delegations/lao-pdr/example_en"
+        html = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-470763">'
+                '<article class="node--type-vacancy node--view-mode-full"><span class="vacancy new_opportunity"></span>'
+                '<h1>Funded traineeship for young graduates at the EU Delegation to Lao PDR</h1>'
+                '<div class="field--name-field-category"><div class="field__item">Trainee</div></div>'
+                '<div class="field--name-field-location-text"><div class="field__item">Laos</div></div>'
+                '<div class="field--name-field-deadline"><time datetime="2027-01-22T12:00:00Z">22.01.2027</time></div>'
+                '<p>A traineeship of up to 6 months within the Political, Press and Information Section (PPI) of the EU Delegation to Lao PDR.</p>'
+                '<p>Only applicants currently residing in LAO PDR and holding a residential permit will be considered.</p>'
+                '<p>Each selected trainee will receive a monthly grant to cover living expenses.</p>'
+                '<p>The deadline for submitting applications is 22 January 2027</p></article></body></html>')
+        cutoff = int(datetime(2027, 1, 22, tzinfo=ZoneInfo("Asia/Vientiane")).timestamp())
+        job = eeas.detail(soup(html), "LA", url, cutoff - 1)
+        self.assertEqual((job["country"], job["region"], job["apply_url"], job["expires_at"]),
+                         ("Laos", "", url, cutoff))
+        self.assertIn("residing in Lao PDR", job["description"])
+        for changed in (html.replace("(PPI) of the EU Delegation to Lao PDR", "(PPI) in Bangkok"),
+                        html.replace("at the EU Delegation to Lao PDR", "for applicants from Lao PDR"),
+                        html.replace(">Laos<", ">Bangkok<"),
+                        html.replace("</article>", "<p>Location: Bangkok</p></article>"),
+                        html.replace("currently residing in LAO PDR", "from any country"),
+                        html.replace("monthly grant", "certificate"),
+                        html.replace("new_opportunity", "expired")):
+            with self.subTest(changed=changed):
+                self.assertIsNone(eeas.detail(soup(changed), "LA", url, cutoff - 1))
+        self.assertIsNone(eeas.detail(soup(html), "LA", url, cutoff))
+
+    def test_asuncion_local_agent_needs_the_named_office_when_the_location_is_blank(self):
+        url = eeas.HOST + "/delegations/paraguay/example_en"
+        html = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-470686">'
+                '<article class="node--type-vacancy node--view-mode-full"><span class="vacancy new_opportunity"></span>'
+                '<h1>Secretary in the Political, Press and Information Section</h1>'
+                '<div class="field--name-field-category"><div class="field__item">Local Agent</div></div>'
+                '<div class="field--name-field-deadline"><time datetime="2027-01-08T12:00:00Z">08.01.2027</time></div>'
+                '<p>The EU Delegation to Paraguay in Asunción works in close coordination with the Embassies of the Member States.</p>'
+                '<p>no later than 21:00 Paraguay time (UTC+00:00) 08/January/2027*</p></article></body></html>')
+        cutoff = int(datetime(2027, 1, 8, tzinfo=ZoneInfo("America/Asuncion")).timestamp())
+        job = eeas.detail(soup(html), "PY", url, cutoff - 1)
+        self.assertEqual((job["country"], job["region"], job["apply_url"], job["expires_at"]),
+                         ("Paraguay", "Asunción", url, cutoff))
+        other_location = '<div class="field--name-field-location-text"><div class="field__item">Brussels</div></div>'
+        for changed in (html.replace("Paraguay in Asunción", "Argentina in Buenos Aires"),
+                        html.replace("</article>", other_location + "</article>"),
+                        html.replace("</article>", "<p>Location: Brussels</p></article>"),
+                        html.replace(">Local Agent<", ">Contract Agent<")):
+            with self.subTest(changed=changed):
+                self.assertIsNone(eeas.detail(soup(changed), "PY", url, cutoff - 1))
+        wrong_office = html.replace("/delegations/paraguay/", "/delegations/uruguay/")
+        self.assertIsNone(eeas.detail(soup(wrong_office), "PY", eeas.HOST + "/delegations/uruguay/example_en", cutoff - 1))
+        self.assertIsNone(eeas.detail(soup(html), "PY", url, cutoff))
+
     def test_habana_accepts_publisher_heading_only_for_open_funded_local_placement(self):
         url = eeas.HOST + "/delegations/cuba/example_en"
         html = (f'<html><head><link rel="canonical" href="{url}"></head><body class="page-node-123">'
