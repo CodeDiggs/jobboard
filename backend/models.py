@@ -127,6 +127,13 @@ class HeadcountState(db.Model):
     last_success = db.Column(db.BigInteger)
 
 
+class EeasOffice(db.Model):
+    """An EU Delegation vacancy index found through the EEAS-wide vacancy list."""
+    slug = db.Column(db.String(120), primary_key=True)
+    site = db.Column(db.Integer, nullable=False)
+    last_qualified = db.Column(db.BigInteger, nullable=False)
+
+
 class HimalayasCheck(db.Model):
     last_success = db.Column(db.BigInteger, nullable=True)
     market = db.Column(db.String(2), primary_key=True)

@@ -2,14 +2,15 @@
 
 Updated December 21, 2026 for the CodeDiggs International Job Board. An entry in the catalogue identifies a publisher. Imported jobs carry the publisher, reuse terms and an original listing or an official search reference. Each source covers a different part of its market.
 
-## December 22, 2026 · EU Delegations to Lao PDR and Paraguay (code ready, not live)
+## December 22, 2026 · Automatic EU Delegation discovery (code ready, not live)
 
-Both markets were hidden in the December 21 census. The EEAS vacancy index on December 22 listed one current notice for each, under the same EU reuse notice as the other delegation sources (IJB-COORD-0186).
+John asked that approved sources add vacancies and markets without a release. Vacancies from existing sources already refresh on their own. The exception was the EEAS: each EU Delegation needed its own catalogue entry, so a new office meant a code change (IJB-COORD-0186 did this for Laos and Paraguay). IJB-COORD-0187 replaces that with one source, `eeasdelegations`.
 
-- **Laos (`eeasla`, site 183).** A funded traineeship in the Political, Press and Information Section in the delegation, closing 22 January 2027. The notice gives the country but no city, so it is accepted only when the title and the section text both name the EU Delegation to Lao PDR, a monthly grant is stated and no other location is given. The notice limits applications to residents of Lao PDR holding a residence permit, so the listing carries that condition and is withheld if the sentence changes.
-- **Paraguay (`eeaspy`, site 193).** A Local Agent secretary post, closing 8 January 2027. The location field is blank. The listing is accepted only when the notice names "The EU Delegation to Paraguay in Asunción" and gives no other location.
-- **Deadlines.** Both notices are date-only for the collector, so each closes at 00:00 local time on its deadline day (the Guinea policy question in #160 applies here too). This is earlier than the publisher's deadline, never later.
-- **Status.** Checked live against both notices from the container. Fixture tests cover the wrong host, location, residency and grant. Neither market counts as recovered until the release ships through #160 and a signed-out check shows the listing.
+- **Discovery.** Each run reads the first page of the EEAS-wide vacancy list (the site ignores its own pager there). A delegation is remembered only when one of its Local Agent or funded traineeship notices passes the rules below. Remembered offices are then read through their own paginated index on every run, so a notice that scrolls off the global list stays visible until it closes. An office with nothing qualifying for 120 days is forgotten. Laos and Paraguay are seeded.
+- **Rules.** The notice must name its office ("EU Delegation to/in …" matching the delegation's address on the site), give no other LOCATION, and either leave the location blank or name the same country. A city alone is refused because it cannot be checked. Funded traineeships must state a monthly grant. Delegations with their own reviewed entry (Barbados, Cuba, Guinea, Cabo Verde, Geneva and the others) are skipped, so nothing is listed twice.
+- **Deadlines.** A date-only deadline closes at midnight at the start of the deadline day, in the country's earliest time zone. A stated clock time is used when the notice gives one.
+- **Rate limits.** Requests share the existing six-second EEAS pacing and 429 cooldown. The live check from the container took 98 seconds and found five offices: Laos, Paraguay, Peru, Syria and Uruguay.
+- **Status.** Fixture tests cover discovery, persistence, forgetting and the placement rules. The full backend suite passes. Nothing is visible until this branch is released through #160.
 
 ## December 21–22, 2026 · Headcount Labs Vietnam collection (code ready, not live)
 

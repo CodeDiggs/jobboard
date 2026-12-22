@@ -225,7 +225,7 @@ def country_counts(facts=()):
 def directory_boards():
     local_boards = {}
     for policy in CATALOG.values():
-        if len(policy["markets"]) == 1 and policy.get("directory_link", True):
+        if len(policy["markets"]) == 1 and policy["markets"][0] != "*" and policy.get("directory_link", True):
             local_boards.setdefault(policy["markets"][0], []).append({"name": policy["name"], "url": policy["site"]})
     local_boards.setdefault("BE", []).append({"name": "Le Forem", "url": forem.SOURCE})
     suppressed_hosts = {urlsplit(p["site"]).hostname.removeprefix("www.") for p in CATALOG.values()

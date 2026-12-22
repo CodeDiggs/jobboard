@@ -70,7 +70,7 @@ class CountryDirectoryTests(unittest.TestCase):
                                  "?utm_source=ijobboard&utm_medium=partner_link&utm_campaign=partner_kit")
                 self.assertIs(partner[0]["referral_only"], True)
                 self.assertEqual((country["count"], country["available_collection"]), (0, None))
-                self.assertEqual(country["has_domestic_source"], code in {"GN", "LA", "LK", "MY"})
+                self.assertEqual(country["has_domestic_source"], code in {"GN", "LK", "MY"})
         mongolia = {board["url"] for board in directory["MN"]["boards"]}
         self.assertIn("https://www.zangia.mn/", mongolia)
         self.assertIn("https://humanitairejobs.org/en/country/mongolia/", mongolia)
@@ -187,4 +187,6 @@ class CountryDirectoryTests(unittest.TestCase):
         self.assertCountEqual(entries, [source for source, policy in CATALOG.items() if policy["access"] != "open"])
         for source, policy in CATALOG.items():
             self.assertCountEqual(policy["markets"], set(policy["markets"]), source)
-            self.assertTrue(set(policy["markets"]).issubset(COUNTRIES), source)
+            # Only EEAS discovery may cover every market; each notice must still name its country.
+            markets = set(policy["markets"]) - ({"*"} if policy.get("eeas_discovery") else set())
+            self.assertTrue(markets.issubset(COUNTRIES), source)
