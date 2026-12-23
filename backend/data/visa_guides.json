@@ -945,6 +945,15 @@
           "500.411",
           "16601"
         ]
+      },
+      {
+        "id": "au-points-reform-2026",
+        "url": "https://www.legislation.gov.au/F2026L01742/asmade/2026-12-15/text/original/pdf",
+        "heading": "Federal Register of Legislation — F2026L01742, section 2, Schedule 1 and application provision 17401 (see final page)",
+        "anchor": "Migration Amendment (Points Test Reform) Regulations 2026",
+        "format": "pdf",
+        "monitoring": "manual",
+        "monitoring_reason": "Registered on 15 December 2026. Check later amendments and any instrument for the occupation separately."
       }
     ],
     "claims": [
@@ -1024,13 +1033,14 @@
         "id": "au-work",
         "topic": "work",
         "text": {
-          "en": "The Skills in Demand visa (subclass 482) Core Skills stream generally requires an approved sponsor to nominate a qualifying occupation, satisfy the applicable market salary and income threshold, and complete sponsorship requirements. The worker must meet relevant experience (generally at least one year), skills, English and other criteria. The grant can last up to four years, or up to five for eligible Hong Kong passport holders. Work generally must match the nominated occupation and sponsor or associated entity, subject to exceptions and visa conditions. Confirm sponsor status, nomination, and work rights before accepting or starting work; other immigration pathways may apply.",
-          "vi": "Diện Core Skills của Skills in Demand visa (subclass 482) thường yêu cầu doanh nghiệp bảo lãnh được phê duyệt đề cử nghề đủ điều kiện, đáp ứng mức lương thị trường và ngưỡng thu nhập áp dụng, đồng thời hoàn tất nghĩa vụ bảo lãnh. Người lao động phải đáp ứng yêu cầu kinh nghiệm liên quan (thường ít nhất một năm), tay nghề, tiếng Anh và các tiêu chí khác. Thị thực có thể có thời hạn tối đa bốn năm, hoặc tối đa năm năm đối với người mang hộ chiếu Hồng Kông đủ điều kiện. Công việc thường phải đúng nghề được đề cử và doanh nghiệp bảo lãnh hoặc đơn vị liên kết, tùy ngoại lệ và điều kiện thị thực. Hãy xác minh tình trạng bảo lãnh, đề cử và quyền lao động trước khi nhận hoặc bắt đầu làm việc; có thể có diện nhập cư khác phù hợp."
+          "en": "The Skills in Demand visa (subclass 482) Core Skills stream generally requires an approved sponsor to nominate a qualifying occupation, satisfy the applicable market salary and income threshold, and complete sponsorship requirements. The worker must meet relevant experience (generally at least one year), skills, English and other criteria. The grant can last up to four years, or up to five for eligible Hong Kong passport holders. Work generally must match the nominated occupation and sponsor or associated entity, subject to exceptions and visa conditions. Confirm sponsor status, nomination, and work rights before accepting or starting work; other immigration pathways may apply. For points-tested visas (189, 190 and 491), check when you applied. From 16 December 2026, changes to skills assessment validity also cover earlier applications still awaiting a final decision. Check the rules for your occupation. If a change in your relationship affects partner points in your invitation, the decision maker may allow a lower score than you were invited with, including in pending cases. This is discretionary and you must still meet the qualifying score. For applications made from that date, the invitation time is the end of the day the invitation was issued. The new points table applies to applications made on or after 1 July 2027. Ask Home Affairs before lodging if your invitation predates that cutoff.",
+          "vi": "Diện Core Skills của Skills in Demand visa (subclass 482) thường yêu cầu doanh nghiệp bảo lãnh được phê duyệt đề cử nghề đủ điều kiện, đáp ứng mức lương thị trường và ngưỡng thu nhập áp dụng, đồng thời hoàn tất nghĩa vụ bảo lãnh. Người lao động phải đáp ứng yêu cầu kinh nghiệm liên quan (thường ít nhất một năm), tay nghề, tiếng Anh và các tiêu chí khác. Thị thực có thể có thời hạn tối đa bốn năm, hoặc tối đa năm năm đối với người mang hộ chiếu Hồng Kông đủ điều kiện. Công việc thường phải đúng nghề được đề cử và doanh nghiệp bảo lãnh hoặc đơn vị liên kết, tùy ngoại lệ và điều kiện thị thực. Hãy xác minh tình trạng bảo lãnh, đề cử và quyền lao động trước khi nhận hoặc bắt đầu làm việc; có thể có diện nhập cư khác phù hợp. Nếu xin thị thực tính điểm (diện 189, 190 hay 491), quý vị nhớ kiểm tra ngày nộp hồ sơ. Từ 16/12/2026, quy định mới về thời hạn của kết quả thẩm định tay nghề áp dụng cả cho hồ sơ đã nộp trước đó nhưng chưa có quyết định cuối cùng. Hãy kiểm tra quy định cho nghề của mình. Nếu tình trạng hôn nhân hoặc quan hệ chung sống thay đổi làm quý vị mất điểm liên quan đến người bạn đời, cơ quan xét duyệt có thể cân nhắc chấp nhận mức điểm thấp hơn mức ghi trong thư mời, kể cả với hồ sơ đang chờ giải quyết. Việc này tùy từng trường hợp và quý vị vẫn phải đạt mức điểm tối thiểu. Với hồ sơ nộp từ ngày này, thời điểm được mời là cuối ngày cấp thư mời. Bảng điểm mới áp dụng cho hồ sơ nộp từ 01/07/2027. Nếu nhận thư mời trước mốc này nhưng nộp hồ sơ sau đó, quý vị nên hỏi Bộ Nội vụ Úc trước khi nộp."
         },
         "sources": [
           "au-sid",
           "au-work-rights",
-          "au-nz-entry"
+          "au-nz-entry",
+          "au-points-reform-2026"
         ],
         "locators": {}
       },
@@ -1057,6 +1067,11 @@
         "name": "Commonwealth of Australia — based on content from the Federal Register of Legislation at 11 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
         "license": "CC BY 4.0 International",
         "url": "https://www.legislation.gov.au/terms-of-use"
+      },
+      {
+        "name": "Commonwealth of Australia (F2026L01742) — Based on content from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "license": "CC BY 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ]
   },
@@ -2709,6 +2724,15 @@
           "2 December 2026",
           "Certain people are exempt from the salary requirement"
         ]
+      },
+      {
+        "id": "se-study-ordinance",
+        "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/utlanningsforordning-200697_sfs-2006-97/",
+        "heading": "Swedish Parliament — Aliens Ordinance (2006:97), Chapter 5, section 2 a and transitional rules for 2026:459",
+        "language": "sv",
+        "anchor": "Utlänningsförordning",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the consolidated Swedish text, the commencement provisions and later amendments manually."
       }
     ],
     "claims": [
@@ -2772,13 +2796,14 @@
         "id": "se-study",
         "topic": "study",
         "text": {
-          "en": "For longer higher education, non-EU/EEA applicants generally need a residence permit granted before travel, final admission to full-time on-site studies, applicable tuition payment, funds and insurance. The usual maintenance amount for 2026 applications is SEK 10,656 monthly, subject to adjustments. First- or second-cycle study permits decided from 11 June 2026 normally limit work to 15 hours per week in semesters, with exceptions in June–August and for qualifying institution/course-related work. Earlier permits retain the previous conditions until an extension is granted. Study progress and address reporting also changed. Check programme and actual permit conditions.",
-          "vi": "Đối với chương trình giáo dục đại học dài hạn, người ngoài EU/EEA thường cần giấy phép cư trú được cấp trước chuyến đi, được tiếp nhận chính thức vào chương trình toàn thời gian học trực tiếp, đóng học phí nếu áp dụng, đủ tài chính và bảo hiểm. Mức sinh hoạt phí thông thường cho hồ sơ năm 2026 là 10.656 SEK mỗi tháng, tùy điều chỉnh. Giấy phép học bậc cử nhân hoặc thạc sĩ được quyết định từ ngày 11/06/2026 thường giới hạn việc làm tối đa 15 giờ mỗi tuần trong học kỳ, có ngoại lệ trong tháng 6–8 và với công việc đủ điều kiện liên quan cơ sở hoặc chương trình học. Giấy phép cấp trước đó giữ điều kiện cũ cho tới khi được gia hạn. Quy định về tiến độ học và thông báo địa chỉ cũng thay đổi. Hãy kiểm tra chương trình và điều kiện giấy phép thực tế."
+          "en": "For longer higher education, non-EU/EEA applicants generally need a residence permit granted before travel, final admission to full-time on-site studies, applicable tuition payment, funds and insurance. The usual maintenance amount for 2026 applications is SEK 10,656 monthly, subject to adjustments. First- or second-cycle study permits decided from 11 June 2026 normally limit work to 15 hours per week in semesters, with exceptions in June–August and for qualifying institution/course-related work. For the rest of a valid permit, the limit may also be lifted if you completed a higher education programme equivalent to at least two semesters, hold a degree or completion certificate and are not applying for another permit to study below doctoral level. Completing two semesters of an unfinished programme is insufficient. Earlier permits retain the previous conditions until an extension is granted. Study progress and address reporting also changed. Check programme and actual permit conditions.",
+          "vi": "Đối với chương trình giáo dục đại học dài hạn, người ngoài EU/EEA thường cần giấy phép cư trú được cấp trước chuyến đi, được tiếp nhận chính thức vào chương trình toàn thời gian học trực tiếp, đóng học phí nếu áp dụng, đủ tài chính và bảo hiểm. Mức sinh hoạt phí thông thường cho hồ sơ năm 2026 là 10.656 SEK mỗi tháng, tùy điều chỉnh. Giấy phép học bậc cử nhân hoặc thạc sĩ được quyết định từ ngày 11/06/2026 thường giới hạn việc làm tối đa 15 giờ mỗi tuần trong học kỳ, có ngoại lệ trong tháng 6–8 và với công việc đủ điều kiện liên quan cơ sở hoặc chương trình học. Trong thời gian giấy phép còn hiệu lực, quý vị cũng có thể được làm quá mức này nếu đã hoàn tất một chương trình đại học hoặc sau đại học tương đương ít nhất hai học kỳ, có bằng hoặc giấy chứng nhận hoàn tất và không xin giấy phép cư trú mới để học dưới bậc tiến sĩ. Chỉ học xong hai học kỳ mà chưa hoàn tất chương trình thì chưa đủ điều kiện này. Giấy phép cấp trước đó giữ điều kiện cũ cho tới khi được gia hạn. Quy định về tiến độ học và thông báo địa chỉ cũng thay đổi. Hãy kiểm tra chương trình và điều kiện giấy phép thực tế."
         },
         "sources": [
           "se-study",
           "se-study-rules",
-          "se-graduate"
+          "se-graduate",
+          "se-study-ordinance"
         ],
         "locators": {}
       },
@@ -3626,6 +3651,286 @@
       }
     ]
   },
+  "EE": {
+    "verified": "2026-12-17",
+    "checker": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/who-does-not-need-visa-visit-estonia",
+    "contact": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/estonian-representations-which-are-handling",
+    "attribution": {
+      "name": "Estonian authorities and Riigi Teataja — original summaries of published facts",
+      "license": "Dated Estonian legislation",
+      "url": "https://www.riigiteataja.ee/et/akt/130062026103"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Commission — Migration and Home Affairs",
+        "license": "CC BY 4.0 for EU-owned material unless otherwise indicated",
+        "url": "https://commission.europa.eu/legal-notice_en"
+      }
+    ],
+    "sources": [
+      {
+        "id": "ee-check",
+        "url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/who-does-not-need-visa-visit-estonia",
+        "heading": "Ministry of Foreign Affairs — visa exemptions by nationality and travel document",
+        "anchor": "Who does not need a visa to visit Estonia?",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-limits",
+        "url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/restrictions-accepting-visa-applications",
+        "heading": "Ministry of Foreign Affairs — restrictions and exceptions for Russian and Belarusian citizens",
+        "anchor": "Restrictions on accepting visa applications for Russian and Belarusian citizens",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-short",
+        "url": "https://www.vm.ee/en/consular-visa-and-travel-information/visa-information/application-schengen-visa",
+        "heading": "Ministry of Foreign Affairs — Schengen visits, airport transit, business evidence and fees",
+        "anchor": "Application for a Schengen visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-missions",
+        "url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/estonian-representations-which-are-handling",
+        "heading": "Ministry of Foreign Affairs — where to submit a visa application",
+        "anchor": "Estonian representations which are handling visa applications",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-long",
+        "url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/application-long-stay-d-visa",
+        "heading": "Ministry of Foreign Affairs — national D visas, evidence and fees",
+        "anchor": "Application for a long-stay (D) visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-act",
+        "url": "https://www.riigiteataja.ee/et/akt/130062026103",
+        "heading": "Riigi Teataja — Välismaalaste seadus, RT I, 30.06.2026, 103 (1 Oct–31 Dec 2026)",
+        "anchor": "Välismaalaste seadus",
+        "language": "et",
+        "monitoring": "manual",
+        "monitoring_reason": "Checked in the official gazette. Automated retrieval and version tracking have not been verified."
+      },
+      {
+        "id": "ee-registration",
+        "url": "https://www.riigiteataja.ee/et/akt/119052026008",
+        "heading": "Riigi Teataja — siseministri määrus nr 67, §§ 1, 5–7 (22 May 2026)",
+        "anchor": "Välismaalase lühiajalise Eestis töötamise registreerimise kord",
+        "language": "et",
+        "monitoring": "manual",
+        "monitoring_reason": "Checked in the official gazette. Automated retrieval and version tracking have not been verified."
+      },
+      {
+        "id": "ee-interior",
+        "url": "https://www.siseministeerium.ee/en/activities/efficient-population-management/migration",
+        "heading": "Ministry of the Interior — employment of foreigners, duration and exceptions",
+        "anchor": "Employment of foreigners in Estonia",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-student",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-estonia_en",
+        "heading": "European Commission — student residence and work during studies in Estonia",
+        "anchor": "Employment during studies",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-expiry",
+        "url": "https://ut.ee/en/visainfo",
+        "heading": "University of Tartu — study permit expiry and the additional period of stay",
+        "anchor": "If your TRP for studies expires normally",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-wages",
+        "url": "https://stat.ee/en/news/average-wages-increased-by-56-last-year",
+        "heading": "Statistics Estonia — 2025 national gross monthly average and separate quarterly figures",
+        "anchor": "Average wages increased by 5.6% last year",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-jan-act",
+        "url": "https://www.riigiteataja.ee/et/akt/104122026043",
+        "heading": "Riigi Teataja — Välismaalaste seadus, RT I, 04.12.2026, 43 (from 1 Jan 2027)",
+        "anchor": "Välismaalaste seadus",
+        "language": "et",
+        "monitoring": "manual",
+        "monitoring_reason": "Checked in the official gazette. Automated retrieval and version tracking have not been verified."
+      },
+      {
+        "id": "ee-sectors",
+        "url": "https://valitsus.ee/uudised/valitsus-kinnitas-toojoupuudusega-tegevusalade-loetelu-ja-valistoojou-kaasamise-piirarvu",
+        "heading": "Vabariigi Valitsus — tööjõupuudusega tegevusalad ja 2027. aasta piirarv, 10.12.2026",
+        "anchor": "Valitsus kinnitas tööjõupuudusega tegevusalade loetelu ja välistööjõu kaasamise piirarvu",
+        "language": "et",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "ee-visit",
+        "topic": "visit",
+        "text": {
+          "en": "If you have EU free movement rights, check the rules for your status. Otherwise, look up your nationality and travel document on Estonia’s visa list. The usual short-stay limit is 90 days in any 180 across the whole Schengen area. Include earlier trips and check whether your visa allows fewer days. Russian and Belarusian citizens should check separate restrictions and exceptions before applying.",
+          "vi": "Nếu bạn có quyền tự do đi lại trong EU, hãy kiểm tra quy định dành cho mình. Trong các trường hợp khác, hãy tra theo quốc tịch và giấy tờ đi lại trên trang thị thực của Estonia. Thông thường, bạn được ở tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cả khối Schengen. Nhớ tính cả những chuyến trước và xem thị thực của bạn có cho phép ở ít ngày hơn không. Công dân Nga và Belarus cần xem các hạn chế và ngoại lệ riêng trước khi nộp hồ sơ."
+        },
+        "sources": [
+          "ee-check",
+          "ee-limits",
+          "ee-short",
+          "ee-act"
+        ],
+        "locators": {
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 1, 43–44 — scope and temporary stay"
+          }
+        }
+      },
+      {
+        "id": "ee-business",
+        "topic": "business",
+        "text": {
+          "en": "For a meeting, trade fair or conference, keep the invitation, evidence of your role and the business relationship, and any event ticket. Describe what you will actually do in Estonia. A contract with a company abroad can still involve work in Estonia. Ask whether registration or an exception applies before doing a trial shift or providing a service.",
+          "vi": "Nếu sang Estonia họp, dự hội chợ hay hội nghị, bạn nên mang theo thư mời, giấy tờ cho thấy vai trò của bạn và quan hệ làm ăn giữa hai bên, cùng vé dự sự kiện nếu có. Hãy nói rõ bạn sẽ làm gì ở Estonia. Dù ký hợp đồng với công ty ở nước khác, bạn vẫn có thể thuộc diện làm việc tại Estonia. Trước khi làm thử một ca hoặc cung cấp dịch vụ, hãy hỏi xem bạn có cần đăng ký làm việc hay được miễn."
+        },
+        "sources": [
+          "ee-short",
+          "ee-act"
+        ],
+        "locators": {
+          "ee-short": {
+            "label": "Ministry of Foreign Affairs — supporting documents for business trips"
+          },
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 8, 104–105 — work and statutory exceptions"
+          }
+        }
+      },
+      {
+        "id": "ee-search",
+        "topic": "search",
+        "text": {
+          "en": "A job offer alone does not authorize work. If your Estonian study residence permit expires on its scheduled date, you can normally stay in Estonia for up to 270 more days to look for work. During that lawful stay, Estonian law allows work without a separate employment residence permit. Count from permit expiry, even if graduation falls on another date. A D visa alone does not give you this period. If you left your course early, fell behind on required studies or had your permit revoked, check your status with the Police and Border Guard Board before relying on extra time.",
+          "vi": "Có thư mời làm việc thôi thì chưa đủ để bạn bắt đầu đi làm. Nếu giấy phép cư trú để học ở Estonia hết hạn đúng ngày ghi trên giấy, thông thường bạn được ở lại Estonia thêm tối đa 270 ngày để tìm việc. Trong thời gian ở lại hợp pháp theo diện này, bạn được đi làm mà không cần xin riêng giấy phép cư trú để làm việc. Hãy tính từ ngày giấy phép hết hạn, đừng lấy ngày tốt nghiệp làm mốc. Chỉ có thị thực D thì bạn không được hưởng thời gian này. Nếu bạn nghỉ học giữa chừng, không theo kịp tiến độ học bắt buộc hoặc bị thu hồi giấy phép, hãy hỏi Cơ quan Cảnh sát và Biên phòng Estonia trước khi tính chuyện ở lại."
+        },
+        "sources": [
+          "ee-act",
+          "ee-expiry",
+          "ee-long",
+          "ee-jan-act"
+        ],
+        "locators": {
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 43(1)(8), 43(5), 104, 105(4)(4), 118(3), 173–173¹ — qualifying study permit and work after expiry"
+          },
+          "ee-jan-act": {
+            "label": "From 1 January 2027 — §§ 43(5), 105(4)(4) and 118(3) on the study route"
+          }
+        }
+      },
+      {
+        "id": "ee-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Check every connection. An airport transit visa (A) covers a transfer inside the international transit area. It does not let you enter Schengen. If you have to pass border control to collect bags, change airports or take a flight within Schengen, check the entry rules. For an airside transfer, check your passport, the airport country’s list and any exemption.",
+          "vi": "Hãy kiểm tra từng chặng nối chuyến. Thị thực quá cảnh sân bay loại A chỉ cho phép bạn chuyển chuyến trong khu quá cảnh quốc tế. Bạn không thể dùng thị thực này để nhập cảnh Schengen. Nếu phải qua cửa khẩu để lấy hành lý, đổi sân bay hoặc bay tiếp trong khối Schengen, hãy kiểm tra điều kiện nhập cảnh. Nếu chỉ ở trong khu quá cảnh, hãy xem nước nơi bạn đổi máy bay có yêu cầu thị thực cho hộ chiếu của bạn không và bạn có được miễn không."
+        },
+        "sources": [
+          "ee-short",
+          "ee-check"
+        ],
+        "locators": {
+          "ee-short": {
+            "label": "Ministry of Foreign Affairs — airport transit, national lists and exemptions"
+          }
+        }
+      },
+      {
+        "id": "ee-study",
+        "topic": "study",
+        "text": {
+          "en": "Ask your school which document you need for your course. A national D visa and a residence permit for study are different. A D visa can cover up to 365 days in 12 consecutive months. With an Estonian study residence permit you can work without an extra work permit as long as the job does not interfere with your studies. Check your work rights separately if you only hold a visa.",
+          "vi": "Hãy hỏi trường xem khóa học của bạn cần giấy tờ gì. Thị thực dài hạn loại D và giấy phép cư trú để học là hai loại giấy tờ khác nhau. Thị thực D có thể cho phép bạn ở tối đa 365 ngày trong 12 tháng liên tiếp. Nếu có giấy phép cư trú để học ở Estonia, bạn được đi làm mà không cần xin thêm giấy phép lao động, miễn là công việc không ảnh hưởng đến việc học. Nếu chỉ có thị thực, bạn cần kiểm tra riêng xem mình có được đi làm không."
+        },
+        "sources": [
+          "ee-long",
+          "ee-student",
+          "ee-act"
+        ],
+        "locators": {
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 173¹ and 175 — study progress and conditions for work"
+          }
+        }
+      },
+      {
+        "id": "ee-work",
+        "topic": "work",
+        "text": {
+          "en": "For ordinary short-term work, stay lawfully and wait for the Police and Border Guard Board to approve the employer’s registration. Only specified categories can start while it is pending. The usual limit is 365 days in 455 consecutive days, or 270 in 365 for seasonal work. Neither extends your stay. The standard pay floor uses the latest national annual average gross monthly wage when the employer applies. Exceptions apply. For longer employment, check the job and employer on the permit. From 1 January 2027, the separate § 176² residence permit closes to new applications. Earlier filings follow the old rules. Issued permits remain valid until expiry or revocation. Short-term registration continues. For the new shortage-sector route, check the employer’s registered main activity and the annual cap.",
+          "vi": "Để làm việc ngắn hạn theo diện thông thường, bạn phải ở Estonia hợp pháp và chờ Cơ quan Cảnh sát và Biên phòng chấp thuận đăng ký của chủ lao động. Chỉ một số diện được đi làm trong lúc chờ xét. Thông thường, bạn được làm tối đa 365 ngày trong 455 ngày liên tiếp. Với việc thời vụ, giới hạn là 270 ngày trong 365 ngày. Cả hai mốc này đều không kéo dài thời gian được phép ở lại. Mức lương tối thiểu thường dựa trên lương tháng bình quân trước thuế của cả nước theo số liệu năm mới nhất đã công bố khi nộp hồ sơ. Một số diện có quy định riêng. Nếu làm lâu dài, hãy kiểm tra công việc và chủ lao động ghi trên giấy phép. Từ 01/01/2027, Estonia ngừng nhận hồ sơ mới xin giấy phép cư trú theo § 176². Hồ sơ nộp trước đó được xét theo quy định cũ. Giấy phép đã cấp vẫn có giá trị đến khi hết hạn hoặc bị thu hồi. Thủ tục đăng ký làm việc ngắn hạn vẫn tiếp tục. Với diện mới dành cho ngành thiếu nhân lực, hãy kiểm tra ngành chính đã đăng ký của chủ lao động và hạn mức cấp phép hằng năm."
+        },
+        "sources": [
+          "ee-act",
+          "ee-registration",
+          "ee-interior",
+          "ee-wages",
+          "ee-jan-act",
+          "ee-sectors"
+        ],
+        "locators": {
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 104–107¹, 176–178 and 185 — registration, pay, start date and employment permits"
+          },
+          "ee-registration": {
+            "label": "Regulation 67 §§ 1, 5–7 — employer filing, documents and exceptions while a decision is pending"
+          },
+          "ee-jan-act": {
+            "label": "From 1 January 2027 — §§ 106, 176², 178, 181 and 309¹⁹ on continuing registration, new permits and older cases"
+          },
+          "ee-sectors": {
+            "label": "Government of Estonia, 10 December 2026 — listed employer activities and the separate annual cap"
+          }
+        }
+      },
+      {
+        "id": "ee-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Estonia lists standard application fees of EUR 90 for a Schengen visa and EUR 120 for a national D visa. For children aged 6–11 the usual fees are EUR 45 and EUR 60 respectively. Children under 6 are exempt. Other waivers or special rates may apply. A service provider may charge extra. Check the relevant mission’s instructions before paying. Check residence permit and employment registration charges separately.",
+          "vi": "Phí xét hồ sơ thông thường là 90 EUR cho thị thực Schengen và 120 EUR cho thị thực D của Estonia. Trẻ từ 6 đến 11 tuổi thường đóng 45 EUR cho thị thực Schengen hoặc 60 EUR cho thị thực D. Trẻ dưới 6 tuổi được miễn phí. Một số trường hợp khác cũng được miễn hoặc áp dụng mức phí riêng. Trung tâm tiếp nhận hồ sơ có thể thu thêm phí dịch vụ. Trước khi đóng tiền, hãy xem hướng dẫn của cơ quan lãnh sự nhận hồ sơ của bạn. Hãy tra riêng phí xin giấy phép cư trú và phí đăng ký làm việc."
+        },
+        "sources": [
+          "ee-short",
+          "ee-long",
+          "ee-missions",
+          "ee-registration"
+        ],
+        "locators": {
+          "ee-short": {
+            "label": "Ministry of Foreign Affairs — Schengen application fees and exemptions"
+          },
+          "ee-long": {
+            "label": "Ministry of Foreign Affairs — national D application fees and exemptions"
+          },
+          "ee-registration": {
+            "label": "Regulation 67 § 5 — payment evidence for short-term registration"
+          }
+        }
+      }
+    ]
+  },
   "IS": {
     "verified": "2026-12-15",
     "checker": "https://island.is/en/do-you-need-a-visa",
@@ -3933,6 +4238,2043 @@
           "is-fees",
           "is-student",
           "is-short"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "SG": {
+    "verified": "2026-12-23",
+    "checker": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+    "attribution": {
+      "name": "Singapore Government (ICA and MOM) — original factual summaries and official links",
+      "license": "Government websites' terms of use apply; only links and original summaries are used",
+      "url": "https://www.mom.gov.sg/terms-of-use"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "sg-visa",
+        "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+        "heading": "ICA — visa requirements, e-Pass and visa-free transit",
+        "anchor": "Countries and Places that Require a Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "sg-arrival",
+        "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card",
+        "heading": "ICA — SG Arrival Card",
+        "anchor": "within 3 days",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "sg-wpe",
+        "url": "https://www.mom.gov.sg/passes-and-permits/work-pass-exempt-activities/eligible-activities",
+        "heading": "MOM — work pass exempt activities and business visits",
+        "anchor": "90 days in a calendar year",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "sg-ep",
+        "url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility",
+        "heading": "MOM — Employment Pass qualifying salary and COMPASS",
+        "anchor": "EP qualifying salary",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "sg-sp",
+        "url": "https://www.mom.gov.sg/passes-and-permits/s-pass/eligibility",
+        "heading": "MOM — S Pass qualifying salary",
+        "anchor": "Current minimum qualifying salary",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "sg-ep-issue",
+        "url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass",
+        "heading": "MOM — applying for and issuing an Employment Pass, fees",
+        "anchor": "$105 application fee",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "sg-nts",
+        "url": "https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/sector-specific-rules/non-traditional-sources-occupation-list",
+        "heading": "MOM — Work Permit source countries and NTS Occupation List",
+        "anchor": "Non-Traditional Sources (NTS) Occupation List",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "sg-student-work",
+        "url": "https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students",
+        "heading": "MOM — work pass exemption for foreign students",
+        "anchor": "16 hours a week",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "sg-transit",
+        "url": "https://www.ica.gov.sg/enter-transit-depart/transit-through-singapore",
+        "heading": "ICA — transit through Singapore",
+        "anchor": "Transit through Singapore",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "sg-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Singapore does not list ordinary Vietnamese passports among those that need a visa. Submit the free SG Arrival Card within 3 days before you arrive. Use only the official ICA site or app. The officer at the checkpoint decides whether to admit you and how long you may stay. Your allowed period is shown in the e-Pass sent to your email. To stay longer, apply to ICA for an extension before it ends.",
+          "vi": "Singapore không yêu cầu thị thực đối với hộ chiếu phổ thông Việt Nam. Bạn hãy khai Thẻ nhập cảnh SG Arrival Card miễn phí trong vòng 3 ngày trước khi đến. Chỉ khai trên trang web hoặc ứng dụng chính thức của ICA. Nhân viên cửa khẩu quyết định cho bạn nhập cảnh và cho ở bao lâu. Thời hạn được phép ở ghi trong e-Pass gửi qua email của bạn. Muốn ở lâu hơn, hãy xin ICA gia hạn trước khi hết hạn."
+        },
+        "sources": [
+          "sg-visa",
+          "sg-arrival"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "sg-business",
+        "topic": "business",
+        "text": {
+          "en": "On a visit pass you may attend company meetings, conferences and training courses as a participant without notifying the Ministry of Manpower (MOM). Speaking, training or other listed short-term work needs either a MOM notification after you arrive and before you start, or a separate work pass. Exempt activities are capped at 90 days in a calendar year. Starting such work without notifying MOM is an offence.",
+          "vi": "Với thẻ thăm viếng, bạn được dự họp công ty, hội nghị và khóa đào tạo với tư cách người tham dự mà không cần báo Bộ Nhân lực (MOM). Nếu bạn làm diễn giả, giảng viên hay công việc ngắn hạn khác trong danh sách, bạn phải báo MOM sau khi đến và trước khi bắt đầu, hoặc xin giấy phép lao động riêng. Các hoạt động được miễn chỉ được tổng cộng tối đa 90 ngày trong một năm dương lịch. Bắt đầu làm mà không báo MOM là vi phạm pháp luật."
+        },
+        "sources": [
+          "sg-wpe"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "sg-search",
+        "topic": "search",
+        "text": {
+          "en": "Singapore has no job-seeker visa. A visit pass does not allow you to work. Your employer, or its appointed agent, applies for your work pass. Once it is approved, the in-principle letter works as your entry visa if you need one. The pass is then issued while you are in Singapore. Do not start work until it has been issued.",
+          "vi": "Singapore không có thị thực tìm việc. Thẻ thăm viếng không cho phép bạn đi làm. Công ty tuyển bạn, hoặc đơn vị được công ty ủy quyền, sẽ nộp hồ sơ xin giấy phép lao động cho bạn. Khi được duyệt, thư chấp thuận sơ bộ có giá trị như thị thực nhập cảnh nếu bạn cần. Sau đó giấy phép được cấp khi bạn đang ở Singapore. Bạn chỉ được bắt đầu làm việc sau khi giấy phép đã được cấp."
+        },
+        "sources": [
+          "sg-ep-issue",
+          "sg-visa"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "sg-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Ordinary Vietnamese passports do not need a visa for Singapore, so the Visa Free Transit Facility does not apply to you. If you leave the airport during a connection, you go through immigration as a visitor. In that case you need the SG Arrival Card like any arriving traveller. Check the onward country's entry rules before you fly.",
+          "vi": "Hộ chiếu phổ thông Việt Nam không cần thị thực vào Singapore, nên Chương trình quá cảnh miễn thị thực (VFTF) không áp dụng cho bạn. Nếu bạn ra khỏi sân bay trong lúc nối chuyến, bạn làm thủ tục nhập cảnh như khách thăm viếng. Khi đó bạn cũng phải khai SG Arrival Card như mọi hành khách nhập cảnh. Hãy kiểm tra quy định nhập cảnh của nước đến tiếp theo trước khi bay."
+        },
+        "sources": [
+          "sg-transit",
+          "sg-visa",
+          "sg-arrival"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "sg-study",
+        "topic": "study",
+        "text": {
+          "en": "Full-time students with an ICA Student's Pass at listed institutions may work during vacation without a work pass. At institutions on MOM's term-time list, they may also work up to 16 hours a week during term. Exchange students may not work. An internship or attachment that counts toward graduation is allowed. Taking leave during term for extra work that does not count requires a work pass.",
+          "vi": "Sinh viên toàn thời gian có Thẻ sinh viên (Student's Pass) của ICA tại các trường trong danh sách được đi làm trong kỳ nghỉ mà không cần giấy phép lao động. Ở các trường thuộc danh sách học kỳ của MOM, sinh viên còn được làm tối đa 16 giờ mỗi tuần trong học kỳ. Sinh viên trao đổi không được đi làm. Thực tập hoặc kiến tập được tính vào điều kiện tốt nghiệp thì được phép. Nếu nghỉ học trong học kỳ để làm thêm việc không được tính điểm, bạn phải có giấy phép lao động."
+        },
+        "sources": [
+          "sg-student-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "sg-work",
+        "topic": "work",
+        "text": {
+          "en": "For an Employment Pass, the minimum qualifying salary is $5,600 a month ($6,200 in financial services), rising with age. Most candidates must also pass the COMPASS points test. For new applications from 1 Jan 2027 the minimum rises to $6,000 ($6,600). For an S Pass the minimum is $3,300 ($3,800), rising to $3,600 ($4,000) for new applications from 1 Jan 2027. Vietnam is not an approved source country for Work Permits in the manufacturing and services sectors. Amounts are in Singapore dollars.",
+          "vi": "Với Employment Pass, lương tối thiểu là 5.600 đô Singapore mỗi tháng (ngành tài chính 6.200), và tăng theo tuổi. Hầu hết ứng viên còn phải đạt bài chấm điểm COMPASS. Hồ sơ nộp mới từ ngày 1/1/2027 có mức tối thiểu 6.000 (ngành tài chính 6.600). Với S Pass, mức tối thiểu là 3.300 (ngành tài chính 3.800), và tăng lên 3.600 (4.000) cho hồ sơ nộp mới từ ngày 1/1/2027. Việt Nam không nằm trong danh sách nước được tuyển lao động diện Work Permit cho ngành sản xuất và dịch vụ."
+        },
+        "sources": [
+          "sg-ep",
+          "sg-sp",
+          "sg-nts"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "sg-fees",
+        "topic": "fees",
+        "text": {
+          "en": "For an Employment Pass, the employer pays a $105 application fee and $225 when the pass is issued. A Multiple Journey Visa, if needed, costs $30. Visa-free visitors pay nothing for the SG Arrival Card. Do not pay a commercial site to submit it for you.",
+          "vi": "Với Employment Pass, công ty đóng phí hồ sơ 105 đô Singapore và 225 đô khi giấy phép được cấp. Nếu cần thị thực nhập cảnh nhiều lần, phí là 30 đô. Khách được miễn thị thực không phải trả tiền cho SG Arrival Card. Đừng trả tiền cho trang thương mại nào để khai giùm."
+        },
+        "sources": [
+          "sg-ep-issue",
+          "sg-arrival"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "TW": {
+    "verified": "2026-12-23",
+    "checker": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+    "attribution": {
+      "name": "Taiwan Bureau of Consular Affairs and Ministry of Justice laws database — original factual summaries and official links",
+      "license": "Government websites' terms of use apply; only links and original summaries are used",
+      "url": "https://www.boca.gov.tw/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "tw-tac",
+        "url": "https://www.boca.gov.tw/fp-152-274-8c0e2-2.html",
+        "heading": "BOCA — Travel Authorization Certificate for citizens of Vietnam and other listed countries (2026)",
+        "anchor": "Travel Authorization Certificate",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "tw-tac-rules",
+        "url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+        "heading": "BOCA — Travel Authorization Certificate requirements (notice dated 2017; superseded on length of stay)",
+        "anchor": "Basic requirements",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "tw-nsb-table",
+        "url": "https://www.boca.gov.tw/dl-4750-9804fc4d943a4d75ae534cbe285210fc.html",
+        "heading": "BOCA — visa treatment table for the 18 New Southbound countries (updated 7 October 2026), Travel Authorization Certificate conditions for Vietnam",
+        "anchor": "越南",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "tw-seek",
+        "url": "https://www.boca.gov.tw/cp-158-4158-09d5a-2.html",
+        "heading": "BOCA — visitor visa for employment-seeking purpose",
+        "anchor": "Visitor Visa for Employment-Seeking Purpose",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "tw-fees",
+        "url": "https://www.boca.gov.tw/cp-396-32-4a369-2.html",
+        "heading": "BOCA — standard fees for visas in foreign passports (updated 2026-12-07)",
+        "anchor": "Standard Fees",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "tw-transit",
+        "url": "https://www.boca.gov.tw/cp-181-542-9dd6d-2.html",
+        "heading": "BOCA FAQ — staying in the international transit area",
+        "anchor": "international transit area",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "tw-work-visa",
+        "url": "https://www.boca.gov.tw/cp-181-481-c2487-2.html",
+        "heading": "BOCA FAQ — resident visa for employment",
+        "anchor": "letter of permission",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "tw-esa",
+        "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=N0090001",
+        "heading": "Employment Service Act (English), Articles 43, 46, 50, 52 and 59",
+        "anchor": "Article 46",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "tw-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Ordinary Vietnamese passport holders normally need a visa for Taiwan. You may instead apply online to the National Immigration Agency for a Travel Authorization Certificate if you hold a permanent residence card, or a residence card or visa that is valid or expired less than 10 years ago, from Australia, Canada, New Zealand, the UK, the US or an EU or Schengen country. An Australian or New Zealand eVisa must still be valid. Vietnamese citizens cannot use Japanese or Korean visas or residence cards for this. A Taiwan visa or residence card issued in the past 10 years also qualifies if you have no record of violations, except a labour visa, a Kuan-Hong group-tour visa, an \"other purpose\" visa or a residence card issued for migrant work. Former blue-collar workers in Taiwan are not eligible. The certificate is valid for 3 months with multiple entries, and each stay is up to 14 days. It does not allow work.",
+          "vi": "Người mang hộ chiếu phổ thông Việt Nam thường phải có thị thực để vào Đài Loan. Bạn có thể xin trực tuyến với Sở Di dân Giấy chứng nhận cho phép nhập cảnh (Travel Authorization Certificate) nếu có thẻ thường trú, hoặc thẻ cư trú hay thị thực còn hạn hoặc hết hạn chưa quá 10 năm, của Úc, Canada, New Zealand, Anh, Mỹ hoặc một nước EU hay Schengen. Thị thực điện tử của Úc hoặc New Zealand phải còn hạn. Công dân Việt Nam không được dùng thị thực hay thẻ cư trú của Nhật Bản hoặc Hàn Quốc để xin giấy này. Thị thực hoặc thẻ cư trú Đài Loan cấp trong 10 năm qua cũng được chấp nhận nếu bạn không có vi phạm, trừ thị thực lao động, thị thực đoàn du lịch Quan Hoằng (Kuan-Hong), thị thực \"mục đích khác\" và thẻ cư trú cấp để làm lao động di trú. Người từng làm lao động phổ thông ở Đài Loan không được xin. Giấy này có hiệu lực 3 tháng, nhập cảnh nhiều lần, mỗi lần ở tối đa 14 ngày. Giấy này không cho phép đi làm."
+        },
+        "sources": [
+          "tw-tac",
+          "tw-nsb-table",
+          "tw-tac-rules"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "tw-business",
+        "topic": "business",
+        "text": {
+          "en": "A visitor visa or travel authorization covers visits only. Under Article 43 of the Employment Service Act, a foreign national may work in Taiwan only with an employment permit, unless the Act exempts them. If you will perform duties for a Taiwanese company, even briefly, ask the Taipei Economic and Cultural Office which permit and visa you need before you travel.",
+          "vi": "Thị thực thăm viếng hoặc giấy cho phép nhập cảnh chỉ dùng để thăm. Theo Điều 43 Luật Dịch vụ việc làm, người nước ngoài chỉ được làm việc ở Đài Loan khi có giấy phép lao động, trừ khi luật miễn. Nếu bạn sẽ làm việc cho công ty Đài Loan, dù chỉ thời gian ngắn, hãy hỏi Văn phòng Kinh tế và Văn hóa Đài Bắc cần giấy phép và thị thực gì trước khi đi."
+        },
+        "sources": [
+          "tw-esa",
+          "tw-tac-rules"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "tw-search",
+        "topic": "search",
+        "text": {
+          "en": "Taiwan offers a visitor visa for employment-seeking purposes. You need either an average monthly salary of at least NT$47,971 over the past six months, or a degree within the past year from one of the Ministry of Education's top 1,500 universities and no job yet. You also need at least NT$100,000 in funds, full health and hospitalization insurance, a certificate of good conduct and a job-search plan. Apply at a Taiwan overseas mission. The visa is for looking for work, not for working. Your employer must obtain a work permit before you start.",
+          "vi": "Đài Loan có thị thực thăm viếng với mục đích tìm việc. Bạn cần có lương trung bình mỗi tháng ít nhất 47.971 Đài tệ trong sáu tháng gần nhất. Hoặc bạn tốt nghiệp trong vòng một năm từ một trường thuộc danh sách 1.500 đại học hàng đầu của Bộ Giáo dục và chưa đi làm. Bạn cũng cần ít nhất 100.000 Đài tệ, bảo hiểm y tế và nằm viện đầy đủ, giấy xác nhận lý lịch tư pháp và kế hoạch tìm việc. Hồ sơ nộp tại cơ quan đại diện của Đài Loan ở nước ngoài. Thị thực này để tìm việc, không phải để đi làm. Công ty phải xin giấy phép lao động trước khi bạn bắt đầu làm."
+        },
+        "sources": [
+          "tw-seek",
+          "tw-esa"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "tw-transit",
+        "topic": "transit",
+        "text": {
+          "en": "The Bureau of Consular Affairs says you do not need an eVisa if you stay in the airport's international transit area. To pass immigration during a connection, you need a visa or a valid Travel Authorization Certificate. Confirm your connection and baggage arrangements with the airline before you fly.",
+          "vi": "Cục Lãnh sự cho biết bạn không cần thị thực điện tử nếu chỉ ở trong khu vực quá cảnh quốc tế của sân bay. Nếu muốn làm thủ tục nhập cảnh trong lúc nối chuyến, bạn cần có thị thực hoặc Giấy chứng nhận cho phép nhập cảnh còn hiệu lực. Hãy hỏi hãng bay về việc nối chuyến và hành lý trước khi bay."
+        },
+        "sources": [
+          "tw-transit",
+          "tw-tac-rules"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "tw-study",
+        "topic": "study",
+        "text": {
+          "en": "Foreign students at Taiwanese universities may work outside the usual job categories under Article 50 of the Employment Service Act. Outside winter and summer vacations, total working hours may not exceed 20 a week. An employment permit is still required under Article 43, so get it before you start work.",
+          "vi": "Sinh viên nước ngoài học đại học ở Đài Loan được làm thêm ngoài các ngành nghề thông thường theo Điều 50 Luật Dịch vụ việc làm. Ngoài kỳ nghỉ đông và nghỉ hè, tổng số giờ làm không được quá 20 giờ mỗi tuần. Theo Điều 43, bạn vẫn phải có giấy phép lao động, nên hãy xin giấy phép trước khi bắt đầu làm."
+        },
+        "sources": [
+          "tw-esa"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "tw-work",
+        "topic": "work",
+        "text": {
+          "en": "Employers may hire foreign nationals only in the categories in Article 46, such as professional or technical work, teaching, ocean fishing, care work and other jobs designated by the central authority for national development needs. Professional permits last up to three years and may be extended. In fishing, care and those designated jobs, the total is limited to 12 years. A change of employer needs authorization and is allowed only in listed cases, such as the employer's closure or unpaid wages. If you are outside Taiwan, apply for a resident visa at a Taiwan mission with the employment permission letter. The employment period must be more than six months.",
+          "vi": "Công ty chỉ được tuyển người nước ngoài trong các ngành nghề ở Điều 46, như chuyên môn hoặc kỹ thuật, giảng dạy, đánh bắt xa bờ, chăm sóc và các công việc khác do cơ quan trung ương chỉ định để phục vụ nhu cầu phát triển. Giấy phép cho lao động chuyên môn có thời hạn tối đa ba năm và có thể gia hạn. Với đánh bắt, chăm sóc và các công việc được chỉ định, tổng thời gian làm việc tối đa là 12 năm. Muốn đổi chủ phải được cho phép, và chỉ trong các trường hợp luật liệt kê, như công ty đóng cửa hoặc không trả lương. Nếu bạn đang ở ngoài Đài Loan, hãy mang thư cho phép tuyển dụng đến cơ quan đại diện của Đài Loan để xin thị thực cư trú. Thời hạn làm việc phải trên sáu tháng."
+        },
+        "sources": [
+          "tw-esa",
+          "tw-work-visa"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "tw-fees",
+        "topic": "fees",
+        "text": {
+          "en": "For passports other than US passports, a single-entry visitor visa costs NT$1,600 (US$50) and a multiple-entry one NT$3,200 (US$100). A single-entry resident visa costs NT$2,200 (US$66). Express handling costs extra. Fees are not refunded if a visa is refused.",
+          "vi": "Với hộ chiếu không phải của Mỹ, thị thực thăm viếng một lần có phí 1.600 Đài tệ (50 đô la Mỹ), nhiều lần là 3.200 Đài tệ (100 đô la Mỹ). Thị thực cư trú một lần có phí 2.200 Đài tệ (66 đô la Mỹ). Xử lý nhanh phải trả thêm phí. Lệ phí không được hoàn lại nếu bị từ chối."
+        },
+        "sources": [
+          "tw-fees",
+          "tw-seek"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "MY": {
+    "verified": "2026-12-23",
+    "checker": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+    "attribution": {
+      "name": "Immigration Department of Malaysia and Ministry of Foreign Affairs — original factual summaries and official links",
+      "license": "Government websites' terms of use apply; only links and original summaries are used",
+      "url": "https://www.imi.gov.my/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "my-visa",
+        "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+        "heading": "Immigration Department of Malaysia — visa requirement by country",
+        "anchor": "ASEAN nationals",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "my-mdac",
+        "url": "https://www.kln.gov.my/web/gbr_london/post/malaysia-digital-arrival-card-mdac--8",
+        "heading": "Ministry of Foreign Affairs — Malaysia Digital Arrival Card",
+        "anchor": "three (3) days prior to arrival",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "my-stsvp",
+        "url": "https://www.imi.gov.my/index.php/en/main-services/pass/visitor-pass/social-visit-pass/short-term-social-visit-pass/",
+        "heading": "Immigration Department — Short Term Social Visit Pass purposes and extensions",
+        "anchor": "Short term social visit pass",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "my-ep",
+        "url": "https://www.imi.gov.my/index.php/en/main-services/pass/employment-pass/",
+        "heading": "Immigration Department — Employment Pass",
+        "anchor": "Expatriate Committee",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "my-student",
+        "url": "https://www.imi.gov.my/index.php/en/main-services/pass/student-pass/",
+        "heading": "Immigration Department — Student Pass, part-time work and fees",
+        "anchor": "20 hours per week",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "my-fw",
+        "url": "https://www.imi.gov.my/index.php/en/main-services/foreign-worker/",
+        "heading": "Immigration Department — foreign workers, source countries and VP(TE)",
+        "anchor": "source countries",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "my-visit",
+        "topic": "visit",
+        "text": {
+          "en": "ASEAN nationals other than Myanmar, including Vietnamese citizens, do not need a visa for a stay of less than one month. A longer stay needs a visa. Complete the Malaysia Digital Arrival Card online within three days before you arrive. The visit pass is given on arrival, and extensions are granted only on special grounds such as illness or accident.",
+          "vi": "Công dân ASEAN, trừ Myanmar, trong đó có công dân Việt Nam, không cần thị thực nếu ở dưới một tháng. Muốn ở lâu hơn thì phải có thị thực. Bạn hãy khai Thẻ nhập cảnh điện tử Malaysia (MDAC) trực tuyến trong vòng ba ngày trước khi đến. Thẻ thăm viếng được cấp khi nhập cảnh. Chỉ được gia hạn trong trường hợp đặc biệt như ốm đau hoặc tai nạn."
+        },
+        "sources": [
+          "my-visa",
+          "my-mdac",
+          "my-stsvp"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "my-business",
+        "topic": "business",
+        "text": {
+          "en": "The short-term social visit pass covers meetings, conferences, business discussions, factory inspections, company audits, signing agreements, investment surveys and seminars. It does not cover employment. Performing paid work for a Malaysian company requires the appropriate pass.",
+          "vi": "Thẻ thăm viếng ngắn hạn dùng cho việc họp, dự hội nghị, bàn chuyện kinh doanh, kiểm tra nhà máy, kiểm toán công ty, ký hợp đồng, khảo sát đầu tư và dự hội thảo. Thẻ này không cho phép đi làm. Muốn làm việc có lương cho công ty Malaysia, bạn phải có loại thẻ phù hợp."
+        },
+        "sources": [
+          "my-stsvp",
+          "my-ep"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "my-search",
+        "topic": "search",
+        "text": {
+          "en": "The Immigration Department lists no job-seeker pass. A social visit pass does not allow work. For a professional job, the employer must first get approval from the Expatriate Committee or the relevant regulatory agency. The Employment Pass is then issued. Do not start work before it is issued.",
+          "vi": "Sở Di trú Malaysia không có thẻ dành cho người tìm việc. Thẻ thăm viếng không cho phép đi làm. Với công việc chuyên môn, công ty phải được Ủy ban Chuyên gia nước ngoài (Expatriate Committee) hoặc cơ quan quản lý liên quan chấp thuận trước. Sau đó Employment Pass mới được cấp. Đừng bắt đầu làm việc trước khi được cấp thẻ."
+        },
+        "sources": [
+          "my-ep",
+          "my-stsvp"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "my-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Vietnamese citizens do not need a visa for a stay of less than one month, so a short stopover is covered. If you pass through immigration, you also need the Malaysia Digital Arrival Card, submitted within three days before arrival. Check the onward country's rules too.",
+          "vi": "Công dân Việt Nam không cần thị thực nếu ở dưới một tháng, nên dừng chân ngắn ngày không cần thị thực. Nếu bạn làm thủ tục nhập cảnh, bạn cũng phải khai MDAC trong vòng ba ngày trước khi đến. Hãy kiểm tra cả quy định của nước đến tiếp theo."
+        },
+        "sources": [
+          "my-visa",
+          "my-mdac"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "my-study",
+        "topic": "study",
+        "text": {
+          "en": "Student Pass holders may work part-time up to 20 hours a week only at approved places: restaurants, petrol stations, mini markets, hotels and university or college areas. Front desk work and acting as a student recruitment agent are not allowed. Apply to the Immigration Department's Student Pass Unit with a job offer and a letter from your institution giving the semester and holiday dates.",
+          "vi": "Người có Thẻ sinh viên (Student Pass) được làm thêm tối đa 20 giờ mỗi tuần, chỉ tại các nơi được phép: nhà hàng, cây xăng, cửa hàng tiện lợi, khách sạn và trong khuôn viên trường. Không được làm lễ tân hoặc làm đại lý tuyển sinh. Hồ sơ nộp cho Bộ phận Thẻ sinh viên của Sở Di trú, kèm thư mời làm việc và thư của trường ghi rõ lịch học kỳ và ngày nghỉ."
+        },
+        "sources": [
+          "my-student"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "my-work",
+        "topic": "work",
+        "text": {
+          "en": "Vietnam is on the Immigration Department's list of permitted source countries for foreign workers. The employer applies for a visa approval letter (VDR), and you get an entry visa from the Malaysian mission at home. You enter through a designated entry point. Within 30 days you must pass the FOMEMA medical check before the Visit Pass (Temporary Employment) is issued. It is valid for 12 months, and the employer can apply to extend it before it expires. Professional jobs use the Employment Pass instead.",
+          "vi": "Việt Nam nằm trong danh sách nước được phép đưa lao động sang Malaysia. Công ty xin thư chấp thuận thị thực (VDR), còn bạn xin thị thực nhập cảnh tại cơ quan đại diện của Malaysia ở trong nước. Bạn nhập cảnh qua cửa khẩu được chỉ định. Trong vòng 30 ngày bạn phải khám sức khỏe đạt yêu cầu tại cơ sở FOMEMA, sau đó mới được cấp Thẻ thăm viếng (làm việc tạm thời). Thẻ có hiệu lực 12 tháng, và công ty có thể xin gia hạn trước khi hết hạn. Công việc chuyên môn thì dùng Employment Pass."
+        },
+        "sources": [
+          "my-fw",
+          "my-ep"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "my-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The Immigration Department lists RM60 for a Student Pass and RM90 for the social visit pass of a student's dependant or guardian. Short visits under one month need no visa for Vietnamese citizens. Check fees for work passes with your employer, who applies for them.",
+          "vi": "Sở Di trú Malaysia thu 60 ringgit (RM) cho Thẻ sinh viên và 90 ringgit cho thẻ thăm viếng của người phụ thuộc hoặc người giám hộ của sinh viên. Công dân Việt Nam đi ngắn ngày dưới một tháng không cần thị thực. Phí các loại thẻ lao động thì hãy hỏi công ty, vì công ty là bên nộp hồ sơ."
+        },
+        "sources": [
+          "my-student",
+          "my-visa"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "PL": {
+    "verified": "2026-12-23",
+    "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "attribution": {
+      "name": "Sejm of the Republic of Poland — Journal of Laws texts via the Sejm legal acts API, and EUR-Lex — original factual summaries and official links",
+      "license": "Official legal texts; normative acts are not subject to copyright under Article 4 of the Polish Copyright Act; only links and original summaries are used",
+      "url": "https://api.sejm.gov.pl/eli.html"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "pl-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pl-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 2–3, 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pl-foreigners",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1079/text.pdf",
+        "heading": "Act on Foreigners — consolidated text, Dz.U. 2025 poz. 1079, Article 60 visa purposes",
+        "anchor": "Wizę Schengen lub wizę krajową wydaje się w celu",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pl-work-act",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1603/text.pdf",
+        "heading": "Act of 20 March 2025 on entrusting work to foreigners — consolidated text, Dz.U. 2026 poz. 1603, Articles 3, 5, 8, 15, 26, 30 and 31",
+        "anchor": "Swobodny dostęp do rynku pracy",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pl-work-exempt",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1620/text.pdf",
+        "heading": "Regulation of 20 November 2025 on cases where a foreigner may work without a work permit, Dz.U. 2025 poz. 1620",
+        "anchor": "studentem studiów stacjonarnych",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pl-declaration-countries",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1617/text.pdf",
+        "heading": "Regulation of 21 November 2025 on countries whose citizens may work on an employer declaration, Dz.U. 2025 poz. 1617",
+        "anchor": "Republiki Armenii",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pl-work-fees",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1622/text.pdf",
+        "heading": "Regulation of 20 November 2025 on work permit and declaration fees, Dz.U. 2025 poz. 1622",
+        "anchor": "200 zł",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "pl-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Poland is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay. The usual limit is 90 days in any 180-day period across the whole Schengen area, not 90 days in each country. Poland's Act on Foreigners lists the purposes a visa is issued for, such as tourism or visiting family or friends. A visa issued for tourism or a family visit does not let you work, even if an employer gets a work permit for you.",
+          "vi": "Ba Lan thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn. Giới hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước. Luật Người nước ngoài của Ba Lan liệt kê các mục đích cấp thị thực, chẳng hạn du lịch hoặc thăm gia đình, bạn bè. Thị thực cấp để du lịch hoặc thăm gia đình không cho phép bạn đi làm, kể cả khi công ty đã xin được giấy phép lao động cho bạn."
+        },
+        "sources": [
+          "pl-eu-entry-list",
+          "pl-eu-visa-code",
+          "pl-foreigners",
+          "pl-work-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pl-business",
+        "topic": "business",
+        "text": {
+          "en": "A visa can be issued for business activity. Paid work for a Polish company still needs a work permit unless an exemption applies. Without a permit you may give occasional lectures, papers or presentations for up to 30 days in a calendar year. A worker who lives abroad and is sent by a foreign employer for up to 3 months in a calendar year may install, maintain or repair equipment that employer made, collect goods ordered from a Polish company, train the buyer's staff to use the equipment, or set up and take down the employer's trade fair stand.",
+          "vi": "Thị thực có thể được cấp với mục đích kinh doanh. Làm việc có lương cho công ty Ba Lan vẫn cần giấy phép lao động, trừ khi thuộc trường hợp được miễn. Không cần giấy phép, bạn có thể thỉnh giảng, báo cáo hoặc thuyết trình không thường xuyên, tối đa 30 ngày trong một năm dương lịch. Người lao động sống ở nước ngoài được công ty nước ngoài cử sang tối đa 3 tháng trong một năm dương lịch có thể lắp đặt, bảo trì hoặc sửa chữa thiết bị do chính công ty đó sản xuất, nhận hàng đặt từ doanh nghiệp Ba Lan, đào tạo nhân viên bên mua cách sử dụng thiết bị, hoặc dựng và tháo gian hàng hội chợ của công ty."
+        },
+        "sources": [
+          "pl-foreigners",
+          "pl-work-exempt",
+          "pl-work-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pl-search",
+        "topic": "search",
+        "text": {
+          "en": "The visa purposes in the Act on Foreigners do not include looking for work. The simpler employer declaration route covers only citizens of Armenia, Belarus, Moldova and Ukraine, so for Vietnamese citizens the employer must get a work permit before you start. Graduates of a Polish university, holders of a Polish doctorate and students of a Polish doctoral school may work without a permit while they stay legally in Poland.",
+          "vi": "Các mục đích cấp thị thực trong Luật Người nước ngoài không có mục đích tìm việc. Hình thức khai báo đơn giản của công ty (oświadczenie) chỉ áp dụng cho công dân Armenia, Belarus, Moldova và Ukraine, nên với công dân Việt Nam, công ty phải xin giấy phép lao động trước khi bạn bắt đầu làm. Người tốt nghiệp đại học ở Ba Lan, người có bằng tiến sĩ do Ba Lan cấp và nghiên cứu sinh tại trường tiến sĩ ở Ba Lan được làm việc không cần giấy phép khi đang lưu trú hợp pháp tại Ba Lan."
+        },
+        "sources": [
+          "pl-foreigners",
+          "pl-declaration-countries",
+          "pl-work-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pl-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Poland issues airport transit visas only as Schengen visas. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Polish consulate before you fly.",
+          "vi": "Ba Lan chỉ cấp thị thực quá cảnh sân bay dưới dạng thị thực Schengen. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và lãnh sự quán Ba Lan trước khi bay."
+        },
+        "sources": [
+          "pl-eu-visa-code",
+          "pl-foreigners"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pl-study",
+        "topic": "study",
+        "text": {
+          "en": "Full-time degree studies or a doctoral school need a national visa, issued only as a national (D) visa, marked \"student\". A full-time student at a Polish institution approved by the interior minister, or at one that does not need approval and has not been banned from admitting foreigners, may work without a work permit. Work done as an internship required by your study programme is also exempt. After you graduate from a Polish university you may keep working without a permit.",
+          "vi": "Học đại học hệ chính quy hoặc học tại trường tiến sĩ cần thị thực quốc gia, chỉ cấp dưới dạng thị thực quốc gia (D), có ghi chú \"student\". Sinh viên hệ chính quy tại cơ sở đào tạo ở Ba Lan được Bộ trưởng Nội vụ phê duyệt, hoặc tại cơ sở không cần phê duyệt và không bị cấm tiếp nhận người nước ngoài, được làm việc không cần giấy phép lao động. Thực tập bắt buộc theo chương trình học cũng được miễn. Sau khi tốt nghiệp đại học ở Ba Lan, bạn có thể tiếp tục làm việc không cần giấy phép."
+        },
+        "sources": [
+          "pl-foreigners",
+          "pl-work-exempt",
+          "pl-work-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pl-work",
+        "topic": "work",
+        "text": {
+          "en": "The employer applies online to the voivode, the regional governor, for a work permit. The permit lasts at most 3 years. Your pay must be no lower than that of workers doing comparable work and no lower than the national minimum wage, and your hours must be at least a quarter of full time. The permit is refused if your occupation is on the county's list of restricted occupations. With a permit you may work while staying on a visa issued for work or certain other purposes, or on a temporary residence permit, but not on a tourist visa. The employer must sign a written contract with you before you start, and give you a written version you understand if the contract is in Polish and you do not speak Polish.",
+          "vi": "Công ty nộp hồ sơ trực tuyến lên voivode (tỉnh trưởng) để xin giấy phép lao động. Giấy phép có thời hạn tối đa 3 năm. Lương của bạn không được thấp hơn lương của người làm công việc tương đương và không thấp hơn lương tối thiểu quốc gia, và thời gian làm việc ít nhất bằng một phần tư toàn thời gian. Giấy phép bị từ chối nếu nghề của bạn nằm trong danh sách nghề bị hạn chế của huyện. Có giấy phép, bạn được làm việc khi lưu trú bằng thị thực cấp để làm việc hoặc một số mục đích khác, hoặc bằng thẻ cư trú tạm thời, nhưng không được làm khi dùng thị thực du lịch. Công ty phải ký hợp đồng bằng văn bản với bạn trước khi bạn bắt đầu làm, và nếu hợp đồng bằng tiếng Ba Lan mà bạn không biết tiếng Ba Lan thì phải đưa bạn bản viết bằng ngôn ngữ bạn hiểu."
+        },
+        "sources": [
+          "pl-work-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pl-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The employer pays the work permit fee: 200 zł for work of up to 3 months, 400 zł for longer work, 800 zł for posting a worker to Poland and 100 zł for a seasonal work permit. Registering an employer declaration costs 400 zł, but that route is not open to Vietnamese citizens. The usual adult Schengen visa fee under the EU Visa Code is EUR 90.",
+          "vi": "Công ty là bên đóng phí giấy phép lao động: 200 zł cho công việc tối đa 3 tháng, 400 zł cho công việc dài hơn, 800 zł khi cử người lao động sang Ba Lan và 100 zł cho giấy phép lao động thời vụ. Đăng ký tờ khai của công ty tốn 400 zł, nhưng hình thức này không áp dụng cho công dân Việt Nam. Lệ phí thị thực Schengen thông thường cho người lớn theo Bộ luật Thị thực EU là 90 EUR."
+        },
+        "sources": [
+          "pl-work-fees",
+          "pl-declaration-countries",
+          "pl-eu-visa-code"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "CZ": {
+    "verified": "2026-12-23",
+    "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "attribution": {
+      "name": "Czech statutes as consolidated by Zákony pro lidi (AION CS), and EUR-Lex — original factual summaries and links",
+      "license": "Official legal texts are not protected by copyright under § 3 of the Czech Copyright Act; the consolidation site is a private publisher, so only links and original summaries are used",
+      "url": "https://www.zakonyprolidi.cz/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "cz-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cz-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 2–3, 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cz-employment",
+        "url": "https://www.zakonyprolidi.cz/cs/2004-435",
+        "heading": "Employment Act No. 435/2004 Coll. — §§ 5, 89–98, version in force from 1 July 2026 (these sections unchanged on 1 January 2027)",
+        "anchor": "§ 98",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cz-residence",
+        "url": "https://www.zakonyprolidi.cz/cs/1999-326",
+        "heading": "Act No. 326/1999 Coll. on the Residence of Foreigners — §§ 42, 42g, 44 and 64, version in force from 12 June 2026",
+        "anchor": "Zaměstnanecká karta",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cz-quota",
+        "url": "https://www.zakonyprolidi.cz/cs/2019-220",
+        "heading": "Government Regulation No. 220/2019 Coll. on the maximum number of applications at embassies — Annexes 1 and 2, version in force from 1 July 2026",
+        "anchor": "Hanoj",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cz-fees",
+        "url": "https://www.zakonyprolidi.cz/cs/2004-634",
+        "heading": "Act No. 634/2004 Coll. on Administrative Fees — items 116, 144A and 162, version in force from 3 December 2026",
+        "anchor": "Položka 162",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "cz-visit",
+        "topic": "visit",
+        "text": {
+          "en": "The Czech Republic is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay. The usual limit is 90 days in any 180-day period across the whole Schengen area, not 90 days in each country. Czech law lets a foreigner work only with an employee card, an EU Blue Card or a work permit, unless an exemption applies, so a tourist stay is not permission to work.",
+          "vi": "Cộng hòa Séc thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn. Giới hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước. Luật Séc chỉ cho phép người nước ngoài làm việc khi có thẻ lao động (zaměstnanecká karta), Thẻ Xanh EU hoặc giấy phép lao động, trừ trường hợp được miễn, nên đi du lịch không có nghĩa là được đi làm."
+        },
+        "sources": [
+          "cz-eu-entry-list",
+          "cz-eu-visa-code",
+          "cz-employment"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cz-business",
+        "topic": "business",
+        "text": {
+          "en": "Some short work needs no permit if it lasts no more than 7 days in a row or 30 days in total in a calendar year. This covers performing artists, teachers, university academics, scientists attending a scientific meeting, pupils and students under 26, athletes, and people who deliver goods or services, install goods, or do warranty and repair work under a commercial contract. Other paid work for a Czech employer needs an employee card or a work permit.",
+          "vi": "Một số công việc ngắn ngày không cần giấy phép nếu kéo dài không quá 7 ngày liên tục hoặc tổng cộng 30 ngày trong một năm dương lịch. Trường hợp này gồm nghệ sĩ biểu diễn, giáo viên, giảng viên đại học, nhà khoa học dự hội nghị khoa học, học sinh và sinh viên dưới 26 tuổi, vận động viên, và người giao hàng hoặc cung cấp dịch vụ, lắp đặt hàng hóa hoặc bảo hành, sửa chữa theo hợp đồng thương mại. Công việc có lương khác cho công ty Séc cần thẻ lao động hoặc giấy phép lao động."
+        },
+        "sources": [
+          "cz-employment"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cz-search",
+        "topic": "search",
+        "text": {
+          "en": "Czech law has no general job-seeker visa. A graduate who held a long-term residence permit for university study may apply, after finishing, for a long-term residence permit to look for work or start a business, issued for 9 months. Graduates of a Czech secondary school, college or university do not need a work permit or employee card.",
+          "vi": "Luật Séc không có thị thực tìm việc chung. Người tốt nghiệp đại học từng có giấy phép cư trú dài hạn để học có thể xin, sau khi học xong, giấy phép cư trú dài hạn để tìm việc hoặc khởi nghiệp, có thời hạn 9 tháng. Người tốt nghiệp trung học, cao đẳng hoặc đại học tại Séc không cần giấy phép lao động hay thẻ lao động."
+        },
+        "sources": [
+          "cz-residence",
+          "cz-employment"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cz-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Czech embassy before you fly.",
+          "vi": "Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và Đại sứ quán Séc trước khi bay."
+        },
+        "sources": [
+          "cz-eu-visa-code",
+          "cz-eu-entry-list"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cz-study",
+        "topic": "study",
+        "text": {
+          "en": "Study in an accredited university programme counts as a study purpose for a long-term visa or residence permit. Full-time university students, and day students at secondary schools, conservatories and colleges, may work without a work permit or employee card, including during school holidays. After graduating you also need no permit.",
+          "vi": "Học chương trình đại học được công nhận là mục đích học tập để xin thị thực dài hạn hoặc giấy phép cư trú dài hạn. Sinh viên đại học hệ chính quy, và học sinh hệ ban ngày tại trường trung học, nhạc viện và cao đẳng, được làm việc không cần giấy phép lao động hay thẻ lao động, kể cả trong kỳ nghỉ. Sau khi tốt nghiệp, bạn cũng không cần giấy phép."
+        },
+        "sources": [
+          "cz-residence",
+          "cz-employment"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cz-work",
+        "topic": "work",
+        "text": {
+          "en": "The usual route is an employee card, applied for at the Czech embassy for a job listed in the central register of vacancies open to employee-card holders. The contract must pay at least the monthly minimum wage for at least 15 hours a week. The card lasts as long as the contract, up to 2 years. In most cases you may change employer only after 6 months, and you must tell the Interior Ministry at least 30 days before. At the Czech embassy in Hanoi, the government caps employee card applications at 200 a year, all reserved for the Key and Scientific Personnel programme.",
+          "vi": "Cách thông thường là thẻ lao động (zaměstnanecká karta), nộp hồ sơ tại Đại sứ quán Séc cho một công việc có trong danh sách trung ương các chỗ làm dành cho người có thẻ lao động. Hợp đồng phải trả ít nhất bằng lương tối thiểu hằng tháng, với ít nhất 15 giờ mỗi tuần. Thẻ có thời hạn bằng hợp đồng, tối đa 2 năm. Trong đa số trường hợp, bạn chỉ được đổi công ty sau 6 tháng, và phải báo Bộ Nội vụ ít nhất 30 ngày trước. Tại Đại sứ quán Séc ở Hà Nội, chính phủ giới hạn 200 hồ sơ thẻ lao động mỗi năm, toàn bộ dành cho Chương trình Nhân sự chủ chốt và khoa học."
+        },
+        "sources": [
+          "cz-residence",
+          "cz-quota",
+          "cz-employment"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cz-fees",
+        "topic": "fees",
+        "text": {
+          "en": "At a Czech embassy, a long-term visa application costs 2,500 Kč, or 5,000 Kč for business, and an employee card application costs 5,000 Kč. Booking an appointment for a long-term visa or residence application costs 1,000 Kč. A residence permit application made in the Czech Republic costs 2,500 Kč. The usual adult Schengen visa fee under the EU Visa Code is EUR 90.",
+          "vi": "Tại Đại sứ quán Séc, hồ sơ thị thực dài hạn tốn 2.500 Kč, hoặc 5.000 Kč nếu để kinh doanh, và hồ sơ thẻ lao động tốn 5.000 Kč. Đặt lịch hẹn nộp hồ sơ thị thực dài hạn hoặc cư trú tốn 1.000 Kč. Hồ sơ xin giấy phép cư trú nộp tại Séc tốn 2.500 Kč. Lệ phí thị thực Schengen thông thường cho người lớn theo Bộ luật Thị thực EU là 90 EUR."
+        },
+        "sources": [
+          "cz-fees",
+          "cz-eu-visa-code"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "RO": {
+    "verified": "2026-12-23",
+    "checker": "https://igi.mai.gov.ro/wp-content/uploads/2024/05/necesita-viza.pdf",
+    "attribution": {
+      "name": "General Inspectorate for Immigration of Romania (published legislation and visa list) and EUR-Lex — original factual summaries and official links",
+      "license": "Official legal texts are not subject to copyright under Article 9 of Romanian Law No. 8/1996; only links and original summaries are used",
+      "url": "https://igi.mai.gov.ro/legislatie/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "ro-visa-list",
+        "url": "https://igi.mai.gov.ro/wp-content/uploads/2024/05/necesita-viza.pdf",
+        "heading": "General Inspectorate for Immigration — list of third countries whose nationals need a visa, with invitation and airport transit marks",
+        "anchor": "VIETNAM",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "ro-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "ro-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 2–3, 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "ro-labour-access",
+        "url": "https://igi.mai.gov.ro/wp-content/uploads/2026/05/ORDONANTA-DE-URGENTA-nr.-32-din-23-aprilie-2026.pdf",
+        "heading": "Emergency Ordinance No. 32/2026 on foreigners' access to the labour market — Articles 1–3, 23, 27^2, 44, 132^1 and 47–48",
+        "anchor": "WorkinRomania.gov.ro",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "ro-aliens",
+        "url": "https://igi.mai.gov.ro/wp-content/uploads/2026/04/ORDONANTA-DE-URGENTA-nr.-194-din-12-decembrie-2002.pdf",
+        "heading": "Emergency Ordinance No. 194/2002 on the regime of aliens — consolidated form valid from 27 April 2026, Article 24",
+        "anchor": "Viza de lungă şedere",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "ro-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Romania applies the Schengen rules. Vietnam is on the Immigration Inspectorate's list of countries whose citizens need a visa. Vietnamese applicants do not need an invitation approved by the Inspectorate, which is required only for nationalities marked on that list. The usual short-stay limit is 90 days in any 180-day period across the whole Schengen area. For paid work you need a long-stay employment visa instead.",
+          "vi": "Romania áp dụng quy định Schengen. Việt Nam có tên trong danh sách các nước mà công dân phải có thị thực của Tổng Thanh tra Nhập cư Romania. Người Việt Nam không cần thư mời được Tổng Thanh tra phê duyệt, vì yêu cầu này chỉ áp dụng cho các quốc tịch được đánh dấu trong danh sách. Giới hạn ngắn hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen. Muốn đi làm có lương, bạn phải có thị thực dài hạn để làm việc."
+        },
+        "sources": [
+          "ro-visa-list",
+          "ro-eu-entry-list",
+          "ro-eu-visa-code",
+          "ro-labour-access"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ro-business",
+        "topic": "business",
+        "text": {
+          "en": "Romanian law has separate long-stay visas for economic, professional and commercial activities, for example for shareholders who manage a Romanian company. Taking a job is a different purpose and needs the long-stay employment visa, which also serves as your right to work for that employer.",
+          "vi": "Luật Romania có các loại thị thực dài hạn riêng cho hoạt động kinh tế, hành nghề và thương mại, ví dụ cho cổ đông tham gia điều hành công ty ở Romania. Đi làm thuê là mục đích khác và cần thị thực dài hạn để làm việc, đồng thời là quyền làm việc của bạn cho công ty đó."
+        },
+        "sources": [
+          "ro-aliens",
+          "ro-labour-access"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ro-search",
+        "topic": "search",
+        "text": {
+          "en": "The government platform WorkinRomania.gov.ro gives information to foreigners looking for work in Romania and lets them register. Most workers are hired on the type D/AM2 route, which is open only for occupations on the official list of shortage occupations. A licensed placement agency may charge only the employer. It must not take any commission, fee or deposit from you.",
+          "vi": "Cổng thông tin chính phủ WorkinRomania.gov.ro cung cấp thông tin cho người nước ngoài đang tìm việc ở Romania và cho phép họ đăng ký. Phần lớn lao động được tuyển theo diện thị thực D/AM2, chỉ áp dụng cho các nghề thuộc danh sách chính thức các nghề thiếu lao động. Công ty môi giới được cấp phép chỉ được thu phí của bên tuyển dụng. Họ không được thu của bạn bất kỳ khoản hoa hồng, phí hay tiền đặt cọc nào."
+        },
+        "sources": [
+          "ro-labour-access"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ro-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Romania's list marks the nationalities that need an airport transit visa, and Vietnam is not marked. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Romanian consulate before you fly.",
+          "vi": "Danh sách của Romania có đánh dấu các quốc tịch phải có thị thực quá cảnh sân bay, và Việt Nam không bị đánh dấu. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và lãnh sự quán Romania trước khi bay."
+        },
+        "sources": [
+          "ro-visa-list",
+          "ro-eu-visa-code"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ro-study",
+        "topic": "study",
+        "text": {
+          "en": "Romania issues a long-stay visa for studies at accredited schools and universities. With a temporary residence right for studies you may work without a separate work authorization, but only on a part-time contract of at most 6 hours a day.",
+          "vi": "Romania cấp thị thực dài hạn để học tại trường phổ thông và đại học được công nhận. Khi có quyền cư trú tạm thời để học, bạn được đi làm mà không cần giấy phép lao động riêng, nhưng chỉ theo hợp đồng bán thời gian, tối đa 6 giờ mỗi ngày."
+        },
+        "sources": [
+          "ro-aliens",
+          "ro-labour-access"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ro-work",
+        "topic": "work",
+        "text": {
+          "en": "The employer must register on WorkinRomania.gov.ro. For most workers (visa type D/AM2), a licensed placement agency or an authorized employer then files a single application for you on the platform, and the visa is issued only while the yearly quota for newly admitted foreign workers is not used up. You need travel medical insurance of at least EUR 30,000, a criminal record certificate from your country, translated and legalized, and proof of funds equal to the national minimum gross wage for 90 days. The consulate decides within 30 days of your appointment. If you already work full time, you may take a second, part-time job with another employer for at most 4 hours a day.",
+          "vi": "Công ty phải đăng ký trên WorkinRomania.gov.ro. Với phần lớn lao động (thị thực D/AM2), công ty môi giới được cấp phép hoặc công ty tuyển dụng được ủy quyền nộp một bộ hồ sơ duy nhất cho bạn trên cổng thông tin, và thị thực chỉ được cấp khi hạn ngạch hằng năm dành cho lao động nước ngoài mới vẫn còn. Bạn cần bảo hiểm y tế du lịch ít nhất 30.000 EUR, lý lịch tư pháp do nước bạn cấp, đã dịch và hợp pháp hóa, và chứng minh tài chính bằng lương tối thiểu gộp quốc gia trong 90 ngày. Lãnh sự quán quyết định trong vòng 30 ngày kể từ buổi hẹn của bạn. Nếu bạn đang làm toàn thời gian, bạn có thể làm thêm một việc bán thời gian cho công ty khác, tối đa 4 giờ mỗi ngày."
+        },
+        "sources": [
+          "ro-labour-access"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "ro-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Romania's consular fee for a long-stay visa is EUR 300. Short-stay and airport transit visas cost the EU Visa Code amount, usually EUR 90 for an adult. A placement agency must not charge you anything.",
+          "vi": "Lệ phí lãnh sự của Romania cho thị thực dài hạn là 300 EUR. Thị thực ngắn hạn và thị thực quá cảnh sân bay theo mức của Bộ luật Thị thực EU, thường là 90 EUR cho người lớn. Công ty môi giới không được thu của bạn bất kỳ khoản nào."
+        },
+        "sources": [
+          "ro-labour-access",
+          "ro-eu-visa-code"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "LV": {
+    "verified": "2026-12-23",
+    "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "attribution": {
+      "name": "Latvijas Vēstnesis — likumi.lv official consolidated legislation, and EUR-Lex — original factual summaries and official links",
+      "license": "Official legal texts are not protected by copyright under Article 6 of the Latvian Copyright Law; only links and original summaries are used",
+      "url": "https://likumi.lv/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "lv-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lv-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 2–3, 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lv-immigration",
+        "url": "https://likumi.lv/ta/id/370622-imigracijas-likums",
+        "heading": "Immigration Law of 20 August 2026, in force from 15 September 2026 — Articles 16–18, 20, 27 and 42–45",
+        "anchor": "tiesības uz nodarbinātību",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lv-fees",
+        "url": "https://likumi.lv/ta/id/356656-noteikumi-par-valsts-nodevu-par-migracijas-pakalpojumiem",
+        "heading": "Cabinet Regulation No. 731 of 26 November 2024 on state fees for migration services, points 2–6",
+        "anchor": "Valsts nodevas likmes",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "lv-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Latvia is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay. The usual limit is 90 days in any 180-day period across the whole Schengen area, not 90 days in each country. To work, a foreigner normally needs a right to work, which is written into the visa or residence permit.",
+          "vi": "Latvia thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn. Giới hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước. Muốn đi làm, người nước ngoài thường phải có quyền làm việc được ghi trong thị thực hoặc giấy phép cư trú."
+        },
+        "sources": [
+          "lv-eu-entry-list",
+          "lv-eu-visa-code",
+          "lv-immigration"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lv-business",
+        "topic": "business",
+        "text": {
+          "en": "Some short work needs no separate right to work while you stay legally. Any employment in Latvia lasting no more than 14 days in any 180-day period is covered. So are research or teaching at the invitation of a scientific institution or accredited university for up to 90 days in six months, and work as a registered board member or other company representative for up to 90 days in six months.",
+          "vi": "Một số công việc ngắn ngày không cần quyền làm việc riêng khi bạn lưu trú hợp pháp. Mọi công việc tại Latvia kéo dài không quá 14 ngày trong bất kỳ khoảng 180 ngày nào đều thuộc diện này. Ngoài ra còn có nghiên cứu hoặc giảng dạy theo lời mời của viện khoa học hoặc trường đại học được công nhận, tối đa 90 ngày trong sáu tháng, và làm thành viên hội đồng quản trị đã đăng ký hoặc người đại diện công ty, tối đa 90 ngày trong sáu tháng."
+        },
+        "sources": [
+          "lv-immigration"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lv-search",
+        "topic": "search",
+        "text": {
+          "en": "Latvia has no general job-seeker visa. A visa for a job needs an invitation from the employer. If you complete a full-time master's or doctoral programme in Latvia, you may get a residence permit for nine months after your studies. Apply no later than three months after your study residence permit expires.",
+          "vi": "Latvia không có thị thực tìm việc chung. Thị thực để đi làm cần thư mời của công ty tuyển dụng. Nếu bạn hoàn thành chương trình thạc sĩ hoặc tiến sĩ hệ chính quy tại Latvia, bạn có thể được cấp giấy phép cư trú chín tháng sau khi học xong. Hãy nộp hồ sơ chậm nhất ba tháng sau khi giấy phép cư trú để học hết hạn."
+        },
+        "sources": [
+          "lv-immigration"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lv-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Latvia issues airport transit visas under the EU Visa Code. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Latvian embassy before you fly.",
+          "vi": "Latvia cấp thị thực quá cảnh sân bay theo Bộ luật Thị thực EU. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và Đại sứ quán Latvia trước khi bay."
+        },
+        "sources": [
+          "lv-eu-visa-code",
+          "lv-immigration"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lv-study",
+        "topic": "study",
+        "text": {
+          "en": "Full-time study at an accredited Latvian university or college gives a residence permit for up to two years. Full-time students may work for any employer up to 20 hours a week, or 40 hours a week during study breaks. Full-time master's and doctoral students may work without these limits.",
+          "vi": "Học hệ chính quy tại trường đại học hoặc cao đẳng được công nhận ở Latvia được cấp giấy phép cư trú tối đa hai năm. Sinh viên hệ chính quy được làm việc cho bất kỳ công ty nào tối đa 20 giờ mỗi tuần, hoặc 40 giờ mỗi tuần trong kỳ nghỉ. Học viên thạc sĩ và nghiên cứu sinh tiến sĩ hệ chính quy được làm việc không bị giới hạn này."
+        },
+        "sources": [
+          "lv-immigration"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lv-work",
+        "topic": "work",
+        "text": {
+          "en": "The employer first gets an invitation approved for you. A long-term visa for work lasts up to one year, and a seasonal work visa up to six months in any 12 months. A residence permit for employment is issued for up to one year, but not if the employer pays the micro-enterprise tax. The right to work is usually limited to that employer and profession. A long-term visa decision is due within 15 days, or 60 days if extra checks are needed.",
+          "vi": "Trước tiên công ty phải xin phê duyệt thư mời cho bạn. Thị thực dài hạn để làm việc có thời hạn tối đa một năm, còn thị thực lao động thời vụ tối đa sáu tháng trong bất kỳ 12 tháng nào. Giấy phép cư trú để làm việc được cấp tối đa một năm, nhưng không cấp nếu công ty nộp thuế doanh nghiệp siêu nhỏ. Quyền làm việc thường chỉ áp dụng cho công ty và nghề đó. Quyết định về thị thực dài hạn được đưa ra trong 15 ngày, hoặc 60 ngày nếu cần kiểm tra thêm."
+        },
+        "sources": [
+          "lv-immigration"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lv-fees",
+        "topic": "fees",
+        "text": {
+          "en": "A long-term visa application costs EUR 90. The employer pays EUR 17 to have an invitation approved (EUR 10 online), plus EUR 85 for each right to work requested. Reviewing a temporary residence permit application costs EUR 160 within 30 days, EUR 280 within 10 working days or EUR 560 within five working days, and registering the permit costs from EUR 75. The usual adult Schengen visa fee under the EU Visa Code is also EUR 90.",
+          "vi": "Hồ sơ thị thực dài hạn tốn 90 EUR. Công ty trả 17 EUR để được phê duyệt thư mời (10 EUR nếu nộp trực tuyến), cộng 85 EUR cho mỗi quyền làm việc được đề nghị. Xét hồ sơ giấy phép cư trú tạm thời tốn 160 EUR trong 30 ngày, 280 EUR trong 10 ngày làm việc hoặc 560 EUR trong năm ngày làm việc, và đăng ký giấy phép tốn từ 75 EUR. Lệ phí thị thực Schengen thông thường cho người lớn theo Bộ luật Thị thực EU cũng là 90 EUR."
+        },
+        "sources": [
+          "lv-fees",
+          "lv-eu-visa-code"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "BQ": {
+    "verified": "2026-12-23",
+    "checker": "https://www.rijksdienstcn.com/immigratie-naturalisatie/toeristisch-verblijf",
+    "attribution": {
+      "name": "Rijksdienst Caribisch Nederland (IND Caribisch Nederland and RCN-unit SZW) — original factual summaries and official links",
+      "license": "Government website terms apply; only links and original summaries are used",
+      "url": "https://www.rijksdienstcn.com/service/copyright"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "bq-tourist",
+        "url": "https://www.rijksdienstcn.com/immigratie-naturalisatie/toeristisch-verblijf",
+        "heading": "Rijksdienst Caribisch Nederland — tourist stay on Bonaire, Sint Eustatius and Saba",
+        "anchor": "90 dagen per 180 dagen",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "bq-residence",
+        "url": "https://www.rijksdienstcn.com/immigratie-naturalisatie/verblijfsaanvraag-andere-nationaliteiten",
+        "heading": "Rijksdienst Caribisch Nederland — residence applications for other nationalities, MVV requirement",
+        "anchor": "machtiging tot voorlopig verblijf",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "bq-new-procedure",
+        "url": "https://www.rijksdienstcn.com/immigratie-naturalisatie/verblijfsaanvraag-andere-nationaliteiten/nieuwe-aanvraagprocedure",
+        "heading": "Rijksdienst Caribisch Nederland — extra requirements for work and residence applications from 1 November 2026",
+        "anchor": "Vanaf 1 november 2026",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "bq-work-permit",
+        "url": "https://www.rijksdienstcn.com/sociale-zaken-werk/tewerkstellingsvergunning",
+        "heading": "Rijksdienst Caribisch Nederland — employer work permit (TWV)",
+        "anchor": "tewerkstellingsvergunning",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "bq-checklist",
+        "url": "https://www.rijksdienstcn.com/site/binaries/site-content/collections/documents/sociale-zaken/arbeid/tewerkstellingsvergunning/checklist-bewijsstukken/gecombineerde-lijst-ind-szw-bewijsstukken-aanvraag-2026_nl_def.pdf",
+        "heading": "IND and SZW combined evidence checklist for residence and work permit applications, 2026",
+        "anchor": "Eilandtoets",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "bq-means",
+        "url": "https://www.rijksdienstcn.com/immigratie-naturalisatie/middelen-van-bestaan",
+        "heading": "Rijksdienst Caribisch Nederland — means of subsistence by purpose of stay",
+        "anchor": "bruto minimumloon",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "bq-fees",
+        "url": "https://www.rijksdienstcn.com/site/binaries/site-content/collections/documents/ind/ind-leges/2026/ind-leges-2026/ind-overzicht-leges-tarieven-2026-ned1.pdf",
+        "heading": "IND Caribisch Nederland — fee rates from 1 January 2026, in US dollars",
+        "anchor": "Legestarieven BES vanaf 1-1-2026",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "bq-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Bonaire, Sint Eustatius and Saba (the Caribbean Netherlands) have their own entry rules, separate from European Netherlands. Foreign visitors may stay up to 90 days in any 180 days without a residence permit if they meet the conditions, such as a return ticket and a passport valid for the whole visit. Border officers may shorten the stay. Some nationalities need a visa, so ask the Dutch embassy or consulate before you book. Working on the islands needs a residence permit.",
+          "vi": "Bonaire, Sint Eustatius và Saba (vùng Caribe thuộc Hà Lan) có quy định nhập cảnh riêng, tách biệt với phần lãnh thổ Hà Lan ở châu Âu. Khách nước ngoài được ở tối đa 90 ngày trong bất kỳ 180 ngày nào mà không cần giấy phép cư trú, nếu đáp ứng điều kiện như có vé khứ hồi và hộ chiếu còn hạn trong suốt chuyến đi. Cán bộ biên phòng có thể rút ngắn thời gian lưu trú. Một số quốc tịch cần thị thực, vì vậy hãy hỏi Đại sứ quán hoặc lãnh sự quán Hà Lan trước khi đặt vé. Muốn làm việc trên các đảo, bạn phải có giấy phép cư trú."
+        },
+        "sources": [
+          "bq-tourist",
+          "bq-residence"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "bq-business",
+        "topic": "business",
+        "text": {
+          "en": "The government service's pages list no general short-work exemption for foreign visitors. An employer on the islands may not let a worker from abroad work without a work permit (TWV), and a foreigner who wants to work needs a residence permit. Use the government's flowchart to check your situation before any paid assignment.",
+          "vi": "Các trang của cơ quan chính phủ không nêu trường hợp miễn chung cho công việc ngắn ngày của khách nước ngoài. Công ty trên các đảo không được để người lao động từ nước ngoài làm việc nếu không có giấy phép lao động (TWV), và người nước ngoài muốn làm việc cần giấy phép cư trú. Hãy dùng sơ đồ hướng dẫn của chính phủ để kiểm tra trường hợp của bạn trước khi nhận bất kỳ công việc có lương nào."
+        },
+        "sources": [
+          "bq-work-permit",
+          "bq-residence"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "bq-search",
+        "topic": "search",
+        "text": {
+          "en": "There is no job-seeker permit. Employers must first try to hire local staff. The checklist requires the vacancy to be registered with the island job service (the island test, valid six months) and advertised in two different media. Only if no local worker can be found may the employer temporarily hire someone from abroad with a work permit.",
+          "vi": "Không có giấy phép dành cho người tìm việc. Công ty phải tìm người lao động địa phương trước. Danh mục hồ sơ yêu cầu chỗ làm phải được đăng ký với cơ quan việc làm của đảo (kiểm tra trên đảo, có hiệu lực sáu tháng) và được quảng cáo trên hai phương tiện truyền thông khác nhau. Chỉ khi không tìm được người địa phương, công ty mới được tạm thời tuyển người từ nước ngoài với giấy phép lao động."
+        },
+        "sources": [
+          "bq-checklist",
+          "bq-work-permit"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "bq-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Short-stay visa questions for Aruba, Curaçao, Sint Maarten and the three islands are handled as Caribbean visas by the embassy or consulate of the Kingdom of the Netherlands. Check the rules for every island and country on your route, including any stopover, before you travel.",
+          "vi": "Các câu hỏi về thị thực ngắn hạn cho Aruba, Curaçao, Sint Maarten và ba đảo này được Đại sứ quán hoặc lãnh sự quán Vương quốc Hà Lan giải quyết theo diện thị thực Caribe. Hãy kiểm tra quy định của mọi đảo và quốc gia trên hành trình, kể cả nơi dừng chân, trước khi đi."
+        },
+        "sources": [
+          "bq-tourist"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "bq-study",
+        "topic": "study",
+        "text": {
+          "en": "Applicants from Asia, including Vietnam, must get a provisional residence authorization (MVV) before travelling and then apply for a residence permit for study. You must show monthly means of at least 50% of the island's gross minimum wage, plus tuition fees, or a lump sum of 12 months of that amount plus tuition.",
+          "vi": "Người nộp hồ sơ từ châu Á, trong đó có Việt Nam, phải xin giấy phép cư trú tạm thời (MVV) trước khi đi, sau đó xin giấy phép cư trú để học. Bạn phải chứng minh có ít nhất 50% lương tối thiểu gộp của đảo mỗi tháng, cộng học phí, hoặc một khoản trọn gói bằng 12 tháng số tiền đó cộng học phí."
+        },
+        "sources": [
+          "bq-residence",
+          "bq-means"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "bq-work",
+        "topic": "work",
+        "text": {
+          "en": "Applicants from Asia, including Vietnam, must get an MVV before travelling and then a residence permit for employment. The employer needs a work permit (TWV) and must show it could not hire locally. Your pay must be at least the island's gross minimum wage, which differs by island. From 1 November 2026, work permit applications also need a statement of no tax debt and, for renewals, a payroll statement, and applicants must submit all documents themselves.",
+          "vi": "Người nộp hồ sơ từ châu Á, trong đó có Việt Nam, phải xin MVV trước khi đi, sau đó xin giấy phép cư trú để làm việc. Công ty cần giấy phép lao động (TWV) và phải chứng minh không tuyển được người địa phương. Lương của bạn phải ít nhất bằng lương tối thiểu gộp của đảo, mức này khác nhau giữa các đảo. Từ ngày 1 tháng 11 năm 2026, hồ sơ giấy phép lao động còn cần giấy xác nhận không nợ thuế và, khi gia hạn, bảng kê lương, và người nộp phải tự nộp toàn bộ giấy tờ."
+        },
+        "sources": [
+          "bq-residence",
+          "bq-work-permit",
+          "bq-checklist",
+          "bq-means",
+          "bq-new-procedure"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "bq-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Fees are in US dollars and are indexed every 1 January. For 2026, an MVV or residence permit for employment costs $326, and for study $196. Extending a tourist's free stay costs $58 and a return visa $36. Check the new rates for applications made from 1 January 2027.",
+          "vi": "Lệ phí tính bằng đô la Mỹ và được điều chỉnh vào ngày 1 tháng 1 hằng năm. Năm 2026, MVV hoặc giấy phép cư trú để làm việc có giá 326 USD, và để học là 196 USD. Gia hạn thời gian lưu trú miễn phí cho khách du lịch tốn 58 USD, và thị thực tái nhập cảnh tốn 36 USD. Hãy kiểm tra mức phí mới cho hồ sơ nộp từ ngày 1 tháng 1 năm 2027."
+        },
+        "sources": [
+          "bq-fees"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "ES": {
+    "verified": "2026-12-23",
+    "checker": "https://www.exteriores.gob.es/Embajadas/hanoi/es/ServiciosConsulares/Paginas/VISADO-NACIONAL.aspx",
+    "attribution": {
+      "name": "Agencia Estatal Boletín Oficial del Estado (BOE) consolidated legislation, and the Spanish Ministry of Foreign Affairs (Embassy of Spain in Hanoi) — original factual summaries and official links",
+      "license": "Laws and regulations are excluded from copyright under Article 13 of the Spanish Intellectual Property Law; only links and original summaries are used",
+      "url": "https://www.boe.es/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "es-entry",
+        "url": "https://www.exteriores.gob.es/Embajadas/hanoi/es/ServiciosConsulares/Paginas/index.aspx?scco=Vietnam&scd=151&scca=Visados&scs=Condiciones+de+entrada+en+Espa%c3%b1a",
+        "heading": "Embassy of Spain in Hanoi — conditions of entry to Spain (short stays, documents, means of support)",
+        "anchor": "Condiciones de entrada en España",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "es-national-visa",
+        "url": "https://www.exteriores.gob.es/Embajadas/hanoi/es/ServiciosConsulares/Paginas/VISADO-NACIONAL.aspx",
+        "heading": "Embassy of Spain in Hanoi — national (long-stay) visas, types and fees",
+        "anchor": "VISADO NACIONAL",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "es-study-visa",
+        "url": "https://www.exteriores.gob.es/Embajadas/hanoi/es/ServiciosConsulares/Paginas/index.aspx?scco=Vietnam&scd=151&scca=Visados&scs=Visados+Nacionales+-+Visado+de+estudios",
+        "heading": "Embassy of Spain in Hanoi — study visa: documents, timing and validity",
+        "anchor": "Visado de estudios",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "es-work-visa",
+        "url": "https://www.exteriores.gob.es/Embajadas/hanoi/es/ServiciosConsulares/Paginas/index.aspx?scco=Vietnam&scd=151&scca=Visados&scs=Visados+Nacionales+-+Visado+de+trabajo+por+cuenta+ajena",
+        "heading": "Embassy of Spain in Hanoi — employee work visa: documents, one-month deadline and validity",
+        "anchor": "Visado de trabajo por cuenta ajena",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "es-hq-visa",
+        "url": "https://www.exteriores.gob.es/Embajadas/hanoi/es/ServiciosConsulares/Paginas/index.aspx?scco=Vietnam&scd=151&scca=Visados&scs=Visados+Nacionales+-+Visado+para+trabajador+altamente+cualificado+y+para+traslado+intraempresarial",
+        "heading": "Embassy of Spain in Hanoi — highly qualified worker and intra-company transfer visas",
+        "anchor": "trabajador altamente cualificado",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "es-fees",
+        "url": "https://www.exteriores.gob.es/DocumentosAuxiliaresSC/Vietnam/HANOI%20%28E%29/TABLA%20TASAS%20CONSULARES.pdf",
+        "heading": "Embassy of Spain in Hanoi — consular fee table in Vietnamese dong (printed 17 December 2025), items 14–17b and BLS service fee",
+        "anchor": "14-Visado",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "es-regulation",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099",
+        "heading": "Royal Decree 1155/2024, Immigration Regulation (BOE consolidated text, last updated 22 September 2026) — Articles 43, 57, 73–75 and 88",
+        "anchor": "Artículo 57",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "es-law-14-2013",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074",
+        "heading": "Law 14/2013 (BOE consolidated text) — Articles 71 and 71 bis, and Additional Provision 17",
+        "anchor": "Disposición adicional decimoséptima",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "es-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 3 and Annex IV (airport transit)",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "es-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Spain is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. A short stay covers tourism, business meetings, family visits and short unpaid study or volunteering, but not paid work. At the border you may be asked for a return ticket, proof of accommodation and money for the stay. The embassy page gives the 2025 amount of EUR 118 per person per day, with a minimum of EUR 1,065, so check the current figure. Your passport must be valid for three months after you leave the Schengen area and have been issued within the last 10 years.",
+          "vi": "Tây Ban Nha thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen. Lưu trú ngắn hạn gồm du lịch, họp công việc, thăm thân và học hoặc tình nguyện ngắn hạn không lương, nhưng không gồm làm việc có lương. Tại cửa khẩu, bạn có thể bị yêu cầu xuất trình vé khứ hồi, chỗ ở và tiền chi tiêu cho chuyến đi. Trang của Đại sứ quán ghi mức năm 2025 là 118 EUR mỗi người mỗi ngày, tối thiểu 1.065 EUR, nên hãy kiểm tra mức hiện hành. Hộ chiếu phải còn hạn ba tháng sau ngày rời khu vực Schengen và được cấp trong vòng 10 năm."
+        },
+        "sources": [
+          "es-entry",
+          "es-national-visa"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "es-business",
+        "topic": "business",
+        "text": {
+          "en": "A Schengen visa allows business meetings, trade fairs and congresses, but not paid work in Spain. Even work of less than 90 days needs a national visa. A few groups are exempt from a work authorization, though they still need the right visa or residence. They include researchers and scientists invited by Spanish public bodies or universities, foreign media correspondents, members of international scientific missions and religious ministers. Workers posted to Spain by a company in another EU country, who hold a valid work permit there, are also exempt.",
+          "vi": "Thị thực Schengen cho phép họp công việc, dự hội chợ và hội nghị, nhưng không được làm việc có lương tại Tây Ban Nha. Kể cả công việc dưới 90 ngày cũng cần thị thực quốc gia. Một số nhóm được miễn giấy phép lao động nhưng vẫn cần thị thực hoặc giấy phép cư trú phù hợp. Gồm nhà nghiên cứu và nhà khoa học được cơ quan nhà nước hoặc trường đại học Tây Ban Nha mời, phóng viên thường trú của báo chí nước ngoài, thành viên phái đoàn khoa học quốc tế và chức sắc tôn giáo. Người lao động được doanh nghiệp ở một nước EU khác cử sang Tây Ban Nha và có giấy phép lao động hợp lệ tại nước đó cũng được miễn."
+        },
+        "sources": [
+          "es-national-visa",
+          "es-regulation",
+          "es-entry"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "es-search",
+        "topic": "search",
+        "text": {
+          "en": "Spain has job-search visas, but only in limited numbers set by the yearly ministerial order on recruitment abroad. One type is for children and grandchildren of Spaniards by origin, and the other for named occupations and regions. The visa gives 12 months to look for work. If an employer then applies for your work authorization, you may stay until it is decided. After a degree at level 6 or higher from a Spanish higher education institution, you may get a residence permit for up to 24 months to look for work or start a business. Apply online from 60 days before your study permit ends until 90 days after.",
+          "vi": "Tây Ban Nha có thị thực tìm việc, nhưng số lượng hạn chế, do quyết định hằng năm của Bộ về tuyển dụng từ nước ngoài quy định. Một loại dành cho con và cháu của người Tây Ban Nha gốc, loại kia dành cho các nghề và vùng được chỉ định. Thị thực cho phép tìm việc trong 12 tháng. Nếu công ty nộp hồ sơ xin giấy phép lao động cho bạn trong thời gian đó, bạn được ở lại cho đến khi có quyết định. Sau khi tốt nghiệp từ bậc 6 trở lên tại một cơ sở giáo dục đại học Tây Ban Nha, bạn có thể được cấp giấy phép cư trú tối đa 24 tháng để tìm việc hoặc khởi nghiệp. Nộp hồ sơ trực tuyến từ 60 ngày trước khi giấy phép học tập hết hạn đến 90 ngày sau đó."
+        },
+        "sources": [
+          "es-regulation",
+          "es-law-14-2013"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "es-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Spain applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the embassy or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
+          "vi": "Tây Ban Nha áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Đại sứ quán hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
+        },
+        "sources": [
+          "es-eu-visa-code",
+          "es-regulation",
+          "es-entry"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "es-study",
+        "topic": "study",
+        "text": {
+          "en": "Studies of more than 90 days need a study visa. Apply two months before your course starts. You need proof of admission and paid fees, health insurance, and money equal to 100% of IPREM a month, plus 75% for the first family member and 50% for each other. You also need a medical certificate, and a criminal record certificate for stays over 180 days. If you stay more than 180 days, apply for a foreigner's identity card within one month of arrival. Full-time higher education students may work up to 30 hours a week without a separate permit, as long as the work fits their studies. Work is normally limited to the region where the permit was granted.",
+          "vi": "Học trên 90 ngày cần thị thực du học. Nộp hồ sơ hai tháng trước khi khóa học bắt đầu. Bạn cần giấy báo nhập học và đã đóng học phí, bảo hiểm y tế, và tiền bằng 100% IPREM mỗi tháng, cộng 75% cho người thân đầu tiên và 50% cho mỗi người tiếp theo. Bạn cũng cần giấy khám sức khỏe, và lý lịch tư pháp nếu ở trên 180 ngày. Nếu ở trên 180 ngày, hãy xin thẻ căn cước người nước ngoài trong vòng một tháng sau khi đến. Sinh viên đại học hệ toàn thời gian được làm việc tối đa 30 giờ mỗi tuần mà không cần giấy phép riêng, miễn là công việc phù hợp với việc học. Việc làm thường chỉ được phép trong vùng tự trị đã cấp giấy phép."
+        },
+        "sources": [
+          "es-study-visa",
+          "es-regulation"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "es-work",
+        "topic": "work",
+        "text": {
+          "en": "For an ordinary job, the employer applies in Spain for your first residence and work authorization. The job must be on the quarterly list of hard-to-fill occupations for that region, or the employer must show it could not fill the post locally after an eight-day public job offer. The contract must meet the law and the collective agreement. After approval, apply for the visa within one month. The first authorization lasts up to one year and is limited to one region and one occupation. You must register with Social Security within three months of entry. Highly qualified workers and EU Blue Card holders have a separate route. The Blue Card needs a contract of at least six months and a salary between 1.0 and 1.6 times the average gross annual salary, set by regulation.",
+          "vi": "Với công việc thông thường, công ty nộp hồ sơ tại Tây Ban Nha xin giấy phép cư trú và lao động lần đầu cho bạn. Công việc phải có trong danh sách nghề khó tuyển hằng quý của vùng đó, hoặc công ty phải chứng minh không tuyển được người trong nước sau khi đăng tin tuyển dụng công khai tám ngày. Hợp đồng phải đúng luật và thỏa ước lao động tập thể. Sau khi được duyệt, hãy nộp hồ sơ thị thực trong vòng một tháng. Giấy phép lần đầu có thời hạn tối đa một năm và chỉ áp dụng cho một vùng và một nghề. Bạn phải đăng ký An sinh xã hội trong vòng ba tháng sau khi nhập cảnh. Lao động trình độ cao và người có Thẻ Xanh EU đi theo diện riêng. Thẻ Xanh cần hợp đồng ít nhất sáu tháng và mức lương từ 1,0 đến 1,6 lần mức lương bình quân năm, theo quy định."
+        },
+        "sources": [
+          "es-regulation",
+          "es-work-visa",
+          "es-hq-visa",
+          "es-law-14-2013"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "es-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The Embassy of Spain in Hanoi charges visa fees in Vietnamese dong. Its fee table, printed on 17 December 2025, lists VND 2,779,000 for a national visa or an adult Schengen visa, and VND 1,389,000 for a Schengen visa for children aged 6 to 12. Children under 6 pay nothing. Applications made through the BLS visa centre also pay a service fee of VND 522,000. Work and residence authorizations have separate fees paid in Spain. Check the current table before you pay.",
+          "vi": "Đại sứ quán Tây Ban Nha tại Hà Nội thu lệ phí thị thực bằng đồng Việt Nam. Bảng phí in ngày 17/12/2025 ghi 2.779.000 VND cho thị thực quốc gia hoặc thị thực Schengen người lớn, và 1.389.000 VND cho thị thực Schengen trẻ em từ 6 đến 12 tuổi. Trẻ dưới 6 tuổi được miễn phí. Hồ sơ nộp qua trung tâm thị thực BLS phải trả thêm phí dịch vụ 522.000 VND. Giấy phép lao động và cư trú có lệ phí riêng nộp tại Tây Ban Nha. Hãy kiểm tra bảng phí hiện hành trước khi thanh toán."
+        },
+        "sources": [
+          "es-fees",
+          "es-national-visa"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "HR": {
+    "verified": "2026-12-23",
+    "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "attribution": {
+      "name": "Narodne novine (Official Gazette of the Republic of Croatia) and EUR-Lex — original factual summaries and official links",
+      "license": "Laws and other official texts are not protected by copyright under Article 8 of the Croatian Copyright Act; only links and original summaries are used",
+      "url": "https://narodne-novine.nn.hr/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "hr-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "hr-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 3 and 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "hr-aliens-act",
+        "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2020_12_133_2520.html",
+        "heading": "Aliens Act (Zakon o strancima), NN 133/2020 — Articles 55, 73, 76, 89 and 139–141",
+        "anchor": "Zakon o strancima",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "hr-aliens-2025",
+        "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2025_03_40_545.html",
+        "heading": "Act amending the Aliens Act, NN 40/2025 — new Articles 88, 97–100 and 126 (EU Blue Card), and amended Article 139",
+        "anchor": "Zakon o izmjenama i dopunama Zakona o strancima",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "hr-aliens-2026",
+        "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2026_05_55_692.html",
+        "heading": "Act amending the Aliens Act, NN 55/2026 — Article 73(2), Article 89(1) item 10, (3) and (7), and Article 98(7)–(8)",
+        "anchor": "Zakon o izmjenama i dopunama Zakona o strancima",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "hr-fees",
+        "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2022_12_156_2520.html",
+        "heading": "Decree on the Tariff of Administrative Fees, NN 156/2022 — Tariff numbers 7, 8, 28 and 31",
+        "anchor": "Tar. br. 31.",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "hr-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Croatia applies the Schengen rules on short stays. Vietnamese citizens need a Schengen visa. A short stay is at most 90 days in any 180-day period across the Schengen area. You are not on a lawful short stay if you entered illegally, have no visa when you need one, have used up your visa or have already stayed more than 90 days in the past 180. A short-stay visa does not allow work, except for the specific short jobs described under business visits.",
+          "vi": "Croatia áp dụng quy định Schengen về lưu trú ngắn hạn. Công dân Việt Nam cần thị thực Schengen. Lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen. Bạn không được coi là lưu trú ngắn hạn hợp pháp nếu nhập cảnh trái phép, không có thị thực khi cần, đã dùng hết thị thực hoặc đã ở quá 90 ngày trong 180 ngày trước đó. Thị thực ngắn hạn không cho phép làm việc, trừ một số công việc ngắn ngày nêu ở phần công tác."
+        },
+        "sources": [
+          "hr-eu-entry-list",
+          "hr-aliens-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "hr-business",
+        "topic": "business",
+        "text": {
+          "en": "Some short work during a short stay needs a work registration certificate instead of a work permit. Up to 90 days a calendar year is allowed for, among others, lecturers at organised seminars, visiting scientists and business visitors as defined in Croatia's WTO accession protocol. Up to 30 days a year is allowed for trainers of local staff, staff installing or servicing machines under warranty, staff at trade fairs where their employer exhibits, and auditors and consultants. Guest professors on a mobility programme for less than seven days, and members of foreign sports teams at competitions, need neither document.",
+          "vi": "Một số công việc ngắn ngày trong thời gian lưu trú ngắn hạn cần giấy xác nhận đăng ký làm việc thay cho giấy phép lao động. Tối đa 90 ngày mỗi năm dương lịch áp dụng cho, trong số những người khác, giảng viên tại hội thảo có tổ chức, nhà khoa học đến làm việc và khách công tác theo định nghĩa trong Nghị định thư gia nhập WTO của Croatia. Tối đa 30 ngày mỗi năm áp dụng cho người đào tạo nhân viên tại chỗ, nhân viên lắp đặt hoặc bảo hành máy móc, nhân viên tại hội chợ có công ty của họ tham gia, và kiểm toán viên, chuyên gia tư vấn. Giáo sư thỉnh giảng theo chương trình trao đổi dưới bảy ngày và thành viên đội thể thao nước ngoài dự thi đấu không cần giấy tờ nào trong hai loại trên."
+        },
+        "sources": [
+          "hr-aliens-act",
+          "hr-aliens-2025",
+          "hr-aliens-2026"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "hr-search",
+        "topic": "search",
+        "text": {
+          "en": "Croatia's Aliens Act provides a job-search stay only for researchers who finished research in Croatia and for people with a higher education qualification obtained in Croatia. It also covers starting a company or registering a trade. It is granted for up to one year and cannot be extended. Apply at least 60 days before your current permit expires.",
+          "vi": "Luật Người nước ngoài của Croatia chỉ cho phép lưu trú để tìm việc đối với nhà nghiên cứu đã hoàn thành nghiên cứu tại Croatia và người có bằng đại học cấp tại Croatia. Diện này cũng áp dụng cho việc thành lập công ty hoặc đăng ký hộ kinh doanh. Thời hạn tối đa một năm và không được gia hạn. Nộp hồ sơ ít nhất 60 ngày trước khi giấy phép hiện tại hết hạn."
+        },
+        "sources": [
+          "hr-aliens-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "hr-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Croatia applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the Croatian mission or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, you need a Schengen visa.",
+          "vi": "Croatia áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi cơ quan đại diện Croatia hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, bạn cần thị thực Schengen."
+        },
+        "sources": [
+          "hr-eu-visa-code",
+          "hr-fees"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "hr-study",
+        "topic": "study",
+        "text": {
+          "en": "Study at a Croatian higher education institution needs a temporary stay permit for study. Since the 2026 amendment it is issued for up to one year, or until the end of the programme but no longer than three years. In the longer case you must give the police proof of enrolment by 31 October each year. Students may work up to 25 hours a week without a work permit, through student jobs, as an employee or self-employed. Internships that are part of the programme are treated separately. The limit was 20 hours before the 2026 amendment.",
+          "vi": "Học tại cơ sở giáo dục đại học ở Croatia cần giấy phép lưu trú tạm thời để học tập. Từ lần sửa đổi năm 2026, giấy phép được cấp tối đa một năm, hoặc đến hết chương trình học nhưng không quá ba năm. Trong trường hợp dài hơn, bạn phải nộp cho cảnh sát giấy xác nhận nhập học trước ngày 31/10 hằng năm. Sinh viên được làm việc tối đa 25 giờ mỗi tuần mà không cần giấy phép lao động, qua việc làm sinh viên, làm nhân viên hoặc tự kinh doanh. Thực tập thuộc chương trình học được xét riêng. Trước lần sửa đổi năm 2026, giới hạn là 20 giờ."
+        },
+        "sources": [
+          "hr-aliens-act",
+          "hr-aliens-2026"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "hr-work",
+        "topic": "work",
+        "text": {
+          "en": "Most jobs need a residence and work permit tied to one employer and the listed jobs. Before applying, the employer must ask the Croatian Employment Service for a labour market test. The service reports within 15 days, and the employer then has 90 days to apply. The service's positive opinion requires, among other things, that the employer has no tax debts, has employed at least one Croatian or EEA worker full-time on a permanent contract for the past year, and, for a company, has turnover of at least EUR 10,000 a month. Your pay may not be lower than Croatian workers get in the same job. Seasonal work in agriculture, forestry, hospitality or tourism for up to 90 days, and occupations on the Employment Service's list of shortage occupations, skip the test. The EU Blue Card needs a contract of at least six months and pay of at least 1.5 times the average gross salary of the previous year, or 80% of that for recent graduates.",
+          "vi": "Hầu hết công việc cần giấy phép cư trú và lao động gắn với một công ty và các công việc được ghi. Trước khi nộp hồ sơ, công ty phải đề nghị Cơ quan Việc làm Croatia kiểm tra thị trường lao động. Cơ quan này trả lời trong 15 ngày, sau đó công ty có 90 ngày để nộp hồ sơ. Để có ý kiến chấp thuận, công ty phải, trong số các điều kiện khác, không nợ thuế, đã tuyển ít nhất một lao động Croatia hoặc EEA làm toàn thời gian theo hợp đồng không thời hạn trong năm qua, và nếu là công ty thì có doanh thu ít nhất 10.000 EUR mỗi tháng. Lương của bạn không được thấp hơn lao động Croatia làm cùng công việc. Lao động thời vụ trong nông nghiệp, lâm nghiệp, nhà hàng khách sạn hoặc du lịch tối đa 90 ngày, và các nghề trong danh sách nghề thiếu lao động của Cơ quan Việc làm, được miễn kiểm tra. Thẻ Xanh EU cần hợp đồng ít nhất sáu tháng và lương ít nhất bằng 1,5 lần mức lương gộp bình quân của năm trước, hoặc 80% mức đó với người mới tốt nghiệp."
+        },
+        "sources": [
+          "hr-aliens-2025",
+          "hr-aliens-2026",
+          "hr-aliens-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "hr-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Croatia's fee tariff lists EUR 93.00 for a long-stay visa application at a Croatian mission, and EUR 83.62 for a residence and work permit or EUR 55.74 for a temporary stay permit applied for at a mission. In Croatia the fees are EUR 74.32 for a residence and work permit, EUR 46.45 for a temporary stay permit, EUR 39.82 for a work registration certificate and EUR 9.29 for the residence card. The tariff still lists EUR 80.00 for a short-stay visa, but the EU Visa Code has set EUR 90 for adults since June 2024, so check with the mission before you pay.",
+          "vi": "Biểu phí của Croatia ghi 93,00 EUR cho hồ sơ thị thực dài hạn tại cơ quan đại diện Croatia, và 83,62 EUR cho giấy phép cư trú và lao động hoặc 55,74 EUR cho giấy phép lưu trú tạm thời khi nộp tại cơ quan đại diện. Tại Croatia, lệ phí là 74,32 EUR cho giấy phép cư trú và lao động, 46,45 EUR cho giấy phép lưu trú tạm thời, 39,82 EUR cho giấy xác nhận đăng ký làm việc và 9,29 EUR cho thẻ cư trú. Biểu phí vẫn ghi 80,00 EUR cho thị thực ngắn hạn, nhưng Bộ luật Thị thực EU đã quy định 90 EUR cho người lớn từ tháng 6/2024, nên hãy hỏi cơ quan đại diện trước khi thanh toán."
+        },
+        "sources": [
+          "hr-fees",
+          "hr-eu-visa-code"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "IT": {
+    "verified": "2026-12-23",
+    "checker": "https://vistoperitalia.esteri.it/",
+    "attribution": {
+      "name": "Normattiva (Italian State Printing Office), the Italian Ministry of Foreign Affairs visa portal and EUR-Lex — original factual summaries and official links",
+      "license": "Official legislative texts are excluded from copyright protection under Article 5 of Italian Law 633/1941; only links and original summaries are used",
+      "url": "https://www.normattiva.it/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "it-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "it-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 3 and 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "it-visa-portal",
+        "url": "https://vistoperitalia.esteri.it/",
+        "heading": "Italian Ministry of Foreign Affairs — Il visto per l'Italia, guided visa check",
+        "anchor": "Il visto per l'Italia",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "it-business-visa",
+        "url": "https://vistoperitalia.esteri.it/infovisto?code=2_0_C",
+        "heading": "Il visto per l'Italia — business visa (short stay): declaration of presence under Law 68/2007",
+        "anchor": "AFFARI",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "it-work-visa",
+        "url": "https://vistoperitalia.esteri.it/infovisto?code=12_0_D",
+        "heading": "Il visto per l'Italia — employee work visa (long stay): residence permit after arrival",
+        "anchor": "LAVORO SUBORDINATO",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "it-study-visa",
+        "url": "https://vistoperitalia.esteri.it/infovisto?code=17_0_D",
+        "heading": "Il visto per l'Italia — study visa (long stay): residence permit after arrival",
+        "anchor": "STUDIO",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "it-immigration-act",
+        "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-07-25;286!vig=",
+        "heading": "Legislative Decree 286/1998, Consolidated Immigration Act (Normattiva, in force text) — Articles 5(2-ter), 22, 27, 27-quater and 39-bis.1",
+        "anchor": "Art. 22",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "it-implementing-reg",
+        "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1999-08-31;394!vig=",
+        "heading": "Presidential Decree 394/1999, implementing regulation (Normattiva, in force text) — Article 14(4)",
+        "anchor": "Art. 14",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "it-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Italy is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay of up to 90 days in any 180-day period across the Schengen area. Visits of up to three months for tourism, business, study or visiting people need no Italian residence permit, but you must declare your presence. If you arrive from outside the Schengen area, the entry stamp in your passport counts, so make sure it is stamped. If you arrive from another Schengen country, declare your presence at the police headquarters (Questura) within eight days. A hotel registration also counts.",
+          "vi": "Ý thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen. Chuyến đi đến ba tháng để du lịch, công tác, học tập hoặc thăm người quen không cần giấy phép cư trú của Ý, nhưng bạn phải khai báo sự có mặt. Nếu bạn đến từ ngoài khu vực Schengen, dấu nhập cảnh trên hộ chiếu được tính là khai báo, nên hãy đảm bảo hộ chiếu được đóng dấu. Nếu bạn đến từ một nước Schengen khác, hãy khai báo tại trụ sở cảnh sát (Questura) trong vòng tám ngày. Đăng ký lưu trú tại khách sạn cũng được tính."
+        },
+        "sources": [
+          "it-eu-entry-list",
+          "it-business-visa",
+          "it-visa-portal"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "it-business",
+        "topic": "business",
+        "text": {
+          "en": "A business visa allows meetings and similar short business activities, not paid work for an Italian employer. Paid work needs a work authorization (nulla osta) and a work visa. Some groups can be authorized outside the yearly quotas, including managers and highly specialised staff of companies with offices in Italy, university professors and language lecturers, translators and interpreters, and employees temporarily sent to Italy by a foreign employer who keeps paying them. Each still needs the authorization and the matching visa.",
+          "vi": "Thị thực công tác cho phép họp và các hoạt động kinh doanh ngắn ngày tương tự, không cho phép làm việc có lương cho công ty Ý. Làm việc có lương cần giấy phép lao động (nulla osta) và thị thực lao động. Một số nhóm có thể được cấp phép ngoài hạn ngạch hằng năm, gồm quản lý và nhân sự chuyên môn cao của công ty có văn phòng tại Ý, giáo sư đại học và giảng viên ngôn ngữ, biên dịch viên và phiên dịch viên, và nhân viên được công ty nước ngoài cử tạm thời sang Ý mà vẫn trả lương. Những người này vẫn cần giấy phép và thị thực tương ứng."
+        },
+        "sources": [
+          "it-business-visa",
+          "it-immigration-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "it-search",
+        "topic": "search",
+        "text": {
+          "en": "Italy has no general job-seeker visa for people abroad. If you finish a doctorate, a university master's, a bachelor's or master's degree, or a higher technical diploma in Italy, you may get a permit of 9 to 12 months to look for work or start a business when your study permit expires. You must meet the income requirement and register with the public employment services.",
+          "vi": "Ý không có thị thực tìm việc chung cho người ở nước ngoài. Nếu bạn hoàn thành tiến sĩ, thạc sĩ đại học, cử nhân hoặc thạc sĩ, hoặc bằng kỹ thuật viên cao cấp tại Ý, bạn có thể được cấp giấy phép từ 9 đến 12 tháng để tìm việc hoặc khởi nghiệp khi giấy phép du học hết hạn. Bạn phải đáp ứng yêu cầu thu nhập và đăng ký với dịch vụ việc làm công."
+        },
+        "sources": [
+          "it-immigration-act"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "it-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Italy applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so use the Italian visa check or ask your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, you need a Schengen visa.",
+          "vi": "Ý áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy dùng công cụ kiểm tra thị thực của Ý hoặc hỏi hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, bạn cần thị thực Schengen."
+        },
+        "sources": [
+          "it-eu-visa-code",
+          "it-visa-portal"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "it-study",
+        "topic": "study",
+        "text": {
+          "en": "Study of more than 90 days needs a study visa. After arrival you apply for a study residence permit by sending the application kit from an authorised post office. A study or training permit lets you work as an employee up to 20 hours a week, within a limit of 1,040 hours a year. You must register for health cover, either with private insurance or by joining the national health service voluntarily.",
+          "vi": "Học trên 90 ngày cần thị thực du học. Sau khi đến, bạn xin giấy phép cư trú du học bằng cách gửi bộ hồ sơ tại bưu điện được ủy quyền. Giấy phép học tập hoặc đào tạo cho phép làm nhân viên tối đa 20 giờ mỗi tuần, trong giới hạn 1.040 giờ mỗi năm. Bạn phải có bảo hiểm y tế, bằng bảo hiểm tư nhân hoặc tự nguyện tham gia hệ thống y tế quốc gia."
+        },
+        "sources": [
+          "it-study-visa",
+          "it-implementing-reg"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "it-work",
+        "topic": "work",
+        "text": {
+          "en": "Most non-EU workers enter through yearly quotas set by government decree. The employer first checks with the local job centre that no worker in Italy is available. If the centre does not reply within eight days, the check counts as negative. The employer then applies online to the immigration desk (Sportello Unico), which issues the work authorization (nulla osta) within 60 days, subject to the quota. You then apply for the visa, and after arrival you and the employer sign the residence contract within 15 days. The EU Blue Card is outside the quotas. It needs a contract or binding offer of at least six months and pay at least equal to the collective agreement and to the average gross annual salary published by ISTAT.",
+          "vi": "Hầu hết lao động ngoài EU nhập cảnh theo hạn ngạch hằng năm do nghị định chính phủ quy định. Trước tiên công ty kiểm tra với trung tâm việc làm địa phương rằng không có lao động nào tại Ý phù hợp. Nếu trung tâm không trả lời trong tám ngày, việc kiểm tra được coi là không có người. Sau đó công ty nộp hồ sơ trực tuyến cho bộ phận một cửa về nhập cư (Sportello Unico), nơi cấp giấy phép lao động (nulla osta) trong vòng 60 ngày, tùy hạn ngạch. Tiếp theo bạn xin thị thực, và sau khi đến bạn cùng công ty ký hợp đồng cư trú trong vòng 15 ngày. Thẻ Xanh EU nằm ngoài hạn ngạch. Diện này cần hợp đồng hoặc lời mời ràng buộc ít nhất sáu tháng và mức lương không thấp hơn thỏa ước tập thể và mức lương gộp bình quân năm do ISTAT công bố."
+        },
+        "sources": [
+          "it-immigration-act",
+          "it-work-visa"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "it-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The standard adult Schengen visa fee is EUR 90 under the EU Visa Code. Fees for Italian national (long-stay) visas are set separately, so check the amount with the Italian mission or visa centre that handles your application. Applying for or renewing a residence permit in Italy costs a contribution set by ministerial decree, which by law is between EUR 80 and EUR 200. Asylum, medical treatment and some protection permits are exempt. Visa centres may also charge a service fee.",
+          "vi": "Lệ phí thị thực Schengen thông thường cho người lớn là 90 EUR theo Bộ luật Thị thực EU. Lệ phí thị thực quốc gia (dài hạn) của Ý được quy định riêng, nên hãy hỏi cơ quan đại diện hoặc trung tâm thị thực Ý tiếp nhận hồ sơ của bạn. Xin hoặc gia hạn giấy phép cư trú tại Ý phải đóng một khoản đóng góp do nghị định của Bộ quy định, theo luật là từ 80 EUR đến 200 EUR. Giấy phép tị nạn, chữa bệnh và một số diện bảo hộ được miễn. Trung tâm thị thực có thể thu thêm phí dịch vụ."
+        },
+        "sources": [
+          "it-eu-visa-code",
+          "it-immigration-act",
+          "it-visa-portal"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "AT": {
+    "verified": "2026-12-16",
+    "checker": "https://www.bmi.gv.at/202/fremdenpolizei_und_grenzkontrolle/visumpflichtige_laender/start.html",
+    "attribution": {
+      "name": "Austrian Interior Ministry, oesterreich.gv.at — original summaries with links to Austrian authorities",
+      "license": "CC BY 4.0 for eligible oesterreich.gv.at text. Other sites have separate terms",
+      "url": "https://www.oesterreich.gv.at/en/ueber-oesterreichgvat/impressum"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Commission — Migration and Home Affairs",
+        "license": "CC BY 4.0 for EU-owned material unless otherwise indicated",
+        "url": "https://commission.europa.eu/legal-notice_en"
+      }
+    ],
+    "sources": [
+      {
+        "id": "at-bmi",
+        "url": "https://www.bmi.gv.at/202/fremdenpolizei_und_grenzkontrolle/visumpflichtige_laender/start.html",
+        "heading": "Austrian Interior Ministry (BMI) — passport and airport-transit requirements",
+        "anchor": "Vietnam",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-short",
+        "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "heading": "European Commission — Schengen visits, visa types and fees",
+        "anchor": "Applying for a Schengen visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-visa",
+        "url": "https://www.bmeia.gv.at/en/entry-and-residence/visa",
+        "heading": "Austrian Foreign Ministry (BMEIA) — visits, work, job search and charges",
+        "anchor": "Visa Categories",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-apply",
+        "url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/visum_fuer_oesterreich/Seite.3550010",
+        "heading": "Austrian government — which consulate handles your application",
+        "anchor": "Applying for a visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-job",
+        "url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/very-highly-qualified-workers/",
+        "heading": "Austrian migration portal — highly qualified workers, points and fees",
+        "anchor": "Very Highly Qualified Workers",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-points",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=1&Gesetzesnummer=10008365",
+        "heading": "RIS — AuslBG, Annex A, points for very highly qualified workers",
+        "anchor": "erforderliche Mindestpunkteanzahl",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-search-law",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004241&Paragraf=24a",
+        "heading": "RIS — FPG § 24a, conditions for a job search visa",
+        "anchor": "Arbeitssuche",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-card",
+        "url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/2/Seite.120232",
+        "heading": "Interior Ministry — filing, permission to stay, changing employer and card fee",
+        "anchor": "Besonders Hochqualifizierte",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-filing",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&Gesetzesnummer=20004242&Paragraf=21&Uebergangsrecht=",
+        "heading": "RIS — NAG § 21(2)(7) and (6), initial applications in Austria",
+        "anchor": "Inlandsantragstellung",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-employer",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008365&Paragraf=20d",
+        "heading": "RIS — AuslBG § 20d(2)–(2b), named employer and provisional start",
+        "anchor": "Arbeitgeberwechsel",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-gazette",
+        "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_81/BGBLA_2026_I_81.html",
+        "heading": "Austrian Federal Law Gazette I 81/2026, Article 2, items 3 and 8",
+        "anchor": "Arbeitgeberwechsel",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-ams",
+        "url": "https://www.ams.at/unternehmen/service-zur-personalsuche/beschaeftigung-auslaendischer-arbeitskraefte/beschaeftigung-auslaendischer-schuelerinnen-und-schueler--studen",
+        "heading": "Austrian Public Employment Service (AMS) — hiring students",
+        "anchor": "20 Wochenstunden",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-study",
+        "url": "https://www.migration.gv.at/en/living-and-working-in-austria/study-in-austria/",
+        "heading": "Austrian migration portal — student employment and graduation",
+        "anchor": "Labour market access for students",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-permit",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008365&Paragraf=4",
+        "heading": "RIS — AuslBG § 4, student employment permits and labour market tests",
+        "anchor": "20 Wochenstunden",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-grad",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64",
+        "heading": "RIS — NAG § 64(4), renewal for eligible graduates",
+        "anchor": "Arbeitssuche",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-mobility",
+        "url": "https://www.migration.gv.at/en/types-of-immigration/mobility-within-the-eu/?L=0",
+        "heading": "Austrian migration portal — EEA and Swiss workers and registration",
+        "anchor": "free movement of workers",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-transit",
+        "url": "https://home-affairs.ec.europa.eu/document/download/d87524c3-693b-4206-b57d-3c0903a9f984_en?filename=FAQs_en_0.pdf",
+        "heading": "European Commission — visa FAQ, question 17 on connecting flights",
+        "anchor": "airport transit visa",
+        "format": "pdf",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "at-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Check your passport type, nationality and any existing residence rights before booking. With an ordinary Vietnamese passport, you generally need a visa to visit Austria. For a short stay, count days across the whole Schengen area. The usual limit is 90 days in any 180-day period. Your visa may allow fewer. If Austria is your main destination, apply through the Austrian mission responsible for where you live.",
+          "vi": "Trước khi đặt vé, bạn nên kiểm tra theo quốc tịch, loại hộ chiếu và giấy tờ cư trú mình đang có. Nếu dùng hộ chiếu phổ thông Việt Nam, bạn thường phải xin thị thực để đến Áo. Khi đi ngắn ngày, bạn cộng số ngày ở tất cả các nước Schengen. Mức thông thường là tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào. Thị thực của bạn có thể cho ở ít ngày hơn. Nếu Áo là điểm đến chính, bạn nộp hồ sơ qua cơ quan đại diện Áo phụ trách nơi bạn cư trú."
+        },
+        "sources": [
+          "at-bmi",
+          "at-short",
+          "at-visa",
+          "at-apply"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-business",
+        "topic": "business",
+        "text": {
+          "en": "An ordinary business visit can cover a meeting without taking up employment. A short stay or visa exemption alone does not authorize work. If the company wants you to perform duties, even for a short internship, describe the tasks to the Austrian consulate before you travel. Ask which visa and employment approvals you need.",
+          "vi": "Nếu chỉ qua Áo dự họp và không làm việc cho công ty, bạn có thể đi theo diện công tác thông thường. Thị thực ngắn hạn hay việc được miễn thị thực không tự cho phép bạn đi làm. Nếu công ty muốn bạn làm việc, dù chỉ thực tập ngắn ngày, hãy nói rõ công việc với lãnh sự quán Áo trước khi đi để biết cần xin thị thực và giấy phép nào."
+        },
+        "sources": [
+          "at-visa",
+          "at-apply"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-search",
+        "topic": "search",
+        "text": {
+          "en": "Austria’s six-month Job Seeker Visa is for very highly qualified applicants. The standard threshold is 70 out of 100 points. Apply in person abroad with evidence of your qualifications. The visa lets you look for a job, but you cannot start work on it. With a suitable offer, check eligibility for a Red-White-Red Card. You need a job offer before you apply for the card. If you file it in person at the residence authority while you are legally in Austria, you may stay in Austria until the decision, even after your visa ends. If your employer filed for you or you applied abroad, leave when your visa or visa-free stay ends and wait abroad. Family members applying with you must also leave when their own permitted stay ends.",
+          "vi": "Thị thực tìm việc sáu tháng của Áo dành cho người có trình độ chuyên môn đặc biệt cao. Mức điểm thông thường là ít nhất 70 trên 100. Bạn phải đích thân nộp hồ sơ ở nước ngoài, kèm giấy tờ chứng minh năng lực. Bạn được tìm việc nhưng chưa được đi làm bằng thị thực này. Khi có lời mời làm việc phù hợp, hãy xem mình có đủ điều kiện xin thẻ Đỏ–Trắng–Đỏ (Red-White-Red Card) không. Bạn cần có lời mời làm việc trước khi nộp hồ sơ xin thẻ. Nếu bạn đích thân nộp hồ sơ tại cơ quan cư trú khi còn được phép lưu trú ở Áo, bạn được ở lại Áo chờ kết quả, kể cả khi thị thực đã hết hạn. Nếu công ty nộp hồ sơ giùm bạn hoặc bạn nộp ở nước ngoài, bạn phải rời Áo khi hết thị thực hoặc hết thời gian miễn thị thực và chờ kết quả ở nước ngoài. Người nhà nộp hồ sơ cùng bạn cũng phải rời Áo khi hết thời gian được phép ở của họ."
+        },
+        "sources": [
+          "at-visa",
+          "at-job",
+          "at-points",
+          "at-search-law",
+          "at-card",
+          "at-filing"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-transit",
+        "topic": "transit",
+        "text": {
+          "en": "For an ordinary Vietnamese passport, Austria lists no airport transit visa requirement for a connection that stays entirely in the international transit area. Check that your next flight goes outside Schengen and that you can stay airside. Flying through Vienna and then Frankfurt means entering Schengen. A type A airport transit visa cannot cover that route. Check entry requirements if you need to pass border control to collect bags.",
+          "vi": "Với hộ chiếu phổ thông Việt Nam, theo danh sách của Áo, bạn không cần thị thực quá cảnh sân bay nếu chỉ nối chuyến trong khu quá cảnh quốc tế. Nhớ kiểm tra xem chuyến kế tiếp có bay ra ngoài Schengen và bạn có phải qua cửa nhập cảnh không. Nếu bay qua Vienna rồi tới Frankfurt, bạn phải nhập cảnh Schengen. Thị thực quá cảnh loại A không đủ cho hành trình này. Nếu phải qua cửa nhập cảnh để lấy hành lý, bạn cũng cần kiểm tra giấy tờ nhập cảnh."
+        },
+        "sources": [
+          "at-bmi",
+          "at-visa",
+          "at-short",
+          "at-transit"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-study",
+        "topic": "study",
+        "text": {
+          "en": "For ordinary paid work on a third-country student permit, your employer generally needs to obtain permission from the Austrian Public Employment Service (AMS) before you start. Up to 20 hours a week can be approved without a labour market test. More hours require that test and your studies must remain the main purpose of your stay. Eligible graduates can apply once to renew their student permit for 12 months to look for a job or start a business. Check your course and intended residence category under section 64(4).",
+          "vi": "Nếu bạn là sinh viên không mang quốc tịch EEA hay Thụy Sĩ và muốn đi làm thêm hưởng lương, thông thường chủ lao động phải xin giấy phép cho bạn từ cơ quan việc làm Áo (AMS) trước khi bạn bắt đầu. Làm tối đa 20 giờ mỗi tuần có thể được duyệt mà không cần xét thị trường lao động. Làm nhiều giờ hơn thì phải qua bước xét này. Việc học vẫn phải là mục đích chính. Sau khi tốt nghiệp, nếu đủ điều kiện, bạn có thể xin gia hạn giấy phép cư trú diện sinh viên một lần thêm 12 tháng để tìm việc hoặc mở doanh nghiệp. Hãy đối chiếu chương trình học và diện cư trú dự tính với khoản 4 Điều 64."
+        },
+        "sources": [
+          "at-ams",
+          "at-permit",
+          "at-study",
+          "at-grad"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-work",
+        "topic": "work",
+        "text": {
+          "en": "EEA and Swiss citizens have free access to employment. For residence over three months as a worker, request a registration certificate within four months of arrival. If you use the very highly qualified worker route instead, the Red-White-Red Card normally covers a named employer for up to two years. To switch employers, apply first. A provisional start may be possible after 45 days from filing under section 20d(2b). Missing documents can pause the clock. Confirm the start date with AMS. EU Blue Card holders have separate rules.",
+          "vi": "Công dân EEA và Thụy Sĩ được tự do làm việc tại Áo. Nếu ở trên ba tháng để đi làm, bạn cần xin giấy xác nhận đăng ký cư trú trong vòng bốn tháng kể từ ngày đến. Với diện lao động có trình độ chuyên môn đặc biệt cao, thẻ Đỏ–Trắng–Đỏ thường cho phép bạn làm cho chủ ghi trong hồ sơ tối đa hai năm. Muốn đổi chủ, bạn phải nộp hồ sơ trước. Theo khoản 2b Điều 20d, bạn có thể được tạm thời bắt đầu công việc mới sau 45 ngày kể từ khi nộp hồ sơ. Nếu thiếu giấy tờ, thời hạn 45 ngày có thể tạm ngưng cho tới khi bạn bổ sung đủ hồ sơ. Hãy xác nhận ngày bắt đầu với AMS. Thẻ Xanh EU có quy định riêng về việc đổi chủ."
+        },
+        "sources": [
+          "at-mobility",
+          "at-card",
+          "at-employer",
+          "at-gazette"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-fees",
+        "topic": "fees",
+        "text": {
+          "en": "As of 16 December 2026, the usual adult Schengen application fee is EUR 90. Austria lists EUR 195 for the Job Seeker Visa and EUR 218 for a Red-White-Red Card application for very highly qualified workers. These are separate applications. Check which you need and whether a reduction, exemption or service fee applies before paying.",
+          "vi": "Tính đến ngày 16/12/2026, phí xin thị thực Schengen thông thường cho người lớn là 90 EUR. Áo niêm yết phí xin thị thực tìm việc là 195 EUR và phí xin thẻ Đỏ–Trắng–Đỏ diện lao động có trình độ chuyên môn đặc biệt cao là 218 EUR. Đây là các hồ sơ riêng. Trước khi đóng tiền, bạn nên kiểm tra mình cần nộp hồ sơ nào, có được miễn hay giảm phí không và có phải trả thêm phí dịch vụ không."
+        },
+        "sources": [
+          "at-short",
+          "at-visa",
+          "at-job",
+          "at-card"
         ],
         "locators": {}
       }

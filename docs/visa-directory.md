@@ -240,3 +240,20 @@ The [Estonia draft](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-
 The public gazette displayed both dated consolidations interactively. That does not establish reliable automated retrieval. The review used the explicit commencement and end dates in the legislation. All 13 sources stay manual.
 
 The draft applied cleanly to `ec876aee` after retrieval from GitHub. Its standalone build passed 45 checks. A separate rehearsal with #251, #298, #296, #300 and all six pending drafts passed 56. Each build also passed the mobile guest journey and 20 Estonia layouts across ten languages at 320 and 390 pixels, including the agreement, disclaimer, source status, labelled English fallbacks and an empty Estonia Atom feed. See VISA-20261217-152 through VISA-20261217-157 for prior receipts, sources, patch hash, observed revisions and limits. Recheck the real merge base and both hosted workflows before release.
+
+## Clearing a refused origin after an access review — 2026-12-23
+
+A 401 or 403 response holds the whole origin (scheme, host and port) with no expiry. The hold is kept in two places: `origin_holds` in the monitor state file, and the failed source row. Neither is ever edited to release it. A 429 or 503 pause is different: it expires by itself at its backoff time, and no review is needed or accepted for it.
+
+Only an editor can release a refusal, through a reviewed pull request:
+
+1. **Review access.** Read the site's terms, robots.txt and any access notice. Find out why it refused us. A plain refusal or bot wall stays refused. Only a written permission, a published access route or API, or a confirmed error on the site's side counts as permitted. Never get around a refusal with other headers, another address or a proxy.
+2. **Record the review.** Post a provenance record (12 fields) that names the origin, the evidence and the decision.
+3. **If access is not permitted,** set the affected sources to `"monitoring": "manual"` with a reason in `backend/data/visa_guides.json`. Their links stay in the guide, and nothing is requested from them. Stop here.
+4. **If access is permitted,** add an entry to `backend/data/visa_access_reviews.json`:
+   `"https://host.example": {"reviewed": "2026-12-23T12:00:00+00:00", "record": "VISA-YYYYMMDD-NNN", "decision": "permitted"}`.
+   The origin must match exactly what the monitor logged. `reviewed` must be later than the refusal, and all three fields are required.
+5. **Release it** through the normal Visa branch, tests and Reliability release check. The monitor ignores refusals recorded at or before `reviewed`. A source's next check then follows its existing backoff, up to 24 hours.
+6. **Check the next run.** If the origin refuses again after the review, it is held again automatically, and the review entry no longer releases it. Start again at step 1, and don't move `reviewed` forward without a new record.
+
+Keep review entries after release. Together with the provenance record, they are the audit trail.

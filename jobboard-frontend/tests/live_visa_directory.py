@@ -299,6 +299,21 @@ def exercise_applicant(browser, origin, *, local=False):
         context.close()
 
 
+def requires_manual_check(source):
+    if source.get("monitoring") == "manual":
+        return True
+    if "origin_hold" not in source:
+        return False
+    hold = source["origin_hold"]
+    reason, until = hold["reason"], hold["until"]
+    assert source["status"] == "manual" and reason in source["monitoring_reason"]
+    if reason in ("HTTP 401", "HTTP 403"):
+        assert until is None
+    else:
+        assert reason in ("HTTP 429", "HTTP 503") and type(until) in (int, float) and until > 0
+    return True
+
+
 def report_monitoring(context, origin):
     # The public app and upstream monitoring coverage are different outcomes.
     # Check real persisted attempts; never count a failed or manually reviewed
@@ -307,13 +322,13 @@ def report_monitoring(context, origin):
         data = coverage(context, origin)
         rows = [(d["code"], s) for d in data["destinations"] if d["verified"] for s in d["sources"]]
         outstanding = [(code, s["id"]) for code, s in rows
-                       if s.get("monitoring") != "manual" and not s.get("last_attempt")]
+                       if not requires_manual_check(s) and not s.get("last_attempt")]
         if not outstanding:
             break
         time.sleep(10)
     for code, source in rows:
         status = source.get("status", "never")
-        if source.get("monitoring") == "manual":
+        if requires_manual_check(source):
             assert status == "manual", f"{source['id']}: manual source reported as automatic"
         elif source.get("last_attempt"):
             assert status in {"ok", "failed", "review"}, f"{source['id']}: invalid attempt status"
@@ -329,7 +344,8 @@ def report_monitoring(context, origin):
         "source_count": len(rows),
         "sources": [{"code": code, "id": s["id"], "status": s.get("status", "never"),
                      "last_success": s.get("last_success"), "last_attempt": s.get("last_attempt"),
-                     "error": s.get("error"), "monitoring_reason": s.get("monitoring_reason")}
+                     "error": s.get("error"), "monitoring_reason": s.get("monitoring_reason"),
+                     "origin_hold": s.get("origin_hold")}
                     for code, s in rows]}, ensure_ascii=False), flush=True)
 
     issues = [(code, s) for code, s in rows if s.get("status") != "ok"]
