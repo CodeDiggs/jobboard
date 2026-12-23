@@ -1,6 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
@@ -51,6 +52,17 @@ class LocalMissionTests(unittest.TestCase):
                         subtotal.replace("0", "1") + "<h2>Research Officer</h2>"):
             with self.subTest(content=content), self.assertRaisesRegex(ValueError, "Incomplete Singapore"):
                 list(dfat.singapore(soup(header + content + footer), ""))
+
+    def test_singapore_withholds_a_notice_that_links_only_to_the_general_list(self):
+        header = "<h3>Employment Opportunities - Locally Engaged Staff</h3><p>Position currently open for recruitment: 2</p>"
+        def notice(title, href):
+            return (f"<h2>{title}</h2><p>Applications must be submitted by 23:59, 15 January 2099 (Singapore Time).</p>"
+                    f'<p><a href="{href}">Online job application</a></p>')
+        general = "https://dfatcareers.nga.net.au/cp/index.cfm?event=jobs.listJobs&audiencetypecode=LES"
+        specific = "https://dfatcareers.nga.net.au/?jati=d5a7bda2-0282-4717-811f-ed7c8938e044"
+        rows = list(dfat.singapore(soup(header + notice("Deskside Support Technician", general)
+                                        + notice("Research Officer", specific) + "<h3>FAQs</h3>"), "site"))
+        self.assertEqual([row[1] for row in rows], ["Research Officer"])
 
     def test_embassy_tables_only_advertised_dfat_roles_in_the_named_city(self):
         key = "d5a7bda2-0282-4717-811f-ed7c8938e044"
@@ -292,8 +304,10 @@ class LocalMissionTests(unittest.TestCase):
                 '<div class="field--name-field-location-text"><div class="field__item">Habana, Cuba</div></div>'
                 '<div class="field--name-field-deadline"><time datetime="2026-12-10">10.12.2026</time></div>'
                 '<p>Each selected trainee will receive a monthly grant.</p></article></body></html>')
-        cutoff = int(datetime(2026, 12, 10, 5, tzinfo=timezone.utc).timestamp())
+        # A date-only notice expires at Havana midnight, whose UTC offset depends on tzdata.
+        cutoff = int(datetime(2026, 12, 10, tzinfo=ZoneInfo("America/Havana")).timestamp())
         job = eeas.detail(soup(html), "CU", url, cutoff - 1)
+        self.assertIsNotNone(job)
         self.assertEqual((job["country"], job["region"], job["apply_url"], job["expires_at"]),
                          ("Cuba", "Habana", url, cutoff))
         for updated in (html.replace("Habana, Cuba", "Brussels"), html.replace("monthly grant", "certificate"),

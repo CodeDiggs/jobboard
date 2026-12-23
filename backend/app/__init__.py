@@ -31,6 +31,7 @@ def create_app(config=None):
     from routes.aggregate_routes import aggregate_bp
     from routes.visitor_terms import agreement
     from routes.visa_directory import visa
+    from routes.faq import faq
     from routes.auth_routes import auth_bp
     from routes.external.gaijinpot_routes import gaijinpot_bp
     from routes.external.indeed_routes import indeed_bp
@@ -43,6 +44,7 @@ def create_app(config=None):
     from routes.nav_website import nav_website
     from routes.workinbelize_website import workinbelize
     from routes.acer_website import acer
+    from routes.headcount_website import headcount_website
     from routes.job_routes import job_bp
     from routes.marketplace import market
     from utils.import_jobs import refresh_jobs, upgrade_usajobs_places
@@ -51,6 +53,7 @@ def create_app(config=None):
 
     app.register_blueprint(agreement)
     app.register_blueprint(visa)
+    app.register_blueprint(faq)
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(market, url_prefix="/api")
     app.register_blueprint(job_bp, url_prefix="/api")
@@ -66,6 +69,7 @@ def create_app(config=None):
     app.register_blueprint(nav_website)
     app.register_blueprint(workinbelize)
     app.register_blueprint(acer)
+    app.register_blueprint(headcount_website)
     app.cli.add_command(refresh_jobs)
     app.cli.add_command(source_coverage)
     app.cli.add_command(setup_billing_portal)

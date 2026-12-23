@@ -15,7 +15,7 @@ from app import create_app
 from utils.cariere import fetch_cariere
 from utils.chile import fetch_chile
 from utils.edmonton import fetch_edmonton
-from utils.eu_careers import fetch_eu_careers
+from utils.eu_careers import fetch_eu_careers, parse_card
 from utils.helsinki import _workplace, fetch_helsinki
 from utils.icmr import ZONE, _notice
 from utils.import_jobs import publish_snapshot, refresh_source
@@ -93,6 +93,38 @@ class DomesticVacancyTests(unittest.TestCase):
         detail = client.get(f"/api/jobs/{card['id']}").json
         self.assertEqual(detail["application_method"], "publisher")
         self.assertEqual(detail["apply_url"], "https://eu-careers.europa.eu/jobs/one_en")
+
+    def test_eu_careers_reads_the_deadline_from_the_lower_list(self):
+        # December 2026 layout: the labelled deadline moved below the title.
+        card = BeautifulSoup('''<div class="eujmp-vacancy-result">
+            <ul class="eujmp-vacancy-result__top-meta"><li>European Commission</li><li>DG DIGIT</li></ul>
+            <a class="eujmp-vacancy-result__title" href="/jobs/officer-0_en">Officer</a>
+            <ul class="eujmp-vacancy-result__bottom-meta"><li>Contract staff</li>
+            <li><span class="eujmp-vacancy-result__location-icon"></span>Brussels, Belgium</li>
+            <li>Application deadline: <time datetime="2099-01-01T11:00:00+00:00">1 January 2099</time></li></ul></div>''',
+                             "html.parser").div
+        path, job = parse_card(card, 0)
+        self.assertEqual((path, job["country"], job["region"], job["expires_at"]),
+                         ("/jobs/officer-0_en", "Belgium", "Brussels", 4070948400))
+        unlabelled = BeautifulSoup(str(card).replace("Application deadline:", "Published:"), "html.parser").div
+        with self.assertRaisesRegex(ValueError, "Unrecognized"):
+            parse_card(unlabelled, 0)
+
+    def test_eu_careers_accepts_agencies_whose_terms_allow_reuse(self):
+        def card(employer):
+            return BeautifulSoup(f'''<div class="eujmp-vacancy-result">
+                <ul class="eujmp-vacancy-result__top-meta"><li>{employer}</li></ul>
+                <a class="eujmp-vacancy-result__title" href="/jobs/officer-1_en">Officer</a>
+                <ul class="eujmp-vacancy-result__bottom-meta">
+                <li><span class="eujmp-vacancy-result__location-icon"></span>Lisbon, Portugal</li>
+                <li>Application deadline: <time datetime="2099-01-01T11:00:00+00:00">1 January 2099</time></li></ul></div>''',
+                                 "html.parser").div
+        self.assertEqual(parse_card(card("European Maritime Safety Agency (EMSA)"), 0)[1]["country"], "Portugal")
+        self.assertEqual(parse_card(card("European Union Agency for Cybersecurity (ENISA)"), 0)[1]["region"], "Lisbon")
+        self.assertEqual(parse_card(card("Court of Justice of the European Union (CJEU)"), 0)[1]["company"],
+                         "Court of Justice of the European Union (CJEU)")
+        # Frontex asks for permission before any non-private reuse.
+        self.assertIsNone(parse_card(card("European Border and Coast Guard Agency (FRONTEX)"), 0)[1])
 
     def test_eu_careers_short_visible_page_does_not_hide_later_vacancies(self):
         def catalogue(slug, place, summary, *, more=False):

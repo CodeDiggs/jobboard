@@ -4,7 +4,7 @@ import type { Language } from "../i18n/locale";
 export type PublisherCollection = {
   name: string;
   url: string;
-  publisher: "unvacancies.org" | "Humanitaires Jobs" | "Jobee" | "Work in Belize" | "ACER";
+  publisher: "unvacancies.org" | "Humanitaires Jobs" | "Jobee" | "Work in Belize" | "ACER" | "Headcount Labs";
   location: string;
 };
 
@@ -17,6 +17,9 @@ export function publisherCollection(country?: Country): PublisherCollection | un
     }
     if (country.code === "BZ" && board.url === "https://www.workinbelize.com/") {
       return { ...board, publisher: "Work in Belize", location: country.code };
+    }
+    if (country.code === "VN" && country.available_collection === "Headcount Labs" && board.url === "https://headcountlabs.com/countries/vietnam/") {
+      return { ...board, publisher: "Headcount Labs", location: country.code };
     }
     const dutyStation = /^https:\/\/unvacancies\.org\/jobs\/location\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(board.url);
     if (dutyStation) return { ...board, publisher: "unvacancies.org", location: dutyStation[1] };
@@ -45,6 +48,9 @@ export function widgetUrl({ publisher, location }: PublisherCollection, theme: "
   }
   if (publisher === "Work in Belize") {
     return "/boards/work-in-belize?" + new URLSearchParams({ lang: language, theme });
+  }
+  if (publisher === "Headcount Labs") {
+    return "/boards/headcount/VN?" + new URLSearchParams({ lang: language, theme });
   }
   if (publisher === "Jobee") return "https://jobee.pro/embed/jobs?country=" + location;
   return `https://unvacancies.org/embed/jobs/limit/5/location/${location}/ref/ijobboard/theme/${theme}`;

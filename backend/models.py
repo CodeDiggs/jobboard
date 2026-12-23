@@ -104,6 +104,36 @@ class HimalayasOffer(db.Model):
     visible_until = db.Column(db.BigInteger, nullable=False, index=True)
 
 
+class HeadcountOffer(db.Model):
+    """Website-only Vietnam jobs from Headcount Labs (ODbL). Employer names and descriptions are never stored."""
+    job_id = db.Column(db.String(64), primary_key=True)
+    title = db.Column(db.Text, nullable=False)
+    city = db.Column(db.Text, nullable=False)
+    posting_url = db.Column(db.Text, nullable=False)
+    apply_url = db.Column(db.Text, nullable=False)
+    posted = db.Column(db.BigInteger)
+    credit_text = db.Column(db.Text)
+    credit_link = db.Column(db.Text)
+    confirmed = db.Column(db.BigInteger, nullable=False, index=True)
+
+
+class HeadcountState(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    watermark = db.Column(db.String(40))
+    next_poll = db.Column(db.BigInteger, nullable=False, default=0)
+    next_full = db.Column(db.BigInteger, nullable=False, default=0)
+    month = db.Column(db.String(7), nullable=False, default="")
+    records = db.Column(db.Integer, nullable=False, default=0)
+    last_success = db.Column(db.BigInteger)
+
+
+class EeasOffice(db.Model):
+    """An EU Delegation vacancy index found through the EEAS-wide vacancy list."""
+    slug = db.Column(db.String(120), primary_key=True)
+    site = db.Column(db.Integer, nullable=False)
+    last_qualified = db.Column(db.BigInteger, nullable=False)
+
+
 class HimalayasCheck(db.Model):
     last_success = db.Column(db.BigInteger, nullable=True)
     market = db.Column(db.String(2), primary_key=True)

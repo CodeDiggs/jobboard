@@ -29,6 +29,7 @@ def post_worker_init(worker):
         from utils.solid_jobs import run_solid_loop
         from utils.himalayas import run_loop as run_himalayas
         from utils.nav_feed import run_loop as run_nav
+        from utils.headcount import run_loop as run_headcount
         with app.app_context():
             if db.engine.dialect.name == "sqlite":
                 app.extensions["refresh_worker_running"] = worker.asgi.worker_running
@@ -37,6 +38,7 @@ def post_worker_init(worker):
             Thread(target=run_belize, args=(app,), daemon=True, name="belize-vacancies").start()
             Thread(target=run_acer, args=(app,), daemon=True, name="slovenian-acer-vacancies").start()
         Thread(target=run_nav, args=(app,), daemon=True, name="nav-vacancies").start()
+        Thread(target=run_headcount, args=(app,), daemon=True, name="headcount-vietnam-jobs").start()
         Thread(target=run_himalayas, args=(app,), daemon=True, name="himalayas-remote-jobs").start()
         Thread(target=run_solid_loop, args=(app,), daemon=True, name="polish-website-jobs").start()
         Thread(target=run_forem_loop, args=(app,), daemon=True, name="belgian-job-editions").start()

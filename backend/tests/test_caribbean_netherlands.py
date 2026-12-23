@@ -29,6 +29,7 @@ class CaribbeanNetherlandsTests(unittest.TestCase):
             self.assertEqual(job["description"], "Het Nederlanderschap.")
             self.assertIsNone(rcn.vacancy(self.url, deadline))
         self.assertEqual(rcn.closing_time("15 december 2028 om 12:00 uur"), deadline - 12 * 3600)
+        self.assertEqual(rcn.closing_time("15 december 2028."), deadline)
         for markup in (notice("Saba", rights="All rights reserved"), notice("Saba", "© Another employer"),
                        notice("", "De opleiding vindt plaats op Curaçao.")):
             with self.subTest(markup=markup), patch.object(rcn, "page", return_value=markup):
