@@ -2742,6 +2742,24 @@
         "anchor": "Utlänningsförordning",
         "monitoring": "manual",
         "monitoring_reason": "Check the consolidated Swedish text, the commencement provisions and later amendments manually."
+      },
+      {
+        "id": "se-study-maintenance-rule",
+        "url": "https://www.migrationsverket.se/download/18.58abfa671a11163de737ef/1792410229158/MIGRFS_2026_14.pdf",
+        "heading": "Migration Agency regulation MIGRFS 2026:14 (20 October 2026) — study maintenance is 18% of the price base amount per month",
+        "anchor": "18 procent",
+        "language": "sv",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "se-price-base-2027",
+        "url": "https://regeringen.se/artiklar/2026/09/prisbasbelopp-for-2027-faststallt/",
+        "heading": "Government Offices of Sweden — price base amount for 2027 set at SEK 59,600 (published 24 September 2026)",
+        "anchor": "59 600",
+        "language": "sv",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -2805,14 +2823,16 @@
         "id": "se-study",
         "topic": "study",
         "text": {
-          "en": "For longer higher education, non-EU/EEA applicants generally need a residence permit granted before travel, final admission to full-time on-site studies, applicable tuition payment, funds and insurance. The usual maintenance amount for 2026 applications is SEK 10,656 monthly, subject to adjustments. First- or second-cycle study permits decided from 11 June 2026 normally limit work to 15 hours per week in semesters, with exceptions in June–August and for qualifying institution/course-related work. For the rest of a valid permit, the limit may also be lifted if you completed a higher education programme equivalent to at least two semesters, hold a degree or completion certificate and are not applying for another permit to study below doctoral level. Completing two semesters of an unfinished programme is insufficient. Earlier permits retain the previous conditions until an extension is granted. Study progress and address reporting also changed. Check programme and actual permit conditions.",
-          "vi": "Đối với chương trình giáo dục đại học dài hạn, người ngoài EU/EEA thường cần giấy phép cư trú được cấp trước chuyến đi, được tiếp nhận chính thức vào chương trình toàn thời gian học trực tiếp, đóng học phí nếu áp dụng, đủ tài chính và bảo hiểm. Mức sinh hoạt phí thông thường cho hồ sơ năm 2026 là 10.656 SEK mỗi tháng, tùy điều chỉnh. Giấy phép học bậc cử nhân hoặc thạc sĩ được quyết định từ ngày 11/06/2026 thường giới hạn việc làm tối đa 15 giờ mỗi tuần trong học kỳ, có ngoại lệ trong tháng 6–8 và với công việc đủ điều kiện liên quan cơ sở hoặc chương trình học. Trong thời gian giấy phép còn hiệu lực, quý vị cũng có thể được làm quá mức này nếu đã hoàn tất một chương trình đại học hoặc sau đại học tương đương ít nhất hai học kỳ, có bằng hoặc giấy chứng nhận hoàn tất và không xin giấy phép cư trú mới để học dưới bậc tiến sĩ. Chỉ học xong hai học kỳ mà chưa hoàn tất chương trình thì chưa đủ điều kiện này. Giấy phép cấp trước đó giữ điều kiện cũ cho tới khi được gia hạn. Quy định về tiến độ học và thông báo địa chỉ cũng thay đổi. Hãy kiểm tra chương trình và điều kiện giấy phép thực tế."
+          "en": "For longer higher education, non-EU/EEA applicants generally need a residence permit granted before travel, final admission to full-time on-site studies, applicable tuition payment, funds and insurance. The maintenance requirement is 18% of the price base amount each month: SEK 10,656 for applications made in 2026 and SEK 10,728 for applications made from 1 January 2027, with reductions for free food or housing. First- or second-cycle study permits decided from 11 June 2026 normally limit work to 15 hours per week in semesters, with exceptions in June–August and for qualifying institution/course-related work. For the rest of a valid permit, the limit may also be lifted if you completed a higher education programme equivalent to at least two semesters, hold a degree or completion certificate and are not applying for another permit to study below doctoral level. Completing two semesters of an unfinished programme is insufficient. Earlier permits retain the previous conditions until an extension is granted. Study progress and address reporting also changed. Check programme and actual permit conditions.",
+          "vi": "Đối với chương trình giáo dục đại học dài hạn, người ngoài EU/EEA thường cần giấy phép cư trú được cấp trước chuyến đi, được tiếp nhận chính thức vào chương trình toàn thời gian học trực tiếp, đóng học phí nếu áp dụng, đủ tài chính và bảo hiểm. Mức yêu cầu tài chính bằng 18% mức giá cơ sở mỗi tháng: 10.656 SEK cho hồ sơ nộp trong năm 2026 và 10.728 SEK cho hồ sơ nộp từ ngày 01/01/2027, có giảm trừ nếu được miễn phí ăn hoặc ở. Giấy phép học bậc cử nhân hoặc thạc sĩ được quyết định từ ngày 11/06/2026 thường giới hạn việc làm tối đa 15 giờ mỗi tuần trong học kỳ, có ngoại lệ trong tháng 6–8 và với công việc đủ điều kiện liên quan cơ sở hoặc chương trình học. Trong thời gian giấy phép còn hiệu lực, quý vị cũng có thể được làm quá mức này nếu đã hoàn tất một chương trình đại học hoặc sau đại học tương đương ít nhất hai học kỳ, có bằng hoặc giấy chứng nhận hoàn tất và không xin giấy phép cư trú mới để học dưới bậc tiến sĩ. Chỉ học xong hai học kỳ mà chưa hoàn tất chương trình thì chưa đủ điều kiện này. Giấy phép cấp trước đó giữ điều kiện cũ cho tới khi được gia hạn. Quy định về tiến độ học và thông báo địa chỉ cũng thay đổi. Hãy kiểm tra chương trình và điều kiện giấy phép thực tế."
         },
         "sources": [
           "se-study-v2",
           "se-study-rules",
           "se-graduate-v2",
-          "se-study-ordinance"
+          "se-study-ordinance",
+          "se-study-maintenance-rule",
+          "se-price-base-2027"
         ],
         "locators": {}
       },

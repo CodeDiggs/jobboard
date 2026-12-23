@@ -1909,6 +1909,18 @@ class VisaDirectoryTests(unittest.TestCase):
                 self.assertNotIn("Guyane", claim["text"]["vi"])
             self.assertEqual(self.client.get("/boards/visas/" + code).data.count(b"<article"), 7)
 
+    def test_swedish_study_maintenance_shows_2026_and_2027_amounts(self):
+        # VISA-20261223-195: MIGRFS 2026:14 sets 18% of the price base amount;
+        # SEK 59,200 (2026) -> 10,656 and SEK 59,600 (2027) -> 10,728.
+        study = {c["id"]: c for c in GUIDES["SE"]["claims"]}["se-study"]
+        for en, vi in (("SEK 10,656 for applications made in 2026", "10.656 SEK cho hồ sơ nộp trong năm 2026"),
+                       ("SEK 10,728 for applications made from 1 January 2027", "10.728 SEK cho hồ sơ nộp từ ngày 01/01/2027"),
+                       ("18% of the price base amount", "18% mức giá cơ sở")):
+            self.assertIn(en, study["text"]["en"])
+            self.assertIn(vi, study["text"]["vi"])
+        self.assertTrue({"se-study-maintenance-rule", "se-price-base-2027"} <= set(study["sources"]))
+        self.assertEqual(round(59600 * 0.18), 10728)
+
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
         search = nl["nl-search"]
