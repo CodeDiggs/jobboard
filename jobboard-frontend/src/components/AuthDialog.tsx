@@ -19,6 +19,16 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
   const registering = mode === "register";
   const resetting = mode === "reset";
   const [notice, setNotice] = useState("");
+  // Visitors in Vietnam, or reading in Vietnamese, give separate consent to storage outside Vietnam.
+  const [transferConsent, setTransferConsent] = useState(false);
+  useEffect(() => {
+    if (!registering) return;
+    const controller = new AbortController();
+    apiRequest<{ transfer_consent?: boolean }>("/terms?format=json&" + new URLSearchParams({ lang: language }),
+      { signal: controller.signal, cache: "no-store" })
+      .then(terms => setTransferConsent(!!terms.transfer_consent)).catch(() => { /* Signup rechecks. */ });
+    return () => controller.abort();
+  }, [registering, language]);
   const title = t(registering ? "Create an account" : resetting ? "Reset password" : "Log in");
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -41,7 +51,7 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
         const terms = await apiRequest<{ edition: string }>("/terms?format=json&" + new URLSearchParams({ lang: language }),
           { signal: controller.signal, cache: "no-store" });
         Object.assign(fields, { terms_edition: terms.edition, agree_terms: form.get("agree_terms") === "yes",
-          minimum_age: form.get("minimum_age") === "yes", lang: language });
+          minimum_age: form.get("minimum_age") === "yes", transfer_consent: form.get("transfer_consent") === "yes", lang: language });
       }
       const session = await apiRequest<Session>("/api/" + mode, {
         method: "POST", signal: controller.signal, headers: { "Content-Type": "application/json" },
@@ -69,6 +79,8 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
         <span>{t("I accept the Terms of Use.")} <a href={"/terms?" + new URLSearchParams({ lang: language })} target="_blank" rel="noopener noreferrer">{t("Read the terms")}</a></span></label>}
       {registering && <label className="consent"><input name="minimum_age" type="checkbox" value="yes" required />
         <span>{t("I am 16 or older")}</span></label>}
+      {registering && transferConsent && <label className="consent"><input name="transfer_consent" type="checkbox" value="yes" required />
+        <span>{t("I agree that iJobBoard stores my account and résumé on servers in the United States, outside Vietnam.")}</span></label>}
       {error && <p className="error-text" role="alert">{feedback(error)}</p>}
       <button className="primary-button" disabled={busy}>{busy ? t("Please wait…") : title}</button>
     </form>

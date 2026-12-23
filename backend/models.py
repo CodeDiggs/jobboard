@@ -283,6 +283,8 @@ class AccountTerms(db.Model):
     language = db.Column(db.String(12), nullable=False)
     accepted_at = db.Column(db.BigInteger, nullable=False)
     minimum_age = db.Column(db.Integer, nullable=False)
+    # Separate consent to storage outside Vietnam, asked of Vietnamese visitors only.
+    transfer_consent_at = db.Column(db.BigInteger)
 
 
 class AccountActivity(db.Model):

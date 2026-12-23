@@ -10,8 +10,8 @@ from cryptography.fernet import Fernet
 from agreed_client import signup
 from app import create_app
 from extensions import db
-from models import (AccountActivity, AccountTerms, ApplicantResume, ApplicationHandoff, Job, JobDeadline, JobOrigin,
-                    VisitorAgreement)
+from models import (AccountActivity, AccountTerms, ApplicantResume, ApplicationHandoff, Job, JobApplication, JobDeadline,
+                    JobOrigin, Placement, VisitorAgreement)
 from routes.visitor_terms import EDITION, RECEIPT
 from test_marketplace import pdf
 from utils.resume_retention import MONTH, retention_counts
@@ -72,7 +72,15 @@ class ApplyGateTests(unittest.TestCase):
             self.client, email="x@example.invalid", password="long-fixture-password")).status_code, 403)
         with self.app.app_context():
             self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
-        result = self.register("new@example.invalid", lang="vi")
+        # Vietnamese readers and visitors in Vietnam give separate consent to storage outside Vietnam.
+        self.assertEqual(self.register("vi@example.invalid", lang="vi").status_code, 400)
+        self.assertEqual(self.client.post("/api/register", headers={"CF-IPCountry": "VN"}, json=signup(
+            self.client, email="vn@example.invalid", password="long-fixture-password")).status_code, 400)
+        self.assertTrue(self.client.get("/terms?format=json&lang=vi").json["transfer_consent"])
+        self.assertFalse(self.client.get("/terms?format=json&lang=en").json["transfer_consent"])
+        english = self.register("en@example.invalid")
+        self.assertEqual(english.status_code, 201)
+        result = self.register("new@example.invalid", lang="vi", transfer_consent=True)
         self.assertEqual(result.status_code, 201)
         self.assertTrue(self.client.get_cookie(RECEIPT).http_only)
         self.assertTrue(self.client.get("/agreement/status").json["accepted"])
@@ -80,6 +88,8 @@ class ApplyGateTests(unittest.TestCase):
             terms = db.session.get(AccountTerms, result.json["user"]["id"])
             receipt = db.session.get(VisitorAgreement, terms.receipt_id)
             self.assertEqual((terms.edition, terms.language, terms.minimum_age), (EDITION, "vi", 16))
+            self.assertGreater(terms.transfer_consent_at, 0)
+            self.assertIsNone(db.session.get(AccountTerms, english.json["user"]["id"]).transfer_consent_at)
             self.assertEqual((receipt.edition, receipt.language), (EDITION, "vi"))
             self.assertIsNotNone(db.session.get(AccountActivity, result.json["user"]["id"]))
 
@@ -140,7 +150,8 @@ class ApplyGateTests(unittest.TestCase):
         ready = self.seeker()
         now = int(time.time())
         with self.app.app_context():
-            self.assertEqual(retention_counts(now), {"resumes": 1, "untracked": 0, "reminder_due": 0, "past_retention": 0})
+            self.assertEqual(retention_counts(now), {"resumes": 1, "untracked": 0, "reminder_due": 0, "past_retention": 0,
+                                                     "applications_past_retention": 0})
             activity = db.session.scalar(db.select(AccountActivity).join(
                 ApplicantResume, ApplicantResume.owner_id == AccountActivity.user_id))
             activity.last_sign_in = now - 24 * MONTH + 86400
@@ -157,6 +168,23 @@ class ApplyGateTests(unittest.TestCase):
         result = self.app.test_cli_runner().invoke(args=["resume-retention"])
         self.assertEqual(result.exit_code, 0)
         self.assertIn("past_retention=0", result.output)
+
+    def test_application_copies_expire_12_months_after_the_listing(self):
+        employer = self.register("hire@example.invalid", "employer").json["user"]["id"]
+        applicant = self.register("cv@example.invalid").json["user"]["id"]
+        now = int(time.time())
+        with self.app.app_context():
+            for key, ended in (("old", now - 12 * MONTH - 60), ("recent", now - 11 * MONTH), ("live", now + 86400)):
+                db.session.add(Placement(id=key, owner_id=employer, plan="standard", amount=2900, days=30, status="closed",
+                                         title=key, company="Fixture", description="x", created_at=1, ends_at=ended))
+                db.session.add(JobApplication(id="app-" + key, placement_id=key, applicant_id=applicant, name="A",
+                                              email="cv@example.invalid", filename="cv.pdf", document=b"%PDF-", created_at=1))
+            db.session.commit()
+            self.assertEqual(retention_counts(now)["applications_past_retention"], 1)
+        result = self.app.test_cli_runner().invoke(args=["resume-retention", "--delete-applications"])
+        self.assertIn("applications_deleted=1", result.output)
+        with self.app.app_context():
+            self.assertEqual(sorted(db.session.scalars(db.select(JobApplication.id))), ["app-live", "app-recent"])
 
 
 if __name__ == "__main__":

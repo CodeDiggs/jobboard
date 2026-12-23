@@ -10,7 +10,7 @@ from sqlalchemy.exc import IntegrityError
 
 from extensions import bcrypt, db, jwt
 from models import AccountAccess, AccountActivity, AccountTerms, RevokedSession, User
-from routes.visitor_terms import EDITION, RECEIPT, cookie_options, record_acceptance
+from routes.visitor_terms import EDITION, RECEIPT, cookie_options, needs_transfer_consent, record_acceptance
 from utils.site_language import LANGUAGES, reading_language
 
 auth_bp = Blueprint("auth", __name__)
@@ -66,9 +66,12 @@ def register():
         return jsonify(message="Accept the Terms of Use to create an account."), 400
     if data.get("minimum_age") is not True:
         return jsonify(message="You must be 16 or older to create an account."), 400
+    language = data.get("lang") if data.get("lang") in LANGUAGES else reading_language().effective
+    transfer = needs_transfer_consent(language)
+    if transfer and data.get("transfer_consent") is not True:
+        return jsonify(message="Agree to storing your account and résumé outside Vietnam to create an account."), 400
     if db.session.scalar(db.select(User.id).where(db.func.lower(User.email) == email.lower())):
         return jsonify(message="User already exists"), 400
-    language = data.get("lang") if data.get("lang") in LANGUAGES else reading_language().effective
     receipt_id, receipt = record_acceptance(language, secrets.token_urlsafe(24))
     now = int(time.time())
     user = User(email=email.lower(), password=bcrypt.generate_password_hash(password).decode(), role=role)
@@ -76,7 +79,7 @@ def register():
     try:
         db.session.flush()
         db.session.add(AccountTerms(user_id=user.id, receipt_id=receipt_id, edition=EDITION, language=language,
-                                    accepted_at=now, minimum_age=MINIMUM_AGE))
+                                    accepted_at=now, minimum_age=MINIMUM_AGE, transfer_consent_at=now if transfer else None))
         db.session.add(AccountActivity(user_id=user.id, last_sign_in=now))
         db.session.commit()
     except IntegrityError:

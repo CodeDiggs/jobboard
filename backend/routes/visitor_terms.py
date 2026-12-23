@@ -26,6 +26,14 @@ CHALLENGE = "ijoboard.agreement-form"
 MAX_AGE = 180 * 86400
 
 
+def needs_transfer_consent(language=None):
+    """Vietnam's Personal Data Protection Law expects separate consent before data leaves the country.
+
+    Asked of visitors the hosting edge places in Vietnam and of anyone reading in Vietnamese.
+    """
+    return request.headers.get("CF-IPCountry", "").upper() == "VN" or language == "vi"
+
+
 def signer(app):
     return URLSafeTimedSerializer(app.config["JWT_SECRET_KEY"], salt="ijoboard.visitor-agreement.v1")
 
@@ -130,6 +138,7 @@ def page(mode, *, target="/", lang=None, error=False, code=200, as_json=False):
     if as_json:
         response = make_response(jsonify(version=VERSION, edition=EDITION, language=language,
                                          agreement=terms, challenge=challenge, submit="/agreement",
+                                         transfer_consent=needs_transfer_consent(language),
                                          message=terms["retry"] if error else None), code)
     else:
         template = current_app.jinja_env.get_template("visitor_terms.html")
