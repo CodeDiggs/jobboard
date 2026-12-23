@@ -28,10 +28,11 @@ class SchoolTitleTests(unittest.TestCase):
     def test_reviewed_role_with_a_code_keeps_the_code(self):
         self.assertEqual(title('Higher Level Teaching Assistant (HLTA)', 'vi', 'dfevacancies'), 'Trợ giảng bậc cao (HLTA)')
         self.assertEqual(title('Recreation Assistant NF-02', 'de', 'usajobs'), 'Assistenz für Freizeitangebote NF-02')
+        self.assertEqual(title('Recreation Aid NF-01', 'vi', 'usajobs'), 'Nhân viên hỗ trợ hoạt động giải trí NF-01')
         self.assertEqual(title('Child and Youth Program Assistant CY-01/02', 'vi', 'usajobs'),
                          'Trợ lý chương trình thiếu nhi và thanh thiếu niên CY-01/02')
         for text in ('Nurse (Oncology)', 'Human Resources Specialist (MILITARY)', 'Physician (PT) - Neurology',
-                     'Cook (CYS) NA-06', 'Recreation Aid NF-01', 'Nurse (PACT Outpatient)'):
+                     'Cook (CYS) NA-06', 'Storage Specialist NF-02', 'Nurse (PACT Outpatient)'):
             with self.subTest(text=text):
                 self.assertIsNone(title(text, 'vi', 'usajobs'))
 
