@@ -53,6 +53,17 @@ class LocalMissionTests(unittest.TestCase):
             with self.subTest(content=content), self.assertRaisesRegex(ValueError, "Incomplete Singapore"):
                 list(dfat.singapore(soup(header + content + footer), ""))
 
+    def test_singapore_withholds_a_notice_that_links_only_to_the_general_list(self):
+        header = "<h3>Employment Opportunities - Locally Engaged Staff</h3><p>Position currently open for recruitment: 2</p>"
+        def notice(title, href):
+            return (f"<h2>{title}</h2><p>Applications must be submitted by 23:59, 15 January 2099 (Singapore Time).</p>"
+                    f'<p><a href="{href}">Online job application</a></p>')
+        general = "https://dfatcareers.nga.net.au/cp/index.cfm?event=jobs.listJobs&audiencetypecode=LES"
+        specific = "https://dfatcareers.nga.net.au/?jati=d5a7bda2-0282-4717-811f-ed7c8938e044"
+        rows = list(dfat.singapore(soup(header + notice("Deskside Support Technician", general)
+                                        + notice("Research Officer", specific) + "<h3>FAQs</h3>"), "site"))
+        self.assertEqual([row[1] for row in rows], ["Research Officer"])
+
     def test_embassy_tables_only_advertised_dfat_roles_in_the_named_city(self):
         key = "d5a7bda2-0282-4717-811f-ed7c8938e044"
         heading = "<h3>Status of current selection exercises</h3><p>Current selection exercises in Hanoi</p>"
