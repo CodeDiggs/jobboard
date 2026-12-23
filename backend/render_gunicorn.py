@@ -10,6 +10,12 @@ timeout = 90
 graceful_timeout = 25
 control_socket_disable = True
 
+# Before any thread starts, so the forked worker inherits the cap (IJB-SRE-0219).
+ARENAS_LIMITED = False
+if os.environ.get("JOBBOARD_ENV") == "production":
+    from utils.memory_release import limit_arenas
+    ARENAS_LIMITED = limit_arenas()
+
 
 def post_worker_init(worker):
     from utils.live_board import LiveBoard
@@ -19,6 +25,7 @@ def post_worker_init(worker):
         # Warning level: production has no logging setup and drops INFO.
         from utils.listing_translation import memory_report
         app.logger.warning("Translation memory check: %s", memory_report())
+        app.logger.warning("Malloc arenas limited to 2: %s", "yes" if ARENAS_LIMITED else "no")
     if os.environ.get("JOBBOARD_ENV") == "production" and not app.config.get("PUBLIC_PREVIEW"):
         from utils.visa_monitor import run_loop as run_visa_monitor
         Thread(target=run_visa_monitor, args=(app,), daemon=True, name="visa-monitor").start()
