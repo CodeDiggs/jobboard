@@ -1233,6 +1233,37 @@ def keeps_hiring_meaning(source, value, target):
     return re.search(HIRING_WORDING[target], value, re.I) is not None
 
 
+# An English job title that names a person must stay a person. Malay model output
+# often turns the role into its activity: "Communications Intern" became
+# "Latihan Komunikasi" (communications training) and "Supervisory Educational
+# Technician" became "Penyeliaan Teknologi Pendidikan" (supervision of technology).
+# Malay agent nouns end before the -an suffix of the activity noun, so whole-word
+# matching keeps "penyelia" (supervisor) apart from "penyeliaan" (supervision).
+ENGLISH_PERSON_ROLE = re.compile(
+    r"\b(?:intern|trainee|apprentice|technician|advis[eo]r|consultant|counsell?or|attendant|operator|assistant|"
+    r"officer|worker|grinder|clerk|specialist|designer|coordinator|manager|supervisor|cleaner|cook|chef|driver|"
+    r"nurse|teacher|engineer|analyst|administrator|aide?|helper|mechanic|electrician|fitter|welder|inspector|"
+    r"planner|developer|architect|accountant|auditor|secretary|receptionist|cashier|representative|director|"
+    r"instructor|tutor|librarian|technologist|therapist|psychologist|scientist|researcher|lawyer|guard|"
+    r"caretaker|porter|handler|installer|associate|labou?rer|strategist|programmer|editor|writer)s?\b", re.I)
+PERSON_WORDS = {
+    "ms": re.compile(
+        r"\b(?:pegawai|pembantu|penolong|juru\w+|pekerja|pelatih|perantis|penasihat|perunding|pengendali|operator|"
+        r"tukang|guru|pengajar|pendidik|pensyarah|pengurus|penyelia|pereka|pakar|ahli|kerani|setiausaha|pemandu|"
+        r"cef|chef|penganalisis|pentadbir|mekanik|pemeriksa|perancang|pembangun|arkitek|akauntan|penyambut|ejen|"
+        r"wakil|pengarah|ketua|tutor|pustakawan|saintis|penyelidik|peguam|pengawal|penjaga|kakitangan|staf|"
+        r"pengasuh|pemasang|pemotong|pengisar|penyelaras|pembersih|petugas|atendan|eksekutif|pelukis|"
+        r"pengaturcara|penyunting|penulis|buruh|pemangku|timbalan|penolong|pelayan|tenaga kerja|"
+        r"pengamal|doktor|penyiasat|penterjemah|jurulatih|instruktur|koordinator|teknisi|teknisyen|inspektor|cikgu|konsultan|sekretari|supervisor|editor|arkitek|detektif|polis|bomba|askar|leftenan|kapten)\b", re.I),
+}
+
+
+def keeps_person_role(english, value, target):
+    if not english or target not in PERSON_WORDS or not ENGLISH_PERSON_ROLE.search(english):
+        return True
+    return PERSON_WORDS[target].search(value) is not None
+
+
 def plausible_output(source, value, target):
     if not facts_preserved(source, value) or not specialist_meaning_preserved(source, value, target):
         return False

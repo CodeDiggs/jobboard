@@ -11,7 +11,7 @@ from utils.site_language import ui_text
 from utils.translation_constraints import OTHER_EDUCATION, SCHOOL_PUPIL
 from utils.translation_decoding import translate_line
 from utils.translation_models import load_model, manifest
-from utils.translation_text import ListingField, NOTICE, facts_preserved, plausible_output, same_wording, title_parts
+from utils.translation_text import ListingField, NOTICE, facts_preserved, keeps_person_role, plausible_output, same_wording, title_parts
 from utils.specialist_terms import specialist_meaning_preserved
 
 MODEL_LANG = {'zh-Hans': 'zh', 'zh-Hant': 'zh_hant'}
@@ -157,12 +157,16 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
     alternatives = {i for i in suffixes if destination in GENDER_NEUTRAL_TITLES
                     and fields[i].kind == 'title' and '/' in fields[i].text}
 
+    pivot_text = {}
+
     def finish(index, value):
         if index in alternatives:
             value = REPEATED_ROLE.sub(r'\g<role>', value)
         if index in notices:
             value = ui_text(target, 'Vacancy notice: {role}', role=value)
         value += suffixes[index]
+        if fields[index].kind == 'title' and not keeps_person_role(pivot_text.get(index), value, target):
+            return
         if value.casefold() != fields[index].text.strip().casefold() and plausible_output(fields[index].text, value, target):
             emit(index, value)
 
@@ -180,6 +184,7 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
                     if re.search(r'\bnärvaro\b', original, re.I):
                         value = re.sub(r'\battendance\b(?! (?:at|in)\b)', 'attendance at school', value, flags=re.I)
                     intermediate[index] = value
+        pivot_text.update(intermediate)
         for index, value in leg('en-' + destination, intermediate, store, literal_maps):
             finish(index, value)
 
