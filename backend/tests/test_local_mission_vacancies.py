@@ -137,9 +137,11 @@ class LocalMissionTests(unittest.TestCase):
     def test_geneva_missions_are_separate_and_remove_closed_placements(self):
         for source, namespace, mailbox in (
             ("eeasungeneva", "un-geneva", "delegation-geneva-internship"),
-            ("eeaswto", "world-trade-organization-wto", "DELEGATION-GENEVA-INTERNSHIP-WTO"),
+            ("eeaswto", "world-trade-organization-wto", "WTO-INTERNSHIP-EXAMPLE-ONLY"),
         ):
-            with self.subTest(source=source):
+            # The WTO mailbox is matched by digest; a made-up one stands in, in upper case to keep the case check.
+            fake = eeas.mailbox_digest("wto-internship-example-only@eeas.europa.eu")
+            with self.subTest(source=source), patch.object(eeas, "WTO_MAILBOX", fake):
                 self.check_geneva_mission(source, namespace, mailbox)
 
     def check_geneva_mission(self, source, namespace, mailbox):

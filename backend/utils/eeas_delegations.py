@@ -10,11 +10,14 @@ from zipfile import BadZipFile, ZipFile
 from zoneinfo import ZoneInfo
 
 from utils.countries import COUNTRIES
-from utils.feed_common import PublisherHTTPError, PublisherRateLimit, fetch_response
+from utils.feed_common import PublisherHTTPError, PublisherRateLimit, fetch_response, mailbox_digest, mailto_link
 from utils.notice_documents import page as read_page, plain, restricted
 from utils.source_policy import CATALOG
 
 HOST = "https://www.eeas.europa.eu"
+# SHA-256 of the official application mailboxes (utils.feed_common.mailbox_digest), kept instead of the addresses.
+GUINEA_MAILBOX = "f5a7e148472024a7010ff4d9bfd6e9ff219cdc36cafab1f23c0a303637e3aa9f"
+WTO_MAILBOX = "efd46d8a22dd7c4f6fccfa2211276eafc6321d29b4c24e4c6dee5dedfab9905e"
 _request_lock = Lock()
 _next_request = 0.0
 _rate_limit = None
@@ -170,8 +173,7 @@ def guinea_application(article, title, location, url):
     cutoff = re.search(r"délai pour l'envoi des candidatures\s*:\s*(\d{2}/\d{2}/\d{4})\b", teaser, re.I)
     if not cutoff or cutoff[1].replace("/", ".") != plain(date_tag):
         return None
-    mailbox = re.compile(r"^mailto:delegation-guinea-conakry-recruitment@eeas\.europa\.eu$", re.I)
-    address = body.find("a", href=mailbox)
+    address = mailto_link(body, GUINEA_MAILBOX)
     if not address or "envoyer votre candidature" not in plain(address.find_parent("p")).casefold():
         return None
     for link in body.select("a[href]"):
@@ -250,11 +252,12 @@ def detail(soup, code, url, now, *, office=None):
             return None
         location = city
     if namespace in {"un-geneva", "world-trade-organization-wto"}:
-        mailbox = (r"^mailto:delegation-geneva-[\w.-]+@eeas\.europa\.eu$" if namespace == "un-geneva"
-                   else r"^mailto:delegation-geneva-internship-wto@eeas\.europa\.eu$")
         if not funded or location.casefold() not in {"geneva", "geneva, switzerland"}:
             return None
-        if not article.find("a", href=re.compile(mailbox, re.I)):
+        if namespace == "un-geneva":
+            if not article.find("a", href=re.compile(r"^mailto:delegation-geneva-[\w.-]+@eeas\.europa\.eu$", re.I)):
+                return None
+        elif not mailto_link(article, WTO_MAILBOX):
             return None
         if namespace == "world-trade-organization-wto":
             forms = (urljoin(url, link["href"]) for link in article.select("a[href]")
