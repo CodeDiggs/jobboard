@@ -254,6 +254,21 @@ def visible():
     return db.select(HeadcountOffer).where(HeadcountOffer.confirmed > int(time.time()) - CONFIRM_WINDOW)
 
 
+def distinct_offers(offers):
+    """Show each posting once. Headcount can list one posting under several job IDs, sometimes with another
+    job's title (an iOS card linking to an Android posting), so a link shared by different titles is withheld."""
+    titles = {}
+    for offer in offers:
+        titles.setdefault(offer.posting_url, set()).add(offer.title.casefold())
+    shown, seen = [], set()
+    for offer in offers:
+        if len(titles[offer.posting_url]) > 1 or offer.posting_url in seen:
+            continue
+        seen.add(offer.posting_url)
+        shown.append(offer)
+    return shown
+
+
 def count():
     return db.session.scalar(visible().with_only_columns(db.func.count(HeadcountOffer.job_id))) if enabled() else 0
 

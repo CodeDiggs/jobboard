@@ -231,6 +231,23 @@ class HeadcountTests(unittest.TestCase):
         self.assertIn("Kế toán viên", page)
         self.assertNotIn("Old role", page)
 
+    def test_page_shows_each_posting_once_and_withholds_a_link_shared_by_different_titles(self):
+        def offer(job_id, title, url, city="Hồ Chí Minh"):
+            return HeadcountOffer(job_id=job_id, title=title, city=city, posting_url=url, apply_url=url, confirmed=2**40)
+        with self.app.app_context():
+            db.session.add_all([
+                offer("a1", "Android Engineer I", "https://careers.example.vn/1"),
+                offer("a2", "Android Engineer I", "https://careers.example.vn/1"),
+                offer("a3", "iOS Engineer I", "https://careers.example.vn/1"),
+                offer("b1", "Sr Industrial Engineer", "https://careers.example.vn/2", city="Hải Phòng"),
+                offer("b2", "Sr Industrial Engineer", "https://careers.example.vn/2", city="Hải Phòng"),
+            ])
+            db.session.commit()
+        page = agreed_client(self.app).get("/boards/headcount/VN").get_data(as_text=True)
+        self.assertEqual(page.count("Sr Industrial Engineer"), 1)
+        self.assertNotIn("Android Engineer I", page)
+        self.assertNotIn("iOS Engineer I", page)
+
     def test_disabled_without_key(self):
         with patch.dict(os.environ, {"HEADCOUNT_API_KEY": ""}):
             self.assertEqual(agreed_client(self.app).get("/boards/headcount/VN").status_code, 404)
