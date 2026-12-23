@@ -76,11 +76,13 @@ class DomesticVacancyTests(unittest.TestCase):
         first = card("one", "European Commission", "Luxembourg, Luxembourg") + '<div>Showing results 1 to 1</div>'
         next_page = '<nav class="ecl-pagination"><a href="?page=1" aria-label="Go to next page">Next</a></nav>'
         second = card("two", "Unreviewed publisher", "Tallinn, Estonia") + '<div>Showing results 1 to 2</div>'
-        with patch("utils.eu_careers.fetch_response") as fetch:
+        with patch("utils.eu_careers.fetch_response") as fetch, patch("utils.eu_careers.time.sleep") as sleep:
             fetch.side_effect = [response(body=first + next_page), response(body=second)]
             job, = fetch_eu_careers()
             self.assertEqual((job["country"], job["region"]), ("Luxembourg", "Luxembourg"))
             self.assertEqual(fetch.call_count, 2)
+            # Only the request for a later page waits.
+            sleep.assert_called_once_with(3)
             fetch.side_effect = [response(body=first + next_page), response(body=second.replace("to 2", "to 4"))]
             with self.assertRaises(ValueError):
                 list(fetch_eu_careers())
@@ -143,7 +145,7 @@ class DomesticVacancyTests(unittest.TestCase):
 
         first = catalogue("one", "Brussels, Belgium", "1 to 2", more=True)
         last = catalogue("two", "Kyiv, Ukraine", "2 to 3")
-        with patch("utils.eu_careers.fetch_response") as fetch:
+        with patch("utils.eu_careers.fetch_response") as fetch, patch("utils.eu_careers.time.sleep"):
             fetch.side_effect = [response(body=first), response(body=last)]
             self.assertEqual([j["country"] for j in fetch_eu_careers()], ["Belgium", "Ukraine"])
             missing_card = first.replace('<div class="ecl-layout-item ', '<div></div><div class="ecl-layout-item ')

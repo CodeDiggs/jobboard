@@ -71,7 +71,7 @@ class MemoryTurnsTests(unittest.TestCase):
                 raise RuntimeError
         self.assertEqual((turns.importing, turns.waiting, turns.child), (0, 0, False))
 
-    def test_a_long_wait_is_logged(self):
+    def test_each_large_import_logs_its_wait_hold_and_skipped_batches(self):
         turns = MemoryTurns()
         logger = Mock()
         started = threading.Event()
@@ -85,9 +85,20 @@ class MemoryTurnsTests(unittest.TestCase):
         thread.start()
         started.wait(5)
         with turns.large_import("platsbanken", logger):
-            pass
+            for _ in range(3):
+                with turns.translation_child() as allowed:
+                    self.assertFalse(allowed)
         thread.join(5)
-        self.assertIn("waited", logger.warning.call_args.args[0])
+        self.assertEqual(logger.warning.call_count, 1)
+        message, name, waited, held, skipped = logger.warning.call_args.args
+        self.assertTrue(message.startswith("Memory turn: import"))
+        self.assertEqual((name, skipped), ("platsbanken", 3))
+        self.assertGreaterEqual(waited, 1)
+        # A child refused only because another child runs is not counted against imports.
+        with turns.translation_child():
+            with turns.translation_child() as allowed:
+                self.assertFalse(allowed)
+        self.assertEqual(turns.skipped, 3)
 
 
 class TranslationSkipsDuringImportTests(unittest.TestCase):
