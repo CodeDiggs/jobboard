@@ -88,7 +88,8 @@ def skipped_range(head="HEAD", limit=50):
 def select(workflows, skipped_files, head_files, own_name, parse=load_yaml):
     chosen = []
     for name, text in sorted(workflows.items()):
-        if name == own_name:
+        # Only workflows that skip [skip render] pushes missed anything; others already ran.
+        if name == own_name or SKIP not in text:
             continue
         paths = push_paths(text, parse)
         if paths is None:

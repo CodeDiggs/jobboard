@@ -11,7 +11,8 @@ def workflow(push_paths=None, dispatch=True, push=True):
         on["push"] = {"branches": ["main"], **({"paths": push_paths} if push_paths is not None else {})}
     if dispatch:
         on["workflow_dispatch"] = None
-    return json.dumps({"on": on})  # JSON is valid YAML; the tests need no YAML library.
+    # JSON is valid YAML, so the tests need no YAML library. Live checks carry the skip condition.
+    return json.dumps({"on": on, "jobs": {"live": {"if": "!contains(message, '[skip render]')"}}})
 
 
 class PathFilterTests(unittest.TestCase):
@@ -30,6 +31,8 @@ class SelectionTests(unittest.TestCase):
         "marketplace.yml": workflow(None, dispatch=False),
         "every-push.yml": workflow(None),
         "on-demand.yml": workflow(push=False),
+        "publisher-verify.yml": json.dumps({"on": {"push": {"branches": ["main"], "paths": ["backend/data/*.json"]},
+                                                   "workflow_dispatch": None}}),
         "release-live-checks.yml": workflow(None),
     }
 
