@@ -13,6 +13,10 @@ class Config:
     TRANSLATION_MODEL_DIR = os.environ.get("JOBBOARD_TRANSLATION_MODEL_DIR")
     if "JOBBOARD_LOCAL_TRANSLATIONS" in os.environ:
         LOCAL_TRANSLATION_ENABLED = os.environ["JOBBOARD_LOCAL_TRANSLATIONS"].lower() in {"1", "true", "yes"}
+    # Off unless both are set: the website then sends translation batches to the private translation
+    # service instead of starting the model child in its own memory (IJB-SRE-0217).
+    TRANSLATION_SERVICE_URL = os.environ.get("JOBBOARD_TRANSLATION_SERVICE_URL", "").rstrip("/")
+    TRANSLATION_SERVICE_TOKEN = os.environ.get("TRANSLATION_SERVICE_TOKEN", "")
     TRANSLATOR_KEY = os.environ.get("AZURE_TRANSLATOR_KEY")
     TRANSLATOR_REGION = os.environ.get("AZURE_TRANSLATOR_REGION")
     STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY")

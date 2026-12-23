@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter, OrderedDict, deque
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 from hashlib import sha256
 from html import escape
@@ -419,6 +419,7 @@ def translations_for(texts, target):
 
 
 BACKEND = Path(__file__).resolve().parents[1]
+MAX_SERVICE_RESPONSE = 1024**2
 
 
 def memory_available(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'))):
@@ -482,6 +483,42 @@ def run_local_fields(fields, target, *, timeout):
     with pivot_cache.lock:
         known = pivot_cache.lookup(pivot_keys, CACHE_TTL)
     payload = {'fields': fields, 'target': target, 'pivots': {i: known.get(i) for i in pivot_keys}}
+    if translation_service():
+        output = remote_fields(payload, timeout)
+    else:
+        output = child_fields(payload, store, timeout)
+        if output is None:
+            return {}
+    return read_child_output(fields, output, pivot_keys, pivot_cache)
+
+
+def translation_service():
+    """The private translation service's address, when it and its token are configured."""
+    url, token = current_app.config.get('TRANSLATION_SERVICE_URL'), current_app.config.get('TRANSLATION_SERVICE_TOKEN')
+    return url if url and token else None
+
+
+def remote_fields(payload, timeout):
+    # Any failure leaves the original text on screen, exactly as when memory is short today.
+    try:
+        response = requests.post(translation_service() + '/translate', data=json.dumps(payload).encode(),
+                                 headers={'Authorization': 'Bearer ' + current_app.config['TRANSLATION_SERVICE_TOKEN'],
+                                          'Content-Type': 'application/json'},
+                                 timeout=(2, timeout + 5))
+    except requests.RequestException as error:
+        current_app.logger.warning('Translation service unavailable (%s)', type(error).__name__)
+        return b''
+    if response.status_code != 200:
+        if response.status_code != 503:  # 503 only means another batch is running.
+            current_app.logger.warning('Translation service answered %d', response.status_code)
+        return b''
+    if len(response.content) > MAX_SERVICE_RESPONSE:
+        current_app.logger.warning('Translation service answer was too large')
+        return b''
+    return response.content
+
+
+def child_fields(payload, store, timeout):
     try:
         process = subprocess.run([sys.executable, '-m', 'utils.offline_translation', store], cwd=BACKEND,
                                  env={**os.environ, 'MALLOC_ARENA_MAX': '1', 'PYTHONDONTWRITEBYTECODE': '1'},
@@ -494,7 +531,11 @@ def run_local_fields(fields, target, *, timeout):
         output = error.stdout or b''  # Already completed fields can still be displayed.
         current_app.logger.warning('Local listing translation reached its time budget')
     except OSError:
-        return {}
+        return None
+    return output
+
+
+def read_child_output(fields, output, pivot_keys, pivot_cache):
     result = {}
     fresh_pivots = {}
     for line in output.splitlines():
@@ -558,8 +599,11 @@ def local_translations(fields, target, *, detail=False):
             if not ready or len(result) == len(keys):
                 return result
             pending = cache.choose_local_batch(keys, result, LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS)
-        with memory_turns.TURNS.translation_child() as allowed:
-            if not (pending and allowed and memory_available()):
+        # The private service holds the model in its own memory, so the website's memory checks
+        # apply only to a child started here.
+        remote = translation_service() is not None
+        with (nullcontext(True) if remote else memory_turns.TURNS.translation_child()) as allowed:
+            if not (pending and allowed and (remote or memory_available())):
                 return result
             with cache.lock:
                 # If the child stops before yielding any result, a batch
