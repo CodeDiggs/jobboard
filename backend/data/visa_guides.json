@@ -6469,5 +6469,164 @@
         "locators": {}
       }
     ]
+  },
+  "FR": {
+    "verified": "2026-12-23",
+    "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2728",
+    "attribution": {
+      "name": "Service-Public.fr (Direction de l'information légale et administrative) and EUR-Lex — original factual summaries and official links",
+      "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
+      "url": "https://www.service-public.gouv.fr/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "fr-student-work",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2713",
+        "heading": "Service-Public.fr — can a non-European student work in France? (checked 7 October 2025)",
+        "anchor": "964 heures",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-job-search",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319",
+        "heading": "Service-Public.fr — residence card or VLS-TS for job search or starting a business (checked 1 December 2026)",
+        "anchor": "Recherche d'emploi/création d'entreprise",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-work-auth",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2728",
+        "heading": "Service-Public.fr — work authorisation for a foreign employee (checked 1 December 2026)",
+        "anchor": "Autorisation de travail",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-talent",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+        "heading": "Service-Public.fr — multi-year 'talent' residence card (checked 21 December 2026)",
+        "anchor": "Carte talent",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-fees-2026",
+        "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18881",
+        "heading": "Service-Public.fr news — residence permit and VLS-TS taxes from 1 May 2026 (Finance Act 2026, article 128)",
+        "anchor": "1er mai 2026",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 3 and 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "fr-visit",
+        "topic": "visit",
+        "text": {
+          "en": "France is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. A short stay covers tourism, family visits and business meetings, but not paid work. Apply to France if it is your main destination. For stays of more than 90 days, apply for a long-stay visa for your purpose before you travel.",
+          "vi": "Pháp thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen. Lưu trú ngắn hạn gồm du lịch, thăm thân và họp công việc, nhưng không gồm làm việc có lương. Hãy nộp hồ sơ cho Pháp nếu Pháp là điểm đến chính. Nếu ở trên 90 ngày, hãy xin thị thực dài hạn đúng mục đích trước khi đi."
+        },
+        "sources": [
+          "fr-eu-entry-list",
+          "fr-eu-visa-code"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-business",
+        "topic": "business",
+        "text": {
+          "en": "A Schengen visa allows meetings, negotiations and trade fairs, but not paid work in France. Before a foreign employee starts work, the employer must usually obtain a work authorisation online. A posted or seasonal assignment may follow special rules, so the French host company should check which permit applies before you travel.",
+          "vi": "Thị thực Schengen cho phép họp, đàm phán và dự hội chợ, nhưng không được làm việc có lương tại Pháp. Trước khi người lao động nước ngoài bắt đầu làm, công ty thường phải xin giấy phép lao động trực tuyến. Công việc biệt phái hoặc thời vụ có thể theo quy định riêng, nên công ty tiếp nhận tại Pháp cần kiểm tra loại giấy phép phù hợp trước khi bạn đi."
+        },
+        "sources": [
+          "fr-eu-visa-code",
+          "fr-work-auth"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-search",
+        "topic": "search",
+        "text": {
+          "en": "France has no general job-seeker visa. If you graduate in France with a master's degree or equivalent, a licence professionnelle, a Mastère Spécialisé or a CGE-labelled MSc, you can get a one-year card to look for work or start a business. It cannot be renewed. Apply within the 2 months before your student card expires, or from abroad within 4 years of graduating. With this card you may work without a work authorisation and without the student hour limit. To change status, the job must relate to your studies and pay more than EUR 2,846.02 gross a month.",
+          "vi": "Pháp không có thị thực tìm việc chung. Nếu tốt nghiệp tại Pháp bằng thạc sĩ hoặc tương đương, licence professionnelle, Mastère Spécialisé hoặc MSc có nhãn CGE, bạn có thể được cấp thẻ một năm để tìm việc hoặc lập doanh nghiệp. Thẻ này không được gia hạn. Hãy nộp hồ sơ trong 2 tháng trước khi thẻ sinh viên hết hạn, hoặc từ nước ngoài trong vòng 4 năm sau khi tốt nghiệp. Với thẻ này, bạn được làm việc mà không cần giấy phép lao động và không bị giới hạn giờ như sinh viên. Để chuyển diện, công việc phải liên quan đến ngành học và lương trên 2.846,02 EUR mỗi tháng (trước thuế)."
+        },
+        "sources": [
+          "fr-job-search"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-transit",
+        "topic": "transit",
+        "text": {
+          "en": "France applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the French consulate or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
+          "vi": "Pháp áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Lãnh sự quán Pháp hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
+        },
+        "sources": [
+          "fr-eu-visa-code"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-study",
+        "topic": "study",
+        "text": {
+          "en": "With a student long-stay visa (VLS-TS) or student residence card, you may work up to 964 hours a year, which is 60% of normal full-time hours, without a separate work authorisation. The year counts from when your card is issued or your visa is validated. Your employer must declare you to the prefecture at least 2 working days before you start. Working more than 964 hours can lead to your permit being withdrawn or not renewed. A student card does not allow you to work as a self-employed micro-entrepreneur.",
+          "vi": "Với thị thực dài hạn sinh viên (VLS-TS) hoặc thẻ cư trú sinh viên, bạn được làm thêm tối đa 964 giờ mỗi năm, tức 60% thời gian làm việc toàn thời gian, mà không cần giấy phép lao động riêng. Năm được tính từ khi thẻ được cấp hoặc thị thực được xác nhận. Công ty phải khai báo bạn với tỉnh ít nhất 2 ngày làm việc trước khi bạn bắt đầu. Làm quá 964 giờ có thể bị thu hồi hoặc không được gia hạn giấy phép. Thẻ sinh viên không cho phép tự kinh doanh theo diện micro-entrepreneur."
+        },
+        "sources": [
+          "fr-student-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-work",
+        "topic": "work",
+        "text": {
+          "en": "For an ordinary job, the employer applies online for a work authorisation before you are hired. The job must be on the list of shortage occupations, or have been advertised with the public employment service for 3 weeks in a row without a suitable candidate. Pay must be at least the minimum wage or the collective agreement rate. If there is no answer after 2 months, the application is refused. Once you have the authorisation, apply for a long-stay visa at the French consulate. The employer also pays a tax, for example 55% of monthly gross pay for a contract of 12 months or more. Qualified workers earning at least EUR 39,582 a year, and EU Blue Card holders earning at least EUR 59,373, can get a 'talent' card of up to 4 years without a separate work authorisation.",
+          "vi": "Với công việc thông thường, công ty nộp hồ sơ trực tuyến xin giấy phép lao động trước khi tuyển bạn. Công việc phải có trong danh sách nghề thiếu nhân lực, hoặc đã đăng tuyển với cơ quan việc làm công 3 tuần liên tục mà không có ứng viên phù hợp. Lương phải ít nhất bằng lương tối thiểu hoặc mức của thỏa ước lao động tập thể. Nếu sau 2 tháng không có trả lời, hồ sơ coi như bị từ chối. Khi có giấy phép, hãy xin thị thực dài hạn tại Lãnh sự quán Pháp. Công ty cũng phải nộp một khoản thuế, ví dụ 55% lương tháng trước thuế với hợp đồng từ 12 tháng trở lên. Lao động có tay nghề với lương ít nhất 39.582 EUR mỗi năm, và người có Thẻ Xanh EU với lương ít nhất 59.373 EUR, có thể được cấp thẻ 'talent' tối đa 4 năm mà không cần giấy phép lao động riêng."
+        },
+        "sources": [
+          "fr-work-auth",
+          "fr-talent"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Under the EU Visa Code, a short-stay Schengen visa costs EUR 90 for adults and EUR 45 for children aged 6 to 12. From 1 May 2026, validating a long-stay visa that serves as a residence permit (VLS-TS) costs EUR 300, or EUR 100 at the reduced rate that applies to students, job seekers and some others. A first residence card costs EUR 350, or EUR 150 at the reduced rate, and a renewal EUR 250 or EUR 100. A 'talent' card costs EUR 350 on first issue. These taxes are paid with tax stamps and come on top of the visa fee itself.",
+          "vi": "Theo Bộ luật Thị thực EU, thị thực Schengen ngắn hạn có phí 90 EUR cho người lớn và 45 EUR cho trẻ em từ 6 đến 12 tuổi. Từ ngày 01/05/2026, xác nhận thị thực dài hạn có giá trị như thẻ cư trú (VLS-TS) có phí 300 EUR, hoặc 100 EUR theo mức giảm áp dụng cho sinh viên, người tìm việc và một số trường hợp khác. Thẻ cư trú cấp lần đầu có phí 350 EUR, hoặc 150 EUR theo mức giảm; gia hạn là 250 EUR hoặc 100 EUR. Thẻ 'talent' cấp lần đầu có phí 350 EUR. Các khoản thuế này nộp bằng tem thuế và tính thêm ngoài lệ phí thị thực."
+        },
+        "sources": [
+          "fr-eu-visa-code",
+          "fr-fees-2026",
+          "fr-talent"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }

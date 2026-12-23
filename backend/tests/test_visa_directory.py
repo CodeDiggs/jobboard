@@ -1371,6 +1371,56 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
 
+    def test_france_guide_keeps_student_hours_and_talent_rules(self):
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+
+        claims = {c["topic"]: c for c in GUIDES["FR"]["claims"]}
+        sources = {s["id"]: s for s in GUIDES["FR"]["sources"]}
+        self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        self.assertEqual(len(sources), 7)
+        self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
+        self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
+        for lang, phrases in {
+            "en": {"visit": ("Schengen visa", "90 days", "not paid work"),
+                   "business": ("work authorisation",),
+                   "search": ("no general job-seeker visa", "one-year card", "4 years", "EUR 2,846.02"),
+                   "transit": ("airport transit", "international transit area"),
+                   "study": ("964 hours", "60%", "2 working days"),
+                   "work": ("3 weeks", "2 months", "55%", "EUR 39,582", "EUR 59,373", "4 years"),
+                   "fees": ("EUR 90", "1 May 2026", "EUR 300", "EUR 100", "EUR 350", "EUR 150", "EUR 250")},
+            "vi": {"visit": ("thị thực Schengen", "90 ngày"),
+                   "business": ("giấy phép lao động",),
+                   "search": ("không có thị thực tìm việc", "thẻ một năm", "4 năm", "2.846,02 EUR"),
+                   "transit": ("quá cảnh sân bay", "khu vực quá cảnh quốc tế"),
+                   "study": ("964 giờ", "60%", "2 ngày làm việc"),
+                   "work": ("3 tuần", "2 tháng", "55%", "39.582 EUR", "59.373 EUR", "4 năm"),
+                   "fees": ("90 EUR", "01/05/2026", "300 EUR", "100 EUR", "350 EUR", "150 EUR", "250 EUR")},
+        }.items():
+            for topic, tokens in phrases.items():
+                for token in tokens:
+                    self.assertIn(token, claims[topic]["text"][lang])
+
+        with patch("requests.Session.request", side_effect=AssertionError("No authority requests")):
+            for lang in UI:
+                page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                        data={"lang": lang, "mode": "guide", "code": "FR"})
+                self.assertEqual(page.status_code, 200)
+                doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                content = lang if lang in ("en", "vi") else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                self.assertEqual(len(doc.select("article")), 7)
+                for article, claim in zip(doc.select("article"), claims.values()):
+                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    self.assertEqual({a["href"] for a in article.select("a[href]")},
+                                     {sources[key]["url"] for key in claim["sources"]})
+                rows = doc.select("main section li")
+                self.assertEqual(len(rows), 7)
+                self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
+            response = self.app.test_client().get("/visa-updates.atom?country=FR")
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
     def test_iceland_search_and_study_rules_in_both_languages(self):
         claims = {c["topic"]: c for c in GUIDES["IS"]["claims"]}
         phrases = {
