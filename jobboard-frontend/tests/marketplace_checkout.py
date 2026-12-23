@@ -160,6 +160,11 @@ def exercise_delayed_confirmation(browser, origin, app):
         expect(first.get_by_role("button", name="Invoice or receipt")).to_be_enabled()
         expect(second.locator(".order-status")).to_have_text("pending")
         expect(notice).to_have_count(0)
+        confirmed = panel.get_by_text("Payment confirmed. Your listing is live on the board.", exact=True)
+        refund = first.get_by_text("You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. "
+                                   "A refunded placement ends.", exact=True)
+        expect(confirmed).to_have_count(0)  # Another order is still pending.
+        expect(refund).to_be_visible()
 
         resume(second, other)
         deliver("async_payment_failed", pending[other])
@@ -167,6 +172,9 @@ def exercise_delayed_confirmation(browser, origin, app):
         expect(second.locator(".order-status")).to_have_text("draft")
         expect(second.get_by_role("button", name="Edit draft")).to_be_enabled()
         expect(notice).to_have_count(0)
+        # With nothing pending, the employer back from checkout is told the paid listing is live.
+        expect(confirmed).to_be_visible()
+        expect(second.get_by_text("You can ask for a refund", exact=False)).to_have_count(0)
         # A different tab can start a fresh checkout on the same draft.
         sessions.create.return_value.to_dict.return_value = {
             **pending[other], "id": "cs_live_new_attempt", "status": "open",

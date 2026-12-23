@@ -90,7 +90,7 @@ function LiveListingEdit({ order, onDone }: { order: Placement; onDone: (saved: 
       onDone(true);
     } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
   }
-  return <form className="live-edit" onSubmit={submit}>
+  return <form className="auth-form live-edit" onSubmit={submit}>
     <p className="muted">{t("You can correct the description, place and pay while the listing runs. The title, company and country stay as purchased.")}</p>
     <label>{t("Region or city")}<input name="region" defaultValue={order.region} required maxLength={120} /></label>
     <label>{t("Pay range (optional)")}<input name="salary_text" defaultValue={order.salary_text} maxLength={120} /></label>
@@ -158,7 +158,9 @@ function MyPlacements({ identity, offers, version, editingId, onEdit, onRepeat, 
     <div className="record-actions">{offers?.billing_portal_ready && orders.data?.some(o => o.has_payment_document) &&
       <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling()}>{t("Billing history")}</button>}
       <button className="text-button" onClick={orders.retry}>{t("Refresh")}</button></div></div>
-    {returned === "return" && <p className="muted">{t("Payment status updates here after Stripe confirms the order.")}</p>}
+    {returned === "return" && (pending || !orders.data?.some(o => o.status === "active")
+      ? <p className="muted">{t("Payment status updates here after Stripe confirms the order.")}</p>
+      : <p className="feedback" role="status">{t("Payment confirmed. Your listing is live on the board.")}</p>)}
     {returned === "cancel" && !!orders.data?.length && <p className="muted">{t("You left checkout. Check your placement status below.")}</p>}
     {error && <p className="error-text" role="alert">{feedback(error)}</p>}
     {message && !message.checkout && <p className="feedback" role="status">{feedback(message.text)}</p>}
@@ -183,6 +185,8 @@ function MyPlacements({ identity, offers, version, editingId, onEdit, onRepeat, 
           {["expired", "closed", "reversed"].includes(o.status) && <button className="secondary-button" disabled={!!busy}
             onClick={() => onRepeat(o)}>{t("Post again")}</button>}
           {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>{t("End placement")}</button>}</div>
+        {o.status === "active" && o.starts_at && Date.now() / 1000 < o.starts_at + 86400 &&
+          <p className="muted">{t("You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.")}</p>}
         {liveEdit === o.id && <LiveListingEdit order={o} onDone={saved => {
           setLiveEdit(""); if (saved) { setMessage({ text: "Listing updated." }); orders.retry(); }
         }} />}
