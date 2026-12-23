@@ -1,0 +1,42 @@
+name: Market coverage watch
+# Every three hours, compare public market coverage with the previous run and
+# fail on a sharp loss, so GitHub's failed-workflow notice reaches the owner.
+# Each run records one synthetic guest agreement on the production site.
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: coverage-watch
+  cancel-in-progress: false
+jobs:
+  coverage:
+    if: github.repository == 'CodeDiggs/jobboard' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5
+      - name: Restore the previous snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: coverage-snapshot.json
+          key: coverage-snapshot-${{ github.run_id }}
+          restore-keys: coverage-snapshot-
+      - name: Compare coverage
+        id: compare
+        run: python -u backend/scripts/check_market_coverage.py --snapshot coverage-snapshot.json
+      - name: Keep the new snapshot as the next baseline
+        # A flagged drop (exit 1) still becomes the baseline so one loss is reported once.
+        if: always() && hashFiles('coverage-snapshot.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: coverage-snapshot.json
+          key: coverage-snapshot-${{ github.run_id }}
