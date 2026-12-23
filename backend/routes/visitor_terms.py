@@ -13,6 +13,7 @@ from sqlalchemy.exc import IntegrityError
 
 from extensions import db
 from models import VisitorAgreement
+from utils.reader_pages import reader_content_policy
 from utils.site_language import COOKIE as LANGUAGE_COOKIE, LANGUAGES, reading_language, ui_text
 
 agreement = Blueprint("agreement", __name__)
@@ -102,6 +103,8 @@ def page(mode, *, target="/", lang=None, error=False, code=200, as_json=False):
     challenge = request.cookies.get(CHALLENGE, "")
     if not re.fullmatch(r"[A-Za-z0-9_-]{32}", challenge):
         challenge = secrets.token_urlsafe(24)
+    accepted = not as_json and signed_in_browser()
+    can_read_profile = accepted and mode != "declined"
     if as_json:
         response = make_response(jsonify(version=VERSION, edition=EDITION, language=language,
                                          agreement=terms, challenge=challenge, submit="/agreement",
@@ -111,13 +114,12 @@ def page(mode, *, target="/", lang=None, error=False, code=200, as_json=False):
         response = make_response(template.render(terms=terms, languages=LANGUAGES, request=request,
             lang=language, chosen=lang if lang in LANGUAGES else None, mode=mode, target=target,
             version=VERSION, edition=EDITION, challenge=challenge, error=error,
-            accepted=signed_in_browser(), t=lambda key: ui_text(language, key)), code)
+            accepted=accepted, can_read_profile=can_read_profile, t=lambda key: ui_text(language, key)), code)
     response.headers["Content-Language"] = language
     response.vary.update(("Accept-Language", "CF-IPCountry"))
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Frame-Options"] = "SAMEORIGIN"
-    response.headers["Content-Security-Policy"] = ("default-src 'none'; style-src 'self'; script-src 'self'; "
-        "img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'")
+    response.headers["Content-Security-Policy"] = reader_content_policy(verify_account=can_read_profile)
     if mode != "declined" and request.cookies.get(CHALLENGE) != challenge:
         response.set_cookie(CHALLENGE, challenge, max_age=3600, **cookie_options())
     return response

@@ -25,6 +25,19 @@ from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
 job_bp = Blueprint("job", __name__)
 
 
+@job_bp.post("/campaigns/hanoi_jobs/<placement>/<event>")
+def hanoi_campaign_event(placement, event):
+    if placement not in {"page", "group", "dav-alumni", "test-page", "test-group", "test-dav-alumni"}:
+        abort(404)
+    if event not in {"vacancy_view", "employer_click"}:
+        abort(404)
+    if request.headers.get("X-iJobBoard-Event") != "1" or request.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin":
+        abort(403)
+    # Render timestamps the line. Only the two allowlisted labels enter the campaign log.
+    print(f"jobseeker_campaign hanoi_jobs {placement} {event}", flush=True)
+    return "", 204
+
+
 def visible_jobs(*, indexed_demo=False):
     # The original checkout shipped a demonstration row. Preserve it on disk.
     demo = db.and_(
@@ -174,7 +187,11 @@ def get_job_detail(job_id):
     job = db.session.scalar(visible_jobs().where(Job.id == job_id))
     if job is None:
         abort(404)
-    result = job.to_dict(editions=source_editions())
+    country = location_country(request.args.get("country"))
+    result = job.to_dict(country=country, editions=source_editions())
+    if country and result["country"].casefold() != country.casefold():
+        abort(404)
+    result["country_code"] = country_code(result["country"])
     translate_listings([result], request.args.get("lang"))
     return jsonify(result)
 

@@ -19,6 +19,12 @@ Employers can save and edit drafts before checkout. Opening checkout locks the c
 
 The employer dashboard passes the payment mode it displayed to the checkout request. API clients should read `checkout_mode` from `GET /api/plans` and include that value in the JSON body of `POST /api/placements/<id>/checkout`. If the mode changed, the board returns HTTP 409 with code `checkout_mode_changed` before it locks the draft or contacts Stripe. Refresh the plans and let the employer review the current mode before another checkout request. Older clients that omit the mode can still open sandbox checkout. To open live checkout they must send `{"checkout_mode":"live"}`.
 
+### Review a saved draft before checkout
+
+An employer can edit a listing on one device while another device still shows an earlier version. The dashboard disables checkout for the draft being edited until the employer saves or cancels. If another session saved a change first, the editor keeps the unsaved text and refreshes **My placements**. Copy any text you want to keep before choosing **Cancel edit**. Choose **Edit draft** on the refreshed row to review the saved version.
+
+For API clients, the private placements response includes `draft_version` for draft and pending orders. It identifies the saved content and purchase terms. Send that value in double quotes in the `If-Match` header on both `PUT /api/placements/<id>` and `POST /api/placements/<id>/checkout`. Keep sending the reviewed checkout mode. A stale version returns HTTP 412 before a save or a provider request. A concurrent update during the database write can return HTTP 409. Read the placements again and have the employer review the change before retrying. Clients that omit the header retain the earlier behavior and cannot detect changes made before their request.
+
 ## Stripe implementation plan
 
 CodeDiggs sells its own ad space to employers and advertisers. The employer chooses a placement on the board and pays CodeDiggs through a server-created Stripe Checkout Session. Each order covers exactly one term from the offers above. Applicants use the board for free. Any future subscription would require separate renewal terms and employer enrollment.
@@ -35,6 +41,18 @@ Flask takes the amount from the saved placement and reconciles signed payment ev
 Stripe hosts checkout and supports eligible payment methods selected in the merchant Dashboard. Each purchase uses the saved USD price and duration. The board requests an itemized paid invoice after payment. The invoice and payment carry the internal placement ID for reconciliation. Stripe charges a separate fee for post-payment invoices in live mode. Earlier purchases with no invoice can open their Stripe receipt. The signed-in employer can also open Stripe Billing's customer portal for invoice history. [Paid invoices](https://docs.stripe.com/receipts#paid-invoice-receipts) · [US Checkout pricing](https://stripe.com/us/pricing) · [Customer portal](https://docs.stripe.com/customer-management/integrate-customer-portal)
 
 A delayed payment keeps the draft locked until Stripe confirms settlement. A signed payment failure or checkout expiry unlocks the draft for another attempt. Closing the browser or returning to the site leaves Stripe's payment decision intact. The publishable key is unnecessary for this server-created, Stripe-hosted redirect.
+
+### Recover a delayed checkout
+
+Before showing a payment link, the board checks the [Checkout Session](https://docs.stripe.com/api/checkout/sessions/object) against the pending order. The placement reference, metadata, attempt, payment mode, live or test environment, USD currency and saved price must agree. The session must be open and unpaid. This applies to a first checkout, a repeated request after a lost response and a stored session retrieved from Stripe.
+
+If a session conflicts with the order, the board withholds the link and keeps the reservation pending. Compare the provider record with the saved order before retrying. A refused link alone cannot establish whether an earlier payment went through.
+
+A backup can contain a pending order saved just before the board recorded its Checkout Session ID. When the board receives a signed completion with payment still pending, it can recover that ID after matching the placement, attempt, payment mode, USD currency and saved price. The same check applies to a processing response from Checkout. Opening checkout again retrieves the saved session. Publication waits for confirmed payment.
+
+1. Keep a restored board offline until you have reconciled any missing session IDs and later payment events with the merchant records. A missing ID alone cannot tell you whether a payment is in progress. [Stripe’s retry guidance](https://docs.stripe.com/api/idempotent_requests) explains why reusing an old request key cannot guarantee the same session indefinitely.
+2. If two sessions appear for one attempt, compare both against the provider’s payment records before retrying checkout. A late response cannot replace an already recorded session. A conflicting paid event needs separate review even if the board reports zero new confirmations.
+3. Check the payment record and the public listing separately after settlement. Repeated success events should produce one purchase and one placement. A signed failure reopens the draft for a new attempt. [Recovery checks](#verify-withdrawals-and-payment-reversals-after-a-sqlite-restore) · [Delayed payments](https://docs.stripe.com/checkout/fulfillment)
 
 A saved draft and a browser return from Checkout carry no publication rights. The server verifies the paid session, amount, USD currency, attempt, and placement identity. Delivery retries reuse the purchase and listing. Full refunds and opened disputes end the placement, including when the notification precedes fulfillment. Partial refunds preserve the placement. Employers can end a placement early. Closing a placement does not issue a refund. The dashboard retains the purchase record and submitted applications. [Stripe Checkout fulfillment](https://docs.stripe.com/checkout/fulfillment) · [Stripe webhook signatures](https://docs.stripe.com/webhooks/signature)
 
@@ -55,16 +73,51 @@ Japan’s existing launch review now also covers direct applications, résumé s
 ### Verify withdrawals and payment reversals after a SQLite restore
 
 1. Agree on the recovery cutoff with Site Reliability. Keep the candidate offline and select a separately verified, consistent copy of the same board through that cutoff. Withdrawal deletes the submitted application row. An older snapshot alone cannot tell which applicants subsequently withdrew. If the later withdrawal evidence is incomplete, keep the affected applications private and record the missing interval. [Earlier withdrawal rehearsal](#two-instance-storage-and-restore-rehearsal) · [Reliability’s payment reversal rehearsal](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7641807359)
-2. Run the checker against the two SQLite snapshots. It opens both read-only and prints aggregate counts. It compares the original application ID, applicant, placement and recipient employer, as well as reversed payment intents and linked placements. It also checks that each linked reversal ended its placement and any direct job. A refund or dispute received before fulfillment can have a payment marker with no linked order. [Checker](../backend/scripts/check_marketplace_restore.py) · [SQLite backup API](https://www.sqlite.org/backup.html)
+2. Run the [checker](../backend/scripts/check_marketplace_restore.py) against the two [SQLite snapshots](https://www.sqlite.org/backup.html). It opens both read-only and prints aggregate counts. The reference and the restore must cover the same cutoff. A check against two equally stale copies can miss the same purchase or withdrawal in both.
 
    ```sh
    python backend/scripts/check_marketplace_restore.py \
      --reference /recovery/verified-through-cutoff.db \
+     --candidate /recovery/restored.db \
+     --include-listing-content --include-pending-checkouts
+   ```
+
+   The flags work independently. The default compares grants, purchases and reversals. Add `--include-listing-content` for [stored paid ads](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7758673541) and `--include-pending-checkouts` for [orders awaiting payment](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7790781078). If a required table or column is missing, obtain compatible snapshots before accepting the result.
+
+3. Exit `0` means the selected records match and the selected checks raised no flags. Exit `1` means one or more differences or review flags need attention. Exit `2` means the inputs could not be compared. Keep the candidate offline until discrepancies are resolved.
+
+   | Count suffix | What to verify |
+   | --- | --- |
+   | `application_grants` | Compare the original application ID, applicant, placement and recipient employer. A candidate-only grant may restore withdrawn access. A reference-only grant may be a later reapplication by the same person. |
+   | `unreversed_payments` | Check the stored payment intent independently of the order. A payment record can be missing even when the placement survived. |
+   | `pending_checkouts` | With the pending option, compare the reservation, owner, attempt, session ID, creation time, locked terms and ad content. An order can appear on just one side if the other copy still has a draft or already records a purchase. |
+   | `pending_review` | With the pending option, check each snapshot separately for missing or unrecognized session IDs, invalid attempt numbers, or pending orders already linked to payment, term dates or a job. Identical copies can both raise this flag. |
+   | `paid_placements` | Check the owner, checkout session, payment intent, plan, price, term, status, dates, target country, sponsor URL, linked job and deadline. This includes closed orders, expired terms and private test purchases. A sponsor or private test order can legitimately have no job. |
+   | `paid_listing_content` | With the flag, compare each paid order and linked job against its own reference. Check the title, employer, description, region, pay, country, application link, visa type and source name and active flag. Sponsor text is stored on the order. |
+   | `paid_listing_places`, `paid_listing_support` | With the flag, check each additional workplace and each recorded benefit or permit category for paid jobs. Drafts and unrelated publisher jobs are outside this comparison. |
+   | `reversed_payments`, `reversed_placements`, `inconsistent_reversals` | Check that each linked reversal ended the placement and any direct job. A refund or dispute received before fulfillment can have a payment record with no linked order. |
+
+4. Run Site Reliability's [customer-link check](https://github.com/CodeDiggs/jobboard/blob/f5dfaa17be1bf971e15c9f8767921687e57d185b/docs/site-reliability/check_billing_customers.py) on the same two snapshots. The Marketplace checker above does not read `employer_billing_customer`, so its options can all report zero while an employer's billing history is still unavailable. A backup taken after the board saved the customer reference but before Stripe returned the customer ID restores an order that recovers normally while billing history answers 409. [Reliability's backup timing exercise](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7792187998) · [December 21 re-run](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7910385081)
+
+   ```sh
+   python docs/site-reliability/check_billing_customers.py \
+     --reference /recovery/verified-through-cutoff.db \
      --candidate /recovery/restored.db
    ```
 
-3. Exit `0` means grant identities and reversal state match. Exit `1` identifies differences. Candidate-only grants can expose withdrawn applications. Reference-only grants can indicate a missing new application, including a later reapplication by the same person. Reconcile withdrawals by original application ID. For payment differences, match the existing same-mode provider evidence to the payment intent, including full refunds and opened disputes. Preserve partial refunds and valid purchases. Recover the confirmed changes in the isolated candidate, then run the check again. Exit `2` means the inputs could not be compared. [Stripe event processing](https://docs.stripe.com/webhooks/process-undelivered-events)
-4. Verify the affected employer roster and withdrawn attachment, the guest job or banner, and a still-consented application through the board. Record the snapshot sources, cutoff and aggregate results with Reliability. The checker covers these two Marketplace recovery concerns. File integrity, account access, the rest of the catalog and the production cutover require their own evidence.
+   The script is on `operations/site-reliability` until #304 merges. Use it from that branch with both snapshots closed. It prints counts only and uses the same exit codes as the Marketplace checker.
+
+   | Count suffix | What to verify |
+   | --- | --- |
+   | `_only_links` | Compare the employer, payment mode, durable customer reference and customer ID in both directions. A link present on one side only needs the merchant's record for that employer and mode. |
+   | `_links_for_review` | Checked in each copy separately. The owner is not an employer, the mode is not live or test, the reference is blank, or the customer ID is missing or unrecognized. Two copies can agree and both raise this flag. |
+   | `_orders_without_link` | Checked in each copy separately. An order with a Checkout Session has no customer for its owner in the same mode. A link in the other mode cannot resolve it. Older card-only purchases made before dedicated customers can legitimately appear here. Keep them under manual review with Marketplace rather than treating them as failures. |
+
+   Reconcile every flag against independent merchant records and keep the original reference. Never create a customer or open a checkout to fill a gap. Then confirm separately on the disposable copy that the owner's billing history and invoice or receipt links open, and that an unrelated employer, the opposite mode and an applicant are still refused.
+5. A pending order can legitimately lack a session ID during reservation. Follow the [delayed checkout procedure](#recover-a-delayed-checkout) before retrying it. The checker recognizes live and test ID prefixes locally. Only provider records can confirm the session and its outcome.
+6. A changed placement can count once on **each** side. A missing purchase can affect both payment and placement counts. Do not add counts to estimate sales. Reconcile the original application ID or match existing [provider evidence](https://docs.stripe.com/webhooks/process-undelivered-events) to the payment intent in the correct mode. Preserve valid purchases and partial refunds. Apply confirmed corrections only to the isolated candidate and rerun the check.
+7. Verify the board separately on disposable copies with external calls disabled. Compare the guest card, job detail and banners for the target market, then the purchasing employer’s dashboard and an unrelated employer’s dashboard. Confirm that the withdrawn application and attachment remain inaccessible and that a still-consented application works. Matching stored content cannot prove that time limits, source policy or rendering will show the right ad.
+8. Record the sources, cutoff, counts and view results with Reliability. A match alone cannot establish a Stripe charge, bank receipt, file integrity, account access or a safe production cutover.
 
 ## Render deployment
 
@@ -343,3 +396,53 @@ On December 14 at 11:14 in Vietnam, two synthetic employers and two synthetic ap
 | After withdrawal | The hiring employer’s old download returned 404. Its open dashboard removed the applicant. The applicant kept the replacement PDF and the second employer kept access to its own applicant. |
 
 All 29 Marketplace API tests, eight merchant tests, three published-offer tests and all three Marketplace browser suites passed. The checkout and placement suites used a simulated provider. They covered retries, invoice and portal controls, refund reversal, all four employer offers, Japan’s draft-only direct-listing rule and imported publisher Apply destinations. The hosted transaction evidence remains the earlier private sandbox purchase and full refund. [Checkout suite](../jobboard-frontend/tests/marketplace_checkout.py) · [Placement suite](../jobboard-frontend/tests/marketplace_placements.py) · [Hosted purchase and refund](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7612569410)
+
+### Account appearance on December 14
+
+John requested system appearance for visitors and a manual setting in signed-in accounts. On the previous build, an old device-wide Dark choice overrode a guest’s light system on the agreement, job board and visa directory. Marketplace reproduced that behavior on disposable data. [Owner request](https://github.com/CodeDiggs/jobboard/issues/297) · [Coordinator assignment](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687307118) · [Worker pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7687403580)
+
+The candidate puts **Color theme** in **My account** for applicants and employers. System is the default. Light or Dark is saved for that account on the device and applied after the account is verified. A guest, a signed-out account and an expired or unverified session follow the device as its scheme changes. The public header and standalone publisher pages keep their reading-language controls. The selector retains all ten languages and supports the keyboard. A fresh agreement and a script-free visa page follow the device, too.
+
+The appearance browser test uses two synthetic accounts on disposable SQLite and covers desktop and mobile, a held profile response, account switches, expiry, revocation, standalone navigation and readable light/dark control text. The original résumé, checkout and placement suites also passed locally. The release decision and production results are tracked on [#160](https://github.com/CodeDiggs/jobboard/issues/160). [Appearance regression](../jobboard-frontend/tests/account_appearance.py) · [Marketplace evidence](marketplace-provenance.jsonl)
+
+On December 14, the agreement’s retry message on candidate `39955b72` measured **1.89:1** against a white panel on a light device with JavaScript off. A guest could reach the message by declining in a second tab, then submitting the earlier tab. The corrected palette measured **7.54:1** in light mode and **9.44:1** in dark mode. The same guest could retry and reach the requested visa page. These measurements came from Chromium on disposable SQLite. [Appearance PR](https://github.com/CodeDiggs/jobboard/pull/298) · [Contrast minimum for ordinary text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+
+### Production billing at noon on December 14
+
+The live merchant recorded zero new Checkout Sessions, completion events, charges or payouts from 10:59 to 12:00 Vietnam time (03:59–05:00 UTC, exclusive end). The production board on `38bc5f27` had zero live paid orders or matching payments when read at 12:06. The private sandbox payment remained reversed with no linked job. Through noon the two earlier unpaid expirations were the only known live sessions. [Stripe and board receipts](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7688253166)
+
+At 12:01:16, all six public checks returned HTTP 200 and matched Render’s logs. The employer page loaded, plans reported live checkout and the billing portal ready, and all four one-time prices and durations matched. The signed-in Standard draft and the private sandbox invoice, portal and refund have separate receipts. [Live draft](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7619217181) · [Sandbox purchase and refund](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7610590474) · [Invoice and portal](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7612569410)
+
+### December 15 draft count correction and live checkout
+
+The December 14 noon report compared SQLite’s integer `placement.created_at` to date strings. That query missed the authorized private Standard draft in its known three-minute window. On December 15 the corrected counter found exactly one record in that window, and its order fingerprint matched the original receipt. It found zero retained placements created in yesterday’s 03:59–05:00 UTC interval and zero in the following 19 hours 12 minutes. [Original report](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7688253166) · [Positive control](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7619217181) · [Correction and production receipts](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577)
+
+Run the counter against an existing SQLite file on the host or a snapshot. It opens the database read-only, converts timestamps with explicit offsets to integer Unix seconds, includes the start and excludes the end. Its count covers placement records still present at the time of the read. [Counter and tests](https://github.com/CodeDiggs/jobboard/commit/ad7785c8b74fc1d633e143456670e3b3fa1a350d)
+
+Use whole seconds for both bounds. `2026-12-15T00:12:00Z` and `2026-12-15T07:12:00+07:00` represent the same boundary. Trailing fractional zeros on the clock are allowed. A nonzero fraction, even one nanosecond, or a fractional UTC offset stops either reporting mode with exit code 2 and no counts.
+
+```sh
+python backend/scripts/count_placement_activity.py --database /var/data/jobboard.db \
+  --since 2026-12-14T05:00:00Z --until 2026-12-15T00:12:00Z
+```
+
+Through **07:12 Vietnam time on December 15** (00:12 UTC), Stripe recorded two expired unpaid live sessions and zero completed sessions, live charges, refunds or payouts since the December 11 baseline. The production board on `38bc5f27` had zero live paid orders, linked paid jobs or active paid banners. Its private sandbox payment remained reversed with no linked job. All six hosted checks at 07:13 returned HTTP 200. Plans reported live checkout and the billing portal ready at the four published prices. [Billing receipts](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577) · [Serving release](https://dashboard.render.com/web/srv-dc6t2n61egvs73f4lakg/deploys/dep-dcfmlovlk1mc73av01lg)
+
+### Count payment confirmations for previously saved drafts
+
+An employer can save a draft on Monday and pay on Tuesday. Tuesday can then have zero new orders and one confirmation. Add `--include-confirmations` to the [placement counter](../backend/scripts/count_placement_activity.py) to check both dates in one read-only SQLite snapshot. This example starts at the December 15 merchant cutoff. Substitute the actual bounds of the review.
+
+```sh
+python backend/scripts/count_placement_activity.py --database /var/data/jobboard.db \
+  --since 2026-12-15T00:12:00Z --until 2026-12-16T00:12:00Z --include-confirmations
+```
+
+| Output | What it counts |
+| --- | --- |
+| `retained_placements` | Orders created in the interval and still present, including drafts. This remains the default report. |
+| `live_unreversed`, `live_reversed` | Orders the board confirmed in the interval with a live-mode session, split by the reversal flag at the time of the read. |
+| `test_unreversed`, `test_reversed` | The same counts for test-mode sessions. Private test purchases remain separate from live activity. |
+
+The counter uses `created_at` for orders and `starts_at` for confirmations. Both windows include the start and exclude the end. The [board records the start](../backend/utils/placement_billing.py) when it processes the paid session. A reversal received before confirmation has no placement start yet. A later reversal can move an earlier confirmation into the reversed column on a subsequent read. A partial refund leaves the order unreversed.
+
+The optional report checks payment links, modes, stored times and reversal flags across retained records. Inconsistent or unreadable data stops the report with exit code `2` and no counts. Match results to the same-mode provider records and verify delivery separately. These counts cannot establish a charge date, refund date, public visibility, payout or bank receipt.
