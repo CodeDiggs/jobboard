@@ -131,7 +131,7 @@ def exercise(browser, origin, app, *, via_webhook=False):
         slot.get_by_role("button", name="View the job").click()
         dialog = page.get_by_role("dialog")
         expect(dialog.get_by_role("heading", name="Spotlight opening")).to_be_visible()
-        expect(dialog.get_by_role("button", name="Log in to apply")).to_be_visible()
+        expect(dialog.get_by_role("button", name="Create a free account to apply")).to_be_visible()
         dialog.get_by_role("button", name="Close", exact=True).click()
 
         page.goto(origin + "/?country=JP")
@@ -146,7 +146,7 @@ def exercise(browser, origin, app, *, via_webhook=False):
         popup.value.close()
         page.get_by_role("button", name="Publisher opening", exact=True).click()
         expect(dialog.get_by_role("link", name="Apply on original site")).to_have_attribute("href", publisher_url)
-        expect(dialog.get_by_role("button", name="Log in to apply")).to_have_count(0)
+        expect(dialog.get_by_role("button", name="Create a free account to apply")).to_have_count(0)
         dialog.get_by_role("button", name="Close", exact=True).click()
 
         for title in ("Japan sponsor", "Spotlight opening"):

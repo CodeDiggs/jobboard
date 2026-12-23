@@ -292,7 +292,7 @@ def check_search_return(page, origin, language, receipt):
     title.click()
     dialog = page.get_by_role("dialog")
     expect(dialog.locator("h2")).to_have_text("CA-0001")
-    expect(dialog.get_by_role("button", name=ui_text(language, "Log in to apply"), exact=True)).to_be_visible()
+    expect(dialog.get_by_role("button", name=ui_text(language, "Create a free account to apply"), exact=True)).to_be_visible()
     dialog.get_by_role("button", name=ui_text(language, "Close"), exact=True).click()
     expect(page).to_have_url(results)
     open_document(page, page.locator(".workspace-header a[href='/faq']"), origin + "/faq", language)
