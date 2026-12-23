@@ -599,7 +599,8 @@
               "cv",
               "sơ yếu lý lịch",
               "tải lên",
-              "pdf"
+              "pdf",
+              "hồ sơ xin việc"
             ],
             "es": [
               "cv",
@@ -614,7 +615,6 @@
               "curriculum",
               "télécharger",
               "déposer",
-              "en ligne",
               "pdf"
             ],
             "de": [
@@ -932,12 +932,12 @@
             "zh-Hans": [
               "去国外工作",
               "出国工作",
-              "工作"
+              "海外工作"
             ],
             "zh-Hant": [
               "出國工作",
               "海外工作",
-              "工作"
+              "去國外工作"
             ]
           }
         },
@@ -1112,32 +1112,36 @@
               "partner"
             ],
             "vi": [
-              "vợ",
-              "chồng",
-              "con",
               "vợ con",
-              "gia đình"
+              "vợ chồng",
+              "con cái",
+              "gia đình",
+              "bảo lãnh vợ con",
+              "bảo lãnh gia đình"
             ],
             "es": [
               "esposa",
               "esposo",
               "hijos",
               "pareja",
-              "familia"
+              "familia",
+              "reagrupación familiar"
             ],
             "fr": [
               "épouse",
               "mari",
               "enfants",
               "conjoint",
-              "famille"
+              "famille",
+              "regroupement familial"
             ],
             "de": [
               "ehefrau",
               "ehemann",
               "kinder",
               "partner",
-              "familie"
+              "familie",
+              "Familiennachzug"
             ],
             "cs": [
               "manželka",
@@ -1165,7 +1169,8 @@
               "妻子",
               "丈夫",
               "孩子",
-              "带"
+              "带家人",
+              "家属"
             ],
             "zh-Hant": [
               "家人",
@@ -1173,7 +1178,8 @@
               "妻子",
               "丈夫",
               "孩子",
-              "帶"
+              "帶家人",
+              "家屬"
             ]
           }
         },
@@ -1489,7 +1495,8 @@
             ],
             "vi": [
               "việc làm giả",
-              "lừa"
+              "lừa đảo",
+              "tin giả"
             ],
             "es": [
               "falso",
@@ -1501,26 +1508,32 @@
             ],
             "de": [
               "fake",
-              "gefälscht"
+              "gefälscht",
+              "Betrug"
             ],
             "cs": [
               "falešný",
               "falešná nabídka"
             ],
             "ms": [
-              "palsu"
+              "palsu",
+              "penipuan"
             ],
             "ja": [
               "偽",
               "怪しい"
             ],
             "zh-Hans": [
-              "假",
-              "虚假"
+              "假的",
+              "假招聘",
+              "虚假",
+              "诈骗"
             ],
             "zh-Hant": [
-              "假",
-              "虛假"
+              "假的",
+              "假徵才",
+              "虛假",
+              "詐騙"
             ]
           }
         },
@@ -1607,7 +1620,8 @@
               "důvěryhodný"
             ],
             "ms": [
-              "sah",
+              "laman sah",
+              "adakah sah",
               "boleh dipercayai"
             ],
             "ja": [
@@ -1776,7 +1790,8 @@
               "zadarmo"
             ],
             "ms": [
-              "percuma"
+              "percuma",
+              "berbayar"
             ],
             "ja": [
               "無料",
@@ -1981,7 +1996,8 @@
             ],
             "zh-Hant": [
               "刪除",
-              "註銷"
+              "註銷",
+              "停用帳號"
             ]
           }
         },
@@ -2192,7 +2208,8 @@
             ],
             "cs": [
               "kolik stojí",
-              "cena"
+              "cena",
+              "kolik to stojí"
             ],
             "ms": [
               "berapa",
@@ -2250,7 +2267,7 @@
             "vi": [
               "hoàn tiền",
               "trả lại tiền",
-              "hủy"
+              "hủy đăng tin"
             ],
             "es": [
               "reembolso",

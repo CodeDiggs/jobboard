@@ -22,6 +22,10 @@ _STOP = {
 }
 
 
+def plain(text):
+    return unicodedata.normalize("NFC", text.casefold())
+
+
 def fold(text):
     """Lowercase and strip accents so 'thị thực' matches 'thi thuc' and 'Lebenslauf' matches 'lebenslauf'."""
     text = unicodedata.normalize("NFKD", text.casefold().replace("đ", "d").replace("ß", "ss"))
@@ -44,33 +48,45 @@ def _close(a, b):
     return previous[-1] <= limit
 
 
-def tokens(query, language):
-    query = fold(query[:MAX_QUERY])
+def tokens(query, language, marks=False):
+    query = (plain if marks else fold)(query[:MAX_QUERY])
     if _CJK.search(query):
         # No spaces between words: compare overlapping character pairs instead.
         chars = re.sub(r"[\W_]+", "", query)
         return list(dict.fromkeys(chars[i:i + 2] for i in range(len(chars) - 1))) or ([chars] if chars else [])
-    stop = {fold(word) for word in _STOP.get(language, "").split()} | {fold(word) for word in _STOP["en"].split()}
+    norm = plain if marks else fold
+    stop = {norm(word) for word in _STOP.get(language, "").split()} | {norm(word) for word in _STOP["en"].split()}
     return [word for word in _WORD.findall(query) if len(word) >= 2 and word not in stop]
 
 
 def _found(token, text, words):
-    """2 for an exact match, 1 for a near miss (typo), 0 for none."""
-    if token in text:
+    """2 for a whole word (or the start of a long word), 1 for a near miss (typo), 0 for none.
+
+    Whole words keep short terms from matching inside others ("sah" in "masalah", "echt" in "Recht").
+    Japanese and Chinese have no spaces, so their character pairs match anywhere.
+    """
+    if _CJK.search(token):
+        return 2 if token in text else 0
+    if any(word == token or (len(token) >= 4 and word.startswith(token)) for word in words):
         return 2
     return int(len(token) >= 4 and any(_close(token, word) for word in words if abs(len(word) - len(token)) <= 2))
 
 
 def search(sections, query, language):
     """Return up to MAX_RESULTS (section, item) pairs, best first. Empty when nothing useful matches."""
-    wanted = tokens(query or "", language)
+    query = query or ""
+    # Keep accents when the person typed them: toneless Vietnamese "chong" would match both
+    # chồng (husband) and chống (against). Without accents typed, match without them.
+    marks = plain(query) != fold(query)
+    norm = plain if marks else fold
+    wanted = tokens(query, language, marks)
     if not wanted:
         return []
     scored = []
     for order, (section, item) in enumerate((s, i) for s in sections for i in s["items"]):
-        question = fold(item["q"][language])
-        extra = fold(" ".join(item.get("terms", {}).get(language, [])))
-        answer = fold(item["a"][language] + " " + section["title"][language])
+        question = norm(item["q"][language])
+        extra = norm(" ".join(item.get("terms", {}).get(language, [])))
+        answer = norm(item["a"][language] + " " + section["title"][language])
         fields = [(question, 3), (extra, 3), (answer, 1)]
         score = matched = 0
         for token in wanted:
