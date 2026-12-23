@@ -346,6 +346,17 @@ class AccountActivity(db.Model):
     last_sign_in = db.Column(db.BigInteger, nullable=False, index=True)
 
 
+class EmailReminder(db.Model):
+    """A scheduled email that went out, so it is sent only once.
+
+    kind "ending": ref is the placement id. kind "resume": ref is "<user id>:<last sign-in>", so a later
+    sign-in starts a new 24-month period and, if that one runs out too, a new notice.
+    """
+    kind = db.Column(db.String(16), primary_key=True)
+    ref = db.Column(db.String(64), primary_key=True)
+    sent_at = db.Column(db.BigInteger, nullable=False, index=True)
+
+
 class ApplicationHandoff(db.Model):
     """An imported job the applicant opened from iJobBoard. No résumé or form data is sent anywhere."""
     applicant_id = db.Column(db.ForeignKey("user.id"), primary_key=True)

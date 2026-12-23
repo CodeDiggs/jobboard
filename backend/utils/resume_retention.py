@@ -1,9 +1,9 @@
 """Retention approved by John: profile résumés 24 months without a sign-in (December 21, 2026),
 and application copies held for employers 12 months after the listing ends (December 23, 2026).
 
-Profile résumés are only counted. Their deletion waits for the reminder email the privacy
-notice promises, and the site has no outbound email yet. Application copies need no reminder,
-so ``--delete-applications`` removes those past their period.
+Profile résumés are only counted here. utils/email_reminders.py emails the notice the privacy notice
+promises and deletes a résumé only after it, once outbound email is configured. Application copies
+need no reminder, so ``--delete-applications`` removes those past their period.
 """
 import time
 

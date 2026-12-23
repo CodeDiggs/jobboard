@@ -468,6 +468,13 @@ Privacy notice: `/privacy` serves `backend/app/templates/privacy.html` (English 
 
 When an applicant submits a direct application, the listing's owner gets one plain-text email: the job title, the date, the running count of applications and the listing's end date. The email leaves out the applicant's name, email address and résumé; the employer reads those after signing in. Sending runs on a background thread after the application is stored, so a slow or failing mail service never delays or fails the application. A failure is logged as `Outbound application alert email failed: <error type>`, without addresses.
 
+Two scheduled emails use the same service, checked hourly by a background thread that starts only when the token is set (`flask send-reminders [--dry-run]` runs one pass by hand and prints counts):
+
+- **Listing ending.** Three days before a paid listing ends, its owner gets one reminder with the end date, the number of applications and how to buy a new placement.
+- **Résumé deletion.** A job seeker whose last sign-in is 24 months old, less 30 days, gets one notice that their profile résumé will be deleted. It is deleted only after that notice, once at least 30 days have passed and the 24 months have run out, and only if they still have not signed in. A sign-in starts a new period. Accounts with no recorded sign-in (made before sign-ins were tracked) are left alone.
+
+Each reminder is recorded in the `email_reminder` table only after ZeptoMail accepts it, so a failed send is retried on the next pass and never sent twice once it succeeds.
+
 Nothing is sent until `ZEPTOMAIL_TOKEN` is set. To turn alerts on, the account owner:
 
 1. Signs in to ZeptoMail with the Zoho account that runs support@ijoboard.com, adds the domain ijoboard.com and waits for the account review.

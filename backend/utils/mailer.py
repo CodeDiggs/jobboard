@@ -31,23 +31,43 @@ def _deliver(app, message, kind):
         app.logger.warning("Outbound %s email failed: %s", kind, type(error).__name__)
 
 
+def _message(app, to, subject, text):
+    return {"from": {"address": app.config["MAIL_FROM"], "name": "iJobBoard"},
+            "to": [{"email_address": {"address": to}}],
+            "reply_to": [{"address": app.config["MAIL_REPLY_TO"]}],
+            "subject": subject, "textbody": text}
+
+
 def send(to, subject, text, kind, wait=False):
     """Queue one plain-text email. Returns False without sending when no token is configured."""
     app = current_app._get_current_object()
     if not configured(app):
         return False
-    message = {"from": {"address": app.config["MAIL_FROM"], "name": "iJobBoard"},
-               "to": [{"email_address": {"address": to}}],
-               "reply_to": [{"address": app.config["MAIL_REPLY_TO"]}],
-               "subject": subject, "textbody": text}
-    worker = threading.Thread(target=_deliver, args=(app, message, kind), daemon=True)
+    worker = threading.Thread(target=_deliver, args=(app, _message(app, to, subject, text), kind), daemon=True)
     worker.start()
     if wait:
         worker.join(TIMEOUT_SECONDS + 1)
     return True
 
 
-FOOTER = ("iJobBoard · CodeDiggs LLC, PO Box 52, Bloomfield, NJ 07003\n"
+def send_now(to, subject, text, kind):
+    """Send one email in this thread and report whether the mail service accepted it.
+
+    For scheduled reminders, which record a send only once it went out, so a failure is retried next run.
+    """
+    app = current_app._get_current_object()
+    if not configured(app):
+        return False
+    try:
+        _post(app.config["ZEPTOMAIL_API_URL"], app.config["ZEPTOMAIL_TOKEN"], _message(app, to, subject, text))
+        return True
+    except Exception as error:  # noqa: BLE001 - reported without addresses, retried on the next run
+        app.logger.warning("Outbound %s email failed: %s", kind, type(error).__name__)
+        return False
+
+
+ADDRESS = "iJobBoard · CodeDiggs LLC, PO Box 52, Bloomfield, NJ 07003"
+FOOTER = (ADDRESS + "\n"
           "You get this email because you have a listing on iJobBoard. To stop application alerts, reply to this email.")
 
 
@@ -64,3 +84,28 @@ def application_alert(owner_email, title, applied_at, count, ends_at, wait=False
             "and open Applicants under My placements.\n\n"
             f"Your listing runs until {_date(ends_at)}.\n\n{FOOTER}\n")
     return send(owner_email, f"New application for {title}", text, "application alert", wait=wait)
+
+
+def ending_reminder(owner_email, title, ends_at, count):
+    """Tell an employer their paid listing leaves the board soon. Sent once per placement."""
+    plural = "application" if count == 1 else "applications"
+    text = (f"Hello,\n\nYour listing \"{title}\" on iJobBoard ends on {_date(ends_at)}. "
+            f"So far it has {count} {plural}.\n\n"
+            "After that date it leaves the board and no one can apply. The applications you received stay "
+            "under My placements for 12 months after the listing ends. To keep the job on the board, buy a new "
+            "placement at ijoboard.com/?view=employer.\n\n"
+            f"{ADDRESS}\nYou get this email because you have a listing on iJobBoard. "
+            "To stop these reminders, reply to this email.\n")
+    return send_now(owner_email, f"Your listing ends on {_date(ends_at)}: {title}", text, "listing ending reminder")
+
+
+def resume_deletion_notice(seeker_email, deletes_on):
+    """Tell a job seeker their profile résumé will be deleted after 24 months without a sign-in."""
+    text = ("Hello,\n\nYou have not signed in to your iJobBoard account for almost two years. "
+            f"As our privacy notice says, we will delete the résumé saved in your profile on {_date(deletes_on)}.\n\n"
+            "To keep it, sign in at ijoboard.com/?view=account before then. Your account itself stays, "
+            "and applications you already sent are not affected.\n\n"
+            "You can also delete your résumé or your whole account yourself at any time.\n\n"
+            f"{ADDRESS}\nYou get this email once, because you saved a résumé on iJobBoard.\n")
+    return send_now(seeker_email, "Your iJobBoard résumé will be deleted on " + _date(deletes_on), text,
+                    "résumé deletion notice")
