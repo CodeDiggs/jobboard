@@ -602,5 +602,11 @@
   "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.": "求職者アカウントはお住まいの国ではまだご利用いただけません。各掲載元のサイトからは引き続き応募できます。",
   "I do not live in the EU, the UK or Vietnam.": "私はEU、英国、ベトナムに住んでいません。",
   "Confirm that you do not live in the EU, the UK or Vietnam.": "EU、英国、ベトナムに住んでいないことを確認してください。",
-  "Applications through iJobBoard are not available in your country yet.": "iJobBoardを通じた応募は、お住まいの国ではまだご利用いただけません。"
+  "Applications through iJobBoard are not available in your country yet.": "iJobBoardを通じた応募は、お住まいの国ではまだご利用いただけません。",
+  "Pay {amount}": "{amount}を支払う",
+  "How it works": "ご利用の流れ",
+  "Save your listing as a draft. You can edit it until you pay.": "求人を下書きとして保存します。支払いまでは編集できます。",
+  "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Stripeが支払いを確認するとすぐに掲載が始まり、表示された日数のあいだ掲載されます。",
+  "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "応募と履歴書は「自分の掲載広告」に届きます。請求書や領収書もそこにあります。",
+  "You can end a placement early. Unused time is not refunded.": "掲載は途中で終了できます。未使用の期間は返金されません。"
 }

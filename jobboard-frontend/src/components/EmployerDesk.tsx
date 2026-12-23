@@ -144,8 +144,8 @@ function MyPlacements({ identity, offers, version, editingId, onEdit, onModeChan
         <div className="record-actions">{o.status === "draft" &&
           <button className="secondary-button" disabled={!!busy} onClick={() => { setError(""); onEdit(o); }}>{t("Edit draft")}</button>}
           {["draft", "pending"].includes(o.status) &&
-          <button className="secondary-button" disabled={editingId === o.id || !offers?.checkout_ready || !offers.checkout_mode || !!o.checkout_hold || !!busy}
-            onClick={() => void action(o, "checkout")}>{t("Open checkout")}</button>}
+          <button className="primary-button" disabled={editingId === o.id || !offers?.checkout_ready || !offers.checkout_mode || !!o.checkout_hold || !!busy}
+            onClick={() => void action(o, "checkout")}>{t("Pay {amount}", { amount: money(o.amount, language) })}</button>}
           {o.has_payment_document && <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling(o)}>{t("Invoice or receipt")}</button>}
           {o.status === "active" && o.job_id && o.country && <CopyJobLink id={o.job_id} country={o.country} />}
           {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>{t("Applicants")}</button>}
@@ -185,6 +185,12 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
         <button key={p.id} className="tier" aria-pressed={p.id === plan?.id} onClick={() => choosePlan(p.id)}>
           <span className="tier-name">{known(p.name)}</span><strong>{money(p.amount, language)}</strong><span className="tier-duration">{t("{count} days", { count: p.days })}</span><p>{known(p.description)}</p>
         </button>)}</div>
+      <details className="employer-howto"><summary>{t("How it works")}</summary><ul>
+        <li>{t("Save your listing as a draft. You can edit it until you pay.")}</li>
+        <li>{t("Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.")}</li>
+        <li>{t("Applications and résumés arrive in My placements. Your invoice or receipt is there too.")}</li>
+        <li>{t("You can end a placement early. Unused time is not refunded.")}</li>
+      </ul></details>
       {offers.data && !offers.data.public_preview && !offers.data.checkout_ready && <p className="merchant-note">{t("Checkout is awaiting merchant setup. Employers can save drafts now.")}</p>}
       {offers.data?.checkout_mode === "test" && <p className="merchant-note" role="status">{t("Stripe test mode is active. Use a test payment method. No money is collected.")}</p>}
       {previousOffers && offers.data?.checkout_mode === "live" && <p className="merchant-note" role="alert">{t("Checkout is now live. Paying will charge your payment method.")}</p>}

@@ -602,5 +602,11 @@
   "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.": "Tài khoản người tìm việc chưa khả dụng tại quốc gia của bạn. Bạn vẫn có thể ứng tuyển trên trang của từng nhà đăng tin.",
   "I do not live in the EU, the UK or Vietnam.": "Tôi không sống ở EU, Vương quốc Anh hoặc Việt Nam.",
   "Confirm that you do not live in the EU, the UK or Vietnam.": "Xác nhận rằng bạn không sống ở EU, Vương quốc Anh hoặc Việt Nam.",
-  "Applications through iJobBoard are not available in your country yet.": "Ứng tuyển qua iJobBoard chưa khả dụng tại quốc gia của bạn."
+  "Applications through iJobBoard are not available in your country yet.": "Ứng tuyển qua iJobBoard chưa khả dụng tại quốc gia của bạn.",
+  "Pay {amount}": "Thanh toán {amount}",
+  "How it works": "Cách hoạt động",
+  "Save your listing as a draft. You can edit it until you pay.": "Lưu tin tuyển dụng dưới dạng bản nháp. Bạn có thể chỉnh sửa cho đến khi thanh toán.",
+  "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Tin của bạn được đăng ngay khi Stripe xác nhận thanh toán và hiển thị trong số ngày đã nêu.",
+  "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "Hồ sơ ứng tuyển và CV được gửi về mục Tin đăng của tôi. Hóa đơn hoặc biên nhận cũng ở đó.",
+  "You can end a placement early. Unused time is not refunded.": "Bạn có thể kết thúc tin đăng sớm. Thời gian chưa dùng không được hoàn tiền."
 }

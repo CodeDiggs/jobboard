@@ -602,5 +602,11 @@
   "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.": "您所在的國家/地區暫不提供求職者帳戶。您仍可在各發布方的網站上應徵。",
   "I do not live in the EU, the UK or Vietnam.": "我不居住在歐盟、英國或越南。",
   "Confirm that you do not live in the EU, the UK or Vietnam.": "請確認您不居住在歐盟、英國或越南。",
-  "Applications through iJobBoard are not available in your country yet.": "您所在的國家/地區暫不支援透過 iJobBoard 應徵。"
+  "Applications through iJobBoard are not available in your country yet.": "您所在的國家/地區暫不支援透過 iJobBoard 應徵。",
+  "Pay {amount}": "支付 {amount}",
+  "How it works": "使用流程",
+  "Save your listing as a draft. You can edit it until you pay.": "將職缺儲存為草稿。付款前可隨時編輯。",
+  "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Stripe 確認付款後，您的刊登會立即上線，並依顯示的天數展示。",
+  "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "應徵與履歷會進入「我的廣告」，發票或收據也在那裡。",
+  "You can end a placement early. Unused time is not refunded.": "您可以提前結束刊登。未使用的時間不予退款。"
 }

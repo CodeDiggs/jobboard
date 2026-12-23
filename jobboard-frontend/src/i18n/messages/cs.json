@@ -602,5 +602,11 @@
   "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.": "Účty pro uchazeče zatím ve vaší zemi nejsou k dispozici. Stále se můžete ucházet o práci na webu každého vydavatele.",
   "I do not live in the EU, the UK or Vietnam.": "Nežiji v EU, ve Spojeném království ani ve Vietnamu.",
   "Confirm that you do not live in the EU, the UK or Vietnam.": "Potvrďte, že nežijete v EU, ve Spojeném království ani ve Vietnamu.",
-  "Applications through iJobBoard are not available in your country yet.": "Žádosti přes iJobBoard zatím ve vaší zemi nejsou k dispozici."
+  "Applications through iJobBoard are not available in your country yet.": "Žádosti přes iJobBoard zatím ve vaší zemi nejsou k dispozici.",
+  "Pay {amount}": "Zaplatit {amount}",
+  "How it works": "Jak to funguje",
+  "Save your listing as a draft. You can edit it until you pay.": "Uložte inzerát jako koncept. Upravovat ho můžete až do zaplacení.",
+  "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Umístění se zveřejní, jakmile Stripe potvrdí platbu, a běží po uvedený počet dní.",
+  "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "Žádosti a životopisy najdete v sekci Moje inzerce. Najdete tam i fakturu nebo účtenku.",
+  "You can end a placement early. Unused time is not refunded.": "Umístění můžete ukončit předčasně. Nevyužitá doba se nevrací."
 }

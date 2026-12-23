@@ -602,5 +602,11 @@
   "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.": "Akaun pencari kerja belum tersedia di negara anda. Anda masih boleh memohon di laman setiap penerbit.",
   "I do not live in the EU, the UK or Vietnam.": "Saya tidak tinggal di EU, UK atau Vietnam.",
   "Confirm that you do not live in the EU, the UK or Vietnam.": "Sahkan bahawa anda tidak tinggal di EU, UK atau Vietnam.",
-  "Applications through iJobBoard are not available in your country yet.": "Permohonan melalui iJobBoard belum tersedia di negara anda."
+  "Applications through iJobBoard are not available in your country yet.": "Permohonan melalui iJobBoard belum tersedia di negara anda.",
+  "Pay {amount}": "Bayar {amount}",
+  "How it works": "Cara ia berfungsi",
+  "Save your listing as a draft. You can edit it until you pay.": "Simpan iklan anda sebagai draf. Anda boleh menyuntingnya sehingga anda membayar.",
+  "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Penempatan anda disiarkan sebaik sahaja Stripe mengesahkan pembayaran, dan berjalan mengikut bilangan hari yang ditunjukkan.",
+  "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "Permohonan dan resume masuk ke Iklan saya. Invois atau resit anda juga ada di sana.",
+  "You can end a placement early. Unused time is not refunded.": "Anda boleh menamatkan penempatan lebih awal. Masa yang tidak digunakan tidak dikembalikan."
 }

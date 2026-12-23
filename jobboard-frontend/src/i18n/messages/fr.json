@@ -602,5 +602,11 @@
   "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.": "Les comptes candidats ne sont pas encore disponibles dans votre pays. Vous pouvez toujours postuler sur le site de chaque éditeur.",
   "I do not live in the EU, the UK or Vietnam.": "Je ne vis pas dans l’UE, au Royaume-Uni ni au Vietnam.",
   "Confirm that you do not live in the EU, the UK or Vietnam.": "Confirmez que vous ne vivez pas dans l’UE, au Royaume-Uni ni au Vietnam.",
-  "Applications through iJobBoard are not available in your country yet.": "Les candidatures via iJobBoard ne sont pas encore disponibles dans votre pays."
+  "Applications through iJobBoard are not available in your country yet.": "Les candidatures via iJobBoard ne sont pas encore disponibles dans votre pays.",
+  "Pay {amount}": "Payer {amount}",
+  "How it works": "Comment ça marche",
+  "Save your listing as a draft. You can edit it until you pay.": "Enregistrez votre annonce comme brouillon. Vous pouvez la modifier jusqu’au paiement.",
+  "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Votre emplacement est publié dès que Stripe confirme le paiement, pour le nombre de jours indiqué.",
+  "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "Les candidatures et les CV arrivent dans Mes annonces, avec votre facture ou votre reçu.",
+  "You can end a placement early. Unused time is not refunded.": "Vous pouvez mettre fin à un emplacement plus tôt. Le temps non utilisé n’est pas remboursé."
 }

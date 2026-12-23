@@ -110,7 +110,7 @@ def create_session(sessions, client, order, base):
     attempt = order.attempt
     meta = {"placement": order.id, "attempt": str(attempt)}
     line = {"currency": "usd", "unit_amount": order.amount,
-            "product_data": {"name": "CodeDiggs Job Board · " + PLANS[order.plan][0]}}
+            "product_data": {"name": "iJobBoard · " + PLANS[order.plan][0]}}
     common = {"mode": "payment", "client_reference_id": order.id, "metadata": meta,
               "success_url": base + "&checkout=return", "cancel_url": base + "&checkout=cancel"}
     options = {"idempotency_key": f"placement-{order.id}-{attempt}"}

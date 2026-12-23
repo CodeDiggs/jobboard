@@ -101,6 +101,8 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertEqual(r.json, {"url": session["url"]})
             params = sessions.create.call_args.args[0]
             self.assertEqual(params["line_items"][0]["price_data"]["unit_amount"], order["amount"])
+            # Buyers see the brand they found us under on the checkout page and receipt.
+            self.assertTrue(params["line_items"][0]["price_data"]["product_data"]["name"].startswith("iJobBoard · "))
             self.assertEqual(params["mode"], "payment")
             self.assertEqual(params["customer"], "cus_purchaser")
             self.assertEqual(params["invoice_creation"], {"enabled": True, "invoice_data": {"metadata": params["metadata"]}})
