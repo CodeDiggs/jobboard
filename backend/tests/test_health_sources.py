@@ -35,18 +35,18 @@ class SourceFreshnessTests(unittest.TestCase):
         self.assertEqual((body["status"], body["stale"], body["checked"]), ("ok", [], len(self.sources)))
         self.assertIn("eucareers", body["sources"])
         self.assertIn("rcnbq", body["sources"])
-        self.assertEqual(body["sources"]["eucareers"]["interval_minutes"], 15)
+        self.assertEqual(body["sources"]["eucareers"]["interval_minutes"], 30)
         self.assertIn("no-store", response.headers["Cache-Control"])
 
     def test_a_feed_that_stops_publishing_is_stale_after_two_missed_refreshes(self):
-        # 15-minute feed: two intervals plus an hour of slack is 90 minutes.
-        self.age("eucareers", 89)
+        # 30-minute feed: two intervals plus an hour of slack is 120 minutes.
+        self.age("eucareers", 119)
         self.assertEqual(self.client.get("/health/sources").json["stale"], [])
-        self.age("eucareers", 91)
+        self.age("eucareers", 121)
         body = self.client.get("/health/sources").json
         self.assertEqual((body["status"], body["stale"]), ("stale", ["eucareers"]))
         self.assertEqual(body["sources"]["eucareers"]["status"], "stale")
-        self.assertGreaterEqual(body["sources"]["eucareers"]["age_minutes"], 91)
+        self.assertGreaterEqual(body["sources"]["eucareers"]["age_minutes"], 121)
 
     def test_a_feed_with_no_publication_is_reported_as_never(self):
         with self.app.app_context():

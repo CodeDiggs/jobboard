@@ -53,9 +53,10 @@
         <div class="faq-answer"><p>{{ item.a[content_language] }}</p>
           {% if item.id in ("search", "apply", "available") %}<p><a href="/">{{ ui.browse }}</a></p>{% endif %}
           {% if item.id in ("account", "resume", "after", "private", "withdraw") %}<p><a href="/?view=account">{{ ui.account }}</a></p>{% endif %}
-          {% if item.id in ("can-work", "permit", "offer", "sponsorship", "apply-before", "status", "family", "directory", "changes") %}<p><a href="/boards/visas">{{ ui.visa }}</a>{% if item.id == "changes" %} · <a href="/boards/visas/updates">{{ ui.updates }}</a>{% endif %}</p>{% endif %}
+          {% if item.id in ("can-work", "permit", "offer", "sponsorship", "apply-before", "status", "family", "directory", "visa-contact", "changes") %}<p><a href="/boards/visas">{{ ui.visa }}</a>{% if item.id == "changes" %} · <a href="/boards/visas/updates">{{ ui.updates }}</a>{% endif %}</p>{% endif %}
           {% if item.id in ("employer-services", "post-job") %}<p><a href="/?view=employer">{{ ui.employers }}</a></p>{% endif %}
-          {% if item.id in ("report", "impersonation", "scam-response", "help") %}<p><a href="mailto:support@ijoboard.com">{{ ui.support }}</a></p>{% endif %}
+          {% if item.id == "delete" %}<p><a href="/privacy">{{ ui.privacy }}</a></p>{% endif %}
+          {% if item.id in ("report", "impersonation", "scam-response", "visa-contact", "help") %}<p><a href="mailto:support@ijoboard.com">{{ ui.support }}</a></p>{% endif %}
         </div>
       </details>
       {% endfor %}
