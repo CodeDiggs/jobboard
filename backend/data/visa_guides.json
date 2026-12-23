@@ -1398,6 +1398,22 @@
           "Sec. 10. Effective Date",
           "January 1, 2026"
         ]
+      },
+      {
+        "id": "us-l2-work",
+        "url": "https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/70-evidence-of-employment-authorization-for-certain-categories/79-other-temporary-workers/792-l-nonimmigrant-status",
+        "heading": "USCIS Handbook for Employers M-274, 7.9.2 L nonimmigrant status (L-2S spouses)",
+        "anchor": "employment authorized incident to their status",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "us-h4-work",
+        "url": "https://www.ecfr.gov/current/title-8/section-214.2#p-214.2(h)(9)(iv)",
+        "heading": "8 CFR 214.2(h)(9)(iv) — H-4 dependents and employment authorization",
+        "anchor": "H-4 dependents",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -1494,15 +1510,17 @@
         "id": "us-work",
         "topic": "work",
         "text": {
-          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category.",
-          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể."
+          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category. Family members do not automatically share the worker's right to work. L-2 spouses are employment authorized incident to status, and an I-94 showing L-2S is acceptable proof. H-4 status does not allow work by itself; an H-4 spouse of an H-1B worker may apply for an employment authorization document only if the H-1B worker has an approved immigrant petition (Form I-140) or an AC21 extension of H-1B stay.",
+          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể. Thân nhân không tự động có quyền làm việc như người lao động chính. Vợ hoặc chồng diện L-2 được phép làm việc theo tình trạng cư trú, và tờ I-94 ghi L-2S là giấy tờ chứng minh hợp lệ. Tình trạng H-4 tự nó không cho phép làm việc; vợ hoặc chồng diện H-4 của người lao động H-1B chỉ được xin giấy phép làm việc (EAD) nếu người H-1B đã có đơn bảo lãnh định cư (mẫu I-140) được chấp thuận hoặc được gia hạn H-1B theo luật AC21."
         },
         "sources": [
           "us-worker",
           "us-search",
           "us-stay",
           "us-restrictions",
-          "us-proclamation-10998-gpo"
+          "us-proclamation-10998-gpo",
+          "us-l2-work",
+          "us-h4-work"
         ],
         "locators": {
           "us-proclamation-10998-gpo": {
@@ -2197,6 +2215,14 @@
         "anchor": "10 April 2026",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "de-family-work",
+        "url": "https://www.make-it-in-germany.com/en/visa-recognition/family-reunification/spouses-joining-non-eu-citizens",
+        "heading": "Make it in Germany (Federal Government portal) — spouses joining non-EU citizens",
+        "anchor": "entitled to take up employment",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -2274,8 +2300,8 @@
         "id": "de-work",
         "topic": "work",
         "text": {
-          "en": "EU/EEA and Swiss citizens generally have separate free-movement rights. Other applicants usually need a suitable national visa before moving and a work-authorized residence title; section 41 of the Residence Ordinance allows specified nationalities to apply after entering, but does not automatically grant work permission. Sections 18, 18a and 18b cover skilled workers with recognized vocational or academic qualifications and a genuine skilled job offer. Approval from the Federal Employment Agency may be required; regulated professions may require licensing. Employers must check the employee's authorization, retain required evidence and notify the authority of qualifying early termination. The EU Blue Card has separate offer and salary rules: until 31 December 2026 the statutory formula of 50% of the EUR 101,400 pension ceiling gives EUR 50,700 annually and the qualifying lower 45.3% threshold is EUR 45,934.20; from 1 January 2027 the ceiling of EUR 106,200 gives EUR 53,100 and EUR 48,108.60, subject to the applicable criteria and approvals. Confirm the applicable year's threshold before applying.",
-          "vi": "Công dân EU/EEA và Thụy Sĩ thường có quyền tự do di chuyển theo quy định riêng. Những người khác thường cần thị thực quốc gia phù hợp trước khi sang Đức và tư cách cư trú cho phép lao động; Điều 41 của Quy định cư trú cho phép một số quốc tịch nộp hồ sơ sau khi nhập cảnh nhưng không tự tạo quyền làm việc. Điều 18, 18a và 18b quy định diện lao động có trình độ với bằng nghề hoặc bằng đại học được công nhận và lời mời làm việc thật phù hợp chuyên môn. Có thể cần sự đồng ý của Cơ quan Việc làm Liên bang; nghề thuộc diện quản lý có thể cần giấy phép hành nghề. Doanh nghiệp phải kiểm tra quyền lao động, lưu giấy tờ theo quy định và thông báo cơ quan có thẩm quyền khi việc làm thuộc diện phải thông báo chấm dứt sớm. Thẻ Xanh EU có tiêu chí riêng về lời mời và mức lương: đến hết ngày 31/12/2026, công thức 50% của mức trần đóng bảo hiểm hưu trí 101.400 EUR cho kết quả 50.700 EUR mỗi năm và ngưỡng thấp hơn 45,3% là 45.934,20 EUR cho người đủ điều kiện; từ ngày 01/01/2027, mức trần 106.200 EUR cho kết quả 53.100 EUR và 48.108,60 EUR, tùy tiêu chí và phê duyệt áp dụng. Hãy xác nhận ngưỡng lương của năm nộp hồ sơ."
+          "en": "EU/EEA and Swiss citizens generally have separate free-movement rights. Other applicants usually need a suitable national visa before moving and a work-authorized residence title; section 41 of the Residence Ordinance allows specified nationalities to apply after entering, but does not automatically grant work permission. Sections 18, 18a and 18b cover skilled workers with recognized vocational or academic qualifications and a genuine skilled job offer. Approval from the Federal Employment Agency may be required; regulated professions may require licensing. Employers must check the employee's authorization, retain required evidence and notify the authority of qualifying early termination. The EU Blue Card has separate offer and salary rules: until 31 December 2026 the statutory formula of 50% of the EUR 101,400 pension ceiling gives EUR 50,700 annually and the qualifying lower 45.3% threshold is EUR 45,934.20; from 1 January 2027 the ceiling of EUR 106,200 gives EUR 53,100 and EUR 48,108.60, subject to the applicable criteria and approvals. Confirm the applicable year's threshold before applying. A spouse or registered partner joining a non-EU skilled worker may work without restriction once their residence permit is issued.",
+          "vi": "Công dân EU/EEA và Thụy Sĩ thường có quyền tự do di chuyển theo quy định riêng. Những người khác thường cần thị thực quốc gia phù hợp trước khi sang Đức và tư cách cư trú cho phép lao động; Điều 41 của Quy định cư trú cho phép một số quốc tịch nộp hồ sơ sau khi nhập cảnh nhưng không tự tạo quyền làm việc. Điều 18, 18a và 18b quy định diện lao động có trình độ với bằng nghề hoặc bằng đại học được công nhận và lời mời làm việc thật phù hợp chuyên môn. Có thể cần sự đồng ý của Cơ quan Việc làm Liên bang; nghề thuộc diện quản lý có thể cần giấy phép hành nghề. Doanh nghiệp phải kiểm tra quyền lao động, lưu giấy tờ theo quy định và thông báo cơ quan có thẩm quyền khi việc làm thuộc diện phải thông báo chấm dứt sớm. Thẻ Xanh EU có tiêu chí riêng về lời mời và mức lương: đến hết ngày 31/12/2026, công thức 50% của mức trần đóng bảo hiểm hưu trí 101.400 EUR cho kết quả 50.700 EUR mỗi năm và ngưỡng thấp hơn 45,3% là 45.934,20 EUR cho người đủ điều kiện; từ ngày 01/01/2027, mức trần 106.200 EUR cho kết quả 53.100 EUR và 48.108,60 EUR, tùy tiêu chí và phê duyệt áp dụng. Hãy xác nhận ngưỡng lương của năm nộp hồ sơ. Vợ, chồng hoặc người bạn đời đã đăng ký đi theo người lao động có tay nghề ngoài EU được làm việc không hạn chế sau khi được cấp giấy phép cư trú."
         },
         "sources": [
           "de-residence-entry",
@@ -2284,7 +2310,8 @@
           "de-work-rights",
           "de-blue-card",
           "de-social-threshold-2026",
-          "de-social-threshold-2027"
+          "de-social-threshold-2027",
+          "de-family-work"
         ],
         "locators": {}
       },
@@ -2488,6 +2515,14 @@
         "anchor": "10 April 2026",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "nl-partner-work",
+        "url": "https://ind.nl/en/residence-permits/family-and-partner/residence-permit-for-partner/residence-permit-rights-and-obligations",
+        "heading": "IND — residence permit for partner: rights and obligations, work",
+        "anchor": "Work",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -2566,8 +2601,8 @@
         "id": "nl-work",
         "topic": "work",
         "text": {
-          "en": "EU/EEA and Swiss nationals generally do not require a Dutch work permit. Other workers may need TWV for short work, a combined GVVA residence/work permit for longer ordinary employment, or a specialist residence route. The highly skilled migrant route normally requires a recognized IND sponsor, employment contract and market-rate pay. The gross monthly income thresholds excluding holiday pay are, until 31 December 2026, EUR 5,942 for age 30 or older, EUR 4,357 below 30 and EUR 3,122 where the reduced criterion applies; from 1 January 2027 the IND's published amounts are EUR 6,168, EUR 4,523 and EUR 3,241; exceptions exist. The EU Blue Card is separate: employer recognition is not compulsory, and its standard and qualifying reduced thresholds are EUR 5,942 and EUR 4,754 until 31 December 2026, and EUR 6,168 and EUR 4,935 from 1 January 2027. The rules for the application date, age, qualifications and employer changes matter. Employers have reporting and recordkeeping obligations and must obtain applicable permission before work starts. Check the IND's current thresholds and actual work rights; a vacancy does not establish sponsorship. For an ordinary GVVA, both the residence card and the accompanying document specifying the employer and conditions are required before starting the approved job. Changing employer normally requires a new residence application. Continuing the same work during a renewal is subject to separate timing and residence-endorsement requirements.",
-          "vi": "Công dân EU/EEA và Thụy Sĩ thường không cần giấy phép lao động Hà Lan. Những người khác có thể cần TWV cho công việc ngắn hạn, giấy phép GVVA kết hợp cư trú và lao động cho việc làm thông thường dài hạn, hoặc diện cư trú chuyên biệt. Diện lao động trình độ cao thường yêu cầu doanh nghiệp bảo lãnh được IND công nhận, hợp đồng lao động và mức lương phù hợp thị trường. Ngưỡng thu nhập gộp hằng tháng, chưa tính tiền nghỉ phép, đến hết ngày 31/12/2026 là 5.942 EUR cho người từ 30 tuổi trở lên, 4.357 EUR cho người dưới 30 tuổi và 3.122 EUR nếu đủ điều kiện áp dụng mức giảm; từ ngày 01/01/2027, mức IND công bố là 6.168 EUR, 4.523 EUR và 3.241 EUR; có ngoại lệ. Thẻ Xanh EU là diện riêng: doanh nghiệp không bắt buộc phải được công nhận là đơn vị bảo lãnh, với ngưỡng thông thường và mức giảm đủ điều kiện là 5.942 và 4.754 EUR đến hết ngày 31/12/2026, và 6.168 và 4.935 EUR từ ngày 01/01/2027. Cần xét ngày nộp hồ sơ, độ tuổi, trình độ và việc đổi doanh nghiệp. Doanh nghiệp có nghĩa vụ thông báo, lưu hồ sơ và phải có giấy phép phù hợp trước khi người lao động bắt đầu làm việc. Hãy tra ngưỡng IND hiện hành và quyền lao động thực tế; tin tuyển dụng không đồng nghĩa có bảo lãnh. Với GVVA thông thường, phải nhận được cả thẻ cư trú và giấy tờ kèm theo ghi rõ doanh nghiệp, điều kiện làm việc trước khi bắt đầu công việc được chấp thuận. Đổi doanh nghiệp thường phải nộp hồ sơ cư trú mới. Việc tiếp tục làm cùng công việc trong lúc chờ gia hạn còn tùy điều kiện về thời điểm nộp hồ sơ và giấy xác nhận quyền cư trú, lao động."
+          "en": "EU/EEA and Swiss nationals generally do not require a Dutch work permit. Other workers may need TWV for short work, a combined GVVA residence/work permit for longer ordinary employment, or a specialist residence route. The highly skilled migrant route normally requires a recognized IND sponsor, employment contract and market-rate pay. The gross monthly income thresholds excluding holiday pay are, until 31 December 2026, EUR 5,942 for age 30 or older, EUR 4,357 below 30 and EUR 3,122 where the reduced criterion applies; from 1 January 2027 the IND's published amounts are EUR 6,168, EUR 4,523 and EUR 3,241; exceptions exist. The EU Blue Card is separate: employer recognition is not compulsory, and its standard and qualifying reduced thresholds are EUR 5,942 and EUR 4,754 until 31 December 2026, and EUR 6,168 and EUR 4,935 from 1 January 2027. The rules for the application date, age, qualifications and employer changes matter. Employers have reporting and recordkeeping obligations and must obtain applicable permission before work starts. Check the IND's current thresholds and actual work rights; a vacancy does not establish sponsorship. For an ordinary GVVA, both the residence card and the accompanying document specifying the employer and conditions are required before starting the approved job. Changing employer normally requires a new residence application. Continuing the same work during a renewal is subject to separate timing and residence-endorsement requirements. A partner's right to work depends on the main permit: partners of highly skilled migrants, EU Blue Card holders, researchers, intra-corporate transferees and essential start-up staff are free to work; partners of single permit (GVVA) holders may work only if the employer has a work permit (TWV); partners of students may not work.",
+          "vi": "Công dân EU/EEA và Thụy Sĩ thường không cần giấy phép lao động Hà Lan. Những người khác có thể cần TWV cho công việc ngắn hạn, giấy phép GVVA kết hợp cư trú và lao động cho việc làm thông thường dài hạn, hoặc diện cư trú chuyên biệt. Diện lao động trình độ cao thường yêu cầu doanh nghiệp bảo lãnh được IND công nhận, hợp đồng lao động và mức lương phù hợp thị trường. Ngưỡng thu nhập gộp hằng tháng, chưa tính tiền nghỉ phép, đến hết ngày 31/12/2026 là 5.942 EUR cho người từ 30 tuổi trở lên, 4.357 EUR cho người dưới 30 tuổi và 3.122 EUR nếu đủ điều kiện áp dụng mức giảm; từ ngày 01/01/2027, mức IND công bố là 6.168 EUR, 4.523 EUR và 3.241 EUR; có ngoại lệ. Thẻ Xanh EU là diện riêng: doanh nghiệp không bắt buộc phải được công nhận là đơn vị bảo lãnh, với ngưỡng thông thường và mức giảm đủ điều kiện là 5.942 và 4.754 EUR đến hết ngày 31/12/2026, và 6.168 và 4.935 EUR từ ngày 01/01/2027. Cần xét ngày nộp hồ sơ, độ tuổi, trình độ và việc đổi doanh nghiệp. Doanh nghiệp có nghĩa vụ thông báo, lưu hồ sơ và phải có giấy phép phù hợp trước khi người lao động bắt đầu làm việc. Hãy tra ngưỡng IND hiện hành và quyền lao động thực tế; tin tuyển dụng không đồng nghĩa có bảo lãnh. Với GVVA thông thường, phải nhận được cả thẻ cư trú và giấy tờ kèm theo ghi rõ doanh nghiệp, điều kiện làm việc trước khi bắt đầu công việc được chấp thuận. Đổi doanh nghiệp thường phải nộp hồ sơ cư trú mới. Việc tiếp tục làm cùng công việc trong lúc chờ gia hạn còn tùy điều kiện về thời điểm nộp hồ sơ và giấy xác nhận quyền cư trú, lao động. Quyền làm việc của người bạn đời phụ thuộc vào giấy phép của người chính: bạn đời của người di cư tay nghề cao, người có Thẻ Xanh EU, nhà nghiên cứu, người điều chuyển nội bộ doanh nghiệp và nhân sự thiết yếu của doanh nghiệp khởi nghiệp được tự do làm việc; bạn đời của người có giấy phép kết hợp (GVVA) chỉ được làm việc nếu chủ lao động có giấy phép lao động (TWV); bạn đời của sinh viên không được làm việc."
         },
         "sources": [
           "nl-work-permits-body",
@@ -2575,7 +2610,8 @@
           "nl-blue-card-v2",
           "nl-single-permit-v2",
           "nl-income",
-          "nl-2027-amounts"
+          "nl-2027-amounts",
+          "nl-partner-work"
         ],
         "locators": {}
       },
@@ -2786,6 +2822,14 @@
         "anchor": "10 April 2026",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "se-family-work",
+        "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/family-of-an-employee-or-self-employed-person-who-apply-afterwards.html",
+        "heading": "Migrationsverket — family of an employee or self-employed person; permit to work",
+        "anchor": "you will be granted a permit to work",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -2867,15 +2911,16 @@
         "id": "se-work",
         "topic": "work",
         "text": {
-          "en": "Non-EU/EEA workers generally require permission for the employment before starting, unless exempt. The standard employee route requires a signed contract, industry or collectively agreed terms and employer insurance. Employers normally advertise the position for at least ten days across Sweden, the EU/EEA and Switzerland before signing and initiating the application. A permit may last up to two years, limited by the contract and passport. The general salary rule changed on 1 June 2026; the transition for renewal of older permits ended on 1 December 2026. For applications from 16 June 2026 subject to the new requirement, the normal floor is 90% of median pay (SEK 34,470 monthly); qualifying exempt groups generally need 75% (SEK 28,725). Customary pay may be higher. Forest berry pickers and personal assistants are excluded from the ordinary route. Check current salary, occupation, applicable exceptions and date-specific rules. A vacancy alone is not sponsorship.",
-          "vi": "Người lao động ngoài EU/EEA thường cần được phép làm công việc đó trước khi bắt đầu, trừ diện miễn. Diện thông thường yêu cầu hợp đồng có chữ ký, điều kiện phù hợp thông lệ ngành hoặc thỏa ước tập thể và bảo hiểm do doanh nghiệp mua. Doanh nghiệp thường phải đăng tuyển ít nhất mười ngày tại Thụy Điển, EU/EEA và Thụy Sĩ trước khi ký hợp đồng và khởi tạo hồ sơ. Giấy phép có thể tối đa hai năm, tùy thời hạn hợp đồng và hộ chiếu. Quy định lương chung thay đổi ngày 01/06/2026; giai đoạn chuyển tiếp gia hạn giấy phép cũ kết thúc ngày 01/12/2026. Với hồ sơ nộp từ ngày 16/06/2026 thuộc quy định mới, mức thông thường là 90% lương trung vị (34.470 SEK mỗi tháng); nhóm đủ điều kiện miễn ngưỡng chung thường cần 75% (28.725 SEK). Lương theo thông lệ có thể cao hơn. Nghề hái quả mọng trong rừng và nghề trợ lý cá nhân không thuộc diện lao động thông thường. Hãy kiểm tra mức lương, nghề, ngoại lệ và quy định theo ngày hiện hành. Tin tuyển dụng không đồng nghĩa có bảo lãnh."
+          "en": "Non-EU/EEA workers generally require permission for the employment before starting, unless exempt. The standard employee route requires a signed contract, industry or collectively agreed terms and employer insurance. Employers normally advertise the position for at least ten days across Sweden, the EU/EEA and Switzerland before signing and initiating the application. A permit may last up to two years, limited by the contract and passport. The general salary rule changed on 1 June 2026; the transition for renewal of older permits ended on 1 December 2026. For applications from 16 June 2026 subject to the new requirement, the normal floor is 90% of median pay (SEK 34,470 monthly); qualifying exempt groups generally need 75% (SEK 28,725). Customary pay may be higher. Forest berry pickers and personal assistants are excluded from the ordinary route. Check current salary, occupation, applicable exceptions and date-specific rules. A vacancy alone is not sponsorship. Close relatives of a person with a permit as an employee or self-employed person are granted a permit to work for as long as their residence permit lasts; this applies to adults and to children who turn at least 16 during the current year. New rules for family members apply from 1 October 2026.",
+          "vi": "Người lao động ngoài EU/EEA thường cần được phép làm công việc đó trước khi bắt đầu, trừ diện miễn. Diện thông thường yêu cầu hợp đồng có chữ ký, điều kiện phù hợp thông lệ ngành hoặc thỏa ước tập thể và bảo hiểm do doanh nghiệp mua. Doanh nghiệp thường phải đăng tuyển ít nhất mười ngày tại Thụy Điển, EU/EEA và Thụy Sĩ trước khi ký hợp đồng và khởi tạo hồ sơ. Giấy phép có thể tối đa hai năm, tùy thời hạn hợp đồng và hộ chiếu. Quy định lương chung thay đổi ngày 01/06/2026; giai đoạn chuyển tiếp gia hạn giấy phép cũ kết thúc ngày 01/12/2026. Với hồ sơ nộp từ ngày 16/06/2026 thuộc quy định mới, mức thông thường là 90% lương trung vị (34.470 SEK mỗi tháng); nhóm đủ điều kiện miễn ngưỡng chung thường cần 75% (28.725 SEK). Lương theo thông lệ có thể cao hơn. Nghề hái quả mọng trong rừng và nghề trợ lý cá nhân không thuộc diện lao động thông thường. Hãy kiểm tra mức lương, nghề, ngoại lệ và quy định theo ngày hiện hành. Tin tuyển dụng không đồng nghĩa có bảo lãnh. Người thân gần của người có giấy phép làm thuê hoặc tự kinh doanh được cấp giấy phép lao động trong suốt thời hạn giấy phép cư trú; quy định này áp dụng cho người lớn và trẻ em đủ ít nhất 16 tuổi trong năm hiện tại. Từ ngày 1 tháng 10 năm 2026, thân nhân phải theo các quy định mới."
         },
         "sources": [
           "se-employee-v2",
           "se-employer-v2",
           "se-salary",
           "se-work-rules",
-          "se-business-exempt-v2"
+          "se-business-exempt-v2",
+          "se-family-work"
         ],
         "locators": {}
       },
@@ -4608,6 +4653,14 @@
         "anchor": "Article 46",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "tw-fp-act",
+        "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=A0030295",
+        "heading": "Act for the Recruitment and Employment of Foreign Professionals (English), Article 15",
+        "anchor": "Article 15",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -4680,12 +4733,13 @@
         "id": "tw-work",
         "topic": "work",
         "text": {
-          "en": "Employers may hire foreign nationals only in the categories in Article 46, such as professional or technical work, teaching, ocean fishing, care work and other jobs designated by the central authority for national development needs. Professional permits last up to three years and may be extended. In fishing, care and those designated jobs, the total is limited to 12 years. A change of employer needs authorization and is allowed only in listed cases, such as the employer's closure or unpaid wages. If you are outside Taiwan, apply for a resident visa at a Taiwan mission with the employment permission letter. The employment period must be more than six months.",
-          "vi": "Công ty chỉ được tuyển người nước ngoài trong các ngành nghề ở Điều 46, như chuyên môn hoặc kỹ thuật, giảng dạy, đánh bắt xa bờ, chăm sóc và các công việc khác do cơ quan trung ương chỉ định để phục vụ nhu cầu phát triển. Giấy phép cho lao động chuyên môn có thời hạn tối đa ba năm và có thể gia hạn. Với đánh bắt, chăm sóc và các công việc được chỉ định, tổng thời gian làm việc tối đa là 12 năm. Muốn đổi chủ phải được cho phép, và chỉ trong các trường hợp luật liệt kê, như công ty đóng cửa hoặc không trả lương. Nếu bạn đang ở ngoài Đài Loan, hãy mang thư cho phép tuyển dụng đến cơ quan đại diện của Đài Loan để xin thị thực cư trú. Thời hạn làm việc phải trên sáu tháng."
+          "en": "Employers may hire foreign nationals only in the categories in Article 46, such as professional or technical work, teaching, ocean fishing, care work and other jobs designated by the central authority for national development needs. Professional permits last up to three years and may be extended. In fishing, care and those designated jobs, the total is limited to 12 years. A change of employer needs authorization and is allowed only in listed cases, such as the employer's closure or unpaid wages. If you are outside Taiwan, apply for a resident visa at a Taiwan mission with the employment permission letter. The employment period must be more than six months. The spouse of a foreign specialist professional or foreign senior professional who is approved to reside as a dependent may apply directly to the Ministry of Labor for a work permit, valid no longer than the dependent residence. Other family members generally need their own work permit under the rules above.",
+          "vi": "Công ty chỉ được tuyển người nước ngoài trong các ngành nghề ở Điều 46, như chuyên môn hoặc kỹ thuật, giảng dạy, đánh bắt xa bờ, chăm sóc và các công việc khác do cơ quan trung ương chỉ định để phục vụ nhu cầu phát triển. Giấy phép cho lao động chuyên môn có thời hạn tối đa ba năm và có thể gia hạn. Với đánh bắt, chăm sóc và các công việc được chỉ định, tổng thời gian làm việc tối đa là 12 năm. Muốn đổi chủ phải được cho phép, và chỉ trong các trường hợp luật liệt kê, như công ty đóng cửa hoặc không trả lương. Nếu bạn đang ở ngoài Đài Loan, hãy mang thư cho phép tuyển dụng đến cơ quan đại diện của Đài Loan để xin thị thực cư trú. Thời hạn làm việc phải trên sáu tháng. Vợ hoặc chồng của chuyên gia nước ngoài đặc biệt hoặc chuyên gia nước ngoài cao cấp, nếu được chấp thuận cư trú theo diện người phụ thuộc, có thể nộp đơn trực tiếp lên Bộ Lao động xin giấy phép làm việc, có thời hạn không quá thời hạn cư trú phụ thuộc. Các thân nhân khác thường phải có giấy phép làm việc riêng theo các quy định ở trên."
         },
         "sources": [
           "tw-esa",
-          "tw-work-visa"
+          "tw-work-visa",
+          "tw-fp-act"
         ],
         "locators": {}
       },
@@ -5018,12 +5072,13 @@
         "id": "pl-work",
         "topic": "work",
         "text": {
-          "en": "The employer applies online to the voivode, the regional governor, for a work permit. The permit lasts at most 3 years. Your pay must be no lower than that of workers doing comparable work and no lower than the national minimum wage, and your hours must be at least a quarter of full time. The permit is refused if your occupation is on the county's list of restricted occupations. With a permit you may work while staying on a visa issued for work or certain other purposes, or on a temporary residence permit, but not on a tourist visa. The employer must sign a written contract with you before you start, and give you a written version you understand if the contract is in Polish and you do not speak Polish. Citizens of EU countries and Switzerland generally need no work permit; the route above is for other nationals.",
-          "vi": "Công ty nộp hồ sơ trực tuyến lên voivode (tỉnh trưởng) để xin giấy phép lao động. Giấy phép có thời hạn tối đa 3 năm. Lương của bạn không được thấp hơn lương của người làm công việc tương đương và không thấp hơn lương tối thiểu quốc gia, và thời gian làm việc ít nhất bằng một phần tư toàn thời gian. Giấy phép bị từ chối nếu nghề của bạn nằm trong danh sách nghề bị hạn chế của huyện. Có giấy phép, bạn được làm việc khi lưu trú bằng thị thực cấp để làm việc hoặc một số mục đích khác, hoặc bằng thẻ cư trú tạm thời, nhưng không được làm khi dùng thị thực du lịch. Công ty phải ký hợp đồng bằng văn bản với bạn trước khi bạn bắt đầu làm, và nếu hợp đồng bằng tiếng Ba Lan mà bạn không biết tiếng Ba Lan thì phải đưa bạn bản viết bằng ngôn ngữ bạn hiểu. Công dân các nước EU và Thụy Sĩ thường không cần giấy phép lao động; quy trình trên dành cho công dân các nước khác."
+          "en": "The employer applies online to the voivode, the regional governor, for a work permit. The permit lasts at most 3 years. Your pay must be no lower than that of workers doing comparable work and no lower than the national minimum wage, and your hours must be at least a quarter of full time. The permit is refused if your occupation is on the county's list of restricted occupations. With a permit you may work while staying on a visa issued for work or certain other purposes, or on a temporary residence permit, but not on a tourist visa. The employer must sign a written contract with you before you start, and give you a written version you understand if the contract is in Polish and you do not speak Polish. Citizens of EU countries and Switzerland generally need no work permit; the route above is for other nationals. A family member with a temporary residence permit for family reunification (Article 159(1) of the Act on Foreigners) has free access to the labour market and needs no work permit. To bring family, a worker on an ordinary permit usually needs at least 2 years on residence permits first; EU Blue Card and intra-corporate transfer permit holders are among the exceptions.",
+          "vi": "Công ty nộp hồ sơ trực tuyến lên voivode (tỉnh trưởng) để xin giấy phép lao động. Giấy phép có thời hạn tối đa 3 năm. Lương của bạn không được thấp hơn lương của người làm công việc tương đương và không thấp hơn lương tối thiểu quốc gia, và thời gian làm việc ít nhất bằng một phần tư toàn thời gian. Giấy phép bị từ chối nếu nghề của bạn nằm trong danh sách nghề bị hạn chế của huyện. Có giấy phép, bạn được làm việc khi lưu trú bằng thị thực cấp để làm việc hoặc một số mục đích khác, hoặc bằng thẻ cư trú tạm thời, nhưng không được làm khi dùng thị thực du lịch. Công ty phải ký hợp đồng bằng văn bản với bạn trước khi bạn bắt đầu làm, và nếu hợp đồng bằng tiếng Ba Lan mà bạn không biết tiếng Ba Lan thì phải đưa bạn bản viết bằng ngôn ngữ bạn hiểu. Công dân các nước EU và Thụy Sĩ thường không cần giấy phép lao động; quy trình trên dành cho công dân các nước khác. Thân nhân có giấy phép cư trú tạm thời theo diện đoàn tụ gia đình (điều 159 khoản 1 Luật Người nước ngoài) được tự do tham gia thị trường lao động và không cần giấy phép lao động. Để bảo lãnh gia đình, người lao động có giấy phép thông thường thường phải cư trú bằng giấy phép cư trú ít nhất 2 năm trước; người có Thẻ Xanh EU hoặc giấy phép điều chuyển nội bộ doanh nghiệp là một số trường hợp ngoại lệ."
         },
         "sources": [
           "pl-work-act",
-          "pl-eu-work"
+          "pl-eu-work",
+          "pl-foreigners"
         ],
         "locators": {}
       },
@@ -5190,8 +5245,8 @@
         "id": "cz-work",
         "topic": "work",
         "text": {
-          "en": "The usual route is an employee card, applied for at the Czech embassy for a job listed in the central register of vacancies open to employee-card holders. The contract must pay at least the monthly minimum wage for at least 15 hours a week. The card lasts as long as the contract, up to 2 years. In most cases you may change employer only after 6 months, and you must tell the Interior Ministry at least 30 days before. The government caps employee card applications at each embassy, so check the cap where you would apply. At the embassy in Hanoi, for example, the cap is 200 a year, all reserved for the Key and Scientific Personnel programme. Citizens of EU countries and Switzerland generally need no work permit; the route above is for other nationals.",
-          "vi": "Cách thông thường là thẻ lao động (zaměstnanecká karta), nộp hồ sơ tại Đại sứ quán Séc cho một công việc có trong danh sách trung ương các chỗ làm dành cho người có thẻ lao động. Hợp đồng phải trả ít nhất bằng lương tối thiểu hằng tháng, với ít nhất 15 giờ mỗi tuần. Thẻ có thời hạn bằng hợp đồng, tối đa 2 năm. Trong đa số trường hợp, bạn chỉ được đổi công ty sau 6 tháng, và phải báo Bộ Nội vụ ít nhất 30 ngày trước. Chính phủ giới hạn số hồ sơ thẻ lao động tại từng đại sứ quán, nên hãy kiểm tra hạn mức nơi bạn nộp. Ví dụ, tại Đại sứ quán ở Hà Nội, hạn mức là 200 hồ sơ mỗi năm, toàn bộ dành cho Chương trình Nhân sự chủ chốt và khoa học. Công dân các nước EU và Thụy Sĩ thường không cần giấy phép lao động; quy trình trên dành cho công dân các nước khác."
+          "en": "The usual route is an employee card, applied for at the Czech embassy for a job listed in the central register of vacancies open to employee-card holders. The contract must pay at least the monthly minimum wage for at least 15 hours a week. The card lasts as long as the contract, up to 2 years. In most cases you may change employer only after 6 months, and you must tell the Interior Ministry at least 30 days before. The government caps employee card applications at each embassy, so check the cap where you would apply. At the embassy in Hanoi, for example, the cap is 200 a year, all reserved for the Key and Scientific Personnel programme. Citizens of EU countries and Switzerland generally need no work permit; the route above is for other nationals. A family member with a long-term residence permit for family reunification with a foreigner who holds permanent residence or a valid long-term residence permit, such as an employee card, needs no work permit or employee card of their own (section 98(l) of the Employment Act).",
+          "vi": "Cách thông thường là thẻ lao động (zaměstnanecká karta), nộp hồ sơ tại Đại sứ quán Séc cho một công việc có trong danh sách trung ương các chỗ làm dành cho người có thẻ lao động. Hợp đồng phải trả ít nhất bằng lương tối thiểu hằng tháng, với ít nhất 15 giờ mỗi tuần. Thẻ có thời hạn bằng hợp đồng, tối đa 2 năm. Trong đa số trường hợp, bạn chỉ được đổi công ty sau 6 tháng, và phải báo Bộ Nội vụ ít nhất 30 ngày trước. Chính phủ giới hạn số hồ sơ thẻ lao động tại từng đại sứ quán, nên hãy kiểm tra hạn mức nơi bạn nộp. Ví dụ, tại Đại sứ quán ở Hà Nội, hạn mức là 200 hồ sơ mỗi năm, toàn bộ dành cho Chương trình Nhân sự chủ chốt và khoa học. Công dân các nước EU và Thụy Sĩ thường không cần giấy phép lao động; quy trình trên dành cho công dân các nước khác. Thân nhân có giấy phép cư trú dài hạn theo diện đoàn tụ gia đình với người nước ngoài đang thường trú hoặc có giấy phép cư trú dài hạn còn hiệu lực, ví dụ thẻ nhân viên, thì không cần giấy phép lao động hay thẻ nhân viên riêng (điều 98 điểm l Luật Việc làm)."
         },
         "sources": [
           "cz-residence",
@@ -6685,8 +6740,8 @@
         "id": "be-work",
         "topic": "work",
         "text": {
-          "en": "For work of more than 90 days, the employer applies to the Region where you will mainly work for a single permit, which covers both work and residence. Since 4 May 2026, these applications are made through the federal single-window portal. Some short assignments of up to 90 days, and people whose residence status already allows work, are exempt. Apply for the long-stay visa only after the work and residence permits are granted, with a copy of the decision (annex 46 or 47). Your passport must be valid for at least 12 months after your stay. Within 8 days of arrival, register at the town hall where you live. EU Blue Card holders, intra-company transferees, researchers and the self-employed follow other routes.",
-          "vi": "Với công việc trên 90 ngày, công ty nộp hồ sơ xin giấy phép tổng hợp (single permit) cho cả lao động và cư trú tại Vùng nơi bạn làm việc chính. Từ ngày 04/05/2026, hồ sơ này được nộp qua cổng một cửa của liên bang. Một số công việc ngắn hạn tối đa 90 ngày, và người đã có tình trạng cư trú cho phép đi làm, được miễn. Chỉ nộp hồ sơ thị thực dài hạn sau khi đã được cấp giấy phép lao động và cư trú, kèm bản sao quyết định (phụ lục 46 hoặc 47). Hộ chiếu phải còn hạn ít nhất 12 tháng sau thời gian lưu trú. Trong vòng 8 ngày sau khi đến, hãy đăng ký tại tòa thị chính nơi bạn ở. Người có Thẻ Xanh EU, người được thuyên chuyển nội bộ công ty, nhà nghiên cứu và người tự kinh doanh đi theo diện khác."
+          "en": "For work of more than 90 days, the employer applies to the Region where you will mainly work for a single permit, which covers both work and residence. Since 4 May 2026, these applications are made through the federal single-window portal. Some short assignments of up to 90 days, and people whose residence status already allows work, are exempt. Apply for the long-stay visa only after the work and residence permits are granted, with a copy of the decision (annex 46 or 47). Your passport must be valid for at least 12 months after your stay. Within 8 days of arrival, register at the town hall where you live. EU Blue Card holders, intra-company transferees, researchers and the self-employed follow other routes. People admitted for family reunification are among those whose residence document lets them work without a Regional work authorisation (Royal Decree of 2 September 2018); they get that document from their town hall.",
+          "vi": "Với công việc trên 90 ngày, công ty nộp hồ sơ xin giấy phép tổng hợp (single permit) cho cả lao động và cư trú tại Vùng nơi bạn làm việc chính. Từ ngày 04/05/2026, hồ sơ này được nộp qua cổng một cửa của liên bang. Một số công việc ngắn hạn tối đa 90 ngày, và người đã có tình trạng cư trú cho phép đi làm, được miễn. Chỉ nộp hồ sơ thị thực dài hạn sau khi đã được cấp giấy phép lao động và cư trú, kèm bản sao quyết định (phụ lục 46 hoặc 47). Hộ chiếu phải còn hạn ít nhất 12 tháng sau thời gian lưu trú. Trong vòng 8 ngày sau khi đến, hãy đăng ký tại tòa thị chính nơi bạn ở. Người có Thẻ Xanh EU, người được thuyên chuyển nội bộ công ty, nhà nghiên cứu và người tự kinh doanh đi theo diện khác. Người được cư trú theo diện đoàn tụ gia đình thuộc nhóm được làm việc bằng giấy tờ cư trú mà không cần giấy phép lao động của Vùng (Nghị định Hoàng gia ngày 2 tháng 9 năm 2018); giấy tờ này được cấp tại tòa thị chính nơi cư trú."
         },
         "sources": [
           "be-single-permit",
@@ -6785,6 +6840,14 @@
         "anchor": "10 April 2026",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-talent-family",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35792?lang=en",
+        "heading": "Service-Public.fr — multi-year \"talent-family\" residence card",
+        "anchor": "talent-family",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -6855,12 +6918,13 @@
         "id": "fr-work",
         "topic": "work",
         "text": {
-          "en": "For an ordinary job, the employer applies online for a work authorisation before you are hired. The job must be on the list of shortage occupations, or have been advertised with the public employment service for 3 weeks in a row without a suitable candidate. Pay must be at least the minimum wage or the collective agreement rate. If there is no answer after 2 months, the application is refused. Once you have the authorisation, apply for a long-stay visa at the French consulate. The employer also pays a tax, for example 55% of monthly gross pay for a contract of 12 months or more. Qualified workers earning at least EUR 39,582 a year, and EU Blue Card holders earning at least EUR 59,373, can get a 'talent' card of up to 4 years without a separate work authorisation.",
-          "vi": "Với công việc thông thường, công ty nộp hồ sơ trực tuyến xin giấy phép lao động trước khi tuyển bạn. Công việc phải có trong danh sách nghề thiếu nhân lực, hoặc đã đăng tuyển với cơ quan việc làm công 3 tuần liên tục mà không có ứng viên phù hợp. Lương phải ít nhất bằng lương tối thiểu hoặc mức của thỏa ước lao động tập thể. Nếu sau 2 tháng không có trả lời, hồ sơ coi như bị từ chối. Khi có giấy phép, hãy xin thị thực dài hạn tại Lãnh sự quán Pháp. Công ty cũng phải nộp một khoản thuế, ví dụ 55% lương tháng trước thuế với hợp đồng từ 12 tháng trở lên. Lao động có tay nghề với lương ít nhất 39.582 EUR mỗi năm, và người có Thẻ Xanh EU với lương ít nhất 59.373 EUR, có thể được cấp thẻ 'talent' tối đa 4 năm mà không cần giấy phép lao động riêng."
+          "en": "For an ordinary job, the employer applies online for a work authorisation before you are hired. The job must be on the list of shortage occupations, or have been advertised with the public employment service for 3 weeks in a row without a suitable candidate. Pay must be at least the minimum wage or the collective agreement rate. If there is no answer after 2 months, the application is refused. Once you have the authorisation, apply for a long-stay visa at the French consulate. The employer also pays a tax, for example 55% of monthly gross pay for a contract of 12 months or more. Qualified workers earning at least EUR 39,582 a year, and EU Blue Card holders earning at least EUR 59,373, can get a 'talent' card of up to 4 years without a separate work authorisation. Spouses and certain children of a talent card holder can get a talent-family card, which allows employed and self-employed work and lasts as long as the remaining validity of the holder's talent card.",
+          "vi": "Với công việc thông thường, công ty nộp hồ sơ trực tuyến xin giấy phép lao động trước khi tuyển bạn. Công việc phải có trong danh sách nghề thiếu nhân lực, hoặc đã đăng tuyển với cơ quan việc làm công 3 tuần liên tục mà không có ứng viên phù hợp. Lương phải ít nhất bằng lương tối thiểu hoặc mức của thỏa ước lao động tập thể. Nếu sau 2 tháng không có trả lời, hồ sơ coi như bị từ chối. Khi có giấy phép, hãy xin thị thực dài hạn tại Lãnh sự quán Pháp. Công ty cũng phải nộp một khoản thuế, ví dụ 55% lương tháng trước thuế với hợp đồng từ 12 tháng trở lên. Lao động có tay nghề với lương ít nhất 39.582 EUR mỗi năm, và người có Thẻ Xanh EU với lương ít nhất 59.373 EUR, có thể được cấp thẻ 'talent' tối đa 4 năm mà không cần giấy phép lao động riêng. Vợ hoặc chồng và một số con của người có thẻ talent có thể được cấp thẻ talent-famille, cho phép làm thuê và tự kinh doanh, có thời hạn bằng thời hạn còn lại của thẻ talent của người đó."
         },
         "sources": [
           "fr-work-auth",
-          "fr-talent"
+          "fr-talent",
+          "fr-talent-family"
         ],
         "locators": {}
       },
