@@ -38,7 +38,9 @@ function ListingForm({ plan, countries, draft, template, onCancel, onSave, onCon
       <label>{t(banner ? "Advertiser" : "Company")}<input name="company" defaultValue={source?.company} autoComplete="organization" required maxLength={120} /></label>
       <label>{t(banner ? "Audience" : "Country or territory")}<select name="country" required={!banner} defaultValue={source?.country ?? ""}>
         <option value="">{t(banner ? "Worldwide" : "Choose location")}</option>
-        {countries.map(c => <option key={c.code} value={c.code}>{countryName(c.name, c.code, language)}</option>)}</select></label>
+        {countries.map(c => ({ code: c.code, name: countryName(c.name, c.code, language) }))
+          .sort((a, b) => a.name.localeCompare(b.name, language))
+          .map(c => <option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
       {banner ? <label>{t("Destination URL")}<input name="url" defaultValue={source?.url ?? ""} type="url" placeholder="https://" required maxLength={2048} /></label>
         : <><label>{t("Region or city")}<input name="region" defaultValue={source?.region} required maxLength={120} /></label>
           <label>{t("Pay range (optional)")}<input name="salary_text" defaultValue={source?.salary_text} placeholder={t("e.g. USD 65,000–80,000 per year")} maxLength={120} /></label></>}
