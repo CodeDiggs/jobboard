@@ -250,6 +250,8 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 @media(max-width:420px) { .workspace-header { flex-wrap:wrap; } .header-actions { flex-wrap:wrap; } }
 @media(max-width:360px) { .brand { flex-direction:row; align-items:center; } }
 
+:root:not([data-account-appearance]) .account-appearance { display:none; }
+.account-appearance h2 { margin-bottom:8px; }
 .account-access summary { font-weight:650; }
 .account-access p { margin-top:10px; }
 .account-access form { max-width:28rem; }
