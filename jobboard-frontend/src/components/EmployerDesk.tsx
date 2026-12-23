@@ -8,22 +8,27 @@ import { date, downloadPdf, errorText, getCandidates, getOffers, getPlacements, 
 import CopyJobLink from "./CopyJobLink";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
 
-function ListingForm({ plan, countries, draft, onCancel, onSave }: {
-  plan: Plan; countries: Country[]; draft?: Placement; onCancel: () => void; onSave: () => void;
+function ListingForm({ plan, countries, draft, onCancel, onSave, onConflict }: {
+  plan: Plan; countries: Country[]; draft?: Placement; onCancel: () => void; onSave: () => void; onConflict: () => void;
 }) {
   const { t, known, language, feedback } = useLocale();
   const banner = plan.id === "sponsor";
-  const [error, setError] = useState("");
+  const [error, setError] = useState<{ text: string; conflict: boolean }>();
   const [busy, setBusy] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    setBusy(true); setError("");
+    setBusy(true); setError(undefined);
     try {
-      await privateRequest(draft ? "/placements/" + draft.id : "/placements", draft ? "PUT" : "POST", { ...data, plan: plan.id });
+      await privateRequest(draft ? "/placements/" + draft.id : "/placements", draft ? "PUT" : "POST",
+        { ...data, plan: plan.id }, { ifMatch: draft?.draft_version });
       form.reset(); onSave();
-    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+    } catch (e) {
+      const conflict = !!draft && e instanceof ApiError && [409, 412].includes(e.status);
+      setError({ text: conflict && e.status === 412 ? "This placement has changed." : errorText(e), conflict });
+      if (conflict) onConflict();
+    } finally { setBusy(false); }
   }
   return <section className="market-panel" id="placement-editor"><h2>{t(draft ? "Edit draft" : banner ? "Create a banner" : "Create a job listing")}</h2>
     <form className="auth-form employer-form" onSubmit={submit}>
@@ -39,13 +44,16 @@ function ListingForm({ plan, countries, draft, onCancel, onSave }: {
       <div className="form-footer full-span"><span>{known(plan.name)} · {money(draft?.amount ?? plan.amount, language)} · {t("{count} days", { count: draft?.days ?? plan.days })}</span>
         {draft && <button type="button" className="text-button" onClick={onCancel}>{t("Cancel edit")}</button>}
         <button className="primary-button" disabled={busy}>{t(busy ? "Saving…" : draft ? "Save changes" : "Save draft")}</button></div>
-      {error && <p className="error-text full-span" role="alert">{feedback(error)}</p>}
+      {error && <p className="error-text full-span" role="alert">{feedback(error.text)}
+        {error.conflict && <>{" "}{t("Copy any edits you want to keep before choosing “{cancel}”. Then check “{placements}” for the latest version.",
+          { cancel: t("Cancel edit"), placements: t("My placements") })}</>}
+      </p>}
     </form></section>;
 }
 
 function Candidates({ order }: { order: Placement }) {
   const { t, language, feedback } = useLocale();
-  const records = useResource(getCandidates, order.id);
+  const records = useResource(getCandidates, order.id, undefined, gatewayReadDelay);
   const [error, setError] = useState("");
   async function download(id: string, filename: string) {
     setError("");
@@ -66,15 +74,16 @@ function Candidates({ order }: { order: Placement }) {
   </section>;
 }
 
-function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
-  identity: string; offers?: Offer; version: number; onEdit: (order: Placement) => void; onModeChanged: () => void;
+function MyPlacements({ identity, offers, version, editingId, onEdit, onModeChanged }: {
+  identity: string; offers?: Offer; version: number; editingId?: string; onEdit: (order: Placement) => void; onModeChanged: () => void;
 }) {
   const { t, language, known, feedback } = useLocale();
   const orders = useResource(getPlacements, identity + "/" + version, undefined, gatewayReadDelay);
   const [selected, setSelected] = useState("");
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+  // Another tab can retry the same order between reads without this tab ever seeing the draft.
+  const [message, setMessage] = useState<{ text: string; checkout?: { id: string; attempt: number } }>();
   const [poll, setPoll] = useState(0);
   const returned = new URLSearchParams(window.location.search).get("checkout");
   const pending = orders.data?.some(o => o.status === "pending");
@@ -85,7 +94,7 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
     return () => window.clearTimeout(timer);
   }, [returned, pending, poll, retryOrders]);
   async function openBilling(order?: Placement) {
-    setBusy("billing"); setError(""); setMessage("");
+    setBusy("billing"); setError(""); setMessage(undefined);
     try {
       const path = order ? "/placements/" + order.id + "/payment-document" : "/billing/portal";
       const result = await privateRequest<{url: string}>(path, order ? "GET" : "POST");
@@ -97,15 +106,20 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
   }
   async function action(o: Placement, name: "checkout" | "close") {
     if (name === "close" && !window.confirm(t("End this paid placement now? It will disappear from the board and unused time will be lost."))) return;
-    setBusy(o.id); setError(""); setMessage("");
+    setBusy(o.id); setError(""); setMessage(undefined);
     try {
       const purchase = name === "checkout" ? { checkout_mode: offers?.checkout_mode } : undefined;
-      const result = await privateRequest<{ url?: string; message?: string }>("/placements/" + o.id + "/" + name, "POST", purchase);
+      const result = await privateRequest<{ url?: string; message?: string; checkout_attempt?: number }>(
+        "/placements/" + o.id + "/" + name, "POST", purchase, { ifMatch: name === "checkout" ? o.draft_version : undefined });
       if (result.url) {
         const target = new URL(result.url);
         if (target.origin !== "https://checkout.stripe.com") throw new Error("Could not verify the checkout address.");
         window.location.assign(target.href);
-      } else { setMessage(result.message ?? "Placement closed."); }
+      } else if (name === "close") {
+        setMessage({ text: result.message ?? "Placement closed." });
+      } else if (result.message && typeof result.checkout_attempt === "number") {
+        setMessage({ text: result.message, checkout: { id: o.id, attempt: result.checkout_attempt } });
+      }
     } catch (e) {
       if (e instanceof ApiError && e.code === "checkout_mode_changed") onModeChanged();
       else setError(errorText(e));
@@ -116,18 +130,22 @@ function MyPlacements({ identity, offers, version, onEdit, onModeChanged }: {
       <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling()}>{t("Billing history")}</button>}
       <button className="text-button" onClick={orders.retry}>{t("Refresh")}</button></div></div>
     {returned === "return" && <p className="muted">{t("Payment status updates here after Stripe confirms the order.")}</p>}
-    {returned === "cancel" && <p className="muted">{t("You left checkout. You can resume from your placement below.")}</p>}
+    {returned === "cancel" && !!orders.data?.length && <p className="muted">{t("You left checkout. Check your placement status below.")}</p>}
     {error && <p className="error-text" role="alert">{feedback(error)}</p>}
-    {message && <p className="feedback" role="status">{feedback(message)}</p>}
+    {message && !message.checkout && <p className="feedback" role="status">{feedback(message.text)}</p>}
     {orders.failed ? <p role="alert">{t("Placements could not be loaded.")}</p> : !orders.data ? <p>{t("Loading placements…")}</p> : !orders.data.length
       ? <p className="muted">{t("Your drafts, purchases, and applicants will appear here.")}</p> :
       <ul className="records">{orders.data.map(o => <li key={o.id}>
         <div className="panel-title"><strong>{o.title}</strong><span className="order-status">{known(o.status === "test_paid" ? "Test payment" : o.status)}</span></div>
         <p>{o.company} · {known(o.plan)} · {money(o.amount, language)} · {t("{count} days", { count: o.days })}{o.ends_at ? " · " + t("Ends {date}", { date: date(o.ends_at, language) }) : ""}</p>
         {o.checkout_hold && ["draft", "pending"].includes(o.status) && <p>{feedback(o.checkout_hold)}</p>}
+        {message?.checkout?.id === o.id && o.status === "pending" && message.checkout.attempt === o.checkout_attempt &&
+          <p className="feedback" role="status">{feedback(message.text)}</p>}
         <div className="record-actions">{o.status === "draft" &&
-          <button className="secondary-button" onClick={() => onEdit(o)}>{t("Edit draft")}</button>}{["draft", "pending"].includes(o.status) &&
-          <button className="secondary-button" disabled={!offers?.checkout_ready || !offers.checkout_mode || !!o.checkout_hold || !!busy} onClick={() => void action(o, "checkout")}>{t("Open checkout")}</button>}
+          <button className="secondary-button" disabled={!!busy} onClick={() => { setError(""); onEdit(o); }}>{t("Edit draft")}</button>}
+          {["draft", "pending"].includes(o.status) &&
+          <button className="secondary-button" disabled={editingId === o.id || !offers?.checkout_ready || !offers.checkout_mode || !!o.checkout_hold || !!busy}
+            onClick={() => void action(o, "checkout")}>{t("Open checkout")}</button>}
           {o.has_payment_document && <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling(o)}>{t("Invoice or receipt")}</button>}
           {o.status === "active" && o.job_id && o.country && <CopyJobLink id={o.job_id} country={o.country} />}
           {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>{t("Applicants")}</button>}
@@ -171,13 +189,19 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
       {offers.data?.checkout_mode === "test" && <p className="merchant-note" role="status">{t("Stripe test mode is active. Use a test payment method. No money is collected.")}</p>}
       {previousOffers && offers.data?.checkout_mode === "live" && <p className="merchant-note" role="alert">{t("Checkout is now live. Paying will charge your payment method.")}</p>}
       {catalog.public_preview ? <p className="merchant-note">{t("Employer accounts and paid placements will open after the public preview.")}</p> : user?.role === "employer" && plan ? <>
-        <ListingForm key={draft?.id ?? plan.id} plan={plan} draft={draft} onCancel={() => setDraft(undefined)} countries={countries} onSave={() => {
-          setVersion(v => v + 1); setDraft(undefined); setMessage("Draft saved to My placements.");
-          document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
-        }} />
+        <ListingForm key={draft?.id ?? plan.id} plan={plan} draft={draft} countries={countries}
+          onCancel={() => {
+            setDraft(undefined);
+            document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
+          }}
+          onConflict={() => setVersion(v => v + 1)} onSave={() => {
+            setVersion(v => v + 1); setDraft(undefined); setMessage("Draft saved to My placements.");
+            document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
+          }} />
         {message && <p className="feedback" role="status">{feedback(message)}</p>}
-        <MyPlacements identity={String(user.id)} offers={offers.data} version={version} onModeChanged={refreshMode} onEdit={order => {
-          setSelected(order.plan); setDraft(order); setMessage("");
+        <MyPlacements identity={String(user.id)} offers={offers.data} version={version} editingId={draft?.id} onModeChanged={refreshMode} onEdit={order => {
+          // Scrolling back to an open editor must preserve the version its inputs came from.
+          if (draft?.id !== order.id) { setSelected(order.plan); setDraft(order); setMessage(""); }
           document.getElementById("placement-editor")?.scrollIntoView({ block: "start" });
         }} />
       </> : user ? <p className="market-panel">{t("You’re signed in as a job seeker. Use an employer account to post a listing or sponsor a banner.")}</p> :
