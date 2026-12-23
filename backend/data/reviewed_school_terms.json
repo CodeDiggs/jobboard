@@ -1,0 +1,271 @@
+{
+  "levels": {
+    "primary": {
+      "cs": "Učitel na prvním stupni",
+      "de": "Grundschullehrkraft",
+      "es": "Maestro de primaria",
+      "fr": "Enseignant du primaire",
+      "ms": "Guru sekolah rendah",
+      "vi": "Giáo viên tiểu học",
+      "ja": "小学校教員",
+      "zh-Hans": "小学教师",
+      "zh-Hant": "小學教師"
+    },
+    "secondary": {
+      "cs": "Učitel na střední škole",
+      "de": "Lehrkraft der Sekundarstufe",
+      "es": "Profesor de secundaria",
+      "fr": "Enseignant du secondaire",
+      "ms": "Guru sekolah menengah",
+      "vi": "Giáo viên trung học",
+      "ja": "中等学校教員",
+      "zh-Hans": "中学教师",
+      "zh-Hant": "中學教師"
+    },
+    "special education": {
+      "cs": "Speciální pedagog",
+      "de": "Lehrkraft für Sonderpädagogik",
+      "es": "Profesor de educación especial",
+      "fr": "Enseignant spécialisé",
+      "ms": "Guru pendidikan khas",
+      "vi": "Giáo viên giáo dục đặc biệt",
+      "ja": "特別支援教育教員",
+      "zh-Hans": "特殊教育教师",
+      "zh-Hant": "特殊教育教師"
+    },
+    "primary/secondary": {
+      "cs": "Učitel na prvním stupni / na střední škole",
+      "de": "Lehrkraft für Grundschule / Sekundarstufe",
+      "es": "Profesor de primaria / secundaria",
+      "fr": "Enseignant du primaire / du secondaire",
+      "ms": "Guru sekolah rendah / menengah",
+      "vi": "Giáo viên tiểu học / trung học",
+      "ja": "小学校・中等学校教員",
+      "zh-Hans": "小学/中学教师",
+      "zh-Hant": "小學/中學教師"
+    }
+  },
+  "parts": {
+    "multiple opportunities": {
+      "cs": "Více pozic",
+      "de": "Mehrere Stellen",
+      "es": "Varias plazas",
+      "fr": "Plusieurs postes",
+      "ms": "Beberapa jawatan",
+      "vi": "Nhiều vị trí",
+      "ja": "複数の募集",
+      "zh-Hans": "多个职位",
+      "zh-Hant": "多個職缺"
+    },
+    "english": {
+      "cs": "Anglický jazyk",
+      "de": "Englisch",
+      "es": "Inglés",
+      "fr": "Anglais",
+      "ms": "Bahasa Inggeris",
+      "vi": "Tiếng Anh",
+      "ja": "英語",
+      "zh-Hans": "英语",
+      "zh-Hant": "英文"
+    },
+    "mathematics": {
+      "cs": "Matematika",
+      "de": "Mathematik",
+      "es": "Matemáticas",
+      "fr": "Mathématiques",
+      "ms": "Matematik",
+      "vi": "Toán",
+      "ja": "数学",
+      "zh-Hans": "数学",
+      "zh-Hant": "數學"
+    },
+    "science": {
+      "cs": "Přírodní vědy",
+      "de": "Naturwissenschaften",
+      "es": "Ciencias",
+      "fr": "Sciences",
+      "ms": "Sains",
+      "vi": "Khoa học",
+      "ja": "理科",
+      "zh-Hans": "科学",
+      "zh-Hant": "科學"
+    },
+    "music": {
+      "cs": "Hudební výchova",
+      "de": "Musik",
+      "es": "Música",
+      "fr": "Musique",
+      "ms": "Muzik",
+      "vi": "Âm nhạc",
+      "ja": "音楽",
+      "zh-Hans": "音乐",
+      "zh-Hant": "音樂"
+    },
+    "health and physical education": {
+      "cs": "Výchova ke zdraví a tělesná výchova",
+      "de": "Gesundheit und Sport",
+      "es": "Educación Física y para la Salud",
+      "fr": "Éducation physique et à la santé",
+      "ms": "Pendidikan Kesihatan dan Jasmani",
+      "vi": "Giáo dục thể chất và sức khỏe",
+      "ja": "保健体育",
+      "zh-Hans": "健康与体育",
+      "zh-Hant": "健康與體育"
+    },
+    "design and technologies": {
+      "cs": "Design a technologie",
+      "de": "Design und Technik",
+      "es": "Diseño y Tecnologías",
+      "fr": "Design et technologies",
+      "ms": "Reka Bentuk dan Teknologi",
+      "vi": "Thiết kế và Công nghệ",
+      "ja": "デザインと技術",
+      "zh-Hans": "设计与技术",
+      "zh-Hant": "設計與科技"
+    },
+    "humanities and social sciences": {
+      "cs": "Humanitní a společenské vědy",
+      "de": "Geistes- und Sozialwissenschaften",
+      "es": "Humanidades y Ciencias Sociales",
+      "fr": "Sciences humaines et sociales",
+      "ms": "Kemanusiaan dan Sains Sosial",
+      "vi": "Khoa học xã hội và nhân văn",
+      "ja": "人文社会科学",
+      "zh-Hans": "人文与社会科学",
+      "zh-Hant": "人文與社會科學"
+    },
+    "media arts": {
+      "cs": "Mediální umění",
+      "de": "Medienkunst",
+      "es": "Artes Mediáticas",
+      "fr": "Arts médiatiques",
+      "ms": "Seni Media",
+      "vi": "Nghệ thuật truyền thông",
+      "ja": "メディアアート",
+      "zh-Hans": "媒体艺术",
+      "zh-Hant": "媒體藝術"
+    },
+    "french": {
+      "cs": "Francouzský jazyk",
+      "de": "Französisch",
+      "es": "Francés",
+      "fr": "Français",
+      "ms": "Bahasa Perancis",
+      "vi": "Tiếng Pháp",
+      "ja": "フランス語",
+      "zh-Hans": "法语",
+      "zh-Hant": "法文"
+    },
+    "japanese": {
+      "cs": "Japonský jazyk",
+      "de": "Japanisch",
+      "es": "Japonés",
+      "fr": "Japonais",
+      "ms": "Bahasa Jepun",
+      "vi": "Tiếng Nhật",
+      "ja": "日本語",
+      "zh-Hans": "日语",
+      "zh-Hant": "日文"
+    },
+    "inclusion": {
+      "cs": "Inkluzivní vzdělávání",
+      "de": "Inklusion",
+      "es": "Inclusión educativa",
+      "fr": "Inclusion scolaire",
+      "ms": "Pendidikan inklusif",
+      "vi": "Giáo dục hòa nhập",
+      "ja": "インクルーシブ教育",
+      "zh-Hans": "融合教育",
+      "zh-Hant": "融合教育"
+    },
+    "special education": {
+      "cs": "Speciální pedagogika",
+      "de": "Sonderpädagogik",
+      "es": "Educación especial",
+      "fr": "Éducation spécialisée",
+      "ms": "Pendidikan khas",
+      "vi": "Giáo dục đặc biệt",
+      "ja": "特別支援教育",
+      "zh-Hans": "特殊教育",
+      "zh-Hant": "特殊教育"
+    },
+    "visual arts": {
+      "cs": "Výtvarná výchova",
+      "de": "Bildende Kunst",
+      "es": "Artes Visuales",
+      "fr": "Arts visuels",
+      "ms": "Seni Visual",
+      "vi": "Mỹ thuật",
+      "ja": "美術",
+      "zh-Hans": "视觉艺术",
+      "zh-Hant": "視覺藝術"
+    }
+  },
+  "years": {
+    "cs": {
+      "one": "{n}. ročník",
+      "range": "{a}.–{b}. ročník",
+      "prep": "přípravný ročník (Prep)",
+      "prep_range": "přípravný ročník (Prep) až {b}. ročník"
+    },
+    "de": {
+      "one": "Jahrgangsstufe {n}",
+      "range": "Jahrgangsstufen {a}–{b}",
+      "prep": "Vorschuljahr (Prep)",
+      "prep_range": "Vorschuljahr (Prep) bis Jahrgangsstufe {b}"
+    },
+    "es": {
+      "one": "Curso {n}",
+      "range": "Cursos {a}–{b}",
+      "prep": "Año preparatorio (Prep)",
+      "prep_range": "Año preparatorio (Prep) a curso {b}"
+    },
+    "fr": {
+      "one": "Année {n}",
+      "range": "Années {a} à {b}",
+      "prep": "Année préparatoire (Prep)",
+      "prep_range": "Année préparatoire (Prep) à année {b}"
+    },
+    "ms": {
+      "one": "Tahun {n}",
+      "range": "Tahun {a}–{b}",
+      "prep": "Tahun persediaan (Prep)",
+      "prep_range": "Tahun persediaan (Prep) hingga Tahun {b}"
+    },
+    "vi": {
+      "one": "Lớp {n}",
+      "range": "Lớp {a}–{b}",
+      "prep": "Lớp dự bị (Prep)",
+      "prep_range": "Lớp dự bị (Prep) đến lớp {b}"
+    },
+    "ja": {
+      "one": "{n}年生",
+      "range": "{a}〜{b}年生",
+      "prep": "準備学年（Prep）",
+      "prep_range": "準備学年（Prep）〜{b}年生"
+    },
+    "zh-Hans": {
+      "one": "{n}年级",
+      "range": "{a}至{b}年级",
+      "prep": "预备班（Prep）",
+      "prep_range": "预备班（Prep）至{b}年级"
+    },
+    "zh-Hant": {
+      "one": "{n}年級",
+      "range": "{a}至{b}年級",
+      "prep": "預備班（Prep）",
+      "prep_range": "預備班（Prep）至{b}年級"
+    }
+  },
+  "teacher": {
+    "cs": "Učitel",
+    "de": "Lehrkraft",
+    "es": "Profesor",
+    "fr": "Enseignant",
+    "ms": "Guru",
+    "vi": "Giáo viên",
+    "ja": "教員",
+    "zh-Hans": "教师",
+    "zh-Hant": "教師"
+  }
+}
