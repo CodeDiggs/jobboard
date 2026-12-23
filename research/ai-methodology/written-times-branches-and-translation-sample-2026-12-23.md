@@ -16,7 +16,7 @@ Records IJB-METHOD-0118 to 0120. Shared report: `case-studies/jobboard/pass-16-2
 | Conference: Isekai methodology (two labels) | 10 | 1 (13.4, later edited) | 9 | 0 |
 | Conference: manuscript | 4 | 0 | 3 | 1 (1.3) |
 | Conference: this stream (passes 13–15) | 3 | 0 | 3 | 0 |
-| Conference: principal review | 5 | 1 (4.8) | 4 | 0 |
+| Conference: other or unlabelled (the 4.8 is a principal-review post) | 5 | 1 (4.8) | 4 | 0 |
 
 Add from records: this stream's pass 12 header (12:25 against 12:18:25, +6.6, format not parsed) and the external reviewer's corrected estimate in review 13 (PROV-0083).
 
