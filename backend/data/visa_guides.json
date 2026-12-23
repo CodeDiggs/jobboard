@@ -648,7 +648,7 @@
         "anchor": "Working remotely"
       },
       {
-        "id": "nz-transit",
+        "id": "nz-transit-v2",
         "url": "https://www.immigration.govt.nz/visas/transit-visa/",
         "heading": "Transit Visa — Auckland airport, time and conditions",
         "anchor": "Transit Visa"
@@ -660,7 +660,7 @@
         "anchor": "Fee Paying Student Visa"
       },
       {
-        "id": "nz-aewv",
+        "id": "nz-aewv-v2",
         "url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
         "heading": "Accredited Employer Work Visa — employment, eligibility and cost",
         "anchor": "Accredited Employer Work Visa"
@@ -731,7 +731,7 @@
           "nz-visitor",
           "nz-business",
           "nz-remote",
-          "nz-aewv"
+          "nz-aewv-v2"
         ],
         "locators": {}
       },
@@ -743,7 +743,7 @@
           "vi": "Quá cảnh không qua cửa khẩu nhập cảnh chỉ áp dụng tại sân bay quốc tế Auckland với thời gian nối chuyến không quá 24 giờ. Hộ chiếu, hành trình và thị thực New Zealand hiện có quyết định việc cần NZeTA, thị thực quá cảnh hay giấy phép khác. Nếu phải ra khỏi khu vực quá cảnh hoặc nhận hành lý sau khi qua cửa khẩu, hãy chuẩn bị giấy phép nhập cảnh phù hợp. Xác nhận hành trình nối chuyến với hãng hàng không."
         },
         "sources": [
-          "nz-transit",
+          "nz-transit-v2",
           "nz-nzeta"
         ],
         "locators": {}
@@ -769,7 +769,7 @@
           "vi": "Một diện lao động phổ biến có doanh nghiệp hỗ trợ là Accredited Employer Work Visa (AEWV). Người nộp hồ sơ cần có lời mời làm việc ít nhất 30 giờ mỗi tuần từ doanh nghiệp được công nhận và có phê duyệt vị trí tuyển dụng theo quy định, đồng thời đáp ứng yêu cầu tay nghề, bằng cấp và tiếng Anh nếu áp dụng. Doanh nghiệp cung cấp giấy tờ tuyển dụng, liên kết nộp hồ sơ và phải tuân thủ quy định tuyển dụng, tiền lương. Thị thực có thể được cấp tối đa năm năm tùy công việc và giới hạn lưu trú. Hãy kiểm tra có cần xin phép mới trước khi đổi doanh nghiệp, công việc hay địa điểm làm việc. Tin tuyển dụng không phải bằng chứng về việc doanh nghiệp đã được công nhận hoặc sẽ bảo lãnh. Với hồ sơ AEWV thông thường nộp từ ngày 01/06/2026, yêu cầu tiếng Anh áp dụng cho nghề bậc kỹ năng 3–5 theo ANZSCO hoặc NOL. Có thể được miễn nếu đã được công nhận đáp ứng yêu cầu tiếng Anh ở hồ sơ AEWV trước. Ngoại lệ chuyển tiếp cho nghề bậc 3 áp dụng khi hồ sơ AEWV tiếp theo được nộp trước ngày hết hạn của AEWV hiện có và thị thực đó hết hạn vào hoặc trước ngày 01/12/2026; không phải diện miễn chung còn tiếp tục. Global Workforce Seasonal, Peak Seasonal và hồ sơ Job Change có ngoại lệ riêng. Hãy tra hướng dẫn hiện hành. INZ nêu rõ doanh nghiệp New Zealand và đại diện tuyển dụng không được thu tiền của người lao động để có việc làm hoặc bắt người lao động gánh chi phí tuyển dụng của họ. Điều này khác với lệ phí hồ sơ di trú hợp lệ; hãy xác minh doanh nghiệp và không trả tiền để mua lời mời làm việc."
         },
         "sources": [
-          "nz-aewv",
+          "nz-aewv-v2",
           "nz-employer",
           "nz-aewv-english",
           "nz-aewv-circular-2026-12"
@@ -791,9 +791,9 @@
         "sources": [
           "nz-visitor",
           "nz-business",
-          "nz-transit",
+          "nz-transit-v2",
           "nz-student",
-          "nz-aewv",
+          "nz-aewv-v2",
           "nz-nzeta"
         ],
         "locators": {}
@@ -903,7 +903,7 @@
         ]
       },
       {
-        "id": "au-regulations-register",
+        "id": "au-regulations-register-v2",
         "url": "https://www.legislation.gov.au/F1996B03551",
         "heading": "Federal Register — Migration Regulations 1994, version register (new compilations require substantive review)",
         "anchor": "Migration Regulations 1994",
@@ -1143,7 +1143,7 @@
         "anchor": "Get your documents ready"
       },
       {
-        "id": "ca-fees",
+        "id": "ca-fees-v2",
         "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
         "heading": "IRCC — application fee list: temporary residents, work, study and biometrics",
         "anchor": "Work permits",
@@ -1263,7 +1263,7 @@
         },
         "sources": [
           "ca-regulations",
-          "ca-fees",
+          "ca-fees-v2",
           "ca-transit"
         ],
         "locators": {
@@ -2362,7 +2362,7 @@
         "keep_forms": true
       },
       {
-        "id": "nl-orientation",
+        "id": "nl-orientation-v2",
         "url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year",
         "heading": "IND — orientation year eligibility, designated overseas institution and work rights",
         "anchor": "Residence permit for orientation year",
@@ -2373,7 +2373,7 @@
         ]
       },
       {
-        "id": "nl-student",
+        "id": "nl-student-v2",
         "url": "https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education",
         "heading": "IND — higher-education permit, study progress and student employment",
         "anchor": "Student residence permit for university or higher professional education",
@@ -2383,7 +2383,7 @@
         ]
       },
       {
-        "id": "nl-skilled",
+        "id": "nl-skilled-v2",
         "url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant",
         "heading": "IND — highly skilled migrant, recognized sponsor and employment",
         "anchor": "Highly skilled migrant",
@@ -2394,7 +2394,7 @@
         ]
       },
       {
-        "id": "nl-blue-card",
+        "id": "nl-blue-card-v2",
         "url": "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit",
         "heading": "IND — EU Blue Card, sponsor recognition and requirements",
         "anchor": "European Blue Card residence permit",
@@ -2404,7 +2404,7 @@
         ]
       },
       {
-        "id": "nl-single-permit",
+        "id": "nl-single-permit-v2",
         "url": "https://ind.nl/en/residence-permits/work/single-permit-gvva",
         "heading": "IND — combined residence/work permit, employer requirements and authorized work",
         "anchor": "Single Permit: GVVA",
@@ -2448,7 +2448,7 @@
         ]
       },
       {
-        "id": "nl-consular-fees-body",
+        "id": "nl-consular-fees-body-v2",
         "url": "https://www.netherlandsworldwide.nl/consular-fees/vietnam",
         "heading": "NetherlandsWorldwide — 2026 Dutch consular fees for applications in Vietnam (standard Schengen tariff example)",
         "anchor": "Schengen visa normal fee",
@@ -2507,11 +2507,11 @@
           "vi": "Giấy phép cư trú theo diện năm định hướng nghề nghiệp (orientation year/zoekjaar) là diện riêng dành cho người mới tốt nghiệp hoặc nghiên cứu viên đủ điều kiện. Việc học tập hoặc nghiên cứu đủ điều kiện thường phải hoàn tất trong vòng ba năm; bằng sau đại học và trường nước ngoài thuộc danh sách quy định còn phải đáp ứng các tiêu chí về xếp hạng, ngôn ngữ và thẩm định bằng cấp. Giấy phép có thời hạn một năm, không thể gia hạn cho cùng một bằng cấp, và cho phép làm việc không cần TWV, kể cả thực tập và tự làm chủ. Người tìm được việc cần đủ điều kiện theo diện cư trú tiếp theo nếu muốn ở lại sau đó. Khách thăm viếng thông thường không mặc nhiên đủ điều kiện theo diện này hoặc được làm thử. Theo hướng dẫn của IND, người đang có giấy phép cư trú diện lao động trình độ cao hoặc giấy phép kết hợp GVVA còn hiệu lực thường có tối đa ba tháng để tìm việc mới sau khi mất việc. Nếu công việc chấm dứt từ ngày 22/05/2026, IND hướng dẫn thời hạn tối đa sáu tháng cho người đã có giấy phép từ hai năm trở lên, cũng như nạn nhân bị bóc lột lao động đủ điều kiện. Hướng dẫn vẫn nêu thời hạn tối đa ba tháng đối với trường hợp mất việc trước ngày này. Với Thẻ Xanh EU, IND nêu thời hạn ba tháng, hoặc sáu tháng nếu đã có thẻ từ hai năm trở lên. Thời hạn tính từ ngày chấm dứt hợp đồng và không kéo dài quá ngày hết hạn giấy phép. Đây không phải quyền lao động không giới hạn: hãy kiểm tra điều kiện của doanh nghiệp mới, thông báo thay đổi theo quy định và xin giấy phép mới nếu cần trước khi bắt đầu làm việc."
         },
         "sources": [
-          "nl-orientation",
+          "nl-orientation-v2",
           "nl-short-stay",
-          "nl-skilled",
-          "nl-single-permit",
-          "nl-blue-card"
+          "nl-skilled-v2",
+          "nl-single-permit-v2",
+          "nl-blue-card-v2"
         ],
         "locators": {}
       },
@@ -2536,7 +2536,7 @@
           "vi": "Đối với bậc đại học và giáo dục nghề nghiệp bậc cao, cơ sở giáo dục được công nhận là đơn vị bảo lãnh sẽ nộp hồ sơ cư trú và hồ sơ thị thực nhập cảnh MVV nếu cần. Chương trình học toàn thời gian được công nhận, điều kiện tài chính và tiến độ học tập (thông thường ít nhất một nửa số tín chỉ hằng năm) đều quan trọng. Từ ngày 01/01/2027, mức tài chính hằng tháng IND yêu cầu là 1.167,64 EUR cho giáo dục nghề nghiệp bậc cao hoặc đại học và 958,85 EUR cho giáo dục nghề nghiệp trung cấp (MBO). Giấy phép thường có thời hạn bằng thời gian khóa học cộng thêm ba tháng, tối đa năm năm. Khi làm việc theo hợp đồng lao động, doanh nghiệp phải xin TWV và sinh viên chọn làm tối đa 16 giờ mỗi tuần hoặc toàn thời gian trong tháng 6, 7 và 8. Tự làm chủ đủ điều kiện và thực tập thuộc chương trình học có quy định riêng. Hãy kiểm tra yêu cầu tài chính hiện hành và nội dung ghi trên giấy phép trước khi làm việc."
         },
         "sources": [
-          "nl-student",
+          "nl-student-v2",
           "nl-income",
           "nl-work-permits-body",
           "nl-2027-amounts"
@@ -2552,9 +2552,9 @@
         },
         "sources": [
           "nl-work-permits-body",
-          "nl-skilled",
-          "nl-blue-card",
-          "nl-single-permit",
+          "nl-skilled-v2",
+          "nl-blue-card-v2",
+          "nl-single-permit-v2",
           "nl-income",
           "nl-2027-amounts"
         ],
@@ -2569,7 +2569,7 @@
         },
         "sources": [
           "nl-fees",
-          "nl-consular-fees-body",
+          "nl-consular-fees-body-v2",
           "nl-visa-fees-body",
           "nl-2027-amounts"
         ],
@@ -2595,24 +2595,26 @@
     ],
     "sources": [
       {
-        "id": "se-visitor",
+        "id": "se-visitor-v2",
         "url": "https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/visiting-sweden-for-up-to-90-days-entry-visa.html",
         "heading": "Migrationsverket — Schengen visa, funding, business visits and fees",
         "anchor": "Who needs to apply for a Schengen visa?",
         "required": [
           "money for your subsistence",
           "business trip or to attend a conference"
-        ]
+        ],
+        "root_selector": "div.mv-mitten"
       },
       {
-        "id": "se-long-visit",
+        "id": "se-long-visit-v2",
         "url": "https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/visiting-sweden-for-more-than-90-days.html",
         "heading": "Migrationsverket — visitor residence permit and fees",
         "anchor": "Visiting Sweden for more than 90 days",
         "required": [
           "What does it cost to apply?",
           "return journey"
-        ]
+        ],
+        "root_selector": "div.mv-mitten"
       },
       {
         "id": "se-schengen-transit",
@@ -2625,55 +2627,58 @@
         ]
       },
       {
-        "id": "se-business-exempt",
+        "id": "se-business-exempt-v2",
         "url": "https://www.migrationsverket.se/en/employers/you-want-to-employ/certain-people-are-exempt-from-the-work-permit-requirement.html",
         "heading": "Migrationsverket — limited work-permit exemptions",
         "anchor": "Participant in a business deal",
         "required": [
           "Employee in an international group",
           "twelve-month period"
-        ]
+        ],
+        "root_selector": "div.mv-mitten"
       },
       {
-        "id": "se-jobseeker",
+        "id": "se-jobseeker-v2",
         "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html",
         "heading": "Migrationsverket — highly qualified jobseeker permit",
-        "anchor": "Look for work or start a business",
+        "anchor": "For how long can I be granted a residence permit?",
         "required": [
           "second-cycle qualification",
-          "outside of Sweden",
-          "For how long can I be granted a residence permit?"
-        ]
+          "outside of Sweden"
+        ],
+        "root_selector": "div.mv-mitten"
       },
       {
-        "id": "se-graduate",
+        "id": "se-graduate-v2",
         "url": "https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html",
         "heading": "Migrationsverket — job search after higher education",
-        "anchor": "Look for work after completing your studies in Sweden",
+        "anchor": "completed a higher education programme",
         "required": [
-          "completed a higher education programme",
           "current permit for higher education expires"
-        ]
+        ],
+        "root_selector": "div.mv-mitten"
       },
       {
-        "id": "se-employer-visit",
+        "id": "se-employer-visit-v2",
         "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/apply-for-a-work-permit-after-visiting-an-employer.html",
         "heading": "Migrationsverket — narrow in-country employer-visit exception",
         "anchor": "The reason you are in Sweden must be to meet an employer",
         "required": [
           "high demand for labour",
           "urgent need for your skills"
-        ]
+        ],
+        "root_selector": "div.mv-mitten"
       },
       {
-        "id": "se-study",
+        "id": "se-study-v2",
         "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
         "heading": "Migrationsverket — higher education, funding and fees",
         "anchor": "Requirements to get a residence permit",
         "required": [
           "admitted to full-time studies",
           "paid any tuition fees"
-        ]
+        ],
+        "root_selector": "div.mv-mitten"
       },
       {
         "id": "se-study-rules",
@@ -2686,7 +2691,7 @@
         ]
       },
       {
-        "id": "se-employee",
+        "id": "se-employee-v2",
         "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html",
         "heading": "Migrationsverket — work permit, contract, insurance and fees",
         "anchor": "Requirements to get a work permit",
@@ -2694,17 +2699,19 @@
           "employment contract",
           "occupational pension insurance",
           "salary requirement"
-        ]
+        ],
+        "root_selector": "div.mv-mitten"
       },
       {
-        "id": "se-employer",
+        "id": "se-employer-v2",
         "url": "https://www.migrationsverket.se/en/employers/you-want-to-employ/employing-someone-from-outside-the-eu-eea/employment/employment.html",
         "heading": "Migrationsverket — employer recruitment requirements",
         "anchor": "Application preparations for employers",
         "required": [
           "Advertise the position for at least 10 days",
           "employment agreement"
-        ]
+        ],
+        "root_selector": "div.mv-mitten"
       },
       {
         "id": "se-salary",
@@ -2745,8 +2752,8 @@
           "vi": "Thụy Điển thuộc khu vực Schengen. Quốc tịch, hộ chiếu, quyền cư trú và mục đích chuyến đi quyết định yêu cầu nhập cảnh. Chuyến thăm ngắn hạn thường được tính vào giới hạn chung 90 ngày trong 180 ngày liên tiếp của Schengen, tùy thị thực và quyết định tại cửa khẩu. Cơ quan Di trú quy định mức tài chính thông thường 700 SEK mỗi ngày, có trường hợp được giảm hoặc có người bảo đảm đủ điều kiện. Người xin thị thực thường cần bảo hiểm y tế du lịch với mức bảo hiểm 30.000 EUR. Chuyến thăm trên 90 ngày thường cần giấy phép cư trú dành cho khách thăm viếng. Hãy tra danh sách quốc tịch chính thức và hỏi cơ quan đại diện có thẩm quyền. Diện thăm viếng không tạo quyền lao động chung."
         },
         "sources": [
-          "se-visitor",
-          "se-long-visit",
+          "se-visitor-v2",
+          "se-long-visit-v2",
           "se-schengen-transit"
         ],
         "locators": {}
@@ -2759,9 +2766,9 @@
           "vi": "Chuyến công tác ngắn hạn có thể gồm dự họp hoặc hội nghị, kèm bằng chứng về mục đích thực tế và thư mời phù hợp. Có diện miễn giấy phép lao động riêng đối với đào tạo nội bộ tập đoàn quốc tế hoặc công việc gắn với giao dịch kinh doanh đủ điều kiện, tối đa ba tháng trong mười hai tháng đối với các diện này. Ngoại lệ có giới hạn, không phải quyền làm việc không hạn chế tại địa phương. Hãy xác minh đúng diện miễn và yêu cầu nhập cảnh trước khi nhận việc."
         },
         "sources": [
-          "se-visitor",
-          "se-business-exempt",
-          "se-employee"
+          "se-visitor-v2",
+          "se-business-exempt-v2",
+          "se-employee-v2"
         ],
         "locators": {}
       },
@@ -2773,10 +2780,10 @@
           "vi": "Người có trình độ cao đang ở ngoài Thụy Điển có thể xin giấy phép cư trú để tìm việc hoặc khảo sát khả năng kinh doanh. Diện này yêu cầu bằng cấp tương đương trình độ thạc sĩ hoặc cao hơn đủ điều kiện, tài chính thông thường 13.000 SEK mỗi tháng cùng tiền cho chuyến về, và bảo hiểm toàn diện; thời hạn tối đa chín tháng. Người tốt nghiệp đủ điều kiện tại Thụy Điển có thể nộp trước khi giấy phép hiện tại hết hạn: tối đa một năm sau chương trình cử nhân/thạc sĩ, hoặc từ một năm đến 18 tháng sau chương trình tiến sĩ. Có ngoại lệ hẹp cho người nhập cảnh với mục đích gặp doanh nghiệp tuyển dụng trong nghề thiếu lao động và doanh nghiệp cần gấp kỹ năng của họ. Ngoại lệ không áp dụng chỉ vì khách du lịch tìm được việc. Cần được phép theo diện phù hợp trước khi đi làm."
         },
         "sources": [
-          "se-jobseeker",
-          "se-graduate",
-          "se-employer-visit",
-          "se-employee"
+          "se-jobseeker-v2",
+          "se-graduate-v2",
+          "se-employer-visit-v2",
+          "se-employee-v2"
         ],
         "locators": {}
       },
@@ -2789,7 +2796,7 @@
         },
         "sources": [
           "se-schengen-transit",
-          "se-visitor"
+          "se-visitor-v2"
         ],
         "locators": {}
       },
@@ -2801,9 +2808,9 @@
           "vi": "Đối với chương trình giáo dục đại học dài hạn, người ngoài EU/EEA thường cần giấy phép cư trú được cấp trước chuyến đi, được tiếp nhận chính thức vào chương trình toàn thời gian học trực tiếp, đóng học phí nếu áp dụng, đủ tài chính và bảo hiểm. Mức sinh hoạt phí thông thường cho hồ sơ năm 2026 là 10.656 SEK mỗi tháng, tùy điều chỉnh. Giấy phép học bậc cử nhân hoặc thạc sĩ được quyết định từ ngày 11/06/2026 thường giới hạn việc làm tối đa 15 giờ mỗi tuần trong học kỳ, có ngoại lệ trong tháng 6–8 và với công việc đủ điều kiện liên quan cơ sở hoặc chương trình học. Trong thời gian giấy phép còn hiệu lực, quý vị cũng có thể được làm quá mức này nếu đã hoàn tất một chương trình đại học hoặc sau đại học tương đương ít nhất hai học kỳ, có bằng hoặc giấy chứng nhận hoàn tất và không xin giấy phép cư trú mới để học dưới bậc tiến sĩ. Chỉ học xong hai học kỳ mà chưa hoàn tất chương trình thì chưa đủ điều kiện này. Giấy phép cấp trước đó giữ điều kiện cũ cho tới khi được gia hạn. Quy định về tiến độ học và thông báo địa chỉ cũng thay đổi. Hãy kiểm tra chương trình và điều kiện giấy phép thực tế."
         },
         "sources": [
-          "se-study",
+          "se-study-v2",
           "se-study-rules",
-          "se-graduate",
+          "se-graduate-v2",
           "se-study-ordinance"
         ],
         "locators": {}
@@ -2816,11 +2823,11 @@
           "vi": "Người lao động ngoài EU/EEA thường cần được phép làm công việc đó trước khi bắt đầu, trừ diện miễn. Diện thông thường yêu cầu hợp đồng có chữ ký, điều kiện phù hợp thông lệ ngành hoặc thỏa ước tập thể và bảo hiểm do doanh nghiệp mua. Doanh nghiệp thường phải đăng tuyển ít nhất mười ngày tại Thụy Điển, EU/EEA và Thụy Sĩ trước khi ký hợp đồng và khởi tạo hồ sơ. Giấy phép có thể tối đa hai năm, tùy thời hạn hợp đồng và hộ chiếu. Quy định lương chung thay đổi ngày 01/06/2026; giai đoạn chuyển tiếp gia hạn giấy phép cũ kết thúc ngày 01/12/2026. Với hồ sơ nộp từ ngày 16/06/2026 thuộc quy định mới, mức thông thường là 90% lương trung vị (34.470 SEK mỗi tháng); nhóm đủ điều kiện miễn ngưỡng chung thường cần 75% (28.725 SEK). Lương theo thông lệ có thể cao hơn. Nghề hái quả mọng trong rừng và nghề trợ lý cá nhân không thuộc diện lao động thông thường. Hãy kiểm tra mức lương, nghề, ngoại lệ và quy định theo ngày hiện hành. Tin tuyển dụng không đồng nghĩa có bảo lãnh."
         },
         "sources": [
-          "se-employee",
-          "se-employer",
+          "se-employee-v2",
+          "se-employer-v2",
           "se-salary",
           "se-work-rules",
-          "se-business-exempt"
+          "se-business-exempt-v2"
         ],
         "locators": {}
       },
@@ -2832,11 +2839,11 @@
           "vi": "Cơ quan Di trú công bố lệ phí hồ sơ Schengen thông thường cho người lớn là 90 EUR, giấy phép cư trú thăm viếng hoặc học đại học cho người lớn là 1.500 SEK, và giấy phép lao động thông thường hoặc tìm việc cho người có trình độ cao ở nước ngoài là 2.200 SEK. Có thể có diện miễn theo quốc tịch hoặc chương trình, mức giảm và khoản phí riêng cho diện khác. Hãy tra biểu phí quá cảnh, phí dịch vụ tại cơ quan đại diện và lệ phí hồ sơ hiện hành. Thông thường không hoàn phí khi hồ sơ bị từ chối."
         },
         "sources": [
-          "se-visitor",
-          "se-long-visit",
-          "se-study",
-          "se-employee",
-          "se-jobseeker"
+          "se-visitor-v2",
+          "se-long-visit-v2",
+          "se-study-v2",
+          "se-employee-v2",
+          "se-jobseeker-v2"
         ],
         "locators": {}
       }
@@ -2845,6 +2852,7 @@
   "FI": {
     "verified": "2026-12-11",
     "checker": "https://um.fi/visa-requirement-and-travel-documents-accepted-by-finland",
+    "contact": "https://finlandabroad.fi/web/vnm/mission",
     "attribution": {
       "name": "Finlex — Ministry of Justice of Finland, Finnish statutes; original EN/VI summaries",
       "license": "Open data CC BY 4.0; see Finlex reuse information and Copyright Act 404/1961 § 9",
@@ -3100,6 +3108,7 @@
   "NO": {
     "verified": "2026-12-12",
     "checker": "https://www.udi.no/en/want-to-apply/visit-and-holiday/",
+    "contact": "https://www.udi.no/en/contact-us/",
     "attribution": {
       "name": "Norwegian Directorate of Immigration (UDI), Norwegian government and NAV — original factual summaries with official links",
       "license": "Official factual references; no blanket automated reuse or third-party content licence asserted",
@@ -3357,6 +3366,7 @@
   "DK": {
     "verified": "2026-12-13",
     "checker": "https://www.nyidanmark.dk/en-GB/Applying/Short%20stay%20visa",
+    "contact": "https://um.dk/vietnam/en/travel-and-residence/visa",
     "attribution": {
       "name": "Danish Immigration Service, SIRI and Ministry of Immigration and Integration — original factual summaries and official links",
       "license": "Official factual references; no blanket automated agency reuse or access permission asserted",
@@ -4247,6 +4257,7 @@
   "SG": {
     "verified": "2026-12-23",
     "checker": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+    "contact": "https://www.ica.gov.sg/contact-us",
     "attribution": {
       "name": "Singapore Government (ICA and MOM) — original factual summaries and official links",
       "license": "Government websites' terms of use apply; only links and original summaries are used",
@@ -4424,6 +4435,7 @@
   "TW": {
     "verified": "2026-12-23",
     "checker": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+    "contact": "https://www.boca.gov.tw/sp-foof-countrycp-01-8-f4a19-2.html",
     "attribution": {
       "name": "Taiwan Bureau of Consular Affairs and Ministry of Justice laws database — original factual summaries and official links",
       "license": "Government websites' terms of use apply; only links and original summaries are used",
@@ -4593,6 +4605,7 @@
   "MY": {
     "verified": "2026-12-23",
     "checker": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+    "contact": "https://www.imi.gov.my/index.php/en/contact-us/",
     "attribution": {
       "name": "Immigration Department of Malaysia and Ministry of Foreign Affairs — original factual summaries and official links",
       "license": "Government websites' terms of use apply; only links and original summaries are used",
@@ -4746,6 +4759,7 @@
   "PL": {
     "verified": "2026-12-23",
     "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "contact": "https://www.gov.pl/web/vietnam/c-type-schengen-visa",
     "attribution": {
       "name": "Sejm of the Republic of Poland — Journal of Laws texts via the Sejm legal acts API, and EUR-Lex — original factual summaries and official links",
       "license": "Official legal texts; normative acts are not subject to copyright under Article 4 of the Polish Copyright Act; only links and original summaries are used",
@@ -4912,6 +4926,7 @@
   "CZ": {
     "verified": "2026-12-23",
     "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "contact": "https://mzv.gov.cz/hanoi/en/about_the_embassy/how_to_find_us/index.html",
     "attribution": {
       "name": "Czech statutes as consolidated by Zákony pro lidi (AION CS), and EUR-Lex — original factual summaries and links",
       "license": "Official legal texts are not protected by copyright under § 3 of the Czech Copyright Act; the consolidation site is a private publisher, so only links and original summaries are used",
@@ -5066,6 +5081,7 @@
   "RO": {
     "verified": "2026-12-23",
     "checker": "https://igi.mai.gov.ro/wp-content/uploads/2024/05/necesita-viza.pdf",
+    "contact": "https://igi.mai.gov.ro/contact/",
     "attribution": {
       "name": "General Inspectorate for Immigration of Romania (published legislation and visa list) and EUR-Lex — original factual summaries and official links",
       "license": "Official legal texts are not subject to copyright under Article 9 of Romanian Law No. 8/1996; only links and original summaries are used",
@@ -5211,6 +5227,7 @@
   "LV": {
     "verified": "2026-12-23",
     "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "contact": "https://mfa.gov.lv/en/diplomatic-and-consular-missions-other-schengen-member-states-issuing-visas-enter-latvia",
     "attribution": {
       "name": "Latvijas Vēstnesis — likumi.lv official consolidated legislation, and EUR-Lex — original factual summaries and official links",
       "license": "Official legal texts are not protected by copyright under Article 6 of the Latvian Copyright Law; only links and original summaries are used",
@@ -5345,6 +5362,7 @@
   "BQ": {
     "verified": "2026-12-23",
     "checker": "https://www.rijksdienstcn.com/immigratie-naturalisatie/toeristisch-verblijf",
+    "contact": "https://www.rijksdienstcn.com/service/contact",
     "attribution": {
       "name": "Rijksdienst Caribisch Nederland (IND Caribisch Nederland and RCN-unit SZW) — original factual summaries and official links",
       "license": "Government website terms apply; only links and original summaries are used",
@@ -5507,6 +5525,7 @@
   "ES": {
     "verified": "2026-12-23",
     "checker": "https://www.exteriores.gob.es/Embajadas/hanoi/es/ServiciosConsulares/Paginas/VISADO-NACIONAL.aspx",
+    "contact": "https://www.exteriores.gob.es/Embajadas/hanoi/es/Embajada/Paginas/Contacto.aspx",
     "attribution": {
       "name": "Agencia Estatal Boletín Oficial del Estado (BOE) consolidated legislation, and the Spanish Ministry of Foreign Affairs (Embassy of Spain in Hanoi) — original factual summaries and official links",
       "license": "Laws and regulations are excluded from copyright under Article 13 of the Spanish Intellectual Property Law; only links and original summaries are used",
@@ -5842,6 +5861,7 @@
   "IT": {
     "verified": "2026-12-23",
     "checker": "https://vistoperitalia.esteri.it/",
+    "contact": "https://ambhanoi.esteri.it/en/servizi-consolari-e-visti/",
     "attribution": {
       "name": "Normattiva (Italian State Printing Office), the Italian Ministry of Foreign Affairs visa portal and EUR-Lex — original factual summaries and official links",
       "license": "Official legislative texts are excluded from copyright protection under Article 5 of Italian Law 633/1941; only links and original summaries are used",
@@ -6284,6 +6304,7 @@
   "BE": {
     "verified": "2026-12-23",
     "checker": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/types-visas",
+    "contact": "https://vietnam.diplomatie.belgium.be/en/embassy-and-consulates/embassy-hanoi/address-and-opening-hours",
     "attribution": {
       "name": "Embassy of Belgium in Hanoi (FPS Foreign Affairs), Brussels Economy and Employment, the European Commission EU Immigration Portal and EUR-Lex — original factual summaries and official links",
       "license": "Only links and original summaries are used; no official text, images or logos are reproduced. EU content is reused under the Commission's reuse policy with attribution.",
@@ -6474,6 +6495,7 @@
   "FR": {
     "verified": "2026-12-23",
     "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2728",
+    "contact": "https://vn.diplomatie.gouv.fr/fr/demander-un-visa",
     "attribution": {
       "name": "Service-Public.fr (Direction de l'information légale et administrative) and EUR-Lex — original factual summaries and official links",
       "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
@@ -6633,6 +6655,7 @@
   "CL": {
     "verified": "2026-12-23",
     "checker": "https://serviciomigraciones.cl/residencia-temporal/",
+    "contact": "https://www.chile.gob.cl/vietnam/site/tax/port/all/taxport_4___1.html",
     "attribution": {
       "name": "Servicio Nacional de Migraciones (SERMIG) and the Chilean Ministry of Foreign Affairs consular service, under Law 21.325 — original factual summaries and official links",
       "license": "Only links and original summaries are used; no official text, images or logos are reproduced",
