@@ -214,8 +214,21 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
         from_english(english)
 
 
+def prefer_as_oom_victim():
+    # If the instance runs out of memory anyway (an importer can grow while this child
+    # runs), the kernel must stop this disposable child first, not the web process.
+    # A polling watchdog in the web process cannot do this: the child can grow 135 MiB
+    # in 100 ms, and a large parse in the web process holds the GIL (IJB-SRE-0210).
+    try:
+        with open('/proc/self/oom_score_adj', 'w') as adj:
+            adj.write('1000')
+    except OSError:
+        pass
+
+
 def run():
     if sys.platform.startswith('linux'):
+        prefer_as_oom_victim()
         import resource
         resource.setrlimit(resource.RLIMIT_AS, (CHILD_ADDRESS_LIMIT, CHILD_ADDRESS_LIMIT))
         resource.setrlimit(resource.RLIMIT_CPU, (12, 14))
