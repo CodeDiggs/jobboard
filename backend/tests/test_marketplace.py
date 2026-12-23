@@ -196,6 +196,23 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual([o["id"] for o in self.client.get("/api/placements", headers=self.employer).json], [order["id"]])
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 2)
 
+    def test_paid_confirmation_without_an_order_is_logged_once_not_on_retries(self):
+        order = self.draft("standard")
+        paid = self.checkout(order)
+        with self.assertLogs(self.app.logger, "WARNING") as logged:
+            stray = dict(paid, client_reference_id="missing-order", metadata={"placement": "missing-order", "attempt": "1"})
+            self.assertEqual(self.client.post("/api/billing/webhook", **self.event_body("checkout.session.completed", stray)).status_code, 200)
+            self.app.logger.warning("end of fixture")
+        self.assertEqual(len(logged.records), 2)
+        self.assertIn("matched no order (no order for the reference)", logged.output[0])
+        self.assertIn(paid["id"], logged.output[0])
+        body = self.event_body("checkout.session.completed", paid)
+        self.assertEqual(self.client.post("/api/billing/webhook", **body).status_code, 200)
+        with self.assertLogs(self.app.logger, "WARNING") as retried:
+            self.assertEqual(self.client.post("/api/billing/webhook", **body).status_code, 200)
+            self.app.logger.warning("end of fixture")
+        self.assertEqual([r.getMessage() for r in retried.records], ["end of fixture"])
+
     def hosted_app(self):
         directory = Path(self.temp.name)
         frontend = directory / "dist"
