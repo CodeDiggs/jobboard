@@ -97,6 +97,39 @@ class OccupationWordingTests(unittest.TestCase):
             row = {"source": "werkennl", "title": original, "company": company, "region": region}
             self.assertIsNone(property_management_title(listing_field(row, "title"), "vi"), original)
 
+    def test_property_management_corroborates_canonical_country_without_inventing_town(self):
+        from utils.countries import COUNTRIES
+        from utils.translation_text import property_management_title
+        # The actual Dutch island importer uses the ISO country name and an
+        # empty town when the publisher has not specified Philipsburg.
+        row = {"source": "werkensx", "title": "Objectmanager Sint Maarten",
+               "company": "Rijksvastgoedbedrijf", "country": COUNTRIES["SX"].name,
+               "region": ""}
+        self.assertEqual(row["country"], "Sint Maarten (Dutch part)")
+        with Flask(__name__).app_context():
+            for lang in LANGUAGES:
+                field = listing_field(row, "title")
+                rendered = property_management_title(field, lang)
+                self.assertIsNotNone(rendered, lang)
+                self.assertTrue(rendered.endswith(" – Sint Maarten"))
+                self.assertTrue(facts_preserved(row["title"], rendered))
+                if lang == "vi":
+                    self.assertEqual(rendered, "Chuyên viên quản lý bất động sản – Sint Maarten")
+                for summary in (True, False):
+                    listing = dict(row)
+                    listing_translation.translate_listings([listing], lang, summary=summary)
+                    self.assertEqual(listing["title"], row["title"])
+                    self.assertEqual(listing["region"], "")
+                    self.assertEqual(listing["country"], row["country"])
+                    self.assertEqual(listing["translation"]["fields"].get("title", row["title"]), rendered)
+                    self.assertTrue(listing["translation"]["complete"])
+        for changed in ({"country": COUNTRIES["MF"].name}, {"country": "Aruba"},
+                        {"country": "Netherlands"}, {"country": ""},
+                        {"company": "Voorbeeld Beveiliging"}, {"company": None},
+                        {"title": "Objectmanager Sint Maarten parttime"}):
+            candidate = dict(row, **changed)
+            self.assertIsNone(property_management_title(listing_field(candidate, "title"), "vi"), changed)
+
     def test_recruitment_wanted_requires_known_role_and_corroborated_location(self):
         from utils.translation_text import recruitment_wanted_title
 

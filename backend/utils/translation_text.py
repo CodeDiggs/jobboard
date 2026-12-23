@@ -152,6 +152,9 @@ RECRUITMENT_WANTED = re.compile(
 # context and, if a place is stated in the title, corroboration by the listing.
 PROPERTY_OBJECT_ROLE = re.compile(r"Objectmanager(?:\s+(?P<place>[^\W\d_][\w'’ -]{0,79}))?", re.I)
 PROPERTY_EMPLOYER = re.compile(r"\b(?:rijksvastgoedbedrijf|vastgoedbedrijf|vastgoedbeheer|vastgoedmanagement)\b", re.I)
+# A reviewed short workplace label can name a country whose stored ISO name
+# contains a territorial qualifier. Never strip arbitrary location qualifiers.
+PROPERTY_COUNTRY_ALIASES = {"sint maarten": "SX"}
 
 
 def property_management_context(row):
@@ -161,10 +164,17 @@ def property_management_context(row):
     place = match["place"]
     if not place:
         return ""
-    names = [part.strip() for location in (row, *row.get("locations", []))
+    locations = (row, *row.get("locations", []))
+    names = [part.strip() for location in locations
              for value in (location.get("region"), location.get("country"))
              if isinstance(value, str) for part in value.split(",")]
-    return place if any(occupation_key(place) == occupation_key(name) for name in names) else None
+    if any(occupation_key(place) == occupation_key(name) for name in names):
+        return place
+    code = PROPERTY_COUNTRY_ALIASES.get(occupation_key(place))
+    if code and any((country := find_country(location.get("country"))) and country.code == code
+                    for location in locations):
+        return place
+    return None
 
 
 def recruitment_place(row):

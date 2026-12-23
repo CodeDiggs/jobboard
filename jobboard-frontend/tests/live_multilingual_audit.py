@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from playwright.sync_api import expect, sync_playwright
 
 from live_reading_language import ROOT, ORIGIN, open_page, read_public, publisher_check
-from live_eeas_sections import CASES, REGION, canonical, prepare, wait_for_revision
+from live_eeas_sections import CASES, REGION, canonical, prepare
 from live_exact_translation import excerpt, title_of, expected_revision
 
 LANGUAGES = json.loads((ROOT / "languages.json").read_text(encoding="utf-8"))
@@ -90,6 +90,42 @@ def tr(lang, message):
 
 def emit(event, **fields):
     print(event, json.dumps(fields, ensure_ascii=False), flush=True)
+
+
+def wait_for_audit_revision(page, revision, ids, *, attempts, delay, backoff=None):
+    # Only the readiness probe may move to another member. Keep all cases
+    # in the audit so a missing vacancy still has an unverified result.
+    if backoff is None:
+        backoff = (delay,) * attempts
+    candidates = iter(ids)
+    jid = next(candidates)
+    transient = 0
+    for attempt in range(attempts):
+        response = page.request.get(f"{ORIGIN}/api/jobs/{jid}?lang=vi", timeout=30000)
+        if response.status in (404, 410):
+            emit("PROBE UNAVAILABLE", id=jid, status=response.status)
+            jid = next(candidates, None)
+            assert jid is not None, "no exact vacancy available for deployment check; unverified"
+            transient = 0
+            continue
+        if response.status in (502, 503, 504):
+            emit("PROBE TRANSIENT", id=jid, status=response.status)
+            assert transient < len(backoff), f"deployment probe HTTP {response.status}; unverified"
+            pause = backoff[transient]
+            transient += 1
+        else:
+            assert response.ok, f"deployment probe HTTP {response.status}; unverified"
+            row = response.json()
+            assert row["id"] == jid, "deployment probe identity mismatch"
+            actual = row["translation"]["revision"]
+            emit("PROBE REVISION", id=jid, actual=actual, expected=revision)
+            if actual == revision:
+                return
+            transient = 0
+            pause = delay
+        if attempt + 1 < attempts:
+            sleep(pause)
+    raise AssertionError("candidate not deployed")
 
 
 def picker(page):
@@ -331,7 +367,7 @@ def main():
                         raise
                     emit("LANG STARTUP RETRY", error=str(error))
                     sleep(20)
-            wait_for_revision(page, revision)
+            wait_for_audit_revision(page, revision, EEAS, attempts=12, delay=20)
             expect(picker(page)).to_be_visible(timeout=60000)
             assert set(picker(page).locator("option").evaluate_all(
                 "options => options.map(option => option.value)")) == {"auto", *LANGUAGES}
