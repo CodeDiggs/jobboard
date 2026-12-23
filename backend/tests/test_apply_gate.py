@@ -155,12 +155,24 @@ class ApplyGateTests(unittest.TestCase):
         employer = self.client.post("/api/register", headers={"CF-IPCountry": "DE"}, json=signup(
             self.client, email="hire-de@example.invalid", password="long-fixture-password", role="employer"))
         self.assertEqual(employer.status_code, 201)
-        # Job seekers elsewhere confirm where they live.
-        unconfirmed = self.client.post("/api/register", json=signup(
-            self.client, email="us@example.invalid", password="long-fixture-password", residence_confirmed=False))
-        self.assertEqual(unconfirmed.status_code, 400)
+        # Job seekers state where they live. That answer holds when the edge sends no country.
+        for residence in (None, "", "ZZ", 840):
+            missing = self.client.post("/api/register", json=signup(
+                self.client, email="us@example.invalid", password="long-fixture-password", residence_country=residence))
+            self.assertEqual(missing.status_code, 400, residence)
+        for residence in ("FR", "gb", "VN", "IS"):
+            stated = self.client.post("/api/register", json=signup(
+                self.client, email="r-" + residence + "@example.invalid", password="long-fixture-password",
+                residence_country=residence, transfer_consent=True))
+            self.assertEqual((stated.status_code, stated.json["code"]), (403, "region_unavailable"), residence)
+        closed = self.client.get("/terms?format=json").json["signup_closed_countries"]
+        self.assertTrue({"DE", "GB", "VN", "NO"} <= set(closed) and "US" not in closed)
+        accepted = self.client.post("/api/register", json=signup(
+            self.client, email="ca@example.invalid", password="long-fixture-password", residence_country="ca"))
+        self.assertEqual(accepted.status_code, 201)
         with self.app.app_context():
-            self.assertFalse(db.session.get(AccountTerms, employer.json["user"]["id"]).residence_confirmed)
+            self.assertIsNone(db.session.get(AccountTerms, employer.json["user"]["id"]).residence_country)
+            self.assertEqual(db.session.get(AccountTerms, accepted.json["user"]["id"]).residence_country, "CA")
 
     def test_gated_sources_match_the_approved_design(self):
         gated = {key for key, item in CATALOG.items() if item.get("apply_gate") == "account_resume"}
@@ -246,6 +258,17 @@ class ApplyGateTests(unittest.TestCase):
     def test_job_details_are_not_shared_through_caches(self):
         response = self.client.get(f"/api/jobs/{self.gated}")
         self.assertEqual(response.headers["Cache-Control"], "private, no-store")
+
+
+    def test_logs_once_whether_the_visitor_country_header_arrives(self):
+        import utils.application_policy as policy
+        policy._HEADER_SEEN.clear()
+        with self.assertLogs(self.app.logger, "INFO") as logged:
+            for headers in ({}, {}, {"CF-IPCountry": "US"}, {"CF-IPCountry": "DE"}, {"CF-IPCountry": "XX"}):
+                self.client.get(f"/api/jobs/{self.gated}", headers=headers)
+        notes = [r.getMessage() for r in logged.records if "Visitor country header" in r.getMessage()]
+        self.assertEqual([n.split(" on ")[0] for n in notes], ["Visitor country header missing", "Visitor country header present"])
+        self.assertFalse(any("US" in n or "DE" in n for n in notes))
 
 
 if __name__ == "__main__":

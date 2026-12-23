@@ -4,7 +4,7 @@
 def signup(client, **form):
     """Signup form fields: accept the current Terms of Use and confirm the minimum age."""
     edition = client.get("/terms?format=json&lang=en").get_json()["edition"]
-    return {"terms_edition": edition, "agree_terms": True, "minimum_age": True, "residence_confirmed": True,
+    return {"terms_edition": edition, "agree_terms": True, "minimum_age": True, "residence_country": "US",
             "lang": "en", **form}
 
 

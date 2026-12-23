@@ -41,7 +41,11 @@ def exercise(browser, origin, app):
         signup.get_by_label("I am 16 or older").check()
         create.click()  # Job seekers also confirm where they live.
         expect(signup.get_by_label("Email", exact=True)).to_be_visible()
-        signup.get_by_label("I do not live in the EU, the UK or Vietnam.").check()
+        residence = signup.get_by_label("Country where you live")
+        residence.select_option("FR")  # A closed country stops signup without the edge's country.
+        expect(signup.get_by_role("status")).to_contain_text("Job seeker accounts are not available")
+        expect(create).to_be_disabled()
+        residence.select_option("US")
         create.click()
 
         dialog = page.get_by_role("dialog")
@@ -81,7 +85,7 @@ def exercise(browser, origin, app):
         signup = page.get_by_role("dialog")
         expect(signup.get_by_text("Job seeker accounts are not available in your country yet.", exact=False)).to_be_visible()
         expect(signup.get_by_role("option", name="Job seeker")).to_have_count(0)
-        expect(signup.get_by_label("I do not live in the EU, the UK or Vietnam.")).to_have_count(0)
+        expect(signup.get_by_label("Country where you live")).to_have_count(0)
     finally:
         closed.close()
 

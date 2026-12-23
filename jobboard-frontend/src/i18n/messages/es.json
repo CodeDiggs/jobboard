@@ -600,8 +600,6 @@
   "Agree to storing your account and résumé outside Vietnam to create an account.": "Acepta el almacenamiento de tu cuenta y currículum fuera de Vietnam para crear una cuenta.",
   "I agree that iJobBoard stores my account and résumé on servers in the United States, outside Vietnam.": "Acepto que iJobBoard almacene mi cuenta y mi currículum en servidores de Estados Unidos, fuera de Vietnam.",
   "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.": "Las cuentas para personas que buscan empleo aún no están disponibles en tu país. Puedes seguir postulándote en el sitio de cada editor.",
-  "I do not live in the EU, the UK or Vietnam.": "No vivo en la UE, el Reino Unido ni Vietnam.",
-  "Confirm that you do not live in the EU, the UK or Vietnam.": "Confirma que no vives en la UE, el Reino Unido ni Vietnam.",
   "Applications through iJobBoard are not available in your country yet.": "Las solicitudes a través de iJobBoard aún no están disponibles en tu país.",
   "Pay {amount}": "Pagar {amount}",
   "How it works": "Cómo funciona",
@@ -609,5 +607,8 @@
   "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Tu publicación se activa en cuanto Stripe confirma el pago y dura los días indicados.",
   "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "Las solicitudes y los currículums llegan a Mis anuncios. Ahí también está tu factura o recibo.",
   "You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.": "Puedes pedir un reembolso en las 24 horas siguientes a la compra escribiendo a support@ijoboard.com. Una publicación reembolsada finaliza.",
-  "You can end a placement early. After the first 24 hours, unused time is not refunded.": "Puedes finalizar una publicación antes de tiempo. Pasadas las primeras 24 horas, el tiempo no usado no se reembolsa."
+  "You can end a placement early. After the first 24 hours, unused time is not refunded.": "Puedes finalizar una publicación antes de tiempo. Pasadas las primeras 24 horas, el tiempo no usado no se reembolsa.",
+  "Country where you live": "País donde vive",
+  "Choose your country": "Elija su país",
+  "Choose the country where you live.": "Elija el país donde vive."
 }

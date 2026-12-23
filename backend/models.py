@@ -289,8 +289,8 @@ class AccountTerms(db.Model):
     minimum_age = db.Column(db.Integer, nullable=False)
     # Separate consent to storage outside Vietnam, asked of Vietnamese visitors only.
     transfer_consent_at = db.Column(db.BigInteger)
-    # Job seekers confirm they do not live where applicant signup is closed.
-    residence_confirmed = db.Column(db.Boolean, nullable=False, default=False)
+    # The country a job seeker says they live in. Signup is refused where it is closed.
+    residence_country = db.Column(db.String(2))
 
 
 class AccountActivity(db.Model):

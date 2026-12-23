@@ -13,7 +13,7 @@ from sqlalchemy.exc import IntegrityError
 
 from extensions import db
 from models import VisitorAgreement
-from utils.application_policy import applicant_signup_closed
+from utils.application_policy import SIGNUP_CLOSED, applicant_signup_closed
 from utils.reader_pages import reader_content_policy
 from utils.site_language import COOKIE as LANGUAGE_COOKIE, LANGUAGES, reading_language, ui_text
 
@@ -143,6 +143,7 @@ def page(mode, *, target="/", lang=None, error=False, code=200, as_json=False):
                                          agreement=terms, challenge=challenge, submit="/agreement",
                                          transfer_consent=needs_transfer_consent(language),
                                          applicant_signup=not applicant_signup_closed(),
+                                         signup_closed_countries=sorted(SIGNUP_CLOSED),
                                          message=terms["retry"] if error else None), code)
     else:
         template = current_app.jinja_env.get_template("visitor_terms.html")

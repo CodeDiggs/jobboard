@@ -19,13 +19,30 @@ SIGNUP_CLOSED = frozenset({
 })
 
 
+_HEADER_SEEN = set()
+
+
 def visitor_country():
     """Two-letter country from the hosting edge. Absent when the edge does not send it."""
-    return request.headers.get("CF-IPCountry", "").strip().upper() if has_request_context() else ""
+    if not has_request_context():
+        return ""
+    country = request.headers.get("CF-IPCountry", "").strip().upper()
+    # Whether the edge sends the header is unverified. Log the first request with and without it in
+    # each process, so the server logs show it. No country value or visitor detail is logged.
+    state = "present" if country and country not in ("XX", "T1") else "missing"
+    if state not in _HEADER_SEEN:
+        _HEADER_SEEN.add(state)
+        current_app.logger.info("Visitor country header %s on a request to %s.", state, request.path)
+    return country
 
 
 def applicant_signup_closed():
     return visitor_country() in SIGNUP_CLOSED
+
+
+def residence_closed(code):
+    """The applicant's own statement of residence. It holds when the edge sends no country."""
+    return code in SIGNUP_CLOSED
 
 
 def publisher_only(country):

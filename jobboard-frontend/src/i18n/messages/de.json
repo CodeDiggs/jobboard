@@ -600,8 +600,6 @@
   "Agree to storing your account and résumé outside Vietnam to create an account.": "Stimmen Sie der Speicherung Ihres Kontos und Lebenslaufs außerhalb Vietnams zu, um ein Konto zu erstellen.",
   "I agree that iJobBoard stores my account and résumé on servers in the United States, outside Vietnam.": "Ich bin einverstanden, dass iJobBoard mein Konto und meinen Lebenslauf auf Servern in den Vereinigten Staaten, außerhalb Vietnams, speichert.",
   "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.": "Konten für Jobsuchende sind in Ihrem Land noch nicht verfügbar. Sie können sich weiterhin auf der Website des jeweiligen Anbieters bewerben.",
-  "I do not live in the EU, the UK or Vietnam.": "Ich lebe nicht in der EU, im Vereinigten Königreich oder in Vietnam.",
-  "Confirm that you do not live in the EU, the UK or Vietnam.": "Bestätigen Sie, dass Sie nicht in der EU, im Vereinigten Königreich oder in Vietnam leben.",
   "Applications through iJobBoard are not available in your country yet.": "Bewerbungen über iJobBoard sind in Ihrem Land noch nicht verfügbar.",
   "Pay {amount}": "{amount} bezahlen",
   "How it works": "So funktioniert es",
@@ -609,5 +607,8 @@
   "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Ihre Platzierung wird veröffentlicht, sobald Stripe die Zahlung bestätigt, und läuft für die angegebene Anzahl von Tagen.",
   "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "Bewerbungen und Lebensläufe finden Sie unter Meine Anzeigen, ebenso Ihre Rechnung oder Quittung.",
   "You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.": "Innerhalb von 24 Stunden nach dem Kauf können Sie per E-Mail an support@ijoboard.com eine Erstattung anfragen. Eine erstattete Platzierung endet.",
-  "You can end a placement early. After the first 24 hours, unused time is not refunded.": "Sie können eine Platzierung vorzeitig beenden. Nach den ersten 24 Stunden wird nicht genutzte Zeit nicht erstattet."
+  "You can end a placement early. After the first 24 hours, unused time is not refunded.": "Sie können eine Platzierung vorzeitig beenden. Nach den ersten 24 Stunden wird nicht genutzte Zeit nicht erstattet.",
+  "Country where you live": "Land, in dem Sie leben",
+  "Choose your country": "Land auswählen",
+  "Choose the country where you live.": "Wählen Sie das Land, in dem Sie leben."
 }
