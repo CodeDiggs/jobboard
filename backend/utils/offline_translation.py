@@ -24,6 +24,9 @@ MAX_FIELD = 12000
 # "Policy Officer - Fusion Energy": a reviewed role followed by a qualifier.
 # A code such as "(SEMH SRB)", "(T5)" or "- SEND": capitals and digits only, no word longer than four letters.
 CODE_LABEL = re.compile(r'(?P<open>\(\s*)?[A-Z0-9]{1,4}(?:[/&.\s-]+[A-Z0-9]{1,4}){0,3}(?(open)\s*\))')
+# "(SEND Team)": a capitals word inside an ordinary qualifier is an abbreviation;
+# alone, the model reads it as the English verb ("Team SENDEN").
+QUALIFIER_CODE = re.compile(r'(?<![\w-])[A-Z]{2,5}(?![\w-])')
 REVIEWED_HEAD = re.compile(r'(?P<head>[^\-–—()\[\]]{2,80}?)(?:\s+[-–—]\s+(?P<rest>\S.*)|\s*(?P<paren>\(.+\)))')
 # The web process starts this child only with this much memory free (listing_translation.memory_available).
 CHILD_ADDRESS_LIMIT = 256 * 1024**2
@@ -128,6 +131,7 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
     cached_english = {}
     notices = set()
     heads = {}
+    codes = {}
     suffixes = {}
     for index, field in enumerate(fields):
         if not field.text.strip() or len(field.text) > MAX_FIELD:
@@ -180,6 +184,11 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
         if pivots.get(index):
             cached_english[index] = pivots[index]
             continue
+        if qualifier and not qualifier.isupper():
+            found = list(dict.fromkeys(QUALIFIER_CODE.findall(qualifier)))
+            if found:
+                codes[index] = {f'XQZ{90 + n}': code for n, code in enumerate(found)}
+                qualifier = QUALIFIER_CODE.sub(lambda m: f'XQZ{90 + found.index(m[0])}', qualifier)
         text = notice[1] if notice else (qualifier or body)
         groups[language][index] = title_case(text, body) if field.kind == 'title' else text
 
@@ -193,6 +202,10 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
             value = REPEATED_ROLE.sub(r'\g<role>', value)
         if index in notices:
             value = ui_text(target, 'Vacancy notice: {role}', role=value)
+        for marker, code in codes.get(index, {}).items():
+            if value.count(marker) != 1:
+                return
+            value = value.replace(marker, code)
         value = heads.get(index, '') + value + suffixes[index]
         if fields[index].kind == 'title' and not keeps_person_role(pivot_text.get(index), value, target):
             return
