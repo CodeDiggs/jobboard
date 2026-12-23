@@ -68,10 +68,12 @@ export class ApiError extends Error {
   }
 }
 
-// Opt in only for reads. Check after 5, 15, 30, 45 and 60 seconds during a replacement.
+// Opt in only for idempotent GET reads, never for payments or form submissions.
+// A Render replacement with the attached disk leaves no instance for about 40-50 s
+// (#177), so check after 5, 15, 30, 45, 60, 75 and 90 seconds.
 export function gatewayReadDelay(error: unknown, retry: number): number | undefined {
   if (error instanceof ApiError && [502, 503, 504].includes(error.status)) {
-    return [5000, 10000, 15000, 15000, 15000][retry];
+    return [5000, 10000, 15000, 15000, 15000, 15000, 15000][retry];
   }
 }
 

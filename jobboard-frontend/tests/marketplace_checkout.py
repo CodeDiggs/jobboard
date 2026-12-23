@@ -84,11 +84,12 @@ def exercise_release_recovery(browser, origin, app):
             expect(page.get_by_text("The service could not complete this request.")).to_be_visible()
             expect(page.get_by_text("Placements could not be loaded.")).to_be_visible()
             # Let each routed response finish before advancing past the next timer.
-            for _ in range(5):
+            # Seven retries cover the measured 40-50 s Render replacement (#177) with margin.
+            for _ in range(7):
                 with page.expect_request_finished(lambda r: r.url == orders, timeout=3000):
                     page.clock.fast_forward(15100)
             page.clock.fast_forward(60000)
-            assert reads == ["GET"] * 6, reads
+            assert reads == ["GET"] * 8, reads
             page.unroute(orders, unavailable)
             page.get_by_role("button", name="Refresh", exact=True).click()
             expect(button).to_be_enabled()
@@ -485,6 +486,43 @@ def exercise(browser, origin, app):
         context.close()
 
 
+def exercise_applicant_reads_during_replacement(browser, origin, app):
+    """An applicant's résumé and applications recover by themselves; nothing is written."""
+    api = agreed_client(app)
+    _, _, password = register(api, "seeker", "applicant-replacement")
+    context = browser.new_context(locale="en-US")
+    try:
+        page = context.new_page()
+        login(page, origin, "/", "applicant-replacement@example.invalid", password)
+        page.clock.install()
+        writes = []
+        page.on("request", lambda r: writes.append((r.method, r.url)) if r.method != "GET" else None)
+        resume, applications = origin + "/api/me/resume", origin + "/api/me/applications"
+        gateway = {"resume": 0, "applications": 0}
+
+        def replacing(name):
+            def answer(route):
+                gateway[name] += 1
+                route.fulfill(status=502, content_type="text/html", body="Gateway")
+            return answer
+
+        page.route(resume, replacing("resume"))
+        page.route(applications, replacing("applications"))
+        page.goto(origin + "/?view=account")
+        expect(page.get_by_role("button", name="Retry applications")).to_be_visible()
+        # Stay unavailable for 45 s, as in the measured cutovers, then recover.
+        for _ in range(4):
+            page.clock.fast_forward(15100)
+        page.unroute(resume)
+        page.unroute(applications)
+        page.clock.fast_forward(15100)
+        expect(page.get_by_text("Direct applications appear here after you submit them.")).to_be_visible()
+        assert gateway["resume"] >= 3 and gateway["applications"] >= 3, gateway
+        assert writes == [], writes
+    finally:
+        context.close()
+
+
 if __name__ == "__main__":
     run_browser_case(exercise)
     run_browser_case(exercise_mode_change)
@@ -492,9 +530,11 @@ if __name__ == "__main__":
     run_browser_case(exercise_delayed_confirmation)
     run_browser_case(exercise_unseen_retry)
     run_browser_case(exercise_draft_review)
+    run_browser_case(exercise_applicant_reads_during_replacement)
     print("Passed employer checkout readiness, total mismatch, retry, invoice, billing history and refund controls.")
     print("Passed stale live and test dashboards, draft preservation, and deliberate checkout after a mode change.")
     print("Passed recovery of employer reads during replacement without replaying checkout.")
     print("Passed delayed confirmation, failed payment and a fresh retry with two pending orders.")
     print("Passed a fresh checkout in a second session between reads of the same pending order.")
     print("Passed stale save and checkout rejection, unsaved text preservation and deliberate checkout after review.")
+    print("Passed applicant résumé and application reads recovering after a 45-second replacement with no writes.")

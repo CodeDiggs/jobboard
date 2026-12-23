@@ -1,0 +1,40 @@
+name: Source freshness watch
+# Every hour, read /health/sources and fail when a scheduled feed newly stops
+# publishing, so GitHub's failed-workflow notice reaches the owner. Each break
+# is flagged once. Reads a public health endpoint only; records no agreement.
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: source-freshness-watch
+  cancel-in-progress: false
+jobs:
+  freshness:
+    if: github.repository == 'CodeDiggs/jobboard' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5
+      - name: Restore the previous snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: freshness-snapshot.json
+          key: freshness-snapshot-${{ github.run_id }}
+          restore-keys: freshness-snapshot-
+      - name: Check feed freshness
+        run: python -u backend/scripts/check_source_freshness.py --snapshot freshness-snapshot.json
+      - name: Keep the new snapshot as the next baseline
+        if: always() && hashFiles('freshness-snapshot.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: freshness-snapshot.json
+          key: freshness-snapshot-${{ github.run_id }}

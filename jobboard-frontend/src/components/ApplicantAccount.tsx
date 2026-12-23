@@ -1,6 +1,6 @@
 import { useLocale } from "../i18n/locale";
 import { useEffect, useState, type FormEvent } from "react";
-import { ApiError } from "../api";
+import { ApiError, gatewayReadDelay } from "../api";
 import { useAuth } from "../context/auth";
 import { useResource } from "../hooks/useResource";
 import { date, downloadPdf, errorText, getApplications, getHandoffs, getResume, privateRequest } from "../market";
@@ -14,7 +14,7 @@ export function ResumeEditor({ identity, applying = false, revision = 0, onReady
   heading?: "Upload your résumé to apply";
 }) {
   const { t, feedback } = useLocale();
-  const record = useResource(getResume, `${identity}/${revision}`);
+  const record = useResource(getResume, `${identity}/${revision}`, undefined, gatewayReadDelay);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -111,8 +111,8 @@ export function DirectApplication({ id, company }: { id: string | number; compan
 
 export default function ApplicantAccount({ identity, email }: { identity: string; email: string }) {
   const { t, language, feedback } = useLocale();
-  const list = useResource(getApplications, identity);
-  const opened = useResource(getHandoffs, identity);
+  const list = useResource(getApplications, identity, undefined, gatewayReadDelay);
+  const opened = useResource(getHandoffs, identity, undefined, gatewayReadDelay);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
   async function withdraw(id: string) {
