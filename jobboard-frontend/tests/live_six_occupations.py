@@ -10,7 +10,6 @@ import hashlib
 import json
 import re
 import unicodedata
-from time import sleep
 from urllib.parse import parse_qs, urlencode, urlparse
 from urllib.request import Request, urlopen
 
@@ -18,7 +17,7 @@ from playwright.sync_api import expect, sync_playwright
 from live_reading_language import ORIGIN, open_page, open_detail, read_public
 from live_eeas_sections import prepare
 from live_exact_translation import expected_revision, title_of
-from live_multilingual_audit import emit, assert_language, tr
+from live_multilingual_audit import emit, assert_language, tr, wait_for_audit_revision
 
 NC_ROOT = "https://drhfpnc.gouv.nc/sites/default/files/"
 NC_DATA = "https://data.gouv.nc/api/explore/v2.1/catalog/datasets/avis-de-vacances-de-poste-avp-drhfpnc/records"
@@ -116,6 +115,22 @@ def matches_detail(response, jid):
     return p.path == f"/api/jobs/{jid}" and parse_qs(p.query).get("lang") == ["vi"]
 
 
+def locate_job(data, jid):
+    matches = [(i, row) for i, row in enumerate(data.get("jobs", [])) if row.get("id") == jid]
+    assert len(matches) <= 1, "duplicate vacancy on country page; unverified"
+    return matches[0] if matches else None
+
+
+def read_card(page, found, source, original):
+    index, row = found
+    assert row["source"] == source and row["title"] == original
+    card = page.locator("article.job-card").nth(index)
+    expect(card).to_be_visible(timeout=60000)
+    title = card.locator(".job-title")
+    expect(title).to_have_text(title_of(row), timeout=60000)
+    return card, row, title.inner_text()
+
+
 def check_case(page, case, baseline, revision, width, observed_revision):
     jid, market, source, original, expected, _, region = case
     page.set_viewport_size({"width": width, "height": 844})
@@ -135,19 +150,22 @@ def check_case(page, case, baseline, revision, width, observed_revision):
         response = pending.value
         assert response.ok, f"country page HTTP {response.status}; unverified"
         data = response.json()
-        found = next(((i, row) for i, row in enumerate(data.get("jobs", [])) if row.get("id") == jid), None)
+        found = locate_job(data, jid)
         if found or number >= data.get("pages", 1):
             break
     assert found, "exact vacancy missing from bounded country pages; unverified"
-    i, row = found
-    assert row["source"] == source and row["title"] == original
-    card = page.locator("article.job-card").nth(i)
-    expect(card).to_be_visible(timeout=60000)
+    results_url = page.url
+    card, row, first_ui = read_card(page, found, source, original)
     first = title_of(row)
-    expect(card.locator(".job-title")).to_have_text(first, timeout=60000)
-    first_ui = card.locator(".job-title").inner_text()
     detail = open_detail(page, card, lambda r: matches_detail(r, jid)).json()
     check_identity(detail, case)
+    if source == "werkensx":
+        # Record the actual public context of the prior failed title. Do not
+        # infer an invented town, fetch private data or log the description.
+        emit("OCCUPATION PROPERTY CONTEXT", id=jid, width=width,
+             card={key: row.get(key) for key in ("source", "company", "country", "region")},
+             detail={key: detail.get(key) for key in ("source", "company", "country", "region")},
+             locations=detail.get("locations", []))
     dialog = page.get_by_role("dialog")
     heading = dialog.get_by_role("heading", level=2)
     expect(heading).to_have_text(title_of(detail), timeout=60000)
@@ -159,21 +177,32 @@ def check_case(page, case, baseline, revision, width, observed_revision):
         toggle.click()
         expect(heading).to_have_text(original)
         dialog.get_by_role("button", name=tr("vi", "Show translation"), exact=True).click()
+        expect(heading).to_have_text(title_of(detail), timeout=60000)
         toggled = True
     apply = dialog.get_by_role("link", name=tr("vi", "Apply on original site"))
     expect(apply).to_have_attribute("href", detail["apply_url"])
     shown_detail = heading.inner_text()
     dialog.get_by_role("button", name=tr("vi", "Close"), exact=True).click()
-    page.reload(wait_until="domcontentloaded", timeout=60000)
+    # Closing a job opened from results may traverse browser history asynchronously.
+    expect(dialog).not_to_be_visible(timeout=15000)
+    expect(page).to_have_url(results_url, timeout=15000)
+    with page.expect_response(listing, timeout=90000) as refreshed:
+        page.reload(wait_until="domcontentloaded", timeout=60000)
     assert_language(page, "vi")
+    response = refreshed.value
+    assert response.ok, f"reloaded country page HTTP {response.status}; unverified"
+    # The feed may have reordered since the first read. Never reuse the old index.
+    found = locate_job(response.json(), jid)
+    assert found, "exact vacancy missing from reloaded country page; unverified"
+    _, reload_row, reload_ui = read_card(page, found, source, original)
     repeat = read_detail(page, jid)
     check_identity(repeat, case)
-    rows = (row, detail, settled, repeat)
+    rows = (row, detail, settled, repeat, reload_row)
     revisions = [r["translation"]["revision"] for r in rows]
-    rendered = [first, title_of(detail), title_of(settled), title_of(repeat)]
+    rendered = [first, title_of(detail), title_of(settled), title_of(repeat), title_of(reload_row)]
     emit("OCCUPATION BOARD", id=jid, source=source, original=original, width=width, baseline=baseline,
          revision=revisions, first_card=first_ui, first_detail=rendered[1], settled=rendered[2],
-         reload=rendered[3], displayed_detail=shown_detail, original_toggle=toggled,
+         reload=rendered[3], reload_card=reload_ui, displayed_detail=shown_detail, original_toggle=toggled,
          publisher_apply=detail["apply_url"], expected=expected,
          missing=[r["translation"].get("missing") for r in rows])
     assert len(set(revisions)) == 1, "deployment changed during case; unverified"
@@ -182,7 +211,8 @@ def check_case(page, case, baseline, revision, width, observed_revision):
         assert revisions[0] == observed_revision, "deployment changed across cohort; unverified"
     if not baseline:
         assert revisions[0] == revision, "candidate not deployed"
-        assert all(title == expected for title in rendered) and shown_detail == expected and toggled
+        assert all(title == expected for title in rendered)
+        assert first_ui == shown_detail == reload_ui == expected and toggled
         assert all("title" not in (r["translation"].get("missing") or []) and
                    not r["translation"].get("original_title_range") for r in rows)
     return revisions[0]
@@ -208,15 +238,8 @@ def main():
                     page = context.new_page()
                     prepare(page)
                     if not args.baseline and observed is None:
-                        # One bounded readiness gate: do not interpret old-revision
-                        # observations as results for the new candidate.
-                        for attempt in range(10):
-                            actual = read_detail(page, CASES[0][0])["translation"]["revision"]
-                            if actual == revision:
-                                break
-                            if attempt == 9:
-                                raise AssertionError("candidate not deployed")
-                            sleep(15)
+                        wait_for_audit_revision(page, revision, (case[0] for case in CASES),
+                                                attempts=10, delay=15, backoff=(5, 10))
                     for case in CASES:
                         try:
                             observed = check_case(page, case, args.baseline, revision, width, observed)
