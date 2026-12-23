@@ -908,7 +908,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["PL"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["PL"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 7)
+        self.assertEqual(len(sources), 9)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -945,7 +945,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 7)
+                self.assertEqual(len(rows), 9)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=PL")
             self.assertEqual(response.status_code, 200)
@@ -958,7 +958,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["CZ"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["CZ"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 6)
+        self.assertEqual(len(sources), 8)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -995,7 +995,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 6)
+                self.assertEqual(len(rows), 8)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=CZ")
             self.assertEqual(response.status_code, 200)
@@ -1008,7 +1008,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["RO"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["RO"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 5)
+        self.assertEqual(len(sources), 7)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -1045,7 +1045,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 5)
+                self.assertEqual(len(rows), 7)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=RO")
             self.assertEqual(response.status_code, 200)
@@ -1058,7 +1058,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["LV"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["LV"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 4)
+        self.assertEqual(len(sources), 6)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -1095,7 +1095,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 4)
+                self.assertEqual(len(rows), 6)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=LV")
             self.assertEqual(response.status_code, 200)
@@ -1158,7 +1158,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["ES"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["ES"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 9)
+        self.assertEqual(len(sources), 10)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -1195,7 +1195,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 9)
+                self.assertEqual(len(rows), 10)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=ES")
             self.assertEqual(response.status_code, 200)
@@ -1208,7 +1208,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["HR"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["HR"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 6)
+        self.assertEqual(len(sources), 7)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -1245,7 +1245,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 6)
+                self.assertEqual(len(rows), 7)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=HR")
             self.assertEqual(response.status_code, 200)
@@ -1258,7 +1258,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["IT"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["IT"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 8)
+        self.assertEqual(len(sources), 9)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -1295,7 +1295,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 8)
+                self.assertEqual(len(rows), 9)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=IT")
             self.assertEqual(response.status_code, 200)
@@ -1308,7 +1308,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["AT"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["AT"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 17)
+        self.assertEqual(len(sources), 18)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"]
                             for s in sources.values()))
@@ -1344,7 +1344,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 17)
+                self.assertEqual(len(rows), 18)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=AT")
             self.assertEqual(response.status_code, 200)
@@ -1387,7 +1387,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["BE"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["BE"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 10)
+        self.assertEqual(len(sources), 11)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -1424,7 +1424,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 10)
+                self.assertEqual(len(rows), 11)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=BE")
             self.assertEqual(response.status_code, 200)
@@ -1437,7 +1437,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["FR"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["FR"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 7)
+        self.assertEqual(len(sources), 8)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -1474,7 +1474,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 7)
+                self.assertEqual(len(rows), 8)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=FR")
             self.assertEqual(response.status_code, 200)
@@ -1570,7 +1570,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(country["status"], "manual")
             self.assertIsNone(country["last_success"])
             sources = {s["id"]: s for s in country["sources"]}
-            self.assertEqual(len(sources), 19)
+            self.assertEqual(len(sources), 20)
             self.assertTrue(all(s["status"] == "manual" and s["monitoring_reason"] for s in sources.values()))
             claims = GUIDES["IS"]["claims"]
             self.assertEqual({sid for c in claims for sid in c["sources"]}, set(sources))
@@ -1620,7 +1620,7 @@ class VisaDirectoryTests(unittest.TestCase):
 
         guide = GUIDES["EE"]
         sources = {s["id"]: s for s in guide["sources"]}
-        self.assertEqual(len(sources), 13)
+        self.assertEqual(len(sources), 15)
         self.assertTrue(sources["ee-act"]["url"].endswith("/130062026103"))
         self.assertTrue(sources["ee-jan-act"]["url"].endswith("/104122026043"))
         self.assertEqual({i for c in guide["claims"] for i in c["sources"]}, set(sources))
@@ -2013,6 +2013,18 @@ class VisaDirectoryTests(unittest.TestCase):
                 self.assertNotRegex(claim["text"]["en"], r"(^|\. )If you leave it[^.]*, you need a Schengen visa\.|you need a Schengen visa\.$", claim["id"])
         be = {c["topic"]: c for c in GUIDES["BE"]["claims"]}
         self.assertTrue(be["business"]["text"]["en"].startswith("If your nationality needs a Schengen visa"))
+        # VISA-20261223-203: EES is live for every Schengen guide, ETIAS is not
+        # (European Commission, read 23 Dec 2026); neighbour work routes.
+        for code in ("DE", "NL", "SE", "FI", "NO", "DK", "EE", "IS", "PL", "CZ", "RO", "LV",
+                     "ES", "HR", "IT", "AT", "BE", "FR", "LU", "MT"):
+            visit = {c["topic"]: c for c in GUIDES[code]["claims"]}["visit"]
+            self.assertIn("10 April 2026", visit["text"]["en"])
+            self.assertIn("ETIAS", visit["text"]["vi"])
+        for code in ("EE", "MT", "PL", "CZ", "RO", "LV"):
+            work = {c["topic"]: c for c in GUIDES[code]["claims"]}["work"]
+            self.assertIn("EU countries and Switzerland", work["text"]["en"])
+        self.assertIn("subclass 444", {c["topic"]: c for c in GUIDES["AU"]["claims"]}["work"]["text"]["en"])
+        self.assertIn("Mercosur", {c["topic"]: c for c in GUIDES["UY"]["claims"]}["work"]["text"]["en"])
         for code in ("PR", "VI", "GU", "MP"):
             visit = {c["topic"]: c for c in GUIDES[code]["claims"]}["visit"]
             self.assertIn("U.S. citizens do not need a visa.", visit["text"]["en"])
@@ -2101,9 +2113,9 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertTrue(profile["keep_forms"])
             self.assertGreaterEqual(len(profile["required"]), 2)
         self.assertNotIn("nl-transit-body", nl)
-        self.assertEqual(len(nl), 14)
+        self.assertEqual(len(nl), 15)
         no = by_code["NO"]["sources"]
-        self.assertEqual(len(no), 16)
+        self.assertEqual(len(no), 17)
         self.assertEqual({s["id"] for s in no if s.get("monitoring") != "manual"}, {"no-schengen"})
         ca = {s["id"]: s for s in by_code["CA"]["sources"]}
         for source_id in ("ca-regulations", "ca-stay", "ca-business"):
@@ -2113,8 +2125,8 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertNotEqual(nz["nz-aewv-english"].get("monitoring"), "manual")
         self.assertEqual(nz["nz-aewv-circular-2026-12"]["status"], "manual")
         fi = by_code["FI"]["sources"]
-        self.assertEqual(len(fi), 14)
-        self.assertEqual(sum(s.get("monitoring") == "manual" for s in fi), 12)
+        self.assertEqual(len(fi), 15)
+        self.assertEqual(sum(s.get("monitoring") == "manual" for s in fi), 13)
         self.assertEqual({s["id"] for s in fi if s.get("monitoring") != "manual"},
                          {"fi-schengen", "fi-fees-law"})
         vn = {s["id"]: s for s in by_code["VN"]["sources"]}
@@ -2143,7 +2155,7 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn("Phú Quốc", visit["text"]["vi"])
         self.assertIn("vn-exemption-mofa-prague", visit["sources"])
         de = by_code["DE"]["sources"]
-        self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 3)
+        self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 4)
         self.assertTrue(all(s["status"] == "manual" for s in de if s.get("monitoring") == "manual"))
 
     def test_atom_probe_reports_exact_edition_without_caching(self):
