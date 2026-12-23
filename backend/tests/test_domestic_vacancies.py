@@ -110,6 +110,20 @@ class DomesticVacancyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unrecognized"):
             parse_card(unlabelled, 0)
 
+    def test_eu_careers_accepts_agencies_whose_terms_allow_reuse(self):
+        def card(employer):
+            return BeautifulSoup(f'''<div class="eujmp-vacancy-result">
+                <ul class="eujmp-vacancy-result__top-meta"><li>{employer}</li></ul>
+                <a class="eujmp-vacancy-result__title" href="/jobs/officer-1_en">Officer</a>
+                <ul class="eujmp-vacancy-result__bottom-meta">
+                <li><span class="eujmp-vacancy-result__location-icon"></span>Lisbon, Portugal</li>
+                <li>Application deadline: <time datetime="2099-01-01T11:00:00+00:00">1 January 2099</time></li></ul></div>''',
+                                 "html.parser").div
+        self.assertEqual(parse_card(card("European Maritime Safety Agency (EMSA)"), 0)[1]["country"], "Portugal")
+        self.assertEqual(parse_card(card("European Union Agency for Cybersecurity (ENISA)"), 0)[1]["region"], "Lisbon")
+        # Frontex asks for permission before any non-private reuse.
+        self.assertIsNone(parse_card(card("European Border and Coast Guard Agency (FRONTEX)"), 0)[1])
+
     def test_eu_careers_short_visible_page_does_not_hide_later_vacancies(self):
         def catalogue(slug, place, summary, *, more=False):
             pager = ('<nav class="ecl-pagination"><a aria-label="Go to next page" href="?page=1">Next</a></nav>'
