@@ -185,6 +185,20 @@ class PartnerAvailabilityTests(unittest.TestCase):
             refresh(app, boards)
             self.assertNotIn("BW", available_collections(app))
 
+    def test_un_widget_comma_format_keeps_the_same_workplace_rules(self):
+        # Since December 2026 the publisher writes "Organization, City, Country" without a middle dot.
+        deadline = datetime(2027, 1, 5, tzinfo=timezone.utc).timestamp()
+        html = ('<h1>Latest UN jobs in Kabul</h1><a class="job" href="https://unvacancies.org/jobs/driver-N-1">'
+                '<span class="t">Driver</span><span class="m">UN Secretariat, Kabul, Afghanistan</span>'
+                '<span class="dl" title="Closes 5 Jan 2027">Closes 5 Jan</span></a>')
+        def until(body):
+            return widget_until(BeautifulSoup(body, "html.parser"), "AF", UN, "kabul", deadline - 600)
+        self.assertEqual(until(html), deadline)
+        for source, replacement in (("Kabul, Afghanistan", "Islamabad, Pakistan"), ("Kabul, Afghanistan", "Remote (Worldwide)"),
+                                    ("UN Secretariat, Kabul", "UNV, Kabul"), ("UN Secretariat, Kabul, Afghanistan", "Kabul")):
+            with self.subTest(replacement=replacement):
+                self.assertEqual(until(html.replace(source, replacement)), 0)
+
     def test_scoped_frame_requires_an_open_local_vacancy(self):
         html = ('<h1>Latest UN jobs in Ghana</h1><a class="job" href="https://unvacancies.org/jobs/one">'
                 '<span class="t">Finance Associate</span><span class="m">Employer · Accra, Ghana</span>'
