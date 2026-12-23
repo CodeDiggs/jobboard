@@ -115,3 +115,74 @@ These triggers apply within 2 hours: any check above fails, checkout or portal r
 2. **Code rollback:** on main, revert the #313 merge and then the #298 merge (`git revert -m 1 <merge>`) in one push with no skip tag. That is one replacement. #312 can stay, because it doesn't touch the runtime.
 3. Because there is no schema change, rows written by #298 stay readable by `92cfaf87`. Do not delete any rows during a rollback.
 4. Never make a real payment or refund to test a rollback. Use the synthetic checks only.
+
+## Release group B runbook: #296, #300, #302, #314 · IJB-SRE-0199
+
+Prepared on 2026-12-23 from about 09:53 to 10:04 UTC. Group B starts only after group A has been released, checked and its window returned, and only with John's own approval. Production was still serving `92cfaf87` (uptime 22,926 s at 09:52:58Z). The billing check passed (live, ready, 29/59/99/49). Coverage at 09:53Z: 124 of 250 markets visible, 146,608 vacancies.
+
+**Grouping.**
+- B is #296 + #300 + #302 + #314, with one restart.
+- #315 is stacked on #296, so it stays out of B and goes in its own later window. Translation asked for this. It merges cleanly after #296.
+- C is #305 + #304.
+
+**Pinned heads.** Stop if a head moves, and redo the checks.
+
+| PR | Head | Hosted checks | Status |
+|---|---|---|---|
+| #296 translation corroboration | `47656714` | translations, visa, multilingual-syntax green. **guest, source and exact-eeas red.** | ready |
+| #300 visa guidance | `b4349ffb` | translations, visa green | ready |
+| #302 FAQ | `f2cbf024` | translations, visa, faq, marketplace green | draft |
+| #314 source freshness | `f2664554` | freshness, translations, visa green | draft |
+
+**What must be true before starting**
+1. Group A is live and checked. Write down its Render deploy ID here as the rollback target.
+2. **#296's red checks** are live audits against production listings, and those fixture listings have since left the board (IJB-TR-0173). The code checks are green. Either Translation replaces the fixtures and the checks go green, or John accepts the three red live audits in writing for this release.
+3. **#302:** the FAQ thread applies its staged patch (`ijb-faq-0027-topic-link-template.patch`, rev. IJB-FAQ-0030) to the branch. The hosted `faq` check on the pinned Chromium must pass on the new head. John has approved the opening; the impersonation question stays out. Then the PR is marked ready.
+4. #314 is marked ready.
+5. Post a claim on #160 with the window, the pinned heads and "one replacement at the end". No other replacement or environment save may be pending. Run the same baseline as group A (health, billing check, coverage, any checkout or webhook in the last 15 minutes).
+
+**Rehearsal: group A, then B, without #309.** Order: main `92cfaf87` + #312 + #298 + #313 (with the known test-tail fix) + #296 + #300 + #302 + #314, then #315.
+- #296, #300, #302, #314 and #315 all merge clean. Tree `8e5246b`.
+- 461 backend tests OK (1 skipped). Build OK.
+- Browser suites pass: account_appearance, hanoi_campaign, marketplace_checkout, marketplace_consent, marketplace_placements, reading_language and vacancy_links.
+- faq_browser passes with the staged FAQ patch (Chromium 158 locally).
+
+**If #309 lands in #298 before group A, the rehearsal changes.** #309 is at `d4147f82`, opening browsing and gating apply links. On the full tree (all twelve PRs) I found the following:
+
+| Where | What happens | Fix |
+|---|---|---|
+| Group A, #313 update | `ApplicantAccount.tsx` conflicts | Keep #309's `getHandoffs` read and add `gatewayReadDelay` to both reads: `useResource(getApplications, identity, undefined, gatewayReadDelay)` and `useResource(getHandoffs, identity, undefined, gatewayReadDelay)`. `getHandoffs` is a GET, so it is safe to retry. |
+| Group B, #302 | `App.tsx` footer conflicts | Keep #309's `{!user && <span>…accept the Terms of Use…</span>}` line, then #302's nav with the `/faq` link first. |
+| Group B, #302 | `test_faq.test_public_read_only_and_agreement_unchanged` fails: `/boards/visas` returns 200, not 303 | The FAQ thread updates the test to the open-browsing rule. |
+| #315 | Nine `i18n/messages/*.json` files conflict | Both sides only append keys. A key-level union gave 620 keys in each file with no clashes. Don't hand-edit. |
+| Group C, #305 | `listing_sources.json` conflicts | Merge per key. Keep #305's source changes and #309's `apply_gate` fields. Then ask Publisher and Marketplace whether the new `spainexterior` and `eeasdelegations` sources should carry `apply_gate`. Today they would keep open links, unlike the EEAS entries they replace. |
+| Group C, #305 | `test_partner_availability.test_botswana_collection_needs_a_current_local_result` expects 428 and gets 200 | Publisher updates the test. |
+| Group C, #304 | `test_render_hosting.test_large_country_pages_match_existing_cards_and_skip_filtered_searches` expects 428 and gets 200 | Reliability updates its test after #309 lands. |
+
+With those three test updates outstanding, the twelve-PR tree ran 496 tests with 3 failures, all caused by the gate change, and the build passed.
+
+**Merge order.** Use merge commits. Every merge except the last carries `[skip render]`.
+1. #300 `[skip render]`.
+2. #314 `[skip render]`.
+3. #302 `[skip render]`.
+4. #296 is the deploy.
+
+Confirm that Render recorded `commit_ignored` after steps 1–3.
+
+**During the replacement:** poll `/health` every 2 s, as for group A.
+
+**After**
+1. The coordinator confirms the Render deploy commit is the #296 merge and the status is `live`.
+2. Billing check with `--expect live` exits 0. Run `check_release_recovery.py` and `check_market_coverage.py` (within 5 visible and 20% of vacancies).
+3. Check the new parts:
+   - `GET /health/sources` returns `status` and `checked` > 0. Expect some stale entries straight after the restart until the refresh loops run; recheck after 2 hours.
+   - `GET /faq` returns 200 in English and one other language.
+   - The Iceland page on the visa directory renders.
+   - A translated Swedish or EEAS title from #296's fixtures shows the corroborated territory.
+4. The coordinator scans for 5xx in the 15 minutes after `live`. Run the hosted visa smoke on the merge; re-run it once only if it failed on cutover 502s.
+5. Post the provenance report on #160, with any outage on #177. Then return the window.
+
+**Rollback** (triggers as for group A):
+- With John's approval, use a Render rollback to the group A deploy ID recorded above.
+- Or revert the four merges in reverse order (#296, #302, #314, #300) in one push. That is one replacement.
+- No group B PR changes the schema. #296 changes only translation logic and its caches, so after a rollback, stale translations are regenerated by the old code. Delete no data.
