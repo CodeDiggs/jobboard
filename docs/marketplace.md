@@ -473,6 +473,6 @@ Nothing is sent until `ZEPTOMAIL_TOKEN` is set. To turn alerts on, the account o
 1. Signs in to ZeptoMail with the Zoho account that runs support@ijoboard.com, adds the domain ijoboard.com and waits for the account review.
 2. Adds the DKIM TXT record and the bounce CNAME that ZeptoMail shows to ijoboard.com's DNS.
 3. Creates a Send Mail token and saves it in Render as `ZEPTOMAIL_TOKEN`. If ZeptoMail's console shows a different API address than `https://api.zeptomail.com/v1.1/email`, save that as `ZEPTOMAIL_API_URL` too. Saving restarts the service, so coordinate the time with Reliability.
-4. Adds ZeptoMail to the privacy notice's list of service providers before the first email goes out.
+4. Leaves ZeptoMail's "Save content" setting (Content retention) off. The privacy notice says only 60-day delivery records are kept, not the email text. The notice already lists ZeptoMail, so it goes live with this code.
 
 Optional: `MAIL_FROM` (default notifications@ijoboard.com, which needs no mailbox) and `MAIL_REPLY_TO` (default support@ijoboard.com, where opt-out replies arrive).
