@@ -160,6 +160,10 @@ def exercise(browser, origin, app, *, via_webhook=False):
         ended.get_by_role("button", name="Post again").click()
         editor = desk.locator("#placement-editor")
         expect(editor.get_by_label("Job title")).to_have_value("Spotlight opening")
+        # Employers find their country alphabetically by its shown name, not by its code.
+        places = editor.locator("select[name=country] option").all_inner_texts()[1:]
+        assert places.index("United States") == places.index("United Kingdom") + 1, places
+        assert places.index("British Virgin Islands") < places.index("Brunei"), places
         editor.get_by_role("button", name="Save draft").click()
         expect(desk.get_by_text("Draft saved to My placements.")).to_be_visible()
         again = [o for o in api.get("/api/placements", headers=employer).json if o["title"] == "Spotlight opening"]
