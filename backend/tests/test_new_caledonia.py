@@ -31,11 +31,17 @@ def notice(day):
         <td class="col-employeur">GNC NC</td><td class="col-dateCloture">{day:%d/%m/%Y}</td></tr></table></div><a href="{nc.FORM}">Formulaire</a>'''
     doc = (f"Archiviste Référence : 26-12345/MPRH du 1 décembre. Lieu de travail : Nouméa Date de dépôt "
            f"Date limite de candidature : vendredi {day.day} {nc.MONTHS[day.month - 1]} {day.year} "
-           "POUR RÉPONDRE À CETTE OFFRE - mail : drhfpnc.recrutement@gouv.nc. CV et fiche de renseignements.")
+           "POUR RÉPONDRE À CETTE OFFRE - mail : recrutement-example-only@drhfpnc.invalid. CV et fiche de renseignements.")
     return row, portal, doc
 
 
 class NewCaledoniaTests(unittest.TestCase):
+    def setUp(self):
+        # The official mailbox is matched by digest; the fixture uses a made-up one.
+        mailbox = patch.object(nc, "MAILBOX", nc.mailbox_digest("recrutement-example-only@drhfpnc.invalid"))
+        mailbox.start()
+        self.addCleanup(mailbox.stop)
+
     def test_requires_workplace_matching_notice_date_and_application_section(self):
         now = datetime(2026, 12, 15, tzinfo=nc.ZONE)
         row, portal, doc = notice((now + timedelta(days=3)).date())
@@ -53,7 +59,7 @@ class NewCaledoniaTests(unittest.TestCase):
                 self.assertIsNone(check(dict(row, **changes)))
             for old, new in (("Lieu de travail : Nouméa", "Adresse postale : Nouméa"), ("18 décembre", "17 décembre"),
                              ("POUR RÉPONDRE À CETTE OFFRE", "CONTACT"), ("26-12345", "26-76543"),
-                             ("drhfpnc.recrutement@gouv.nc", "information@example.org")):
+                             ("recrutement-example-only@drhfpnc.invalid", "information@example.org")):
                 content.return_value = doc.replace(old, new)
                 self.assertIsNone(check(row))
 

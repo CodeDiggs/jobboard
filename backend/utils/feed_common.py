@@ -1,5 +1,6 @@
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
+from hashlib import sha256
 from email.utils import parsedate_to_datetime
 from time import time as unix_time
 from urllib.parse import urlsplit
@@ -37,6 +38,21 @@ def end_of_day(day, zone):
 
 def date_iso(value):
     return date.fromisoformat(str(value)[:10]) if value else None
+
+
+def mailbox_digest(address):
+    """SHA-256 of a lowercase mailbox. Collectors keep the digest of a publisher's official application mailbox
+    instead of the address, so the public repository holds no publisher addresses."""
+    return sha256(address.strip().lower().encode()).hexdigest()
+
+
+def mailto_link(soup, digest):
+    """The first mailto link whose whole address matches the digest."""
+    for link in soup.select("a[href]"):
+        href = link["href"]
+        if href[:7].lower() == "mailto:" and mailbox_digest(href[7:]) == digest:
+            return link
+    return None
 
 
 def public_url(value, hosts=None):
