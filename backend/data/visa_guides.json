@@ -8612,5 +8612,193 @@
         "locators": {}
       }
     ]
+  },
+  "LU": {
+    "verified": "2026-12-23",
+    "checker": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/visa-application-luxembourg",
+    "contact": "https://vietnam.diplomatie.belgium.be/en/embassy-and-consulates/embassy-hanoi/address-and-opening-hours",
+    "attribution": {
+      "name": "Guichet.lu (Government of Luxembourg), the Embassy of Belgium in Hanoi (representing Luxembourg) and EUR-Lex — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced. EU content is reused under the Commission's reuse policy with attribution.",
+      "url": "https://guichet.public.lu/en.html"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "lu-visa-hanoi",
+        "url": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/visa-application-luxembourg",
+        "heading": "Embassy of Belgium in Hanoi — visa applications for Luxembourg (updated 1 October 2026)",
+        "anchor": "represents Luxembourg in Vietnam",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lu-short-stay",
+        "url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/sejour.html",
+        "heading": "Guichet.lu — staying in Luxembourg for less than 90 days as a third-country national (updated 7 September 2026)",
+        "anchor": "within a 180-day period",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lu-short-work",
+        "url": "https://guichet.public.lu/en/citoyens/immigration/visite/travail/pays-tiers/sejour-travail.html",
+        "heading": "Guichet.lu — working during a stay of less than 90 days (updated 1 October 2026)",
+        "anchor": "business trips",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lu-salaried",
+        "url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html",
+        "heading": "Guichet.lu — visa D for a residence permit for salaried workers (updated 7 December 2026)",
+        "anchor": "ADEM",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lu-blue-card",
+        "url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html",
+        "heading": "Guichet.lu — EU Blue Card residence permit (French page, updated 1 October 2026)",
+        "anchor": "65.652",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lu-student",
+        "url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/etudiant/etudiant-pays-tiers.html",
+        "heading": "Guichet.lu — visa D for a residence permit for students (updated 1 October 2026)",
+        "anchor": "15 hours",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lu-job-search",
+        "url": "https://guichet.public.lu/en/citoyens/immigration/vivre/luxembourg/changement-categorie/recherche-emploi-creation.html",
+        "heading": "Guichet.lu — staying to find a job or set up a business after studies or research (updated 1 October 2026)",
+        "anchor": "12-month residence permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lu-first-permit",
+        "url": "https://guichet.public.lu/en/citoyens/immigration/vivre/luxembourg/premier-titre-sejour.html",
+        "heading": "Guichet.lu — issuance of your first residence permit",
+        "anchor": "EUR 80",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lu-hanoi-fees",
+        "url": "https://vietnam.diplomatie.belgium.be/sites/default/files/2026-10/Consular%20fees%20-%2001.10.2026.pdf",
+        "heading": "Embassy of Belgium in Hanoi — consular fees from 1 October 2026 (PDF)",
+        "anchor": "Visa D Luxembourg representation",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "lu-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EUR-Lex — EU Visa Code, Regulation (EC) No 810/2009 (consolidated text)",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "lu-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Luxembourg is in the Schengen area. Vietnamese citizens need a Schengen visa (type C) for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. Luxembourg has no visa section in Vietnam: in the north, the Embassy of Belgium in Hanoi handles Luxembourg Schengen visas, and in the south the Embassy of the Netherlands does. For the Belgian embassy, fill in the form on Visa on Web, then apply in person at VFS Global in Hanoi. You need a passport valid at least 3 months after you leave, proof of the purpose of your trip and of enough money, and travel medical insurance of at least EUR 30,000. Within 3 days of arriving, declare your arrival at the commune, or fill in the hotel registration form.",
+          "vi": "Luxembourg thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen (loại C) để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ 180 ngày nào, tính chung cho cả khu vực Schengen. Luxembourg không có bộ phận thị thực tại Việt Nam: ở miền Bắc, Đại sứ quán Bỉ tại Hà Nội nhận hồ sơ thị thực Schengen cho Luxembourg, còn ở miền Nam là Đại sứ quán Hà Lan. Nếu nộp qua Đại sứ quán Bỉ, bạn điền tờ khai trên Visa on Web rồi nộp hồ sơ trực tiếp tại VFS Global ở Hà Nội. Bạn cần hộ chiếu còn hạn ít nhất 3 tháng sau ngày rời đi, giấy tờ chứng minh mục đích chuyến đi và đủ tiền chi tiêu, cùng bảo hiểm y tế du lịch tối thiểu 30.000 EUR. Trong vòng 3 ngày sau khi đến, bạn phải khai báo tạm trú tại xã nơi ở, hoặc điền phiếu đăng ký lưu trú tại khách sạn."
+        },
+        "sources": [
+          "lu-visa-hanoi",
+          "lu-short-stay"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lu-business",
+        "topic": "business",
+        "text": {
+          "en": "Business trips use the Schengen visa. Visiting business partners, looking for and developing business contacts, negotiating and signing contracts, attending trade fairs, and going to board or general meetings do not need a work permit if they last less than 3 months in a calendar year. Any other paid work during a short stay needs a work permit from the Ministry of Home Affairs (General Department of Immigration) before you start.",
+          "vi": "Chuyến công tác dùng thị thực Schengen. Gặp đối tác, tìm kiếm và phát triển quan hệ kinh doanh, đàm phán và ký hợp đồng, dự hội chợ, họp hội đồng quản trị hoặc đại hội cổ đông thì không cần giấy phép lao động nếu tổng thời gian dưới 3 tháng trong một năm dương lịch. Mọi công việc có lương khác trong thời gian lưu trú ngắn hạn đều cần giấy phép lao động của Bộ Nội vụ (Tổng cục Di trú) trước khi bắt đầu làm."
+        },
+        "sources": [
+          "lu-short-work",
+          "lu-short-stay"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lu-search",
+        "topic": "search",
+        "text": {
+          "en": "Luxembourg has no job-seeker visa, and a Schengen visa does not allow work. Graduates of a Master's degree or a doctorate in Luxembourg can apply, at least 30 days before their student permit ends, for a 12-month permit to look for a job or set up a business. It cannot be renewed. Before hiring someone from outside the EU, an employer must declare the vacancy to ADEM, the national employment agency. Only if ADEM proposes no suitable candidate within 3 weeks can the employer get a certificate to hire the person it chose.",
+          "vi": "Luxembourg không có thị thực tìm việc, và thị thực Schengen không cho phép làm việc. Người tốt nghiệp thạc sĩ hoặc tiến sĩ tại Luxembourg có thể nộp đơn, chậm nhất 30 ngày trước khi thẻ cư trú sinh viên hết hạn, xin thẻ 12 tháng để tìm việc hoặc thành lập doanh nghiệp. Thẻ này không được gia hạn. Trước khi tuyển người ngoài EU, công ty phải khai báo vị trí trống với ADEM, cơ quan việc làm quốc gia. Chỉ khi ADEM không giới thiệu được ứng viên phù hợp trong vòng 3 tuần, công ty mới được cấp giấy chứng nhận để tuyển người mình chọn."
+        },
+        "sources": [
+          "lu-job-search",
+          "lu-salaried"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lu-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Luxembourg applies the EU airport transit rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but check with the embassy or your airline before you fly. If you leave the international transit area, you need a Schengen visa.",
+          "vi": "Luxembourg áp dụng quy định quá cảnh sân bay của EU. Việt Nam không có trong danh sách chung của EU về các quốc tịch cần thị thực quá cảnh sân bay, nhưng bạn vẫn nên hỏi đại sứ quán hoặc hãng bay trước khi đi. Nếu ra khỏi khu vực quá cảnh quốc tế, bạn cần thị thực Schengen."
+        },
+        "sources": [
+          "lu-eu-visa-code",
+          "lu-short-stay"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lu-study",
+        "topic": "study",
+        "text": {
+          "en": "For studies of more than 90 days at the University of Luxembourg, a BTS school or an approved private institution, apply for a long-stay visa (type D) through the Embassy of Belgium in Hanoi via VFS Global in Hanoi, Da Nang or Ho Chi Minh City. You need proof of admission, a criminal record extract under 3 months old, health insurance, and monthly resources of at least 80% of Luxembourg's social inclusion income. The answer normally comes within 60 days, and the visa D is valid for 6 months. After arriving, declare your arrival, have the medical check and apply for the residence permit. Students may work up to 15 hours a week on average, with no limit in school holidays. The employer must declare the job to the immigration department first.",
+          "vi": "Với khóa học trên 90 ngày tại Đại học Luxembourg, trường đào tạo BTS hoặc cơ sở tư thục được công nhận, bạn xin thị thực dài hạn (loại D) qua Đại sứ quán Bỉ tại Hà Nội, nộp tại VFS Global ở Hà Nội, Đà Nẵng hoặc TP. Hồ Chí Minh. Bạn cần giấy báo nhập học, phiếu lý lịch tư pháp cấp chưa quá 3 tháng, bảo hiểm y tế và nguồn tài chính hằng tháng tối thiểu 80% mức thu nhập hòa nhập xã hội của Luxembourg. Thông thường có kết quả trong vòng 60 ngày, và thị thực D có hạn 6 tháng. Sau khi đến, bạn khai báo tạm trú, khám sức khỏe và nộp đơn xin thẻ cư trú. Sinh viên được làm thêm trung bình tối đa 15 giờ mỗi tuần, không giới hạn trong kỳ nghỉ. Công ty phải khai báo công việc với cơ quan di trú trước."
+        },
+        "sources": [
+          "lu-student",
+          "lu-visa-hanoi"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lu-work",
+        "topic": "work",
+        "text": {
+          "en": "Since 1 October 2026, a long-stay application for Luxembourg is made directly as a visa D application through the Embassy of Belgium in Hanoi, via Visa on Web and VFS Global. The old separate temporary residence authorisation is no longer used for new applications. Luxembourg's Ministry of Home Affairs decides. For a salaried job you need a contract paying at least the social minimum wage and ADEM's certificate allowing the employer to hire you. For an EU Blue Card, the contract must last at least 6 months and pay at least EUR 65,652 a year. After arriving, declare your arrival, have the medical check and apply for the residence permit before the visa D ends. Guichet.lu notes that new single-permit rules (Bill No. 8586) are pending.",
+          "vi": "Từ ngày 01/10/2026, hồ sơ lưu trú dài hạn cho Luxembourg được nộp trực tiếp dưới dạng đơn xin thị thực D qua Đại sứ quán Bỉ tại Hà Nội, trên Visa on Web và tại VFS Global. Thủ tục xin giấy phép lưu trú tạm thời riêng như trước không còn dùng cho hồ sơ mới. Bộ Nội vụ Luxembourg là cơ quan quyết định. Với công việc làm công ăn lương, bạn cần hợp đồng có mức lương ít nhất bằng lương tối thiểu xã hội và giấy chứng nhận của ADEM cho phép công ty tuyển bạn. Với Thẻ xanh EU, hợp đồng phải có thời hạn ít nhất 6 tháng và lương tối thiểu 65.652 EUR mỗi năm. Sau khi đến, bạn khai báo tạm trú, khám sức khỏe và nộp đơn xin thẻ cư trú trước khi thị thực D hết hạn. Guichet.lu lưu ý rằng quy định mới về giấy phép đơn (Dự luật số 8586) đang chờ thông qua."
+        },
+        "sources": [
+          "lu-visa-hanoi",
+          "lu-salaried",
+          "lu-blue-card"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "lu-fees",
+        "topic": "fees",
+        "text": {
+          "en": "From 1 October 2026, the Embassy of Belgium in Hanoi lists EUR 90 (VND 2,790,000) for a Schengen visa and EUR 250 (VND 7,750,000) for a Luxembourg visa D. The visa fee is not refunded, and you do not pay the separate Belgian contribution for a Luxembourg visa D. After you arrive, Luxembourg charges EUR 80 to issue the first residence permit. VFS Global may add its own service charge.",
+          "vi": "Từ ngày 01/10/2026, Đại sứ quán Bỉ tại Hà Nội niêm yết phí thị thực Schengen là 90 EUR (2.790.000 đồng) và thị thực D cho Luxembourg là 250 EUR (7.750.000 đồng). Phí thị thực không được hoàn lại, và bạn không phải đóng khoản phí riêng của Bỉ cho thị thực D Luxembourg. Sau khi đến, Luxembourg thu 80 EUR để cấp thẻ cư trú lần đầu. VFS Global có thể thu thêm phí dịch vụ riêng."
+        },
+        "sources": [
+          "lu-hanoi-fees",
+          "lu-visa-hanoi",
+          "lu-first-permit"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }

@@ -1921,6 +1921,27 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertTrue({"se-study-maintenance-rule", "se-price-base-2027"} <= set(study["sources"]))
         self.assertEqual(round(59600 * 0.18), 10728)
 
+    def test_luxembourg_guide_uses_the_belgian_embassy_route(self):
+        # VISA-20261223-196: Belgium handles Luxembourg visas in Hanoi; visa D
+        # applications go straight to the embassy since 1 October 2026.
+        lu = {c["topic"]: c for c in GUIDES["LU"]["claims"]}
+        self.assertEqual(set(lu), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        for topic, en, vi in (("visit", "Embassy of the Netherlands", "Đại sứ quán Hà Lan"),
+                              ("work", "EUR 65,652 a year", "65.652 EUR mỗi năm"),
+                              ("work", "1 October 2026", "01/10/2026"),
+                              ("study", "15 hours a week", "15 giờ mỗi tuần"),
+                              ("search", "12-month permit", "thẻ 12 tháng"),
+                              ("fees", "EUR 250 (VND 7,750,000)", "250 EUR (7.750.000 đồng)"),
+                              ("fees", "EUR 80", "80 EUR")):
+            self.assertIn(en, lu[topic]["text"]["en"])
+            self.assertIn(vi, lu[topic]["text"]["vi"])
+        sources = {s["id"]: s for s in GUIDES["LU"]["sources"]}
+        self.assertTrue(all(s["monitoring"] == "manual" for s in sources.values()))
+        self.assertTrue(GUIDES["LU"]["contact"].startswith("https://vietnam.diplomatie.belgium.be/"))
+        page = self.client.get("/boards/visas/LU")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("guichet.public.lu", page.get_data(as_text=True))
+
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
         search = nl["nl-search"]
