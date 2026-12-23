@@ -3362,5 +3362,224 @@
     "ja": "IT専門職",
     "zh-Hans": "IT专员",
     "zh-Hant": "IT專員"
+  },
+  "Premises assistant": {
+    "cs": "Pomocný pracovník správy budov",
+    "de": "Hausmeisterhilfe",
+    "es": "Auxiliar de mantenimiento de instalaciones",
+    "fr": "Agent d’entretien des locaux",
+    "ms": "Pembantu penyelenggaraan premis",
+    "vi": "Nhân viên phụ trách cơ sở vật chất",
+    "ja": "施設管理補助員",
+    "zh-Hans": "场所管理助理",
+    "zh-Hant": "場所管理助理"
+  },
+  "Care team worker": {
+    "cs": "Pracovník pečovatelského týmu",
+    "de": "Mitarbeiter im Betreuungsteam",
+    "es": "Trabajador del equipo de atención",
+    "fr": "Membre de l’équipe de soins",
+    "ms": "Pekerja pasukan penjagaan",
+    "vi": "Nhân viên nhóm chăm sóc",
+    "ja": "ケアチームスタッフ",
+    "zh-Hans": "护理团队工作人员",
+    "zh-Hant": "照護團隊工作人員"
+  },
+  "Care team assistant": {
+    "cs": "Asistent pečovatelského týmu",
+    "de": "Assistenz im Betreuungsteam",
+    "es": "Auxiliar del equipo de atención",
+    "fr": "Assistant de l’équipe de soins",
+    "ms": "Pembantu pasukan penjagaan",
+    "vi": "Trợ lý nhóm chăm sóc",
+    "ja": "ケアチームアシスタント",
+    "zh-Hans": "护理团队助理",
+    "zh-Hant": "照護團隊助理"
+  },
+  "Lecturer in maths": {
+    "cs": "Vyučující matematiky",
+    "de": "Dozent für Mathematik",
+    "es": "Profesor de matemáticas",
+    "fr": "Formateur en mathématiques",
+    "ms": "Pensyarah matematik",
+    "vi": "Giảng viên toán",
+    "ja": "数学講師",
+    "zh-Hans": "数学讲师",
+    "zh-Hant": "數學講師",
+    "aliases": {
+      "en": [
+        "Lecturer in mathematics",
+        "Maths lecturer"
+      ]
+    }
+  },
+  "Executive assistant to CEO": {
+    "cs": "Asistent generálního ředitele",
+    "de": "Assistenz der Geschäftsführung",
+    "es": "Asistente de dirección del director general",
+    "fr": "Assistant de direction du directeur général",
+    "ms": "Pembantu eksekutif kepada Ketua Pegawai Eksekutif",
+    "vi": "Trợ lý điều hành của Tổng giám đốc",
+    "ja": "CEO付きエグゼクティブアシスタント",
+    "zh-Hans": "首席执行官行政助理",
+    "zh-Hant": "執行長行政助理",
+    "aliases": {
+      "en": [
+        "Executive assistant to the CEO"
+      ]
+    }
+  },
+  "Health system specialist": {
+    "cs": "Specialista na zdravotnický systém",
+    "de": "Fachkraft für Gesundheitssysteme",
+    "es": "Especialista en sistemas de salud",
+    "fr": "Spécialiste des systèmes de santé",
+    "ms": "Pakar sistem kesihatan",
+    "vi": "Chuyên viên hệ thống y tế",
+    "ja": "医療システム専門職",
+    "zh-Hans": "卫生系统专员",
+    "zh-Hant": "醫療體系專員"
+  },
+  "Graduate teaching assistant": {
+    "cs": "Asistent pedagoga (absolvent)",
+    "de": "Pädagogische Assistenzkraft (Hochschulabsolvent)",
+    "es": "Auxiliar de aula titulado",
+    "fr": "Assistant pédagogique diplômé",
+    "ms": "Pembantu pengajar siswazah",
+    "vi": "Trợ giảng mới tốt nghiệp đại học",
+    "ja": "大卒授業補助員",
+    "zh-Hans": "应届毕业生教学助理",
+    "zh-Hant": "大學畢業生教學助理"
+  },
+  "Security team leader": {
+    "cs": "Vedoucí týmu ostrahy",
+    "de": "Teamleitung Sicherheit",
+    "es": "Jefe de equipo de seguridad",
+    "fr": "Chef d’équipe sécurité",
+    "ms": "Ketua pasukan keselamatan",
+    "vi": "Trưởng nhóm bảo vệ",
+    "ja": "警備チームリーダー",
+    "zh-Hans": "安保团队主管",
+    "zh-Hant": "保全團隊主管",
+    "aliases": {
+      "nl": [
+        "Teamleider beveiliging"
+      ]
+    }
+  },
+  "Building inspector": {
+    "cs": "Stavební inspektor",
+    "de": "Bauaufsicht",
+    "es": "Inspector de obras",
+    "fr": "Inspecteur du bâtiment",
+    "ms": "Pemeriksa bangunan",
+    "vi": "Thanh tra viên xây dựng",
+    "ja": "建築検査官",
+    "zh-Hans": "建筑监察员",
+    "zh-Hant": "建築稽查員",
+    "aliases": {
+      "nl": [
+        "Toezichthouder bouw"
+      ]
+    }
+  },
+  "Data analyst": {
+    "cs": "Datový analytik",
+    "de": "Datenanalyst",
+    "es": "Analista de datos",
+    "fr": "Analyste de données",
+    "ms": "Penganalisis data",
+    "vi": "Chuyên viên phân tích dữ liệu",
+    "ja": "データアナリスト",
+    "zh-Hans": "数据分析师",
+    "zh-Hant": "資料分析師",
+    "aliases": {
+      "nl": [
+        "Data analist",
+        "Data-analist"
+      ]
+    }
+  },
+  "Senior strategy adviser": {
+    "cs": "Senior poradce pro strategii",
+    "de": "Senior-Strategieberater",
+    "es": "Asesor sénior de estrategia",
+    "fr": "Conseiller senior en stratégie",
+    "ms": "Penasihat strategi kanan",
+    "vi": "Chuyên viên tư vấn chiến lược cao cấp",
+    "ja": "シニア戦略アドバイザー",
+    "zh-Hans": "高级战略顾问",
+    "zh-Hant": "資深策略顧問",
+    "aliases": {
+      "nl": [
+        "Senior adviseur strategie"
+      ]
+    }
+  },
+  "Physical education instructor": {
+    "cs": "Instruktor tělesné výchovy",
+    "de": "Sportlehrer",
+    "es": "Instructor de educación física",
+    "fr": "Instructeur d’éducation physique",
+    "ms": "Jurulatih pendidikan jasmani",
+    "vi": "Huấn luyện viên giáo dục thể chất",
+    "ja": "体育指導員",
+    "zh-Hans": "体育教官",
+    "zh-Hant": "體育教官",
+    "aliases": {
+      "nl": [
+        "Instructeur lichamelijke opvoeding"
+      ]
+    }
+  },
+  "Employee participation adviser": {
+    "cs": "Poradce pro zaměstnaneckou participaci",
+    "de": "Berater für Mitbestimmung",
+    "es": "Asesor de participación de los trabajadores",
+    "fr": "Conseiller en participation des salariés",
+    "ms": "Penasihat penyertaan pekerja",
+    "vi": "Chuyên viên tư vấn về sự tham gia của người lao động",
+    "ja": "従業員参加アドバイザー",
+    "zh-Hans": "员工参与顾问",
+    "zh-Hant": "員工參與顧問",
+    "aliases": {
+      "nl": [
+        "Adviseur medezeggenschap"
+      ]
+    }
+  },
+  "Cultural mediator": {
+    "cs": "Kulturní zprostředkovatel",
+    "de": "Kulturvermittler",
+    "es": "Mediador cultural",
+    "fr": "Médiateur culturel",
+    "ms": "Pengantara budaya",
+    "vi": "Chuyên viên giáo dục văn hóa",
+    "ja": "文化教育普及員",
+    "zh-Hans": "文化传播专员",
+    "zh-Hant": "文化推廣專員",
+    "aliases": {
+      "de": [
+        "Kulturvermittler/Kulturvermittlerin",
+        "Kulturvermittler/in"
+      ]
+    }
+  },
+  "Pizza maker": {
+    "cs": "Pizzař",
+    "de": "Pizzabäcker",
+    "es": "Pizzero",
+    "fr": "Pizzaïolo",
+    "ms": "Pembuat piza",
+    "vi": "Thợ làm bánh pizza",
+    "ja": "ピザ職人",
+    "zh-Hans": "披萨师傅",
+    "zh-Hant": "披薩師傅",
+    "aliases": {
+      "cs": [
+        "Pizzař/Pizzařka",
+        "Pizzař/ka"
+      ]
+    }
   }
 }
