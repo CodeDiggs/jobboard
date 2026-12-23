@@ -2154,6 +2154,15 @@
         ]
       },
       {
+        "id": "de-social-threshold-2027",
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsbemessungsgrenzen-2027-2454638",
+        "heading": "Federal Government — contribution assessment ceilings for 2027 (17 December 2026): general pension insurance EUR 106,200 a year",
+        "anchor": "Beitragsbemessungsgrenzen für 2027 steigen",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
         "id": "de-national-fees",
         "url": "https://www.gesetze-im-internet.de/aufenthv/__46.html",
         "heading": "AufenthV § 46 — national visa fee, Schengen cross-reference",
@@ -2239,8 +2248,8 @@
         "id": "de-work",
         "topic": "work",
         "text": {
-          "en": "EU/EEA and Swiss citizens generally have separate free-movement rights. Other applicants usually need a suitable national visa before moving and a work-authorized residence title; section 41 of the Residence Ordinance allows specified nationalities to apply after entering, but does not automatically grant work permission. Sections 18, 18a and 18b cover skilled workers with recognized vocational or academic qualifications and a genuine skilled job offer. Approval from the Federal Employment Agency may be required; regulated professions may require licensing. Employers must check the employee's authorization, retain required evidence and notify the authority of qualifying early termination. The EU Blue Card has separate offer and salary rules: for 2026 the statutory formula of 50% of the EUR 101,400 pension ceiling gives EUR 50,700 annually; the qualifying lower 45.3% threshold is EUR 45,934.20, subject to the applicable criteria and approvals. Confirm the applicable year's threshold before applying.",
-          "vi": "Công dân EU/EEA và Thụy Sĩ thường có quyền tự do di chuyển theo quy định riêng. Những người khác thường cần thị thực quốc gia phù hợp trước khi sang Đức và tư cách cư trú cho phép lao động; Điều 41 của Quy định cư trú cho phép một số quốc tịch nộp hồ sơ sau khi nhập cảnh nhưng không tự tạo quyền làm việc. Điều 18, 18a và 18b quy định diện lao động có trình độ với bằng nghề hoặc bằng đại học được công nhận và lời mời làm việc thật phù hợp chuyên môn. Có thể cần sự đồng ý của Cơ quan Việc làm Liên bang; nghề thuộc diện quản lý có thể cần giấy phép hành nghề. Doanh nghiệp phải kiểm tra quyền lao động, lưu giấy tờ theo quy định và thông báo cơ quan có thẩm quyền khi việc làm thuộc diện phải thông báo chấm dứt sớm. Thẻ Xanh EU có tiêu chí riêng về lời mời và mức lương: năm 2026, công thức 50% của mức trần đóng bảo hiểm hưu trí 101.400 EUR cho kết quả 50.700 EUR mỗi năm; ngưỡng thấp hơn 45,3% là 45.934,20 EUR cho người đủ điều kiện, tùy tiêu chí và phê duyệt áp dụng. Hãy xác nhận ngưỡng lương của năm nộp hồ sơ."
+          "en": "EU/EEA and Swiss citizens generally have separate free-movement rights. Other applicants usually need a suitable national visa before moving and a work-authorized residence title; section 41 of the Residence Ordinance allows specified nationalities to apply after entering, but does not automatically grant work permission. Sections 18, 18a and 18b cover skilled workers with recognized vocational or academic qualifications and a genuine skilled job offer. Approval from the Federal Employment Agency may be required; regulated professions may require licensing. Employers must check the employee's authorization, retain required evidence and notify the authority of qualifying early termination. The EU Blue Card has separate offer and salary rules: for 2027 the statutory formula of 50% of the EUR 106,200 pension ceiling gives EUR 53,100 annually; the qualifying lower 45.3% threshold is EUR 48,108.60 (2026: EUR 50,700 and EUR 45,934.20), subject to the applicable criteria and approvals. Confirm the applicable year's threshold before applying.",
+          "vi": "Công dân EU/EEA và Thụy Sĩ thường có quyền tự do di chuyển theo quy định riêng. Những người khác thường cần thị thực quốc gia phù hợp trước khi sang Đức và tư cách cư trú cho phép lao động; Điều 41 của Quy định cư trú cho phép một số quốc tịch nộp hồ sơ sau khi nhập cảnh nhưng không tự tạo quyền làm việc. Điều 18, 18a và 18b quy định diện lao động có trình độ với bằng nghề hoặc bằng đại học được công nhận và lời mời làm việc thật phù hợp chuyên môn. Có thể cần sự đồng ý của Cơ quan Việc làm Liên bang; nghề thuộc diện quản lý có thể cần giấy phép hành nghề. Doanh nghiệp phải kiểm tra quyền lao động, lưu giấy tờ theo quy định và thông báo cơ quan có thẩm quyền khi việc làm thuộc diện phải thông báo chấm dứt sớm. Thẻ Xanh EU có tiêu chí riêng về lời mời và mức lương: năm 2027, công thức 50% của mức trần đóng bảo hiểm hưu trí 106.200 EUR cho kết quả 53.100 EUR mỗi năm; ngưỡng thấp hơn 45,3% là 48.108,60 EUR cho người đủ điều kiện (năm 2026: 50.700 EUR và 45.934,20 EUR), tùy tiêu chí và phê duyệt áp dụng. Hãy xác nhận ngưỡng lương của năm nộp hồ sơ."
         },
         "sources": [
           "de-residence-entry",
@@ -2248,7 +2257,8 @@
           "de-work-law",
           "de-work-rights",
           "de-blue-card",
-          "de-social-threshold-2026"
+          "de-social-threshold-2026",
+          "de-social-threshold-2027"
         ],
         "locators": {}
       },
@@ -2399,6 +2409,18 @@
         ]
       },
       {
+        "id": "nl-2027-amounts",
+        "url": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known",
+        "heading": "IND — fees and required amounts for 2027 (news, updated 16 December 2026)",
+        "anchor": "Fees and required amounts for 2027 known",
+        "required": [
+          "Required amounts Highly skilled migrant and European Blue Card",
+          "Required amounts Study"
+        ],
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
         "id": "nl-fees",
         "url": "https://ind.nl/en/fees-costs-of-an-application",
         "heading": "IND — residence permit fee schedule and exceptions",
@@ -2494,13 +2516,14 @@
         "id": "nl-study",
         "topic": "study",
         "text": {
-          "en": "For higher education, the recognized sponsoring institution submits the residence application and MVV entry visa application if required. The accredited full-time programme, financial requirements and study progress (normally at least half of annual credits) matter. The permit is generally valid for the course plus three months, up to five years. For employee work, the employer must obtain a TWV and the student chooses either up to 16 hours weekly or full-time in June, July and August. Qualifying self-employment and curricular internships have separate rules. Verify the current financial requirements and residence endorsement before working.",
-          "vi": "Đối với bậc đại học và giáo dục nghề nghiệp bậc cao, cơ sở giáo dục được công nhận là đơn vị bảo lãnh sẽ nộp hồ sơ cư trú và hồ sơ thị thực nhập cảnh MVV nếu cần. Chương trình học toàn thời gian được công nhận, điều kiện tài chính và tiến độ học tập (thông thường ít nhất một nửa số tín chỉ hằng năm) đều quan trọng. Giấy phép thường có thời hạn bằng thời gian khóa học cộng thêm ba tháng, tối đa năm năm. Khi làm việc theo hợp đồng lao động, doanh nghiệp phải xin TWV và sinh viên chọn làm tối đa 16 giờ mỗi tuần hoặc toàn thời gian trong tháng 6, 7 và 8. Tự làm chủ đủ điều kiện và thực tập thuộc chương trình học có quy định riêng. Hãy kiểm tra yêu cầu tài chính hiện hành và nội dung ghi trên giấy phép trước khi làm việc."
+          "en": "For higher education, the recognized sponsoring institution submits the residence application and MVV entry visa application if required. The accredited full-time programme, financial requirements and study progress (normally at least half of annual credits) matter. For 2027 the IND's required monthly amount is EUR 1,167.64 for higher professional education or university and EUR 958.85 for secondary vocational education (MBO). The permit is generally valid for the course plus three months, up to five years. For employee work, the employer must obtain a TWV and the student chooses either up to 16 hours weekly or full-time in June, July and August. Qualifying self-employment and curricular internships have separate rules. Verify the current financial requirements and residence endorsement before working.",
+          "vi": "Đối với bậc đại học và giáo dục nghề nghiệp bậc cao, cơ sở giáo dục được công nhận là đơn vị bảo lãnh sẽ nộp hồ sơ cư trú và hồ sơ thị thực nhập cảnh MVV nếu cần. Chương trình học toàn thời gian được công nhận, điều kiện tài chính và tiến độ học tập (thông thường ít nhất một nửa số tín chỉ hằng năm) đều quan trọng. Năm 2027, mức tài chính hằng tháng IND yêu cầu là 1.167,64 EUR cho giáo dục nghề nghiệp bậc cao hoặc đại học và 958,85 EUR cho giáo dục nghề nghiệp trung cấp (MBO). Giấy phép thường có thời hạn bằng thời gian khóa học cộng thêm ba tháng, tối đa năm năm. Khi làm việc theo hợp đồng lao động, doanh nghiệp phải xin TWV và sinh viên chọn làm tối đa 16 giờ mỗi tuần hoặc toàn thời gian trong tháng 6, 7 và 8. Tự làm chủ đủ điều kiện và thực tập thuộc chương trình học có quy định riêng. Hãy kiểm tra yêu cầu tài chính hiện hành và nội dung ghi trên giấy phép trước khi làm việc."
         },
         "sources": [
           "nl-student",
           "nl-income",
-          "nl-work-permits-body"
+          "nl-work-permits-body",
+          "nl-2027-amounts"
         ],
         "locators": {}
       },
@@ -2508,15 +2531,16 @@
         "id": "nl-work",
         "topic": "work",
         "text": {
-          "en": "EU/EEA and Swiss nationals generally do not require a Dutch work permit. Other workers may need TWV for short work, a combined GVVA residence/work permit for longer ordinary employment, or a specialist residence route. The highly skilled migrant route normally requires a recognized IND sponsor, employment contract and market-rate pay. The 2026 gross monthly income thresholds excluding holiday pay are EUR 5,942 for age 30 or older, EUR 4,357 below 30 and EUR 3,122 where the reduced criterion applies; exceptions exist. The EU Blue Card is separate: employer recognition is not compulsory, and its 2026 standard and qualifying reduced thresholds are EUR 5,942 and EUR 4,754. The rules for the application date, age, qualifications and employer changes matter. Employers have reporting and recordkeeping obligations and must obtain applicable permission before work starts. Check the IND's current thresholds and actual work rights; a vacancy does not establish sponsorship. For an ordinary GVVA, both the residence card and the accompanying document specifying the employer and conditions are required before starting the approved job. Changing employer normally requires a new residence application. Continuing the same work during a renewal is subject to separate timing and residence-endorsement requirements.",
-          "vi": "Công dân EU/EEA và Thụy Sĩ thường không cần giấy phép lao động Hà Lan. Những người khác có thể cần TWV cho công việc ngắn hạn, giấy phép GVVA kết hợp cư trú và lao động cho việc làm thông thường dài hạn, hoặc diện cư trú chuyên biệt. Diện lao động trình độ cao thường yêu cầu doanh nghiệp bảo lãnh được IND công nhận, hợp đồng lao động và mức lương phù hợp thị trường. Ngưỡng thu nhập gộp hằng tháng năm 2026, chưa tính tiền nghỉ phép, là 5.942 EUR cho người từ 30 tuổi trở lên, 4.357 EUR cho người dưới 30 tuổi và 3.122 EUR nếu đủ điều kiện áp dụng mức giảm; có ngoại lệ. Thẻ Xanh EU là diện riêng: doanh nghiệp không bắt buộc phải được công nhận là đơn vị bảo lãnh, với ngưỡng thông thường và mức giảm đủ điều kiện năm 2026 lần lượt là 5.942 và 4.754 EUR. Cần xét ngày nộp hồ sơ, độ tuổi, trình độ và việc đổi doanh nghiệp. Doanh nghiệp có nghĩa vụ thông báo, lưu hồ sơ và phải có giấy phép phù hợp trước khi người lao động bắt đầu làm việc. Hãy tra ngưỡng IND hiện hành và quyền lao động thực tế; tin tuyển dụng không đồng nghĩa có bảo lãnh. Với GVVA thông thường, phải nhận được cả thẻ cư trú và giấy tờ kèm theo ghi rõ doanh nghiệp, điều kiện làm việc trước khi bắt đầu công việc được chấp thuận. Đổi doanh nghiệp thường phải nộp hồ sơ cư trú mới. Việc tiếp tục làm cùng công việc trong lúc chờ gia hạn còn tùy điều kiện về thời điểm nộp hồ sơ và giấy xác nhận quyền cư trú, lao động."
+          "en": "EU/EEA and Swiss nationals generally do not require a Dutch work permit. Other workers may need TWV for short work, a combined GVVA residence/work permit for longer ordinary employment, or a specialist residence route. The highly skilled migrant route normally requires a recognized IND sponsor, employment contract and market-rate pay. The gross monthly income thresholds excluding holiday pay that the IND has published for 2027 are EUR 6,168 for age 30 or older, EUR 4,523 below 30 and EUR 3,241 where the reduced criterion applies (2026: EUR 5,942, EUR 4,357 and EUR 3,122); exceptions exist. The EU Blue Card is separate: employer recognition is not compulsory, and its 2027 standard and qualifying reduced thresholds are EUR 6,168 and EUR 4,935 (2026: EUR 5,942 and EUR 4,754). The rules for the application date, age, qualifications and employer changes matter. Employers have reporting and recordkeeping obligations and must obtain applicable permission before work starts. Check the IND's current thresholds and actual work rights; a vacancy does not establish sponsorship. For an ordinary GVVA, both the residence card and the accompanying document specifying the employer and conditions are required before starting the approved job. Changing employer normally requires a new residence application. Continuing the same work during a renewal is subject to separate timing and residence-endorsement requirements.",
+          "vi": "Công dân EU/EEA và Thụy Sĩ thường không cần giấy phép lao động Hà Lan. Những người khác có thể cần TWV cho công việc ngắn hạn, giấy phép GVVA kết hợp cư trú và lao động cho việc làm thông thường dài hạn, hoặc diện cư trú chuyên biệt. Diện lao động trình độ cao thường yêu cầu doanh nghiệp bảo lãnh được IND công nhận, hợp đồng lao động và mức lương phù hợp thị trường. Ngưỡng thu nhập gộp hằng tháng năm 2027 do IND công bố, chưa tính tiền nghỉ phép, là 6.168 EUR cho người từ 30 tuổi trở lên, 4.523 EUR cho người dưới 30 tuổi và 3.241 EUR nếu đủ điều kiện áp dụng mức giảm (năm 2026: 5.942, 4.357 và 3.122 EUR); có ngoại lệ. Thẻ Xanh EU là diện riêng: doanh nghiệp không bắt buộc phải được công nhận là đơn vị bảo lãnh, với ngưỡng thông thường và mức giảm đủ điều kiện năm 2027 lần lượt là 6.168 và 4.935 EUR (năm 2026: 5.942 và 4.754 EUR). Cần xét ngày nộp hồ sơ, độ tuổi, trình độ và việc đổi doanh nghiệp. Doanh nghiệp có nghĩa vụ thông báo, lưu hồ sơ và phải có giấy phép phù hợp trước khi người lao động bắt đầu làm việc. Hãy tra ngưỡng IND hiện hành và quyền lao động thực tế; tin tuyển dụng không đồng nghĩa có bảo lãnh. Với GVVA thông thường, phải nhận được cả thẻ cư trú và giấy tờ kèm theo ghi rõ doanh nghiệp, điều kiện làm việc trước khi bắt đầu công việc được chấp thuận. Đổi doanh nghiệp thường phải nộp hồ sơ cư trú mới. Việc tiếp tục làm cùng công việc trong lúc chờ gia hạn còn tùy điều kiện về thời điểm nộp hồ sơ và giấy xác nhận quyền cư trú, lao động."
         },
         "sources": [
           "nl-work-permits-body",
           "nl-skilled",
           "nl-blue-card",
           "nl-single-permit",
-          "nl-income"
+          "nl-income",
+          "nl-2027-amounts"
         ],
         "locators": {}
       },
@@ -2524,13 +2548,14 @@
         "id": "nl-fees",
         "topic": "fees",
         "text": {
-          "en": "The Dutch consular schedule lists a standard adult Schengen application fee of EUR 90 in 2026. The IND lists standard initial residence-permit charges of EUR 254 for study and orientation year and EUR 423 for highly skilled migrants, EU Blue Card and ordinary paid employment including GVVA. Fees depend on route, nationality and exemptions; visa service centers may charge separately. Official transit fee listings differ, so confirm the amount directly with the mission serving your residence. Check the current fee schedule before payment; a payment does not guarantee approval.",
-          "vi": "Biểu phí lãnh sự Hà Lan năm 2026 công bố lệ phí xin thị thực Schengen thông thường cho người lớn là 90 EUR. IND công bố lệ phí hồ sơ cư trú ban đầu thông thường là 254 EUR cho diện học tập và năm định hướng nghề nghiệp, 423 EUR cho diện lao động trình độ cao, Thẻ Xanh EU và lao động thông thường gồm GVVA. Mức phí tùy diện hồ sơ, quốc tịch và trường hợp miễn; trung tâm tiếp nhận thị thực có thể thu phí dịch vụ riêng. Các bảng phí quá cảnh chính thức có mức không thống nhất, nên hãy xác nhận trực tiếp với cơ quan đại diện phụ trách nơi cư trú. Hãy kiểm tra biểu phí hiện hành trước khi thanh toán; việc đóng phí không bảo đảm được cấp phép."
+          "en": "The Dutch consular schedule lists a standard adult Schengen application fee of EUR 90 in 2026. The IND lists standard initial residence-permit charges of EUR 254 for study and orientation year and EUR 423 for highly skilled migrants, EU Blue Card and ordinary paid employment including GVVA; these are 2026 amounts. The IND has announced that its fees rise by 3.6% from 1 January 2027 and that the new amounts appear on its fees page from that date. Fees depend on route, nationality and exemptions; visa service centers may charge separately. Official transit fee listings differ, so confirm the amount directly with the mission serving your residence. Check the current fee schedule before payment; a payment does not guarantee approval.",
+          "vi": "Biểu phí lãnh sự Hà Lan năm 2026 công bố lệ phí xin thị thực Schengen thông thường cho người lớn là 90 EUR. IND công bố lệ phí hồ sơ cư trú ban đầu thông thường là 254 EUR cho diện học tập và năm định hướng nghề nghiệp, 423 EUR cho diện lao động trình độ cao, Thẻ Xanh EU và lao động thông thường gồm GVVA; đây là mức phí năm 2026. IND đã thông báo lệ phí tăng 3,6% từ ngày 01/01/2027 và mức mới được đăng trên trang lệ phí từ ngày đó. Mức phí tùy diện hồ sơ, quốc tịch và trường hợp miễn; trung tâm tiếp nhận thị thực có thể thu phí dịch vụ riêng. Các bảng phí quá cảnh chính thức có mức không thống nhất, nên hãy xác nhận trực tiếp với cơ quan đại diện phụ trách nơi cư trú. Hãy kiểm tra biểu phí hiện hành trước khi thanh toán; việc đóng phí không bảo đảm được cấp phép."
         },
         "sources": [
           "nl-fees",
           "nl-consular-fees-body",
-          "nl-visa-fees-body"
+          "nl-visa-fees-body",
+          "nl-2027-amounts"
         ],
         "locators": {}
       }

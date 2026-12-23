@@ -310,6 +310,8 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"Chancenkarte", de.data)
             self.assertIn(b"EUR 50,700", de.data)
             self.assertIn(b"EUR 45,934.20", de.data)
+            self.assertIn(b"EUR 53,100", de.data)
+            self.assertIn(b"EUR 48,108.60", de.data)
             self.assertIn(b"gesetze-im-internet.de/hinweise.html", de.data)
             self.assertIn(b"No account or login required.", de.data)
             jp = self.client.get("/boards/visas/JP")
@@ -649,6 +651,25 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn("legitimate immigration application fees", nz["text"]["en"])
         self.assertIn("nz-aewv", nz["sources"])
 
+    def test_dutch_2027_required_amounts_in_both_languages(self):
+        nl = {c["topic"]: c for c in GUIDES["NL"]["claims"]}
+        source = next(s for s in GUIDES["NL"]["sources"] if s["id"] == "nl-2027-amounts")
+        self.assertEqual(source["url"], "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known")
+        self.assertEqual(source["monitoring"], "manual")
+        for topic in ("work", "fees", "study"):
+            self.assertIn("nl-2027-amounts", nl[topic]["sources"])
+        for phrase in ("EUR 6,168", "EUR 4,523", "EUR 3,241", "EUR 4,935", "2026: EUR 5,942"):
+            self.assertIn(phrase, nl["work"]["text"]["en"])
+        for phrase in ("6.168 EUR", "4.523 EUR", "3.241 EUR", "4.935 EUR", "năm 2026"):
+            self.assertIn(phrase, nl["work"]["text"]["vi"])
+        self.assertIn("3.6% from 1 January 2027", nl["fees"]["text"]["en"])
+        self.assertIn("3,6% từ ngày 01/01/2027", nl["fees"]["text"]["vi"])
+        self.assertIn("EUR 1,167.64", nl["study"]["text"]["en"])
+        self.assertIn("1.167,64 EUR", nl["study"]["text"]["vi"])
+        page = self.client.get("/boards/visas/NL")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"EUR 6,168", page.data)
+
     def test_reviewed_source_replacements_and_denials(self):
         data = self.client.get("/api/visa-directory").get_json()
         by_code = {d["code"]: d for d in data["destinations"]}
@@ -671,7 +692,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertTrue(profile["keep_forms"])
             self.assertGreaterEqual(len(profile["required"]), 2)
         self.assertNotIn("nl-transit-body", nl)
-        self.assertEqual(len(nl), 13)
+        self.assertEqual(len(nl), 14)
         no = by_code["NO"]["sources"]
         self.assertEqual(len(no), 16)
         self.assertEqual({s["id"] for s in no if s.get("monitoring") != "manual"}, {"no-schengen"})
@@ -712,7 +733,7 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn("Phú Quốc", visit["text"]["vi"])
         self.assertIn("vn-exemption-mofa-prague", visit["sources"])
         de = by_code["DE"]["sources"]
-        self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 2)
+        self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 3)
         self.assertTrue(all(s["status"] == "manual" for s in de if s.get("monitoring") == "manual"))
 
     def test_atom_probe_reports_exact_edition_without_caching(self):
