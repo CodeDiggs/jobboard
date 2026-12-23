@@ -750,7 +750,8 @@
     "zh-Hant": "護理輔助人員",
     "aliases": {
       "sv": [
-        "Undersköterska"
+        "Undersköterska",
+        "Undersköterskor"
       ],
       "fr": [
         "Aide-soignante"
@@ -1534,5 +1535,40 @@
     "ja": "パブリック・ディプロマシー上級担当官",
     "zh-Hans": "高级公共外交官员",
     "zh-Hant": "資深公共外交官員"
+  },
+  "Specialist assistant nurse": {
+    "cs": "Specializovaný ošetřovatelský asistent",
+    "de": "Pflegeassistenzkraft mit Fachweiterbildung",
+    "es": "Auxiliar de enfermería especialista",
+    "fr": "Aide-soignant spécialisé",
+    "ms": "Pembantu jururawat pakar",
+    "vi": "Phụ tá điều dưỡng chuyên khoa",
+    "ja": "専門看護補助者",
+    "zh-Hans": "专科护理辅助人员",
+    "zh-Hant": "專科護理輔助人員",
+    "aliases": {
+      "sv": [
+        "Specialistundersköterska"
+      ]
+    }
+  },
+  "Intern": {
+    "cs": "Stážista",
+    "de": "Praktikant",
+    "es": "Becario",
+    "fr": "Stagiaire",
+    "ms": "Pelatih praktikal",
+    "vi": "Thực tập sinh",
+    "ja": "インターン",
+    "zh-Hans": "实习生",
+    "zh-Hant": "實習生",
+    "aliases": {
+      "nl": [
+        "Stagiair"
+      ],
+      "sv": [
+        "Praktikant"
+      ]
+    }
   }
 }

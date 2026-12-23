@@ -640,6 +640,10 @@ def translate_listings(listings, target, *, summary=False, title_descriptions=No
     partial, original_ranges, title_ranges = published_names.copy(), {}, {}
     title_qualifier_languages = {}
     for field, (prefix, tail) in qualifiers.items():
+        if tail in translated and target == 'vi' and tail.text[:5].casefold() == 'till ':
+            # "Svetsare till laxfabrik" is a welder for a salmon plant. In
+            # Vietnamese a leading "đến" reads as travelling there (see #193).
+            translated[tail] = re.sub(r'^\s*đến\s+', 'làm việc tại ', translated[tail])
         if tail in translated:
             value = prefix.display(translated[tail])
             if facts_preserved(field.text, value):
