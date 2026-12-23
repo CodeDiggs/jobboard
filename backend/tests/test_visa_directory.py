@@ -776,12 +776,12 @@ class VisaDirectoryTests(unittest.TestCase):
             "en": {"visit": ("SG Arrival Card", "3 days", "e-Pass"), "business": ("90 days", "offence"),
                    "search": ("no job-seeker visa", "Do not start work"), "transit": ("Visa Free Transit Facility",),
                    "study": ("16 hours", "Exchange students"),
-                   "work": ("$5,600", "$6,000", "1 Jan 2027", "$3,300", "$3,600", "not an approved source country"),
+                   "work": ("$5,600", "$6,000", "1 Jan 2027", "$3,300", "$3,600", "1 Jan 2028", "not an approved source country"),
                    "fees": ("$105", "$225", "$30")},
             "vi": {"visit": ("SG Arrival Card", "3 ngày", "e-Pass"), "business": ("90 ngày", "vi phạm"),
                    "search": ("không có thị thực tìm việc",), "transit": ("VFTF",),
                    "study": ("16 giờ", "Sinh viên trao đổi"),
-                   "work": ("5.600", "6.000", "1/1/2027", "3.300", "3.600", "Work Permit"),
+                   "work": ("5.600", "6.000", "1/1/2027", "3.300", "3.600", "1/1/2028", "Work Permit"),
                    "fees": ("105", "225", "30 đô")},
         }.items():
             for topic, tokens in phrases.items():
