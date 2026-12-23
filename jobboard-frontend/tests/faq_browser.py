@@ -394,7 +394,12 @@ def exercise_zoom_reflow(browser, origin):
                 return [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect();
                     return r.width && (r.right > w + 1 || r.left < -1); }).map(e => e.tagName + ' ' + (e.innerText || '').slice(0, 30)); }""")
             assert not wide, (language, wide)
-            assert page.evaluate("() => document.documentElement.scrollWidth <= document.documentElement.clientWidth"), language
+            # Content can spill out of a box that itself fits, so also name boxes whose content is wider than they are.
+            spill = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e =>
+                e.clientWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === 'visible')
+                .map(e => e.tagName + '.' + e.className + ' ' + e.scrollWidth + '>' + e.clientWidth + ' ' + (e.innerText || '').slice(0, 30))""")
+            sizes = page.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+            assert sizes[0] <= sizes[1], (language, sizes, spill)
     print(f"FAQ reflows at 200% zoom on a 360px phone: {len(LANGUAGES)} languages", flush=True)
 
 
