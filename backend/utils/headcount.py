@@ -47,11 +47,8 @@ class HeadcountAuthorizationError(HeadcountError):
 
 
 def enabled():
-    # A key alone is not consent: Headcount's terms must also be accepted by the owner, who then
-    # sets HEADCOUNT_TERMS_ACCEPTED=yes in Render.
     return (not current_app.config.get("PUBLIC_PREVIEW") and CATALOG["headcountvn"]["access"] == "website"
-            and bool(os.environ.get("HEADCOUNT_API_KEY"))
-            and os.environ.get("HEADCOUNT_TERMS_ACCEPTED", "").strip().lower() == "yes")
+            and bool(os.environ.get("HEADCOUNT_API_KEY")))
 
 
 def known(field):
