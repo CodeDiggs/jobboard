@@ -658,6 +658,9 @@ def translate_listings(listings, target, *, summary=False, title_descriptions=No
     # The same batch can still supply a faithful translation of the complete title.
     work.update(dict.fromkeys(tail for _, tail in qualifiers.values()))
     pending = [field for field in work if field not in translated and field not in published_names]
+    if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_TITLES", True):
+        # A title without reviewed wording keeps its published text.
+        pending = [field for field in pending if field.kind not in ("title", "title_qualifier")]
     cache_path = current_app.config.get("PUBLIC_TRANSLATION_CACHE_PATH") if pending and has_app_context() else None
     durable = {field: value for field, value in translation_progress.load(cache_path, pending, target).items()
                if plausible_output(field.text, value, target) and safe_fragment_output(field, value, target)}
