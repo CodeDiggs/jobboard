@@ -11,7 +11,7 @@ from agreed_client import signup
 from app import create_app
 from extensions import db
 from models import (AccountActivity, AccountTerms, ApplicantResume, ApplicationHandoff, Job, JobApplication, JobDeadline,
-                    JobOrigin, Placement, VisitorAgreement)
+                    JobOrigin, Placement, User, VisitorAgreement)
 from routes.visitor_terms import EDITION, RECEIPT
 from test_marketplace import pdf
 from utils.resume_retention import MONTH, retention_counts
@@ -208,6 +208,44 @@ class ApplyGateTests(unittest.TestCase):
         self.assertIn("applications_deleted=1", result.output)
         with self.app.app_context():
             self.assertEqual(sorted(db.session.scalars(db.select(JobApplication.id))), ["app-live", "app-recent"])
+
+
+    def test_account_deletion_on_request_removes_personal_data(self):
+        headers = self.seeker()
+        employer = self.register("hire@example.invalid", "employer").json["user"]["id"]
+        with self.app.app_context():
+            applicant = db.session.scalar(db.select(User.id).where(User.email == "seeker@example.invalid"))
+            db.session.add(Placement(id="held", owner_id=employer, plan="standard", amount=2900, days=30, status="active",
+                                     title="Held", company="Fixture", description="x", created_at=1))
+            db.session.add(JobApplication(id="app-held", placement_id="held", applicant_id=applicant, name="A",
+                                          email="seeker@example.invalid", filename="cv.pdf", document=b"%PDF-", created_at=1))
+            db.session.commit()
+        with patch("routes.job_routes.applicant_ready", return_value=True):
+            self.assertEqual(self.client.post(f"/api/jobs/{self.gated}/apply", headers=headers).status_code, 200)
+        runner = self.app.test_cli_runner()
+        preview = runner.invoke(args=["delete-account", "Seeker@Example.invalid"])
+        self.assertEqual(preview.exit_code, 0, preview.output)
+        for line in ("applicant_resume=1", "job_application=1", "application_handoff=1", "account_terms=1", "Nothing deleted"):
+            self.assertIn(line, preview.output)
+        done = runner.invoke(args=["delete-account", "seeker@example.invalid", "--yes"])
+        self.assertIn("account_deleted=1", done.output)
+        with self.app.app_context():
+            self.assertIsNone(db.session.get(User, applicant))
+            for model, column in ((ApplicantResume, ApplicantResume.owner_id), (JobApplication, JobApplication.applicant_id),
+                                  (ApplicationHandoff, ApplicationHandoff.applicant_id), (AccountTerms, AccountTerms.user_id),
+                                  (AccountActivity, AccountActivity.user_id)):
+                self.assertEqual(db.session.scalar(db.select(db.func.count()).select_from(model).where(column == applicant)), 0)
+        self.assertEqual(self.client.get("/api/me/resume", headers=headers).status_code, 401)
+        # An employer with purchases keeps its billing records and is handled by hand.
+        refused = runner.invoke(args=["delete-account", "hire@example.invalid", "--yes"])
+        self.assertNotEqual(refused.exit_code, 0)
+        self.assertIn("Billing records must be kept", refused.output)
+        with self.app.app_context():
+            self.assertIsNotNone(db.session.get(User, employer))
+
+    def test_job_details_are_not_shared_through_caches(self):
+        response = self.client.get(f"/api/jobs/{self.gated}")
+        self.assertEqual(response.headers["Cache-Control"], "private, no-store")
 
 
 if __name__ == "__main__":

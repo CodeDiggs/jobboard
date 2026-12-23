@@ -55,8 +55,7 @@ function GatedApplication({ job, url, onResume, onAuth }: {
   </>;
   if (user.role !== "seeker") return <p className="muted">{t("Applicants can apply with a job seeker account.")}</p>;
   if (!url) return <div className="direct-apply">
-    <p><strong>{t("Upload your résumé to apply")}</strong></p>
-    <ResumeEditor identity={String(user.id)} applying onReady={version => {
+    <ResumeEditor identity={String(user.id)} applying heading="Upload your résumé to apply" onReady={version => {
       // Reload the listing once a résumé is on file to receive the application link.
       if (version && version !== seen.current) { seen.current = version; onResume(); }
     }} />

@@ -9,8 +9,9 @@ function resumeChanged(error: unknown) {
   return error instanceof ApiError && error.code === "resume_changed";
 }
 
-export function ResumeEditor({ identity, applying = false, revision = 0, onReady }: {
+export function ResumeEditor({ identity, applying = false, revision = 0, onReady, heading }: {
   identity: string; applying?: boolean; revision?: number; onReady?: (version: string | null) => void;
+  heading?: "Upload your résumé to apply";
 }) {
   const { t, feedback } = useLocale();
   const record = useResource(getResume, `${identity}/${revision}`);
@@ -40,7 +41,7 @@ export function ResumeEditor({ identity, applying = false, revision = 0, onReady
     });
   }
   return <section className="resume-panel">
-    <h2>{t(applying ? "Résumé to share" : "My résumé")}</h2>
+    <h2>{t(heading ?? (applying ? "Résumé to share" : "My résumé"))}</h2>
     {!applying && <p className="muted">{t("Only you can access this file. Applying to a direct listing shares a copy with that employer.")}</p>}
     {record.failed ? <button className="text-button" onClick={record.retry}>{t("Retry loading résumé")}</button> :
       !record.data ? <p className="muted">{t("Loading résumé…")}</p> : resume

@@ -84,12 +84,12 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
         onChange={event => setAccountRole(event.target.value as "seeker" | "employer")}>
         {seekerSignup && <option value="seeker">{t("Job seeker")}</option>}<option value="employer">{t("Employer or advertiser")}</option></select></label>}
       {registering && !seekerSignup && <p className="muted">{t("Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.")}</p>}
-      {registering && seeker && <label className="consent"><input name="residence_confirmed" type="checkbox" value="yes" required />
-        <span>{t("I do not live in the EU, the UK or Vietnam.")}</span></label>}
       {registering && <label className="consent"><input name="agree_terms" type="checkbox" value="yes" required />
         <span>{t("I accept the Terms of Use.")} <a href={"/terms?" + new URLSearchParams({ lang: language })} target="_blank" rel="noopener noreferrer">{t("Read the terms")}</a></span></label>}
       {registering && <label className="consent"><input name="minimum_age" type="checkbox" value="yes" required />
         <span>{t("I am 16 or older")}</span></label>}
+      {registering && seeker && <label className="consent"><input name="residence_confirmed" type="checkbox" value="yes" required />
+        <span>{t("I do not live in the EU, the UK or Vietnam.")}</span></label>}
       {registering && transferConsent && <label className="consent"><input name="transfer_consent" type="checkbox" value="yes" required />
         <span>{t("I agree that iJobBoard stores my account and résumé on servers in the United States, outside Vietnam.")}</span></label>}
       {error && <p className="error-text" role="alert">{feedback(error)}</p>}

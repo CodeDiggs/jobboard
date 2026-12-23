@@ -196,7 +196,8 @@ def get_job_detail(job_id):
         abort(404)
     result["country_code"] = country_code(result["country"])
     translate_listings([result], request.args.get("lang"))
-    return jsonify(result)
+    # The application link depends on the reader's account and country, so no shared cache may keep it.
+    return jsonify(result), 200, {"Cache-Control": "private, no-store"}
 
 
 def applicant_ready():
