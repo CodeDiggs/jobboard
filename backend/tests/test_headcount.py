@@ -55,7 +55,9 @@ class HeadcountTests(unittest.TestCase):
         session = Mock()
         with self.app.app_context():
             session.get.side_effect = [reply([job("hc_1"), job("hc_2")]), reply([])]
-            headcount.refresh(session, NOW)
+            with self.assertLogs(self.app.logger, "INFO") as logs:
+                headcount.refresh(session, NOW)
+            self.assertIn("Headcount full pull: 2 offers, 1 distinct postings shown", "\n".join(logs.output))
             self.assertEqual(db.session.query(HeadcountOffer).count(), 2)
             first = session.get.call_args_list[0].kwargs["params"]
             self.assertEqual((first["country"], first["source_class"], first["currentness"]), ("VN", "employer-site", "current"))

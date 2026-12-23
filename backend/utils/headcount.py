@@ -244,6 +244,10 @@ def refresh(session, now):
     state.last_success = now
     state.next_poll = now + POLL_INTERVAL
     db.session.commit()
+    if full:
+        offers = db.session.scalars(db.select(HeadcountOffer)).all()
+        current_app.logger.info("Headcount full pull: %d offers, %d distinct postings shown", len(offers),
+                                len(distinct_offers(offers)))
     if changed:
         mark_listings_changed()
 
