@@ -31,7 +31,10 @@ CREDIT = ("Job data: Headcount Labs (https://headcountlabs.com), ODbL 1.0. Job d
           "Job locations: GeoNames (CC BY 4.0). Company details © OpenStreetMap contributors and Overture Maps.")
 HOUR = 3600
 POLL_INTERVAL = HOUR
-FULL_INTERVAL = 7 * 24 * HOUR
+FULL_INTERVAL = 14 * 24 * HOUR  # Hourly incremental pulls carry closures in between.
+FULL_RETRY = 24 * HOUR  # A full pull the budget can't cover waits a day; incrementals continue.
+WRITE_BATCH = 500  # Commit large pulls in batches so checkout and webhooks can write in between.
+WRITE_PAUSE = 0.1
 AUTH_RETRY = HOUR // 4
 CONFIRM_WINDOW = 36 * HOUR  # Hide anything not confirmed by a recent successful pull.
 MONTHLY_BUDGET = 60_000  # Free allowance is 100,000; overage stays off at the publisher.
@@ -108,6 +111,13 @@ def charge(state, records, now):
     state.records += records
 
 
+def covers_full_pull(state, now):
+    """Whether this month's remaining allowance covers a full pull with a margin."""
+    used = state.records if state.month == month_of(now) else 0
+    stored = db.session.scalar(db.select(db.func.count(HeadcountOffer.job_id))) or 0
+    return used + stored * 5 // 4 + 2 * PAGE_SIZE <= MONTHLY_BUDGET
+
+
 def within_budget(state, now):
     return state.month != month_of(now) or state.records + PAGE_SIZE <= MONTHLY_BUDGET
 
@@ -173,6 +183,11 @@ def refresh(session, now):
     if state.next_poll > now:
         return
     full = state.next_full <= now or not state.watermark
+    if full and state.watermark and not covers_full_pull(state, now):
+        # Keep the month's allowance for incremental updates; try the full pull again tomorrow.
+        state.next_full = now + FULL_RETRY
+        db.session.commit()
+        full = False
     try:
         jobs = list(pull(session, state, now, since=None if full else state.watermark))
     except HeadcountAuthorizationError as error:
@@ -201,11 +216,15 @@ def refresh(session, now):
                 fresh[job["job_id"]] = values
         stored = set(db.session.scalars(db.select(HeadcountOffer.job_id)))
         gone = stored - set(fresh)
+        # Write in batches. If the process stops partway, earlier offers keep their last confirmation
+        # and stay visible until CONFIRM_WINDOW, and closed ones are removed only after every write.
+        for number, (job_id, values) in enumerate(fresh.items(), 1):
+            db.session.merge(HeadcountOffer(job_id=job_id, confirmed=now, **values))
+            if number % WRITE_BATCH == 0:
+                db.session.commit()
+                time.sleep(WRITE_PAUSE)
         if gone:
             db.session.execute(db.delete(HeadcountOffer).where(HeadcountOffer.job_id.in_(gone)))
-            changed = True
-        for job_id, values in fresh.items():
-            db.session.merge(HeadcountOffer(job_id=job_id, confirmed=now, **values))
         changed |= bool(fresh) or bool(gone)
         state.next_full = now + FULL_INTERVAL
     else:

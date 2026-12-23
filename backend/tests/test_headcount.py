@@ -124,6 +124,64 @@ class HeadcountTests(unittest.TestCase):
             self.assertEqual(db.session.get(HeadcountState, 1).records, headcount.MONTHLY_BUDGET - headcount.PAGE_SIZE + 1)
             self.assertEqual([o.job_id for o in db.session.query(HeadcountOffer)], ["hc_old"])
 
+    def test_full_pull_commits_in_batches_and_a_failed_write_keeps_confirmed_offers(self):
+        session = Mock()
+        jobs = [job(f"hc_{n}") for n in range(1, 6)]
+        with self.app.app_context(), patch.object(headcount, "WRITE_BATCH", 2), \
+                patch.object(headcount.time, "sleep") as pause:
+            db.session.add(HeadcountOffer(job_id="hc_gone", title="Old", city="Huế", posting_url="https://e.vn/9",
+                                          apply_url="https://e.vn/9", confirmed=NOW - 3600))
+            db.session.commit()
+            original = db.session.merge
+            calls = []
+
+            def failing_merge(offer, *args, **kwargs):
+                calls.append(offer.job_id)
+                if len(calls) == 4:
+                    raise RuntimeError("disk full")
+                return original(offer, *args, **kwargs)
+
+            session.get.side_effect = [reply(jobs), reply([])]
+            with patch.object(db.session, "merge", side_effect=failing_merge), self.assertRaises(RuntimeError):
+                headcount.refresh(session, NOW)
+            db.session.rollback()
+            # The first batch was committed; the closed offer stays until a full pull finishes.
+            self.assertEqual(sorted(o.job_id for o in db.session.query(HeadcountOffer)), ["hc_1", "hc_2", "hc_gone"])
+            self.assertEqual(pause.call_count, 1)
+            self.assertLessEqual(db.session.get(HeadcountState, 1).next_full, NOW)
+
+            session.get.side_effect = [reply(jobs), reply([])]
+            headcount.refresh(session, NOW + headcount.POLL_INTERVAL)
+            self.assertEqual(sorted(o.job_id for o in db.session.query(HeadcountOffer)), [f"hc_{n}" for n in range(1, 6)])
+            self.assertEqual(pause.call_count, 3)
+            self.assertEqual(db.session.get(HeadcountState, 1).next_full,
+                             NOW + headcount.POLL_INTERVAL + headcount.FULL_INTERVAL)
+
+    def test_full_pulls_are_fortnightly_and_wait_when_the_budget_cannot_cover_one(self):
+        session = Mock()
+        self.assertEqual(headcount.FULL_INTERVAL, 14 * 24 * 3600)
+        with self.app.app_context():
+            session.get.side_effect = [reply([job("hc_1"), job("hc_2")]), reply([])]
+            headcount.refresh(session, NOW)
+            # A restart reads the stored schedule, so the next run is incremental, not another full pull.
+            session.get.side_effect = [reply([]), reply([])]
+            headcount.refresh(session, NOW + headcount.POLL_INTERVAL)
+            self.assertIn("updated_since", session.get.call_args_list[2].kwargs["params"])
+
+            state = db.session.get(HeadcountState, 1)
+            due = NOW + headcount.FULL_INTERVAL
+            state.records = headcount.MONTHLY_BUDGET - 2 * headcount.PAGE_SIZE - 1
+            state.month = headcount.month_of(due)
+            state.next_poll = 0
+            db.session.commit()
+            calls = session.get.call_count
+            session.get.side_effect = [reply([job("hc_2", currentness="not_current")]), reply([])]
+            headcount.refresh(session, due)
+            params = session.get.call_args_list[calls].kwargs["params"]
+            self.assertIn("updated_since", params)
+            self.assertEqual(db.session.get(HeadcountState, 1).next_full, due + headcount.FULL_RETRY)
+            self.assertEqual([o.job_id for o in db.session.query(HeadcountOffer)], ["hc_1"])
+
     def test_authorization_failure_waits_fifteen_minutes_and_keeps_offers(self):
         session = Mock()
         with self.app.app_context():
