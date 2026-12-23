@@ -636,5 +636,12 @@
   "US citizens and nationals only": "米国市民・米国国民のみ応募可",
   "Only certain groups, such as US federal employees and veterans": "米国連邦職員や退役軍人など特定の対象者のみ",
   "EU citizens only": "EU市民のみ応募可",
-  "Dutch nationals only": "オランダ国籍の方のみ応募可"
+  "Dutch nationals only": "オランダ国籍の方のみ応募可",
+  "Fixed-term civil service post": "任期付職員の募集",
+  "Fixed-term specialist civil service post": "特定任期付職員の募集",
+  "Fixed-term post, Ministry of Foreign Affairs of Japan": "任期付外務省職員の募集",
+  "Fixed-term specialist post, Ministry of Foreign Affairs of Japan": "特定任期付外務省職員の募集",
+  "Primary teacher": "小学校教員",
+  "Secondary teacher": "中学校・高等学校教員",
+  "School teacher": "教員"
 }

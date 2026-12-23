@@ -41,6 +41,14 @@ def role_with_original_tail(field, target, lookup):
     """
     if field.kind != 'title' or target == field.language:
         return None
+    from utils.phrase_titles import phrase_head
+    if head := phrase_head(field, target):
+        value, tail = head
+        if not tail:
+            return None
+        display = f'{value} · {tail}'
+        start = len(value) + len(' · ')
+        return display, (start, start + len(tail))
     text = field.text
     cuts = sorted((m.start() for m in SEPARATOR.finditer(text) if m.start() > 0), reverse=True)
     for cut in cuts:

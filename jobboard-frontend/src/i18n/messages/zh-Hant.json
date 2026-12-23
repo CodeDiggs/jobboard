@@ -636,5 +636,12 @@
   "US citizens and nationals only": "僅限美國公民及國民",
   "Only certain groups, such as US federal employees and veterans": "僅限特定對象，如美國聯邦雇員及退伍軍人",
   "EU citizens only": "僅限歐盟公民",
-  "Dutch nationals only": "僅限荷蘭國籍人士"
+  "Dutch nationals only": "僅限荷蘭國籍人士",
+  "Fixed-term civil service post": "任期制公務員職位",
+  "Fixed-term specialist civil service post": "特定任期制公務員（專業人才）職位",
+  "Fixed-term post, Ministry of Foreign Affairs of Japan": "日本外務省任期制職位",
+  "Fixed-term specialist post, Ministry of Foreign Affairs of Japan": "日本外務省特定任期制（專業人才）職位",
+  "Primary teacher": "國小教師",
+  "Secondary teacher": "中學教師",
+  "School teacher": "教師"
 }
