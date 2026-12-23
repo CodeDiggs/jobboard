@@ -6,7 +6,7 @@ from tempfile import gettempdir
 from flask import Flask
 
 from utils import listing_translation as listing
-from utils.offline_translation import CODE_LABEL, title_case
+from utils.offline_translation import CODE_LABEL, WORD_CODE, title_case
 from utils.specialist_terms import specialist_meaning_preserved
 from utils.translation_text import ListingField, occupation_title
 
@@ -18,6 +18,18 @@ class ReviewedHeadRulesTests(unittest.TestCase):
         for words in ('(MILITARY)', '(RECRUITMENT & PLACEMENT)', 'Year 3', '(1:1 Support)', '(Oncology)'):
             self.assertFalse(CODE_LABEL.fullmatch(words), words)
 
+    def test_abbreviations_that_are_english_words_are_markers_in_titles(self):
+        self.assertEqual(WORD_CODE.findall('Teaching Assistant 2 (Small Specialist SEND Class)'), ['SEND'])
+        self.assertEqual(WORD_CODE.findall('Senior Developer C# .NET'), ['C#', '.NET'])
+        self.assertEqual(WORD_CODE.findall('Send your CV to the SEN team lead'), ['SEN'])
+        self.assertEqual(WORD_CODE.findall('Teacher of PE, asp.NET'), [])
+
+    def test_vietnamese_lead_must_not_become_leading_or_the_metal(self):
+        self.assertFalse(specialist_meaning_preserved('UX Lead', 'UX dẫn đầu', 'vi'))
+        self.assertFalse(specialist_meaning_preserved('Designated Safeguarding Lead', 'Chỉ định bảo vệ chì', 'vi'))
+        self.assertTrue(specialist_meaning_preserved('Designated Safeguarding Lead',
+                                                     'Người phụ trách bảo vệ trẻ em được chỉ định', 'vi'))
+
     def test_qualifier_of_a_capitals_headline_is_lowered_like_the_whole_title(self):
         self.assertEqual(title_case('(MILITARY)', 'HUMAN RESOURCES SPECIALIST (MILITARY)'), '(military)')
         self.assertEqual(title_case('(Oncology)', 'Nurse (Oncology)'), '(Oncology)')
@@ -28,7 +40,10 @@ class ReviewedHeadRulesTests(unittest.TestCase):
                  ('家庭幫傭', 'taiwanjobs', 'zh-Hans', '家政服务员'),
                  ('Headteacher', 'dfevacancies', 'vi', 'Hiệu trưởng'),
                  ('Teacher of Maths', 'dfevacancies', 'cs', 'Učitel matematiky'),
-                 ('Budget Analyst', 'usajobs', 'es', 'Analista presupuestario')]
+                 ('Budget Analyst', 'usajobs', 'es', 'Analista presupuestario'),
+                 ('Arbetsledare', 'platsbanken', 'vi', 'Tổ trưởng giám sát công việc'),
+                 ('Penitentiair Inrichtingswerker', 'werkennl', 'de', 'Fachkraft im Justizvollzugsdienst'),
+                 ('MAINTENANCE WORKER', 'usajobs', 'fr', 'Agent de maintenance')]
         for title, source, target, expected in cases:
             self.assertEqual(occupation_title(ListingField('title', title, None, source=source), target), expected)
 
@@ -67,6 +82,8 @@ class ReviewedHeadTranslationTests(unittest.TestCase):
                          'Unterrichtsassistenz mit erweiterten Aufgaben (SEMH SRB)')
         self.assertEqual(self.translate('Teaching Assistant - SEND', 'dfevacancies', 'es'),
                          'Auxiliar de aula – SEND')
+        self.assertEqual(self.translate('Senior Developer C# .NET', 'werkennl', 'vi'),
+                         'Nhà phát triển cấp cao C# .NET')
         self.assertEqual(self.translate('Learning Support Assistant (SEND Team)', 'dfevacancies', 'cs'),
                          'Asistent podpory učení (Tým SEND)')
 
