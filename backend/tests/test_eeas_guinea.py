@@ -8,7 +8,7 @@ from zipfile import ZipFile
 from bs4 import BeautifulSoup
 from click import ClickException
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, ready_applicant
 from app import create_app
 from extensions import db
 from models import JobDeadline, SourceRefresh
@@ -100,7 +100,8 @@ class GuineaTraineeshipTests(unittest.TestCase):
                 patch.object(eeas, "current_traineeship_form", return_value=True) as form:
             refresh()
             opening, = jobs()
-            detail = client.get(f"/api/jobs/{opening['id']}").json
+            with ready_applicant():
+                detail = client.get(f"/api/jobs/{opening['id']}").json
             self.assertEqual(detail["apply_url"], eeas.HOST + PATH)
             form.assert_called_once_with(eeas.HOST + FORM)
             check_directory(1)

@@ -1,5 +1,6 @@
 """Exercise the signed-in employer's payment controls with an isolated provider."""
 import json
+import re
 from pathlib import Path
 from unittest.mock import patch
 
@@ -12,9 +13,13 @@ from test_marketplace import open_checkout_session, signed_test_event
 from utils import placement_billing
 
 
+# The checkout button shows the price, for example "Pay USD 29".
+PAY = re.compile(r"^Pay USD")
+
+
 def follow(page, button, endpoint, method, destination):
     with page.expect_response(lambda r: r.url == endpoint and r.request.method == method) as response:
-        page.get_by_role("button", name=button, exact=True).click()
+        page.get_by_role("button", name=button, exact=isinstance(button, str)).click()
     assert response.value.status == 200
     expect(page).to_have_url(destination)
     expect(page.get_by_text("Provider fixture", exact=True)).to_be_visible()
@@ -39,7 +44,7 @@ def exercise_release_recovery(browser, origin, app):
     try:
         page = context.new_page()
         login(page, origin, "/?view=employer", "release@example.invalid", password)
-        button = page.get_by_role("button", name="Open checkout", exact=True)
+        button = page.get_by_role("button", name=PAY)
         expect(button).to_be_enabled()
         page.clock.install()
         writes = []
@@ -134,7 +139,7 @@ def exercise_delayed_confirmation(browser, origin, app):
 
         def resume(row, key):
             sessions.retrieve.return_value.to_dict.return_value = pending[key]
-            row.get_by_role("button", name="Open checkout", exact=True).click()
+            row.get_by_role("button", name=PAY).click()
             expect(row.get_by_text(processing, exact=True)).to_be_visible()
             expect(notice).to_have_count(1)
             expect(row.locator(".order-status")).to_have_text("pending")
@@ -209,7 +214,7 @@ def exercise_unseen_retry(browser, origin, app):
         waiting = {**session, "status": "complete", "payment_status": "unpaid",
                    "amount_total": app.config["PLACEMENT_PRICES"]["standard"], "currency": "usd"}
         sessions.retrieve.return_value.to_dict.return_value = waiting
-        panel.get_by_role("button", name="Open checkout").click()
+        panel.get_by_role("button", name=PAY).click()
         expect(notice).to_be_visible()
         with page.expect_response(origin + "/api/placements"):
             refresh.click()
@@ -226,13 +231,13 @@ def exercise_unseen_retry(browser, origin, app):
         sessions.create.return_value.to_dict.return_value = {
             **session, "id": "cs_live_second", "metadata": {"placement": key, "attempt": "2"},
         }
-        follow(retry, "Open checkout", origin + checkout, "POST", destination)
+        follow(retry, PAY, origin + checkout, "POST", destination)
         with page.expect_response(origin + "/api/placements") as current:
             refresh.click()
         assert current.value.json()[0]["status"] == "pending"
         expect(panel.locator(".order-status")).to_have_text("pending")
         expect(notice).to_have_count(0)
-        expect(panel.get_by_role("button", name="Open checkout")).to_be_enabled()
+        expect(panel.get_by_role("button", name=PAY)).to_be_enabled()
         assert writes == [("POST", origin + checkout)] * 2
         assert sessions.create.call_count == 2 and sessions.retrieve.call_count == 1
         stripe.customers.create.assert_called_once()
@@ -260,7 +265,7 @@ def exercise_draft_review(browser, origin, app):
         edit = panel.get_by_role("button", name="Edit draft")
         save = editor.get_by_role("button", name="Save changes")
         title = editor.get_by_label("Job title")
-        button = panel.get_by_role("button", name="Open checkout")
+        button = panel.get_by_role("button", name=PAY)
         expect(button).to_be_enabled()
         writes = []
         page.on("request", lambda r: writes.append(r.method) if r.method != "GET" else None)
@@ -315,7 +320,7 @@ def exercise_draft_review(browser, origin, app):
         stripe.customers.create.return_value.id = "cus_reviewed"
         stripe.checkout.sessions.create.return_value.to_dict.return_value = open_checkout_session(
             key, app.config["PLACEMENT_PRICES"]["standard"], "cs_live_reviewed", live=True, url=destination)
-        follow(page, "Open checkout", checkout, "POST", destination)
+        follow(page, PAY, checkout, "POST", destination)
         assert writes == ["POST", "PUT", "PUT", "PUT", "POST"]
         saved, = api.get("/api/placements", headers=owner).json
         assert (saved["title"], saved["status"]) == ("Reviewed position", "pending")
@@ -332,7 +337,7 @@ def exercise_mode_change(browser, origin, app):
         context.route(checkout, lambda route: route.fulfill(content_type="text/html", body="Provider fixture"))
         page = context.new_page()
         login(page, origin, "/?view=employer", "mode-switch@example.invalid", password)
-        button = page.get_by_role("button", name="Open checkout", exact=True)
+        button = page.get_by_role("button", name=PAY)
         sandbox = page.get_by_text("Stripe test mode is active.", exact=False)
         live = page.get_by_text("Checkout is now live.", exact=False)
         title = page.get_by_role("textbox", name="Job title")
@@ -364,7 +369,7 @@ def exercise_mode_change(browser, origin, app):
             stripe.customers.create.return_value.id = "cus_live_fixture"
             stripe.checkout.sessions.create.return_value.to_dict.return_value = open_checkout_session(
                 order, app.config["PLACEMENT_PRICES"]["standard"], "cs_live_fixture", live=True, url=checkout)
-            follow(page, "Open checkout", endpoint, "POST", checkout)
+            follow(page, PAY, endpoint, "POST", checkout)
             stripe.checkout.sessions.create.assert_called_once()
             saved = api.get("/api/placements", headers=owner).json[0]
             assert saved["status"] == "pending" and saved["job_id"] is None and not saved["has_payment_document"]
@@ -388,10 +393,11 @@ def check_cancel_return(page, desk):
         picker.select_option(lang)
         notice = key if lang == "en" else messages[key]
         status = "reversed" if lang == "en" else messages["reversed"]
-        button = "Open checkout" if lang == "en" else messages["Open checkout"]
+        label = "Pay {amount}" if lang == "en" else messages["Pay {amount}"]
+        button = re.compile("^" + re.escape(label).replace(re.escape("{amount}"), ".+") + "$")
         expect(panel.locator(".order-status")).to_have_text(status)
         expect(panel.get_by_text(notice, exact=True)).to_be_visible()
-        expect(panel.get_by_role("button", name=button, exact=True)).to_have_count(0)
+        expect(panel.get_by_role("button", name=button)).to_have_count(0)
     picker.select_option("en")
     page.goto(desk)
     expect(panel.locator(".order-status")).to_have_text("reversed")
@@ -422,7 +428,7 @@ def exercise(browser, origin, app):
         app.config.update(STRIPE_SECRET_KEY=None, STRIPE_WEBHOOK_SECRET="whsec_fixture",
                           STRIPE_BILLING_PORTAL_CONFIGURATION="bpc_fixture", PUBLIC_APP_URL="https://board.example")
         login(page, origin, "/?view=employer", "dashboard-purchaser@example.invalid", password)
-        checkout_button = page.get_by_role("button", name="Open checkout", exact=True)
+        checkout_button = page.get_by_role("button", name=PAY)
         expect(checkout_button).to_be_disabled()
         expect(page.get_by_role("button", name="Edit draft")).to_be_enabled()
         expect(page.get_by_role("button", name="Billing history")).to_have_count(0)
@@ -434,7 +440,7 @@ def exercise(browser, origin, app):
             stripe = provider.return_value.v1
             stripe.customers.create.return_value.id = "cus_ui_fixture"
             stripe.checkout.sessions.create.return_value.to_dict.return_value = session
-            follow(page, "Open checkout", path + "/checkout", "POST", checkout)
+            follow(page, PAY, path + "/checkout", "POST", checkout)
             page.goto(desk)
             # The saved session ID matches, but the provider's total has changed.
             stripe.checkout.sessions.retrieve.return_value.to_dict.return_value = {**session, "amount_total": 5900}
@@ -445,7 +451,7 @@ def exercise(browser, origin, app):
             expect(page.get_by_text("A hosted checkout could not be opened.", exact=True)).to_be_visible()
             stripe.checkout.sessions.retrieve.assert_called_once_with(session["id"])
             stripe.checkout.sessions.retrieve.return_value.to_dict.return_value = session
-            follow(page, "Open checkout", path + "/checkout", "POST", checkout)
+            follow(page, PAY, path + "/checkout", "POST", checkout)
             page.goto(desk)
             stripe.checkout.sessions.create.assert_called_once()
             assert stripe.checkout.sessions.retrieve.call_count == 2

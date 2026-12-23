@@ -25,6 +25,8 @@ MAX_FIELD = 12000
 # A code such as "(SEMH SRB)", "(T5)" or "- SEND": capitals and digits only, no word longer than four letters.
 CODE_LABEL = re.compile(r'(?P<open>\(\s*)?[A-Z0-9]{1,4}(?:[/&.\s-]+[A-Z0-9]{1,4}){0,3}(?(open)\s*\))')
 REVIEWED_HEAD = re.compile(r'(?P<head>[^\-–—()\[\]]{2,80}?)(?:\s+[-–—]\s+(?P<rest>\S.*)|\s*(?P<paren>\(.+\)))')
+# The web process starts this child only with this much memory free (listing_translation.memory_available).
+CHILD_ADDRESS_LIMIT = 256 * 1024**2
 HAN_ONLY = re.compile(r'(?=[^\u3040-\u30ff\uac00-\ud7af]*[\u4e00-\u9fff])[\u4e00-\u9fff0-9A-Za-z\s()（）/／・、,.:：\-–]+')
 # Keep qualification and technology abbreviations intact in all-caps publisher headlines.
 ACRONYMS = {'ABAP', 'ACCA', 'CCNA', 'CCNP', 'CIMA', 'CNC', 'CPA', 'CSCS', 'GCSE', 'HACCP', 'HVAC', 'IEC', 'ISO', 'ISTQB', 'ITIL', 'NEBOSH', 'TEFL', 'TESOL'}
@@ -248,7 +250,7 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
 def run():
     if sys.platform.startswith('linux'):
         import resource
-        resource.setrlimit(resource.RLIMIT_AS, (256 * 1024**2, 256 * 1024**2))
+        resource.setrlimit(resource.RLIMIT_AS, (CHILD_ADDRESS_LIMIT, CHILD_ADDRESS_LIMIT))
         resource.setrlimit(resource.RLIMIT_CPU, (12, 14))
         os.nice(4)
     payload = json.load(sys.stdin)

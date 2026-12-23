@@ -13,6 +13,7 @@ from sqlalchemy.exc import IntegrityError
 
 from extensions import db
 from models import VisitorAgreement
+from utils.application_policy import SIGNUP_CLOSED, applicant_signup_closed
 from utils.reader_pages import reader_content_policy
 from utils.site_language import COOKIE as LANGUAGE_COOKIE, LANGUAGES, reading_language, ui_text
 
@@ -24,6 +25,14 @@ EDITION = VERSION + "." + hashlib.sha256(json.dumps(TEXT, ensure_ascii=False, so
 RECEIPT = "ijoboard.agreement"
 CHALLENGE = "ijoboard.agreement-form"
 MAX_AGE = 180 * 86400
+
+
+def needs_transfer_consent(language=None):
+    """Vietnam's Personal Data Protection Law expects separate consent before data leaves the country.
+
+    Asked of visitors the hosting edge places in Vietnam and of anyone reading in Vietnamese.
+    """
+    return request.headers.get("CF-IPCountry", "").upper() == "VN" or language == "vi"
 
 
 def signer(app):
@@ -65,21 +74,45 @@ def signed_in_browser():
     return has_agreement(current_app, request.cookies.get(RECEIPT))
 
 
+# Signup carries its own acceptance. Account holders accepted at signup or at the former entry gate.
+OWN_ACCEPTANCE = {"market.webhook", "auth.register", "auth.login", "auth.reset_password",
+                  # Signed-out campaign counts follow guest browsing, which no longer needs a separate agreement.
+                  "job.hanoi_campaign_event"}
+
+
 def protected():
     return (request.endpoint is not None and request.method != "OPTIONS" and
             request.endpoint != "market.webhook" and
             (request.path == "/" or request.path.startswith(("/boards/", "/api/"))))
 
 
+def requires_agreement():
+    """Guests browse freely. Anonymous writes still need the Terms of Use accepted first."""
+    return (protected() and request.method not in ("GET", "HEAD") and request.path.startswith("/api/")
+            and request.endpoint not in OWN_ACCEPTANCE
+            and not request.headers.get("Authorization", "").startswith("Bearer "))
+
+
 @agreement.before_app_request
 def require_agreement():
-    if not protected() or signed_in_browser():
+    if not requires_agreement() or signed_in_browser():
         return None
-    if request.path.startswith("/api/") or request.method not in ("GET", "HEAD"):
-        return jsonify(message="Review and accept the current iJobBoard Terms of Use to continue.",
-                       terms="/terms", version=VERSION), 428
-    target = destination(request.full_path.removesuffix("?"))
-    return redirect(url_for("agreement.show", next=target, lang=request.args.get("lang")), 303)
+    return jsonify(message="Review and accept the current iJobBoard Terms of Use to continue.",
+                   terms="/terms", version=VERSION), 428
+
+
+def record_acceptance(language, seed):
+    """Store an anonymous acceptance receipt and return its ID and signed cookie value."""
+    receipt_id = hashlib.sha256(f"{seed}/{EDITION}/{language}".encode()).hexdigest()[:32]
+    if not current_app.config.get("PUBLIC_PREVIEW") and db.session.get(VisitorAgreement, receipt_id) is None:
+        db.session.add(VisitorAgreement(id=receipt_id, edition=EDITION, language=language, accepted_at=int(time.time())))
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            if db.session.get(VisitorAgreement, receipt_id) is None:
+                raise
+    return receipt_id, signer(current_app).dumps([EDITION, receipt_id, language])
 
 
 @agreement.after_app_request
@@ -108,6 +141,9 @@ def page(mode, *, target="/", lang=None, error=False, code=200, as_json=False):
     if as_json:
         response = make_response(jsonify(version=VERSION, edition=EDITION, language=language,
                                          agreement=terms, challenge=challenge, submit="/agreement",
+                                         transfer_consent=needs_transfer_consent(language),
+                                         applicant_signup=not applicant_signup_closed(),
+                                         signup_closed_countries=sorted(SIGNUP_CLOSED),
                                          message=terms["retry"] if error else None), code)
     else:
         template = current_app.jinja_env.get_template("visitor_terms.html")
@@ -179,16 +215,7 @@ def decide():
 
     language = lang or reading_language().effective
     # Replaying the same displayed form, including a double click, records one choice.
-    receipt_id = hashlib.sha256(f"{challenge}/{EDITION}/{language}".encode()).hexdigest()[:32]
-    if not current_app.config.get("PUBLIC_PREVIEW") and db.session.get(VisitorAgreement, receipt_id) is None:
-        db.session.add(VisitorAgreement(id=receipt_id, edition=EDITION, language=language, accepted_at=int(time.time())))
-        try:
-            db.session.commit()
-        except IntegrityError:
-            db.session.rollback()
-            if db.session.get(VisitorAgreement, receipt_id) is None:
-                raise
-    receipt = signer(current_app).dumps([EDITION, receipt_id, language])
+    _, receipt = record_acceptance(language, challenge)
     response = jsonify(accepted=True, version=VERSION) if request.is_json else redirect(target, 303)
     response.set_cookie(RECEIPT, receipt, **cookie_options())
     if data.get("manual") in ("yes", True) and lang:

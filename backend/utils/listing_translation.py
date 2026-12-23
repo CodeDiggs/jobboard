@@ -20,6 +20,7 @@ from flask import current_app, has_app_context
 
 from utils.countries import country_code
 from utils import translation_progress
+from utils.offline_translation import CHILD_ADDRESS_LIMIT
 from utils.translation_constraints import constrained_text, source_domain
 from utils.employment_terms import qualified_title
 from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_description_parts
@@ -420,11 +421,17 @@ def translations_for(texts, target):
 BACKEND = Path(__file__).resolve().parents[1]
 
 
-def memory_available():
+def memory_available(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'))):
+    """True when the instance has room for a translation child at its own address-space limit.
+
+    The child may use up to CHILD_ADDRESS_LIMIT (measured peak 204-211 MiB on a Chinese page).
+    Starting it with only 160 MiB free let parent and child together exceed the 512 MiB
+    instance on December 23, 2026, and the whole service restarted (IJB-SRE-0207).
+    """
     # Account for reclaimable file cache on a small Linux web instance.
     for base, used, maximum, inactive in (
-        (Path('/sys/fs/cgroup'), 'memory.current', 'memory.max', 'inactive_file'),
-        (Path('/sys/fs/cgroup/memory'), 'memory.usage_in_bytes', 'memory.limit_in_bytes', 'total_inactive_file'),
+        (roots[0], 'memory.current', 'memory.max', 'inactive_file'),
+        (roots[1], 'memory.usage_in_bytes', 'memory.limit_in_bytes', 'total_inactive_file'),
     ):
         try:
             limit = (base / maximum).read_text().strip()
@@ -432,10 +439,12 @@ def memory_available():
                 return True
             usage = int((base / used).read_text())
             stats = dict(line.split() for line in (base / 'memory.stat').read_text().splitlines())
-            return int(limit) - usage + int(stats.get(inactive, 0)) >= 160 * 1024**2
+            return int(limit) - usage + int(stats.get(inactive, 0)) >= CHILD_ADDRESS_LIMIT
         except (OSError, ValueError):
             continue
-    return True
+    # Without a readable limit, production skips local translation rather than risk
+    # an out-of-memory restart. Development machines usually have no such limit.
+    return current_app.config.get('JOBBOARD_ENV') != 'production'
 
 
 def local_cache_key(field):
