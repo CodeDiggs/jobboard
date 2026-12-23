@@ -40,6 +40,7 @@
 .faq-topics a { padding: .45rem .65rem; min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
 /* At 200% text on a phone, long words (German compounds) and the language list must wrap, not scroll sideways. */
 .faq-topics a, .faq-actions a { max-width: 100%; overflow-wrap: anywhere; }
+main { overflow-wrap: anywhere; }
 .faq-language label { grid-template-columns: minmax(0, 1fr); }
 .faq-language select { max-width: 100%; min-width: 0; }
 .faq-category { background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; margin: .85rem 0; padding: .3rem .85rem .7rem; overflow-wrap: anywhere; scroll-margin-top: 1rem; }
