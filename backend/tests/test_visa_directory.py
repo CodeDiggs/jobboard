@@ -1897,6 +1897,18 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn("USD 200", mp["fees"]["text"]["en"])
         self.assertNotIn("CW-1 classification (", {c["topic"]: c for c in GUIDES["PR"]["claims"]}["work"]["text"]["en"])
 
+    def test_french_caribbean_and_reunion_guides_follow_the_overseas_rules(self):
+        # VISA-20261223-194: same overseas-visa rules and EUR 60 fee as Guiana.
+        for code, name in (("MQ", "Martinique"), ("GP", "Guadeloupe"), ("RE", "Réunion")):
+            claims = {c["topic"]: c for c in GUIDES[code]["claims"]}
+            self.assertEqual(len(claims), 7)
+            self.assertTrue(claims["visit"]["text"]["en"].startswith(name + " is part of France"))
+            self.assertIn("EUR 60", claims["fees"]["text"]["en"])
+            for claim in claims.values():
+                self.assertNotIn("Guiana", claim["text"]["en"])
+                self.assertNotIn("Guyane", claim["text"]["vi"])
+            self.assertEqual(self.client.get("/boards/visas/" + code).data.count(b"<article"), 7)
+
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
         search = nl["nl-search"]
