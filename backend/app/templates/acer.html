@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="{{ language }}">
+<html lang="{{ language }}"{% if theme %} data-theme="{{ theme }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="/theme/palette.css">
   <link rel="stylesheet" href="/theme/publisher.css">
+  <script src="/theme/appearance.js"></script>
   <title>ACER · Ljubljana</title>
 </head>
-<body data-theme="{{ theme }}">
+<body>
 <main>
   <p><a href="{{ index }}" target="_blank" rel="noopener">{{ t("Source") }} · ACER</a> · {{ t("Original text") }}</p>
   {% for job in jobs %}

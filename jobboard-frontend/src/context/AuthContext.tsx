@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { apiRequest, ApiError, gatewayReadDelay } from "../api";
 import { AuthContext, type Session, type User } from "./auth";
 
@@ -6,6 +6,9 @@ import { tokenKey as storageKey, expiredEvent } from "../market";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  useLayoutEffect(() => {
+    window.dispatchEvent(new CustomEvent("jobboard-appearance-account", { detail: user?.id ?? null }));
+  }, [user]);
   useEffect(() => {
     const clear = () => setUser(null);
     window.addEventListener(expiredEvent, clear);

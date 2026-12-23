@@ -48,6 +48,7 @@ def trial(url, size, timeout=False):
         calls, attempts = [], []
         session = dict(object="checkout.session", id="cs_live_fixture", livemode=True, mode="payment",
                        status="open", url="https://checkout.stripe.com/c/pay/fixture",
+                       payment_status="unpaid", currency="usd", amount_total=order["amount"],
                        client_reference_id=order["id"], metadata={"placement": order["id"], "attempt": "1"})
 
         def provider(req, **kwargs):

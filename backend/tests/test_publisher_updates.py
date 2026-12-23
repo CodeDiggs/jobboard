@@ -350,8 +350,9 @@ class PublisherUpdatesTests(unittest.TestCase):
         app = create_app({"SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
         client = agreed_client(app)
         page = BeautifulSoup(client.get("/boards/poland/solid-jobs").data, "html.parser")
-        self.assertEqual([item["value"] for item in page.select("[data-appearance-choice] option")],
-                         ["system", "light", "dark"])
+        self.assertIsNone(page.select_one("[data-appearance-choice]"))
+        self.assertIsNotNone(page.select_one('select[name="lang"] option[value="auto"]'))
+        self.assertIsNotNone(page.select_one('script[src="/theme/appearance.js"]'))
         for tag, attr in [("script[src]", "src"), ('link[rel="stylesheet"]', "href")]:
             for asset in page.select(tag):
                 with client.get(asset[attr]) as response:

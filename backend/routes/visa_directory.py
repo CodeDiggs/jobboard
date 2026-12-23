@@ -7,6 +7,7 @@ from xml.etree import ElementTree as ET
 from flask import Blueprint, Response, abort, current_app, redirect, request, url_for
 
 from utils.countries import COUNTRIES, find_country
+from utils.reader_pages import reader_content_policy
 from utils.site_language import CATALOGS, COOKIE, LANGUAGES, formatting_locale, reading_language, ui_text
 from utils.visa_monitor import GUIDES, read_public_state
 from utils.visa_release import release_edition
@@ -104,8 +105,7 @@ def page(mode, *, code=None, q="", country=None):
                          request=request), mimetype="text/html")
     response.headers["Content-Language"] = language
     response.headers["Referrer-Policy"] = "no-referrer"
-    response.headers["Content-Security-Policy"] = ("default-src 'none'; style-src 'self'; script-src 'self'; "
-                                                   "img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'")
+    response.headers["Content-Security-Policy"] = reader_content_policy(verify_account=True)
     response.vary.update(("Cookie", "Accept-Language", "CF-IPCountry"))
     return response
 
