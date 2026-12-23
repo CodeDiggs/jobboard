@@ -1,0 +1,25 @@
+name: Source freshness endpoint
+on:
+  pull_request:
+    paths:
+      - 'backend/routes/health_routes.py'
+      - 'backend/utils/hosted_refresh.py'
+      - 'backend/data/listing_sources.json'
+      - 'backend/tests/test_health_sources.py'
+      - '.github/workflows/source-freshness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  freshness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Freshness and hosted refresh tests
+        working-directory: backend
+        run: python -m unittest discover -s tests -p 'test_health_sources.py' -v && python -m unittest discover -s tests -p 'test_render_hosting.py'
