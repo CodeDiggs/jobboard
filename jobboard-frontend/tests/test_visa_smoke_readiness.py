@@ -15,6 +15,7 @@ class FakeResponse:
                  content_type="application/atom+xml", cache_control="no-store"):
         self.status = status
         self.ok = 200 <= status < 300
+        self.url = ORIGIN + "/probe"
         self.headers = {"content-type": content_type, "cache-control": cache_control}
         if edition is not None:
             self.headers["x-visa-edition"] = edition
@@ -72,3 +73,69 @@ class ReleaseReadinessTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SwitchoverTests(unittest.TestCase):
+    """The #251 smoke saw ~50 s of 502s after the edition already matched."""
+
+    def clock(self, step):
+        state = {"now": 0.0}
+
+        def clock():
+            return state["now"]
+
+        def sleep(seconds):
+            state["now"] += seconds if step is None else step
+        return clock, sleep, state
+
+    def test_retries_gateway_errors_across_a_fifty_second_switchover(self):
+        from live_visa_directory import request_with_retry
+        clock, sleep, state = self.clock(None)
+        statuses = iter([502] * 11 + [200])  # 11 x 5 s = 55 s of gateway errors
+        response = request_with_retry(lambda: FakeResponse(next(statuses)), clock=clock, sleep=sleep)
+        self.assertEqual(response.status, 200)
+        self.assertEqual(state["now"], 55)
+
+    def test_returns_last_transient_after_window_and_never_retries_real_errors(self):
+        from live_visa_directory import request_with_retry
+        clock, sleep, state = self.clock(None)
+        self.assertEqual(request_with_retry(lambda: FakeResponse(503), clock=clock, sleep=sleep).status, 503)
+        self.assertEqual(state["now"], 150)
+        calls = []
+        clock, sleep, state = self.clock(None)
+        self.assertEqual(request_with_retry(lambda: calls.append(1) or FakeResponse(404),
+                                            clock=clock, sleep=sleep).status, 404)
+        self.assertEqual(len(calls), 1)
+        clock, sleep, state = self.clock(None)
+        with self.assertRaises(BrowserTimeout):
+            request_with_retry(Mock(side_effect=BrowserTimeout("t")), clock=clock, sleep=sleep)
+
+    def health(self, *uptimes):
+        ctx = Mock()
+        replies = []
+        for uptime in uptimes:
+            r = Mock(ok=uptime is not None)
+            r.json.return_value = {"uptime_seconds": uptime} if uptime is not None else {}
+            replies.append(r)
+        ctx.request.get.side_effect = replies
+        return ctx
+
+    def test_waits_for_a_process_started_after_the_push(self):
+        from live_visa_directory import wait_for_fresh_process
+        clock, sleep, state = self.clock(None)
+        state["now"] = 1000.0
+        # Old process (started at 0), gateway gap, then a process started at 1025.
+        ctx = self.health(1000.0, None, 5.0)
+        self.assertTrue(wait_for_fresh_process(ctx, ORIGIN, 990.0, clock=clock, sleep=sleep))
+        self.assertEqual(ctx.request.get.call_count, 3)
+
+    def test_continues_with_warning_when_no_restart_happens(self):
+        from live_visa_directory import wait_for_fresh_process, smoke_since
+        clock, sleep, state = self.clock(None)
+        state["now"] = 1000.0
+        ctx = self.health(*([1000.0] * 50))
+        self.assertFalse(wait_for_fresh_process(ctx, ORIGIN, 990.0, limit=60, clock=clock, sleep=sleep))
+        with patch.dict("os.environ", {"VISA_SMOKE_SINCE": "2026-12-23T03:29:00+07:00"}):
+            self.assertEqual(smoke_since(), 1797971340.0)
+        with patch.dict("os.environ", {"VISA_SMOKE_SINCE": ""}):
+            self.assertIsNone(smoke_since())

@@ -1,0 +1,67 @@
+name: FAQ regression tests
+on:
+  pull_request:
+    paths:
+      - 'backend/routes/faq.py'
+      - 'backend/app/templates/faq.html'
+      - 'backend/data/faq.json'
+      - 'backend/tests/test_faq.py'
+      - 'backend/app/__init__.py'
+      - 'backend/render_app.py'
+      - 'backend/routes/job_routes.py'
+      - 'backend/utils/browse_filters.py'
+      - 'backend/routes/visitor_terms.py'
+      - 'backend/app/templates/visitor_terms.html'
+      - 'backend/data/visitor_terms/**'
+      - 'backend/routes/visa_directory.py'
+      - 'backend/app/templates/visa_directory.html'
+      - 'backend/utils/site_language.py'
+      - 'backend/tests/agreed_client.py'
+      - 'backend/tests/test_render_hosting.py'
+      - 'backend/tests/test_translations.py'
+      - 'backend/tests/test_visitor_terms.py'
+      - 'backend/tests/test_visa_directory.py'
+      - 'jobboard-frontend/public/theme/**'
+      - 'jobboard-frontend/index.html'
+      - 'jobboard-frontend/src/main.tsx'
+      - 'jobboard-frontend/src/index.css'
+      - 'jobboard-frontend/src/App.tsx'
+      - 'jobboard-frontend/src/data/browseFilters.ts'
+      - 'jobboard-frontend/src/data/locations.ts'
+      - 'jobboard-frontend/src/components/BrowseFilters.tsx'
+      - 'jobboard-frontend/src/components/CountryDirectory.tsx'
+      - 'jobboard-frontend/src/components/CountryLink.tsx'
+      - 'jobboard-frontend/src/components/LeftNav.tsx'
+      - 'jobboard-frontend/src/components/JobList.tsx'
+      - 'jobboard-frontend/src/components/JobCard.tsx'
+      - 'jobboard-frontend/src/components/JobModal.tsx'
+      - 'jobboard-frontend/src/components/TopNav.tsx'
+      - 'jobboard-frontend/src/components/ApplicantAccount.tsx'
+      - 'jobboard-frontend/src/components/EmployerDesk.tsx'
+      - 'jobboard-frontend/src/context/AuthContext.tsx'
+      - 'jobboard-frontend/src/i18n/**'
+      - 'jobboard-frontend/tests/faq_browser.py'
+      - 'jobboard-frontend/tests/marketplace_consent.py'
+      - 'jobboard-frontend/tests/reading_language.py'
+      - '.github/workflows/faq.yml'
+permissions:
+  contents: read
+jobs:
+  faq:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -r requirements.txt
+      - working-directory: backend
+        run: python -m unittest discover -s tests -p test_faq.py -v
+      - run: npm --prefix jobboard-frontend ci --include=dev
+      - run: npm --prefix jobboard-frontend run build
+      - run: python -m playwright install --with-deps chromium
+      - run: python jobboard-frontend/tests/faq_browser.py

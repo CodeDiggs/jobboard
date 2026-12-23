@@ -310,6 +310,10 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"Chancenkarte", de.data)
             self.assertIn(b"EUR 50,700", de.data)
             self.assertIn(b"EUR 45,934.20", de.data)
+            self.assertIn(b"EUR 53,100", de.data)
+            self.assertIn(b"EUR 48,108.60", de.data)
+            self.assertIn(b"until 31 December 2026", de.data)
+            self.assertIn(b"from 1 January 2027", de.data)
             self.assertIn(b"gesetze-im-internet.de/hinweise.html", de.data)
             self.assertIn(b"No account or login required.", de.data)
             jp = self.client.get("/boards/visas/JP")
@@ -419,6 +423,69 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"HK", self.client.get("/boards/visas?q=Hong+Kong").data)
             self.assertEqual(self.client.get("/boards/visas/ZZ").status_code, 404)
 
+    def test_iceland_search_and_study_rules_in_both_languages(self):
+        claims = {c["topic"]: c for c in GUIDES["IS"]["claims"]}
+        phrases = {
+            "visit": (("continuous stay", "other Schengen countries", "wait outside Iceland"),
+                      ("lưu trú liên tục", "các nước Schengen khác", "ở ngoài Iceland")),
+            "business": (("90 days per calendar year", "each assignment"),
+                         ("90 ngày trong một năm dương lịch", "Mỗi đợt công tác")),
+            "search": (("one year to find another expert job", "six months under the labour-shortage route",
+                        "less than one month", "18 months from graduation"),
+                       ("một năm để tìm việc khác đúng chuyên môn", "sáu tháng nếu thuộc diện thiếu lao động",
+                        "dưới một tháng", "18 tháng kể từ ngày tốt nghiệp")),
+            "transit": (("two non-Schengen flights", "border control"),
+                        ("khu vực quốc tế", "qua cửa khẩu")),
+            "study": (("60% of full-time across all employers", "limited to that placement"),
+                      ("60%", "tính chung tất cả nơi làm", "chỉ được làm công việc trong chương trình đó")),
+            "work": (("within three months of arrival", "six-month job search"),
+                     ("trong vòng ba tháng kể từ ngày đến", "tìm việc ban đầu sáu tháng")),
+            "fees": (("EUR 90", "ISK 80,000", "ISK 70,000", "ISK 12,200"),
+                     ("90 EUR", "80.000 ISK", "70.000 ISK", "12.200 ISK")),
+        }
+        self.assertEqual(set(claims), set(phrases))
+        for topic, pair in phrases.items():
+            for lang, expected in zip(("en", "vi"), pair):
+                with self.subTest(topic=topic, lang=lang):
+                    for phrase in expected:
+                        self.assertIn(phrase, claims[topic]["text"][lang])
+        self.assertIn("is-foreign-law", claims["search"]["sources"])
+        self.assertTrue({"is-foreign-law", "is-work-law", "is-student-docs"} <= set(claims["study"]["sources"]))
+
+    def test_iceland_manual_sources_and_translated_guest_pages(self):
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+
+        with patch("requests.Session.request", side_effect=AssertionError("No remote lookups while browsing")):
+            data = self.client.get("/api/visa-directory").get_json()
+            country = next(d for d in data["destinations"] if d["code"] == "IS")
+            self.assertTrue(country["verified"])
+            self.assertEqual(country["status"], "manual")
+            self.assertIsNone(country["last_success"])
+            sources = {s["id"]: s for s in country["sources"]}
+            self.assertEqual(len(sources), 19)
+            self.assertTrue(all(s["status"] == "manual" and s["monitoring_reason"] for s in sources.values()))
+            claims = GUIDES["IS"]["claims"]
+            self.assertEqual({sid for c in claims for sid in c["sources"]}, set(sources))
+            for lang, content in (("en", "en"), ("vi", "vi"), ("fr", "en")):
+                with self.subTest(language=lang):
+                    page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                            data={"lang": lang, "mode": "guide", "code": "IS"})
+                    self.assertEqual(page.status_code, 200)
+                    self.assertEqual(page.headers["Content-Language"], lang)
+                    doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                    self.assertIn(UI[lang]["manual"], doc.get_text())
+                    self.assertEqual(UI[lang]["fallback"] in doc.get_text(), content != lang)
+                    articles = doc.select("article")
+                    self.assertEqual(len(articles), 7)
+                    for article, claim in zip(articles, claims):
+                        self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                        self.assertEqual({a["href"] for a in article.select("a[href]")},
+                                         {sources[sid]["url"] for sid in claim["sources"]})
+            feed = self.app.test_client().get("/visa-updates.atom?country=IS")
+            self.assertEqual(feed.status_code, 200)
+            self.assertFalse(ET.fromstring(feed.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
     def test_language_and_visitor_agreement(self):
         anonymous = self.app.test_client()
         # Guests read the directory without first accepting the Terms of Use.
@@ -474,6 +541,88 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"Manual verification required", response.data)
         self.assertIn(b"Automated access denied (HTTP 403", response.data)
 
+    def test_irish_origin_hold_preserves_history_and_other_authorities(self):
+        from urllib.parse import urlsplit
+
+        sources = GUIDES["IE"]["sources"]
+        first = {"ie-entry-body", "ie-visitor-body", "ie-long-work-body", "ie-fees-body"}
+        later = {"ie-border", "ie-business", "ie-atypical", "ie-transit", "ie-study", "ie-stamps"}
+        held = {s["id"] for s in sources if urlsplit(s["url"]).hostname == "www.irishimmigration.ie"}
+        active = {"ie-general-permit", "ie-critical-permit", "ie-critical-list"}
+        self.assertEqual(held, first | later)
+        self.assertEqual({s["id"] for s in sources if s.get("monitoring") == "manual"}, held)
+        self.assertEqual({s["id"] for s in sources} - held, active)
+        for src in sources:
+            if src["id"] in held:
+                day = 15 if src["id"] in first else 16
+                self.assertIn(f"HTTP 403 on {day} December 2026", src["monitoring_reason"])
+        # A restart may load an older snapshot. The manual labels must never
+        # manufacture a failure or erase a successful check in that snapshot.
+        for recorded in (set(), first, held):
+            with self.subTest(recorded_failures=len(recorded)):
+                self._check_irish_state(sources, held, active, recorded)
+
+    def _check_irish_state(self, sources, held, active, recorded):
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+
+        path = Path(self.app.config["VISA_STATE_PATH"])
+        state, now = empty_state(), 1796774400
+        for src in sources:
+            apply_success(state, "IE", src, "a" * 64, now)
+            if src["id"] in recorded:
+                apply_success(state, "IE", src, "b" * 64, now + 1, [])
+                apply_failure(state, "IE", src, CheckFailure("HTTP 403", 86400), now + 2)
+        save_state(path, state)
+        calls = []
+
+        def fake_fetch(session, src, cache):
+            calls.append(src["id"])
+            return "a" * 64
+
+        with patch.dict(GUIDES, {"IE": GUIDES["IE"]}, clear=True):
+            # Each run reloads the state file. An immediate restart must respect the due time.
+            for day, expected in ((2, active), (2, set()), (4, active)):
+                calls.clear()
+                run_due(path, clock=lambda: now + day * 86400, fetch=fake_fetch)
+                self.assertCountEqual(calls, expected)
+        persisted = load_state(path)
+        data = self.client.get("/api/visa-directory").get_json()
+        ie = next(d for d in data["destinations"] if d["code"] == "IE")
+        self.assertEqual(len(ie["sources"]), 13)
+        self.assertEqual(ie["status"], "manual")
+        self.assertEqual(data["published"], 0)
+        for key in ("overrides", "verified", "updates"):
+            self.assertEqual(persisted[key], state[key])
+        for src in ie["sources"]:
+            key = src["id"]
+            if key in held:
+                self.assertEqual(persisted["sources"][key], state["sources"][key])
+                self.assertEqual(src["status"], "manual")
+                self.assertEqual(src["last_success"], state["sources"][key]["last_success"])
+                self.assertEqual(src.get("error"), "HTTP 403" if key in recorded else None)
+                self.assertIn("HTTP 403", src["monitoring_reason"])
+            else:
+                self.assertEqual(src["status"], "ok")
+        for lang in ("en", "vi", "de"):
+            page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                    data={"mode": "guide", "code": "IE", "lang": lang})
+            self.assertEqual(page.status_code, 200)
+            doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+            rows = doc.select("main section li")
+            self.assertEqual(len(rows), 13)
+            for row, src in zip(rows, sources):
+                self.assertEqual(row.a["href"], src["url"])
+                label = "manual" if src["id"] in held else "checking"
+                self.assertIn(UI[lang][label], row.get_text())
+                if label == "manual":
+                    self.assertIn(src["monitoring_reason"], row.get_text())
+                    self.assertIn(state["sources"][src["id"]]["last_success"], row.get_text())
+        for query in ("", "?country=IE"):
+            response = self.app.test_client().get("/visa-updates.atom" + query)
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
     def test_us_access_denials_preserved_and_legal_source_candidate(self):
         data = self.client.get("/api/visa-directory").get_json()
         us = next(d for d in data["destinations"] if d["code"] == "US")
@@ -485,6 +634,43 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual(alternative.get("status", "never"), "never")
         self.assertIn(b"govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
                       self.client.get("/boards/visas/US").data)
+
+    def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
+        nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
+        search = nl["nl-search"]
+        for phrase in ("22 May 2026", "three months", "six months",
+                       "labour exploitation", "permit's expiry", "EU Blue Card"):
+            self.assertIn(phrase, search["text"]["en"])
+        for phrase in ("22/05/2026", "ba tháng", "sáu tháng",
+                       "bóc lột lao động", "hết hạn giấy phép", "Thẻ Xanh EU"):
+            self.assertIn(phrase, search["text"]["vi"])
+        self.assertTrue({"nl-skilled", "nl-single-permit", "nl-blue-card"} <= set(search["sources"]))
+        self.assertIn("accompanying document", nl["nl-work"]["text"]["en"])
+        self.assertIn("giấy tờ kèm theo", nl["nl-work"]["text"]["vi"])
+        nz = next(c for c in GUIDES["NZ"]["claims"] if c["id"] == "nz-work")
+        self.assertIn("cannot charge workers for a job", nz["text"]["en"])
+        self.assertIn("không được thu tiền", nz["text"]["vi"])
+        self.assertIn("legitimate immigration application fees", nz["text"]["en"])
+        self.assertIn("nz-aewv", nz["sources"])
+
+    def test_dutch_2027_required_amounts_in_both_languages(self):
+        nl = {c["topic"]: c for c in GUIDES["NL"]["claims"]}
+        source = next(s for s in GUIDES["NL"]["sources"] if s["id"] == "nl-2027-amounts")
+        self.assertEqual(source["url"], "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known")
+        self.assertEqual(source["monitoring"], "manual")
+        for topic in ("work", "fees", "study"):
+            self.assertIn("nl-2027-amounts", nl[topic]["sources"])
+        for phrase in ("EUR 6,168", "EUR 4,523", "EUR 3,241", "EUR 4,935", "until 31 December 2026", "from 1 January 2027"):
+            self.assertIn(phrase, nl["work"]["text"]["en"])
+        for phrase in ("6.168 EUR", "4.523 EUR", "3.241 EUR", "4.935 EUR", "đến hết ngày 31/12/2026", "từ ngày 01/01/2027"):
+            self.assertIn(phrase, nl["work"]["text"]["vi"])
+        self.assertIn("3.6% from 1 January 2027", nl["fees"]["text"]["en"])
+        self.assertIn("3,6% từ ngày 01/01/2027", nl["fees"]["text"]["vi"])
+        self.assertIn("EUR 1,167.64", nl["study"]["text"]["en"])
+        self.assertIn("1.167,64 EUR", nl["study"]["text"]["vi"])
+        page = self.client.get("/boards/visas/NL")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"EUR 6,168", page.data)
 
     def test_reviewed_source_replacements_and_denials(self):
         data = self.client.get("/api/visa-directory").get_json()
@@ -508,7 +694,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertTrue(profile["keep_forms"])
             self.assertGreaterEqual(len(profile["required"]), 2)
         self.assertNotIn("nl-transit-body", nl)
-        self.assertEqual(len(nl), 13)
+        self.assertEqual(len(nl), 14)
         no = by_code["NO"]["sources"]
         self.assertEqual(len(no), 16)
         self.assertEqual({s["id"] for s in no if s.get("monitoring") != "manual"}, {"no-schengen"})
@@ -549,7 +735,7 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn("Phú Quốc", visit["text"]["vi"])
         self.assertIn("vn-exemption-mofa-prague", visit["sources"])
         de = by_code["DE"]["sources"]
-        self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 2)
+        self.assertEqual(sum(s.get("monitoring") == "manual" for s in de), 3)
         self.assertTrue(all(s["status"] == "manual" for s in de if s.get("monitoring") == "manual"))
 
     def test_atom_probe_reports_exact_edition_without_caching(self):

@@ -25,6 +25,8 @@ def page(url):
 
 
 def closing_time(label):
+    # The last field in a notice's summary can end with a full stop.
+    label = label.strip().removesuffix(".").strip()
     match = re.fullmatch(r"(\d{1,2}) (\w+) (\d{4})(?:\s+(?:om )?(\d{1,2})[:.](\d{2})(?: uur)?)?", label, re.I)
     if not match or match[2].lower() not in MONTHS:
         raise ValueError("Unrecognized RCN closing date")

@@ -19,12 +19,25 @@ EMPLOYERS = {
     "European Union Agency for Asylum (EUAA)",
     "European Union Agency for the Operational Management of Large-Scale IT Systems (eu-LISA)",
 }
+# Agencies and bodies whose own website terms allow reuse with credit (reviewed December 23, 2026).
+# The catalogue names them by full title with the acronym in parentheses.
+AGENCY_ACRONYMS = {"EMSA", "EUDA", "Eurofound", "ENISA", "CJEU"}
+
+
+def reviewed(company):
+    acronym = re.search(r"\(([\w-]+)\)$", company)
+    return company in EMPLOYERS or bool(acronym and acronym[1] in AGENCY_ACRONYMS)
 
 
 def parse_card(card, now):
     link = card.select_one("a.eujmp-vacancy-result__title[href]")
     employer = card.select_one(".eujmp-vacancy-result__top-meta li")
     time_tag = card.select_one(".eujmp-vacancy-result__top-meta time[datetime]")
+    if not time_tag:
+        # Since December 2026 the deadline sits in the lower list, labelled as the application deadline.
+        time_tag = next((item.select_one("time[datetime]") for item in card.select(".eujmp-vacancy-result__bottom-meta > li")
+                         if item.get_text(" ", strip=True).casefold().startswith("application deadline")
+                         and item.select_one("time[datetime]")), None)
     if not link or not employer or not time_tag or not re.fullmatch(r"/jobs/[\w-]+_en", link["href"]):
         raise ValueError("Unrecognized EU Careers vacancy card")
     path = link["href"]
@@ -32,7 +45,7 @@ def parse_card(card, now):
     closes = datetime.fromisoformat(time_tag["datetime"])
     if closes.tzinfo is None:
         raise ValueError("EU Careers deadline has no time zone")
-    if company not in EMPLOYERS or closes.timestamp() <= now:
+    if not reviewed(company) or closes.timestamp() <= now:
         return path, None
     places = []
     for icon in card.select(".eujmp-vacancy-result__location-icon"):
