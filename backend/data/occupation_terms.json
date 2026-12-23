@@ -4273,15 +4273,15 @@
     }
   },
   "Case officer": {
-    "cs": "Úředník pro vyřizování spisů",
+    "cs": "Referent/ka",
     "de": "Sachbearbeiter/in",
     "es": "Tramitador/a de expedientes",
     "fr": "Gestionnaire de dossiers",
-    "ms": "Pegawai pengendali kes",
+    "ms": "Pegawai kes",
     "vi": "Chuyên viên xử lý hồ sơ",
     "ja": "案件処理担当職員",
-    "zh-Hans": "案件处理专员",
-    "zh-Hant": "案件處理專員",
+    "zh-Hans": "经办专员",
+    "zh-Hant": "承辦人員",
     "aliases": {
       "de": [
         "Sachbearbeiterin / Sachbearbeiter",
@@ -4297,15 +4297,15 @@
     }
   },
   "Licensed practical nurse": {
-    "cs": "Praktická sestra (licencovaná, USA)",
+    "cs": "Praktická sestra s licencí (LPN)",
     "de": "Staatlich zugelassene Pflegehilfskraft (LPN)",
     "es": "Enfermero/a práctico/a con licencia (LPN)",
     "fr": "Infirmier(ère) auxiliaire autorisé(e) (LPN)",
     "ms": "Jururawat praktikal berlesen (LPN)",
     "vi": "Điều dưỡng thực hành có giấy phép (LPN)",
     "ja": "准看護師（LPN）",
-    "zh-Hans": "执照实务护士（LPN）",
-    "zh-Hant": "執照實務護士（LPN）"
+    "zh-Hans": "持照实务护士（LPN）",
+    "zh-Hant": "持照實務護士（LPN）"
   },
   "Practical nurse": {
     "cs": "Praktická sestra",
@@ -4324,7 +4324,7 @@
     }
   },
   "Advanced practice nurse": {
-    "cs": "Sestra s rozšířenou praxí",
+    "cs": "Sestra pro pokročilou praxi",
     "de": "Pflegeexpert/in APN",
     "es": "Enfermero/a de práctica avanzada",
     "fr": "Infirmier(ère) en pratique avancée",
@@ -4335,7 +4335,7 @@
     "zh-Hant": "進階執業護理師"
   },
   "Area cleaning supervisor": {
-    "cs": "Vedoucí úklidu v oblasti",
+    "cs": "Oblastní vedoucí úklidu",
     "de": "Gebietsleitung Reinigung",
     "es": "Supervisor/a de limpieza de zona",
     "fr": "Superviseur(e) de nettoyage de secteur",
@@ -4472,15 +4472,15 @@
     "zh-Hant": "臨床心理師"
   },
   "Research associate": {
-    "cs": "Akademický a vědecký pracovník",
+    "cs": "Vědecký pracovník / vědecká pracovnice",
     "de": "Wissenschaftliche/r Mitarbeiter/in",
     "es": "Investigador/a asociado/a",
     "fr": "Chercheur(euse) associé(e)",
-    "ms": "Felo penyelidik",
+    "ms": "Penyelidik bersekutu",
     "vi": "Nghiên cứu viên",
     "ja": "研究員",
-    "zh-Hans": "研究助理",
-    "zh-Hant": "研究助理",
+    "zh-Hans": "研究人员",
+    "zh-Hant": "研究人員",
     "aliases": {
       "de": [
         "Wissenschaftliche/r Mitarbeiter/in",
@@ -4525,7 +4525,7 @@
     "zh-Hant": "研究工程師（一般工程）"
   },
   "Army reserve administrator": {
-    "cs": "Administrativní pracovník armádních záloh",
+    "cs": "Administrativní pracovník/pracovnice armádních záloh",
     "de": "Verwaltungskraft der Heeresreserve",
     "es": "Administrativo/a de la Reserva del Ejército",
     "fr": "Agent(e) administratif(ve) de la réserve de l’armée",
@@ -4536,11 +4536,11 @@
     "zh-Hant": "陸軍後備役行政人員"
   },
   "Youth forensic care worker": {
-    "cs": "Pracovník forenzní péče o mládež",
+    "cs": "Pracovník/pracovnice péče o mladistvé delikventy",
     "de": "Forensische/r Betreuer/in für Jugendliche",
-    "es": "Educador/a forense de menores",
+    "es": "Educador/a de justicia juvenil",
     "fr": "Accompagnateur(trice) en milieu judiciaire pour mineurs",
-    "ms": "Pekerja penjagaan forensik belia",
+    "ms": "Pekerja penjagaan belia dalam sistem keadilan",
     "vi": "Nhân viên hỗ trợ thanh thiếu niên vi phạm pháp luật",
     "ja": "少年司法ケアワーカー",
     "zh-Hans": "青少年司法照护员",
@@ -4584,7 +4584,7 @@
     "de": "Gemeindepflegekraft",
     "es": "Enfermero/a de atención primaria",
     "fr": "Infirmier(ère) de santé communautaire",
-    "ms": "Jururawat daerah",
+    "ms": "Jururawat kesihatan komuniti",
     "vi": "Điều dưỡng y tế cộng đồng",
     "ja": "地域看護師",
     "zh-Hans": "社区护士",
@@ -4615,7 +4615,7 @@
     }
   },
   "International trade sales assistant": {
-    "cs": "Obchodní asistent/ka pro mezinárodní obchod",
+    "cs": "Asistent/ka prodeje v zahraničním obchodě",
     "de": "Vertriebsassistenz Außenhandel",
     "es": "Asistente comercial de comercio internacional",
     "fr": "Assistant(e) commercial(e) import-export",
@@ -4626,11 +4626,11 @@
     "zh-Hant": "國貿業務助理"
   },
   "Student trainee": {
-    "cs": "Studentský stážista",
+    "cs": "Student/ka na stáži",
     "de": "Studentische/r Praktikant/in",
     "es": "Estudiante en prácticas",
     "fr": "Étudiant(e) stagiaire",
-    "ms": "Pelatih pelajar",
+    "ms": "Pelajar pelatih",
     "vi": "Sinh viên thực tập",
     "ja": "学生実習生",
     "zh-Hans": "学生实习生",
@@ -4672,7 +4672,7 @@
   "Tool and metal grinder": {
     "cs": "Brusič nástrojů a kovů",
     "de": "Werkzeug- und Metallschleifer/in",
-    "es": "Afilador/a de herramientas y metales",
+    "es": "Pulidor/a y afilador/a de herramientas y metales",
     "fr": "Affûteur(euse) d’outils et de métaux",
     "ms": "Pengasah alat dan logam",
     "vi": "Thợ mài dụng cụ và kim loại",
