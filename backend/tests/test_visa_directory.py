@@ -312,6 +312,8 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"EUR 45,934.20", de.data)
             self.assertIn(b"EUR 53,100", de.data)
             self.assertIn(b"EUR 48,108.60", de.data)
+            self.assertIn(b"until 31 December 2026", de.data)
+            self.assertIn(b"from 1 January 2027", de.data)
             self.assertIn(b"gesetze-im-internet.de/hinweise.html", de.data)
             self.assertIn(b"No account or login required.", de.data)
             jp = self.client.get("/boards/visas/JP")
@@ -658,9 +660,9 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual(source["monitoring"], "manual")
         for topic in ("work", "fees", "study"):
             self.assertIn("nl-2027-amounts", nl[topic]["sources"])
-        for phrase in ("EUR 6,168", "EUR 4,523", "EUR 3,241", "EUR 4,935", "2026: EUR 5,942"):
+        for phrase in ("EUR 6,168", "EUR 4,523", "EUR 3,241", "EUR 4,935", "until 31 December 2026", "from 1 January 2027"):
             self.assertIn(phrase, nl["work"]["text"]["en"])
-        for phrase in ("6.168 EUR", "4.523 EUR", "3.241 EUR", "4.935 EUR", "năm 2026"):
+        for phrase in ("6.168 EUR", "4.523 EUR", "3.241 EUR", "4.935 EUR", "đến hết ngày 31/12/2026", "từ ngày 01/01/2027"):
             self.assertIn(phrase, nl["work"]["text"]["vi"])
         self.assertIn("3.6% from 1 January 2027", nl["fees"]["text"]["en"])
         self.assertIn("3,6% từ ngày 01/01/2027", nl["fees"]["text"]["vi"])
