@@ -79,7 +79,7 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(set(DATA["ui"]), set(LANGUAGES))
         self.assertEqual(DATA["fallbacks"], {})
         self.assertEqual(len(DATA["sections"]), 7)
-        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 49)
+        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 50)
         for ui in DATA["ui"].values():
             self.assertEqual(set(ui), set(DATA["ui"]["en"]))
             self.assertTrue(all(text.strip() for key, text in ui.items() if key != "fallback"))
@@ -174,7 +174,7 @@ class FAQTests(unittest.TestCase):
                                  ["/theme/palette.css", "/theme/publisher.css", "/theme/faq.css"])
                 expected = Counter({"/": 6, "/boards/visas": 11, "/boards/visas/updates": 2,
                                     "/?view=account": 6, "/?view=employer": 3, "/terms": 2,
-                                    "mailto:support@ijoboard.com": 4})
+                                    "mailto:support@ijoboard.com": 5})
                 for section in DATA["sections"]:
                     category = doc.find(id=section["id"])
                     topic = doc.select_one(f'.faq-topics a#topic-{section["id"]}')
