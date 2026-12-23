@@ -2003,6 +2003,21 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual(GUIDES["IM"]["contact"], "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/contact-us/")
         self.assertEqual(self.client.get("/boards/visas/IM").data.count(b"<article"), 7)
 
+    def test_guides_do_not_mislead_visa_exempt_applicants(self):
+        # VISA-20261223-202: read as applicants from India, Nigeria, Brazil and
+        # the US. Leaving a Schengen transit area does not always need a visa,
+        # a business visa is only for visa-required nationals, and U.S.
+        # citizens need no visa for the U.S. territories.
+        for code, guide in GUIDES.items():
+            for claim in guide["claims"]:
+                self.assertNotRegex(claim["text"]["en"], r"(^|\. )If you leave it[^.]*, you need a Schengen visa\.|you need a Schengen visa\.$", claim["id"])
+        be = {c["topic"]: c for c in GUIDES["BE"]["claims"]}
+        self.assertTrue(be["business"]["text"]["en"].startswith("If your nationality needs a Schengen visa"))
+        for code in ("PR", "VI", "GU", "MP"):
+            visit = {c["topic"]: c for c in GUIDES[code]["claims"]}["visit"]
+            self.assertIn("U.S. citizens do not need a visa.", visit["text"]["en"])
+            self.assertIn("Công dân Hoa Kỳ không cần thị thực.", visit["text"]["vi"])
+
     def test_guides_serve_applicants_of_every_nationality(self):
         # VISA-20261223-200: guides are for applicants of every nationality.
         # Vietnamese is a display language, not the reader's assumed passport:
