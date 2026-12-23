@@ -107,8 +107,9 @@ class PartnerAvailabilityTests(unittest.TestCase):
     def test_botswana_collection_needs_a_current_local_result(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
         guest = app.test_client()
-        self.assertEqual(guest.get("/api/countries?view=directory").status_code, 428)
-        self.assertEqual(guest.get("/api/jobs?country=BW&page=1").status_code, 428)
+        # Guests browse the directory without the visitor agreement.
+        self.assertEqual(guest.get("/api/countries?view=directory").status_code, 200)
+        self.assertEqual(guest.get("/api/jobs?country=BW&page=1").status_code, 200)
         client = agreed_client(app)
         boards = {"BW": directory_boards()["BW"]}
         url = "https://unvacancies.org/embed/jobs/limit/5/location/botswana/ref/ijobboard/theme/light"

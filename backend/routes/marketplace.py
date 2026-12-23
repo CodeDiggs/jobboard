@@ -11,12 +11,14 @@ from sqlalchemy.orm import undefer
 from werkzeug.exceptions import HTTPException
 
 from extensions import db
-from models import ApplicantResume, JobApplication, Placement, User
+from models import AccountResidence, ApplicantResume, ApplicationHandoff, Job, JobApplication, Placement, User
 from utils import placement_billing as billing
 from utils import employer_billing
 from utils import resumes
 from utils.countries import find_country
-from utils.application_policy import checkout_hold, publisher_only
+from utils.listing_version import mark_listings_changed
+from utils.application_policy import applying_refusal, apply_gated, checkout_hold, publisher_only, residence_closed
+from utils.countries import COUNTRIES
 
 market = Blueprint("market", __name__)
 
@@ -144,8 +146,15 @@ def edit_draft(user, order_id):
     return order_data(order)
 
 
+def application_count(order):
+    if not order.job_id:
+        return None
+    return db.session.scalar(db.select(db.func.count()).select_from(JobApplication)
+                             .where(JobApplication.placement_id == order.id))
+
+
 def order_data(order):
-    return dict(id=order.id, title=order.title, company=order.company, plan=order.plan, amount=order.amount,
+    return dict(applications=application_count(order), id=order.id, title=order.title, company=order.company, plan=order.plan, amount=order.amount,
                 days=order.days, country=order.country, status=billing.remaining_status(order), job_id=order.job_id,
                 starts_at=order.starts_at, ends_at=order.ends_at, description=order.description, region=order.region,
                 salary_text=order.salary_text, url=order.url, checkout_hold=checkout_hold(order),
@@ -181,6 +190,28 @@ def billing_portal(user):
 @account("employer")
 def payment_document(user, order_id):
     return employer_billing.payment_document(owner_order(user, order_id))
+
+
+@market.put("/placements/<order_id>/listing")
+@account("employer")
+def edit_live_listing(user, order_id):
+    """Fix the description, place or pay of a live job listing. Title, company and country stay as bought."""
+    order = owner_order(user, order_id)
+    if billing.remaining_status(order) != "active" or not order.job_id:
+        abort(409, "Only a live job listing can be updated. Refresh your placements.")
+    data = payload()
+    fields = dict(description=field(data, "description", 12000), region=field(data, "region", 120),
+                  salary_text=field(data, "salary_text", 120, False))
+    changed = db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "active")
+                                 .values(**fields))
+    if not changed.rowcount:
+        abort(409, "This placement has changed. Refresh your placements.")
+    db.session.execute(db.update(Job).where(Job.id == order.job_id)
+                       .values(description=fields["description"], region=fields["region"]))
+    mark_listings_changed()
+    db.session.commit()
+    db.session.refresh(order)
+    return order_data(order)
 
 
 @market.post("/placements/<order_id>/close")
@@ -294,6 +325,9 @@ def apply_job(user, job_id):
     order = db.session.scalar(db.select(Placement).where(*eligible))
     if publisher_only(order.country):
         abort(409, "Direct applications for this job are paused during the Japan launch review.")
+    refusal = applying_refusal(user.id)
+    if refusal:
+        return jsonify(code=refusal[1], message=refusal[2]), refusal[0]
     resume = profile_document(user.id)
     if not resume:
         return resume_changed("Upload a résumé before applying.", 409)
@@ -308,6 +342,28 @@ def apply_job(user, job_id):
         db.session.rollback()
         abort(409, "You already applied to this listing.")
     return {"id": submission.id}, 201
+
+
+@market.route("/me/residence", methods=["GET", "PUT"])
+@account("seeker")
+def my_residence(user):
+    """Accounts made before signup asked for it state their country of residence once, before applying."""
+    residence = db.session.get(AccountResidence, user.id)
+    if request.method == "PUT":
+        if residence:
+            abort(409, "Your country of residence is already recorded. Email support@ijoboard.com to change it.")
+        code = payload().get("residence_country")
+        if not isinstance(code, str) or code.upper() not in COUNTRIES:
+            abort(400, "Choose the country where you live.")
+        residence = AccountResidence(user_id=user.id, country=code.upper(), stated_at=int(time.time()))
+        db.session.add(residence)
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            abort(409, "Your country of residence is already recorded. Email support@ijoboard.com to change it.")
+    country = residence.country if residence else None
+    return dict(residence_country=country, applying_available=country is not None and not residence_closed(country))
 
 
 @market.get("/me/applications")
@@ -328,6 +384,64 @@ def withdraw(user, application_id):
         abort(404, "Application unavailable.")
     db.session.commit()
     return {"message": "Application withdrawn."}
+
+
+@market.post("/jobs/<int:job_id>/apply")
+@account("seeker")
+def open_employer_application(user, job_id):
+    """Hand a ready applicant to an imported job's own application and keep it in My applications.
+
+    Nothing is sent to the employer or publisher. The applicant applies on their site.
+    """
+    from routes.job_routes import visible_jobs
+    job = db.session.scalar(visible_jobs().where(Job.id == job_id))
+    if job is None or job.placement is not None:
+        abort(404, "This listing is no longer available.")
+    places = [job.country, *(p.country for p in job.places)]
+    if not apply_gated(job.origin and job.origin.source, places) or not job.apply_url:
+        abort(409, "Apply on the publisher’s site for this listing.")
+    refusal = applying_refusal(user.id)
+    if refusal:
+        return jsonify(code=refusal[1], message=refusal[2]), refusal[0]
+    if db.session.get(ApplicantResume, user.id) is None:
+        return jsonify(code="resume_required", message="Upload your résumé to apply."), 412
+    now = int(time.time())
+    record = db.session.get(ApplicationHandoff, (user.id, job.id))
+    if record is None:
+        record = ApplicationHandoff(applicant_id=user.id, job_id=job.id)
+        db.session.add(record)
+    record.title, record.company, record.source = job.title[:255], (job.origin.company or "")[:255] or None, job.origin.source
+    record.expires_at = job.deadline.expires_at if job.deadline else None
+    record.opened_at = now
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+    return {"apply_url": job.apply_url}
+
+
+def handoff_info(h):
+    return dict(job_id=h.job_id, title=h.title, company=h.company, source=h.source,
+                expires_at=h.expires_at, opened_at=h.opened_at)
+
+
+@market.get("/me/handoffs")
+@account("seeker")
+def my_handoffs(user):
+    rows = db.session.scalars(db.select(ApplicationHandoff).where(ApplicationHandoff.applicant_id == user.id)
+                              .order_by(ApplicationHandoff.opened_at.desc()))
+    return jsonify([handoff_info(h) for h in rows])
+
+
+@market.delete("/me/handoffs/<int:job_id>")
+@account("seeker")
+def forget_handoff(user, job_id):
+    deleted = db.session.execute(db.delete(ApplicationHandoff).where(ApplicationHandoff.applicant_id == user.id,
+                                                                      ApplicationHandoff.job_id == job_id))
+    if not deleted.rowcount:
+        abort(404, "Application unavailable.")
+    db.session.commit()
+    return {"message": "Removed from My applications."}
 
 
 @market.get("/placements/<order_id>/applications")

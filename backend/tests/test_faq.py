@@ -67,8 +67,9 @@ class FAQTests(unittest.TestCase):
                          "/?view=employer", "/terms", "mailto:support@ijoboard.com"}.issubset(parsed.links))
         with self.client.get("/theme/faq.css") as css:
             self.assertEqual(css.status_code, 200)
-        self.assertEqual(self.client.get("/boards/visas").status_code, 303)
-        self.assertEqual(self.client.get("/api/jobs").status_code, 428)
+        # Guests browse without the visitor agreement; reading the FAQ still records nothing.
+        self.assertEqual(self.client.get("/boards/visas").status_code, 200)
+        self.assertEqual(self.client.get("/api/jobs").status_code, 200)
         self.assertFalse(self.client.get("/agreement/status").json["accepted"])
         with self.app.app_context():
             self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
@@ -78,7 +79,7 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(set(DATA["ui"]), set(LANGUAGES))
         self.assertEqual(DATA["fallbacks"], {})
         self.assertEqual(len(DATA["sections"]), 7)
-        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 49)
+        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 50)
         for ui in DATA["ui"].values():
             self.assertEqual(set(ui), set(DATA["ui"]["en"]))
             self.assertTrue(all(text.strip() for key, text in ui.items() if key != "fallback"))
@@ -173,7 +174,7 @@ class FAQTests(unittest.TestCase):
                                  ["/theme/palette.css", "/theme/publisher.css", "/theme/faq.css"])
                 expected = Counter({"/": 6, "/boards/visas": 11, "/boards/visas/updates": 2,
                                     "/?view=account": 6, "/?view=employer": 3, "/terms": 2,
-                                    "mailto:support@ijoboard.com": 4})
+                                    "mailto:support@ijoboard.com": 5})
                 for section in DATA["sections"]:
                     category = doc.find(id=section["id"])
                     topic = doc.select_one(f'.faq-topics a#topic-{section["id"]}')

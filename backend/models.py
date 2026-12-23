@@ -2,7 +2,7 @@ from flask import current_app
 
 from extensions import db
 from utils.countries import location_country
-from utils.application_policy import publisher_only
+from utils.application_policy import ACCOUNT_RESUME, applicant_signup_closed, apply_gated, gate_source, publisher_only
 from utils.source_policy import CATALOG, attribution
 
 
@@ -39,7 +39,11 @@ class Job(db.Model):
     support_facts = db.relationship("JobSupportFact", cascade="all, delete-orphan", order_by="JobSupportFact.kind")
     deadline = db.relationship("JobDeadline", uselist=False, cascade="all, delete-orphan")
 
-    def to_dict(self, *, summary=False, country="", terms=(), editions=None):
+    def to_dict(self, *, summary=False, country="", terms=(), editions=None, applicant_ready=False,
+                residence_closed=False, residence_required=False):
+        # A signed-in job seeker who lives where applying through iJobBoard is closed is treated like a
+        # visitor from there: browsing stays open and gated listings link to the publisher.
+        closed = applicant_signup_closed() or residence_closed
         locations = list(dict.fromkeys([(location_country(self.country), self.region),
                                         *((location_country(p.country), p.region) for p in self.places)]))
         selected = next(((c, r) for c, r in locations if (not country or c.casefold() == country.casefold())
@@ -56,16 +60,30 @@ class Job(db.Model):
             data["support_facts"] = [fact.kind for fact in self.support_facts]
         if self.placement:
             data.update(company=self.placement.company, salary_text=self.placement.salary_text,
-                        application_method="paused" if publisher_only(self.country) else "direct",
+                        application_method="paused" if publisher_only(self.country)
+                        else "unavailable" if closed else "direct",
                         placement_plan=self.placement.plan)
+            if residence_required and not closed:
+                data["residence_required"] = True
         if self.origin:
             data.update(attribution(self.origin.source))
             if editions and self.origin.source in editions:
                 data["source_date"] = editions[self.origin.source]
         if not summary:
             data.update(description=self.description, apply_url=self.apply_url)
+            if not self.placement and not closed and apply_gated(self.origin and self.origin.source,
+                                                                 (c for c, _ in locations)):
+                # The credit and source notice stay public. Only applying through the board is gated.
+                data["apply_gate"] = ACCOUNT_RESUME
+                if residence_required:
+                    data["residence_required"] = True
+                if not applicant_ready or residence_required:
+                    data["apply_url"] = None
             publisher_link = self.origin and CATALOG.get(self.origin.source, {}).get("publisher_apply")
-            if not self.placement and (publisher_link or current_app.config.get("PUBLIC_PREVIEW") or any(publisher_only(c) for c, _ in locations)):
+            # Where job seeker signup is closed, a gated listing links straight to the publisher.
+            signup_closed = closed and gate_source(self.origin and self.origin.source)
+            if not self.placement and (publisher_link or signup_closed or current_app.config.get("PUBLIC_PREVIEW")
+                                       or any(publisher_only(c) for c, _ in locations)):
                 data["application_method"] = "publisher"
             if len(locations) > 1:
                 data["locations"] = [{"country": c, "region": r} for c, r in locations]
@@ -298,3 +316,42 @@ class AccountAccess(db.Model):
     user_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
     generation = db.Column(db.Integer, nullable=False, default=0)
     recovery_hash = db.Column(db.String(64), unique=True)
+
+
+class AccountTerms(db.Model):
+    """The Terms of Use acceptance and age confirmation recorded at signup."""
+    user_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    receipt_id = db.Column(db.String(32), nullable=False)
+    edition = db.Column(db.String(80), nullable=False)
+    language = db.Column(db.String(12), nullable=False)
+    accepted_at = db.Column(db.BigInteger, nullable=False)
+    minimum_age = db.Column(db.Integer, nullable=False)
+    # Separate consent to storage outside Vietnam, asked of Vietnamese visitors only.
+    transfer_consent_at = db.Column(db.BigInteger)
+
+
+class AccountResidence(db.Model):
+    """The country a job seeker says they live in: asked at signup, or before applying for accounts made earlier.
+
+    Job seeker accounts and applying through iJobBoard are closed where SIGNUP_CLOSED lists the country.
+    """
+    user_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    country = db.Column(db.String(2), nullable=False)
+    stated_at = db.Column(db.BigInteger, nullable=False)
+
+
+class AccountActivity(db.Model):
+    """Last sign-in, used for the résumé retention period."""
+    user_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    last_sign_in = db.Column(db.BigInteger, nullable=False, index=True)
+
+
+class ApplicationHandoff(db.Model):
+    """An imported job the applicant opened from iJobBoard. No résumé or form data is sent anywhere."""
+    applicant_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    job_id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(255), nullable=False)
+    company = db.Column(db.String(255))
+    source = db.Column(db.String(40), nullable=False)
+    expires_at = db.Column(db.BigInteger)
+    opened_at = db.Column(db.BigInteger, nullable=False)

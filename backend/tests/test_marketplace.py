@@ -21,7 +21,7 @@ from cryptography.fernet import Fernet
 from sqlalchemy import event
 from stripe.billing_portal import Configuration
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, signup
 from app import create_app
 from extensions import db
 from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement, PlacementPayment
@@ -78,7 +78,7 @@ class MarketplaceTests(unittest.TestCase):
             db.session.commit()
 
     def register(self, name, role):
-        r = self.client.post("/api/register", json=dict(role=role, email=name+"@example.invalid", password="long-fixture-password"))
+        r = self.client.post("/api/register", json=signup(self.client, role=role, email=name+"@example.invalid", password="long-fixture-password"))
         self.assertEqual(r.status_code, 201, r.data)
         return {"Authorization": "Bearer " + r.json["access_token"]}
 
@@ -101,6 +101,8 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertEqual(r.json, {"url": session["url"]})
             params = sessions.create.call_args.args[0]
             self.assertEqual(params["line_items"][0]["price_data"]["unit_amount"], order["amount"])
+            # Buyers see the brand they found us under on the checkout page and receipt.
+            self.assertTrue(params["line_items"][0]["price_data"]["product_data"]["name"].startswith("iJobBoard · "))
             self.assertEqual(params["mode"], "payment")
             self.assertEqual(params["customer"], "cus_purchaser")
             self.assertEqual(params["invoice_creation"], {"enabled": True, "invoice_data": {"metadata": params["metadata"]}})
@@ -195,6 +197,23 @@ class MarketplaceTests(unittest.TestCase):
             self.assertEqual(db.session.scalars(db.select(PlacementPayment.payment_intent)).all(), [paid["payment_intent"]])
         self.assertEqual([o["id"] for o in self.client.get("/api/placements", headers=self.employer).json], [order["id"]])
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 2)
+
+    def test_paid_confirmation_without_an_order_is_logged_once_not_on_retries(self):
+        order = self.draft("standard")
+        paid = self.checkout(order)
+        with self.assertLogs(self.app.logger, "WARNING") as logged:
+            stray = dict(paid, client_reference_id="missing-order", metadata={"placement": "missing-order", "attempt": "1"})
+            self.assertEqual(self.client.post("/api/billing/webhook", **self.event_body("checkout.session.completed", stray)).status_code, 200)
+            self.app.logger.warning("end of fixture")
+        self.assertEqual(len(logged.records), 2)
+        self.assertIn("matched no order (no order for the reference)", logged.output[0])
+        self.assertIn(paid["id"], logged.output[0])
+        body = self.event_body("checkout.session.completed", paid)
+        self.assertEqual(self.client.post("/api/billing/webhook", **body).status_code, 200)
+        with self.assertLogs(self.app.logger, "WARNING") as retried:
+            self.assertEqual(self.client.post("/api/billing/webhook", **body).status_code, 200)
+            self.app.logger.warning("end of fixture")
+        self.assertEqual([r.getMessage() for r in retried.records], ["end of fixture"])
 
     def hosted_app(self):
         directory = Path(self.temp.name)
@@ -1037,6 +1056,84 @@ class MarketplaceTests(unittest.TestCase):
             self.assertIn("STRIPE_BILLING_PORTAL_CONFIGURATION=bpc_board", result.output)
             configs.create.assert_not_called()
 
+    def test_refund_within_a_day_ends_a_standard_listing_and_keeps_the_employer_records(self):
+        # The employer page promises a refund within 24 hours. An operator issues it in Stripe.
+        order = self.draft("standard")
+        paid = self.checkout(order)
+        self.event("checkout.session.completed", paid)
+        mine = lambda: self.client.get("/api/placements", headers=self.employer).json[0]
+        job = mine()["job_id"]
+        self.assertEqual(mine()["status"], "active")
+        self.assertEqual(self.client.get(f"/api/jobs/{job}").status_code, 200)
+        self.assertEqual(self.upload(pdf(), "cv.pdf").status_code, 200)
+        version = self.client.get("/api/me/resume", headers=self.seeker).json["resume"]["version"]
+        sent = self.client.post(f"/api/jobs/{job}/applications", headers=self.seeker,
+                                json={"name": "Fixture Applicant", "consent": True, "resume_version": version})
+        self.assertEqual(sent.status_code, 201)
+
+        # A partial refund, such as a goodwill credit, leaves the listing running.
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": False})
+        self.assertEqual(mine()["status"], "active")
+        self.assertEqual(self.client.get(f"/api/jobs/{job}").status_code, 200)
+
+        # Refunding the rest makes the refund full: the listing ends at once and leaves the board.
+        before = int(time.time())
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": True})
+        placement = mine()
+        self.assertEqual(placement["status"], "reversed")
+        self.assertLessEqual(placement["ends_at"], int(time.time()))
+        self.assertGreaterEqual(placement["ends_at"], before - 1)
+        self.assertEqual(self.client.get(f"/api/jobs/{job}").status_code, 404)
+        self.assertNotIn(job, [j["id"] for j in self.client.get("/api/jobs?page=1&country=US").json["jobs"]])
+        self.assertEqual(self.client.post(f"/api/jobs/{job}/applications", headers=self.seeker,
+                                          json={"name": "Late", "consent": True, "resume_version": version}).status_code, 404)
+        # A repeated payment notification cannot bring it back.
+        self.event("checkout.session.completed", paid)
+        self.assertEqual(mine()["status"], "reversed")
+        self.assertEqual(self.client.get(f"/api/jobs/{job}").status_code, 404)
+        # The employer keeps the purchase record and the applications already received.
+        applications = self.client.get("/api/placements/" + order["id"] + "/applications", headers=self.employer)
+        self.assertEqual([a["id"] for a in applications.json], [sent.json["id"]])
+        self.assertTrue(placement["has_payment_document"])
+
+    def test_paying_employer_can_fix_a_live_listing_count_applicants_and_post_again(self):
+        order = self.draft("standard")
+        self.event("checkout.session.completed", self.checkout(order))
+        mine = lambda: self.client.get("/api/placements", headers=self.employer).json[0]
+        job = mine()["job_id"]
+        self.assertEqual(mine()["applications"], 0)
+        self.assertEqual(self.upload(pdf(), "cv.pdf").status_code, 200)
+        version = self.client.get("/api/me/resume", headers=self.seeker).json["resume"]["version"]
+        self.assertEqual(self.client.post(f"/api/jobs/{job}/applications", headers=self.seeker, json={
+            "name": "Fixture Applicant", "consent": True, "resume_version": version}).status_code, 201)
+        self.assertEqual(mine()["applications"], 1)
+
+        # A typo found after paying can be fixed; title, company and country stay as bought.
+        fix = {"description": "Teaching position, corrected.", "region": "Newark", "salary_text": "USD 70,000",
+               "title": "Something else", "company": "Other", "country": "DE"}
+        other = self.register("live-edit-rival", "employer")
+        self.assertEqual(self.client.put(f"/api/placements/{order['id']}/listing", json=fix, headers=other).status_code, 404)
+        saved = self.client.put(f"/api/placements/{order['id']}/listing", json=fix, headers=self.employer)
+        self.assertEqual(saved.status_code, 200, saved.data)
+        detail = self.client.get(f"/api/jobs/{job}").json
+        self.assertEqual((detail["description"], detail["region"], detail["salary_text"], detail["title"], detail["company"]),
+                         ("Teaching position, corrected.", "Newark", "USD 70,000", "Systems instructor", "Fixture School"))
+        self.assertEqual(mine()["country"], "US")
+        self.assertEqual(self.client.put(f"/api/placements/{order['id']}/listing", json={**fix, "description": ""},
+                                         headers=self.employer).status_code, 400)
+
+        # Once the time runs out the listing can't be edited, applications stay, and a new draft can reuse it.
+        with self.app.app_context():
+            db.session.get(Placement, order["id"]).ends_at = int(time.time()) - 1
+            db.session.commit()
+        self.assertEqual(mine()["status"], "expired")
+        self.assertEqual(mine()["applications"], 1)
+        self.assertEqual(self.client.put(f"/api/placements/{order['id']}/listing", json=fix,
+                                         headers=self.employer).status_code, 409)
+        again = self.draft("standard", description=mine()["description"])
+        self.assertEqual((again["status"], again["description"], again["applications"]),
+                         ("draft", "Teaching position, corrected.", None))
+
     def test_private_immutable_application_and_withdrawal(self):
         other_employer = self.register("other-buyer", "employer")
         other_seeker = self.register("other-applicant", "seeker")
@@ -1423,7 +1520,8 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/jobs?page=1").json["total"], 1)
         second = self.client.post("/api/login", json={"email":"applicant@example.invalid","password":"long-fixture-password"})
         self.assertEqual(self.client.post("/api/logout", headers=self.seeker).status_code, 200)
-        self.assertEqual(self.client.get("/api/profile", headers=self.seeker).status_code, 428)
+        # Reads no longer need the visitor receipt. The revoked session alone refuses access.
+        self.assertEqual(self.client.get("/api/profile", headers=self.seeker).status_code, 401)
         self.client = agreed_client(self.app)
         self.assertEqual(self.client.get("/api/profile", headers=self.seeker).status_code, 401)
         self.assertEqual(self.client.get("/api/profile", headers={"Authorization":"Bearer "+second.json["access_token"]}).status_code, 200)

@@ -137,9 +137,11 @@ class LocalMissionTests(unittest.TestCase):
     def test_geneva_missions_are_separate_and_remove_closed_placements(self):
         for source, namespace, mailbox in (
             ("eeasungeneva", "un-geneva", "delegation-geneva-internship"),
-            ("eeaswto", "world-trade-organization-wto", "DELEGATION-GENEVA-INTERNSHIP-WTO"),
+            ("eeaswto", "world-trade-organization-wto", "WTO-INTERNSHIP-EXAMPLE-ONLY"),
         ):
-            with self.subTest(source=source):
+            # The WTO mailbox is matched by digest; a made-up one stands in, in upper case to keep the case check.
+            fake = eeas.mailbox_digest("wto-internship-example-only@eeas.europa.eu")
+            with self.subTest(source=source), patch.object(eeas, "WTO_MAILBOX", fake):
                 self.check_geneva_mission(source, namespace, mailbox)
 
     def check_geneva_mission(self, source, namespace, mailbox):
@@ -203,7 +205,7 @@ class LocalMissionTests(unittest.TestCase):
                    '<p>The EU Delegation to the United States of America, Washington D.C. works with others.</p>'
                    '<p>The post of Secretary (Local Agent Job Profile of Secretary) in the Delegation’s Trade Section.</p>'
                    '<p>Work location: In person</p>'
-                   '<p>Send your completed application to eeasjobs-123@eeas.europa.eu by noon (EST) '
+                   '<p>Send your completed application to eeasjobs-example-only@eeas.europa.eu by noon (EST) '
                    'Thursday 17 December 2026.</p></article></body></html>')
         job = eeas.detail(soup(article), "US", url, cutoff - 1)
         self.assertEqual((job["region"], job["apply_url"], job["expires_at"]), ("Washington, D.C.", url, cutoff))
@@ -249,7 +251,7 @@ class LocalMissionTests(unittest.TestCase):
                    '<div class="field--name-field-deadline"><time datetime="2027-01-15">15.01.2027</time></div>'
                    '<div class="field--name-field-text"><p>Funded traineeships for young graduates at the EU Delegation to Cabo Verde.</p>'
                    '<p>April or October intake. The trainee receives a monthly grant.</p>'
-                   '<p>Candidates must submit their application by email to <a href="mailto:delegation-cabo-verde-test@eeas.europa.eu">the office</a>.</p>'
+                   '<p>Candidates must submit their application by email to <a href="mailto:delegation-cabo-verde-example-only@eeas.europa.eu">the office</a>.</p>'
                    '<a href="/sites/default/files/2026/documents/form.docx">Application form for funded traineeships</a>'
                    '</div></article></body></html>')
         with patch.object(eeas, "page", side_effect=[soup(index), soup(article)]) as pages, patch.object(eeas.time, "time", return_value=cutoff - 1):

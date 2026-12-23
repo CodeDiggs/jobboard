@@ -41,8 +41,8 @@ def vacancies():
     if not headcount.enabled():
         abort(404)
     language = reading_language(request.args.get("lang")).effective
-    rows = db.session.scalars(headcount.visible().order_by(
-        HeadcountOffer.posted.desc().nulls_last(), HeadcountOffer.title, HeadcountOffer.job_id).limit(200)).all()
+    rows = headcount.distinct_offers(db.session.scalars(headcount.visible().order_by(
+        HeadcountOffer.posted.desc().nulls_last(), HeadcountOffer.title, HeadcountOffer.job_id)).all())[:200]
     return current_app.jinja_env.from_string(PAGE).render(
         jobs=rows, language=language, credit=headcount.CREDIT, license=LICENSE,
         theme="dark" if request.args.get("theme") == "dark" else "light",
