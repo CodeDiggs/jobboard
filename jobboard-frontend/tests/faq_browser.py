@@ -383,10 +383,26 @@ def exercise_account(browser, origin, app):
             assert cookie(context, RECEIPT) == receipt
 
 
+def exercise_zoom_reflow(browser, origin):
+    # 200% zoom on a 360px phone is a 180px CSS viewport. Nothing may need sideways scrolling (WCAG 1.4.10).
+    for language in LANGUAGES:
+        with browser.new_context(viewport={"width": 180, "height": 320}, device_scale_factor=2) as context:
+            page = context.new_page()
+            page.goto(origin + f"/faq?lang={language}")
+            page.evaluate("() => document.querySelectorAll('details').forEach(d => d.open = true)")
+            wide = page.evaluate("""() => { const w = document.documentElement.clientWidth;
+                return [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect();
+                    return r.width && (r.right > w + 1 || r.left < -1); }).map(e => e.tagName + ' ' + (e.innerText || '').slice(0, 30)); }""")
+            assert not wide, (language, wide)
+            assert page.evaluate("() => document.documentElement.scrollWidth <= document.documentElement.clientWidth"), language
+    print(f"FAQ reflows at 200% zoom on a 360px phone: {len(LANGUAGES)} languages", flush=True)
+
+
 def exercise(browser, origin, app):
     assert set(SAMPLES) == set(LANGUAGES)
     seed_search(app)
     exercise_system_only(browser, origin)
+    exercise_zoom_reflow(browser, origin)
     for width, height, scheme in ((320, 740, "light"), (1280, 900, "dark")):
         for language in LANGUAGES:
             with browser.new_context(viewport={"width": width, "height": height},
