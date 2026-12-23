@@ -60,3 +60,58 @@ What was blocked: the Swedish change stream's own `UPDATE source_refresh`, which
 - `/health` returned 200 throughout.
 
 No user was affected. A checkout write landing during a publication of about 13.6 s could still wait up to the 10 s SQLite timeout and then receive the retryable 503 (the #293 finding). This remains a measurement gap, because no live checkout has been observed during a publication.
+
+## Release group A runbook: #298, #313, #312 · IJB-SRE-0198
+
+Prepared 2026-12-23 08:5x UTC while production served main `92cfaf87` (#251, process start 03:30:51 UTC). Not started: it needs John's own approval in the thread or on #160.
+
+**Pinned heads.** Stop if any head moved, and redo the checks for that PR.
+
+| PR | Branch | Head | Restart | Hosted checks |
+|---|---|---|---|---|
+| #312 coverage + freshness watches | `claude/project-thread-2s2k49` | `f4432dd` | none (workflows and scripts only) | visa green |
+| #298 marketplace, billing, applicant accounts | `feat/paid-placements-and-applicant-accounts` | `b3647225` | yes | marketplace, translations, visa green |
+| #313 90 s read retry | `claude/release-read-retry` | `9ad9c891` | yes | marketplace, translations, visa green |
+
+There is no schema change in #298 or #313: `models.py` is unchanged, and #298 writes only to tables that already exist. The whole group causes one runtime replacement, which means about 40 to 50 s of 502s on the disk service.
+
+### Before
+1. Confirm John approved this group.
+2. Post a claim on #160 naming the window, the three heads and "one replacement at the end".
+3. Make sure no other replacement is running. In Render, the latest deploy must be `live` and there must be no pending environment save. The coordinator checks this.
+4. Baseline:
+   - `curl -s https://ijoboard.com/health` and note `uptime_seconds`.
+   - `python3 -B backend/scripts/check_billing_release.py --expect live` must exit 0, showing live, ready, and 29/59/99/49.
+   - Run `backend/scripts/check_market_coverage.py` and note visible and vacancies. At 08:52 UTC these were 124 visible and 146,295 vacancies.
+5. Ask the coordinator for Render logs from the last 15 minutes: any `POST /api/placements/*/checkout` or `POST /api/billing/webhook`. If a checkout is in flight, wait for it to finish.
+
+### Merge order
+Every merge except the last carries `[skip render]` in the commit message, so Render ignores it.
+1. **#312.** Merge commit, message `Merge #312 coverage and source freshness watches [skip render]`.
+2. **#298.** Merge commit (keeps the Marketplace branch history), message `... (#298) [skip render]`. Confirm Render recorded `commit_ignored` and did not deploy. If Render deploys anyway, go to "After" now and treat #313 as a separate release.
+3. **Bring #313 up to date.** On `claude/release-read-retry`, `git fetch origin main && git merge --no-edit origin/main`. The only conflict is the tail of `jobboard-frontend/tests/marketplace_checkout.py`. Resolve it by keeping both:
+   - in the `if __name__ == "__main__":` block, keep all of main's `run_browser_case(...)` lines, then add `run_browser_case(exercise_applicant_reads_during_replacement)`;
+   - keep all of main's `print(...)` lines, then add #313's line `print("Passed applicant résumé and application reads recovering after a 45-second replacement with no writes.")`;
+   - drop #313's three older print lines, which main's lines replace.
+
+   Then run `npm --prefix jobboard-frontend run build` and `python jobboard-frontend/tests/marketplace_checkout.py` (all cases must pass). Push with a normal merge commit and wait for the hosted marketplace, translations and visa checks to go green. This was rehearsed on Dec 23 05:52Z and 07:51Z: the combined tree passed 445 and then 454 backend tests, and the browser suites passed.
+4. **#313.** Merge commit with no skip tag. This is the single deploy.
+
+### During the replacement
+Poll `/health` every 2 s from the moment of the merge until three consecutive 200s with a new `uptime_seconds`. Record the first and last 502. The expected outage is about 40 to 50 s.
+
+### After
+1. The coordinator confirms in Render that the live deploy commit is the #313 merge and its status is `live`.
+2. Run `check_billing_release.py --expect live`: exit 0 with the same four prices.
+3. Run `check_release_recovery.py` (one synthetic agreement, then public reads).
+4. Run `check_market_coverage.py`: visible within 5 and vacancies within 20% of the baseline.
+5. The coordinator scans Render for 5xx responses in the 15 minutes after `live`. Anything other than the cutover 502s blocks closing.
+6. Check that the hosted visa smoke run on the merge passed. If it failed only on cutover 502s, re-run it once.
+7. Post the results to #160 with the provenance fields. Put any outage numbers on #177 and any billing differences on #199. Then return the window.
+
+### Rollback
+These triggers apply within 2 hours: any check above fails, checkout or portal readiness turns false, the webhook route stops advertising POST, or there is a new 5xx pattern.
+1. **Preferred, if John approves:** in the Render dashboard, roll back to deploy `dep-dclk05u7bikc73b476fg` (`92cfaf87`). That is one more replacement (about 45 s). Main is left unchanged, so the next merge redeploys the new code. Pause merges until it is fixed.
+2. **Code rollback:** on main, revert the #313 merge and then the #298 merge (`git revert -m 1 <merge>`) in one push with no skip tag. That is one replacement. #312 can stay, because it doesn't touch the runtime.
+3. Because there is no schema change, rows written by #298 stay readable by `92cfaf87`. Do not delete any rows during a rollback.
+4. Never make a real payment or refund to test a rollback. Use the synthetic checks only.
