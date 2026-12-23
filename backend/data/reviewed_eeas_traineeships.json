@@ -9,7 +9,21 @@
     "title": "{placement} – {mission}",
     "multiple": "{placement} – {mission} · Více oddělení",
     "section": "Oddělení pro politické záležitosti, tisk a informace",
-    "notice": "Oznámení o volném místě v ESVČ"
+    "notice": "Oznámení o volném místě v ESVČ",
+    "trainee": "Stážista/stážistka – {unit} · {mission}",
+    "hosts": {
+      "GN": "v Guinejské republice",
+      "CV": "na Kapverdách",
+      "CU": "na Kubě",
+      "NO": "v Norsku"
+    },
+    "grant_summary": "Stáž je určena pouze {citizens}. Počítá se s měsíčním příspěvkem.",
+    "citizens": {
+      "GN": "občanům Guineje",
+      "CV": "občanům Kapverd",
+      "CU": "občanům Kuby",
+      "NO": "občanům Norska"
+    }
   },
   "de": {
     "singular": "Gefördertes Praktikum für junge Hochschulabsolventinnen und -absolventen",
@@ -21,7 +35,21 @@
     "title": "{placement} – {mission}",
     "multiple": "{placement} – {mission} · Mehrere Abteilungen",
     "section": "Abteilung für Politik, Presse und Information",
-    "notice": "Stellenausschreibung des EAD"
+    "notice": "Stellenausschreibung des EAD",
+    "trainee": "Praktikant/in – {unit} · {mission}",
+    "hosts": {
+      "GN": "in der Republik Guinea",
+      "CV": "in Cabo Verde",
+      "CU": "in Kuba",
+      "NO": "in Norwegen"
+    },
+    "grant_summary": "Nur {citizens} können sich für dieses Praktikum bewerben. Ein monatlicher Zuschuss ist vorgesehen.",
+    "citizens": {
+      "GN": "Personen mit guineischer Staatsangehörigkeit",
+      "CV": "Personen mit kapverdischer Staatsangehörigkeit",
+      "CU": "Personen mit kubanischer Staatsangehörigkeit",
+      "NO": "Personen mit norwegischer Staatsangehörigkeit"
+    }
   },
   "es": {
     "singular": "Plaza de prácticas con financiación para personas recién graduadas",
@@ -33,7 +61,21 @@
     "title": "{placement} – {mission}",
     "multiple": "{placement} – {mission} · Varios departamentos",
     "section": "Sección de Política, Prensa e Información",
-    "notice": "Convocatoria del SEAE"
+    "notice": "Convocatoria del SEAE",
+    "trainee": "Persona en prácticas – {unit} · {mission}",
+    "hosts": {
+      "GN": "en la República de Guinea",
+      "CV": "en Cabo Verde",
+      "CU": "en Cuba",
+      "NO": "en Noruega"
+    },
+    "grant_summary": "Estas prácticas están reservadas a {citizens}. Se prevé una ayuda mensual.",
+    "citizens": {
+      "GN": "personas con nacionalidad guineana",
+      "CV": "personas con nacionalidad caboverdiana",
+      "CU": "personas con nacionalidad cubana",
+      "NO": "personas con nacionalidad noruega"
+    }
   },
   "fr": {
     "singular": "Stage financé pour jeunes diplômés",
@@ -45,7 +87,21 @@
     "title": "{placement} – {mission}",
     "multiple": "{placement} – {mission} · Plusieurs services",
     "section": "Section politique, presse et information",
-    "notice": "Avis de recrutement du SEAE"
+    "notice": "Avis de recrutement du SEAE",
+    "trainee": "Stagiaire – {unit} · {mission}",
+    "hosts": {
+      "GN": "en République de Guinée",
+      "CV": "au Cap-Vert",
+      "CU": "à Cuba",
+      "NO": "en Norvège"
+    },
+    "grant_summary": "Stage réservé aux {citizens}. Une subvention mensuelle est prévue.",
+    "citizens": {
+      "GN": "citoyens guinéens",
+      "CV": "citoyens cap-verdiens",
+      "CU": "citoyens cubains",
+      "NO": "citoyens norvégiens"
+    }
   },
   "ms": {
     "singular": "Penempatan latihan amali yang dibiayai untuk graduan baharu",
@@ -57,7 +113,21 @@
     "title": "{placement} – {mission}",
     "multiple": "{placement} – {mission} · Beberapa bahagian",
     "section": "Bahagian Politik, Akhbar dan Maklumat",
-    "notice": "Iklan kekosongan jawatan EEAS"
+    "notice": "Iklan kekosongan jawatan EEAS",
+    "trainee": "Pelatih – {unit} · {mission}",
+    "hosts": {
+      "GN": "di Republik Guinea",
+      "CV": "di Cabo Verde",
+      "CU": "di Cuba",
+      "NO": "di Norway"
+    },
+    "grant_summary": "Latihan amali ini hanya terbuka kepada {citizens}. Pemberian elaun bulanan dirancang.",
+    "citizens": {
+      "GN": "warganegara Guinea",
+      "CV": "warganegara Cabo Verde",
+      "CU": "warganegara Cuba",
+      "NO": "warganegara Norway"
+    }
   },
   "vi": {
     "singular": "Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp",
@@ -69,7 +139,21 @@
     "title": "{placement} – {mission}",
     "multiple": "{placement} tại nhiều bộ phận của {mission}",
     "section": "Ban Chính trị, Báo chí và Thông tin",
-    "notice": "Thông báo tuyển dụng của EEAS"
+    "notice": "Thông báo tuyển dụng của EEAS",
+    "trainee": "Thực tập sinh – {unit}, {mission}",
+    "hosts": {
+      "GN": "tại Cộng hòa Guinea",
+      "CV": "tại Cabo Verde",
+      "CU": "tại Cuba",
+      "NO": "tại Na Uy"
+    },
+    "grant_summary": "Chương trình thực tập này chỉ dành cho {citizens}. Dự kiến sẽ có trợ cấp hằng tháng.",
+    "citizens": {
+      "GN": "công dân Guinea",
+      "CV": "công dân Cabo Verde",
+      "CU": "công dân Cuba",
+      "NO": "công dân Na Uy"
+    }
   },
   "ja": {
     "singular": "新卒者向け助成金付きインターンシップ",
@@ -81,7 +165,21 @@
     "title": "{mission}の{placement}",
     "multiple": "{mission}の複数の部署で募集する{placement}",
     "section": "政治・報道・広報部門",
-    "notice": "欧州対外行動庁の募集案内"
+    "notice": "欧州対外行動庁の募集案内",
+    "trainee": "{mission}・{unit}の研修生",
+    "hosts": {
+      "GN": "ギニア共和国",
+      "CV": "カーボベルデ",
+      "CU": "キューバ",
+      "NO": "ノルウェー"
+    },
+    "grant_summary": "このインターンシップに応募できるのは{citizens}に限られます。毎月、助成金が支給される予定です。",
+    "citizens": {
+      "GN": "ギニア国籍の方",
+      "CV": "カーボベルデ国籍の方",
+      "CU": "キューバ国籍の方",
+      "NO": "ノルウェー国籍の方"
+    }
   },
   "zh-Hans": {
     "singular": "面向应届毕业生的实习岗位（提供资助）",
@@ -93,7 +191,21 @@
     "title": "{mission} – {placement}",
     "multiple": "{mission}多个部门招聘 – {placement}",
     "section": "政治、新闻和信息处",
-    "notice": "欧洲对外行动署招聘公告"
+    "notice": "欧洲对外行动署招聘公告",
+    "trainee": "{mission}{unit}实习生",
+    "hosts": {
+      "GN": "几内亚共和国",
+      "CV": "佛得角",
+      "CU": "古巴",
+      "NO": "挪威"
+    },
+    "grant_summary": "本实习仅限{citizens}申请。预计每月提供补助。",
+    "citizens": {
+      "GN": "几内亚公民",
+      "CV": "佛得角公民",
+      "CU": "古巴公民",
+      "NO": "挪威公民"
+    }
   },
   "zh-Hant": {
     "singular": "提供補助的應屆畢業生實習職缺",
@@ -105,6 +217,46 @@
     "title": "{mission} – {placement}",
     "multiple": "{mission}多個部門招募 – {placement}",
     "section": "政治、新聞及資訊處",
-    "notice": "歐洲對外事務部招募公告"
+    "notice": "歐洲對外事務部招募公告",
+    "trainee": "{mission}{unit}實習生",
+    "hosts": {
+      "GN": "幾內亞共和國",
+      "CV": "維德角",
+      "CU": "古巴",
+      "NO": "挪威"
+    },
+    "grant_summary": "本實習僅限{citizens}申請。預計每月提供補助。",
+    "citizens": {
+      "GN": "幾內亞公民",
+      "CV": "維德角公民",
+      "CU": "古巴公民",
+      "NO": "挪威公民"
+    }
+  },
+  "en": {
+    "singular": "Funded traineeship for young graduates",
+    "plural": "Funded traineeships for young graduates",
+    "delegation": "EU Delegation {host}",
+    "permanent": "EU Permanent Mission {host}",
+    "wto": "to the World Trade Organization",
+    "un_geneva": "to the United Nations and other international organizations in Geneva",
+    "title": "{placement} at the {mission}",
+    "multiple": "{placement} at the {mission} – Multiple sections",
+    "section": "Political, Press and Information Section",
+    "notice": "EEAS vacancy",
+    "trainee": "Trainee at the {unit} of the {mission}",
+    "hosts": {
+      "GN": "in the Republic of Guinea",
+      "CV": "in Cabo Verde",
+      "CU": "in Cuba",
+      "NO": "in Norway"
+    },
+    "grant_summary": "This traineeship is open only to {citizens}. A monthly grant is planned.",
+    "citizens": {
+      "GN": "Guinean citizens",
+      "CV": "citizens of Cabo Verde",
+      "CU": "Cuban citizens",
+      "NO": "Norwegian citizens"
+    }
   }
 }

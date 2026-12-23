@@ -104,9 +104,23 @@ class ListingField(NamedTuple):
     literal_slots: tuple = ()
 
 
+# Gender markers are fixed publisher labels, not words to translate. A model
+# turns them into unrelated words, such as "(f/m/j)" for German "(w/m/d)".
+INNER_GENDER_TAG = re.compile(r'\s*\(\s*[mfwžhdx](?:\s*[/+]\s*[mfwžhdx]){1,2}\s*\)(?=\s)', re.I)
+
+
 def title_parts(field, target):
     tag = TITLE_TAGS.search(field.text)
     role, suffix = (field.text[:tag.start()], tag[0]) if tag else (field.text, '')
+    # A marker inside the heading keeps its published spelling and moves to
+    # the end, so the role and its workplace are translated as one phrase.
+    if len(inner := INNER_GENDER_TAG.findall(role)) == 1:
+        role = INNER_GENDER_TAG.sub('', role, count=1)
+        suffix = ' ' + inner[0].strip() + suffix
+    # An unbracketed Czech "M/Ž" uses the reviewed label of the reading language.
+    if not suffix and field.language in ('cs', '') and (czech := CZECH_GENDER.search(role)) and target in REVIEWED_TERMS['gender_m_f']:
+        role = role[:czech.start()]
+        suffix = ' (' + REVIEWED_TERMS['gender_m_f'][target] + ')'
     # This Dutch publisher appends the workplace to the occupation in its headlines.
     island = re.search(r'\s+cura[cç]ao$', role, re.I) if field.language == 'nl' else None
     if island:
@@ -738,12 +752,77 @@ EEAS_REGIONS_VI = {
 }
 
 
+# A trainee in a named department and a funded placement for graduates
+# carry different claims. Translate only a complete, source-matched title.
+EEAS_SECTION_TRAINEE = re.compile(
+    r"Trainee at the (?P<unit>[^()]{1,80}?) Section of the (?:EU|European Union) Delegation "
+    r"(?:to|in) (?P<host>.{4,80})", re.I)
+EEAS_FUNDED_FR = re.compile(
+    r"Stage subventionné pour jeunes diplômés au sein de la Délégation de l['’](?:UE|Union européenne) "
+    r"(?P<location>.{1,90})", re.I)
+
+
+def eeas_host_market(policy):
+    markets = policy.get("markets", ())
+    if policy.get("collector") == "eeas" and len(markets) == 1 and not policy.get("eeas_office"):
+        return markets[0]
+    return None
+
+
+def eeas_grant_summary(field, target):
+    # Only the complete, controlled French synopsis explicitly states both
+    # facts. A mission's location alone implies neither citizenship nor pay.
+    code = eeas_host_market(CATALOG.get(field.source, {}))
+    source = EEAS_HEADINGS["fr"]
+    words = EEAS_HEADINGS.get(target)
+    if not words or code not in source["citizens"] or code not in words["citizens"]:
+        return None
+    expected = source["grant_summary"].format(citizens=source["citizens"][code])
+    if normalize("NFC", field.text) != expected:
+        return None
+    if target == "fr":
+        return field.text
+    return words["grant_summary"].format(citizens=words["citizens"][code])
+
+
+def eeas_country_placement(field, target, policy):
+    code = eeas_host_market(policy)
+    if not code or field.kind != "title" or target not in EEAS_HEADINGS:
+        return None
+    if len(field.text) > 260 or len(field.text.splitlines()) != 1:
+        return None
+    words = EEAS_HEADINGS[target]
+    host = words["hosts"].get(code)
+    if not host:
+        return None
+    text = " ".join(normalize("NFC", field.text).split())
+    mission = words["delegation"].format(host=host)
+    if match := EEAS_SECTION_TRAINEE.fullmatch(text):
+        country = find_country(match["host"])
+        unit = INSTITUTIONAL_TERMS["units"].get(occupation_key(match["unit"].replace("&", " and ")))
+        if not country or country.code != code or not unit:
+            return None
+        if target == "en":
+            return field.text
+        heading = words["trainee"].format(unit=unit[target], mission=mission)
+    elif match := EEAS_FUNDED_FR.fullmatch(text):
+        if match["location"].casefold() != EEAS_HEADINGS["fr"]["hosts"].get(code, "").casefold():
+            return None
+        if target == "fr":
+            return field.text
+        heading = words["title"].format(placement=words["singular"], mission=mission)
+    else:
+        return None
+    return heading if facts_preserved(field.text, heading) else None
+
+
 def eeas_traineeship_title(field, target):
-    if CATALOG.get(field.source, {}).get("collector") != "eeas":
+    policy = CATALOG.get(field.source, {})
+    if policy.get("collector") != "eeas":
         return None
     match = EEAS_TRAINEESHIP.fullmatch(field.text.strip())
     if not match:
-        return None
+        return eeas_country_placement(field, target, policy)
     host = match["host"].casefold().replace("organisation", "organization")
     organization = EEAS_ORGANIZATIONS.get(host)
     if organization and target == "en":
@@ -816,6 +895,42 @@ def policy_portfolio_title(field, target):
     return value if facts_preserved(field.text, value) else None
 
 
+def institutional_role(role, target):
+    # Secretary and political officer here are positions in a named unit or
+    # staff category, not a secretary of state or a military political
+    # officer. Elsewhere the usual occupation rules apply.
+    if role == 'secretary':
+        return INSTITUTIONAL_TERMS['secretary'][target]
+    if role in INSTITUTIONAL_TERMS['roles']:
+        return INSTITUTIONAL_TERMS['roles'][role][target]
+    candidates = {terms[target] for terms in occupation_terms().get(role, {}).get('en', ()) if target in terms}
+    return candidates.pop() if len(candidates) == 1 else None
+
+
+# EEAS delegations publish locally recruited posts as "ROLE - LOCAL AGENT
+# GROUP III". Local Agent is an EU staff category, not a sales agent, and
+# the group is its grade. Match only the complete short form.
+EEAS_LOCAL_AGENT = re.compile(
+    r"(?P<role>[A-Za-z][A-Za-z ]{1,60}?)\s+[-–—]\s+LOCAL AGENT GROUP (?P<grade>I|II|III|IV|V|VI)", re.I)
+
+
+def eeas_local_agent_title(field, target):
+    if field.kind != 'title' or target not in LANGUAGES:
+        return None
+    if CATALOG.get(field.source, {}).get('collector') != 'eeas':
+        return None
+    match = EEAS_LOCAL_AGENT.fullmatch(' '.join(field.text.split()))
+    if not match:
+        return None
+    if target == 'en':
+        return field.text
+    role = institutional_role(occupation_key(match['role']), target)
+    if role is None:
+        return None
+    value = INSTITUTIONAL_TERMS['local_agent'][target].format(role=role, grade=match['grade'].upper())
+    return value if facts_preserved(field.text, value) else None
+
+
 def institutional_section_title(field, target):
     if field.kind != 'title' or target not in LANGUAGES:
         return None
@@ -827,13 +942,9 @@ def institutional_section_title(field, target):
     if unit_key not in units:
         return None
     role = occupation_key(match['role'])
-    # Secretary here is the administrative position in a named hiring unit,
-    # not a secretary of state. Elsewhere the usual occupation rules apply.
-    candidates = ({INSTITUTIONAL_TERMS['secretary'][target]} if role == 'secretary' else
-                  {terms[target] for terms in occupation_terms().get(role, {}).get('en', ()) if target in terms})
-    if len(candidates) != 1:
+    wording = institutional_role(role, target)
+    if wording is None:
         return None
-    wording = candidates.pop()
     unit = units[unit_key][target]
     if match['specialty']:
         specialty = INSTITUTIONAL_TERMS['specialties'].get(occupation_key(match['specialty']))
@@ -922,6 +1033,7 @@ def fixed_translation(field, target):
     if field.kind == 'title':
         value = (embassy_internship_title(field.text, target, field.source)
                  or eeas_traineeship_title(field, target) or institutional_section_title(field, target)
+                 or eeas_local_agent_title(field, target)
                  or policy_portfolio_title(field, target)
                  or named_employer_title(field, target) or recruitment_wanted_title(field, target)
                  or property_management_title(field, target) or reviewed_occupation(field, target))
@@ -934,6 +1046,10 @@ def fixed_translation(field, target):
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
+        if field.text[:5].casefold() == 'stage':
+            summary = eeas_grant_summary(field, target)
+            if summary is not None:
+                return summary
         if field.source == 'platsbanken':
             site = SITE_HIRING.fullmatch(field.text)
             ad = site or INDUSTRY_HIRING.fullmatch(field.text)
@@ -1045,10 +1161,83 @@ def offers_sponsorship(text, language=None):
                for pattern in candidates)
 
 
+# A model may append a company legal form or a language label that the
+# publisher never wrote, e.g. "CYS Facility Director NF-04 GmbH" or
+# "Test Automation Engineer (Java) (englisch)". Both assert new facts about
+# the employer or the working language. Count them; never accept additions.
+INVENTED_LEGAL_FORM = re.compile(
+    r"(?<![\w&])(?:GmbH|Ltd|LLC|Inc|PLC|SARL|Pty)(?![\w&])\.?|株式会社|有限公司|有限會社", re.I)
+INVENTED_LANGUAGE_NOTE = re.compile(
+    r"[(（]\s*(?:englisch|english|anglais|ingl[eé]s|angli[cč]tina|anglicky|bahasa inggeris|inggeris|"
+    r"tiếng anh|英語|英语|英文|niederländisch|dutch|néerlandais|neerland[eé]s|nizozemština|"
+    r"schwedisch|swedish|suédois|sueco|švédština|tiếng thụy điển|スウェーデン語|瑞典语|瑞典語|"
+    r"deutsch|german|allemand|alem[aá]n|němčina|tiếng đức|ドイツ語|德语|德語|"
+    r"französisch|french|français|franc[eé]s|francouzština|tiếng pháp|フランス語|法语|法語)\s*[)）]", re.I)
+
+
+def adds_unstated_claims(source, value):
+    return any(len(pattern.findall(value)) > len(pattern.findall(source))
+               for pattern in (INVENTED_LEGAL_FORM, INVENTED_LANGUAGE_NOTE))
+
+
+# Swedish "X sökes (till Y)" is a passive hiring headline: X is wanted for Y.
+# Models have rendered it as "X wanted to go to Y" or "X was looking for Y",
+# which inverts who is hiring. Require the target's own hiring wording;
+# otherwise keep the original rather than show the opposite meaning.
+SWEDISH_WANTED = re.compile(r"(?<!\w)sökes(?!\w)"
+                            # The English headline forms behave the same way:
+                            # "Experienced Painters Wanted" became "họa sĩ ... muốn".
+                            r"|\bwanted\s*(?:[-–—!:.]|$)|^\s*(?:we are|we're|now) hiring\b"
+                            # "Surgeon wanted in Abu Dhabi" became "bị truy nã" (sought by police).
+                            r"|\bwanted\s+(?:in|at|for)\s", re.I)
+HIRING_WORDING = {
+    "en": r"\b(?:wanted|hiring|looking for|seeking|sought|vacanc|needs?\b|required)",
+    "cs": r"(?:hledá|hledám|hledan|nábor|přijm|volné místo)",
+    "de": r"(?:gesucht|\bsuch(?:t|en)\b|stellenangebot|braucht|benötigt)",
+    "es": r"(?:\bbusca|buscad[oa]s?\b|necesita|se requiere|vacante)",
+    "fr": r"(?:recherch|recrut|\bcherch|besoin)",
+    "ms": r"(?:dicari|mencari|diperlukan|pengambilan|kekosongan)",
+    # "đang tìm kiếm Malta" (is searching for Malta) is the inverted reading.
+    "vi": r"(?:tuyển|cần người|tìm người)",
+    "ja": r"(?:募集|求む|求人|採用|探しています)",
+    "zh-Hans": r"(?:招聘|诚聘|招募|招人|寻找|急聘)",
+    "zh-Hant": r"(?:招聘|誠聘|招募|徵|尋找|急聘)",
+}
+
+
+# "Software Engineer to Geneva, Switzerland" names where the job is. In
+# Vietnamese "đến Geneva" reads as travelling there (see #193). When the
+# English title ends with "to <place>, <country>" or "to <country>", the
+# Vietnamese must not render that destination with "đến".
+TITLE_DESTINATION = re.compile(r"\bto\s+(?P<place>[^,()\n]{2,60}(?:,\s*[^,()\n]{2,60})?)\s*$")
+MOTION = re.compile(r"\b(?:travel|travelling|traveling|relocat\w*|move|moving|trip|deploy\w*|transfer)\b", re.I)
+
+
+def keeps_job_location(source, value, target):
+    if target != 'vi' or 'đến' not in value:
+        return True
+    match = TITLE_DESTINATION.search(source.strip())
+    if not match or MOTION.search(source):
+        return True
+    country = match['place'].split(',')[-1].strip()
+    if not find_country(country):
+        return True
+    return not re.search(r"đến\s+\S", value)
+
+
+def keeps_hiring_meaning(source, value, target):
+    if target not in HIRING_WORDING or not SWEDISH_WANTED.search(source):
+        return True
+    return re.search(HIRING_WORDING[target], value, re.I) is not None
+
+
 def plausible_output(source, value, target):
     if not facts_preserved(source, value) or not specialist_meaning_preserved(source, value, target):
         return False
     if Counter(TECHNICAL_CODE.findall(source)) != Counter(TECHNICAL_CODE.findall(value)):
+        return False
+    if (adds_unstated_claims(source, value) or not keeps_hiring_meaning(source, value, target)
+            or not keeps_job_location(source, value, target)):
         return False
     # Never add or remove a recognized explicit sponsorship statement in either
     # leg of a pivot. Unrecognized source-language promises are ambiguous:

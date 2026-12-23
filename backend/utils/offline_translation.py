@@ -21,6 +21,7 @@ REPEATED_ROLE = re.compile(
     re.IGNORECASE,
 )
 MAX_FIELD = 12000
+HAN_ONLY = re.compile(r'(?=[^\u3040-\u30ff\uac00-\ud7af]*[\u4e00-\u9fff])[\u4e00-\u9fff0-9A-Za-z\s()（）/／・、,.:：\-–]+')
 # Keep qualification and technology abbreviations intact in all-caps publisher headlines.
 ACRONYMS = {'ABAP', 'ACCA', 'CCNA', 'CCNP', 'CIMA', 'CNC', 'CPA', 'CSCS', 'GCSE', 'HACCP', 'HVAC', 'IEC', 'ISO', 'ISTQB', 'ITIL', 'NEBOSH', 'TEFL', 'TESOL'}
 
@@ -128,6 +129,11 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
             language = 'en' if notice else source_language(field.detection_text or body, field.language, field.context)
         except (ValueError, RuntimeError):
             continue
+        # Short headings written only in Han characters often read as Japanese,
+        # or as undecided, to the detector. For a Chinese reader, script conversion keeps every
+        # character's meaning, while the Japanese model invents a transliteration.
+        if language in (None, 'ja') and destination in ('zh', 'zh_hant') and HAN_ONLY.fullmatch(field.text):
+            language = 'zh_hant' if chinese_converter('t2s').convert(field.text) != field.text else 'zh'
         if not language:
             continue
         if language == destination:
