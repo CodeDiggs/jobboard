@@ -1,6 +1,7 @@
 import { languages, useLocale, type LanguageChoice } from "../i18n/locale";
 import { useState } from "react";
 import visaUI from "../i18n/visa_ui.json";
+import faqLabels from "../i18n/faq_labels.json";
 import { useAuth } from "../context/auth";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
 
@@ -25,6 +26,7 @@ export default function TopNav({ onHome, onEmployers, onAccount, online, streami
         {Object.entries(languages).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
       </select>
       <a className="text-button" href="/boards/visas">{visaUI[language].directory}</a>
+      <a className="text-button" href="/faq">{faqLabels[language]}</a>
       <button className="text-button employer-link" onClick={onEmployers}>{t("For employers")}</button>
       {publicPreview === false && (user ? <>
         <button className="text-button" onClick={onAccount}>{t("My account")}</button>
