@@ -48,10 +48,14 @@ def place_keys(text):
     return {key(text), key(text.replace("'", "").replace("’", ""))}
 
 
-def workplace(meta, places, expected_country=None):
+def workplace(meta, places, expected_country=None, *, comma_after_employer=False):
     if not meta:
         return False
-    _, separator, location = meta.get_text(" ", strip=True).partition(" · ")
+    text = meta.get_text(" ", strip=True)
+    _, separator, location = text.partition(" · ")
+    if not separator and comma_after_employer:
+        # Since December 2026 the UN widget writes "Organization, City, Country".
+        _, separator, location = text.partition(", ")
     if not separator or re.search(r"\b(?:remote|worldwide|unspecified|not specified)\b", location, re.I):
         return False
     parts = re.split(r"\s*(?:,|·|—)\s*", location)
@@ -75,7 +79,7 @@ def un_deadline(page, code, slug):
     for row in page.select('a.job[href^="https://unvacancies.org/jobs/"]'):
         title = row.select_one(".t")
         date = row.select_one(".dl[title]")
-        if not title or NON_VACANCY.search(title.get_text(" ", strip=True)) or not date or not workplace(row.select_one(".m"), places, code):
+        if not title or NON_VACANCY.search(title.get_text(" ", strip=True)) or not date or not workplace(row.select_one(".m"), places, code, comma_after_employer=True):
             continue
         closing_date = UN_DEADLINE.fullmatch(date["title"].strip())
         if not closing_date:

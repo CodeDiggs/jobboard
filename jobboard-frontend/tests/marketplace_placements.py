@@ -9,7 +9,7 @@ from marketplace_consent import login, register, run_browser_case
 from agreed_client import agreed_client
 from extensions import db
 from models import Job, JobOrigin, PlacementPayment
-from test_marketplace import signed_test_event
+from test_marketplace import open_checkout_session, signed_test_event
 
 
 def draft(api, headers, plan, country, title):
@@ -26,9 +26,7 @@ def confirm_checkout(api, headers, order, receiver):
     key = order["id"]
     live = receiver is not None
     mode = "live" if live else "test"
-    session = dict(id=f"cs_{mode}_{key}", mode="payment", livemode=live, status="open",
-                   url="https://checkout.stripe.com/c/pay/fixture", client_reference_id=key,
-                   metadata={"placement": key, "attempt": "1"})
+    session = open_checkout_session(key, order["amount"], f"cs_{mode}_{key}", live=live)
     paid = {**session, "status": "complete", "payment_status": "paid", "amount_total": order["amount"],
             "currency": "usd", "payment_intent": "pi_" + key}
     with patch("utils.placement_billing.stripe_client") as provider:
@@ -50,6 +48,7 @@ def confirm_checkout(api, headers, order, receiver):
                 assert receiver.post("/api/billing/webhook", **event).status_code == 200
             stripe.checkout.sessions.retrieve.assert_not_called()
         stripe.checkout.sessions.create.assert_called_once()
+    return paid
 
 
 def show_banner(slot, title, count):

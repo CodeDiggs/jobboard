@@ -7,7 +7,7 @@ import sqlite3
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
+from contextlib import closing, redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Event
@@ -26,7 +26,8 @@ from app import create_app
 from extensions import db
 from models import ApplicantResume, EmployerBillingCustomer, Job, JobApplication, Placement, PlacementPayment
 from render_app import create_web_app
-from scripts.check_marketplace_restore import compare_restore
+from scripts.check_marketplace_restore import compare_restore, main as check_restore
+from scripts.count_placement_activity import count_activity
 from utils.local_database import private_database
 
 
@@ -53,6 +54,12 @@ def provider_response(status, body, **headers):
     response.headers.update(headers)
     response._content = json.dumps(body).encode()
     return response
+
+
+def open_checkout_session(key, amount, session_id, *, live=False, url="https://checkout.stripe.com/c/pay/fixture"):
+    return dict(object="checkout.session", id=session_id, livemode=live, mode="payment", status="open",
+                payment_status="unpaid", currency="usd", amount_total=amount, url=url,
+                client_reference_id=key, metadata={"placement": key, "attempt": "1"})
 
 
 class MarketplaceTests(unittest.TestCase):
@@ -83,8 +90,7 @@ class MarketplaceTests(unittest.TestCase):
         return r.json
 
     def checkout(self, order):
-        session = dict(id="cs_test_" + order["id"], livemode=False, mode="payment", status="open", url="https://checkout.stripe.com/c/pay/test",
-                       client_reference_id=order["id"], metadata={"placement": order["id"], "attempt": "1"})
+        session = open_checkout_session(order["id"], order["amount"], "cs_test_" + order["id"])
         with patch("utils.placement_billing.stripe.StripeClient") as client:
             client.return_value.v1.customers.create.return_value.id = "cus_purchaser"
             sessions = client.return_value.v1.checkout.sessions
@@ -247,7 +253,7 @@ class MarketplaceTests(unittest.TestCase):
                 patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
             api = provider.return_value.v1
             api.customers.create.return_value.id = "cus_fixture"
-            checkout = dict(id="cs_test_fixture", livemode=False, status="open", url="https://checkout.stripe.com/c/pay/test")
+            checkout = open_checkout_session(order["id"], order["amount"], "cs_test_fixture")
             api.checkout.sessions.create.return_value.to_dict.return_value = checkout
             refresh = pool.submit(hosted_refresh.refresh_due, app, group="bulk", retry_after=retry)
             self.assertTrue(writing.wait(5))
@@ -298,8 +304,8 @@ class MarketplaceTests(unittest.TestCase):
                 patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
             api = provider.return_value.v1
             api.customers.create.return_value.id = "cus_fixture"
-            api.checkout.sessions.create.return_value.to_dict.return_value = dict(
-                id="cs_test_fixture", livemode=False, status="open", url="https://checkout.stripe.com/c/pay/test")
+            api.checkout.sessions.create.return_value.to_dict.return_value = open_checkout_session(
+                order["id"], order["amount"], "cs_test_fixture")
             writer = pool.submit(replacement)
             self.assertTrue(locked.wait(5))
             self.assertTrue(reader.get("/api/plans").json["checkout_ready"])
@@ -316,8 +322,7 @@ class MarketplaceTests(unittest.TestCase):
         order = self.draft("standard")
         path = f"/api/placements/{order['id']}/checkout"
         customer = provider_response(200, {"object": "customer", "id": "cus_fixture"})
-        opened = provider_response(200, dict(object="checkout.session", id="cs_test_fixture",
-            status="open", livemode=False, url="https://checkout.stripe.com/c/pay/test"))
+        opened = provider_response(200, open_checkout_session(order["id"], order["amount"], "cs_test_fixture"))
         unavailable = provider_response(503, {"error": {"type": "api_error", "message": "Busy"}},
                                         **{"Stripe-Should-Retry": "true"})
 
@@ -371,8 +376,7 @@ class MarketplaceTests(unittest.TestCase):
             key = req.headers["Idempotency-Key"]
             attempts.append((key, req.body))
             if key not in sessions:
-                sessions[key] = dict(object="checkout.session", id="cs_test_lost", livemode=False,
-                                     status="open", url="https://checkout.stripe.com/c/pay/test")
+                sessions[key] = open_checkout_session(order["id"], order["amount"], "cs_test_lost")
                 raise requests.ReadTimeout("The provider saved the session before the response was lost")
             return provider_response(200, sessions[key])
 
@@ -393,15 +397,15 @@ class MarketplaceTests(unittest.TestCase):
                 self.assertEqual(db.session.query(PlacementPayment).count(), 0)
 
     def test_stripe_transport_legacy_parameters_require_a_second_action_for_that_attempt(self):
-        key = self.draft("standard")["id"]
+        order = self.draft("standard")
+        key = order["id"]
         path = f"/api/placements/{key}/checkout"
         with self.app.app_context():
             db.session.get(Placement, key).status = "pending"
             db.session.commit()
         customer = provider_response(200, {"object": "customer", "id": "cus_fixture"})
         conflict = provider_response(400, {"error": {"type": "idempotency_error", "message": "Conflict"}})
-        existing = provider_response(200, dict(object="checkout.session", id="cs_test_existing", livemode=False,
-                                              status="open", url="https://checkout.stripe.com/c/pay/test"))
+        existing = provider_response(200, open_checkout_session(key, order["amount"], "cs_test_existing"))
         with patch.object(requests.adapters.HTTPAdapter, "send", side_effect=[customer, conflict, existing]) as send:
             result = self.client.post(path, headers=self.employer)
             self.assertEqual(result.status_code, 409)
@@ -521,6 +525,55 @@ class MarketplaceTests(unittest.TestCase):
             saved = db.session.get(Placement, order["id"])
             self.assertEqual((saved.title, saved.status), ("Edited", "draft"))
 
+    def test_reviewed_draft_must_match_before_save_or_checkout(self):
+        with patch("utils.placement_billing.stripe_client") as provider:
+            for plan, changes in (
+                ("standard", {"description": "Revised duties", "salary_text": "USD 72,000"}),
+                ("sponsor", {"url": "https://sponsor.example/new"}),
+            ):
+                with self.subTest(plan=plan):
+                    draft = self.draft(plan)
+                    path = "/api/placements/" + draft["id"]
+                    original = {**self.employer, "If-Match": f'"{draft["draft_version"]}"'}
+                    updated = self.client.put(path, headers=original, json={**draft, **changes})
+                    self.assertEqual(updated.status_code, 200)
+                    self.assertNotEqual(updated.json["draft_version"], draft["draft_version"])
+                    stale = self.client.put(path, headers=original, json={**draft, "title": "Older tab"})
+                    self.assertEqual(stale.status_code, 412)
+                    for tag in (original["If-Match"], f'W/"{updated.json["draft_version"]}"'):
+                        refused = self.client.post(path + "/checkout", headers={**self.employer, "If-Match": tag})
+                        self.assertEqual(refused.status_code, 412)
+                        self.assertNotIn("url", refused.json)
+                    rows = self.client.get("/api/placements", headers=self.employer).json
+                    self.assertEqual(next(row for row in rows if row["id"] == draft["id"]), updated.json)
+                    self.assertEqual(updated.json["status"], "draft")
+            provider.assert_not_called()
+        with self.app.app_context():
+            self.assertEqual(EmployerBillingCustomer.query.count(), 0)
+
+    def test_edit_cannot_overwrite_a_change_committed_while_waiting(self):
+        draft = self.draft("standard")
+        app = self.hosted_app()
+        client = agreed_client(app)
+        editing = Event()
+        with app.app_context():
+            @event.listens_for(db.engine, "before_cursor_execute")
+            def observe(connection, cursor, statement, params, context, many):
+                if statement.lower().startswith("update placement set"):
+                    editing.set()
+
+        headers = {**self.employer, "If-Match": f'"{draft["draft_version"]}"'}
+        with ThreadPoolExecutor(1) as pool:
+            with closing(sqlite3.connect(Path(self.temp.name) / "test.db")) as writer, writer:
+                writer.execute("UPDATE placement SET description = 'New duties' WHERE id = ?", (draft["id"],))
+                future = pool.submit(client.put, "/api/placements/" + draft["id"], headers=headers,
+                                     json={**draft, "title": "Older tab"})
+                self.assertTrue(editing.wait(3))
+            self.assertEqual(future.result(timeout=5).status_code, 409)
+        saved, = self.client.get("/api/placements", headers=self.employer).json
+        self.assertEqual((saved["title"], saved["description"], saved["status"]),
+                         (draft["title"], "New duties", "draft"))
+
     def test_webhook_retry_after_catalog_write_and_worker_replacement(self):
         order = self.draft("standard")
         paid = self.checkout(order)
@@ -560,6 +613,63 @@ class MarketplaceTests(unittest.TestCase):
             self.assertEqual(restored.status, "reversed")
             self.assertIsNone(restored.job_id)
             self.assertTrue(db.session.get(PlacementPayment, paid["payment_intent"]).reversed)
+
+    def test_new_checkout_rejects_wrong_order_before_saving_the_session(self):
+        order = self.draft("standard")
+        other = self.draft("standard")
+        path = f"/api/placements/{order['id']}/checkout"
+        existing = self.checkout(other)
+        wrong = open_checkout_session(other["id"], other["amount"], existing["id"])
+        right = open_checkout_session(order["id"], order["amount"], "cs_test_right")
+        with patch("utils.placement_billing.stripe_client") as provider:
+            api = provider.return_value.v1
+            sessions = api.checkout.sessions
+            sessions.create.return_value.to_dict.side_effect = [wrong, right]
+            response = self.client.post(path, headers=self.employer)
+            self.assertEqual(response.status_code, 409)
+            self.assertNotIn("url", response.json)
+            sessions.create.assert_called_once()
+            with self.app.app_context():
+                pending = db.session.get(Placement, order["id"])
+                self.assertEqual((pending.status, pending.session_id, pending.attempt), ("pending", None, 1))
+                untouched = db.session.get(Placement, other["id"])
+                self.assertEqual((untouched.status, untouched.session_id), ("pending", existing["id"]))
+            self.assertEqual(self.client.post(path, headers=self.employer).json, {"url": right["url"]})
+            first, retry = sessions.create.call_args_list
+            self.assertEqual(first, retry)
+            api.customers.create.assert_not_called()
+            sessions.retrieve.assert_not_called()
+
+    def test_resume_checks_open_checkout_terms_and_identity_before_returning_a_link(self):
+        order = self.draft("standard")
+        key = order["id"]
+        path = f"/api/placements/{key}/checkout"
+        saved = self.checkout(order)
+        opened = open_checkout_session(key, order["amount"], saved["id"])
+        mismatches = [
+            {"client_reference_id": "other"}, {"metadata": {"placement": "other", "attempt": "1"}},
+            {"metadata": {"placement": key, "attempt": "2"}}, {"metadata": None}, {"metadata": ["invalid"]},
+            {"mode": "subscription"}, {"currency": "eur"}, {"amount_total": order["amount"] + 1},
+            {"amount_total": None}, {"amount_total": float(order["amount"])},
+            {"payment_status": "paid"}, {"payment_status": "no_payment_required"},
+        ]
+        with patch("utils.placement_billing.stripe_client") as provider:
+            sessions = provider.return_value.v1.checkout.sessions
+            for changes in mismatches:
+                with self.subTest(changes=changes):
+                    sessions.retrieve.return_value.to_dict.return_value = {**opened, **changes}
+                    response = self.client.post(path, headers=self.employer)
+                    self.assertEqual(response.status_code, 409)
+                    self.assertNotIn("url", response.json)
+                    self.assertNotIn(opened["id"], response.get_data(as_text=True))
+            sessions.retrieve.return_value.to_dict.return_value = opened
+            self.assertEqual(self.client.post(path, headers=self.employer).json, {"url": opened["url"]})
+            self.assertEqual(sessions.retrieve.call_count, len(mismatches) + 1)
+            sessions.create.assert_not_called()
+        with self.app.app_context():
+            row = db.session.get(Placement, key)
+            self.assertEqual((row.status, row.attempt, row.session_id, row.job_id), ("pending", 1, saved["id"], None))
+            self.assertEqual(PlacementPayment.query.count(), 0)
 
     def test_resume_saved_checkout_while_catalog_transaction_is_open(self):
         order = self.draft("standard")
@@ -633,6 +743,206 @@ class MarketplaceTests(unittest.TestCase):
         self.event("checkout.session.async_payment_succeeded", paid2)
         self.event("checkout.session.async_payment_failed", {**paid2, "payment_status": "unpaid"})
         self.assertEqual(len(self.client.get("/api/banners").json), 1)
+
+    def pending_without_session(self):
+        # Simulate a snapshot taken between reservation and saving the provider response.
+        order = self.draft("spotlight")
+        paid = self.checkout(order)
+        with self.app.app_context():
+            db.session.get(Placement, order["id"]).session_id = None
+            db.session.commit()
+        return order, paid, {**paid, "payment_status": "unpaid"}
+
+    def test_delayed_confirmation_recovers_the_original_session_without_a_new_checkout(self):
+        order, paid, waiting = self.pending_without_session()
+        path = f"/api/placements/{order['id']}/checkout"
+        for mismatch in ({"currency": "eur"}, {"amount_total": order["amount"] + 1}, {"status": "open"},
+                         {"client_reference_id": "other"}, {"mode": "setup"}, {"id": ""},
+                         {"metadata": {"placement": order["id"], "attempt": "2"}}):
+            self.event("checkout.session.completed", {**waiting, **mismatch})
+        with self.app.app_context():
+            self.assertIsNone(db.session.get(Placement, order["id"]).session_id)
+        self.event("checkout.session.completed", waiting)
+        self.event("checkout.session.completed", waiting)
+        self.event("checkout.session.completed", {**waiting, "id": "cs_test_different"})
+        with self.app.app_context():
+            row = db.session.get(Placement, order["id"])
+            self.assertEqual((row.status, row.session_id, row.payment_intent, row.job_id),
+                             ("pending", paid["id"], None, None))
+            self.assertEqual(PlacementPayment.query.count(), 0)
+        with patch("utils.placement_billing.stripe_client") as provider:
+            sessions = provider.return_value.v1.checkout.sessions
+            sessions.retrieve.return_value.to_dict.return_value = waiting
+            result = self.client.post(path, headers=self.employer)
+            self.assertEqual(result.status_code, 200)
+            self.assertEqual(set(result.json), {"message", "checkout_attempt"})
+            sessions.retrieve.assert_called_once_with(paid["id"])
+            sessions.create.assert_not_called()
+        self.assertEqual(self.client.get("/api/banners").json, [])
+        for _ in range(2):
+            self.event("checkout.session.async_payment_succeeded", paid)
+        self.event("checkout.session.completed", waiting)
+        self.assertEqual(len(self.client.get("/api/banners").json), 1)
+        with self.app.app_context():
+            self.assertEqual(PlacementPayment.query.count(), 1)
+            self.assertEqual(Job.query.count(), 2)  # The paid listing and the pre-existing vacancy.
+
+    def test_processing_response_persists_session_and_failure_reopens_once(self):
+        order, _, waiting = self.pending_without_session()
+        path = f"/api/placements/{order['id']}/checkout"
+        with patch("utils.placement_billing.stripe_client") as provider:
+            sessions = provider.return_value.v1.checkout.sessions
+            sessions.create.return_value.to_dict.return_value = waiting
+            sessions.retrieve.return_value.to_dict.return_value = waiting
+            for _ in range(2):
+                result = self.client.post(path, headers=self.employer)
+                self.assertIn("processing", result.json["message"])
+            sessions.create.assert_called_once()
+            sessions.retrieve.assert_called_once_with(waiting["id"])
+        for _ in range(2):
+            self.event("checkout.session.async_payment_failed", waiting)
+        self.event("checkout.session.completed", waiting)
+        with self.app.app_context():
+            row = db.session.get(Placement, order["id"])
+            self.assertEqual((row.status, row.session_id, row.attempt), ("draft", None, 2))
+            self.assertEqual(PlacementPayment.query.count(), 0)
+
+    def test_overlapping_open_response_cannot_replace_recovered_processing_session(self):
+        order, paid, waiting = self.pending_without_session()
+        body = self.event_body("checkout.session.completed", waiting)
+        with patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
+            def late_response():
+                future = pool.submit(self.app.test_client().post, "/api/billing/webhook", **body)
+                self.assertEqual(future.result(timeout=5).status_code, 200)
+                return {**waiting, "id": "cs_test_other", "status": "open"}
+
+            sessions = provider.return_value.v1.checkout.sessions
+            sessions.create.return_value.to_dict.side_effect = late_response
+            result = self.client.post(f"/api/placements/{order['id']}/checkout", headers=self.employer)
+            self.assertEqual(result.status_code, 409)
+            self.assertNotIn("url", result.json)
+        self.event("checkout.session.async_payment_succeeded", paid)
+        self.assertEqual(len(self.client.get("/api/banners").json), 1)
+
+    def test_late_payment_cannot_replace_a_different_session_or_leave_an_orphan_marker(self):
+        order, paid, _ = self.pending_without_session()
+        app = self.hosted_app()
+        locking = Event()
+        with app.app_context():
+            @event.listens_for(db.engine, "before_cursor_execute")
+            def observe(connection, cursor, statement, params, context, many):
+                if statement.lower().startswith("update placement_payment set"):
+                    locking.set()
+
+        body = self.event_body("checkout.session.async_payment_succeeded", paid)
+        path = Path(self.temp.name) / "test.db"
+        with ThreadPoolExecutor(1) as pool:
+            with closing(sqlite3.connect(path)) as writer, writer:
+                writer.execute("UPDATE placement SET session_id = 'cs_test_current' WHERE id = ?", (order["id"],))
+                future = pool.submit(app.test_client().post, "/api/billing/webhook", **body)
+                self.assertTrue(locking.wait(3))
+            self.assertEqual(future.result(timeout=5).status_code, 200)
+        with self.app.app_context():
+            row = db.session.get(Placement, order["id"])
+            self.assertEqual((row.status, row.session_id, row.payment_intent, row.job_id),
+                             ("pending", "cs_test_current", None, None))
+            self.assertEqual(PlacementPayment.query.count(), 0)
+        report = count_activity(path, 0, int(time.time()) + 1, include_confirmations=True)
+        self.assertEqual(sum(report.values()), 1)  # Only the original order.
+
+    def test_stale_checkout_feedback_is_suppressed_during_delayed_payment(self):
+        order = self.draft("standard")
+        paid = self.checkout(order)
+        waiting = {**paid, "payment_status": "unpaid"}
+        with patch("utils.placement_billing.stripe_client") as provider, ThreadPoolExecutor(1) as pool:
+            sessions = provider.return_value.v1.checkout.sessions
+            path = f"/api/placements/{order['id']}/checkout"
+            for incorrect in ({**waiting, "id": "cs_test_other"}, {**paid, "amount_total": 1},
+                              {**waiting, "client_reference_id": "other"}):
+                sessions.retrieve.return_value.to_dict.return_value = incorrect
+                self.assertEqual(self.client.post(path, headers=self.employer).status_code, 409)
+
+            def settle_before_response():
+                body = self.event_body("checkout.session.async_payment_succeeded", paid)
+                future = pool.submit(self.app.test_client().post, "/api/billing/webhook", **body)
+                self.assertEqual(future.result(timeout=5).status_code, 200)
+                return waiting
+
+            sessions.retrieve.return_value.to_dict.side_effect = settle_before_response
+            result = self.client.post(path, headers=self.employer)
+            self.assertEqual(result.status_code, 409)
+            self.assertNotIn("checkout_attempt", result.json)
+            sessions.create.assert_not_called()
+        self.assertEqual(self.client.get("/api/placements", headers=self.employer).json[0]["status"], "active")
+
+    def test_checkout_feedback_follows_the_pending_attempt_only(self):
+        order = self.draft("standard")
+        self.assertIsNone(order["checkout_attempt"])
+        path = f'/api/placements/{order["id"]}/checkout'
+        other = self.register("another-employer", "employer")
+
+        def current():
+            row, = self.client.get("/api/placements", headers=self.employer).json
+            self.assertFalse({"session_id", "payment_intent"} & row.keys())
+            return row["status"], row["checkout_attempt"]
+
+        paid = self.checkout(order)
+        self.assertEqual(current(), ("pending", 1))
+        self.assertEqual(self.client.get("/api/placements", headers=other).json, [])
+        self.assertEqual(self.client.post(path, headers=other).status_code, 404)
+        with patch("utils.placement_billing.stripe_client") as provider:
+            sessions = provider.return_value.v1.checkout.sessions
+            waiting = {**paid, "payment_status": "unpaid"}
+            sessions.retrieve.return_value.to_dict.return_value = waiting
+            first = self.client.post(path, headers=self.employer).json
+            self.assertEqual(set(first), {"checkout_attempt", "message"})
+            self.assertEqual(first["checkout_attempt"], 1)
+            self.event("checkout.session.async_payment_failed", waiting)
+            self.assertEqual(current(), ("draft", None))
+            second = {**paid, "id": "cs_test_retry", "payment_intent": "pi_retry",
+                      "metadata": {"placement": order["id"], "attempt": "2"}}
+            sessions.create.return_value.to_dict.return_value = {**second, "status": "open", "payment_status": "unpaid"}
+            self.assertEqual(self.client.post(path, headers=self.employer).json, {"url": second["url"]})
+            self.assertEqual(current(), ("pending", 2))
+            sessions.retrieve.return_value.to_dict.return_value = second
+            done = self.client.post(path, headers=self.employer).json
+            self.assertEqual(set(done), {"checkout_attempt", "message"})
+            self.assertEqual(done["checkout_attempt"], 2)
+            self.assertEqual(current(), ("active", None))
+            sessions.create.assert_called_once()
+
+    def test_confirmation_window_includes_a_previously_saved_draft_once(self):
+        self.app.config["JOBBOARD_ENV"] = "production"
+        order = self.draft("standard")
+        with self.app.app_context():
+            saved = db.session.get(Placement, order["id"])
+            saved.created_at -= 86400
+            db.session.commit()
+            created = saved.created_at
+        paid = self.checkout(order)
+        database = Path(self.temp.name) / "test.db"
+
+        def report(second):
+            return count_activity(database, second, second + 1, include_confirmations=True)
+
+        self.event("checkout.session.completed", {**paid, "payment_status": "unpaid"})
+        self.assertEqual(report(created), dict(retained_placements=1, live_unreversed=0, live_reversed=0,
+                                               test_unreversed=0, test_reversed=0))
+        for _ in range(2):
+            self.event("checkout.session.async_payment_succeeded", paid)
+        with self.app.app_context():
+            start = db.session.get(Placement, order["id"]).starts_at
+        self.assertGreater(start, created)
+        expected = dict(retained_placements=0, live_unreversed=0, live_reversed=0,
+                        test_unreversed=1, test_reversed=0)
+        self.assertEqual(report(start), expected)
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": False})
+        self.assertEqual(report(start), expected)
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": True})
+        self.event("checkout.session.async_payment_succeeded", paid)
+        self.assertEqual(report(start), {**expected, "test_unreversed": 0, "test_reversed": 1})
+        self.assertEqual(report(created)["test_reversed"], 0)
+        self.assertEqual(self.client.get("/api/banners").json, [])
 
     def test_live_checkout_requires_the_mode_the_employer_reviewed(self):
         order = self.draft("standard")
@@ -766,10 +1076,240 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual(self.client.get(download, headers=self.employer).status_code, 404)
         self.assertEqual(self.client.get(applications, headers=self.employer).json, [])
 
+    def snapshot(self, path):
+        source_path = Path(self.temp.name) / "test.db"
+        with closing(sqlite3.connect(source_path.as_uri() + "?mode=ro", uri=True)) as source:
+            with closing(sqlite3.connect(path)) as dest:
+                source.backup(dest)
+
+    def check_restore_counts(self, expected, *options):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        before = [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)]
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = check_restore(["--reference", str(reference), "--candidate", str(candidate), *options])
+        self.assertEqual((code, err.getvalue()), (int(bool(expected)), ""))
+        self.assertEqual(before, [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)])
+        counts = {}
+        for line in out.getvalue().splitlines():
+            self.assertRegex(line, r"^(reference|candidate)_[a-z_]+=[0-9]+$")
+            name, value = line.split("=")
+            counts[name] = int(value)
+        self.assertEqual({k: v for k, v in counts.items() if v}, expected)
+        return counts
+
+    def test_restore_preserves_purchases_and_reports_only_counts(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        paid = self.checkout(self.draft("spotlight"))
+        self.snapshot(candidate)
+        self.event("checkout.session.completed", paid)
+        self.snapshot(reference)
+        check = self.check_restore_counts
+
+        # The old backup still has a pending order. Neither copy has a reversal or an application.
+        check({"reference_only_unreversed_payments": 1, "reference_only_paid_placements": 1})
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": False})
+        self.event("checkout.session.completed", paid)
+        self.snapshot(candidate)
+        check({})
+        with closing(sqlite3.connect(candidate)) as copy:
+            copy.execute("DELETE FROM placement_payment")
+            copy.commit()
+        check({"reference_only_unreversed_payments": 1})
+
+        for change in (
+            "UPDATE placement SET owner_id = owner_id + 1",
+            "UPDATE placement SET amount = amount + 1",
+            "UPDATE placement SET days = days - 1",
+            "UPDATE placement SET session_id = 'different-session'",
+            "UPDATE placement SET payment_intent = 'different-intent'",
+            "DELETE FROM job WHERE id IN (SELECT job_id FROM placement)",
+            "DELETE FROM job_deadline",
+            "UPDATE job_deadline SET expires_at = expires_at + 1",
+        ):
+            with self.subTest(change=change):
+                self.snapshot(candidate)
+                with closing(sqlite3.connect(candidate)) as copy:
+                    copy.execute(change)
+                    copy.commit()
+                check({"reference_only_paid_placements": 1, "candidate_only_paid_placements": 1})
+
+    def test_restore_checks_pending_checkout_identity_terms_and_content(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        order = self.draft("standard")
+        self.checkout(order)
+        self.draft("spotlight")
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        option = "--include-pending-checkouts"
+        self.assertIn("candidate_only_pending_checkouts", self.check_restore_counts({}, option))
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            copy.execute("UPDATE placement SET title='Unrelated edit' WHERE status='draft'")
+        self.check_restore_counts({}, option)
+        for change in ("owner_id=owner_id+1", "session_id='cs_live_different'", "attempt=attempt+1",
+                       "amount=amount+1", "days=days-1", "plan='featured'", "country='CA'",
+                       "title='Other'", "description='Changed'", "salary_text=NULL"):
+            with self.subTest(change=change):
+                self.snapshot(candidate)
+                with closing(sqlite3.connect(candidate)) as copy, copy:
+                    self.assertEqual(copy.execute("UPDATE placement SET " + change + " WHERE status='pending'").rowcount, 1)
+                self.assertNotIn("candidate_only_pending_checkouts", self.check_restore_counts({}))
+                self.check_restore_counts({"candidate_only_pending_checkouts": 1,
+                                           "reference_only_pending_checkouts": 1}, option, "--include-listing-content")
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            copy.execute("UPDATE placement SET status='draft', session_id=NULL WHERE status='pending'")
+        self.check_restore_counts({"reference_only_pending_checkouts": 1}, option)
+
+    def test_restore_flags_missing_pending_session_until_signed_recovery(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        _, paid, waiting = self.pending_without_session()
+        option = "--include-pending-checkouts"
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        self.check_restore_counts({})
+        self.check_restore_counts({"reference_pending_review": 1, "candidate_pending_review": 1}, option)
+        self.event("checkout.session.completed", waiting)
+        self.snapshot(reference)
+        self.check_restore_counts({"candidate_pending_review": 1, "reference_only_pending_checkouts": 1,
+                                   "candidate_only_pending_checkouts": 1}, option)
+        self.snapshot(candidate)
+        self.check_restore_counts({}, option)
+        self.event("checkout.session.async_payment_succeeded", paid)
+        self.snapshot(reference)
+        self.check_restore_counts({"candidate_only_pending_checkouts": 1, "reference_only_unreversed_payments": 1,
+                                   "reference_only_paid_placements": 1, "reference_only_paid_listing_content": 1},
+                                  option, "--include-listing-content")
+        self.snapshot(candidate)
+        self.check_restore_counts({}, option, "--include-listing-content")
+
+    def test_restore_identical_pending_rows_can_still_need_review(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        self.checkout(self.draft("sponsor", ""))
+        for change in ("session_id=''", "session_id='unknown'", "attempt=0", "payment_intent='pi_unmatched'",
+                       "starts_at=1", "ends_at=1", "job_id=1"):
+            with self.subTest(change=change):
+                for path in (reference, candidate):
+                    self.snapshot(path)
+                    with closing(sqlite3.connect(path)) as copy, copy:
+                        self.assertEqual(copy.execute("UPDATE placement SET " + change).rowcount, 1)
+                self.check_restore_counts({"reference_pending_review": 1, "candidate_pending_review": 1},
+                                          "--include-pending-checkouts")
+
+    def test_restore_checks_paid_content_separately_from_purchases(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        for order in (self.draft("spotlight"), self.draft("sponsor", "")):
+            self.event("checkout.session.completed", self.checkout(order))
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        option = "--include-listing-content"
+        self.assertIn("candidate_only_paid_listing_content", self.check_restore_counts({}, option))
+        changed = {"candidate_only_paid_listing_content": 1, "reference_only_paid_listing_content": 1}
+        for change in (
+            "UPDATE job SET title='Different' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE job SET description='Different' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE job SET region='West' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE job SET country='Germany' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE job SET apply_url='https://different.example/' WHERE id IN (SELECT job_id FROM placement)",
+            "UPDATE placement SET salary_text=NULL WHERE plan='spotlight'",
+            "UPDATE placement SET title='Different' WHERE plan='spotlight'",
+            "UPDATE placement SET company='Different' WHERE plan='sponsor'",
+            "UPDATE placement SET description='Different' WHERE plan='sponsor'",
+            "INSERT INTO job_origin(job_id,source,external_id,active) "
+            "SELECT job_id,'platsbanken','fixture',0 FROM placement WHERE plan='spotlight'",
+        ):
+            with self.subTest(change=change):
+                self.snapshot(candidate)
+                with closing(sqlite3.connect(candidate)) as copy, copy:
+                    self.assertEqual(copy.execute(change).rowcount, 1)
+                self.assertNotIn("candidate_only_paid_listing_content", self.check_restore_counts({}))
+                self.check_restore_counts(changed, option)
+
+        # An existing source can hide a previously visible job without changing its name.
+        for path, active in ((reference, 1), (candidate, 0)):
+            self.snapshot(path)
+            with closing(sqlite3.connect(path)) as copy, copy:
+                copy.execute("INSERT INTO job_origin(job_id,source,external_id,active) "
+                             "SELECT job_id,'platsbanken','fixture',? FROM placement WHERE plan='spotlight'",
+                             (active,))
+        self.check_restore_counts(changed, option)
+
+    def test_restore_limits_additional_locations_and_support_to_paid_listings(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        self.event("checkout.session.completed", self.checkout(self.draft("spotlight")))
+        self.draft("standard")
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        option = "--include-listing-content"
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            self.assertEqual(copy.execute("UPDATE placement SET title='Edited draft' WHERE status='draft'").rowcount, 1)
+            self.assertEqual(copy.execute("UPDATE job SET title='Unrelated' WHERE title='Legacy vacancy'").rowcount, 1)
+            copy.execute("INSERT INTO job_place(job_id,country,region) "
+                         "SELECT id,'Germany','Berlin' FROM job WHERE title='Unrelated'")
+            copy.execute("INSERT INTO job_support_fact(job_id,kind) SELECT id,'fixture' FROM job WHERE title='Unrelated'")
+        self.check_restore_counts({}, option)
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            copy.executemany("INSERT INTO job_place(job_id,country,region) "
+                             "SELECT job_id,'Germany',? FROM placement WHERE plan='spotlight'",
+                             [("Berlin",), ("Bonn",)])
+            copy.execute("INSERT INTO job_support_fact(job_id,kind) "
+                         "SELECT job_id,'fixture' FROM placement WHERE plan='spotlight'")
+            copy.execute("DELETE FROM placement_payment")
+        self.check_restore_counts({"candidate_only_paid_listing_places": 2,
+                                   "candidate_only_paid_listing_support": 1,
+                                   "reference_only_unreversed_payments": 1}, option)
+
+    def test_restore_missing_content_table_fails_only_when_requested(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        self.snapshot(reference)
+        self.snapshot(candidate)
+        with closing(sqlite3.connect(candidate)) as copy, copy:
+            copy.execute("DROP TABLE job_origin")
+        self.check_restore_counts({})
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = check_restore(["--reference", str(reference), "--candidate", str(candidate),
+                                  "--include-listing-content"])
+        self.assertEqual((code, out.getvalue()), (2, ""))
+        self.assertEqual(err.getvalue().strip(), "Could not read the Marketplace tables from both snapshots.")
+
+    def test_restore_distinguishes_sponsor_closure_and_private_test_orders(self):
+        folder = Path(self.temp.name)
+        reference, candidate = folder / "verified copy.db", folder / "candidate.db"
+        sponsor = self.draft("sponsor", "")
+        self.event("checkout.session.completed", self.checkout(sponsor))
+        self.app.config["JOBBOARD_ENV"] = "production"
+        self.event("checkout.session.completed", self.checkout(self.draft("standard")))
+        self.snapshot(candidate)
+        closed = self.client.post(f"/api/placements/{sponsor['id']}/close", headers=self.employer)
+        self.assertEqual(closed.status_code, 200)
+        self.snapshot(reference)
+        changed = {"reference_only_paid_placements": 1, "candidate_only_paid_placements": 1}
+        self.assertEqual({k: v for k, v in compare_restore(reference, candidate).items() if v}, changed)
+        self.snapshot(candidate)
+        self.assertFalse(any(compare_restore(reference, candidate).values()))
+        for change in ("UPDATE placement SET country = 'JP' WHERE status = 'closed'",
+                       "UPDATE placement SET url = 'https://different.example/' WHERE status = 'closed'",
+                       "UPDATE placement SET status = 'active' WHERE status = 'test_paid'"):
+            with self.subTest(change=change):
+                self.snapshot(candidate)
+                with closing(sqlite3.connect(candidate)) as copy:
+                    copy.execute(change)
+                    copy.commit()
+                self.assertEqual({k: v for k, v in compare_restore(reference, candidate).items() if v}, changed)
+
     def test_restore_withdrawal_and_payment_reversal(self):
         order = self.draft("spotlight")
         paid = self.checkout(order)
         self.event("checkout.session.completed", paid)
+        _, _, waiting = self.pending_without_session()
         job = self.client.get("/api/banners").json[0]["job_id"]
         control = self.register("still-consenting", "seeker")
         applications = f"/api/placements/{order['id']}/applications"
@@ -782,16 +1322,12 @@ class MarketplaceTests(unittest.TestCase):
             return sent.json["id"]
 
         withdrawn, retained = submit(self.seeker, 1), submit(control, 2)
+        withdrawn_file = f"{applications}/{withdrawn}/resume"
         control_file = f"{applications}/{retained}/resume"
         expected_pdf = self.client.get(control_file, headers=self.employer).data
         self.assertTrue(expected_pdf.startswith(b"%PDF-"))
         folder = Path(self.temp.name)
         reference, candidate = folder / "verified copy.db", folder / "candidate.db"
-
-        def snapshot(path):
-            with closing(sqlite3.connect((folder / "test.db").as_uri() + "?mode=ro", uri=True)) as source:
-                with closing(sqlite3.connect(path)) as dest:
-                    source.backup(dest)
 
         def apply_changes(client):
             response = client.delete("/api/me/applications/" + withdrawn, headers=self.seeker)
@@ -799,26 +1335,33 @@ class MarketplaceTests(unittest.TestCase):
             refund = {"refunded": True, "payment_intent": paid["payment_intent"]}
             for kind, obj in (("charge.refunded", refund), ("charge.refunded", refund),
                               ("checkout.session.completed", paid),
+                              ("checkout.session.completed", waiting),
                               ("charge.dispute.created", {"payment_intent": "pi_fixture_unfulfilled"})):
                 self.assertEqual(client.post("/api/billing/webhook", **signed_test_event(kind, obj)).status_code, 200)
 
-        snapshot(candidate)
+        self.snapshot(candidate)
         apply_changes(self.client)
-        snapshot(reference)
-        before = [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)]
-        differences = compare_restore(reference, candidate)
-        self.assertEqual({k: v for k, v in differences.items() if v}, {
+        self.snapshot(reference)
+        changes = {
             "candidate_only_application_grants": 1,
+            "candidate_only_unreversed_payments": 1,
+            "candidate_only_paid_placements": 1,
             "reference_only_reversed_payments": 2,
             "reference_only_reversed_placements": 1,
-        })
-        self.assertEqual(before, [hashlib.sha256(p.read_bytes()).digest() for p in (reference, candidate)])
+        }
+        self.check_restore_counts(changes)
+        options = ("--include-listing-content", "--include-pending-checkouts")
+        self.check_restore_counts({**changes, "candidate_only_paid_listing_content": 1,
+                                   "candidate_only_pending_checkouts": 1, "reference_only_pending_checkouts": 1,
+                                   "candidate_pending_review": 1}, *options)
 
         restored = create_app({**self.app.config, "SQLALCHEMY_DATABASE_URI": "sqlite:///" + str(candidate)})
         client = agreed_client(restored)
+        # An isolated pre-withdrawal copy still grants access until the later changes are replayed.
+        self.assertEqual(client.get(withdrawn_file, headers=self.employer).status_code, 200)
         apply_changes(client)
-        self.assertFalse(any(compare_restore(reference, candidate).values()))
-        self.assertEqual(client.get(f"{applications}/{withdrawn}/resume", headers=self.employer).status_code, 404)
+        self.check_restore_counts({}, *options)
+        self.assertEqual(client.get(withdrawn_file, headers=self.employer).status_code, 404)
         self.assertEqual(client.get(control_file, headers=self.employer).data, expected_pdf)
         self.assertEqual(client.get(f"/api/jobs/{job}").status_code, 404)
         self.assertEqual(client.get("/api/banners").json, [])

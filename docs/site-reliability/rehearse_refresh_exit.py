@@ -79,6 +79,8 @@ def check(case):
         api = stripe.return_value.v1
         api.customers.create.return_value.id = "cus_test_fixture"
         api.checkout.sessions.create.return_value.to_dict.return_value = dict(
+            mode="payment", payment_status="unpaid", currency="usd", amount_total=order["amount"],
+            client_reference_id=order["id"], metadata={"placement": order["id"], "attempt": "1"},
             id="cs_test_fixture", livemode=False, status="open", url="https://checkout.stripe.com/c/pay/fixture")
         child.start()
         try:
