@@ -909,9 +909,13 @@ def institutional_role(role, target):
 
 # EEAS delegations publish locally recruited posts as "ROLE - LOCAL AGENT
 # GROUP III". Local Agent is an EU staff category, not a sales agent, and
-# the group is its grade. Match only the complete short form.
+# the group is its grade. Some delegations (Jordan) write the long form
+# "ROLE LOCAL AGENT GROUP I JOB POSITION NUMBER 231201– UNIT SECTION". Match
+# only these complete forms, with a reviewed role and, when named, a reviewed unit.
 EEAS_LOCAL_AGENT = re.compile(
-    r"(?P<role>[A-Za-z][A-Za-z ]{1,60}?)\s+[-–—]\s+LOCAL AGENT GROUP (?P<grade>I|II|III|IV|V|VI)", re.I)
+    r"(?P<role>[A-Za-z][A-Za-z ]{1,60}?)\s+(?:[-–—]\s+)?LOCAL AGENT GROUP (?P<grade>I|II|III|IV|V|VI)"
+    r"(?:\s+JOB POSITION NUMBER\s+(?P<number>[0-9]{3,8}))?"
+    r"(?:\s*[-–—]\s*(?P<unit>[A-Za-z][A-Za-z &,]{2,80}?)\s+SECTION)?", re.I)
 
 
 def eeas_local_agent_title(field, target):
@@ -928,6 +932,13 @@ def eeas_local_agent_title(field, target):
     if role is None:
         return None
     value = INSTITUTIONAL_TERMS['local_agent'][target].format(role=role, grade=match['grade'].upper())
+    if match['unit']:
+        unit = INSTITUTIONAL_TERMS['units'].get(occupation_key(match['unit'].replace('&', ' and ').replace(',', ' and ')))
+        if unit is None:
+            return None
+        value += ' · ' + unit[target]
+    if match['number']:
+        value += ' · ' + INSTITUTIONAL_TERMS['position_number'][target].format(number=match['number'])
     return value if facts_preserved(field.text, value) else None
 
 
