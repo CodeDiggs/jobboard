@@ -1958,5 +1958,251 @@
     "ja": "診療放射線技師",
     "zh-Hans": "放射诊断技师",
     "zh-Hant": "放射診斷技術師"
+  },
+  "Office manager": {
+    "cs": "Vedoucí kanceláře",
+    "de": "Büroleitung",
+    "es": "Responsable de oficina",
+    "fr": "Responsable de bureau",
+    "ms": "Pengurus pejabat",
+    "vi": "Quản lý văn phòng",
+    "ja": "オフィスマネージャー",
+    "zh-Hans": "办公室经理",
+    "zh-Hant": "辦公室經理"
+  },
+  "Business support officer": {
+    "cs": "Referent administrativní podpory",
+    "de": "Fachkraft für Verwaltungsunterstützung",
+    "es": "Técnico de apoyo administrativo",
+    "fr": "Chargé de soutien administratif",
+    "ms": "Pegawai sokongan perniagaan",
+    "vi": "Nhân viên hỗ trợ nghiệp vụ",
+    "ja": "業務サポート担当",
+    "zh-Hans": "业务支持专员",
+    "zh-Hant": "業務支援專員"
+  },
+  "Bartender": {
+    "cs": "Barman",
+    "de": "Barkeeper",
+    "es": "Camarero de barra",
+    "fr": "Barman",
+    "ms": "Pelayan bar",
+    "vi": "Nhân viên pha chế (bartender)",
+    "ja": "バーテンダー",
+    "zh-Hans": "调酒师",
+    "zh-Hant": "調酒師"
+  },
+  "Finance assistant": {
+    "cs": "Asistent pro finance",
+    "de": "Finanzassistenz",
+    "es": "Auxiliar de finanzas",
+    "fr": "Assistant financier",
+    "ms": "Pembantu kewangan",
+    "vi": "Trợ lý tài chính",
+    "ja": "経理アシスタント",
+    "zh-Hans": "财务助理",
+    "zh-Hant": "財務助理"
+  },
+  "School administrator": {
+    "cs": "Administrativní pracovník školy",
+    "de": "Schulverwaltungskraft",
+    "es": "Administrativo escolar",
+    "fr": "Agent administratif scolaire",
+    "ms": "Pentadbir sekolah",
+    "vi": "Nhân viên hành chính trường học",
+    "ja": "学校事務職員",
+    "zh-Hans": "学校行政人员",
+    "zh-Hant": "學校行政人員"
+  },
+  "School business manager": {
+    "cs": "Ekonomický a provozní manažer školy",
+    "de": "Schulverwaltungsleitung",
+    "es": "Gerente administrativo de centro escolar",
+    "fr": "Responsable administratif et financier d’établissement scolaire",
+    "ms": "Pengurus pentadbiran dan kewangan sekolah",
+    "vi": "Quản lý hành chính – tài chính trường học",
+    "ja": "学校事務長",
+    "zh-Hans": "学校行政与财务经理",
+    "zh-Hant": "學校行政與財務經理"
+  },
+  "Registered nurse": {
+    "cs": "Registrovaná všeobecná sestra",
+    "de": "Examinierte Pflegefachkraft",
+    "es": "Enfermero titulado",
+    "fr": "Infirmier diplômé",
+    "ms": "Jururawat berdaftar",
+    "vi": "Điều dưỡng viên đã đăng ký hành nghề",
+    "ja": "正看護師",
+    "zh-Hans": "注册护士",
+    "zh-Hant": "註冊護理師"
+  },
+  "Social services assistant": {
+    "cs": "Asistent sociálních služeb",
+    "de": "Assistenz im Sozialdienst",
+    "es": "Auxiliar de servicios sociales",
+    "fr": "Assistant des services sociaux",
+    "ms": "Pembantu perkhidmatan sosial",
+    "vi": "Trợ lý dịch vụ xã hội",
+    "ja": "社会福祉アシスタント",
+    "zh-Hans": "社会服务助理",
+    "zh-Hant": "社會服務助理"
+  },
+  "Equal employment specialist": {
+    "cs": "Specialista na rovné příležitosti v zaměstnání",
+    "de": "Fachkraft für Chancengleichheit im Beruf",
+    "es": "Especialista en igualdad de oportunidades en el empleo",
+    "fr": "Spécialiste de l’égalité des chances en emploi",
+    "ms": "Pakar peluang pekerjaan sama rata",
+    "vi": "Chuyên viên bình đẳng cơ hội việc làm",
+    "ja": "雇用機会均等専門職",
+    "zh-Hans": "平等就业专员",
+    "zh-Hant": "平等就業專員"
+  },
+  "Management and program assistant": {
+    "cs": "Asistent řízení a programů",
+    "de": "Assistenz für Management und Programme",
+    "es": "Auxiliar de gestión y programas",
+    "fr": "Assistant en gestion et programmes",
+    "ms": "Pembantu pengurusan dan program",
+    "vi": "Trợ lý quản lý và chương trình",
+    "ja": "管理・プログラム補佐",
+    "zh-Hans": "管理与项目助理",
+    "zh-Hant": "管理與計畫助理"
+  },
+  "Electronics mechanic": {
+    "cs": "Mechanik elektroniky",
+    "de": "Elektroniker",
+    "es": "Mecánico electrónico",
+    "fr": "Mécanicien en électronique",
+    "ms": "Mekanik elektronik",
+    "vi": "Thợ sửa chữa điện tử",
+    "ja": "電子機器整備士",
+    "zh-Hans": "电子机械师",
+    "zh-Hant": "電子機械技師"
+  },
+  "Computer scientist": {
+    "cs": "Informatik",
+    "de": "Informatiker",
+    "es": "Científico informático",
+    "fr": "Informaticien",
+    "ms": "Saintis komputer",
+    "vi": "Nhà khoa học máy tính",
+    "ja": "コンピューター科学者",
+    "zh-Hans": "计算机科学家",
+    "zh-Hant": "電腦科學家"
+  },
+  "Intelligence specialist": {
+    "cs": "Zpravodajský specialista",
+    "de": "Fachkraft für Nachrichtenwesen",
+    "es": "Especialista en inteligencia",
+    "fr": "Spécialiste du renseignement",
+    "ms": "Pakar perisikan",
+    "vi": "Chuyên viên tình báo",
+    "ja": "インテリジェンス専門職",
+    "zh-Hans": "情报专员",
+    "zh-Hant": "情報專員"
+  },
+  "Data engineer": {
+    "cs": "Datový inženýr",
+    "de": "Data Engineer",
+    "es": "Ingeniero de datos",
+    "fr": "Ingénieur de données",
+    "ms": "Jurutera data",
+    "vi": "Kỹ sư dữ liệu",
+    "ja": "データエンジニア",
+    "zh-Hans": "数据工程师",
+    "zh-Hant": "資料工程師"
+  },
+  "Social worker": {
+    "cs": "Sociální pracovník",
+    "de": "Sozialarbeiter",
+    "es": "Trabajador social",
+    "fr": "Travailleur social",
+    "ms": "Pekerja sosial",
+    "vi": "Nhân viên công tác xã hội",
+    "ja": "ソーシャルワーカー",
+    "zh-Hans": "社会工作者",
+    "zh-Hant": "社會工作者"
+  },
+  "Social services worker": {
+    "cs": "Pracovník v sociálních službách",
+    "de": "Betreuungskraft in sozialen Diensten",
+    "es": "Trabajador de servicios sociales",
+    "fr": "Intervenant en services sociaux",
+    "ms": "Pekerja perkhidmatan sosial",
+    "vi": "Nhân viên dịch vụ xã hội",
+    "ja": "福祉サービス職員",
+    "zh-Hans": "社会服务人员",
+    "zh-Hant": "社會服務人員",
+    "aliases": {
+      "cs": [
+        "pracovník/pracovnice v sociálních službách"
+      ]
+    }
+  },
+  "Technical project manager": {
+    "cs": "Technický projektový manažer",
+    "de": "Technischer Projektleiter",
+    "es": "Jefe de proyecto técnico",
+    "fr": "Chef de projet technique",
+    "ms": "Pengurus projek teknikal",
+    "vi": "Quản lý dự án kỹ thuật",
+    "ja": "技術プロジェクトマネージャー",
+    "zh-Hans": "技术项目经理",
+    "zh-Hant": "技術專案經理",
+    "aliases": {
+      "sv": [
+        "Teknisk projektledare"
+      ]
+    }
+  },
+  "Courier driver": {
+    "cs": "Řidič kurýrní služby",
+    "de": "Kurierfahrer",
+    "es": "Conductor de mensajería",
+    "fr": "Chauffeur coursier",
+    "ms": "Pemandu kurier",
+    "vi": "Tài xế giao hàng",
+    "ja": "配送ドライバー",
+    "zh-Hans": "快递司机",
+    "zh-Hant": "快遞司機",
+    "aliases": {
+      "sv": [
+        "Budbilschaufför"
+      ]
+    }
+  },
+  "Learning mentor": {
+    "cs": "Mentor pro učení",
+    "de": "Lernbegleitung",
+    "es": "Mentor de aprendizaje",
+    "fr": "Mentor d’apprentissage",
+    "ms": "Mentor pembelajaran",
+    "vi": "Người hướng dẫn học tập",
+    "ja": "学習メンター",
+    "zh-Hans": "学习导师",
+    "zh-Hant": "學習導師"
+  },
+  "Premises manager": {
+    "cs": "Správce areálu",
+    "de": "Leitung Gebäudemanagement",
+    "es": "Responsable de instalaciones",
+    "fr": "Responsable des locaux",
+    "ms": "Pengurus premis",
+    "vi": "Quản lý cơ sở vật chất",
+    "ja": "施設管理責任者",
+    "zh-Hans": "设施经理",
+    "zh-Hant": "設施經理"
+  },
+  "Production operator": {
+    "cs": "Operátor výroby",
+    "de": "Produktionsmitarbeiter",
+    "es": "Operario de producción",
+    "fr": "Opérateur de production",
+    "ms": "Operator pengeluaran",
+    "vi": "Công nhân vận hành sản xuất",
+    "ja": "製造オペレーター",
+    "zh-Hans": "操作工",
+    "zh-Hant": "操作工"
   }
 }
