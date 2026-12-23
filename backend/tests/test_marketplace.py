@@ -1056,6 +1056,46 @@ class MarketplaceTests(unittest.TestCase):
             self.assertIn("STRIPE_BILLING_PORTAL_CONFIGURATION=bpc_board", result.output)
             configs.create.assert_not_called()
 
+    def test_refund_within_a_day_ends_a_standard_listing_and_keeps_the_employer_records(self):
+        # The employer page promises a refund within 24 hours. An operator issues it in Stripe.
+        order = self.draft("standard")
+        paid = self.checkout(order)
+        self.event("checkout.session.completed", paid)
+        mine = lambda: self.client.get("/api/placements", headers=self.employer).json[0]
+        job = mine()["job_id"]
+        self.assertEqual(mine()["status"], "active")
+        self.assertEqual(self.client.get(f"/api/jobs/{job}").status_code, 200)
+        self.assertEqual(self.upload(pdf(), "cv.pdf").status_code, 200)
+        version = self.client.get("/api/me/resume", headers=self.seeker).json["resume"]["version"]
+        sent = self.client.post(f"/api/jobs/{job}/applications", headers=self.seeker,
+                                json={"name": "Fixture Applicant", "consent": True, "resume_version": version})
+        self.assertEqual(sent.status_code, 201)
+
+        # A partial refund, such as a goodwill credit, leaves the listing running.
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": False})
+        self.assertEqual(mine()["status"], "active")
+        self.assertEqual(self.client.get(f"/api/jobs/{job}").status_code, 200)
+
+        # Refunding the rest makes the refund full: the listing ends at once and leaves the board.
+        before = int(time.time())
+        self.event("charge.refunded", {"payment_intent": paid["payment_intent"], "refunded": True})
+        placement = mine()
+        self.assertEqual(placement["status"], "reversed")
+        self.assertLessEqual(placement["ends_at"], int(time.time()))
+        self.assertGreaterEqual(placement["ends_at"], before - 1)
+        self.assertEqual(self.client.get(f"/api/jobs/{job}").status_code, 404)
+        self.assertNotIn(job, [j["id"] for j in self.client.get("/api/jobs?page=1&country=US").json["jobs"]])
+        self.assertEqual(self.client.post(f"/api/jobs/{job}/applications", headers=self.seeker,
+                                          json={"name": "Late", "consent": True, "resume_version": version}).status_code, 404)
+        # A repeated payment notification cannot bring it back.
+        self.event("checkout.session.completed", paid)
+        self.assertEqual(mine()["status"], "reversed")
+        self.assertEqual(self.client.get(f"/api/jobs/{job}").status_code, 404)
+        # The employer keeps the purchase record and the applications already received.
+        applications = self.client.get("/api/placements/" + order["id"] + "/applications", headers=self.employer)
+        self.assertEqual([a["id"] for a in applications.json], [sent.json["id"]])
+        self.assertTrue(placement["has_payment_document"])
+
     def test_private_immutable_application_and_withdrawal(self):
         other_employer = self.register("other-buyer", "employer")
         other_seeker = self.register("other-applicant", "seeker")
