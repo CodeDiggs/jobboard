@@ -56,7 +56,9 @@ class HeadcountTests(unittest.TestCase):
         session = Mock()
         with self.app.app_context():
             session.get.side_effect = [reply([job("hc_1"), job("hc_2")]), reply([])]
-            headcount.refresh(session, NOW)
+            with self.assertLogs(self.app.logger, "INFO") as logs:
+                headcount.refresh(session, NOW)
+            self.assertIn("Headcount full pull: 2 offers, 1 distinct postings shown", "\n".join(logs.output))
             self.assertEqual(db.session.query(HeadcountOffer).count(), 2)
             first = session.get.call_args_list[0].kwargs["params"]
             self.assertEqual((first["country"], first["source_class"], first["currentness"]), ("VN", "employer-site", "current"))
@@ -241,6 +243,23 @@ class HeadcountTests(unittest.TestCase):
         self.assertIn("Job data: Headcount Labs (https://headcountlabs.com), ODbL 1.0", page)
         self.assertIn("Kế toán viên", page)
         self.assertNotIn("Old role", page)
+
+    def test_page_shows_each_posting_once_and_withholds_a_link_shared_by_different_titles(self):
+        def offer(job_id, title, url, city="Hồ Chí Minh"):
+            return HeadcountOffer(job_id=job_id, title=title, city=city, posting_url=url, apply_url=url, confirmed=2**40)
+        with self.app.app_context():
+            db.session.add_all([
+                offer("a1", "Android Engineer I", "https://careers.example.vn/1"),
+                offer("a2", "Android Engineer I", "https://careers.example.vn/1"),
+                offer("a3", "iOS Engineer I", "https://careers.example.vn/1"),
+                offer("b1", "Sr Industrial Engineer", "https://careers.example.vn/2", city="Hải Phòng"),
+                offer("b2", "Sr Industrial Engineer", "https://careers.example.vn/2", city="Hải Phòng"),
+            ])
+            db.session.commit()
+        page = agreed_client(self.app).get("/boards/headcount/VN").get_data(as_text=True)
+        self.assertEqual(page.count("Sr Industrial Engineer"), 1)
+        self.assertNotIn("Android Engineer I", page)
+        self.assertNotIn("iOS Engineer I", page)
 
     def test_disabled_without_key(self):
         with patch.dict(os.environ, {"HEADCOUNT_API_KEY": ""}):
