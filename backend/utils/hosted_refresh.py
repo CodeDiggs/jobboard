@@ -17,6 +17,22 @@ MINUTE_NS = 60 * 1_000_000_000
 FREQUENT = {"drhfpnc", "jerseyjobs", "jinji", "helsinkicity", "irishhea", "eucareers", "carieremd", "eeascv", "eeasgn", "eeascivilposts", "enestam", "werkencw", "werkensx", "werkenstages", "rcnbq", "frdiplomatie", getonboard.SOURCE}
 
 
+def refresh_interval_ns(source):
+    entry = CATALOG[source]
+    return entry.get("refresh_minutes", 60 * entry.get("refresh_hours", 24)) * MINUTE_NS
+
+
+def scheduled_sources(app, *, include_website=True):
+    """The feeds the hosted refresh loops publish on a schedule."""
+    sources = [s for s, entry in CATALOG.items()
+               if entry["access"] == "open" and not entry.get("publisher_check_paused")]
+    website = CATALOG.get(getonboard.SOURCE, {})
+    if (include_website and not app.config.get("PUBLIC_PREVIEW")
+            and website.get("access") == "website" and not website.get("publisher_check_paused")):
+        sources.append(getonboard.SOURCE)
+    return sources
+
+
 def refresh_due(app, *, group=None, retry_after=None):
     with app.app_context():
         database_file = Path(db.engine.url.database)
@@ -39,19 +55,13 @@ def refresh_due(app, *, group=None, retry_after=None):
                     published[source] = started
                 elif policy.get("import_version"):
                     upgrades.add(source)
-        sources = [s for s, entry in CATALOG.items()
-                   if entry["access"] == "open" and not entry.get("publisher_check_paused")]
-        website = CATALOG.get(getonboard.SOURCE, {})
-        if (group == "frequent" and not app.config.get("PUBLIC_PREVIEW")
-                and website.get("access") == "website" and not website.get("publisher_check_paused")):
-            sources.append(getonboard.SOURCE)
+        sources = scheduled_sources(app, include_website=group == "frequent")
         for source in sorted(sources, key=lambda s: (s not in upgrades, s not in {"jinji", "usajobs"}, s)):
             if not refresh_worker_running(app):
                 return
             if group and (group == "frequent") != (source in FREQUENT):
                 continue
-            entry = CATALOG[source]
-            minutes = entry.get("refresh_minutes", 60 * entry.get("refresh_hours", 24))
+            minutes = refresh_interval_ns(source) // MINUTE_NS
             if published.get(source, 0) > time.time_ns() - minutes * MINUTE_NS:
                 continue
             if retry_after is not None and retry_after.get(source, 0) > time.monotonic():
