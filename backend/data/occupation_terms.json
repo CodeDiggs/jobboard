@@ -1570,5 +1570,137 @@
         "Praktikant"
       ]
     }
+  },
+  "Home care worker": {
+    "cs": "Pracovník domácí péče",
+    "de": "Betreuungskraft für die häusliche Pflege",
+    "es": "Auxiliar de ayuda a domicilio",
+    "fr": "Aide à domicile",
+    "ms": "Pekerja penjagaan di rumah",
+    "vi": "Nhân viên chăm sóc tại nhà",
+    "ja": "在宅介護スタッフ",
+    "zh-Hans": "家庭照护服务员",
+    "zh-Hant": "家庭照顧服務員"
+  },
+  "Care attendant": {
+    "cs": "Pracovník v přímé obslužné péči",
+    "de": "Pflege- und Betreuungskraft",
+    "es": "Auxiliar de cuidados",
+    "fr": "Auxiliaire de vie",
+    "ms": "Pembantu penjagaan",
+    "vi": "Nhân viên chăm sóc",
+    "ja": "介護職員",
+    "zh-Hans": "照护服务员",
+    "zh-Hant": "照顧服務員"
+  },
+  "Domestic helper": {
+    "cs": "Pomocník v domácnosti",
+    "de": "Haushaltshilfe",
+    "es": "Empleado de hogar",
+    "fr": "Employé de maison",
+    "ms": "Pembantu rumah",
+    "vi": "Người giúp việc nhà",
+    "ja": "家事ヘルパー",
+    "zh-Hans": "家政服务员",
+    "zh-Hant": "家庭幫傭"
+  },
+  "Headteacher": {
+    "cs": "Ředitel školy",
+    "de": "Schulleitung",
+    "es": "Director de centro escolar",
+    "fr": "Chef d’établissement",
+    "ms": "Guru besar",
+    "vi": "Hiệu trưởng",
+    "ja": "校長",
+    "zh-Hans": "校长",
+    "zh-Hant": "校長",
+    "aliases": {
+      "en": [
+        "Head Teacher"
+      ]
+    }
+  },
+  "Head of year": {
+    "cs": "Vedoucí ročníku",
+    "de": "Jahrgangsstufenleitung",
+    "es": "Coordinador de curso",
+    "fr": "Responsable de niveau",
+    "ms": "Penyelaras tingkatan",
+    "vi": "Trưởng khối",
+    "ja": "学年主任",
+    "zh-Hans": "年级组长",
+    "zh-Hant": "年級主任"
+  },
+  "Mathematics teacher": {
+    "cs": "Učitel matematiky",
+    "de": "Lehrkraft für Mathematik",
+    "es": "Profesor de Matemáticas",
+    "fr": "Professeur de mathématiques",
+    "ms": "Guru Matematik",
+    "vi": "Giáo viên Toán",
+    "ja": "数学教員",
+    "zh-Hans": "数学教师",
+    "zh-Hant": "數學教師",
+    "aliases": {
+      "en": [
+        "Teacher of Maths",
+        "Teacher of Mathematics",
+        "Maths Teacher"
+      ]
+    }
+  },
+  "English teacher": {
+    "cs": "Učitel angličtiny",
+    "de": "Lehrkraft für Englisch",
+    "es": "Profesor de Inglés",
+    "fr": "Professeur d’anglais",
+    "ms": "Guru Bahasa Inggeris",
+    "vi": "Giáo viên tiếng Anh",
+    "ja": "英語教員",
+    "zh-Hans": "英语教师",
+    "zh-Hant": "英文教師",
+    "aliases": {
+      "en": [
+        "Teacher of English"
+      ]
+    }
+  },
+  "Science teacher": {
+    "cs": "Učitel přírodních věd",
+    "de": "Lehrkraft für Naturwissenschaften",
+    "es": "Profesor de Ciencias",
+    "fr": "Professeur de sciences",
+    "ms": "Guru Sains",
+    "vi": "Giáo viên Khoa học",
+    "ja": "理科教員",
+    "zh-Hans": "科学教师",
+    "zh-Hant": "自然科學教師",
+    "aliases": {
+      "en": [
+        "Teacher of Science"
+      ]
+    }
+  },
+  "Budget analyst": {
+    "cs": "Rozpočtový analytik",
+    "de": "Fachkraft für Haushaltsanalyse",
+    "es": "Analista presupuestario",
+    "fr": "Analyste budgétaire",
+    "ms": "Penganalisis belanjawan",
+    "vi": "Chuyên viên phân tích ngân sách",
+    "ja": "予算アナリスト",
+    "zh-Hans": "预算分析师",
+    "zh-Hant": "預算分析師"
+  },
+  "Contract specialist": {
+    "cs": "Specialista na veřejné zakázky",
+    "de": "Fachkraft für Vergabe und Verträge",
+    "es": "Especialista en contratación",
+    "fr": "Spécialiste des marchés et contrats",
+    "ms": "Pakar kontrak",
+    "vi": "Chuyên viên hợp đồng mua sắm",
+    "ja": "契約担当専門職",
+    "zh-Hans": "合同采购专员",
+    "zh-Hant": "契約採購專員"
   }
 }
