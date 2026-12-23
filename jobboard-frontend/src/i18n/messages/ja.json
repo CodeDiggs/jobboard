@@ -608,5 +608,6 @@
   "Save your listing as a draft. You can edit it until you pay.": "求人を下書きとして保存します。支払いまでは編集できます。",
   "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Stripeが支払いを確認するとすぐに掲載が始まり、表示された日数のあいだ掲載されます。",
   "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "応募と履歴書は「自分の掲載広告」に届きます。請求書や領収書もそこにあります。",
-  "You can end a placement early. Unused time is not refunded.": "掲載は途中で終了できます。未使用の期間は返金されません。"
+  "You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.": "購入から24時間以内であれば、support@ijoboard.com へのメールで返金を依頼できます。返金された掲載は終了します。",
+  "You can end a placement early. After the first 24 hours, unused time is not refunded.": "掲載は途中で終了できます。最初の24時間を過ぎると、未使用の期間は返金されません。"
 }

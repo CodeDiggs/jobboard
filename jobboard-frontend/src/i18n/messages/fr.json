@@ -608,5 +608,6 @@
   "Save your listing as a draft. You can edit it until you pay.": "Enregistrez votre annonce comme brouillon. Vous pouvez la modifier jusqu’au paiement.",
   "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Votre emplacement est publié dès que Stripe confirme le paiement, pour le nombre de jours indiqué.",
   "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "Les candidatures et les CV arrivent dans Mes annonces, avec votre facture ou votre reçu.",
-  "You can end a placement early. Unused time is not refunded.": "Vous pouvez mettre fin à un emplacement plus tôt. Le temps non utilisé n’est pas remboursé."
+  "You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.": "Vous pouvez demander un remboursement dans les 24 heures suivant l’achat en écrivant à support@ijoboard.com. Un emplacement remboursé prend fin.",
+  "You can end a placement early. After the first 24 hours, unused time is not refunded.": "Vous pouvez mettre fin à un emplacement plus tôt. Après les 24 premières heures, le temps non utilisé n’est pas remboursé."
 }

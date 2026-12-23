@@ -189,7 +189,8 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
         <li>{t("Save your listing as a draft. You can edit it until you pay.")}</li>
         <li>{t("Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.")}</li>
         <li>{t("Applications and résumés arrive in My placements. Your invoice or receipt is there too.")}</li>
-        <li>{t("You can end a placement early. Unused time is not refunded.")}</li>
+        <li>{t("You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.")}</li>
+        <li>{t("You can end a placement early. After the first 24 hours, unused time is not refunded.")}</li>
       </ul></details>
       {offers.data && !offers.data.public_preview && !offers.data.checkout_ready && <p className="merchant-note">{t("Checkout is awaiting merchant setup. Employers can save drafts now.")}</p>}
       {offers.data?.checkout_mode === "test" && <p className="merchant-note" role="status">{t("Stripe test mode is active. Use a test payment method. No money is collected.")}</p>}

@@ -6,6 +6,8 @@ Live employer checkout began serving on December 11, 2026 at 10:36 UTC. The coor
 
 One-time purchases in USD start when the board confirms a paid Stripe Checkout Session. The employer dashboard at `/?view=employer` is also the advertiser dashboard.
 
+Refunds: John decided on December 23, 2026 that a refund is available within 24 hours of purchase. Employers request it by email to support@ijoboard.com, and an operator issues a full refund in Stripe, which ends the placement automatically. After 24 hours, ending a placement early does not refund unused time. The Terms of Use do not yet state this; add it at the next Terms edition.
+
 | Offer | Introductory price | Term | Placement |
 | --- | ---: | ---: | --- |
 | Standard | $29 | 30 days | A direct job listing with applicant management |

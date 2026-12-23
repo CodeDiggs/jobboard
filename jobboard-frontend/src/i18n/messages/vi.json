@@ -608,5 +608,6 @@
   "Save your listing as a draft. You can edit it until you pay.": "Lưu tin tuyển dụng dưới dạng bản nháp. Bạn có thể chỉnh sửa cho đến khi thanh toán.",
   "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Tin của bạn được đăng ngay khi Stripe xác nhận thanh toán và hiển thị trong số ngày đã nêu.",
   "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "Hồ sơ ứng tuyển và CV được gửi về mục Tin đăng của tôi. Hóa đơn hoặc biên nhận cũng ở đó.",
-  "You can end a placement early. Unused time is not refunded.": "Bạn có thể kết thúc tin đăng sớm. Thời gian chưa dùng không được hoàn tiền."
+  "You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.": "Bạn có thể yêu cầu hoàn tiền trong vòng 24 giờ sau khi mua bằng cách gửi email tới support@ijoboard.com. Tin đã hoàn tiền sẽ kết thúc.",
+  "You can end a placement early. After the first 24 hours, unused time is not refunded.": "Bạn có thể kết thúc tin đăng sớm. Sau 24 giờ đầu, thời gian chưa dùng không được hoàn tiền."
 }

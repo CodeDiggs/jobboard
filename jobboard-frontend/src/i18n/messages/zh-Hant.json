@@ -608,5 +608,6 @@
   "Save your listing as a draft. You can edit it until you pay.": "將職缺儲存為草稿。付款前可隨時編輯。",
   "Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.": "Stripe 確認付款後，您的刊登會立即上線，並依顯示的天數展示。",
   "Applications and résumés arrive in My placements. Your invoice or receipt is there too.": "應徵與履歷會進入「我的廣告」，發票或收據也在那裡。",
-  "You can end a placement early. Unused time is not refunded.": "您可以提前結束刊登。未使用的時間不予退款。"
+  "You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.": "購買後 24 小時內，您可以寄信至 support@ijoboard.com 申請退款。已退款的刊登會結束。",
+  "You can end a placement early. After the first 24 hours, unused time is not refunded.": "您可以提前結束刊登。超過最初 24 小時後，未使用的時間不予退款。"
 }
