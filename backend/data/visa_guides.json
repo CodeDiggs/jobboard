@@ -6279,5 +6279,526 @@
         "locators": {}
       }
     ]
+  },
+  "BE": {
+    "verified": "2026-12-23",
+    "checker": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/types-visas",
+    "attribution": {
+      "name": "Embassy of Belgium in Hanoi (FPS Foreign Affairs), Brussels Economy and Employment, the European Commission EU Immigration Portal and EUR-Lex — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced. EU content is reused under the Commission's reuse policy with attribution.",
+      "url": "https://vietnam.diplomatie.belgium.be/en"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "be-visa-types",
+        "url": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/types-visas",
+        "heading": "Embassy of Belgium in Hanoi — types of visas (C and D) and checklists (updated 15 June 2026)",
+        "anchor": "Types of visas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-visa-apply",
+        "url": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/visa-application-belgium",
+        "heading": "Embassy of Belgium in Hanoi — how to apply, handling fee and Immigration Office contribution (updated 15 January 2026)",
+        "anchor": "How much is the handling fee",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-business",
+        "url": "https://vietnam.diplomatie.belgium.be/sites/default/files/2023-05/Business%20visa.pdf",
+        "heading": "Embassy of Belgium in Hanoi — business visa checklist",
+        "anchor": "BUSINESS VISA",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-single-permit",
+        "url": "https://vietnam.diplomatie.belgium.be/sites/default/files/2023-05/Single%20permit.pdf",
+        "heading": "Embassy of Belgium in Hanoi — single permit (work) visa checklist",
+        "anchor": "SINGLE PERMIT",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-study",
+        "url": "https://vietnam.diplomatie.belgium.be/sites/default/files/2026-06/VISA%20D%20-%20Study%20in%20a%20public%20%28recognized%29%20higher%20education%20institution.pdf",
+        "heading": "Embassy of Belgium in Hanoi — visa D checklist for study at a recognized higher education institution (art. 58), June 2026",
+        "anchor": "Study at a public (recognized) higher education institution",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-fees",
+        "url": "https://vietnam.diplomatie.belgium.be/sites/default/files/2026-10/Consular%20fees%20-%2001.10.2026.pdf",
+        "heading": "Embassy of Belgium in Hanoi — consular fees from 1 October 2026 (EUR and VND)",
+        "anchor": "Long-stay visa (Visa D)",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-bxl-work",
+        "url": "https://economie-emploi.brussels/autorisation-travail",
+        "heading": "Brussels Economy and Employment — work authorisations for non-EU employees (single window since 4 May 2026, exemptions)",
+        "anchor": "Autorisations de travail pour salarié",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-eu-student",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-belgium_en",
+        "heading": "European Commission EU Immigration Portal — student in Belgium (updated 18 September 2025)",
+        "anchor": "Student",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 3 and 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "be-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Belgium is in the Schengen area. Vietnamese citizens need a Schengen visa (type C) for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. Apply to Belgium only if it is your main destination. Fill in the online form, then book an appointment and apply in person at the Belgian visa application centre run by VFS. Some applicants are also called to an interview at the embassy. A short stay does not allow paid work.",
+          "vi": "Bỉ thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen (loại C) để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen. Chỉ nộp hồ sơ cho Bỉ nếu Bỉ là điểm đến chính. Điền đơn trực tuyến, sau đó đặt lịch và nộp trực tiếp tại trung tâm thị thực Bỉ do VFS quản lý. Một số người còn được mời phỏng vấn tại Đại sứ quán. Lưu trú ngắn hạn không cho phép làm việc có lương."
+        },
+        "sources": [
+          "be-visa-types",
+          "be-visa-apply",
+          "be-eu-entry-list"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-business",
+        "topic": "business",
+        "text": {
+          "en": "For meetings, fairs and congresses, apply for a business visa. You need an invitation from the Belgian company stating the purpose, dates and who pays for travel and lodging, a letter from your employer in Vietnam with proof of its business, and proof of earlier dealings with the Belgian company. You also need bank statements for at least 3 months and travel insurance of at least EUR 30,000. Apply at least 3 weeks, and no more than 6 months, before you travel. Paid work usually needs a work authorisation from the Region. Only some short assignments of up to 90 days are exempt, so the host company should check first.",
+          "vi": "Để họp, dự hội chợ hoặc hội nghị, hãy xin thị thực công tác. Bạn cần thư mời của công ty Bỉ ghi rõ mục đích, thời gian và bên chi trả đi lại, chỗ ở; thư cử đi của công ty tại Việt Nam kèm giấy tờ chứng minh hoạt động kinh doanh; và bằng chứng giao dịch trước đây với công ty Bỉ. Bạn cũng cần sao kê ngân hàng ít nhất 3 tháng và bảo hiểm du lịch tối thiểu 30.000 EUR. Nộp hồ sơ ít nhất 3 tuần và không sớm hơn 6 tháng trước ngày đi. Làm việc có lương thường cần giấy phép lao động của Vùng. Chỉ một số công việc ngắn hạn tối đa 90 ngày được miễn, nên công ty tiếp nhận cần kiểm tra trước."
+        },
+        "sources": [
+          "be-business",
+          "be-bxl-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-search",
+        "topic": "search",
+        "text": {
+          "en": "The embassy's list of visas has no job-seeker visa, and a short-stay visa does not allow work. You may attend interviews or meetings on a Schengen visa, but the employer must obtain the work authorisation before you start. After graduating from a Belgian higher education institution, you can ask to extend your stay for up to 12 months to look for work or set up a business, aiming for a residence permit as an employee or self-employed person.",
+          "vi": "Danh sách thị thực của Đại sứ quán không có thị thực tìm việc, và thị thực ngắn hạn không cho phép làm việc. Bạn có thể đi phỏng vấn hoặc họp bằng thị thực Schengen, nhưng công ty phải xin được giấy phép lao động trước khi bạn bắt đầu làm. Sau khi tốt nghiệp tại một cơ sở giáo dục đại học của Bỉ, bạn có thể xin gia hạn lưu trú tối đa 12 tháng để tìm việc hoặc lập doanh nghiệp, nhằm chuyển sang giấy phép cư trú để làm thuê hoặc tự kinh doanh."
+        },
+        "sources": [
+          "be-visa-types",
+          "be-eu-student",
+          "be-bxl-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Belgium applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the embassy or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
+          "vi": "Bỉ áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Đại sứ quán hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
+        },
+        "sources": [
+          "be-eu-visa-code",
+          "be-visa-types"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-study",
+        "topic": "study",
+        "text": {
+          "en": "Studies of more than 90 days need a long-stay visa (type D). For a recognized university or college you need proof of enrolment or admission, your diploma, and proof of funds: a scholarship, a blocked account, or a guarantor's signed undertaking (annex 32). You also need health insurance of at least EUR 30,000 for your first 3 months, a medical certificate from a doctor recognized by the embassy, and, from age 18, a criminal record certificate under 6 months old, translated and legalized. Your passport must be valid for at least 12 months after your planned stay. Students may work up to 20 hours a week during term, and without a weekly limit in school holidays, as long as work does not interfere with studies.",
+          "vi": "Học trên 90 ngày cần thị thực dài hạn (loại D). Với trường đại học hoặc cao đẳng được công nhận, bạn cần giấy xác nhận nhập học hoặc trúng tuyển, bằng cấp, và chứng minh tài chính: học bổng, tài khoản phong tỏa, hoặc cam kết bảo lãnh có chữ ký của người bảo lãnh (phụ lục 32). Bạn cũng cần bảo hiểm y tế tối thiểu 30.000 EUR cho 3 tháng đầu, giấy khám sức khỏe của bác sĩ được Đại sứ quán công nhận, và nếu từ 18 tuổi, lý lịch tư pháp cấp chưa quá 6 tháng, đã dịch và hợp pháp hóa. Hộ chiếu phải còn hạn ít nhất 12 tháng sau thời gian dự định lưu trú. Sinh viên được làm thêm tối đa 20 giờ mỗi tuần trong học kỳ, và không giới hạn giờ trong kỳ nghỉ, miễn là không ảnh hưởng việc học."
+        },
+        "sources": [
+          "be-study",
+          "be-eu-student",
+          "be-bxl-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-work",
+        "topic": "work",
+        "text": {
+          "en": "For work of more than 90 days, the employer applies to the Region where you will mainly work for a single permit, which covers both work and residence. Since 4 May 2026, these applications are made through the federal single-window portal. Some short assignments of up to 90 days, and people whose residence status already allows work, are exempt. Apply for the long-stay visa only after the work and residence permits are granted, with a copy of the decision (annex 46 or 47). Your passport must be valid for at least 12 months after your stay. Within 8 days of arrival, register at the town hall where you live. EU Blue Card holders, intra-company transferees, researchers and the self-employed follow other routes.",
+          "vi": "Với công việc trên 90 ngày, công ty nộp hồ sơ xin giấy phép tổng hợp (single permit) cho cả lao động và cư trú tại Vùng nơi bạn làm việc chính. Từ ngày 04/05/2026, hồ sơ này được nộp qua cổng một cửa của liên bang. Một số công việc ngắn hạn tối đa 90 ngày, và người đã có tình trạng cư trú cho phép đi làm, được miễn. Chỉ nộp hồ sơ thị thực dài hạn sau khi đã được cấp giấy phép lao động và cư trú, kèm bản sao quyết định (phụ lục 46 hoặc 47). Hộ chiếu phải còn hạn ít nhất 12 tháng sau thời gian lưu trú. Trong vòng 8 ngày sau khi đến, hãy đăng ký tại tòa thị chính nơi bạn ở. Người có Thẻ Xanh EU, người được thuyên chuyển nội bộ công ty, nhà nghiên cứu và người tự kinh doanh đi theo diện khác."
+        },
+        "sources": [
+          "be-single-permit",
+          "be-bxl-work",
+          "be-visa-types"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-fees",
+        "topic": "fees",
+        "text": {
+          "en": "From 1 October 2026, the Embassy of Belgium in Hanoi lists EUR 90 (VND 2,790,000) for a Schengen visa and EUR 45 (VND 1,395,000) for children aged 6 to 12. Children under 6 pay nothing. A long-stay visa costs EUR 250 (VND 7,750,000), and holders of a scholarship from a Belgian or international organisation pay nothing. Many long-stay applications also need a separate contribution paid to the Immigration Office in Belgium, with proof of payment included in the application. Neither fee is refunded if the visa is refused. Check the current amounts before you pay.",
+          "vi": "Từ ngày 01/10/2026, Đại sứ quán Bỉ tại Hà Nội niêm yết 90 EUR (2.790.000 VND) cho thị thực Schengen và 45 EUR (1.395.000 VND) cho trẻ em từ 6 đến 12 tuổi. Trẻ dưới 6 tuổi được miễn phí. Thị thực dài hạn có phí 250 EUR (7.750.000 VND), và người có học bổng của tổ chức Bỉ hoặc quốc tế được miễn. Nhiều hồ sơ thị thực dài hạn còn phải nộp khoản đóng góp riêng cho Cơ quan Di trú Bỉ và kèm biên lai trong hồ sơ. Cả hai khoản đều không được hoàn lại nếu bị từ chối. Hãy kiểm tra mức phí hiện hành trước khi thanh toán."
+        },
+        "sources": [
+          "be-fees",
+          "be-visa-apply",
+          "be-eu-visa-code"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "FR": {
+    "verified": "2026-12-23",
+    "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2728",
+    "attribution": {
+      "name": "Service-Public.fr (Direction de l'information légale et administrative) and EUR-Lex — original factual summaries and official links",
+      "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
+      "url": "https://www.service-public.gouv.fr/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "fr-student-work",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2713",
+        "heading": "Service-Public.fr — can a non-European student work in France? (checked 7 October 2025)",
+        "anchor": "964 heures",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-job-search",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319",
+        "heading": "Service-Public.fr — residence card or VLS-TS for job search or starting a business (checked 1 December 2026)",
+        "anchor": "Recherche d'emploi/création d'entreprise",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-work-auth",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2728",
+        "heading": "Service-Public.fr — work authorisation for a foreign employee (checked 1 December 2026)",
+        "anchor": "Autorisation de travail",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-talent",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16922",
+        "heading": "Service-Public.fr — multi-year 'talent' residence card (checked 21 December 2026)",
+        "anchor": "Carte talent",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-fees-2026",
+        "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18881",
+        "heading": "Service-Public.fr news — residence permit and VLS-TS taxes from 1 May 2026 (Finance Act 2026, article 128)",
+        "anchor": "1er mai 2026",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "fr-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 3 and 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "fr-visit",
+        "topic": "visit",
+        "text": {
+          "en": "France is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. A short stay covers tourism, family visits and business meetings, but not paid work. Apply to France if it is your main destination. For stays of more than 90 days, apply for a long-stay visa for your purpose before you travel.",
+          "vi": "Pháp thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen. Lưu trú ngắn hạn gồm du lịch, thăm thân và họp công việc, nhưng không gồm làm việc có lương. Hãy nộp hồ sơ cho Pháp nếu Pháp là điểm đến chính. Nếu ở trên 90 ngày, hãy xin thị thực dài hạn đúng mục đích trước khi đi."
+        },
+        "sources": [
+          "fr-eu-entry-list",
+          "fr-eu-visa-code"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-business",
+        "topic": "business",
+        "text": {
+          "en": "A Schengen visa allows meetings, negotiations and trade fairs, but not paid work in France. Before a foreign employee starts work, the employer must usually obtain a work authorisation online. A posted or seasonal assignment may follow special rules, so the French host company should check which permit applies before you travel.",
+          "vi": "Thị thực Schengen cho phép họp, đàm phán và dự hội chợ, nhưng không được làm việc có lương tại Pháp. Trước khi người lao động nước ngoài bắt đầu làm, công ty thường phải xin giấy phép lao động trực tuyến. Công việc biệt phái hoặc thời vụ có thể theo quy định riêng, nên công ty tiếp nhận tại Pháp cần kiểm tra loại giấy phép phù hợp trước khi bạn đi."
+        },
+        "sources": [
+          "fr-eu-visa-code",
+          "fr-work-auth"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-search",
+        "topic": "search",
+        "text": {
+          "en": "France has no general job-seeker visa. If you graduate in France with a master's degree or equivalent, a licence professionnelle, a Mastère Spécialisé or a CGE-labelled MSc, you can get a one-year card to look for work or start a business. It cannot be renewed. Apply within the 2 months before your student card expires, or from abroad within 4 years of graduating. With this card you may work without a work authorisation and without the student hour limit. To change status, the job must relate to your studies and pay more than EUR 2,846.02 gross a month.",
+          "vi": "Pháp không có thị thực tìm việc chung. Nếu tốt nghiệp tại Pháp bằng thạc sĩ hoặc tương đương, licence professionnelle, Mastère Spécialisé hoặc MSc có nhãn CGE, bạn có thể được cấp thẻ một năm để tìm việc hoặc lập doanh nghiệp. Thẻ này không được gia hạn. Hãy nộp hồ sơ trong 2 tháng trước khi thẻ sinh viên hết hạn, hoặc từ nước ngoài trong vòng 4 năm sau khi tốt nghiệp. Với thẻ này, bạn được làm việc mà không cần giấy phép lao động và không bị giới hạn giờ như sinh viên. Để chuyển diện, công việc phải liên quan đến ngành học và lương trên 2.846,02 EUR mỗi tháng (trước thuế)."
+        },
+        "sources": [
+          "fr-job-search"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-transit",
+        "topic": "transit",
+        "text": {
+          "en": "France applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the French consulate or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
+          "vi": "Pháp áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Lãnh sự quán Pháp hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
+        },
+        "sources": [
+          "fr-eu-visa-code"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-study",
+        "topic": "study",
+        "text": {
+          "en": "With a student long-stay visa (VLS-TS) or student residence card, you may work up to 964 hours a year, which is 60% of normal full-time hours, without a separate work authorisation. The year counts from when your card is issued or your visa is validated. Your employer must declare you to the prefecture at least 2 working days before you start. Working more than 964 hours can lead to your permit being withdrawn or not renewed. A student card does not allow you to work as a self-employed micro-entrepreneur.",
+          "vi": "Với thị thực dài hạn sinh viên (VLS-TS) hoặc thẻ cư trú sinh viên, bạn được làm thêm tối đa 964 giờ mỗi năm, tức 60% thời gian làm việc toàn thời gian, mà không cần giấy phép lao động riêng. Năm được tính từ khi thẻ được cấp hoặc thị thực được xác nhận. Công ty phải khai báo bạn với tỉnh ít nhất 2 ngày làm việc trước khi bạn bắt đầu. Làm quá 964 giờ có thể bị thu hồi hoặc không được gia hạn giấy phép. Thẻ sinh viên không cho phép tự kinh doanh theo diện micro-entrepreneur."
+        },
+        "sources": [
+          "fr-student-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-work",
+        "topic": "work",
+        "text": {
+          "en": "For an ordinary job, the employer applies online for a work authorisation before you are hired. The job must be on the list of shortage occupations, or have been advertised with the public employment service for 3 weeks in a row without a suitable candidate. Pay must be at least the minimum wage or the collective agreement rate. If there is no answer after 2 months, the application is refused. Once you have the authorisation, apply for a long-stay visa at the French consulate. The employer also pays a tax, for example 55% of monthly gross pay for a contract of 12 months or more. Qualified workers earning at least EUR 39,582 a year, and EU Blue Card holders earning at least EUR 59,373, can get a 'talent' card of up to 4 years without a separate work authorisation.",
+          "vi": "Với công việc thông thường, công ty nộp hồ sơ trực tuyến xin giấy phép lao động trước khi tuyển bạn. Công việc phải có trong danh sách nghề thiếu nhân lực, hoặc đã đăng tuyển với cơ quan việc làm công 3 tuần liên tục mà không có ứng viên phù hợp. Lương phải ít nhất bằng lương tối thiểu hoặc mức của thỏa ước lao động tập thể. Nếu sau 2 tháng không có trả lời, hồ sơ coi như bị từ chối. Khi có giấy phép, hãy xin thị thực dài hạn tại Lãnh sự quán Pháp. Công ty cũng phải nộp một khoản thuế, ví dụ 55% lương tháng trước thuế với hợp đồng từ 12 tháng trở lên. Lao động có tay nghề với lương ít nhất 39.582 EUR mỗi năm, và người có Thẻ Xanh EU với lương ít nhất 59.373 EUR, có thể được cấp thẻ 'talent' tối đa 4 năm mà không cần giấy phép lao động riêng."
+        },
+        "sources": [
+          "fr-work-auth",
+          "fr-talent"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "fr-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Under the EU Visa Code, a short-stay Schengen visa costs EUR 90 for adults and EUR 45 for children aged 6 to 12. From 1 May 2026, validating a long-stay visa that serves as a residence permit (VLS-TS) costs EUR 300, or EUR 100 at the reduced rate that applies to students, job seekers and some others. A first residence card costs EUR 350, or EUR 150 at the reduced rate, and a renewal EUR 250 or EUR 100. A 'talent' card costs EUR 350 on first issue. These taxes are paid with tax stamps and come on top of the visa fee itself.",
+          "vi": "Theo Bộ luật Thị thực EU, thị thực Schengen ngắn hạn có phí 90 EUR cho người lớn và 45 EUR cho trẻ em từ 6 đến 12 tuổi. Từ ngày 01/05/2026, xác nhận thị thực dài hạn có giá trị như thẻ cư trú (VLS-TS) có phí 300 EUR, hoặc 100 EUR theo mức giảm áp dụng cho sinh viên, người tìm việc và một số trường hợp khác. Thẻ cư trú cấp lần đầu có phí 350 EUR, hoặc 150 EUR theo mức giảm; gia hạn là 250 EUR hoặc 100 EUR. Thẻ 'talent' cấp lần đầu có phí 350 EUR. Các khoản thuế này nộp bằng tem thuế và tính thêm ngoài lệ phí thị thực."
+        },
+        "sources": [
+          "fr-eu-visa-code",
+          "fr-fees-2026",
+          "fr-talent"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "CL": {
+    "verified": "2026-12-23",
+    "checker": "https://serviciomigraciones.cl/residencia-temporal/",
+    "attribution": {
+      "name": "Servicio Nacional de Migraciones (SERMIG) and the Chilean Ministry of Foreign Affairs consular service, under Law 21.325 — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced",
+      "url": "https://serviciomigraciones.cl/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "cl-visa-table",
+        "url": "https://www.consulado.gob.cl/consulados/site/docs/20190220/20190220161313/cuadro_de_visas_resumido_2025.pdf",
+        "heading": "Chilean Foreign Ministry (Consulado) — 2025 table of transitory-stay visa requirements and fees by nationality, row 199 Vietnam",
+        "anchor": "199 VIETNAM",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-transitory",
+        "url": "https://serviciomigraciones.cl/permanencia-transitoria/",
+        "heading": "National Migration Service (SERMIG) — transitory stay: 90 days, one extension, no paid work (updated 14 October 2025)",
+        "anchor": "Permanencia Transitoria",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-tourist",
+        "url": "https://serviciomigraciones.cl/permanencia-transitoria/subcategorias/turistas/",
+        "heading": "SERMIG — transitory stay for tourism, business and similar purposes; exceptional work authorisation (updated 14 October 2025)",
+        "anchor": "SUBCATEGORÍA 1",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-temporary",
+        "url": "https://serviciomigraciones.cl/residencia-temporal/",
+        "heading": "SERMIG — temporary residence: up to 2 years, general documents, apply from abroad (updated 16 December 2025)",
+        "anchor": "Residencia Temporal",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-work",
+        "url": "https://serviciomigraciones.cl/residencia-temporal/subcategorias/actividades-remuneradas/",
+        "heading": "SERMIG — temporary residence for paid activities: contract or formal job offer (updated 18 December 2025)",
+        "anchor": "SUBCATEGORÍA 2",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-study",
+        "url": "https://serviciomigraciones.cl/residencia-temporal/subcategorias/estudiantes/",
+        "heading": "SERMIG — temporary residence for students at state-recognized institutions, 30 hours of work a week (updated 18 December 2025)",
+        "anchor": "SUBCATEGORÍA 3",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-work-check",
+        "url": "https://serviciomigraciones.cl/conoce-el-paso-a-paso-del-tramite-de-habilitacion-laboral/",
+        "heading": "SERMIG news — online work eligibility certificate (Habilitación Laboral), published 18 August 2026",
+        "anchor": "Habilitación Laboral",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-fees",
+        "url": "https://serviciomigraciones.cl/aranceles-migratorios/",
+        "heading": "SERMIG — migration fees (updated 1 December 2026)",
+        "anchor": "Aranceles migratorios",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "cl-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Chile's Foreign Ministry table for 2025 lists Vietnam among the nationalities that do not need a visa for a transitory stay. You receive a stay of up to 90 days for tourism, family visits, business or similar purposes, and you must be able to show enough money for your stay. The stay can be extended once, for up to 90 more days, and cannot run past your passport's validity. A transitory stay does not allow paid work, and you cannot apply for temporary residence from inside Chile with it, except in cases set out in law. Check the current list before you travel.",
+          "vi": "Bảng năm 2025 của Bộ Ngoại giao Chile ghi Việt Nam thuộc nhóm quốc tịch không cần thị thực khi lưu trú tạm thời. Bạn được ở tối đa 90 ngày để du lịch, thăm thân, công việc kinh doanh hoặc mục đích tương tự, và phải chứng minh đủ tiền chi tiêu. Thời gian này được gia hạn một lần, thêm tối đa 90 ngày, và không được vượt quá hạn hộ chiếu. Lưu trú tạm thời không cho phép làm việc có lương, và bạn không thể xin cư trú tạm thời từ trong Chile với diện này, trừ trường hợp luật quy định. Hãy kiểm tra danh sách hiện hành trước khi đi."
+        },
+        "sources": [
+          "cl-visa-table",
+          "cl-transitory"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-business",
+        "topic": "business",
+        "text": {
+          "en": "Business meetings fall under a transitory stay, which does not allow paid work. As an exception, the National Migration Service (SERMIG) can authorise specific, occasional paid activities, for example for speakers, expert advisers and technicians, performers and athletes. Apply online through SERMIG's portal. The authorisation costs 150% of the temporary residence fee for paid activities, which depends on nationality. Business people who travel often can apply for a separate multiple-entry business permit.",
+          "vi": "Họp công việc thuộc diện lưu trú tạm thời, không cho phép làm việc có lương. Ngoại lệ, Cơ quan Di trú Quốc gia (SERMIG) có thể cho phép một số hoạt động có thù lao cụ thể và không thường xuyên, ví dụ cho diễn giả, cố vấn và kỹ thuật viên chuyên gia, nghệ sĩ biểu diễn và vận động viên. Nộp hồ sơ trực tuyến qua cổng của SERMIG. Phí bằng 150% phí cư trú tạm thời diện làm việc có lương, tùy theo quốc tịch. Người kinh doanh đi lại thường xuyên có thể xin giấy phép kinh doanh nhập cảnh nhiều lần riêng."
+        },
+        "sources": [
+          "cl-tourist",
+          "cl-fees",
+          "cl-temporary"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-search",
+        "topic": "search",
+        "text": {
+          "en": "Chile has no job-seeker permit, and a transitory stay does not allow work or a change to residence from inside Chile. If a Chilean employer gives you a formal job offer that you accept, you can apply from abroad for temporary residence. If approved, you first get 90 days, and after you arrive you have 45 days to present the final employment contract, which extends the permit by 1 year.",
+          "vi": "Chile không có giấy phép tìm việc, và diện lưu trú tạm thời không cho phép làm việc hay chuyển sang cư trú từ trong Chile. Nếu một công ty Chile gửi bạn thư mời làm việc chính thức và bạn chấp nhận, bạn có thể xin cư trú tạm thời từ nước ngoài. Nếu được duyệt, ban đầu bạn được 90 ngày, và sau khi đến bạn có 45 ngày để nộp hợp đồng lao động chính thức, khi đó giấy phép được gia hạn thêm 1 năm."
+        },
+        "sources": [
+          "cl-work",
+          "cl-transitory"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Vietnamese citizens do not need a visa for a transitory stay in Chile under the 2025 table, so a connection that passes through immigration is covered by the ordinary 90-day stay. Check with your airline about the transit rules of any other country on your route.",
+          "vi": "Theo bảng năm 2025, công dân Việt Nam không cần thị thực khi lưu trú tạm thời tại Chile, nên chuyến nối có đi qua cửa khẩu nhập cảnh thuộc diện lưu trú thông thường 90 ngày. Hãy hỏi hãng bay về quy định quá cảnh của các nước khác trên hành trình."
+        },
+        "sources": [
+          "cl-visa-table",
+          "cl-transitory"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-study",
+        "topic": "study",
+        "text": {
+          "en": "To study at a state-recognized school or university, apply from abroad on SERMIG's online portal for temporary residence as a student. You need a passport valid for at least one year, a criminal record certificate issued within 60 days if you are 18 or older, a certificate of enrolment, and proof of funds such as bank deposits, regular transfers, a sponsor's notarised declaration or a scholarship certificate. Documents not in Spanish or English need an official translation. Students may do paid work for up to 30 hours a week without any further authorisation.",
+          "vi": "Để học tại trường phổ thông hoặc đại học được Nhà nước công nhận, hãy xin cư trú tạm thời diện sinh viên từ nước ngoài qua cổng trực tuyến của SERMIG. Bạn cần hộ chiếu còn hạn ít nhất một năm, lý lịch tư pháp cấp trong vòng 60 ngày nếu từ 18 tuổi, giấy xác nhận nhập học, và chứng minh tài chính như tiền gửi ngân hàng, chuyển tiền định kỳ, cam kết có công chứng của người bảo trợ hoặc giấy xác nhận học bổng. Giấy tờ không bằng tiếng Tây Ban Nha hoặc tiếng Anh cần bản dịch chính thức. Sinh viên được làm việc có lương tối đa 30 giờ mỗi tuần mà không cần giấy phép thêm."
+        },
+        "sources": [
+          "cl-study",
+          "cl-temporary"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-work",
+        "topic": "work",
+        "text": {
+          "en": "Temporary residence for paid work is applied for from abroad on SERMIG's portal. With an employment contract with an employer based in Chile, the permit lasts up to 2 years and can be extended for 2 more. Include the employer's tax file, or proof that it can meet the contract. You also need a passport valid for at least one year, a criminal record certificate from the countries where you lived in the last 5 years, issued within 60 days, and a recent photo. Once you hold a permit, you can get SERMIG's online work eligibility certificate (Habilitación Laboral), with a QR code, to show employers.",
+          "vi": "Cư trú tạm thời để làm việc có lương được nộp từ nước ngoài qua cổng của SERMIG. Với hợp đồng lao động với công ty có trụ sở tại Chile, giấy phép có thời hạn tối đa 2 năm và được gia hạn thêm 2 năm. Hãy nộp kèm hồ sơ thuế của công ty, hoặc giấy tờ chứng minh công ty có khả năng thực hiện hợp đồng. Bạn cũng cần hộ chiếu còn hạn ít nhất một năm, lý lịch tư pháp của các nước đã sống trong 5 năm qua, cấp trong vòng 60 ngày, và ảnh mới chụp. Khi đã có giấy phép, bạn có thể lấy giấy xác nhận đủ điều kiện làm việc trực tuyến (Habilitación Laboral) của SERMIG, có mã QR, để xuất trình với công ty."
+        },
+        "sources": [
+          "cl-work",
+          "cl-temporary",
+          "cl-work-check"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The 2025 table lists no visa fee for Vietnamese citizens for a transitory stay. Extending a transitory stay costs USD 100, paid in Chilean pesos, and children are exempt. A work authorisation during a transitory stay costs 150% of the fee for temporary residence for paid activities. Temporary residence fees depend on nationality, so check SERMIG's table for Vietnam before you apply. Permanent residence costs CLP 142,726.",
+          "vi": "Bảng năm 2025 không ghi lệ phí thị thực cho công dân Việt Nam khi lưu trú tạm thời. Gia hạn lưu trú tạm thời có phí 100 USD, nộp bằng peso Chile, trẻ em được miễn. Giấy phép làm việc trong thời gian lưu trú tạm thời có phí bằng 150% phí cư trú tạm thời diện làm việc có lương. Phí cư trú tạm thời tùy theo quốc tịch, nên hãy xem bảng của SERMIG cho Việt Nam trước khi nộp. Cư trú vĩnh viễn có phí 142.726 CLP."
+        },
+        "sources": [
+          "cl-visa-table",
+          "cl-fees",
+          "cl-transitory"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }
