@@ -1,7 +1,7 @@
 import unittest
 
 from utils.offline_translation import HAN_ONLY
-from utils.translation_text import ListingField, keeps_hiring_meaning, title_parts
+from utils.translation_text import REPETITION, ListingField, keeps_hiring_meaning, title_parts
 
 
 class TitleMarkerTranslationTests(unittest.TestCase):
@@ -30,6 +30,12 @@ class TitleMarkerTranslationTests(unittest.TestCase):
         source = 'Multi-organ transplant surgeon wanted in Abu Dhabi'
         self.assertFalse(keeps_hiring_meaning(source, 'Bác sĩ phẫu thuật cấy ghép đa cơ quan bị truy nã ở Abu Dhabi', 'vi'))
         self.assertTrue(keeps_hiring_meaning(source, 'Tuyển bác sĩ phẫu thuật cấy ghép đa cơ quan tại Abu Dhabi', 'vi'))
+
+    def test_degenerate_transliteration_is_detected(self):
+        found = [m[0] for m in REPETITION.finditer('早期儿童教育助理,维拉杰马基托托托托托德托科托科托科')]
+        self.assertEqual(found, ['托托托托托', '托科托科托科'])
+        for normal in ('谢谢', 'Clerk III', 'Senior Senior', '康图拉康图拉维利纳'):
+            self.assertIsNone(REPETITION.search(normal))
 
 
 if __name__ == '__main__':

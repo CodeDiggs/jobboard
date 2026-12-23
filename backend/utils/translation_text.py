@@ -1136,7 +1136,9 @@ def same_wording(source, value):
 
 # Neural decoders occasionally repeat the same word dozens of times (including in
 # languages without spaces). Reject new repetition and leave the original available.
-REPETITION = re.compile(r"([^\W\d_]{2,12})(?:[ \t]*\1){3,}", re.I)
+# Transliterated place names degrade sooner: "托托托托托" (one character five times)
+# and "托科托科托科" (a pair three times) both came from one Finnish daycare name.
+REPETITION = re.compile(r"([^\W\d_])\1{3,}|([^\W\d_]{2,12})(?:[ \t]*\2){2,}", re.I)
 TECHNICAL_CODE = re.compile(r"(?<![A-Za-z0-9_])(?:[A-Z]{2,8}(?:&[A-Z]{1,6})+|QA/QC|HSE|QHSE|HSSE|IFO|5S)(?![A-Za-z0-9_])")
 
 
