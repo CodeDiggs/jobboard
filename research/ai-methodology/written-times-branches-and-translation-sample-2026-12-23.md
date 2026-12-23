@@ -57,7 +57,7 @@ The categorical sentence in §1, "Every deviation larger than about one minute i
 |---|---:|---|
 | Ahead | 15 | 1 min 36 s to 17 min 42 s (13 Reliability, 1 principal review, 1 Isekai) |
 | Consistent with created_at | 18 | — |
-| Behind | 2 | at least 18 s and 48 s (both manuscript-development) |
+| Behind | 2 | at least 19 s and 47–48 s (both manuscript-development; first scoring rounded the 19 s to 18) |
 
 - The Director's example, conference 7791829872 ("17 December 2026, 08:34 ICT", created 01:35:19 UTC, unedited), is behind by 79 s from the minute's start and by at least 19 s from its end. My first pass scored it −1.3 min and still wrote "none is more than 1.3 minutes behind, every larger deviation is ahead". That was wrong at the boundary I set myself.
 - The other behind case, 7719809962, gives seconds (01:20:17 UTC) and is 47–48 s before created_at (01:21:04).
