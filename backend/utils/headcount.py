@@ -10,6 +10,7 @@ import fcntl
 import os
 import re
 import time
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from extensions import db
 from models import HeadcountOffer, HeadcountState
 from utils.feed_common import AGENT, PublisherRateLimit, public_url
 from utils.listing_version import mark_listings_changed
+from utils.memory_turns import TURNS
 from utils.source_policy import CATALOG
 
 API = "https://api.headcountlabs.com/v1/jobs"
@@ -188,6 +190,11 @@ def refresh(session, now):
         state.next_full = now + FULL_RETRY
         db.session.commit()
         full = False
+    with TURNS.large_import("headcount", current_app.logger) if full else nullcontext():
+        _apply(session, state, now, full)
+
+
+def _apply(session, state, now, full):
     try:
         jobs = list(pull(session, state, now, since=None if full else state.watermark))
     except HeadcountAuthorizationError as error:

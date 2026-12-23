@@ -6,14 +6,16 @@ from pathlib import Path
 import click
 
 from extensions import db
-from models import SourcePublication, SourceRefresh
+from models import JobOrigin, SourcePublication, SourceRefresh
 from utils import getonboard
 from utils.feed_common import PublisherRateLimit
 from utils.import_jobs import RefreshStopped, refresh_source, refresh_worker_running
+from utils.memory_turns import TURNS
 from utils.mission_editions import EDITION_SOURCES
 from utils.source_policy import CATALOG
 
 MINUTE_NS = 60 * 1_000_000_000
+LARGE_IMPORT_ROWS = 1000
 FREQUENT = {"drhfpnc", "jerseyjobs", "jinji", "helsinkicity", "irishhea", "eucareers", "carieremd", "eeascv", "eeasgn", "eeascivilposts", "enestam", "werkencw", "werkensx", "werkenstages", "rcnbq", "frdiplomatie", getonboard.SOURCE}
 
 
@@ -31,6 +33,20 @@ def scheduled_sources(app, *, include_website=True):
             and website.get("access") == "website" and not website.get("publisher_check_paused")):
         sources.append(getonboard.SOURCE)
     return sources
+
+
+def large_import(source, *, first=False):
+    """Whether a refresh may hold a whole inventory in memory (IJB-SRE-0213).
+
+    A source's current listing count predicts its next download. Small mission and
+    embassy feeds run often and finish in seconds, so they don't take the import turn
+    and can't keep local translation off. A source's first import is treated as large.
+    """
+    if first:
+        return True
+    count = db.session.scalar(db.select(db.func.count()).select_from(JobOrigin).where(JobOrigin.source == source))
+    db.session.remove()  # Hold no read snapshot open into the refresh.
+    return count >= LARGE_IMPORT_ROWS
 
 
 def refresh_due(app, *, group=None, retry_after=None):
@@ -73,6 +89,11 @@ def refresh_due(app, *, group=None, retry_after=None):
                 with app.app_context():
                     if source == getonboard.SOURCE:
                         getonboard.refresh()
+                    elif large_import(source, first=source not in published):
+                        # National inventories can grow the web process by more than a
+                        # translation child leaves free, so they never run beside one.
+                        with TURNS.large_import(source, app.logger):
+                            refresh_source(source)
                     else:
                         refresh_source(source)
                 if retry_after is not None and source in EDITION_SOURCES:
