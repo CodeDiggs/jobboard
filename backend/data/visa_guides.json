@@ -6986,5 +6986,1128 @@
         "locators": {}
       }
     ]
+  },
+  "PR": {
+    "verified": "2026-12-23",
+    "checker": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wizard.html",
+    "contact": "https://www.usembassy.gov/",
+    "attribution": {
+      "name": "U.S. Department of State, Bureau of Consular Affairs; U.S. Citizenship and Immigration Services",
+      "license": "State Department public-domain information policy",
+      "url": "https://travel.state.gov/content/travel/en/copyright-disclaimer.html"
+    },
+    "additional_attributions": [
+      {
+        "name": "U.S. Citizenship and Immigration Services",
+        "license": "USCIS website information policy",
+        "url": "https://www.uscis.gov/website-policies"
+      },
+      {
+        "name": "U.S. Government Publishing Office — Federal Register",
+        "license": "U.S. government works/public domain notice",
+        "url": "https://www.govinfo.gov/about/policies"
+      },
+      {
+        "name": "Office of the Federal Register — eCFR",
+        "license": "U.S. government works/public domain notice",
+        "url": "https://www.ecfr.gov/reader-aids/using-ecfr/ecfr-disclaimer"
+      }
+    ],
+    "sources": [
+      {
+        "id": "pr-visitor",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+        "heading": "State Department — Visitor Visa B-1/B-2; purpose and restrictions",
+        "anchor": "Visitor Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-vwp",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html",
+        "heading": "State Department — Visa Waiver Program: eligibility, ESTA and exceptions",
+        "anchor": "Visa Waiver Program",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-stay",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html",
+        "heading": "State Department — admission and duration of stay, Form I-94",
+        "anchor": "Duration of Stay",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-exemptions",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/citizens-of-canada-and-bermuda.html",
+        "heading": "State Department — Canadian and Bermudian citizens and visa exceptions",
+        "anchor": "Citizens of Canada and Bermuda",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-restrictions",
+        "url": "https://travel.state.gov/en/newsroom/visas/2026/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html",
+        "heading": "State Department — Proclamation 10998, nationality-specific restrictions, January 1, 2026",
+        "anchor": "Presidential Proclamation 10998",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-business",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/business/b-1-fact-sheet.html",
+        "heading": "State Department — B-1 permitted business activities",
+        "anchor": "Allowable Uses",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-search",
+        "url": "https://www.uscis.gov/working-in-the-united-states/information-for-employers-and-employees/options-for-nonimmigrant-workers-following-termination-of-employment",
+        "heading": "USCIS — FAQ: looking for work in B-1 or B-2 status; change of status",
+        "anchor": "Can I look for a new job while in B-1 or B-2 status?",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-transit",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/other-visa-categories/transit.html",
+        "heading": "State Department — Transit Visa C; immediate onward travel",
+        "anchor": "Transit Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-student",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+        "heading": "State Department — Student Visa F/M; SEVIS and I-20",
+        "anchor": "Student Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-student-work",
+        "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-6",
+        "heading": "USCIS Policy Manual, volume 2 part F chapter 6 — student employment",
+        "anchor": "On-Campus Employment",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-worker",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+        "heading": "State Department — Temporary Worker Visas; petition, visa and admission",
+        "anchor": "Temporary Worker Visas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-fees",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+        "heading": "State Department — nonimmigrant visa processing and reciprocity fees",
+        "anchor": "Nonimmigrant Visa Services",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-proclamation-10998-gpo",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
+        "heading": "Government Publishing Office — Federal Register, Proclamation 10998 of December 16, 2025; scope and effective date",
+        "anchor": "Proclamation 10998 of December 16, 2025",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-ina-definition",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title8/html/USCODE-2024-title8-chap12-subchapI-sec1101.htm",
+        "heading": "8 U.S.C. 1101(a)(38) (U.S. Code 2024 edition, GovInfo) — 'United States' includes Puerto Rico, Guam, the U.S. Virgin Islands and the CNMI",
+        "anchor": "Commonwealth of the Northern Mariana Islands",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "pr-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Puerto Rico is part of the United States under U.S. immigration law, so U.S. federal visa and entry rules apply. Visitors normally need B-2 or B-1/B-2 permission, or an applicable visa exemption. Eligible Visa Waiver Program passport holders can visit for up to 90 days with approved ESTA; travel history and dual nationality can affect eligibility. Canadian and Bermudian citizens have separate exemptions. For B-status admission, the date on the admission record (I-94) controls stay, not the visa expiry. Nationality- and document-specific restrictions under Proclamation 10998, effective January 1, 2026, can prevent visa issuance or entry, with limited exceptions. Check the official restriction notice and consulate before booking.",
+          "vi": "Puerto Rico là một phần của Hoa Kỳ theo luật di trú Hoa Kỳ, nên áp dụng quy định thị thực và nhập cảnh liên bang của Hoa Kỳ. Khách thăm viếng thường cần thị thực B-2 hoặc B-1/B-2, hoặc thuộc diện miễn thị thực phù hợp. Người mang hộ chiếu đủ điều kiện theo chương trình miễn thị thực có thể lưu trú tối đa 90 ngày với ESTA được chấp thuận; lịch sử đi lại và quốc tịch kép có thể ảnh hưởng điều kiện. Công dân Canada và Bermuda có quy định miễn riêng. Đối với diện B, thời hạn lưu trú căn cứ vào hồ sơ nhập cảnh I-94, không phải ngày hết hạn thị thực. Tuyên cáo 10998 có hiệu lực từ ngày 01/01/2026 quy định hạn chế cấp thị thực hoặc nhập cảnh theo quốc tịch và giấy tờ đi lại, với một số ngoại lệ. Hãy tra thông báo chính thức và hỏi lãnh sự trước khi đặt vé."
+        },
+        "sources": [
+          "pr-ina-definition",
+          "pr-visitor",
+          "pr-vwp",
+          "pr-stay",
+          "pr-exemptions",
+          "pr-restrictions",
+          "pr-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "pr-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "pr-business",
+        "topic": "business",
+        "text": {
+          "en": "B-1 status and qualifying business travel under the Visa Waiver Program allow activities such as business consultations, negotiations and professional meetings, not ordinary productive employment in the United States. A narrow exception may apply to certain specialist activities; verify that the planned activity fits the official B-1 guidance and your admission status. A business visa does not confer local work authorization.",
+          "vi": "Diện B-1 và chuyến công tác đủ điều kiện theo chương trình miễn thị thực cho phép các hoạt động như trao đổi với đối tác, đàm phán và dự họp chuyên môn, không cho phép làm việc thông thường tại Hoa Kỳ. Một số hoạt động chuyên biệt có ngoại lệ hẹp; hãy đối chiếu hoạt động dự kiến với hướng dẫn B-1 chính thức và tình trạng nhập cảnh của mình. Thị thực công tác không tạo quyền lao động tại địa phương."
+        },
+        "sources": [
+          "pr-business",
+          "pr-visitor",
+          "pr-vwp"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pr-search",
+        "topic": "search",
+        "text": {
+          "en": "USCIS guidance on B-1/B-2 status states that looking for a job and attending interviews are permissible activities. This does not authorize starting a job and does not guarantee initial admission or a change of status. Accurately disclose the purpose of travel. Before ordinary employment begins, the required petition and status change must be approved and effective, or the applicant must leave and be admitted in the appropriate work-authorized classification. Visa Waiver Program visitors generally cannot extend or change status; do not assume the B-status procedure applies to them. Check nationality-specific restrictions and ask the consulate about your case.",
+          "vi": "Hướng dẫn của USCIS về diện B-1/B-2 xác nhận rằng tìm việc và dự phỏng vấn là hoạt động được phép. Điều này không cho phép bắt đầu làm việc, cũng không bảo đảm được nhập cảnh hoặc đổi diện cư trú. Hãy khai đúng mục đích chuyến đi. Trước khi bắt đầu công việc thông thường, hồ sơ bảo lãnh và thủ tục đổi diện cần thiết phải được chấp thuận và có hiệu lực, hoặc người nộp phải rời Hoa Kỳ rồi nhập cảnh theo diện được phép làm việc. Khách theo chương trình miễn thị thực thường không thể gia hạn hay đổi diện; không nên cho rằng thủ tục của diện B cũng áp dụng cho mình. Hãy kiểm tra hạn chế theo quốc tịch và hỏi lãnh sự về trường hợp cụ thể."
+        },
+        "sources": [
+          "pr-search",
+          "pr-vwp",
+          "pr-restrictions",
+          "pr-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "pr-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "pr-transit",
+        "topic": "transit",
+        "text": {
+          "en": "International travelers connecting through the United States generally require suitable entry permission even for transit. A C visa covers qualifying continuous onward travel, not a tourist visit or work. A valid B visa, an eligible ESTA/Visa Waiver admission or a nationality exemption may be sufficient in some cases. Canadian and Bermudian citizens generally have a transit visa exemption. The actual admission conditions and onward itinerary control the stay; check with the airline and consulate before flying.",
+          "vi": "Hành khách quốc tế nối chuyến qua Hoa Kỳ thường cần giấy phép nhập cảnh phù hợp ngay cả khi chỉ quá cảnh. Thị thực C dành cho hành trình đi tiếp liên tục đủ điều kiện, không phải để du lịch hoặc làm việc. Thị thực B còn hiệu lực, ESTA hoặc diện miễn thị thực đủ điều kiện hay miễn theo quốc tịch có thể phù hợp trong một số trường hợp. Công dân Canada và Bermuda thường được miễn thị thực quá cảnh. Thời hạn lưu trú tùy điều kiện nhập cảnh thực tế và hành trình đi tiếp; hãy xác nhận với hãng bay và lãnh sự trước khi khởi hành."
+        },
+        "sources": [
+          "pr-transit",
+          "pr-vwp",
+          "pr-exemptions",
+          "pr-stay"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pr-study",
+        "topic": "study",
+        "text": {
+          "en": "Full-time academic study usually requires F status; vocational study generally uses M status. An approved school provides Form I-20 after the required SEVIS registration. Admission and continuing status determine permitted stay. Eligible F-1 students may work on campus under the school's authorization and applicable limits, usually up to 20 hours a week during classes; off-campus employment needs specific authorization such as CPT or OPT. M-1 work is more restricted. Do not rely on a visitor visa for degree study or unrestricted employment. Verify any nationality restrictions before applying.",
+          "vi": "Học toàn thời gian theo chương trình học thuật thường cần diện F; học nghề thường dùng diện M. Trường được phê duyệt cung cấp mẫu I-20 sau khi đăng ký SEVIS theo quy định. Điều kiện nhập cảnh và việc duy trì tình trạng cư trú xác định thời hạn được ở lại. Sinh viên F-1 đủ điều kiện có thể làm trong trường theo sự cho phép của trường và giới hạn áp dụng, thường tối đa 20 giờ mỗi tuần trong kỳ học; làm ngoài trường cần quyền lao động riêng như CPT hoặc OPT. Việc làm của người diện M-1 bị hạn chế hơn. Không dùng thị thực thăm viếng để học chương trình cấp bằng hoặc làm việc không hạn chế. Hãy kiểm tra các hạn chế theo quốc tịch trước khi nộp hồ sơ."
+        },
+        "sources": [
+          "pr-student",
+          "pr-student-work",
+          "pr-stay",
+          "pr-restrictions",
+          "pr-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "pr-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "pr-work",
+        "topic": "work",
+        "text": {
+          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category.",
+          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể."
+        },
+        "sources": [
+          "pr-worker",
+          "pr-search",
+          "pr-stay",
+          "pr-restrictions",
+          "pr-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "pr-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "pr-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The State Department lists standard nonrefundable visa application processing charges of USD 185 for B, C-1 and F/M visas and USD 205 for many petition-based temporary worker visa classes. These are consular processing fees, not the total cost. ESTA, SEVIS, petition, reciprocity, bond or other category-specific charges can apply. Check the current official fee table and consulate instructions before paying; never pay for a guaranteed approval.",
+          "vi": "Bộ Ngoại giao Hoa Kỳ công bố lệ phí xử lý hồ sơ thị thực thông thường không hoàn lại là 185 USD cho diện B, C-1 và F/M, và 205 USD cho nhiều diện lao động tạm thời cần hồ sơ bảo lãnh. Đây là lệ phí lãnh sự xử lý hồ sơ, không phải tổng chi phí. Có thể phát sinh phí ESTA, SEVIS, hồ sơ bảo lãnh, phí tương hỗ, tiền bảo đảm hoặc khoản phí riêng theo diện. Hãy tra bảng phí chính thức hiện hành và hướng dẫn lãnh sự trước khi thanh toán; không trả tiền để đổi lấy lời bảo đảm được cấp thị thực."
+        },
+        "sources": [
+          "pr-fees",
+          "pr-student",
+          "pr-worker"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "VI": {
+    "verified": "2026-12-23",
+    "checker": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wizard.html",
+    "contact": "https://www.usembassy.gov/",
+    "attribution": {
+      "name": "U.S. Department of State, Bureau of Consular Affairs; U.S. Citizenship and Immigration Services",
+      "license": "State Department public-domain information policy",
+      "url": "https://travel.state.gov/content/travel/en/copyright-disclaimer.html"
+    },
+    "additional_attributions": [
+      {
+        "name": "U.S. Citizenship and Immigration Services",
+        "license": "USCIS website information policy",
+        "url": "https://www.uscis.gov/website-policies"
+      },
+      {
+        "name": "U.S. Government Publishing Office — Federal Register",
+        "license": "U.S. government works/public domain notice",
+        "url": "https://www.govinfo.gov/about/policies"
+      },
+      {
+        "name": "Office of the Federal Register — eCFR",
+        "license": "U.S. government works/public domain notice",
+        "url": "https://www.ecfr.gov/reader-aids/using-ecfr/ecfr-disclaimer"
+      }
+    ],
+    "sources": [
+      {
+        "id": "vi-visitor",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+        "heading": "State Department — Visitor Visa B-1/B-2; purpose and restrictions",
+        "anchor": "Visitor Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-vwp",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html",
+        "heading": "State Department — Visa Waiver Program: eligibility, ESTA and exceptions",
+        "anchor": "Visa Waiver Program",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-stay",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html",
+        "heading": "State Department — admission and duration of stay, Form I-94",
+        "anchor": "Duration of Stay",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-exemptions",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/citizens-of-canada-and-bermuda.html",
+        "heading": "State Department — Canadian and Bermudian citizens and visa exceptions",
+        "anchor": "Citizens of Canada and Bermuda",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-restrictions",
+        "url": "https://travel.state.gov/en/newsroom/visas/2026/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html",
+        "heading": "State Department — Proclamation 10998, nationality-specific restrictions, January 1, 2026",
+        "anchor": "Presidential Proclamation 10998",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-business",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/business/b-1-fact-sheet.html",
+        "heading": "State Department — B-1 permitted business activities",
+        "anchor": "Allowable Uses",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-search",
+        "url": "https://www.uscis.gov/working-in-the-united-states/information-for-employers-and-employees/options-for-nonimmigrant-workers-following-termination-of-employment",
+        "heading": "USCIS — FAQ: looking for work in B-1 or B-2 status; change of status",
+        "anchor": "Can I look for a new job while in B-1 or B-2 status?",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-transit",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/other-visa-categories/transit.html",
+        "heading": "State Department — Transit Visa C; immediate onward travel",
+        "anchor": "Transit Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-student",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+        "heading": "State Department — Student Visa F/M; SEVIS and I-20",
+        "anchor": "Student Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-student-work",
+        "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-6",
+        "heading": "USCIS Policy Manual, volume 2 part F chapter 6 — student employment",
+        "anchor": "On-Campus Employment",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-worker",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+        "heading": "State Department — Temporary Worker Visas; petition, visa and admission",
+        "anchor": "Temporary Worker Visas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-fees",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+        "heading": "State Department — nonimmigrant visa processing and reciprocity fees",
+        "anchor": "Nonimmigrant Visa Services",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-proclamation-10998-gpo",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
+        "heading": "Government Publishing Office — Federal Register, Proclamation 10998 of December 16, 2025; scope and effective date",
+        "anchor": "Proclamation 10998 of December 16, 2025",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "vi-ina-definition",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title8/html/USCODE-2024-title8-chap12-subchapI-sec1101.htm",
+        "heading": "8 U.S.C. 1101(a)(38) (U.S. Code 2024 edition, GovInfo) — 'United States' includes Puerto Rico, Guam, the U.S. Virgin Islands and the CNMI",
+        "anchor": "Commonwealth of the Northern Mariana Islands",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "vi-visit",
+        "topic": "visit",
+        "text": {
+          "en": "The U.S. Virgin Islands is part of the United States under U.S. immigration law, so U.S. federal visa and entry rules apply. Visitors normally need B-2 or B-1/B-2 permission, or an applicable visa exemption. Eligible Visa Waiver Program passport holders can visit for up to 90 days with approved ESTA; travel history and dual nationality can affect eligibility. Canadian and Bermudian citizens have separate exemptions. For B-status admission, the date on the admission record (I-94) controls stay, not the visa expiry. Nationality- and document-specific restrictions under Proclamation 10998, effective January 1, 2026, can prevent visa issuance or entry, with limited exceptions. Check the official restriction notice and consulate before booking.",
+          "vi": "Quần đảo Virgin thuộc Hoa Kỳ là một phần của Hoa Kỳ theo luật di trú Hoa Kỳ, nên áp dụng quy định thị thực và nhập cảnh liên bang của Hoa Kỳ. Khách thăm viếng thường cần thị thực B-2 hoặc B-1/B-2, hoặc thuộc diện miễn thị thực phù hợp. Người mang hộ chiếu đủ điều kiện theo chương trình miễn thị thực có thể lưu trú tối đa 90 ngày với ESTA được chấp thuận; lịch sử đi lại và quốc tịch kép có thể ảnh hưởng điều kiện. Công dân Canada và Bermuda có quy định miễn riêng. Đối với diện B, thời hạn lưu trú căn cứ vào hồ sơ nhập cảnh I-94, không phải ngày hết hạn thị thực. Tuyên cáo 10998 có hiệu lực từ ngày 01/01/2026 quy định hạn chế cấp thị thực hoặc nhập cảnh theo quốc tịch và giấy tờ đi lại, với một số ngoại lệ. Hãy tra thông báo chính thức và hỏi lãnh sự trước khi đặt vé."
+        },
+        "sources": [
+          "vi-ina-definition",
+          "vi-visitor",
+          "vi-vwp",
+          "vi-stay",
+          "vi-exemptions",
+          "vi-restrictions",
+          "vi-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "vi-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "vi-business",
+        "topic": "business",
+        "text": {
+          "en": "B-1 status and qualifying business travel under the Visa Waiver Program allow activities such as business consultations, negotiations and professional meetings, not ordinary productive employment in the United States. A narrow exception may apply to certain specialist activities; verify that the planned activity fits the official B-1 guidance and your admission status. A business visa does not confer local work authorization.",
+          "vi": "Diện B-1 và chuyến công tác đủ điều kiện theo chương trình miễn thị thực cho phép các hoạt động như trao đổi với đối tác, đàm phán và dự họp chuyên môn, không cho phép làm việc thông thường tại Hoa Kỳ. Một số hoạt động chuyên biệt có ngoại lệ hẹp; hãy đối chiếu hoạt động dự kiến với hướng dẫn B-1 chính thức và tình trạng nhập cảnh của mình. Thị thực công tác không tạo quyền lao động tại địa phương."
+        },
+        "sources": [
+          "vi-business",
+          "vi-visitor",
+          "vi-vwp"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "vi-search",
+        "topic": "search",
+        "text": {
+          "en": "USCIS guidance on B-1/B-2 status states that looking for a job and attending interviews are permissible activities. This does not authorize starting a job and does not guarantee initial admission or a change of status. Accurately disclose the purpose of travel. Before ordinary employment begins, the required petition and status change must be approved and effective, or the applicant must leave and be admitted in the appropriate work-authorized classification. Visa Waiver Program visitors generally cannot extend or change status; do not assume the B-status procedure applies to them. Check nationality-specific restrictions and ask the consulate about your case.",
+          "vi": "Hướng dẫn của USCIS về diện B-1/B-2 xác nhận rằng tìm việc và dự phỏng vấn là hoạt động được phép. Điều này không cho phép bắt đầu làm việc, cũng không bảo đảm được nhập cảnh hoặc đổi diện cư trú. Hãy khai đúng mục đích chuyến đi. Trước khi bắt đầu công việc thông thường, hồ sơ bảo lãnh và thủ tục đổi diện cần thiết phải được chấp thuận và có hiệu lực, hoặc người nộp phải rời Hoa Kỳ rồi nhập cảnh theo diện được phép làm việc. Khách theo chương trình miễn thị thực thường không thể gia hạn hay đổi diện; không nên cho rằng thủ tục của diện B cũng áp dụng cho mình. Hãy kiểm tra hạn chế theo quốc tịch và hỏi lãnh sự về trường hợp cụ thể."
+        },
+        "sources": [
+          "vi-search",
+          "vi-vwp",
+          "vi-restrictions",
+          "vi-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "vi-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "vi-transit",
+        "topic": "transit",
+        "text": {
+          "en": "International travelers connecting through the United States generally require suitable entry permission even for transit. A C visa covers qualifying continuous onward travel, not a tourist visit or work. A valid B visa, an eligible ESTA/Visa Waiver admission or a nationality exemption may be sufficient in some cases. Canadian and Bermudian citizens generally have a transit visa exemption. The actual admission conditions and onward itinerary control the stay; check with the airline and consulate before flying.",
+          "vi": "Hành khách quốc tế nối chuyến qua Hoa Kỳ thường cần giấy phép nhập cảnh phù hợp ngay cả khi chỉ quá cảnh. Thị thực C dành cho hành trình đi tiếp liên tục đủ điều kiện, không phải để du lịch hoặc làm việc. Thị thực B còn hiệu lực, ESTA hoặc diện miễn thị thực đủ điều kiện hay miễn theo quốc tịch có thể phù hợp trong một số trường hợp. Công dân Canada và Bermuda thường được miễn thị thực quá cảnh. Thời hạn lưu trú tùy điều kiện nhập cảnh thực tế và hành trình đi tiếp; hãy xác nhận với hãng bay và lãnh sự trước khi khởi hành."
+        },
+        "sources": [
+          "vi-transit",
+          "vi-vwp",
+          "vi-exemptions",
+          "vi-stay"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "vi-study",
+        "topic": "study",
+        "text": {
+          "en": "Full-time academic study usually requires F status; vocational study generally uses M status. An approved school provides Form I-20 after the required SEVIS registration. Admission and continuing status determine permitted stay. Eligible F-1 students may work on campus under the school's authorization and applicable limits, usually up to 20 hours a week during classes; off-campus employment needs specific authorization such as CPT or OPT. M-1 work is more restricted. Do not rely on a visitor visa for degree study or unrestricted employment. Verify any nationality restrictions before applying.",
+          "vi": "Học toàn thời gian theo chương trình học thuật thường cần diện F; học nghề thường dùng diện M. Trường được phê duyệt cung cấp mẫu I-20 sau khi đăng ký SEVIS theo quy định. Điều kiện nhập cảnh và việc duy trì tình trạng cư trú xác định thời hạn được ở lại. Sinh viên F-1 đủ điều kiện có thể làm trong trường theo sự cho phép của trường và giới hạn áp dụng, thường tối đa 20 giờ mỗi tuần trong kỳ học; làm ngoài trường cần quyền lao động riêng như CPT hoặc OPT. Việc làm của người diện M-1 bị hạn chế hơn. Không dùng thị thực thăm viếng để học chương trình cấp bằng hoặc làm việc không hạn chế. Hãy kiểm tra các hạn chế theo quốc tịch trước khi nộp hồ sơ."
+        },
+        "sources": [
+          "vi-student",
+          "vi-student-work",
+          "vi-stay",
+          "vi-restrictions",
+          "vi-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "vi-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "vi-work",
+        "topic": "work",
+        "text": {
+          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category.",
+          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể."
+        },
+        "sources": [
+          "vi-worker",
+          "vi-search",
+          "vi-stay",
+          "vi-restrictions",
+          "vi-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "vi-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "vi-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The State Department lists standard nonrefundable visa application processing charges of USD 185 for B, C-1 and F/M visas and USD 205 for many petition-based temporary worker visa classes. These are consular processing fees, not the total cost. ESTA, SEVIS, petition, reciprocity, bond or other category-specific charges can apply. Check the current official fee table and consulate instructions before paying; never pay for a guaranteed approval.",
+          "vi": "Bộ Ngoại giao Hoa Kỳ công bố lệ phí xử lý hồ sơ thị thực thông thường không hoàn lại là 185 USD cho diện B, C-1 và F/M, và 205 USD cho nhiều diện lao động tạm thời cần hồ sơ bảo lãnh. Đây là lệ phí lãnh sự xử lý hồ sơ, không phải tổng chi phí. Có thể phát sinh phí ESTA, SEVIS, hồ sơ bảo lãnh, phí tương hỗ, tiền bảo đảm hoặc khoản phí riêng theo diện. Hãy tra bảng phí chính thức hiện hành và hướng dẫn lãnh sự trước khi thanh toán; không trả tiền để đổi lấy lời bảo đảm được cấp thị thực."
+        },
+        "sources": [
+          "vi-fees",
+          "vi-student",
+          "vi-worker"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "GU": {
+    "verified": "2026-12-23",
+    "checker": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wizard.html",
+    "contact": "https://www.usembassy.gov/",
+    "attribution": {
+      "name": "U.S. Department of State, Bureau of Consular Affairs; U.S. Citizenship and Immigration Services",
+      "license": "State Department public-domain information policy",
+      "url": "https://travel.state.gov/content/travel/en/copyright-disclaimer.html"
+    },
+    "additional_attributions": [
+      {
+        "name": "U.S. Citizenship and Immigration Services",
+        "license": "USCIS website information policy",
+        "url": "https://www.uscis.gov/website-policies"
+      },
+      {
+        "name": "U.S. Government Publishing Office — Federal Register",
+        "license": "U.S. government works/public domain notice",
+        "url": "https://www.govinfo.gov/about/policies"
+      },
+      {
+        "name": "Office of the Federal Register — eCFR",
+        "license": "U.S. government works/public domain notice",
+        "url": "https://www.ecfr.gov/reader-aids/using-ecfr/ecfr-disclaimer"
+      }
+    ],
+    "sources": [
+      {
+        "id": "gu-visitor",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+        "heading": "State Department — Visitor Visa B-1/B-2; purpose and restrictions",
+        "anchor": "Visitor Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-vwp",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html",
+        "heading": "State Department — Visa Waiver Program: eligibility, ESTA and exceptions",
+        "anchor": "Visa Waiver Program",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-stay",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html",
+        "heading": "State Department — admission and duration of stay, Form I-94",
+        "anchor": "Duration of Stay",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-exemptions",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/citizens-of-canada-and-bermuda.html",
+        "heading": "State Department — Canadian and Bermudian citizens and visa exceptions",
+        "anchor": "Citizens of Canada and Bermuda",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-restrictions",
+        "url": "https://travel.state.gov/en/newsroom/visas/2026/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html",
+        "heading": "State Department — Proclamation 10998, nationality-specific restrictions, January 1, 2026",
+        "anchor": "Presidential Proclamation 10998",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-business",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/business/b-1-fact-sheet.html",
+        "heading": "State Department — B-1 permitted business activities",
+        "anchor": "Allowable Uses",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-search",
+        "url": "https://www.uscis.gov/working-in-the-united-states/information-for-employers-and-employees/options-for-nonimmigrant-workers-following-termination-of-employment",
+        "heading": "USCIS — FAQ: looking for work in B-1 or B-2 status; change of status",
+        "anchor": "Can I look for a new job while in B-1 or B-2 status?",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-transit",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/other-visa-categories/transit.html",
+        "heading": "State Department — Transit Visa C; immediate onward travel",
+        "anchor": "Transit Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-student",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+        "heading": "State Department — Student Visa F/M; SEVIS and I-20",
+        "anchor": "Student Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-student-work",
+        "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-6",
+        "heading": "USCIS Policy Manual, volume 2 part F chapter 6 — student employment",
+        "anchor": "On-Campus Employment",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-worker",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+        "heading": "State Department — Temporary Worker Visas; petition, visa and admission",
+        "anchor": "Temporary Worker Visas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-fees",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+        "heading": "State Department — nonimmigrant visa processing and reciprocity fees",
+        "anchor": "Nonimmigrant Visa Services",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-proclamation-10998-gpo",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
+        "heading": "Government Publishing Office — Federal Register, Proclamation 10998 of December 16, 2025; scope and effective date",
+        "anchor": "Proclamation 10998 of December 16, 2025",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-ina-definition",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title8/html/USCODE-2024-title8-chap12-subchapI-sec1101.htm",
+        "heading": "8 U.S.C. 1101(a)(38) (U.S. Code 2024 edition, GovInfo) — 'United States' includes Puerto Rico, Guam, the U.S. Virgin Islands and the CNMI",
+        "anchor": "Commonwealth of the Northern Mariana Islands",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-gcvwp",
+        "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-212/section-212.1",
+        "heading": "8 CFR 212.1(q) (eCFR, current) — Guam-CNMI Visa Waiver Program: eligible countries and areas, 45-day limit",
+        "anchor": "Guam-CNMI Visa Waiver Program",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-h2b",
+        "url": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2b-non-agricultural-workers/cap-count-for-h-2b-nonimmigrants",
+        "heading": "USCIS — H-2B cap count: petitions for work in the CNMI or Guam are cap-exempt through 31 December 2029",
+        "anchor": "Guam",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "gu-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Guam is part of the United States under U.S. immigration law, so U.S. federal visa and entry rules apply. The Guam-CNMI Visa Waiver Program allows visits of up to 45 days without a visa only for nationals of listed countries and areas (Australia, Brunei, Japan, Malaysia, Nauru, New Zealand, Papua New Guinea, the Republic of Korea, Singapore, the United Kingdom, and qualifying Hong Kong and Taiwan travelers). Vietnam is not listed, so Vietnamese citizens need a U.S. visa or another U.S. permission. Visitors normally need B-2 or B-1/B-2 permission, or an applicable visa exemption. Eligible Visa Waiver Program passport holders can visit for up to 90 days with approved ESTA; travel history and dual nationality can affect eligibility. Canadian and Bermudian citizens have separate exemptions. For B-status admission, the date on the admission record (I-94) controls stay, not the visa expiry. Nationality- and document-specific restrictions under Proclamation 10998, effective January 1, 2026, can prevent visa issuance or entry, with limited exceptions. Check the official restriction notice and consulate before booking.",
+          "vi": "Guam là một phần của Hoa Kỳ theo luật di trú Hoa Kỳ, nên áp dụng quy định thị thực và nhập cảnh liên bang của Hoa Kỳ. Chương trình Miễn thị thực Guam-CNMI chỉ cho phép lưu trú tối đa 45 ngày không cần thị thực đối với công dân các nước và vùng lãnh thổ có tên trong danh sách (Úc, Brunei, Nhật Bản, Malaysia, Nauru, New Zealand, Papua New Guinea, Hàn Quốc, Singapore, Vương quốc Anh, và một số người đi từ Hồng Kông, Đài Loan đủ điều kiện). Việt Nam không có trong danh sách, nên công dân Việt Nam cần thị thực Hoa Kỳ hoặc giấy phép khác của Hoa Kỳ. Khách thăm viếng thường cần thị thực B-2 hoặc B-1/B-2, hoặc thuộc diện miễn thị thực phù hợp. Người mang hộ chiếu đủ điều kiện theo chương trình miễn thị thực có thể lưu trú tối đa 90 ngày với ESTA được chấp thuận; lịch sử đi lại và quốc tịch kép có thể ảnh hưởng điều kiện. Công dân Canada và Bermuda có quy định miễn riêng. Đối với diện B, thời hạn lưu trú căn cứ vào hồ sơ nhập cảnh I-94, không phải ngày hết hạn thị thực. Tuyên cáo 10998 có hiệu lực từ ngày 01/01/2026 quy định hạn chế cấp thị thực hoặc nhập cảnh theo quốc tịch và giấy tờ đi lại, với một số ngoại lệ. Hãy tra thông báo chính thức và hỏi lãnh sự trước khi đặt vé."
+        },
+        "sources": [
+          "gu-ina-definition",
+          "gu-visitor",
+          "gu-vwp",
+          "gu-stay",
+          "gu-exemptions",
+          "gu-restrictions",
+          "gu-proclamation-10998-gpo",
+          "gu-gcvwp"
+        ],
+        "locators": {
+          "gu-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "gu-business",
+        "topic": "business",
+        "text": {
+          "en": "B-1 status and qualifying business travel under the Visa Waiver Program allow activities such as business consultations, negotiations and professional meetings, not ordinary productive employment in the United States. A narrow exception may apply to certain specialist activities; verify that the planned activity fits the official B-1 guidance and your admission status. A business visa does not confer local work authorization.",
+          "vi": "Diện B-1 và chuyến công tác đủ điều kiện theo chương trình miễn thị thực cho phép các hoạt động như trao đổi với đối tác, đàm phán và dự họp chuyên môn, không cho phép làm việc thông thường tại Hoa Kỳ. Một số hoạt động chuyên biệt có ngoại lệ hẹp; hãy đối chiếu hoạt động dự kiến với hướng dẫn B-1 chính thức và tình trạng nhập cảnh của mình. Thị thực công tác không tạo quyền lao động tại địa phương."
+        },
+        "sources": [
+          "gu-business",
+          "gu-visitor",
+          "gu-vwp"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "gu-search",
+        "topic": "search",
+        "text": {
+          "en": "USCIS guidance on B-1/B-2 status states that looking for a job and attending interviews are permissible activities. This does not authorize starting a job and does not guarantee initial admission or a change of status. Accurately disclose the purpose of travel. Before ordinary employment begins, the required petition and status change must be approved and effective, or the applicant must leave and be admitted in the appropriate work-authorized classification. Visa Waiver Program visitors generally cannot extend or change status; do not assume the B-status procedure applies to them. Check nationality-specific restrictions and ask the consulate about your case.",
+          "vi": "Hướng dẫn của USCIS về diện B-1/B-2 xác nhận rằng tìm việc và dự phỏng vấn là hoạt động được phép. Điều này không cho phép bắt đầu làm việc, cũng không bảo đảm được nhập cảnh hoặc đổi diện cư trú. Hãy khai đúng mục đích chuyến đi. Trước khi bắt đầu công việc thông thường, hồ sơ bảo lãnh và thủ tục đổi diện cần thiết phải được chấp thuận và có hiệu lực, hoặc người nộp phải rời Hoa Kỳ rồi nhập cảnh theo diện được phép làm việc. Khách theo chương trình miễn thị thực thường không thể gia hạn hay đổi diện; không nên cho rằng thủ tục của diện B cũng áp dụng cho mình. Hãy kiểm tra hạn chế theo quốc tịch và hỏi lãnh sự về trường hợp cụ thể."
+        },
+        "sources": [
+          "gu-search",
+          "gu-vwp",
+          "gu-restrictions",
+          "gu-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "gu-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "gu-transit",
+        "topic": "transit",
+        "text": {
+          "en": "International travelers connecting through the United States generally require suitable entry permission even for transit. A C visa covers qualifying continuous onward travel, not a tourist visit or work. A valid B visa, an eligible ESTA/Visa Waiver admission or a nationality exemption may be sufficient in some cases. Canadian and Bermudian citizens generally have a transit visa exemption. The actual admission conditions and onward itinerary control the stay; check with the airline and consulate before flying.",
+          "vi": "Hành khách quốc tế nối chuyến qua Hoa Kỳ thường cần giấy phép nhập cảnh phù hợp ngay cả khi chỉ quá cảnh. Thị thực C dành cho hành trình đi tiếp liên tục đủ điều kiện, không phải để du lịch hoặc làm việc. Thị thực B còn hiệu lực, ESTA hoặc diện miễn thị thực đủ điều kiện hay miễn theo quốc tịch có thể phù hợp trong một số trường hợp. Công dân Canada và Bermuda thường được miễn thị thực quá cảnh. Thời hạn lưu trú tùy điều kiện nhập cảnh thực tế và hành trình đi tiếp; hãy xác nhận với hãng bay và lãnh sự trước khi khởi hành."
+        },
+        "sources": [
+          "gu-transit",
+          "gu-vwp",
+          "gu-exemptions",
+          "gu-stay"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "gu-study",
+        "topic": "study",
+        "text": {
+          "en": "Full-time academic study usually requires F status; vocational study generally uses M status. An approved school provides Form I-20 after the required SEVIS registration. Admission and continuing status determine permitted stay. Eligible F-1 students may work on campus under the school's authorization and applicable limits, usually up to 20 hours a week during classes; off-campus employment needs specific authorization such as CPT or OPT. M-1 work is more restricted. Do not rely on a visitor visa for degree study or unrestricted employment. Verify any nationality restrictions before applying.",
+          "vi": "Học toàn thời gian theo chương trình học thuật thường cần diện F; học nghề thường dùng diện M. Trường được phê duyệt cung cấp mẫu I-20 sau khi đăng ký SEVIS theo quy định. Điều kiện nhập cảnh và việc duy trì tình trạng cư trú xác định thời hạn được ở lại. Sinh viên F-1 đủ điều kiện có thể làm trong trường theo sự cho phép của trường và giới hạn áp dụng, thường tối đa 20 giờ mỗi tuần trong kỳ học; làm ngoài trường cần quyền lao động riêng như CPT hoặc OPT. Việc làm của người diện M-1 bị hạn chế hơn. Không dùng thị thực thăm viếng để học chương trình cấp bằng hoặc làm việc không hạn chế. Hãy kiểm tra các hạn chế theo quốc tịch trước khi nộp hồ sơ."
+        },
+        "sources": [
+          "gu-student",
+          "gu-student-work",
+          "gu-stay",
+          "gu-restrictions",
+          "gu-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "gu-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "gu-work",
+        "topic": "work",
+        "text": {
+          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category. H-2B petitions for work in Guam or the CNMI are exempt from the annual H-2B cap through 31 December 2029. The CNMI-only CW-1 classification does not cover work in Guam.",
+          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể. Đơn H-2B cho công việc tại Guam hoặc CNMI được miễn hạn ngạch H-2B hằng năm đến ngày 31/12/2029. Diện CW-1 chỉ dành cho CNMI không áp dụng cho công việc tại Guam."
+        },
+        "sources": [
+          "gu-worker",
+          "gu-search",
+          "gu-stay",
+          "gu-restrictions",
+          "gu-proclamation-10998-gpo",
+          "gu-h2b"
+        ],
+        "locators": {
+          "gu-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "gu-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The State Department lists standard nonrefundable visa application processing charges of USD 185 for B, C-1 and F/M visas and USD 205 for many petition-based temporary worker visa classes. These are consular processing fees, not the total cost. ESTA, SEVIS, petition, reciprocity, bond or other category-specific charges can apply. Check the current official fee table and consulate instructions before paying; never pay for a guaranteed approval.",
+          "vi": "Bộ Ngoại giao Hoa Kỳ công bố lệ phí xử lý hồ sơ thị thực thông thường không hoàn lại là 185 USD cho diện B, C-1 và F/M, và 205 USD cho nhiều diện lao động tạm thời cần hồ sơ bảo lãnh. Đây là lệ phí lãnh sự xử lý hồ sơ, không phải tổng chi phí. Có thể phát sinh phí ESTA, SEVIS, hồ sơ bảo lãnh, phí tương hỗ, tiền bảo đảm hoặc khoản phí riêng theo diện. Hãy tra bảng phí chính thức hiện hành và hướng dẫn lãnh sự trước khi thanh toán; không trả tiền để đổi lấy lời bảo đảm được cấp thị thực."
+        },
+        "sources": [
+          "gu-fees",
+          "gu-student",
+          "gu-worker"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "MP": {
+    "verified": "2026-12-23",
+    "checker": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wizard.html",
+    "contact": "https://www.usembassy.gov/",
+    "attribution": {
+      "name": "U.S. Department of State, Bureau of Consular Affairs; U.S. Citizenship and Immigration Services",
+      "license": "State Department public-domain information policy",
+      "url": "https://travel.state.gov/content/travel/en/copyright-disclaimer.html"
+    },
+    "additional_attributions": [
+      {
+        "name": "U.S. Citizenship and Immigration Services",
+        "license": "USCIS website information policy",
+        "url": "https://www.uscis.gov/website-policies"
+      },
+      {
+        "name": "U.S. Government Publishing Office — Federal Register",
+        "license": "U.S. government works/public domain notice",
+        "url": "https://www.govinfo.gov/about/policies"
+      },
+      {
+        "name": "Office of the Federal Register — eCFR",
+        "license": "U.S. government works/public domain notice",
+        "url": "https://www.ecfr.gov/reader-aids/using-ecfr/ecfr-disclaimer"
+      }
+    ],
+    "sources": [
+      {
+        "id": "mp-visitor",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+        "heading": "State Department — Visitor Visa B-1/B-2; purpose and restrictions",
+        "anchor": "Visitor Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-vwp",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html",
+        "heading": "State Department — Visa Waiver Program: eligibility, ESTA and exceptions",
+        "anchor": "Visa Waiver Program",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-stay",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html",
+        "heading": "State Department — admission and duration of stay, Form I-94",
+        "anchor": "Duration of Stay",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-exemptions",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/citizens-of-canada-and-bermuda.html",
+        "heading": "State Department — Canadian and Bermudian citizens and visa exceptions",
+        "anchor": "Citizens of Canada and Bermuda",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-restrictions",
+        "url": "https://travel.state.gov/en/newsroom/visas/2026/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html",
+        "heading": "State Department — Proclamation 10998, nationality-specific restrictions, January 1, 2026",
+        "anchor": "Presidential Proclamation 10998",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-business",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/business/b-1-fact-sheet.html",
+        "heading": "State Department — B-1 permitted business activities",
+        "anchor": "Allowable Uses",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-search",
+        "url": "https://www.uscis.gov/working-in-the-united-states/information-for-employers-and-employees/options-for-nonimmigrant-workers-following-termination-of-employment",
+        "heading": "USCIS — FAQ: looking for work in B-1 or B-2 status; change of status",
+        "anchor": "Can I look for a new job while in B-1 or B-2 status?",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-transit",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/other-visa-categories/transit.html",
+        "heading": "State Department — Transit Visa C; immediate onward travel",
+        "anchor": "Transit Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-student",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+        "heading": "State Department — Student Visa F/M; SEVIS and I-20",
+        "anchor": "Student Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-student-work",
+        "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-6",
+        "heading": "USCIS Policy Manual, volume 2 part F chapter 6 — student employment",
+        "anchor": "On-Campus Employment",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-worker",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/employment/temporary-worker-visas.html",
+        "heading": "State Department — Temporary Worker Visas; petition, visa and admission",
+        "anchor": "Temporary Worker Visas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-fees",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+        "heading": "State Department — nonimmigrant visa processing and reciprocity fees",
+        "anchor": "Nonimmigrant Visa Services",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-proclamation-10998-gpo",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
+        "heading": "Government Publishing Office — Federal Register, Proclamation 10998 of December 16, 2025; scope and effective date",
+        "anchor": "Proclamation 10998 of December 16, 2025",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-ina-definition",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title8/html/USCODE-2024-title8-chap12-subchapI-sec1101.htm",
+        "heading": "8 U.S.C. 1101(a)(38) (U.S. Code 2024 edition, GovInfo) — 'United States' includes Puerto Rico, Guam, the U.S. Virgin Islands and the CNMI",
+        "anchor": "Commonwealth of the Northern Mariana Islands",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-gcvwp",
+        "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-212/section-212.1",
+        "heading": "8 CFR 212.1(q) (eCFR, current) — Guam-CNMI Visa Waiver Program: eligible countries and areas, 45-day limit",
+        "anchor": "Guam-CNMI Visa Waiver Program",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-cw1-rule",
+        "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/section-214.2",
+        "heading": "8 CFR 214.2(w) (eCFR, current) — CNMI-Only Transitional Worker (CW-1): eligibility, petition validity, CNMI-only status",
+        "anchor": "CNMI-Only Transitional Worker",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-cw1-uscis",
+        "url": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/cw-1-cnmi-only-transitional-worker",
+        "heading": "USCIS — CW-1 CNMI-Only Transitional Worker (transition to 31 December 2029, USD 200 education fee, USD 50 fraud fee)",
+        "anchor": "CW-1",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mp-h2b",
+        "url": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2b-non-agricultural-workers/cap-count-for-h-2b-nonimmigrants",
+        "heading": "USCIS — H-2B cap count: petitions for work in the CNMI or Guam are cap-exempt through 31 December 2029",
+        "anchor": "Guam",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "mp-visit",
+        "topic": "visit",
+        "text": {
+          "en": "The Northern Mariana Islands (CNMI) is part of the United States under U.S. immigration law, so U.S. federal visa and entry rules apply. The Guam-CNMI Visa Waiver Program allows visits of up to 45 days without a visa only for nationals of listed countries and areas (Australia, Brunei, Japan, Malaysia, Nauru, New Zealand, Papua New Guinea, the Republic of Korea, Singapore, the United Kingdom, and qualifying Hong Kong and Taiwan travelers). Vietnam is not listed, so Vietnamese citizens need a U.S. visa or another U.S. permission. Visitors normally need B-2 or B-1/B-2 permission, or an applicable visa exemption. Eligible Visa Waiver Program passport holders can visit for up to 90 days with approved ESTA; travel history and dual nationality can affect eligibility. Canadian and Bermudian citizens have separate exemptions. For B-status admission, the date on the admission record (I-94) controls stay, not the visa expiry. Nationality- and document-specific restrictions under Proclamation 10998, effective January 1, 2026, can prevent visa issuance or entry, with limited exceptions. Check the official restriction notice and consulate before booking.",
+          "vi": "Quần đảo Bắc Mariana (CNMI) là một phần của Hoa Kỳ theo luật di trú Hoa Kỳ, nên áp dụng quy định thị thực và nhập cảnh liên bang của Hoa Kỳ. Chương trình Miễn thị thực Guam-CNMI chỉ cho phép lưu trú tối đa 45 ngày không cần thị thực đối với công dân các nước và vùng lãnh thổ có tên trong danh sách (Úc, Brunei, Nhật Bản, Malaysia, Nauru, New Zealand, Papua New Guinea, Hàn Quốc, Singapore, Vương quốc Anh, và một số người đi từ Hồng Kông, Đài Loan đủ điều kiện). Việt Nam không có trong danh sách, nên công dân Việt Nam cần thị thực Hoa Kỳ hoặc giấy phép khác của Hoa Kỳ. Khách thăm viếng thường cần thị thực B-2 hoặc B-1/B-2, hoặc thuộc diện miễn thị thực phù hợp. Người mang hộ chiếu đủ điều kiện theo chương trình miễn thị thực có thể lưu trú tối đa 90 ngày với ESTA được chấp thuận; lịch sử đi lại và quốc tịch kép có thể ảnh hưởng điều kiện. Công dân Canada và Bermuda có quy định miễn riêng. Đối với diện B, thời hạn lưu trú căn cứ vào hồ sơ nhập cảnh I-94, không phải ngày hết hạn thị thực. Tuyên cáo 10998 có hiệu lực từ ngày 01/01/2026 quy định hạn chế cấp thị thực hoặc nhập cảnh theo quốc tịch và giấy tờ đi lại, với một số ngoại lệ. Hãy tra thông báo chính thức và hỏi lãnh sự trước khi đặt vé."
+        },
+        "sources": [
+          "mp-ina-definition",
+          "mp-visitor",
+          "mp-vwp",
+          "mp-stay",
+          "mp-exemptions",
+          "mp-restrictions",
+          "mp-proclamation-10998-gpo",
+          "mp-gcvwp"
+        ],
+        "locators": {
+          "mp-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "mp-business",
+        "topic": "business",
+        "text": {
+          "en": "B-1 status and qualifying business travel under the Visa Waiver Program allow activities such as business consultations, negotiations and professional meetings, not ordinary productive employment in the United States. A narrow exception may apply to certain specialist activities; verify that the planned activity fits the official B-1 guidance and your admission status. A business visa does not confer local work authorization.",
+          "vi": "Diện B-1 và chuyến công tác đủ điều kiện theo chương trình miễn thị thực cho phép các hoạt động như trao đổi với đối tác, đàm phán và dự họp chuyên môn, không cho phép làm việc thông thường tại Hoa Kỳ. Một số hoạt động chuyên biệt có ngoại lệ hẹp; hãy đối chiếu hoạt động dự kiến với hướng dẫn B-1 chính thức và tình trạng nhập cảnh của mình. Thị thực công tác không tạo quyền lao động tại địa phương."
+        },
+        "sources": [
+          "mp-business",
+          "mp-visitor",
+          "mp-vwp"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mp-search",
+        "topic": "search",
+        "text": {
+          "en": "USCIS guidance on B-1/B-2 status states that looking for a job and attending interviews are permissible activities. This does not authorize starting a job and does not guarantee initial admission or a change of status. Accurately disclose the purpose of travel. Before ordinary employment begins, the required petition and status change must be approved and effective, or the applicant must leave and be admitted in the appropriate work-authorized classification. Visa Waiver Program visitors generally cannot extend or change status; do not assume the B-status procedure applies to them. Check nationality-specific restrictions and ask the consulate about your case.",
+          "vi": "Hướng dẫn của USCIS về diện B-1/B-2 xác nhận rằng tìm việc và dự phỏng vấn là hoạt động được phép. Điều này không cho phép bắt đầu làm việc, cũng không bảo đảm được nhập cảnh hoặc đổi diện cư trú. Hãy khai đúng mục đích chuyến đi. Trước khi bắt đầu công việc thông thường, hồ sơ bảo lãnh và thủ tục đổi diện cần thiết phải được chấp thuận và có hiệu lực, hoặc người nộp phải rời Hoa Kỳ rồi nhập cảnh theo diện được phép làm việc. Khách theo chương trình miễn thị thực thường không thể gia hạn hay đổi diện; không nên cho rằng thủ tục của diện B cũng áp dụng cho mình. Hãy kiểm tra hạn chế theo quốc tịch và hỏi lãnh sự về trường hợp cụ thể."
+        },
+        "sources": [
+          "mp-search",
+          "mp-vwp",
+          "mp-restrictions",
+          "mp-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "mp-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "mp-transit",
+        "topic": "transit",
+        "text": {
+          "en": "International travelers connecting through the United States generally require suitable entry permission even for transit. A C visa covers qualifying continuous onward travel, not a tourist visit or work. A valid B visa, an eligible ESTA/Visa Waiver admission or a nationality exemption may be sufficient in some cases. Canadian and Bermudian citizens generally have a transit visa exemption. The actual admission conditions and onward itinerary control the stay; check with the airline and consulate before flying.",
+          "vi": "Hành khách quốc tế nối chuyến qua Hoa Kỳ thường cần giấy phép nhập cảnh phù hợp ngay cả khi chỉ quá cảnh. Thị thực C dành cho hành trình đi tiếp liên tục đủ điều kiện, không phải để du lịch hoặc làm việc. Thị thực B còn hiệu lực, ESTA hoặc diện miễn thị thực đủ điều kiện hay miễn theo quốc tịch có thể phù hợp trong một số trường hợp. Công dân Canada và Bermuda thường được miễn thị thực quá cảnh. Thời hạn lưu trú tùy điều kiện nhập cảnh thực tế và hành trình đi tiếp; hãy xác nhận với hãng bay và lãnh sự trước khi khởi hành."
+        },
+        "sources": [
+          "mp-transit",
+          "mp-vwp",
+          "mp-exemptions",
+          "mp-stay"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mp-study",
+        "topic": "study",
+        "text": {
+          "en": "Full-time academic study usually requires F status; vocational study generally uses M status. An approved school provides Form I-20 after the required SEVIS registration. Admission and continuing status determine permitted stay. Eligible F-1 students may work on campus under the school's authorization and applicable limits, usually up to 20 hours a week during classes; off-campus employment needs specific authorization such as CPT or OPT. M-1 work is more restricted. Do not rely on a visitor visa for degree study or unrestricted employment. Verify any nationality restrictions before applying.",
+          "vi": "Học toàn thời gian theo chương trình học thuật thường cần diện F; học nghề thường dùng diện M. Trường được phê duyệt cung cấp mẫu I-20 sau khi đăng ký SEVIS theo quy định. Điều kiện nhập cảnh và việc duy trì tình trạng cư trú xác định thời hạn được ở lại. Sinh viên F-1 đủ điều kiện có thể làm trong trường theo sự cho phép của trường và giới hạn áp dụng, thường tối đa 20 giờ mỗi tuần trong kỳ học; làm ngoài trường cần quyền lao động riêng như CPT hoặc OPT. Việc làm của người diện M-1 bị hạn chế hơn. Không dùng thị thực thăm viếng để học chương trình cấp bằng hoặc làm việc không hạn chế. Hãy kiểm tra các hạn chế theo quốc tịch trước khi nộp hồ sơ."
+        },
+        "sources": [
+          "mp-student",
+          "mp-student-work",
+          "mp-stay",
+          "mp-restrictions",
+          "mp-proclamation-10998-gpo"
+        ],
+        "locators": {
+          "mp-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "mp-work",
+        "topic": "work",
+        "text": {
+          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category. The CNMI also has a CNMI-only transitional worker classification (CW-1) until 31 December 2029. A CNMI employer with a labour certification must petition USCIS, and the worker must be ineligible for other U.S. work visas. CW-1 is generally not available for construction and extraction occupations, except for qualifying long-term workers. A petition is valid for up to one year (up to three years for long-term workers). CW-1 status is valid only in the CNMI, not in Guam or elsewhere in the United States. H-2B petitions for work in the CNMI or Guam are exempt from the annual H-2B cap through 31 December 2029.",
+          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể. CNMI còn có diện lao động chuyển tiếp chỉ dành cho CNMI (CW-1) đến ngày 31/12/2029. Doanh nghiệp tại CNMI có chứng nhận lao động phải nộp đơn bảo lãnh lên USCIS, và người lao động phải không đủ điều kiện cho các diện thị thực lao động khác của Hoa Kỳ. CW-1 nhìn chung không áp dụng cho nhóm nghề xây dựng và khai thác, trừ người lao động dài hạn đủ điều kiện. Đơn bảo lãnh có hiệu lực tối đa một năm (tối đa ba năm với người lao động dài hạn). Diện CW-1 chỉ có giá trị tại CNMI, không có giá trị tại Guam hay nơi khác của Hoa Kỳ. Đơn H-2B cho công việc tại CNMI hoặc Guam được miễn hạn ngạch H-2B hằng năm đến ngày 31/12/2029."
+        },
+        "sources": [
+          "mp-worker",
+          "mp-search",
+          "mp-stay",
+          "mp-restrictions",
+          "mp-proclamation-10998-gpo",
+          "mp-cw1-rule",
+          "mp-cw1-uscis",
+          "mp-h2b"
+        ],
+        "locators": {
+          "mp-proclamation-10998-gpo": {
+            "label": "Proclamation 10998, sections 2–6 and 10 (90 FR 59717–59729)"
+          }
+        }
+      },
+      {
+        "id": "mp-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The State Department lists standard nonrefundable visa application processing charges of USD 185 for B, C-1 and F/M visas and USD 205 for many petition-based temporary worker visa classes. These are consular processing fees, not the total cost. ESTA, SEVIS, petition, reciprocity, bond or other category-specific charges can apply. Check the current official fee table and consulate instructions before paying; never pay for a guaranteed approval. For a CW-1 petition the employer also pays a USD 200 CNMI education funding fee per worker and a USD 50 fraud prevention and detection fee per petition, on top of the petition fee.",
+          "vi": "Bộ Ngoại giao Hoa Kỳ công bố lệ phí xử lý hồ sơ thị thực thông thường không hoàn lại là 185 USD cho diện B, C-1 và F/M, và 205 USD cho nhiều diện lao động tạm thời cần hồ sơ bảo lãnh. Đây là lệ phí lãnh sự xử lý hồ sơ, không phải tổng chi phí. Có thể phát sinh phí ESTA, SEVIS, hồ sơ bảo lãnh, phí tương hỗ, tiền bảo đảm hoặc khoản phí riêng theo diện. Hãy tra bảng phí chính thức hiện hành và hướng dẫn lãnh sự trước khi thanh toán; không trả tiền để đổi lấy lời bảo đảm được cấp thị thực. Với đơn bảo lãnh CW-1, doanh nghiệp còn nộp phí tài trợ giáo dục CNMI 200 USD cho mỗi người lao động và phí phòng chống gian lận 50 USD cho mỗi đơn, ngoài phí nộp đơn."
+        },
+        "sources": [
+          "mp-fees",
+          "mp-student",
+          "mp-worker",
+          "mp-cw1-uscis"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }

@@ -1871,6 +1871,32 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual(page.status_code, 200)
         self.assertEqual(page.data.count(b"<article"), 7)
 
+    def test_us_territory_guides_follow_federal_rules_with_local_routes(self):
+        # VISA-20261223-193: PR, VI, GU and MP reuse the U.S. guide; Guam and
+        # the CNMI add the Guam-CNMI waiver (Vietnam not listed), CW-1 and H-2B.
+        for code in ("PR", "VI", "GU", "MP"):
+            guide = GUIDES[code]
+            claims = {c["topic"]: c for c in guide["claims"]}
+            self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
+            self.assertTrue(all(s["monitoring"] == "manual" for s in guide["sources"]), code)
+            self.assertIn(code.lower() + "-ina-definition", claims["visit"]["sources"])
+            self.assertIn("part of the United States", claims["visit"]["text"]["en"])
+            self.assertIn("một phần của Hoa Kỳ", claims["visit"]["text"]["vi"])
+            self.assertIn("USD 185", claims["fees"]["text"]["en"])
+            page = self.client.get("/boards/visas/" + code)
+            self.assertEqual(page.status_code, 200)
+            self.assertEqual(page.data.count(b"<article"), 7)
+        for code in ("GU", "MP"):
+            visit = {c["topic"]: c for c in GUIDES[code]["claims"]}["visit"]
+            self.assertIn("Vietnam is not listed", visit["text"]["en"])
+            self.assertIn("Việt Nam không có trong danh sách", visit["text"]["vi"])
+            self.assertIn("45 days", visit["text"]["en"])
+        mp = {c["topic"]: c for c in GUIDES["MP"]["claims"]}
+        self.assertIn("31 December 2029", mp["work"]["text"]["en"])
+        self.assertIn("31/12/2029", mp["work"]["text"]["vi"])
+        self.assertIn("USD 200", mp["fees"]["text"]["en"])
+        self.assertNotIn("CW-1 classification (", {c["topic"]: c for c in GUIDES["PR"]["claims"]}["work"]["text"]["en"])
+
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
         search = nl["nl-search"]
