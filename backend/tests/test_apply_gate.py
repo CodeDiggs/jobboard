@@ -176,7 +176,7 @@ class ApplyGateTests(unittest.TestCase):
 
     def test_gated_sources_match_the_approved_design(self):
         gated = {key for key, item in CATALOG.items() if item.get("apply_gate") == "account_resume"}
-        self.assertEqual(len(gated), 55)
+        self.assertEqual(len(gated), 56)
         self.assertTrue(all(CATALOG[key]["access"] == "open" for key in gated))
         # Japan waits for its launch review. Re-clearance sources and hosted widgets stay open.
         self.assertTrue(gated.isdisjoint({"jinji", "workinbelize", "getonboard", "solidjobs", "nav", "ajiraplex"}))
@@ -306,7 +306,8 @@ class ApplyGateTests(unittest.TestCase):
         text = page.get_data(as_text=True)
         for fact in ("CodeDiggs LLC, PO Box 52, Bloomfield, NJ 07003", "the country where you live",
                      "Iceland, Liechtenstein, Norway, the United Kingdom or Vietnam", "12 months after the listing ends",
-                     "That starts only once we can send those emails", "16 or older", "Stripe", "Render", "Cloudflare"):
+                     "That starts only once we can send those emails", "16 or older", "Stripe", "Render", "Cloudflare",
+                     "Backup copies of our database", "Up to 7 days. Anything we delete"):
             self.assertIn(fact, text)
         with self.app.app_context():
             self.assertEqual(db.session.query(VisitorAgreement).count(), 0)

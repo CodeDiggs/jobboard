@@ -23,6 +23,7 @@ class MemoryTurns:
         self.importing = 0
         self.waiting = 0
         self.child = False
+        self.skipped = 0  # Children refused because a large import was running or waiting.
 
     @contextmanager
     def large_import(self, name, logger=None):
@@ -35,15 +36,22 @@ class MemoryTurns:
             finally:
                 self.waiting -= 1
             self.importing += 1
-        waited = time.monotonic() - started
-        if logger is not None and waited >= 1:
-            logger.warning("Import %s waited %.0f s for local translation to finish", name, waited)
+            skipped_before = self.skipped
+        running = time.monotonic()
         try:
             yield
         finally:
             with self.changed:
                 self.importing -= 1
+                skipped = self.skipped - skipped_before
                 self.changed.notify_all()
+            if logger is not None:
+                # One line per large import, at WARNING because production drops INFO. It shows the
+                # lock working live: how long translation was held off and how often a reader was refused.
+                logger.warning("Memory turn: import %s waited %.0f s for translation, held the turn %.0f s, "
+                               "%d translation batch(es) skipped", name, running - started,
+                               time.monotonic() - running, skipped)
+
 
     @contextmanager
     def translation_child(self):
@@ -52,6 +60,8 @@ class MemoryTurns:
             allowed = not (self.child or self.importing or self.waiting)
             if allowed:
                 self.child = True
+            elif self.importing or self.waiting:
+                self.skipped += 1
         try:
             yield allowed
         finally:

@@ -748,8 +748,9 @@ else:
         self.assertFalse(reviewed_facts_match(field, 'vi', benefit.replace('6.250', '6,250')))
 
     def test_vietnamese_reviews_and_originals_are_isolated_by_locale(self):
-        title = ListingField('title', 'Teacher of Science', '', 'dfevacancies')
-        self.assertEqual(fixed_translation(title, 'vi'), 'Giáo viên môn khoa học')
+        # "Teacher of Science" now has reviewed wording in every language (occupation_terms.json).
+        title = ListingField('title', 'Catering Assistant', '', 'dfevacancies')
+        self.assertEqual(fixed_translation(title, 'vi'), 'Nhân viên phụ việc bếp ăn trường học')
         self.assertIsNone(fixed_translation(title, 'fr'))
         self.assertIsNone(fixed_translation(title._replace(source='other'), 'vi'))
         text = 'Design, build, and optimize scalable data pipelines\n\nProficiency in Python'

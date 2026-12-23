@@ -79,7 +79,7 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(set(DATA["ui"]), set(LANGUAGES))
         self.assertEqual(DATA["fallbacks"], {})
         self.assertEqual(len(DATA["sections"]), 7)
-        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 50)
+        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 54)
         for ui in DATA["ui"].values():
             self.assertEqual(set(ui), set(DATA["ui"]["en"]))
             self.assertTrue(all(text.strip() for key, text in ui.items() if key != "fallback"))
@@ -151,11 +151,12 @@ class FAQTests(unittest.TestCase):
                 if lang in terms:
                     self.assertTrue(TERMS[lang]["title"].casefold().startswith(terms[lang].casefold()))
                 expected = {
-                    "/boards/visas": (VISA_UI[lang]["directory"], 11),
+                    "/boards/visas": (VISA_UI[lang]["directory"], 12),
                     "/boards/visas/updates": (VISA_UI[lang]["updates"], 2),
                     "/?view=account": (label("My account"), 6),
                     "/?view=employer": (label("For employers"), 3),
                     "/terms": (terms.get(lang, label("Usage terms")), 2),
+                    "/privacy": (label("Privacy notice"), 1),
                 }
                 for href, (text, count) in expected.items():
                     with self.subTest(href=href):
@@ -172,9 +173,9 @@ class FAQTests(unittest.TestCase):
                 self.assertEqual(doc.select_one('link[rel="canonical"]')["href"], "https://ijoboard.com/faq")
                 self.assertEqual([css["href"] for css in doc.select('link[rel="stylesheet"]')],
                                  ["/theme/palette.css", "/theme/publisher.css", "/theme/faq.css"])
-                expected = Counter({"/": 6, "/boards/visas": 11, "/boards/visas/updates": 2,
-                                    "/?view=account": 6, "/?view=employer": 3, "/terms": 2,
-                                    "mailto:support@ijoboard.com": 5})
+                expected = Counter({"/": 6, "/boards/visas": 12, "/boards/visas/updates": 2,
+                                    "/?view=account": 6, "/?view=employer": 3, "/terms": 2, "/privacy": 1,
+                                    "mailto:support@ijoboard.com": 6})
                 for section in DATA["sections"]:
                     category = doc.find(id=section["id"])
                     topic = doc.select_one(f'.faq-topics a#topic-{section["id"]}')
