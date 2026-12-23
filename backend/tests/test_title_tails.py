@@ -32,7 +32,7 @@ class TitleTailTests(unittest.TestCase):
     def test_employment_condition_in_tail_keeps_whole_title_original(self):
         for source, title in (('dfevacancies', 'Kitchen Assistant (Fixed Term until July 2027)'),
                               ('taiwanjobs', '服務員(正職)文山區'),
-                              ('platsbanken', 'Distriktssköterska, vikariat, till Vårdcentralen Laxen')):
+                              ('dfevacancies', 'Teaching Assistant - 19.50 hours per week')):
             with self.subTest(title=title):
                 self.assertNotIn('title', self.show(source, title, 'en')['fields'])
 
