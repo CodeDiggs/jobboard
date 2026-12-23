@@ -28,6 +28,7 @@ from utils.qualification_terms import STRENGTH, qualification, qualification_sen
 from utils.site_language import CATALOGS, LANGUAGES, match_language
 from utils.specialist_terms import specialist_sentences
 from utils.swedish_assignments import location_label
+from utils.title_tails import role_with_original_tail
 from utils.translation_text import (BARE_WEB_PATH, fact_counts, fact_matches, facts_preserved, fixed_translation, listing_field,
                                     plausible_output, qualifier_name_preserved, same_wording, swedish_title_qualifier)
 
@@ -756,6 +757,10 @@ def translate_listings(listings, target, *, summary=False, title_descriptions=No
             title_qualifier_languages[field] = title_qualifier_languages[role]
         else:
             title_ranges[field] = (start, start + len(role.text))
+    for field in work:
+        if field.kind == "title" and field not in translated and field not in partial and field not in titles:
+            if found := role_with_original_tail(field, target, lambda role: fixed_translation(role, target)):
+                partial[field], title_ranges[field] = found
     subject_languages = {}
     for field, units in parts.items():
         output, remaining, languages = assemble_description(units, translated, target)
