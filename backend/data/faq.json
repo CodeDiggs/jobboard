@@ -312,15 +312,15 @@
           },
           "a": {
             "en": "Many listings are written in the employer’s language. Where possible, the board shows them in your language, labeled as a machine translation, partly translated or the original. Choose Show original to read the publisher’s wording. The original notice is what counts, so check requirements, pay and deadlines there.",
-            "vi": "Nhiều tin được viết bằng ngôn ngữ của nhà tuyển dụng. Khi có thể, trang sẽ hiển thị bằng ngôn ngữ của bạn, kèm nhãn cho biết đó là bản dịch máy, bản dịch một phần hay bản gốc. Chọn Xem bản gốc để đọc nguyên văn của đơn vị cung cấp tin. Tin gốc mới là căn cứ chính, vì vậy hãy kiểm tra yêu cầu, mức lương và hạn nộp ở đó.",
-            "es": "Muchas ofertas están redactadas en el idioma del empleador. Cuando es posible, el portal las muestra en tu idioma, con una etiqueta que indica si es una traducción automática, una traducción parcial o el original. Elige Ver original para leer el texto de la fuente. Lo que cuenta es el anuncio original: comprueba allí los requisitos, el salario y los plazos.",
-            "fr": "Beaucoup d’offres sont rédigées dans la langue de l’employeur. Lorsque c’est possible, le site les affiche dans votre langue, avec une mention : traduction automatique, traduction partielle ou original. Choisissez Voir l’original pour lire le texte de l’éditeur. C’est l’annonce originale qui fait foi : vérifiez-y les exigences, la rémunération et les délais.",
-            "de": "Viele Anzeigen sind in der Sprache des Arbeitgebers verfasst. Wo möglich, zeigt die Jobbörse sie in Ihrer Sprache an, mit dem Hinweis maschinelle Übersetzung, teilweise übersetzt oder Original. Mit „Original anzeigen“ lesen Sie den Wortlaut des Anbieters. Maßgeblich ist die Originalanzeige: Prüfen Sie dort Anforderungen, Vergütung und Fristen.",
-            "cs": "Mnoho inzerátů je napsáno v jazyce zaměstnavatele. Kde je to možné, portál je zobrazí ve vašem jazyce s označením strojový překlad, částečný překlad, nebo originál. Volbou Zobrazit originál si přečtete znění poskytovatele. Rozhodující je původní inzerát, proto si v něm ověřte požadavky, mzdu a termíny.",
+            "vi": "Nhiều tin được viết bằng ngôn ngữ của nhà tuyển dụng. Khi có thể, trang sẽ hiển thị bằng ngôn ngữ của bạn, kèm nhãn cho biết đó là bản dịch máy, đã dịch một phần hay văn bản gốc. Chọn Xem bản gốc để đọc nguyên văn của đơn vị đăng tin. Tin gốc mới là căn cứ chính, vì vậy hãy kiểm tra yêu cầu, mức lương và hạn nộp ở đó.",
+            "es": "Muchas ofertas están redactadas en el idioma del empleador. Cuando es posible, el portal las muestra en tu idioma, con una etiqueta que indica si es una traducción automática, una traducción parcial o el texto original. Elige Ver original para leer el texto tal como se publicó originalmente. Lo que cuenta es el anuncio original: comprueba allí los requisitos, el salario y los plazos.",
+            "fr": "Beaucoup d’offres sont rédigées dans la langue de l’employeur. Lorsque c’est possible, le site les affiche dans votre langue, avec une mention : traduction automatique, traduction partielle ou texte original. Choisissez Voir l’original pour lire le texte tel qu’il a été publié à l’origine. C’est l’annonce originale qui fait foi : vérifiez-y les exigences, la rémunération et les délais.",
+            "de": "Viele Anzeigen sind in der Sprache des Arbeitgebers verfasst. Wo möglich, zeigt die Jobbörse sie in Ihrer Sprache an, mit dem Hinweis maschinelle Übersetzung, teilweise übersetzt oder Originaltext. Mit „Original anzeigen“ lesen Sie den Wortlaut des Anbieters. Maßgeblich ist die Originalanzeige: Prüfen Sie dort Anforderungen, Vergütung und Fristen.",
+            "cs": "Mnoho inzerátů je napsáno v jazyce zaměstnavatele. Kde je to možné, portál je zobrazí ve vašem jazyce s označením strojový překlad, částečně přeloženo nebo původní text. Volbou Zobrazit originál si přečtete znění zadavatele inzerátu. Rozhodující je původní inzerát, proto si v něm ověřte požadavky, mzdu a termíny.",
             "ms": "Banyak iklan ditulis dalam bahasa majikan. Jika boleh, portal memaparkannya dalam bahasa anda, dengan label terjemahan mesin, diterjemahkan sebahagian atau teks asal. Pilih Lihat teks asal untuk membaca kata-kata penyedia maklumat pekerjaan. Iklan asal ialah rujukan utama, jadi semak keperluan, gaji dan tarikh tutup di sana.",
-            "ja": "多くの求人は雇用主の言語で書かれています。可能な場合は選択した言語で表示し、機械翻訳、一部のみの翻訳、原文のいずれかをラベルで示します。情報提供元の文面を読むには「原文を表示」を選んでください。基準となるのは元の求人情報です。応募条件、給与、締切はそちらで確認してください。",
-            "zh-Hans": "许多招聘信息是用雇主所在地的语言撰写的。在可能的情况下，网站会以您的语言显示，并标注是机器翻译、部分翻译还是原文。选择“查看原文”即可阅读信息提供方的原始措辞。以原始招聘公告为准，请在原文中核对要求、薪资和截止日期。",
-            "zh-Hant": "許多職缺資訊是以雇主所在地的語言撰寫。在可能的情況下，網站會以您的語言顯示，並標註是機器翻譯、部分翻譯還是原文。選擇「檢視原文」即可閱讀資訊提供者的原始措辭。以原始職缺公告為準，請在原文中核對要求、薪資和截止日期。"
+            "ja": "多くの求人は雇用主の言語で書かれています。可能な場合は選択した言語で表示し、機械翻訳、一部のみ翻訳、原文のいずれかをラベルで示します。掲載元の文面を読むには「原文を表示」を選んでください。基準となるのは元の求人情報です。応募条件、給与、締切はそちらで確認してください。",
+            "zh-Hans": "许多招聘信息是用雇主所在地的语言撰写的。在可能的情况下，网站会以您的语言显示，并标注是机器翻译、部分内容已翻译还是原文。选择“查看原文”即可阅读信息提供方的原始措辞。以原始招聘公告为准，请在原文中核对要求、薪资和截止日期。",
+            "zh-Hant": "許多職缺資訊是以雇主所在地的語言撰寫。在可能的情況下，網站會以您的語言顯示，並標註是機器翻譯、部分內容已翻譯還是原文。選擇「檢視原文」即可閱讀資訊提供者的原始措辭。以原始職缺公告為準，請在原文中核對要求、薪資和截止日期。"
           }
         },
         {
@@ -641,7 +641,7 @@
           "id": "share",
           "q": {
             "en": "Can I share a job with someone?",
-            "vi": "Tôi có thể chia sẻ một việc làm cho người khác không?",
+            "vi": "Tôi có thể chia sẻ tin tuyển dụng với người khác không?",
             "es": "¿Puedo compartir una oferta con otra persona?",
             "fr": "Puis-je partager une offre avec quelqu’un ?",
             "de": "Kann ich eine Stelle mit jemandem teilen?",
@@ -1536,7 +1536,7 @@
           "id": "listing-cost",
           "q": {
             "en": "What does it cost to advertise?",
-            "vi": "Đăng tin quảng cáo tốn bao nhiêu?",
+            "vi": "Chi phí đăng tin là bao nhiêu?",
             "es": "¿Cuánto cuesta anunciarse?",
             "fr": "Combien coûte une annonce ?",
             "de": "Was kostet eine Anzeige?",
@@ -1548,7 +1548,7 @@
           },
           "a": {
             "en": "Each purchase is a one-time payment in US dollars for a fixed term: 30 days for a job listing or 7 days for a sponsor banner. Prices are shown in the employer dashboard before you pay, and nothing renews automatically. Invoices and billing history are in the dashboard. Applicants never pay.",
-            "vi": "Mỗi lần mua là một khoản thanh toán một lần bằng đô la Mỹ cho thời hạn cố định: 30 ngày cho tin tuyển dụng hoặc 7 ngày cho biểu ngữ tài trợ. Giá được hiển thị trong trang quản lý của nhà tuyển dụng trước khi thanh toán, và không có gì tự động gia hạn. Hóa đơn và lịch sử thanh toán nằm trong trang quản lý. Người ứng tuyển không bao giờ phải trả phí.",
+            "vi": "Mỗi lần mua là một khoản thanh toán một lần bằng đô la Mỹ cho thời hạn cố định: 30 ngày cho tin tuyển dụng hoặc 7 ngày cho biểu ngữ tài trợ. Giá được hiển thị trong trang quản lý của nhà tuyển dụng trước khi thanh toán, và không tự động gia hạn. Hóa đơn và lịch sử thanh toán nằm trong trang quản lý. Người ứng tuyển không bao giờ phải trả phí.",
             "es": "Cada compra es un pago único en dólares estadounidenses por un plazo fijo: 30 días para una oferta de empleo o 7 días para un banner patrocinado. Los precios se muestran en el panel del empleador antes de pagar y nada se renueva automáticamente. Las facturas y el historial de facturación están en el panel. Los candidatos nunca pagan.",
             "fr": "Chaque achat est un paiement unique en dollars américains pour une durée fixe : 30 jours pour une offre d’emploi ou 7 jours pour une bannière sponsorisée. Les prix s’affichent dans l’espace employeur avant le paiement et rien n’est renouvelé automatiquement. Les factures et l’historique de facturation se trouvent dans l’espace employeur. Les candidats ne paient jamais.",
             "de": "Jeder Kauf ist eine einmalige Zahlung in US-Dollar für eine feste Laufzeit: 30 Tage für eine Stellenanzeige oder 7 Tage für ein Sponsorenbanner. Die Preise sehen Sie vor der Zahlung im Arbeitgeberbereich, und nichts verlängert sich automatisch. Rechnungen und Abrechnungsverlauf finden Sie im Arbeitgeberbereich. Bewerbende zahlen nie.",
