@@ -463,3 +463,16 @@ The counter uses `created_at` for orders and `starts_at` for confirmations. Both
 The optional report checks payment links, modes, stored times and reversal flags across retained records. Inconsistent or unreadable data stops the report with exit code `2` and no counts. Match results to the same-mode provider records and verify delivery separately. These counts cannot establish a charge date, refund date, public visibility, payout or bank receipt.
 
 Privacy notice: `/privacy` serves `backend/app/templates/privacy.html` (English only), linked from signup and the site footer. John approved publishing it with #309 on December 23, 2026. It states day-one behaviour: résumé deletion after 24 months without sign-in stays off until reminder emails exist. Update `routes/privacy.py` `UPDATED` with any text change.
+
+## Employer application alerts (Zoho ZeptoMail)
+
+When an applicant submits a direct application, the listing's owner gets one plain-text email: the job title, the date, the running count of applications and the listing's end date. The email leaves out the applicant's name, email address and résumé; the employer reads those after signing in. Sending runs on a background thread after the application is stored, so a slow or failing mail service never delays or fails the application. A failure is logged as `Outbound application alert email failed: <error type>`, without addresses.
+
+Nothing is sent until `ZEPTOMAIL_TOKEN` is set. To turn alerts on, the account owner:
+
+1. Signs in to ZeptoMail with the Zoho account that runs support@ijoboard.com, adds the domain ijoboard.com and waits for the account review.
+2. Adds the DKIM TXT record and the bounce CNAME that ZeptoMail shows to ijoboard.com's DNS.
+3. Creates a Send Mail token and saves it in Render as `ZEPTOMAIL_TOKEN`. If ZeptoMail's console shows a different API address than `https://api.zeptomail.com/v1.1/email`, save that as `ZEPTOMAIL_API_URL` too. Saving restarts the service, so coordinate the time with Reliability.
+4. Adds ZeptoMail to the privacy notice's list of service providers before the first email goes out.
+
+Optional: `MAIL_FROM` (default notifications@ijoboard.com, which needs no mailbox) and `MAIL_REPLY_TO` (default support@ijoboard.com, where opt-out replies arrive).

@@ -20,6 +20,11 @@ class Config:
     STRIPE_BILLING_PORTAL_CONFIGURATION = os.environ.get("STRIPE_BILLING_PORTAL_CONFIGURATION")
     PUBLIC_APP_URL = os.environ.get("PUBLIC_APP_URL") or os.environ.get("RENDER_EXTERNAL_URL", "")
     RESUME_ENCRYPTION_KEY = os.environ.get("RESUME_ENCRYPTION_KEY")
+    # Outbound email (Zoho ZeptoMail). Unset token = no email is sent.
+    ZEPTOMAIL_TOKEN = os.environ.get("ZEPTOMAIL_TOKEN")
+    ZEPTOMAIL_API_URL = os.environ.get("ZEPTOMAIL_API_URL", "https://api.zeptomail.com/v1.1/email")
+    MAIL_FROM = os.environ.get("MAIL_FROM", "notifications@ijoboard.com")
+    MAIL_REPLY_TO = os.environ.get("MAIL_REPLY_TO", "support@ijoboard.com")
     JOBBOARD_ENV = os.environ.get("JOBBOARD_ENV", "development")
     JAPAN_PUBLISHER_APPLICATIONS_ONLY = os.environ.get("JOBBOARD_JAPAN_PUBLISHER_APPLICATIONS_ONLY", "").lower() == "true"
     PLACEMENT_PRICES = {key: int(os.environ.get(f"JOBBOARD_{key.upper()}_CENTS", default))

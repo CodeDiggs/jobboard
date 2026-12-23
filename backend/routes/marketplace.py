@@ -14,6 +14,7 @@ from extensions import db
 from models import AccountResidence, ApplicantResume, ApplicationHandoff, Job, JobApplication, Placement, User
 from utils import placement_billing as billing
 from utils import employer_billing
+from utils import mailer
 from utils import resumes
 from utils.countries import find_country
 from utils.listing_version import mark_listings_changed
@@ -341,7 +342,19 @@ def apply_job(user, job_id):
     except IntegrityError:
         db.session.rollback()
         abort(409, "You already applied to this listing.")
+    notify_employer(order, now)
     return {"id": submission.id}, 201
+
+
+def notify_employer(order, applied_at):
+    """Email the listing's owner once per application, after the application is safely stored."""
+    if not mailer.configured():
+        return
+    owner = db.session.get(User, order.owner_id)
+    count = db.session.scalar(db.select(db.func.count()).select_from(JobApplication)
+                              .where(JobApplication.placement_id == order.id))
+    if owner and owner.email:
+        mailer.application_alert(owner.email, order.title, applied_at, count, order.ends_at)
 
 
 @market.route("/me/residence", methods=["GET", "PUT"])
