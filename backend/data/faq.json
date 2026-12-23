@@ -16,7 +16,12 @@
       "change": "Change language",
       "fallback": "",
       "notice": "This guide is informational. It does not guarantee employment, sponsorship or immigration approval. The existing Terms of Use apply when using the job board.",
-      "privacy": "Privacy notice"
+      "privacy": "Privacy notice",
+      "search": "Search the questions",
+      "search_button": "Search",
+      "results": "Answers matching “{query}”",
+      "no_results": "No answers matched “{query}”. Try other words, choose a topic below, or contact support.",
+      "clear": "Show all questions"
     },
     "vi": {
       "title": "Câu hỏi thường gặp",
@@ -34,7 +39,12 @@
       "change": "Đổi ngôn ngữ",
       "fallback": "",
       "notice": "Hướng dẫn này chỉ cung cấp thông tin, không bảo đảm có việc làm, được bảo lãnh visa hay được cơ quan di trú chấp thuận. Điều khoản sử dụng hiện hành áp dụng khi bạn dùng trang tuyển dụng.",
-      "privacy": "Thông báo quyền riêng tư"
+      "privacy": "Thông báo quyền riêng tư",
+      "search": "Tìm trong các câu hỏi",
+      "search_button": "Tìm",
+      "results": "Câu trả lời cho “{query}”",
+      "no_results": "Không tìm thấy câu trả lời cho “{query}”. Hãy thử từ khác, chọn một chủ đề bên dưới hoặc liên hệ bộ phận hỗ trợ.",
+      "clear": "Xem tất cả câu hỏi"
     },
     "es": {
       "title": "Preguntas frecuentes",
@@ -52,7 +62,12 @@
       "change": "Cambiar idioma",
       "fallback": "",
       "notice": "Esta guía es informativa. No garantiza empleo, patrocinio ni aprobación de trámites migratorios. Las condiciones de uso vigentes se aplican al utilizar el portal de empleo.",
-      "privacy": "Aviso de privacidad"
+      "privacy": "Aviso de privacidad",
+      "search": "Buscar en las preguntas",
+      "search_button": "Buscar",
+      "results": "Respuestas para «{query}»",
+      "no_results": "Ninguna respuesta coincide con «{query}». Prueba otras palabras, elige un tema abajo o contacta con soporte.",
+      "clear": "Ver todas las preguntas"
     },
     "fr": {
       "title": "Questions fréquentes",
@@ -70,7 +85,12 @@
       "change": "Changer de langue",
       "fallback": "",
       "notice": "Ce guide est informatif. Il ne garantit ni emploi, ni parrainage, ni acceptation d’une démarche d’immigration. Les conditions d’utilisation en vigueur s’appliquent à l’utilisation du site d’emploi.",
-      "privacy": "Avis de confidentialité"
+      "privacy": "Avis de confidentialité",
+      "search": "Rechercher dans les questions",
+      "search_button": "Rechercher",
+      "results": "Réponses pour « {query} »",
+      "no_results": "Aucune réponse ne correspond à « {query} ». Essayez d’autres mots, choisissez un thème ci-dessous ou contactez le support.",
+      "clear": "Voir toutes les questions"
     },
     "de": {
       "title": "Häufig gestellte Fragen",
@@ -88,7 +108,12 @@
       "change": "Sprache ändern",
       "fallback": "",
       "notice": "Dieser Leitfaden dient der Information. Er garantiert weder Beschäftigung noch Visumunterstützung oder eine Einwanderungsgenehmigung. Bei Nutzung der Jobbörse gelten die aktuellen Nutzungsbedingungen.",
-      "privacy": "Datenschutzhinweis"
+      "privacy": "Datenschutzhinweis",
+      "search": "Fragen durchsuchen",
+      "search_button": "Suchen",
+      "results": "Antworten zu „{query}“",
+      "no_results": "Keine Antwort passt zu „{query}“. Versuchen Sie andere Wörter, wählen Sie unten ein Thema oder wenden Sie sich an den Support.",
+      "clear": "Alle Fragen anzeigen"
     },
     "cs": {
       "title": "Časté dotazy",
@@ -106,7 +131,12 @@
       "change": "Změnit jazyk",
       "fallback": "",
       "notice": "Tato příručka má informativní účel. Nezaručuje zaměstnání, podporu při získání víza ani imigrační schválení. Při užívání pracovního portálu platí aktuální podmínky užívání.",
-      "privacy": "Zásady ochrany osobních údajů"
+      "privacy": "Zásady ochrany osobních údajů",
+      "search": "Hledat v otázkách",
+      "search_button": "Hledat",
+      "results": "Odpovědi pro „{query}“",
+      "no_results": "Pro „{query}“ jsme nenašli žádnou odpověď. Zkuste jiná slova, vyberte téma níže nebo kontaktujte podporu.",
+      "clear": "Zobrazit všechny otázky"
     },
     "ms": {
       "title": "Soalan lazim",
@@ -124,7 +154,12 @@
       "change": "Tukar bahasa",
       "fallback": "",
       "notice": "Panduan ini untuk maklumat sahaja. Ia tidak menjamin pekerjaan, penajaan atau kelulusan imigresen. Terma Penggunaan semasa terpakai apabila menggunakan portal pekerjaan.",
-      "privacy": "Notis privasi"
+      "privacy": "Notis privasi",
+      "search": "Cari dalam soalan",
+      "search_button": "Cari",
+      "results": "Jawapan untuk “{query}”",
+      "no_results": "Tiada jawapan sepadan dengan “{query}”. Cuba perkataan lain, pilih topik di bawah atau hubungi sokongan.",
+      "clear": "Lihat semua soalan"
     },
     "ja": {
       "title": "よくある質問",
@@ -142,7 +177,12 @@
       "change": "言語を変更",
       "fallback": "",
       "notice": "このガイドは情報提供を目的としています。就職、ビザ取得支援、入国・在留手続きの承認を保証するものではありません。求人サイトの利用には現行の利用規約が適用されます。",
-      "privacy": "プライバシー通知"
+      "privacy": "プライバシー通知",
+      "search": "質問を検索",
+      "search_button": "検索",
+      "results": "「{query}」の検索結果",
+      "no_results": "「{query}」に一致する回答はありませんでした。別の言葉で試すか、下のトピックを選ぶか、サポートにお問い合わせください。",
+      "clear": "すべての質問を表示"
     },
     "zh-Hans": {
       "title": "常见问题",
@@ -160,7 +200,12 @@
       "change": "更改语言",
       "fallback": "",
       "notice": "本指南仅供参考，不保证就业、签证担保或移民审批通过。使用招聘网站时适用现行使用条款。",
-      "privacy": "隐私声明"
+      "privacy": "隐私声明",
+      "search": "搜索问题",
+      "search_button": "搜索",
+      "results": "“{query}”的搜索结果",
+      "no_results": "没有与“{query}”匹配的回答。请换个说法、选择下方的主题，或联系客服。",
+      "clear": "查看全部问题"
     },
     "zh-Hant": {
       "title": "常見問題",
@@ -178,7 +223,12 @@
       "change": "變更語言",
       "fallback": "",
       "notice": "本指南僅供參考，不保證就業、簽證擔保或移民核准。使用求職網站時適用現行使用條款。",
-      "privacy": "隱私權聲明"
+      "privacy": "隱私權聲明",
+      "search": "搜尋問題",
+      "search_button": "搜尋",
+      "results": "「{query}」的搜尋結果",
+      "no_results": "沒有與「{query}」相符的回答。請換個說法、選擇下方的主題，或聯絡客服。",
+      "clear": "查看全部問題"
     }
   },
   "fallbacks": {},
@@ -537,6 +587,72 @@
             "ja": "雇用主が求める言語で、仕事に必要なスキル、経験、資格がわかる、明確で正確な履歴書を作成してください。アカウントを利用できる地域では、PDFの履歴書をアカウントに保存できます。共有する前に内容を確認し、必要のない機密情報は書かないでください。",
             "zh-Hans": "请用雇主要求的语言撰写清晰、真实的简历，展示职位需要的技能、经验和资格。在开放账户的地区，您可以在账户中保存一份 PDF 简历。分享前请检查，并删去不必要的敏感信息。",
             "zh-Hant": "請用雇主要求的語言撰寫清楚、真實的履歷，展示職缺需要的技能、經驗和資格。在開放帳戶的地區，您可以在帳戶中保存一份 PDF 履歷。分享前請檢查，並刪去不必要的敏感資訊。"
+          },
+          "terms": {
+            "en": [
+              "cv",
+              "curriculum vitae",
+              "upload",
+              "pdf"
+            ],
+            "vi": [
+              "cv",
+              "sơ yếu lý lịch",
+              "tải lên",
+              "pdf"
+            ],
+            "es": [
+              "cv",
+              "curriculum",
+              "currículum",
+              "hoja de vida",
+              "subir",
+              "pdf"
+            ],
+            "fr": [
+              "cv",
+              "curriculum",
+              "télécharger",
+              "déposer",
+              "en ligne",
+              "pdf"
+            ],
+            "de": [
+              "cv",
+              "lebenslauf",
+              "hochladen",
+              "pdf"
+            ],
+            "cs": [
+              "cv",
+              "životopis",
+              "nahrát",
+              "pdf"
+            ],
+            "ms": [
+              "cv",
+              "resume",
+              "muat naik",
+              "pdf"
+            ],
+            "ja": [
+              "履歴書",
+              "cv",
+              "アップロード",
+              "pdf"
+            ],
+            "zh-Hans": [
+              "简历",
+              "cv",
+              "上传",
+              "pdf"
+            ],
+            "zh-Hant": [
+              "履歷",
+              "cv",
+              "上傳",
+              "pdf"
+            ]
           }
         },
         {
@@ -770,6 +886,59 @@
             "ja": "可能な場合があります。渡航先の入国・就労に関する規則、国籍、資格、職業、雇用主、個人の事情によって異なります。移住を計画する前に、自分が条件を満たすか調べてください。",
             "zh-Hans": "有可能。这取决于目的地的移民和就业规则，以及您的国籍、资格、职业、雇主和个人情况。规划搬迁之前，请先了解自己是否符合条件。",
             "zh-Hant": "有可能。這取決於目的地的移民及就業規定，以及您的國籍、資格、職業、雇主和個人情況。規劃搬遷之前，請先了解自己是否符合條件。"
+          },
+          "terms": {
+            "en": [
+              "work abroad",
+              "work in",
+              "move to",
+              "overseas"
+            ],
+            "vi": [
+              "đi làm",
+              "làm việc ở",
+              "nước ngoài",
+              "xuất khẩu lao động"
+            ],
+            "es": [
+              "trabajar en",
+              "extranjero",
+              "emigrar"
+            ],
+            "fr": [
+              "travailler au",
+              "travailler en",
+              "étranger"
+            ],
+            "de": [
+              "arbeiten in",
+              "ausland",
+              "auswandern"
+            ],
+            "cs": [
+              "práce v",
+              "pracovat v",
+              "zahraničí"
+            ],
+            "ms": [
+              "kerja di",
+              "luar negara"
+            ],
+            "ja": [
+              "で働きたい",
+              "海外で働",
+              "働けますか"
+            ],
+            "zh-Hans": [
+              "去国外工作",
+              "出国工作",
+              "工作"
+            ],
+            "zh-Hant": [
+              "出國工作",
+              "海外工作",
+              "工作"
+            ]
           }
         },
         {
@@ -932,6 +1101,80 @@
             "ja": "家族や扶養家族向けの制度はさまざまです。本人の資格、家族関係、収入、住居などによって条件が異なります。家族自身の就労、就学、医療利用に関する権利も異なる場合があります。家族一人ひとりについて公式情報を確認してください。",
             "zh-Hans": "家庭成员或受抚养人适用的途径不同。资格可能取决于您的身份、亲属关系、收入、住房和其他条件。家人各自的工作、学习和医疗权利可能不同。请通过官方来源了解每位家庭成员的情况。",
             "zh-Hant": "家庭成員或受扶養人適用的管道有所不同。資格可能取決於您的身分、親屬關係、收入、住宿及其他條件。家人各自的工作、就學及醫療權利可能不同。請透過官方來源了解每位家庭成員的情況。"
+          },
+          "terms": {
+            "en": [
+              "wife",
+              "husband",
+              "spouse",
+              "children",
+              "kids",
+              "partner"
+            ],
+            "vi": [
+              "vợ",
+              "chồng",
+              "con",
+              "vợ con",
+              "gia đình"
+            ],
+            "es": [
+              "esposa",
+              "esposo",
+              "hijos",
+              "pareja",
+              "familia"
+            ],
+            "fr": [
+              "épouse",
+              "mari",
+              "enfants",
+              "conjoint",
+              "famille"
+            ],
+            "de": [
+              "ehefrau",
+              "ehemann",
+              "kinder",
+              "partner",
+              "familie"
+            ],
+            "cs": [
+              "manželka",
+              "manžel",
+              "děti",
+              "rodina"
+            ],
+            "ms": [
+              "isteri",
+              "suami",
+              "anak",
+              "keluarga"
+            ],
+            "ja": [
+              "家族",
+              "配偶者",
+              "妻",
+              "夫",
+              "子ども",
+              "連れて"
+            ],
+            "zh-Hans": [
+              "家人",
+              "配偶",
+              "妻子",
+              "丈夫",
+              "孩子",
+              "带"
+            ],
+            "zh-Hant": [
+              "家人",
+              "配偶",
+              "妻子",
+              "丈夫",
+              "孩子",
+              "帶"
+            ]
           }
         },
         {
@@ -1236,6 +1479,49 @@
             "ja": "少ない仕事で異常に高い給与、即決を迫る要求、曖昧な業務内容、未確認のメッセージアカウントのみでの面接、ブランドのなりすまし、金銭や金融情報の要求などに注意してください。求人サイトへの掲載は、雇用主や求人の正当性を証明するものではありません。",
             "zh-Hans": "请警惕工作量很少却提供异常高薪、催促立即行动、职责不清、仅通过未经核实的即时通信账户面试、冒用品牌，以及索要钱款或财务信息。招聘网站上有职位，并不能证明雇主或招聘信息真实合法。",
             "zh-Hant": "請留意工作量很少卻提供異常高薪、催促立即行動、職責不清、僅透過未經確認的通訊帳戶面試、冒用品牌，以及索取款項或財務資訊。求職網站上有職缺，並不能證明雇主或徵才資訊真實合法。"
+          },
+          "terms": {
+            "en": [
+              "fake",
+              "fake recruiter",
+              "fake job",
+              "scam signs"
+            ],
+            "vi": [
+              "việc làm giả",
+              "lừa"
+            ],
+            "es": [
+              "falso",
+              "oferta falsa"
+            ],
+            "fr": [
+              "faux",
+              "fausse offre"
+            ],
+            "de": [
+              "fake",
+              "gefälscht"
+            ],
+            "cs": [
+              "falešný",
+              "falešná nabídka"
+            ],
+            "ms": [
+              "palsu"
+            ],
+            "ja": [
+              "偽",
+              "怪しい"
+            ],
+            "zh-Hans": [
+              "假",
+              "虚假"
+            ],
+            "zh-Hant": [
+              "假",
+              "虛假"
+            ]
           }
         },
         {
@@ -1290,6 +1576,52 @@
             "ja": "いいえ。iJobBoardは応募者に料金を請求せず、仕事、面接、ビザを販売することもありません。メッセージでパスワード、銀行情報、身分証明書を求めることもありません。iJobBoardの名前を使う人からこれらを求められた場合は、返信や支払いをせず、下のリンクからサポートに報告してください。",
             "zh-Hans": "不会。iJobBoard 不向求职者收费，也不出售工作、面试机会或签证。iJobBoard 不会通过消息索取您的密码、银行信息或身份证件。如果有人以 iJobBoard 的名义索取这些信息，请不要回复或付款，并通过下方链接向客服举报。",
             "zh-Hant": "不會。iJobBoard 不向求職者收費，也不出售工作、面試機會或簽證。iJobBoard 不會透過訊息索取您的密碼、銀行資訊或身分證件。如果有人以 iJobBoard 的名義索取這些資訊，請不要回覆或付款，並透過下方連結向客服檢舉。"
+          },
+          "terms": {
+            "en": [
+              "is this site a scam",
+              "legit",
+              "real",
+              "trust"
+            ],
+            "vi": [
+              "trang này có lừa đảo không",
+              "uy tín"
+            ],
+            "es": [
+              "es una estafa",
+              "fiable",
+              "legítimo"
+            ],
+            "fr": [
+              "arnaque",
+              "fiable",
+              "légitime"
+            ],
+            "de": [
+              "seriös",
+              "echt"
+            ],
+            "cs": [
+              "podvod",
+              "důvěryhodný"
+            ],
+            "ms": [
+              "sah",
+              "boleh dipercayai"
+            ],
+            "ja": [
+              "怪しい",
+              "信頼"
+            ],
+            "zh-Hans": [
+              "靠谱",
+              "可信"
+            ],
+            "zh-Hant": [
+              "可靠",
+              "可信"
+            ]
           }
         },
         {
@@ -1415,6 +1747,49 @@
             "ja": "求人の閲覧と、対応している求職者向け履歴書管理・直接応募機能は無料です。外部サービスや公的手続きには独自の条件や正当な費用がある場合があります。雇用主向け有料求人掲載や広告は別のサービスです。",
             "zh-Hans": "浏览招聘信息及受支持的求职者简历和直接申请服务均免费。外部服务提供方及官方程序可能有自己的规则或合法费用。雇主付费发布职位及广告是独立的服务。",
             "zh-Hant": "瀏覽職缺資訊及受支援的求職者履歷和直接申請服務均免費。外部服務提供者及官方程序可能有自己的規定或合法費用。雇主付費刊登職缺及廣告是獨立的服務。"
+          },
+          "terms": {
+            "en": [
+              "free",
+              "fee",
+              "charge"
+            ],
+            "vi": [
+              "miễn phí",
+              "mất phí",
+              "tốn tiền"
+            ],
+            "es": [
+              "gratis",
+              "gratuito"
+            ],
+            "fr": [
+              "gratuit",
+              "payant"
+            ],
+            "de": [
+              "kostenlos",
+              "gratis"
+            ],
+            "cs": [
+              "zdarma",
+              "zadarmo"
+            ],
+            "ms": [
+              "percuma"
+            ],
+            "ja": [
+              "無料",
+              "有料"
+            ],
+            "zh-Hans": [
+              "免费",
+              "收费"
+            ],
+            "zh-Hant": [
+              "免費",
+              "收費"
+            ]
           }
         },
         {
@@ -1442,6 +1817,48 @@
             "ja": "履歴書は非公開で、雇用主が閲覧することはできません。共有されるのは、「自分の履歴書で応募」を選び、氏名、メールアドレス、履歴書のコピーをその雇用主に送ることに同意した場合だけです。「雇用主のサイトで応募」の場合、履歴書は当サイトに残り、雇用主に届くのはあなたが相手のサイトで送信した内容だけです。その内容は相手の個人情報保護方針に従って扱われます。",
             "zh-Hans": "您的简历是私密的，雇主无法浏览。只有当您使用简历申请并同意把姓名、电子邮件和简历副本发送给该雇主时，才会共享。使用“在雇主网站上申请”时，您的简历留在本站，雇主只会收到您在其网站上提交的内容，并按其隐私条款处理。",
             "zh-Hant": "您的履歷是私密的，雇主無法瀏覽。只有當您使用履歷申請並同意把姓名、電子郵件和履歷副本傳送給該雇主時，才會分享。使用「在雇主網站上申請」時，您的履歷留在本站，雇主只會收到您在其網站上提交的內容，並依其隱私條款處理。"
+          },
+          "terms": {
+            "en": [
+              "cv public",
+              "who can see"
+            ],
+            "vi": [
+              "cv công khai",
+              "ai xem được"
+            ],
+            "es": [
+              "cv público",
+              "quién puede ver"
+            ],
+            "fr": [
+              "cv public",
+              "qui peut voir"
+            ],
+            "de": [
+              "cv öffentlich",
+              "wer sieht"
+            ],
+            "cs": [
+              "cv veřejné",
+              "kdo uvidí"
+            ],
+            "ms": [
+              "cv awam",
+              "siapa boleh lihat"
+            ],
+            "ja": [
+              "公開",
+              "誰が見"
+            ],
+            "zh-Hans": [
+              "公开",
+              "谁能看到"
+            ],
+            "zh-Hant": [
+              "公開",
+              "誰能看到"
+            ]
           }
         },
         {
@@ -1523,6 +1940,49 @@
             "ja": "「マイアカウント」では、履歴書のダウンロード、差し替え、削除や、応募の取り下げがいつでもできます。直接応募で送信した履歴書のコピーは、応募を取り下げるか、掲載終了から12か月が経過するまで、その応募とともに保管されます。アカウント全体の削除やその他のデータのコピーを希望する場合は、support@ijoboard.com までメールしてください。保管するデータと期間はプライバシー通知で説明しています。",
             "zh-Hans": "在“我的账户”中，您可以随时下载、替换或删除简历，并撤回申请。随直接申请发送的简历副本会随该申请保留，直到您撤回申请或职位结束满 12 个月。如需删除整个账户或获取其他数据的副本，请发送电子邮件至 support@ijoboard.com。隐私声明说明了我们保存哪些数据以及保存多久。",
             "zh-Hant": "在「我的帳戶」中，您可以隨時下載、替換或刪除履歷，並撤回申請。隨直接申請送出的履歷副本會隨該申請保留，直到您撤回申請或職缺結束滿 12 個月。如需刪除整個帳戶或取得其他資料的副本，請寄電子郵件至 support@ijoboard.com。隱私權聲明說明了我們保存哪些資料以及保存多久。"
+          },
+          "terms": {
+            "en": [
+              "remove account",
+              "close account"
+            ],
+            "vi": [
+              "xóa tài khoản",
+              "đóng tài khoản"
+            ],
+            "es": [
+              "borrar",
+              "eliminar cuenta",
+              "cerrar cuenta"
+            ],
+            "fr": [
+              "supprimer",
+              "fermer mon compte"
+            ],
+            "de": [
+              "löschen",
+              "konto schließen"
+            ],
+            "cs": [
+              "smazat",
+              "zrušit účet"
+            ],
+            "ms": [
+              "padam",
+              "tutup akaun"
+            ],
+            "ja": [
+              "削除",
+              "退会"
+            ],
+            "zh-Hans": [
+              "删除",
+              "注销"
+            ],
+            "zh-Hant": [
+              "刪除",
+              "註銷"
+            ]
           }
         },
         {
@@ -1702,6 +2162,57 @@
             "ja": "購入はすべて米ドルでの1回払いで、期間は固定です。求人掲載は30日間、スポンサーバナーは7日間です。料金は支払い前に雇用主用の画面に表示され、自動更新はありません。請求書と請求履歴は管理画面で確認できます。応募者が料金を払うことはありません。",
             "zh-Hans": "每次购买均为以美元一次性付款，期限固定：职位广告 30 天，赞助横幅 7 天。付款前，雇主管理页面会显示价格，且不会自动续费。发票和账单记录可在管理页面查看。求职者无需付费。",
             "zh-Hant": "每次購買皆為以美元一次付清，期限固定：職缺廣告 30 天，贊助橫幅 7 天。付款前，雇主管理頁面會顯示價格，且不會自動續約。發票和帳單記錄可在管理頁面查看。求職者無須付費。"
+          },
+          "terms": {
+            "en": [
+              "how much",
+              "price",
+              "cost to post",
+              "fee"
+            ],
+            "vi": [
+              "bao nhiêu tiền",
+              "giá đăng tin",
+              "phí đăng tin"
+            ],
+            "es": [
+              "cuánto cuesta",
+              "precio",
+              "tarifa"
+            ],
+            "fr": [
+              "combien",
+              "prix",
+              "tarif"
+            ],
+            "de": [
+              "preis",
+              "was kostet",
+              "gebühr"
+            ],
+            "cs": [
+              "kolik stojí",
+              "cena"
+            ],
+            "ms": [
+              "berapa",
+              "harga"
+            ],
+            "ja": [
+              "いくら",
+              "料金",
+              "値段"
+            ],
+            "zh-Hans": [
+              "多少钱",
+              "价格",
+              "费用"
+            ],
+            "zh-Hant": [
+              "多少錢",
+              "價格",
+              "費用"
+            ]
           }
         },
         {
@@ -1729,6 +2240,52 @@
             "ja": "支払い前なら下書きを自由に編集できます。有料掲載の期間中は「掲載内容を編集」で仕事内容、勤務地、給与を変更できますが、職種名、会社名、国は変更できません。「自分の掲載広告」の「掲載を終了」でいつでも掲載を終了でき、「もう一度掲載」で終了した掲載から新しい下書きを作成できます。返金を希望する場合は、購入から24時間以内に support@ijoboard.com へメールしてください。その場合、掲載は終了します。24時間を過ぎると、未使用の期間は返金されません。",
             "zh-Hans": "付款前，您可以随意编辑草稿。付费职位投放期间，可用“编辑职位”修改描述、地点和薪资，但不能修改职位名称、公司或国家。在“我的广告”中选择“结束投放”可随时结束广告，“再次发布”会根据已结束的广告新建草稿。如需退款，请在购买后 24 小时内发送邮件至 support@ijoboard.com，广告随即结束。超过 24 小时后，未使用的时间不予退款。",
             "zh-Hant": "付款前，您可以隨意編輯草稿。付費職缺刊登期間，可用「編輯職缺」修改描述、地點和薪資，但不能修改職缺名稱、公司或國家。在「我的廣告」中選擇「結束投放」可隨時結束廣告，「再次刊登」會依已結束的廣告建立新草稿。如需退款，請在購買後 24 小時內寄信至 support@ijoboard.com，廣告隨即結束。超過 24 小時後，未使用的時間不予退款。"
+          },
+          "terms": {
+            "en": [
+              "refund",
+              "money back",
+              "cancel"
+            ],
+            "vi": [
+              "hoàn tiền",
+              "trả lại tiền",
+              "hủy"
+            ],
+            "es": [
+              "reembolso",
+              "devolución",
+              "cancelar"
+            ],
+            "fr": [
+              "remboursement",
+              "annuler"
+            ],
+            "de": [
+              "erstattung",
+              "rückerstattung",
+              "stornieren"
+            ],
+            "cs": [
+              "vrácení peněz",
+              "zrušit"
+            ],
+            "ms": [
+              "bayaran balik",
+              "batal"
+            ],
+            "ja": [
+              "返金",
+              "キャンセル"
+            ],
+            "zh-Hans": [
+              "退款",
+              "取消"
+            ],
+            "zh-Hant": [
+              "退款",
+              "取消"
+            ]
           }
         },
         {

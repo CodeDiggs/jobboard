@@ -69,3 +69,15 @@ summary:focus-visible, button:focus-visible, select:focus-visible { outline: 3px
   /* Topic chips wrap side by side so every topic fits on the first phone screen. */
   .faq-answer { padding-left: .35rem; }
 }
+/* Search: one row on wide screens, wraps on phones. */
+.faq-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; margin: .5rem 0 .25rem; }
+.faq-search label { font-weight: 600; }
+.faq-search div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.faq-search input { flex: 1 1 8rem; min-width: 0; max-width: 100%; min-height: 44px; padding: .45rem .65rem; border: 1px solid var(--line-strong); border-radius: .6rem; background: var(--field); color: var(--ink); font: inherit; }
+.faq-search button { min-height: 44px; padding: .45rem .9rem; border: 1px solid var(--accent-line); border-radius: .6rem; background: var(--accent-soft); color: var(--cyan); font: inherit; font-weight: 700; cursor: pointer; }
+.faq-search input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.faq-results { border: 1px solid var(--line); border-radius: .85rem; padding: .5rem clamp(.85rem, 3vw, 1.5rem) .75rem; background: var(--panel); margin: .75rem 0; }
+.faq-results h2 { font-size: 1.1rem; line-height: 1.35; }
+.faq-result { border-top: 1px solid var(--line); }
+.faq-result summary { min-height: 44px; padding: .65rem 0; font-weight: 600; color: var(--cyan); }
+.faq-results a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .15rem; }
