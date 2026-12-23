@@ -11,6 +11,8 @@ from utils.feed_common import fetch_response
 
 SITE = "https://eu-careers.europa.eu"
 INDEX = SITE + "/jobs_en"
+# The site answered a burst of back-to-back pages with HTTP 429 (Dec 23), so pages are spaced out.
+PAGE_PAUSE_SECONDS = 3
 EMPLOYERS = {
     "European Commission",
     "Council of the European Union",
@@ -74,13 +76,16 @@ def complete_short_page(soup, cards):
     )
 
 
-def fetch_eu_careers():
+def fetch_eu_careers(pause=None):
+    pause = pause or time.sleep
     page = last = previous_end = 0
     advertised_total = None
     seen = set()
     now = time.time()
     while True:
         url = INDEX if not page else f"{INDEX}?page={page}"
+        if page:
+            pause(PAGE_PAUSE_SECONDS)
         with fetch_response(url) as response:
             soup = BeautifulSoup(response.content, "html.parser")
         cards = soup.select(".eujmp-vacancy-result")
