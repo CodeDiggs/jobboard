@@ -11,6 +11,92 @@ from utils.translation_text import facts_preserved, fixed_translation, listing_f
 
 
 class OccupationWordingTests(unittest.TestCase):
+    def test_shared_civil_service_and_diplomatic_occupations(self):
+        # Source-shaped title fixtures and independent comparator fixtures,
+        # not claims that the comparator listings are currently published.
+        examples = (
+            ("drhfpnc", "Gestionnaire des carrières RH", "Chuyên viên quản lý quá trình công tác của nhân sự"),
+            ("choisirpublic", "Gestionnaire des carrières du personnel", "Chuyên viên quản lý quá trình công tác của nhân sự"),
+            ("eeascivilposts", "Nurse", "Điều dưỡng viên"),
+            ("local", "Nurse", "Điều dưỡng viên"),
+            ("drhfpnc", "Gestionnaire recrutement", "Chuyên viên tuyển dụng"),
+            ("choisirpublic", "Gestionnaire de recrutement", "Chuyên viên tuyển dụng"),
+            ("drhfpnc", "Archiviste", "Chuyên viên lưu trữ"),
+            ("leforem", "Archiviste", "Chuyên viên lưu trữ"),
+            ("dfatvn", "Senior Public Diplomacy Officer", "Cán bộ cấp cao phụ trách ngoại giao công chúng"),
+            ("local", "Senior public diplomacy officer", "Cán bộ cấp cao phụ trách ngoại giao công chúng"),
+            ("local", "Operating room nurse", "Điều dưỡng phòng mổ"),
+            ("local", "Intensive care nurse", "Điều dưỡng hồi sức tích cực"),
+            ("local", "General care nurse", "Điều dưỡng đa khoa"),
+            ("local", "Assistant nurse", "Phụ tá điều dưỡng"),
+        )
+        with Flask(__name__).app_context():
+            for source, original, vi in examples:
+                for lang in LANGUAGES:
+                    with self.subTest(source=source, title=original, lang=lang):
+                        row = {"source": source, "title": original}
+                        rendered = fixed_translation(listing_field(row, "title"), lang)
+                        self.assertIsNotNone(rendered)
+                        self.assertTrue(facts_preserved(original, rendered))
+                        if lang == "vi":
+                            self.assertEqual(rendered, vi)
+                        if lang == "fr" and source in ("drhfpnc", "choisirpublic"):
+                            self.assertEqual(rendered, original)
+                        for summary in (True, False):
+                            current = dict(row)
+                            listing_translation.translate_listings([current], lang, summary=summary)
+                            self.assertEqual(current["title"], original)
+                            self.assertEqual(current["translation"]["fields"].get("title", original), rendered)
+                            self.assertTrue(current["translation"]["complete"])
+                            self.assertTrue(current["translation"]["reviewed"])
+        # Keep the conservative single-token ambiguity protection.
+        self.assertIsNone(fixed_translation(
+            listing_field({"source": "platsbanken", "title": "Conductor"}, "title"), "en"))
+        self.assertEqual(fixed_translation(
+            listing_field({"source": "choisirpublic", "title": "Archiviste"}, "title"), "vi"),
+            "Chuyên viên lưu trữ")
+        # "carrières" alone can refer to quarries; no blanket HR mapping.
+        row = {"source": "local", "title": "Gestionnaire des carrières"}
+        self.assertIsNone(fixed_translation(listing_field(row, "title"), "vi"))
+
+    def test_dutch_property_management_requires_employer_and_place_context(self):
+        from utils.translation_text import property_management_title
+        examples = (
+            ("Objectmanager Sint Maarten", "Rijksvastgoedbedrijf (Ministerie van BZK)", "Sint Maarten"),
+            ("Objectmanager Utrecht", "Voorbeeld Vastgoedbeheer", "Utrecht"),
+            ("Objectmanager", "Voorbeeld Vastgoedmanagement", "Rotterdam"),
+        )
+        with Flask(__name__).app_context():
+            for original, company, region in examples:
+                for lang in LANGUAGES:
+                    row = {"source": "werkennl", "title": original, "company": company, "region": region}
+                    field = listing_field(row, "title")
+                    rendered = property_management_title(field, lang)
+                    self.assertIsNotNone(rendered, (original, lang))
+                    self.assertTrue(facts_preserved(original, rendered))
+                    if original != "Objectmanager":
+                        self.assertTrue(rendered.endswith(" – " + region))
+                    if lang == "vi":
+                        expected = "Chuyên viên quản lý bất động sản"
+                        if original != "Objectmanager":
+                            expected += " – " + region
+                        self.assertEqual(rendered, expected)
+                    for summary in (True, False):
+                        current = dict(row)
+                        listing_translation.translate_listings([current], lang, summary=summary)
+                        self.assertEqual(current["title"], original)
+                        self.assertEqual(current["translation"]["fields"].get("title", original), rendered)
+                        self.assertTrue(current["translation"]["complete"])
+        for original, company, region in (
+            ("Objectmanager Sint Maarten", "Voorbeeld Beveiliging", "Sint Maarten"),
+            ("Objectmanager Utrecht", "Voorbeeld Vastgoedbeheer", "Rotterdam"),
+            ("Objectmanager Rijk", "Rijksvastgoedbedrijf", "Utrecht"),
+            ("Objectmanager Utrecht parttime", "Voorbeeld Vastgoedbeheer", "Utrecht"),
+            ("Objectmanager", "Voorbeeld Beveiliging", "Utrecht"),
+        ):
+            row = {"source": "werkennl", "title": original, "company": company, "region": region}
+            self.assertIsNone(property_management_title(listing_field(row, "title"), "vi"), original)
+
     def test_recruitment_wanted_requires_known_role_and_corroborated_location(self):
         from utils.translation_text import recruitment_wanted_title
 

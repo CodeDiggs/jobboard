@@ -370,6 +370,29 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertNotIn(b"NOK 155,034", no.data)
             self.assertNotIn(b"NOK 170,688", no.data)
             self.assertNotIn(b"Guide not yet verified", no.data)
+            dk = self.client.get("/boards/visas/DK")
+            self.assertEqual(dk.status_code, 200)
+            for expected in (b"1 October 2026", b"up to one year", b"up to three years",
+                             b"DKK 552,000", b"DKK 7,426", b"90 hours per month",
+                             b"DKK 6,810", b"DKK 840", b"Greenland", b"Faroe Islands"):
+                self.assertIn(expected, dk.data)
+            for territory in ("GL", "FO"):
+                self.assertNotIn(territory, GUIDES)
+                self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/" + territory).data)
+            self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "DK"})
+            localized = self.client.get("/boards/visas/DK")
+            for value in ("01/10/2026", "552.000 DKK", "90 giờ/tháng", "Đan Mạch"):
+                self.assertIn(value.encode(), localized.data)
+            self.client.post("/boards/visas/language", data={"lang": "en", "mode": "guide", "code": "DK"})
+            self.assertEqual({s["id"] for s in GUIDES["DK"]["sources"] if s.get("monitoring") != "manual"}, {"dk-schengen"})
+            dk_claims = {c["topic"]: c["text"] for c in GUIDES["DK"]["claims"]}
+            self.assertIn("in-kind benefits do not count", dk_claims["work"]["en"])
+            self.assertIn("phúc lợi bằng hiện vật không được tính", dk_claims["work"]["vi"])
+            self.assertIn("2 May 2025", dk_claims["search"]["en"])
+            self.assertIn("children under 18", dk_claims["study"]["en"])
+            dk_sources = {s["id"]: s for s in GUIDES["DK"]["sources"]}
+            self.assertTrue(dk_sources["dk-business"]["url"].endswith("/Business-visits"))
+            self.assertIn("Study---3-years-job-seeking?anchor=canyouapply", dk_sources["dk-grad-search"]["url"])
             self.assertNotIn("SJ", GUIDES)
             self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/SJ").data)
             self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "NO"})
