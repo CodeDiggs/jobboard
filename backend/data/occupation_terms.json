@@ -2224,7 +2224,12 @@
     "vi": "Công nhân vận hành sản xuất",
     "ja": "製造オペレーター",
     "zh-Hans": "操作工",
-    "zh-Hant": "操作工"
+    "zh-Hant": "操作工",
+    "aliases": {
+      "zh-Hant": [
+        "製造業操作工"
+      ]
+    }
   },
   "Nursery assistant": {
     "cs": "Asistent v mateřské škole",
@@ -3576,8 +3581,7 @@
     "zh-Hant": "文化推廣專員",
     "aliases": {
       "de": [
-        "Kulturvermittler/Kulturvermittlerin",
-        "Kulturvermittler/in"
+        "Kulturvermittlerin"
       ]
     }
   },
@@ -3979,6 +3983,260 @@
     "aliases": {
       "de": [
         "Hygienekontrolleurin"
+      ]
+    }
+  },
+  "Director of computer science": {
+    "cs": "Vedoucí oboru informatiky",
+    "de": "Fachbereichsleitung Informatik",
+    "es": "Jefe del departamento de informática",
+    "fr": "Responsable de la discipline informatique",
+    "ms": "Ketua bidang sains komputer",
+    "vi": "Trưởng bộ môn Khoa học máy tính",
+    "ja": "情報科主任",
+    "zh-Hans": "计算机科学学科主任",
+    "zh-Hant": "資訊科學科主任"
+  },
+  "Financial accountant": {
+    "cs": "Finanční účetní",
+    "de": "Finanzbuchhalter",
+    "es": "Contable financiero",
+    "fr": "Comptable financier",
+    "ms": "Akauntan kewangan",
+    "vi": "Kế toán tài chính",
+    "ja": "財務会計担当",
+    "zh-Hans": "财务会计",
+    "zh-Hant": "財務會計"
+  },
+  "Waiter": {
+    "cs": "Číšník",
+    "de": "Kellner",
+    "es": "Camarero",
+    "fr": "Serveur",
+    "ms": "Pelayan",
+    "vi": "Nhân viên phục vụ bàn",
+    "ja": "ホールスタッフ",
+    "zh-Hans": "服务员",
+    "zh-Hant": "服務員",
+    "aliases": {
+      "cs": [
+        "Číšník - servírka",
+        "Číšník/servírka",
+        "Číšník, servírka"
+      ],
+      "de": [
+        "Kellnerin"
+      ]
+    }
+  },
+  "Analyst": {
+    "cs": "Analytik",
+    "de": "Analyst",
+    "es": "Analista",
+    "fr": "Analyste",
+    "ms": "Penganalisis",
+    "vi": "Chuyên viên phân tích",
+    "ja": "アナリスト",
+    "zh-Hans": "分析师",
+    "zh-Hant": "分析師",
+    "aliases": {
+      "sv": [
+        "Analytiker"
+      ]
+    }
+  },
+  "Accounting assistant": {
+    "cs": "Asistent účetní",
+    "de": "Buchhaltungsassistenz",
+    "es": "Auxiliar contable",
+    "fr": "Assistant comptable",
+    "ms": "Pembantu akaun",
+    "vi": "Trợ lý kế toán",
+    "ja": "経理アシスタント",
+    "zh-Hans": "会计助理",
+    "zh-Hant": "會計助理",
+    "aliases": {
+      "sv": [
+        "Ekonomiassistent"
+      ]
+    }
+  },
+  "Junior accounting assistant": {
+    "cs": "Junior asistent účetní",
+    "de": "Junior-Buchhaltungsassistenz",
+    "es": "Auxiliar contable júnior",
+    "fr": "Assistant comptable junior",
+    "ms": "Pembantu akaun junior",
+    "vi": "Trợ lý kế toán mới vào nghề",
+    "ja": "ジュニア経理アシスタント",
+    "zh-Hans": "初级会计助理",
+    "zh-Hant": "初級會計助理",
+    "aliases": {
+      "sv": [
+        "Junior Ekonomiassistent"
+      ]
+    }
+  },
+  "Public transport strategist": {
+    "cs": "Stratég veřejné dopravy",
+    "de": "Stratege für den öffentlichen Verkehr",
+    "es": "Estratega de transporte público",
+    "fr": "Stratège des transports publics",
+    "ms": "Pakar strategi pengangkutan awam",
+    "vi": "Chuyên viên chiến lược giao thông công cộng",
+    "ja": "公共交通戦略担当",
+    "zh-Hans": "公共交通战略专员",
+    "zh-Hant": "大眾運輸策略專員",
+    "aliases": {
+      "sv": [
+        "Kollektivtrafikstrateg",
+        "Kollektivtrafik strateg"
+      ]
+    }
+  },
+  "Railway signalling safety assessor": {
+    "cs": "Posuzovatel bezpečnosti železničního zabezpečovacího zařízení",
+    "de": "Gutachter für Eisenbahn-Signalsicherheit",
+    "es": "Evaluador de seguridad de señalización ferroviaria",
+    "fr": "Évaluateur de la sécurité de la signalisation ferroviaire",
+    "ms": "Penilai keselamatan sistem isyarat kereta api",
+    "vi": "Chuyên viên thẩm định an toàn tín hiệu đường sắt",
+    "ja": "鉄道信号安全審査員",
+    "zh-Hans": "铁路信号安全审查员",
+    "zh-Hant": "鐵路號誌安全審查員",
+    "aliases": {
+      "sv": [
+        "Signalsäkerhetsgranskare, Järnväg",
+        "Signalsäkerhetsgranskare järnväg"
+      ]
+    }
+  },
+  "Supplier management analyst": {
+    "cs": "Analytik řízení dodavatelů",
+    "de": "Analyst für Lieferantenmanagement",
+    "es": "Analista de gestión de proveedores",
+    "fr": "Analyste gestion des fournisseurs",
+    "ms": "Penganalisis pengurusan pembekal",
+    "vi": "Chuyên viên phân tích quản lý nhà cung cấp",
+    "ja": "サプライヤー管理アナリスト",
+    "zh-Hans": "供应商管理分析师",
+    "zh-Hant": "供應商管理分析師"
+  },
+  "Mid-level governance adviser": {
+    "cs": "Poradce pro správu a řízení (střední úroveň)",
+    "de": "Verwaltungsberater (Mittelstufe)",
+    "es": "Asesor de gobernanza (nivel intermedio)",
+    "fr": "Conseiller en gouvernance (niveau intermédiaire)",
+    "ms": "Penasihat tadbir urus (peringkat pertengahan)",
+    "vi": "Chuyên viên tư vấn quản trị (bậc trung)",
+    "ja": "ガバナンスアドバイザー（中堅）",
+    "zh-Hans": "治理顾问（中级）",
+    "zh-Hant": "治理顧問（中階）",
+    "aliases": {
+      "nl": [
+        "Medior bestuurlijk adviseur"
+      ]
+    }
+  },
+  "Administrative law legal adviser": {
+    "cs": "Právní poradce pro správní právo",
+    "de": "Rechtsberater für Verwaltungsrecht",
+    "es": "Asesor jurídico en derecho administrativo",
+    "fr": "Conseiller juridique en droit administratif",
+    "ms": "Penasihat undang-undang pentadbiran",
+    "vi": "Chuyên viên tư vấn pháp lý về luật hành chính",
+    "ja": "行政法担当法務アドバイザー",
+    "zh-Hans": "行政法法律顾问",
+    "zh-Hant": "行政法法律顧問",
+    "aliases": {
+      "nl": [
+        "Juridisch adviseur bestuursrecht"
+      ]
+    }
+  },
+  "Intelligence and security office officer": {
+    "cs": "Pracovník oddělení zpravodajství a bezpečnosti",
+    "de": "Mitarbeiter im Büro für Nachrichten und Sicherheit",
+    "es": "Empleado de la oficina de inteligencia y seguridad",
+    "fr": "Agent du bureau du renseignement et de la sécurité",
+    "ms": "Pegawai pejabat risikan dan keselamatan",
+    "vi": "Nhân viên phòng tình báo và an ninh",
+    "ja": "情報・保安室職員",
+    "zh-Hans": "情报与安全办公室职员",
+    "zh-Hant": "情報與安全辦公室職員",
+    "aliases": {
+      "nl": [
+        "Medewerker bureau inlichtingen en veiligheid"
+      ]
+    }
+  },
+  "Fee billing clerk": {
+    "cs": "Referent pro vyúčtování poplatků",
+    "de": "Sachbearbeiter Gebührenabrechnung",
+    "es": "Administrativo de facturación de tasas",
+    "fr": "Gestionnaire de la facturation des redevances",
+    "ms": "Kerani pengebilan yuran",
+    "vi": "Nhân viên lập hóa đơn phí",
+    "ja": "手数料請求事務担当",
+    "zh-Hans": "收费结算专员",
+    "zh-Hant": "收費結算專員",
+    "aliases": {
+      "de": [
+        "Sachbearbeitung Gebührenabrechnung"
+      ]
+    }
+  },
+  "Staff deployment clerk": {
+    "cs": "Referent pro plánování nasazení personálu",
+    "de": "Sachbearbeiter Personaleinsatz",
+    "es": "Administrativo de asignación de personal",
+    "fr": "Gestionnaire de l’affectation du personnel",
+    "ms": "Kerani penempatan kakitangan",
+    "vi": "Nhân viên điều phối bố trí nhân sự",
+    "ja": "人員配置事務担当",
+    "zh-Hans": "人员调配专员",
+    "zh-Hant": "人員調配專員",
+    "aliases": {
+      "de": [
+        "Sachbearbeitung Personaleinsatz"
+      ]
+    }
+  },
+  "Central services team leader": {
+    "cs": "Vedoucí týmu centrálních služeb",
+    "de": "Teamleitung Zentrale Dienste",
+    "es": "Jefe de equipo de servicios centrales",
+    "fr": "Chef d’équipe des services centraux",
+    "ms": "Ketua pasukan perkhidmatan pusat",
+    "vi": "Trưởng nhóm dịch vụ trung tâm",
+    "ja": "中央サービスチームリーダー",
+    "zh-Hans": "中央服务团队主管",
+    "zh-Hant": "中央服務團隊主管"
+  },
+  "Communication systems engineer": {
+    "cs": "Inženýr komunikačních systémů",
+    "de": "Ingenieur für Kommunikationssysteme",
+    "es": "Ingeniero de sistemas de comunicación",
+    "fr": "Ingénieur systèmes de communication",
+    "ms": "Jurutera sistem komunikasi",
+    "vi": "Kỹ sư hệ thống truyền thông",
+    "ja": "通信システムエンジニア",
+    "zh-Hans": "通信系统工程师",
+    "zh-Hant": "通訊系統工程師"
+  },
+  "Special assistant to the chairman": {
+    "cs": "Asistent předsedy představenstva",
+    "de": "Persönliche Assistenz des Vorstandsvorsitzenden",
+    "es": "Asistente especial del presidente",
+    "fr": "Assistant spécial du président",
+    "ms": "Pembantu khas pengerusi",
+    "vi": "Trợ lý đặc biệt của Chủ tịch",
+    "ja": "会長特別補佐",
+    "zh-Hans": "董事长特别助理",
+    "zh-Hant": "董事長特助",
+    "aliases": {
+      "zh-Hant": [
+        "董事長特別助理"
       ]
     }
   }
