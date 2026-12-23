@@ -87,7 +87,7 @@ TAIWAN_PLACES = {'百貨': 'Department store', '大巨蛋': 'Taipei Dome',
                  '商辦': 'Office building', '豪宅': 'Luxury residential building'}
 TAIWAN_OFFICE_CLEANING = re.compile(r'(?P<size>小型|中型|大型)辦公室清潔(?:人員|員|工)?')
 OFFICE_SIZES = {'小型': 'office_small', '中型': 'office_medium', '大型': 'office_large'}
-CZECH_GENDER = re.compile(r'\s+(?:[-–—]\s+)?(?:M\s*/\s*Ž|\(M\s*/\s*Ž\))$', re.I)
+CZECH_GENDER = re.compile(r'\s+(?:[-–—]\s+)?(?:M\s*[/+]\s*Ž|\(M\s*[/+]\s*Ž\))$', re.I)
 CZECH_STATUS = re.compile(r'\s+(?:[-–—]\s+)?(?:(?P<limit>pouze|přednostně)\s+)?pro\s+(?P<status>ID\s*/\s*OZZ|OZZ\s*/\s*ID|OZZ|OZP)\s*$', re.I)
 CZECH_AUTOMOTIVE = re.compile(r'\b(?:autoelektrikář(?:ka)?|autotroni[kč]\w*|autodiagnostik|(?:silničních )?motorových vozidel)\b', re.I)
 

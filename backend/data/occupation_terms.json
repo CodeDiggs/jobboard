@@ -88,7 +88,7 @@
   "Driver": {
     "cs": "Řidič",
     "de": "Fahrer",
-    "es": "Conductor",
+    "es": "Conductor/a",
     "fr": "Chauffeur",
     "ms": "Pemandu",
     "vi": "Tài xế",
@@ -100,6 +100,9 @@
         "Řidička",
         "Řidič/ka",
         "Řidič/řidička"
+      ],
+      "es": [
+        "Conductor"
       ]
     }
   },
@@ -290,7 +293,7 @@
   "Cook": {
     "cs": "Kuchař",
     "de": "Koch",
-    "es": "Cocinero",
+    "es": "Cocinero/a",
     "fr": "Cuisinier",
     "ms": "Tukang masak",
     "vi": "Đầu bếp",
@@ -311,6 +314,9 @@
       ],
       "nl": [
         "Kok"
+      ],
+      "es": [
+        "Cocinero"
       ]
     }
   },
@@ -411,7 +417,7 @@
   "Sales assistant": {
     "cs": "Prodavač",
     "de": "Verkaufskraft",
-    "es": "Dependiente de tienda",
+    "es": "Dependiente/a de tienda",
     "fr": "Vendeur en magasin",
     "ms": "Pembantu jualan",
     "vi": "Nhân viên bán hàng tại cửa hàng",
@@ -423,6 +429,9 @@
         "Prodavač/ka",
         "Prodavačka",
         "Prodavači ostatního zboží v prodejnách"
+      ],
+      "es": [
+        "Dependiente de tienda"
       ]
     }
   },
@@ -790,7 +799,7 @@
   "Warehouse worker": {
     "cs": "Skladník",
     "de": "Lagerarbeiter",
-    "es": "Operario de almacén",
+    "es": "Operario/a de almacén",
     "fr": "Magasinier",
     "ms": "Pekerja gudang",
     "vi": "Nhân viên kho",
@@ -811,6 +820,9 @@
       ],
       "en": [
         "Warehouse operative"
+      ],
+      "es": [
+        "Operario de almacén"
       ]
     }
   },
@@ -1659,7 +1671,7 @@
   "Mathematics teacher": {
     "cs": "Učitel matematiky",
     "de": "Lehrkraft für Mathematik",
-    "es": "Profesor de Matemáticas",
+    "es": "Profesor/a de matemáticas",
     "fr": "Professeur de mathématiques",
     "ms": "Guru Matematik",
     "vi": "Giáo viên Toán",
@@ -1671,13 +1683,16 @@
         "Teacher of Maths",
         "Teacher of Mathematics",
         "Maths Teacher"
+      ],
+      "es": [
+        "Profesor de Matemáticas"
       ]
     }
   },
   "English teacher": {
     "cs": "Učitel angličtiny",
     "de": "Lehrkraft für Englisch",
-    "es": "Profesor de Inglés",
+    "es": "Profesor/a de inglés",
     "fr": "Professeur d’anglais",
     "ms": "Guru Bahasa Inggeris",
     "vi": "Giáo viên tiếng Anh",
@@ -1687,13 +1702,16 @@
     "aliases": {
       "en": [
         "Teacher of English"
+      ],
+      "es": [
+        "Profesor de Inglés"
       ]
     }
   },
   "Science teacher": {
     "cs": "Učitel přírodních věd",
     "de": "Lehrkraft für Naturwissenschaften",
-    "es": "Profesor de Ciencias",
+    "es": "Profesor/a de ciencias",
     "fr": "Professeur de sciences",
     "ms": "Guru Sains",
     "vi": "Giáo viên Khoa học",
@@ -1703,6 +1721,9 @@
     "aliases": {
       "en": [
         "Teacher of Science"
+      ],
+      "es": [
+        "Profesor de Ciencias"
       ]
     }
   },
@@ -3445,6 +3466,9 @@
       "en": [
         "Lecturer in mathematics",
         "Maths lecturer"
+      ],
+      "es": [
+        "Profesor de matemáticas"
       ]
     }
   },
