@@ -53,7 +53,7 @@ function ListingForm({ plan, countries, draft, onCancel, onSave, onConflict }: {
 
 function Candidates({ order }: { order: Placement }) {
   const { t, language, feedback } = useLocale();
-  const records = useResource(getCandidates, order.id);
+  const records = useResource(getCandidates, order.id, undefined, gatewayReadDelay);
   const [error, setError] = useState("");
   async function download(id: string, filename: string) {
     setError("");
