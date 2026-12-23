@@ -46,3 +46,21 @@ Add from records: this stream's pass 12 header (12:25 against 12:18:25, +6.6, fo
 - **NO MATERIAL CHANGE:** Director checkpoints; manuscript 0.17; Translation register (172 rows; 0173 still comment-only).
 - **NOT VERIFIED:** cause of future-dated times; live translation outputs; branch-policy intent.
 - **BLOCKED:** none.
+
+## Correction, December 23 (IJB-METHOD-0122, per METHOD-COORD-20261223-044 item 5)
+
+The categorical sentence in §1, "Every deviation larger than about one minute is **ahead** of the server clock", is **withdrawn**. The table above is unchanged and remains the original observation.
+
+**Method fix (A).** A header written to the minute stands for an interval of 60 seconds. I re-scored all 35 headers as intervals [stated time, stated time + 60 s), or as exact instants where seconds are given. A header is *ahead* if the interval starts after created_at, *behind* if it ends before, and *consistent* otherwise.
+
+| Result | Count | Range |
+|---|---:|---|
+| Ahead | 15 | 1 min 36 s to 17 min 42 s (13 Reliability, 1 principal review, 1 Isekai) |
+| Consistent with created_at | 18 | — |
+| Behind | 2 | at least 18 s and 48 s (both manuscript-development) |
+
+- The Director's example, conference 7791829872 ("17 December 2026, 08:34 ICT", created 01:35:19 UTC, unedited), is behind by 79 s from the minute's start and by at least 19 s from its end. My first pass scored it −1.3 min and still wrote "none is more than 1.3 minutes behind, every larger deviation is ahead". That was wrong at the boundary I set myself.
+- The other behind case, 7719809962, gives seconds (01:20:17 UTC) and is 47–48 s before created_at (01:21:04).
+- **Edits.** One ahead case (Isekai pass 09, 7878863180) was edited 53 min after creation. Its pre-edit header is unknown, so the stated deviation may not be the original. The Isekai 08:18Z header (7883250558) was corrected by edit from an estimated 08:27Z. It now scores consistent, and its original would have been about 8 min ahead.
+
+**Corrected reading.** Deviations are asymmetric in size: ahead by up to about 18 minutes, behind by under a minute. Reliability is 13 of 13 ahead. The two behind cases fit a time read before the final posting step. The ahead cases fit a forecast. Neither mechanism is verified.
