@@ -21,12 +21,17 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
   const [notice, setNotice] = useState("");
   // Visitors in Vietnam, or reading in Vietnamese, give separate consent to storage outside Vietnam.
   const [transferConsent, setTransferConsent] = useState(false);
+  // Job seeker signup is closed for now in the EU, the UK and Vietnam. Employers can still sign up there.
+  const [seekerSignup, setSeekerSignup] = useState(true);
+  const [accountRole, setAccountRole] = useState(role);
+  const seeker = accountRole === "seeker" && seekerSignup;
   useEffect(() => {
     if (!registering) return;
     const controller = new AbortController();
-    apiRequest<{ transfer_consent?: boolean }>("/terms?format=json&" + new URLSearchParams({ lang: language }),
+    apiRequest<{ transfer_consent?: boolean; applicant_signup?: boolean }>("/terms?format=json&" + new URLSearchParams({ lang: language }),
       { signal: controller.signal, cache: "no-store" })
-      .then(terms => setTransferConsent(!!terms.transfer_consent)).catch(() => { /* Signup rechecks. */ });
+      .then(terms => { setTransferConsent(!!terms.transfer_consent); setSeekerSignup(terms.applicant_signup !== false); })
+      .catch(() => { /* Signup rechecks. */ });
     return () => controller.abort();
   }, [registering, language]);
   const title = t(registering ? "Create an account" : resetting ? "Reset password" : "Log in");
@@ -51,7 +56,8 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
         const terms = await apiRequest<{ edition: string }>("/terms?format=json&" + new URLSearchParams({ lang: language }),
           { signal: controller.signal, cache: "no-store" });
         Object.assign(fields, { terms_edition: terms.edition, agree_terms: form.get("agree_terms") === "yes",
-          minimum_age: form.get("minimum_age") === "yes", transfer_consent: form.get("transfer_consent") === "yes", lang: language });
+          minimum_age: form.get("minimum_age") === "yes", transfer_consent: form.get("transfer_consent") === "yes",
+          residence_confirmed: form.get("residence_confirmed") === "yes", lang: language });
       }
       const session = await apiRequest<Session>("/api/" + mode, {
         method: "POST", signal: controller.signal, headers: { "Content-Type": "application/json" },
@@ -74,7 +80,12 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
       <label>{t("Email")}<input name="email" type="email" maxLength={120} autoComplete="email" required /></label>
       {resetting && <label>{t("Recovery code")}<input name="code" autoComplete="off" required /></label>}
       <label>{t(resetting ? "New password" : "Password")}<input name="password" type="password" minLength={registering || resetting ? 12 : undefined} placeholder={registering || resetting ? t("At least 12 characters") : undefined} autoComplete={registering || resetting ? "new-password" : "current-password"} required /></label>
-      {registering && <label>{t("Account type")}<select name="role" defaultValue={role}><option value="seeker">{t("Job seeker")}</option><option value="employer">{t("Employer or advertiser")}</option></select></label>}
+      {registering && <label>{t("Account type")}<select name="role" value={seekerSignup ? accountRole : "employer"}
+        onChange={event => setAccountRole(event.target.value as "seeker" | "employer")}>
+        {seekerSignup && <option value="seeker">{t("Job seeker")}</option>}<option value="employer">{t("Employer or advertiser")}</option></select></label>}
+      {registering && !seekerSignup && <p className="muted">{t("Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.")}</p>}
+      {registering && seeker && <label className="consent"><input name="residence_confirmed" type="checkbox" value="yes" required />
+        <span>{t("I do not live in the EU, the UK or Vietnam.")}</span></label>}
       {registering && <label className="consent"><input name="agree_terms" type="checkbox" value="yes" required />
         <span>{t("I accept the Terms of Use.")} <a href={"/terms?" + new URLSearchParams({ lang: language })} target="_blank" rel="noopener noreferrer">{t("Read the terms")}</a></span></label>}
       {registering && <label className="consent"><input name="minimum_age" type="checkbox" value="yes" required />

@@ -74,8 +74,9 @@ class ApplyGateTests(unittest.TestCase):
             self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
         # Vietnamese readers and visitors in Vietnam give separate consent to storage outside Vietnam.
         self.assertEqual(self.register("vi@example.invalid", lang="vi").status_code, 400)
+        # Job seeker signup is closed in Vietnam. Employers there still give the separate consent.
         self.assertEqual(self.client.post("/api/register", headers={"CF-IPCountry": "VN"}, json=signup(
-            self.client, email="vn@example.invalid", password="long-fixture-password")).status_code, 400)
+            self.client, email="vn@example.invalid", password="long-fixture-password", role="employer")).status_code, 400)
         self.assertTrue(self.client.get("/terms?format=json&lang=vi").json["transfer_consent"])
         self.assertFalse(self.client.get("/terms?format=json&lang=en").json["transfer_consent"])
         english = self.register("en@example.invalid")
@@ -138,6 +139,28 @@ class ApplyGateTests(unittest.TestCase):
             self.assertEqual(self.client.get(f"/api/jobs/{self.gated}").json["apply_url"], APPLY)
         self.app.config["PUBLIC_PREVIEW"] = True
         self.assertEqual(self.client.get(f"/api/jobs/{self.gated}").json["apply_url"], APPLY)
+
+    def test_signup_closed_regions_browse_and_apply_on_the_publisher_site(self):
+        for country in ("DE", "GB", "VN", "NO"):
+            here = {"CF-IPCountry": country}
+            self.assertFalse(self.client.get("/terms?format=json", headers=here).json["applicant_signup"])
+            refused = self.client.post("/api/register", headers=here, json=signup(
+                self.client, email=country + "@example.invalid", password="long-fixture-password", transfer_consent=True))
+            self.assertEqual((refused.status_code, refused.json["code"]), (403, "region_unavailable"))
+            detail = self.client.get(f"/api/jobs/{self.gated}", headers=here).json
+            self.assertEqual((detail["apply_url"], detail["application_method"]), (APPLY, "publisher"))
+            self.assertNotIn("apply_gate", detail)
+        self.assertTrue(self.client.get("/terms?format=json", headers={"CF-IPCountry": "US"}).json["applicant_signup"])
+        # Employers can still sign up there.
+        employer = self.client.post("/api/register", headers={"CF-IPCountry": "DE"}, json=signup(
+            self.client, email="hire-de@example.invalid", password="long-fixture-password", role="employer"))
+        self.assertEqual(employer.status_code, 201)
+        # Job seekers elsewhere confirm where they live.
+        unconfirmed = self.client.post("/api/register", json=signup(
+            self.client, email="us@example.invalid", password="long-fixture-password", residence_confirmed=False))
+        self.assertEqual(unconfirmed.status_code, 400)
+        with self.app.app_context():
+            self.assertFalse(db.session.get(AccountTerms, employer.json["user"]["id"]).residence_confirmed)
 
     def test_gated_sources_match_the_approved_design(self):
         gated = {key for key, item in CATALOG.items() if item.get("apply_gate") == "account_resume"}

@@ -16,7 +16,7 @@ from utils import placement_billing as billing
 from utils import employer_billing
 from utils import resumes
 from utils.countries import find_country
-from utils.application_policy import apply_gated, checkout_hold, publisher_only
+from utils.application_policy import applicant_signup_closed, apply_gated, checkout_hold, publisher_only
 
 market = Blueprint("market", __name__)
 
@@ -294,6 +294,8 @@ def apply_job(user, job_id):
     order = db.session.scalar(db.select(Placement).where(*eligible))
     if publisher_only(order.country):
         abort(409, "Direct applications for this job are paused during the Japan launch review.")
+    if applicant_signup_closed():
+        abort(403, "Applications through iJobBoard are not available in your country yet.")
     resume = profile_document(user.id)
     if not resume:
         return resume_changed("Upload a résumé before applying.", 409)

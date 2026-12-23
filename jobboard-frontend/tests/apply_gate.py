@@ -39,6 +39,9 @@ def exercise(browser, origin, app):
         expect(signup.get_by_label("Email", exact=True)).to_be_visible()
         signup.get_by_label("I accept the Terms of Use.").check()
         signup.get_by_label("I am 16 or older").check()
+        create.click()  # Job seekers also confirm where they live.
+        expect(signup.get_by_label("Email", exact=True)).to_be_visible()
+        signup.get_by_label("I do not live in the EU, the UK or Vietnam.").check()
         create.click()
 
         dialog = page.get_by_role("dialog")
@@ -63,7 +66,26 @@ def exercise(browser, origin, app):
     finally:
         context.close()
 
+    # Where job seeker signup is closed, the listing links straight to the publisher and only employers sign up.
+    closed = browser.new_context(locale="en-US", viewport={"width": 390, "height": 844},
+                                 extra_http_headers={"CF-IPCountry": "GB"})
+    try:
+        page = closed.new_page()
+        page.goto(origin + "/?country=SE")
+        page.locator(".job-card").filter(has_text="Lager AB").get_by_role("button", name="View details").click()
+        dialog = page.get_by_role("dialog")
+        expect(dialog.get_by_role("link", name="Apply on original site")).to_have_attribute("href", APPLY)
+        expect(dialog.get_by_role("button", name="Create a free account to apply")).to_have_count(0)
+        dialog.get_by_role("button", name="Close").click()
+        page.get_by_role("button", name="Register").first.click()
+        signup = page.get_by_role("dialog")
+        expect(signup.get_by_text("Job seeker accounts are not available in your country yet.", exact=False)).to_be_visible()
+        expect(signup.get_by_role("option", name="Job seeker")).to_have_count(0)
+        expect(signup.get_by_label("I do not live in the EU, the UK or Vietnam.")).to_have_count(0)
+    finally:
+        closed.close()
+
 
 if __name__ == "__main__":
     run_browser_case(exercise)
-    print("Passed guest browsing, signup with Terms of Use and age, résumé before Apply, and the employer-site handoff.")
+    print("Passed guest browsing, signup with Terms of Use and age, résumé before Apply, the employer-site handoff, and publisher-only applying where seeker signup is closed.")

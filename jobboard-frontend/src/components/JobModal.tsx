@@ -120,6 +120,7 @@ export default function JobModal({ job, openedCard, onClose, original, toggleOri
       ? <DirectApplication key={`${user.id}/${full.id}`} id={full.id} company={full.company ?? t("this employer")} />
       : user && <p className="muted">{t("Applicants can apply with a job seeker account.")}</p>)}
     {full?.application_method === "paused" && <p className="muted">{t("Direct applications are paused for this listing.")}</p>}
+    {full?.application_method === "unavailable" && <p className="muted">{t("Applications through iJobBoard are not available in your country yet.")}</p>}
     {((url && !publisherOnly) || full?.application_method === "direct") && !user && <button className="primary-button" onClick={() => setSigningIn("login")}>{t("Log in to apply")}</button>}
     {full && !url && (!full.application_method || publisherOnly) && (job.source_url
       ? <a className="secondary-button" href={job.source_url} target="_blank" rel="noopener noreferrer">{t("Find this listing on {source}", { source: job.source_name ?? job.source ?? "" })} ↗</a>

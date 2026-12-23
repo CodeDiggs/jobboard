@@ -2,7 +2,7 @@ from flask import current_app
 
 from extensions import db
 from utils.countries import location_country
-from utils.application_policy import ACCOUNT_RESUME, apply_gated, publisher_only
+from utils.application_policy import ACCOUNT_RESUME, applicant_signup_closed, apply_gated, gate_source, publisher_only
 from utils.source_policy import CATALOG, attribution
 
 
@@ -56,7 +56,8 @@ class Job(db.Model):
             data["support_facts"] = [fact.kind for fact in self.support_facts]
         if self.placement:
             data.update(company=self.placement.company, salary_text=self.placement.salary_text,
-                        application_method="paused" if publisher_only(self.country) else "direct",
+                        application_method="paused" if publisher_only(self.country)
+                        else "unavailable" if applicant_signup_closed() else "direct",
                         placement_plan=self.placement.plan)
         if self.origin:
             data.update(attribution(self.origin.source))
@@ -70,7 +71,10 @@ class Job(db.Model):
                 if not applicant_ready:
                     data["apply_url"] = None
             publisher_link = self.origin and CATALOG.get(self.origin.source, {}).get("publisher_apply")
-            if not self.placement and (publisher_link or current_app.config.get("PUBLIC_PREVIEW") or any(publisher_only(c) for c, _ in locations)):
+            # Where job seeker signup is closed, a gated listing links straight to the publisher.
+            signup_closed = applicant_signup_closed() and gate_source(self.origin and self.origin.source)
+            if not self.placement and (publisher_link or signup_closed or current_app.config.get("PUBLIC_PREVIEW")
+                                       or any(publisher_only(c) for c, _ in locations)):
                 data["application_method"] = "publisher"
             if len(locations) > 1:
                 data["locations"] = [{"country": c, "region": r} for c, r in locations]
@@ -285,6 +289,8 @@ class AccountTerms(db.Model):
     minimum_age = db.Column(db.Integer, nullable=False)
     # Separate consent to storage outside Vietnam, asked of Vietnamese visitors only.
     transfer_consent_at = db.Column(db.BigInteger)
+    # Job seekers confirm they do not live where applicant signup is closed.
+    residence_confirmed = db.Column(db.Boolean, nullable=False, default=False)
 
 
 class AccountActivity(db.Model):

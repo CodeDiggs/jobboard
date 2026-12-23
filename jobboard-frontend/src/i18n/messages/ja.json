@@ -596,5 +596,9 @@
   "The Terms of Use changed. Review them and try again.": "利用規約が変更されました。内容を確認して、もう一度お試しください。",
   "Upload your résumé to apply.": "応募するには履歴書をアップロードしてください。",
   "Agree to storing your account and résumé outside Vietnam to create an account.": "アカウントを作成するには、アカウントと履歴書をベトナム国外に保存することに同意してください。",
-  "I agree that iJobBoard stores my account and résumé on servers in the United States, outside Vietnam.": "iJobBoardが私のアカウントと履歴書を、ベトナム国外の米国内のサーバーに保存することに同意します。"
+  "I agree that iJobBoard stores my account and résumé on servers in the United States, outside Vietnam.": "iJobBoardが私のアカウントと履歴書を、ベトナム国外の米国内のサーバーに保存することに同意します。",
+  "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.": "求職者アカウントはお住まいの国ではまだご利用いただけません。各掲載元のサイトからは引き続き応募できます。",
+  "I do not live in the EU, the UK or Vietnam.": "私はEU、英国、ベトナムに住んでいません。",
+  "Confirm that you do not live in the EU, the UK or Vietnam.": "EU、英国、ベトナムに住んでいないことを確認してください。",
+  "Applications through iJobBoard are not available in your country yet.": "iJobBoardを通じた応募は、お住まいの国ではまだご利用いただけません。"
 }
