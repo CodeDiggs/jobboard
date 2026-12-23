@@ -114,6 +114,9 @@ def exercise(browser, origin, app, *, via_webhook=False):
     try:
         desk = owner.new_page()
         login(desk, origin, "/?view=employer", "inventory-employer@example.invalid", password)
+        # A returning employer reaches applicants without scrolling past the plans and the listing form.
+        desk.get_by_role("button", name="Go to my placements and applicants").click()
+        expect(desk.locator("#my-placements")).to_be_in_viewport()
         desk.get_by_text("How it works", exact=True).click()
         howto = desk.locator(".employer-howto")
         # An employer learns, before paying, who can apply and that applications are not emailed yet.

@@ -221,7 +221,10 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
     setSelected(id); setDraft(undefined); setMessage("");
   }
   return <div className="employer-desk">
-    <header className="page-heading"><h1>{t("For employers & advertisers")}</h1><p>{t("Post a job, feature an opening, or sponsor the board. Each placement is a one-time purchase in USD.")}</p></header>
+    <header className="page-heading"><h1>{t("For employers & advertisers")}</h1><p>{t("Post a job, feature an opening, or sponsor the board. Each placement is a one-time purchase in USD.")}</p>
+      {/* On a phone My placements sits below the plans and the listing form, about two screens down. */}
+      {user?.role === "employer" && catalog && !catalog.public_preview &&
+        <button className="text-button" onClick={() => document.getElementById("my-placements")?.scrollIntoView({ block: "start" })}>{t("Go to my placements and applicants")}</button>}</header>
     {offers.failed ? <button className="secondary-button" onClick={offers.retry}>{t("Retry pricing")}</button> : !offers.data && <p role="status">{t("Loading plans…")}</p>}
     {catalog && <>
       <div className="tier-grid" role="group" aria-label={t("Choose a placement")}>{catalog.plans.map(p =>
