@@ -306,7 +306,8 @@ class ApplyGateTests(unittest.TestCase):
         text = page.get_data(as_text=True)
         for fact in ("CodeDiggs LLC, PO Box 52, Bloomfield, NJ 07003", "the country where you live",
                      "Iceland, Liechtenstein, Norway, the United Kingdom or Vietnam", "12 months after the listing ends",
-                     "That starts only once we can send those emails", "16 or older", "Stripe", "Render", "Cloudflare"):
+                     "That starts only once we can send those emails", "16 or older", "Stripe", "Render", "Cloudflare",
+                     "Backup copies of our database", "Up to 7 days. Anything we delete"):
             self.assertIn(fact, text)
         with self.app.app_context():
             self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
