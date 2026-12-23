@@ -19,9 +19,9 @@ EMPLOYERS = {
     "European Union Agency for Asylum (EUAA)",
     "European Union Agency for the Operational Management of Large-Scale IT Systems (eu-LISA)",
 }
-# Agencies whose own website terms allow reuse with credit (reviewed December 23, 2026).
+# Agencies and bodies whose own website terms allow reuse with credit (reviewed December 23, 2026).
 # The catalogue names them by full title with the acronym in parentheses.
-AGENCY_ACRONYMS = {"EMSA", "EUDA", "Eurofound", "ENISA"}
+AGENCY_ACRONYMS = {"EMSA", "EUDA", "Eurofound", "ENISA", "CJEU"}
 
 
 def reviewed(company):

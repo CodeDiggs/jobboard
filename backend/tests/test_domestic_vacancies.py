@@ -121,6 +121,8 @@ class DomesticVacancyTests(unittest.TestCase):
                                  "html.parser").div
         self.assertEqual(parse_card(card("European Maritime Safety Agency (EMSA)"), 0)[1]["country"], "Portugal")
         self.assertEqual(parse_card(card("European Union Agency for Cybersecurity (ENISA)"), 0)[1]["region"], "Lisbon")
+        self.assertEqual(parse_card(card("Court of Justice of the European Union (CJEU)"), 0)[1]["company"],
+                         "Court of Justice of the European Union (CJEU)")
         # Frontex asks for permission before any non-private reuse.
         self.assertIsNone(parse_card(card("European Border and Coast Guard Agency (FRONTEX)"), 0)[1])
 
