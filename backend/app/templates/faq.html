@@ -54,7 +54,7 @@
           {% if item.id in ("search", "apply", "available") %}<p><a href="/">{{ ui.browse }}</a></p>{% endif %}
           {% if item.id in ("account", "resume", "after", "private", "withdraw") %}<p><a href="/?view=account">{{ ui.account }}</a></p>{% endif %}
           {% if item.id in ("can-work", "permit", "offer", "sponsorship", "apply-before", "status", "family", "directory", "changes") %}<p><a href="/boards/visas">{{ ui.visa }}</a>{% if item.id == "changes" %} · <a href="/boards/visas/updates">{{ ui.updates }}</a>{% endif %}</p>{% endif %}
-          {% if item.id == "employer-services" %}<p><a href="/?view=employer">{{ ui.employers }}</a></p>{% endif %}
+          {% if item.id in ("employer-services", "post-job") %}<p><a href="/?view=employer">{{ ui.employers }}</a></p>{% endif %}
           {% if item.id in ("report", "scam-response", "help") %}<p><a href="mailto:support@ijoboard.com">{{ ui.support }}</a></p>{% endif %}
         </div>
       </details>

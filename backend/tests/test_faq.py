@@ -77,8 +77,8 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(set(DATA["ui"]) | set(DATA["fallbacks"]), set(LANGUAGES))
         self.assertEqual(set(DATA["ui"]), set(LANGUAGES))
         self.assertEqual(DATA["fallbacks"], {})
-        self.assertEqual(len(DATA["sections"]), 6)
-        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 42)
+        self.assertEqual(len(DATA["sections"]), 7)
+        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 49)
         for ui in DATA["ui"].values():
             self.assertEqual(set(ui), set(DATA["ui"]["en"]))
             self.assertTrue(all(text.strip() for key, text in ui.items() if key != "fallback"))
@@ -153,7 +153,7 @@ class FAQTests(unittest.TestCase):
                     "/boards/visas": (VISA_UI[lang]["directory"], 11),
                     "/boards/visas/updates": (VISA_UI[lang]["updates"], 2),
                     "/?view=account": (label("My account"), 6),
-                    "/?view=employer": (label("For employers"), 2),
+                    "/?view=employer": (label("For employers"), 3),
                     "/terms": (terms.get(lang, label("Usage terms")), 2),
                 }
                 for href, (text, count) in expected.items():
@@ -172,7 +172,7 @@ class FAQTests(unittest.TestCase):
                 self.assertEqual([css["href"] for css in doc.select('link[rel="stylesheet"]')],
                                  ["/theme/palette.css", "/theme/publisher.css", "/theme/faq.css"])
                 expected = Counter({"/": 6, "/boards/visas": 11, "/boards/visas/updates": 2,
-                                    "/?view=account": 6, "/?view=employer": 2, "/terms": 2,
+                                    "/?view=account": 6, "/?view=employer": 3, "/terms": 2,
                                     "mailto:support@ijoboard.com": 4})
                 for section in DATA["sections"]:
                     category = doc.find(id=section["id"])
