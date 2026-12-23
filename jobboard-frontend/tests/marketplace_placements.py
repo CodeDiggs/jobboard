@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from functools import partial
 from unittest.mock import patch
+import re
 
 from playwright.sync_api import expect
 
@@ -116,12 +117,10 @@ def exercise(browser, origin, app, *, via_webhook=False):
         for plan in ("standard", "featured", "spotlight"):
             row = desk.locator("#my-placements li").filter(has_text="Japan draft " + plan)
             expect(row.get_by_role("button", name="Edit draft")).to_be_enabled()
-            expect(row.get_by_role("button", name="Open checkout")).to_be_disabled()
+            expect(row.get_by_role("button", name=re.compile(r"^Pay USD"))).to_be_disabled()
 
         page = guest.new_page()
-        page.goto(origin + "/?country=CA")
-        page.get_by_role("checkbox").check()
-        page.get_by_role("button", name="I agree and continue").click()
+        page.goto(origin + "/?country=CA")  # Guests browse without the entry gate.
         cards = page.locator(".job-card")
         expect(cards).to_have_count(3)
         assert set(cards.locator(".job-title").all_text_contents()[:2]) == {"Featured opening", "Spotlight opening"}
@@ -154,6 +153,18 @@ def exercise(browser, origin, app, *, via_webhook=False):
             result = api.post("/api/placements/" + paid[title]["id"] + "/close", headers=employer)
             assert result.status_code == 200 and result.json["status"] == "closed"
         assert banners({}) == {"Worldwide sponsor"}
+        # An employer whose placement ended can start a new draft from it in one step.
+        desk.get_by_role("button", name="Refresh").click()
+        ended = desk.locator("#my-placements li").filter(has_text="Spotlight opening")
+        expect(ended.get_by_text("Applications stay here for 12 months after the listing ends.")).to_be_visible()
+        ended.get_by_role("button", name="Post again").click()
+        editor = desk.locator("#placement-editor")
+        expect(editor.get_by_label("Job title")).to_have_value("Spotlight opening")
+        editor.get_by_role("button", name="Save draft").click()
+        expect(desk.get_by_text("Draft saved to My placements.")).to_be_visible()
+        again = [o for o in api.get("/api/placements", headers=employer).json if o["title"] == "Spotlight opening"]
+        assert sorted(o["status"] for o in again) == ["closed", "draft"]
+        assert again[0]["plan"] == again[1]["plan"] == "spotlight"
         page.reload()
         expect(slot.get_by_role("heading")).to_have_text("Worldwide sponsor")
         page.goto(origin + "/?country=CA")

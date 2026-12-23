@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 from uuid import uuid4
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, ready_applicant
 from app import create_app
 from extensions import db
 from models import SolidOffer, SolidPlace, SourceRefresh
@@ -47,8 +47,9 @@ class RegionalListingsTests(unittest.TestCase):
         with self.app.app_context():
             publish_snapshot("karrierenrw", rows, 1)
         job, = self.client.get("/api/jobs", query_string={"country":"DE", "region":nrw.REGION}).json
-        self.assertEqual((job["region"], job["apply_url"], job["application_method"]),
-                         (nrw.REGION, nrw.NOTICE + self.key, "publisher"))
+        self.assertEqual((job["region"], job["apply_url"], job["application_method"]), (nrw.REGION, None, "publisher"))
+        with ready_applicant():
+            self.assertEqual(self.client.get(f"/api/jobs/{job['id']}").json["apply_url"], nrw.NOTICE + self.key)
         self.assertIn("Open.NRW", job["credit"])
         self.assertEqual(job["terms_url"], "https://www.govdata.de/dl-de/by-2-0")
 

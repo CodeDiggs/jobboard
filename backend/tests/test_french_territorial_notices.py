@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, ready_applicant
 from app import create_app
 from extensions import db
 from models import Job, JobOrigin
@@ -88,5 +88,7 @@ class TerritorialNoticeTests(unittest.TestCase):
             client = agreed_client(app)
             listing = client.get("/api/jobs?country=WF&page=1&page_size=1").get_json()
             self.assertEqual(listing["jobs"][0]["id"], linked.id)
-            detail = client.get(f"/api/jobs/{linked.id}").get_json()
+            self.assertIsNone(client.get(f"/api/jobs/{linked.id}").get_json()["apply_url"])
+            with ready_applicant():
+                detail = client.get(f"/api/jobs/{linked.id}").get_json()
             self.assertEqual((detail["application_method"], detail["apply_url"]), ("publisher", original))
