@@ -93,6 +93,14 @@ CZECH_AUTOMOTIVE = re.compile(r'\b(?:autoelektrikář(?:ka)?|autotroni[kč]\w*|a
 PUBLISHER_TITLE_LANGUAGES = {'uradprace': 'cs', 'werkencw': 'nl', 'frdiplomatie': 'fr'}
 
 
+# German titles address every gender with a marker inside the word or with
+# both forms. Only a reviewed German occupation is reused: a star, colon,
+# underscore or slash before "in" gives the reviewed spelling, and a pair is
+# accepted only when both of its forms name the same reviewed occupation.
+GERMAN_GENDER_SUFFIX = re.compile(r'(?P<stem>[^\W\d_][\w-]*[^\W\d_])(?:[*:_]|/-?)in')
+GERMAN_GENDER_PAIR = re.compile(r'(?P<first>[^\W\d_][\w-]*[^\W\d_])\s*/\s*(?P<second>[^\W\d_][\w-]*[^\W\d_])')
+
+
 class ListingField(NamedTuple):
     kind: str
     text: str
@@ -313,6 +321,17 @@ def reviewed_role(field, body, suffix, target):
     return renderings.pop() if len(renderings) == 1 else None
 
 
+def german_gendered_senses(role):
+    if match := GERMAN_GENDER_SUFFIX.fullmatch(role):
+        return occupation_terms().get(occupation_key(match['stem']), {}).get('de')
+    if match := GERMAN_GENDER_PAIR.fullmatch(role):
+        first, second = (occupation_terms().get(occupation_key(match[name]), {}).get('de')
+                         for name in ('first', 'second'))
+        if first and first == second and occupation_key(match['first']) != occupation_key(match['second']):
+            return first
+    return None
+
+
 def occupation_title(field, target):
     # A changed employer title is a different text and must never reuse this correction.
     correction = reviewed_titles().get(field.source, {}).get(field.text)
@@ -334,9 +353,12 @@ def occupation_title(field, target):
         value = ui_text(target, template, category=licence['category'])
     else:
         candidates = occupation_terms().get(occupation_key(role))
+        gendered = None if candidates or notice else german_gendered_senses(role)
+        if gendered:
+            candidates = {'de': gendered}
         if not candidates:
             return None
-        source = 'en' if notice else field.language
+        source = 'de' if gendered else 'en' if notice else field.language
         if not source:
             vocabulary = TITLE_VOCABULARIES.get(field.source)
             if vocabulary in candidates:

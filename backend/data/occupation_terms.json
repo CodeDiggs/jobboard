@@ -141,6 +141,9 @@
       ],
       "sv": [
         "Elektriker"
+      ],
+      "de": [
+        "Elektrikerin"
       ]
     }
   },
@@ -695,6 +698,9 @@
     "aliases": {
       "sv": [
         "Läkare"
+      ],
+      "de": [
+        "Ärztin"
       ]
     }
   },
@@ -1750,7 +1756,12 @@
     "vi": "Kỹ sư xây dựng dân dụng",
     "ja": "土木技術者",
     "zh-Hans": "土木工程师",
-    "zh-Hant": "土木工程師"
+    "zh-Hant": "土木工程師",
+    "aliases": {
+      "de": [
+        "Bauingenieurin"
+      ]
+    }
   },
   "Science technician": {
     "cs": "Laborant pro přírodní vědy",
@@ -2127,7 +2138,12 @@
     "vi": "Nhân viên công tác xã hội",
     "ja": "ソーシャルワーカー",
     "zh-Hans": "社会工作者",
-    "zh-Hant": "社會工作者"
+    "zh-Hant": "社會工作者",
+    "aliases": {
+      "de": [
+        "Sozialarbeiterin"
+      ]
+    }
   },
   "Social services worker": {
     "cs": "Pracovník v sociálních službách",
@@ -3579,6 +3595,390 @@
       "cs": [
         "Pizzař/Pizzařka",
         "Pizzař/ka"
+      ]
+    }
+  },
+  "Paramedic": {
+    "cs": "Záchranář",
+    "de": "Notfallsanitäter",
+    "es": "Técnico en emergencias sanitarias",
+    "fr": "Ambulancier paramédical",
+    "ms": "Paramedik",
+    "vi": "Nhân viên cấp cứu y tế",
+    "ja": "救急救命士",
+    "zh-Hans": "急救医护员",
+    "zh-Hant": "救護技術員",
+    "aliases": {
+      "de": [
+        "Notfallsanitäterin"
+      ]
+    }
+  },
+  "Emergency medical technician": {
+    "cs": "Zdravotnický záchranář",
+    "de": "Rettungssanitäter",
+    "es": "Técnico de ambulancia",
+    "fr": "Secouriste ambulancier",
+    "ms": "Juruteknik perubatan kecemasan",
+    "vi": "Kỹ thuật viên cấp cứu",
+    "ja": "救急隊員",
+    "zh-Hans": "急救员",
+    "zh-Hant": "急救員",
+    "aliases": {
+      "de": [
+        "Rettungssanitäterin"
+      ]
+    }
+  },
+  "Educator": {
+    "cs": "Vychovatel",
+    "de": "Erzieher",
+    "es": "Educador infantil",
+    "fr": "Éducateur",
+    "ms": "Pendidik kanak-kanak",
+    "vi": "Nhân viên giáo dục trẻ em",
+    "ja": "保育士",
+    "zh-Hans": "保育员",
+    "zh-Hant": "教保員",
+    "aliases": {
+      "de": [
+        "Erzieherin"
+      ]
+    }
+  },
+  "Building caretaker": {
+    "cs": "Správce budovy",
+    "de": "Hausmeister",
+    "es": "Conserje de mantenimiento",
+    "fr": "Agent de maintenance des bâtiments",
+    "ms": "Penjaga bangunan",
+    "vi": "Nhân viên quản lý và bảo trì tòa nhà",
+    "ja": "建物管理員",
+    "zh-Hans": "楼宇管理员",
+    "zh-Hant": "大樓管理員",
+    "aliases": {
+      "de": [
+        "Hausmeisterin"
+      ]
+    }
+  },
+  "Judge": {
+    "cs": "Soudce",
+    "de": "Richter",
+    "es": "Juez",
+    "fr": "Juge",
+    "ms": "Hakim",
+    "vi": "Thẩm phán",
+    "ja": "裁判官",
+    "zh-Hans": "法官",
+    "zh-Hant": "法官",
+    "aliases": {
+      "de": [
+        "Richterin"
+      ]
+    }
+  },
+  "Secretary": {
+    "cs": "Sekretář",
+    "de": "Sekretär",
+    "es": "Secretario",
+    "fr": "Secrétaire",
+    "ms": "Setiausaha",
+    "vi": "Thư ký",
+    "ja": "秘書",
+    "zh-Hans": "秘书",
+    "zh-Hant": "秘書",
+    "aliases": {
+      "de": [
+        "Sekretärin"
+      ]
+    }
+  },
+  "School secretary": {
+    "cs": "Sekretář školy",
+    "de": "Schulsekretär",
+    "es": "Secretario escolar",
+    "fr": "Secrétaire d’établissement scolaire",
+    "ms": "Setiausaha sekolah",
+    "vi": "Thư ký trường học",
+    "ja": "学校事務職員",
+    "zh-Hans": "学校秘书",
+    "zh-Hant": "學校秘書",
+    "aliases": {
+      "de": [
+        "Schulsekretärin"
+      ]
+    }
+  },
+  "Librarian": {
+    "cs": "Knihovník",
+    "de": "Bibliothekar",
+    "es": "Bibliotecario",
+    "fr": "Bibliothécaire",
+    "ms": "Pustakawan",
+    "vi": "Thủ thư",
+    "ja": "司書",
+    "zh-Hans": "图书馆员",
+    "zh-Hant": "圖書館員",
+    "aliases": {
+      "de": [
+        "Bibliothekarin"
+      ]
+    }
+  },
+  "Lifeguard": {
+    "cs": "Plavčík",
+    "de": "Rettungsschwimmer",
+    "es": "Socorrista",
+    "fr": "Surveillant de baignade",
+    "ms": "Penyelamat lemas",
+    "vi": "Nhân viên cứu hộ bơi lội",
+    "ja": "ライフガード",
+    "zh-Hans": "救生员",
+    "zh-Hant": "救生員",
+    "aliases": {
+      "de": [
+        "Rettungsschwimmerin"
+      ]
+    }
+  },
+  "Driving instructor": {
+    "cs": "Instruktor autoškoly",
+    "de": "Fahrlehrer",
+    "es": "Profesor de autoescuela",
+    "fr": "Moniteur d’auto-école",
+    "ms": "Pengajar memandu",
+    "vi": "Giáo viên dạy lái xe",
+    "ja": "自動車教習指導員",
+    "zh-Hans": "驾驶教练",
+    "zh-Hant": "駕駛教練",
+    "aliases": {
+      "de": [
+        "Fahrlehrerin"
+      ]
+    }
+  },
+  "Managing director": {
+    "cs": "Jednatel",
+    "de": "Geschäftsführer",
+    "es": "Director gerente",
+    "fr": "Directeur général",
+    "ms": "Pengarah urusan",
+    "vi": "Giám đốc điều hành",
+    "ja": "経営責任者",
+    "zh-Hans": "总经理",
+    "zh-Hant": "總經理",
+    "aliases": {
+      "de": [
+        "Geschäftsführerin"
+      ]
+    }
+  },
+  "Landscape architect": {
+    "cs": "Krajinářský architekt",
+    "de": "Landschaftsarchitekt",
+    "es": "Arquitecto paisajista",
+    "fr": "Architecte paysagiste",
+    "ms": "Arkitek landskap",
+    "vi": "Kiến trúc sư cảnh quan",
+    "ja": "ランドスケープアーキテクト",
+    "zh-Hans": "景观设计师",
+    "zh-Hant": "景觀建築師",
+    "aliases": {
+      "de": [
+        "Landschaftsarchitektin"
+      ]
+    }
+  },
+  "Road maintenance worker": {
+    "cs": "Silničář",
+    "de": "Straßenwärter",
+    "es": "Operario de mantenimiento de carreteras",
+    "fr": "Agent d’entretien des routes",
+    "ms": "Pekerja penyelenggaraan jalan",
+    "vi": "Công nhân bảo trì đường bộ",
+    "ja": "道路維持作業員",
+    "zh-Hans": "道路养护工",
+    "zh-Hant": "道路養護工",
+    "aliases": {
+      "de": [
+        "Straßenwärterin"
+      ]
+    }
+  },
+  "Road builder": {
+    "cs": "Dělník stavby silnic",
+    "de": "Straßenbauer",
+    "es": "Operario de construcción de carreteras",
+    "fr": "Ouvrier en construction routière",
+    "ms": "Pekerja pembinaan jalan",
+    "vi": "Công nhân xây dựng đường bộ",
+    "ja": "道路工事作業員",
+    "zh-Hans": "筑路工",
+    "zh-Hant": "築路工",
+    "aliases": {
+      "de": [
+        "Straßenbauerin"
+      ]
+    }
+  },
+  "Arborist": {
+    "cs": "Arborista",
+    "de": "Baumpfleger",
+    "es": "Arborista",
+    "fr": "Arboriste-élagueur",
+    "ms": "Pakar penjagaan pokok",
+    "vi": "Nhân viên chăm sóc cây xanh",
+    "ja": "アーボリスト",
+    "zh-Hans": "树木养护工",
+    "zh-Hant": "樹木養護工",
+    "aliases": {
+      "de": [
+        "Baumpflegerin"
+      ]
+    }
+  },
+  "Tree inspector": {
+    "cs": "Inspektor stromů",
+    "de": "Baumkontrolleur",
+    "es": "Inspector de arbolado",
+    "fr": "Inspecteur des arbres",
+    "ms": "Pemeriksa pokok",
+    "vi": "Nhân viên kiểm tra cây xanh",
+    "ja": "樹木点検員",
+    "zh-Hans": "树木检查员",
+    "zh-Hant": "樹木檢查員",
+    "aliases": {
+      "de": [
+        "Baumkontrolleurin"
+      ]
+    }
+  },
+  "Surveying technician": {
+    "cs": "Zeměměřický technik",
+    "de": "Vermessungstechniker",
+    "es": "Técnico en topografía",
+    "fr": "Technicien géomètre",
+    "ms": "Juruteknik ukur",
+    "vi": "Kỹ thuật viên trắc địa",
+    "ja": "測量技術者",
+    "zh-Hans": "测量技术员",
+    "zh-Hant": "測量技術員",
+    "aliases": {
+      "de": [
+        "Vermessungstechnikerin"
+      ]
+    }
+  },
+  "Surveying engineer": {
+    "cs": "Zeměměřický inženýr",
+    "de": "Vermessungsingenieur",
+    "es": "Ingeniero topógrafo",
+    "fr": "Ingénieur géomètre",
+    "ms": "Jurutera ukur",
+    "vi": "Kỹ sư trắc địa",
+    "ja": "測量エンジニア",
+    "zh-Hans": "测量工程师",
+    "zh-Hant": "測量工程師",
+    "aliases": {
+      "de": [
+        "Vermessungsingenieurin"
+      ]
+    }
+  },
+  "Media designer": {
+    "cs": "Mediální designér",
+    "de": "Mediengestalter",
+    "es": "Diseñador de medios",
+    "fr": "Designer multimédia",
+    "ms": "Pereka media",
+    "vi": "Nhà thiết kế truyền thông",
+    "ja": "メディアデザイナー",
+    "zh-Hans": "媒体设计师",
+    "zh-Hant": "媒體設計師",
+    "aliases": {
+      "de": [
+        "Mediengestalterin"
+      ]
+    }
+  },
+  "IT system administrator": {
+    "cs": "Správce IT systémů",
+    "de": "IT-Systemadministrator",
+    "es": "Administrador de sistemas informáticos",
+    "fr": "Administrateur systèmes informatiques",
+    "ms": "Pentadbir sistem IT",
+    "vi": "Quản trị viên hệ thống CNTT",
+    "ja": "ITシステム管理者",
+    "zh-Hans": "IT系统管理员",
+    "zh-Hant": "IT系統管理員",
+    "aliases": {
+      "de": [
+        "IT-Systemadministratorin"
+      ]
+    }
+  },
+  "Civil registrar": {
+    "cs": "Matrikář",
+    "de": "Standesbeamter",
+    "es": "Funcionario del registro civil",
+    "fr": "Officier d’état civil",
+    "ms": "Pegawai pendaftaran sivil",
+    "vi": "Cán bộ hộ tịch",
+    "ja": "戸籍担当職員",
+    "zh-Hans": "民政登记员",
+    "zh-Hant": "戶政人員",
+    "aliases": {
+      "de": [
+        "Standesbeamtin"
+      ]
+    }
+  },
+  "Climate protection manager": {
+    "cs": "Manažer ochrany klimatu",
+    "de": "Klimaschutzmanager",
+    "es": "Gestor de protección del clima",
+    "fr": "Chargé de mission climat",
+    "ms": "Pengurus perlindungan iklim",
+    "vi": "Chuyên viên quản lý bảo vệ khí hậu",
+    "ja": "気候保護マネージャー",
+    "zh-Hans": "气候保护经理",
+    "zh-Hant": "氣候保護經理",
+    "aliases": {
+      "de": [
+        "Klimaschutzmanagerin"
+      ]
+    }
+  },
+  "Transport planner": {
+    "cs": "Dopravní plánovač",
+    "de": "Verkehrsplaner",
+    "es": "Planificador de transporte",
+    "fr": "Planificateur des transports",
+    "ms": "Perancang pengangkutan",
+    "vi": "Chuyên viên quy hoạch giao thông",
+    "ja": "交通計画担当",
+    "zh-Hans": "交通规划师",
+    "zh-Hant": "交通規劃師",
+    "aliases": {
+      "de": [
+        "Verkehrsplanerin"
+      ]
+    }
+  },
+  "Hygiene inspector": {
+    "cs": "Hygienický inspektor",
+    "de": "Hygienekontrolleur",
+    "es": "Inspector de higiene",
+    "fr": "Inspecteur d’hygiène",
+    "ms": "Pemeriksa kebersihan",
+    "vi": "Thanh tra viên vệ sinh",
+    "ja": "衛生監視員",
+    "zh-Hans": "卫生监督员",
+    "zh-Hant": "衛生稽查員",
+    "aliases": {
+      "de": [
+        "Hygienekontrolleurin"
       ]
     }
   }
