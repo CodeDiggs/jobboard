@@ -15,7 +15,8 @@
       "guide": "Applicant guidance",
       "change": "Change language",
       "fallback": "",
-      "notice": "This guide is informational. It does not guarantee employment, sponsorship or immigration approval. The existing Terms of Use apply when using the job board."
+      "notice": "This guide is informational. It does not guarantee employment, sponsorship or immigration approval. The existing Terms of Use apply when using the job board.",
+      "privacy": "Privacy notice"
     },
     "vi": {
       "title": "Câu hỏi thường gặp",
@@ -32,7 +33,8 @@
       "guide": "Hướng dẫn ứng viên",
       "change": "Đổi ngôn ngữ",
       "fallback": "",
-      "notice": "Hướng dẫn này chỉ cung cấp thông tin, không bảo đảm có việc làm, được bảo lãnh visa hay được cơ quan di trú chấp thuận. Điều khoản sử dụng hiện hành áp dụng khi bạn dùng trang tuyển dụng."
+      "notice": "Hướng dẫn này chỉ cung cấp thông tin, không bảo đảm có việc làm, được bảo lãnh visa hay được cơ quan di trú chấp thuận. Điều khoản sử dụng hiện hành áp dụng khi bạn dùng trang tuyển dụng.",
+      "privacy": "Thông báo quyền riêng tư"
     },
     "es": {
       "title": "Preguntas frecuentes",
@@ -49,7 +51,8 @@
       "guide": "Guía para candidatos",
       "change": "Cambiar idioma",
       "fallback": "",
-      "notice": "Esta guía es informativa. No garantiza empleo, patrocinio ni aprobación de trámites migratorios. Las condiciones de uso vigentes se aplican al utilizar el portal de empleo."
+      "notice": "Esta guía es informativa. No garantiza empleo, patrocinio ni aprobación de trámites migratorios. Las condiciones de uso vigentes se aplican al utilizar el portal de empleo.",
+      "privacy": "Aviso de privacidad"
     },
     "fr": {
       "title": "Questions fréquentes",
@@ -66,7 +69,8 @@
       "guide": "Guide des candidats",
       "change": "Changer de langue",
       "fallback": "",
-      "notice": "Ce guide est informatif. Il ne garantit ni emploi, ni parrainage, ni acceptation d’une démarche d’immigration. Les conditions d’utilisation en vigueur s’appliquent à l’utilisation du site d’emploi."
+      "notice": "Ce guide est informatif. Il ne garantit ni emploi, ni parrainage, ni acceptation d’une démarche d’immigration. Les conditions d’utilisation en vigueur s’appliquent à l’utilisation du site d’emploi.",
+      "privacy": "Avis de confidentialité"
     },
     "de": {
       "title": "Häufig gestellte Fragen",
@@ -83,7 +87,8 @@
       "guide": "Leitfaden für Bewerber",
       "change": "Sprache ändern",
       "fallback": "",
-      "notice": "Dieser Leitfaden dient der Information. Er garantiert weder Beschäftigung noch Visumunterstützung oder eine Einwanderungsgenehmigung. Bei Nutzung der Jobbörse gelten die aktuellen Nutzungsbedingungen."
+      "notice": "Dieser Leitfaden dient der Information. Er garantiert weder Beschäftigung noch Visumunterstützung oder eine Einwanderungsgenehmigung. Bei Nutzung der Jobbörse gelten die aktuellen Nutzungsbedingungen.",
+      "privacy": "Datenschutzhinweis"
     },
     "cs": {
       "title": "Časté dotazy",
@@ -100,7 +105,8 @@
       "guide": "Příručka pro uchazeče",
       "change": "Změnit jazyk",
       "fallback": "",
-      "notice": "Tato příručka má informativní účel. Nezaručuje zaměstnání, podporu při získání víza ani imigrační schválení. Při užívání pracovního portálu platí aktuální podmínky užívání."
+      "notice": "Tato příručka má informativní účel. Nezaručuje zaměstnání, podporu při získání víza ani imigrační schválení. Při užívání pracovního portálu platí aktuální podmínky užívání.",
+      "privacy": "Zásady ochrany osobních údajů"
     },
     "ms": {
       "title": "Soalan lazim",
@@ -117,7 +123,8 @@
       "guide": "Panduan pemohon",
       "change": "Tukar bahasa",
       "fallback": "",
-      "notice": "Panduan ini untuk maklumat sahaja. Ia tidak menjamin pekerjaan, penajaan atau kelulusan imigresen. Terma Penggunaan semasa terpakai apabila menggunakan portal pekerjaan."
+      "notice": "Panduan ini untuk maklumat sahaja. Ia tidak menjamin pekerjaan, penajaan atau kelulusan imigresen. Terma Penggunaan semasa terpakai apabila menggunakan portal pekerjaan.",
+      "privacy": "Notis privasi"
     },
     "ja": {
       "title": "よくある質問",
@@ -134,7 +141,8 @@
       "guide": "求職者向けガイド",
       "change": "言語を変更",
       "fallback": "",
-      "notice": "このガイドは情報提供を目的としています。就職、ビザ取得支援、入国・在留手続きの承認を保証するものではありません。求人サイトの利用には現行の利用規約が適用されます。"
+      "notice": "このガイドは情報提供を目的としています。就職、ビザ取得支援、入国・在留手続きの承認を保証するものではありません。求人サイトの利用には現行の利用規約が適用されます。",
+      "privacy": "プライバシー通知"
     },
     "zh-Hans": {
       "title": "常见问题",
@@ -151,7 +159,8 @@
       "guide": "求职者指南",
       "change": "更改语言",
       "fallback": "",
-      "notice": "本指南仅供参考，不保证就业、签证担保或移民审批通过。使用招聘网站时适用现行使用条款。"
+      "notice": "本指南仅供参考，不保证就业、签证担保或移民审批通过。使用招聘网站时适用现行使用条款。",
+      "privacy": "隐私声明"
     },
     "zh-Hant": {
       "title": "常見問題",
@@ -168,7 +177,8 @@
       "guide": "求職者指南",
       "change": "變更語言",
       "fallback": "",
-      "notice": "本指南僅供參考，不保證就業、簽證擔保或移民核准。使用求職網站時適用現行使用條款。"
+      "notice": "本指南僅供參考，不保證就業、簽證擔保或移民核准。使用求職網站時適用現行使用條款。",
+      "privacy": "隱私權聲明"
     }
   },
   "fallbacks": {},
@@ -463,16 +473,16 @@
             "zh-Hant": "我需要註冊帳戶嗎？"
           },
           "a": {
-            "en": "You can browse jobs and the Visa Directory, and read this guide, without registering. To apply through iJobBoard, create a free job-seeker account with a résumé on file. You accept the Terms of Use when you sign up. Accounts are not yet available to people who live in some countries. They can still apply on each publisher’s site. If you signed up earlier, we ask once for the country where you live before you apply.",
-            "vi": "Bạn có thể xem việc làm, Danh mục Visa và đọc hướng dẫn này mà không cần đăng ký. Để ứng tuyển qua iJobBoard, hãy tạo tài khoản người tìm việc miễn phí và lưu sẵn CV. Bạn đồng ý với Điều khoản sử dụng khi đăng ký. Tài khoản hiện chưa mở cho người sống ở một số quốc gia. Họ vẫn có thể ứng tuyển trên trang của từng đơn vị đăng tin. Nếu bạn đã đăng ký từ trước, chúng tôi sẽ hỏi bạn đang sống ở quốc gia nào trước khi bạn ứng tuyển (chỉ hỏi một lần).",
-            "es": "Puedes consultar ofertas y el Directorio de visados, y leer esta guía, sin registrarte. Para postularte a través de iJobBoard, crea una cuenta de candidato gratuita con un currículum guardado. Aceptas las condiciones de uso al registrarte. Las cuentas aún no están disponibles para quienes viven en algunos países. Esas personas pueden seguir postulándose en el sitio de origen de cada oferta. Si te registraste antes, te preguntaremos una sola vez el país donde vives antes de postularte.",
-            "fr": "Vous pouvez consulter les offres et le Répertoire des visas, et lire ce guide, sans vous inscrire. Pour postuler via iJobBoard, créez un compte candidat gratuit avec un CV enregistré. Vous acceptez les conditions d’utilisation lors de l’inscription. Les comptes ne sont pas encore ouverts aux personnes qui résident dans certains pays. Elles peuvent toujours postuler sur le site d’origine de chaque annonce. Si vous vous êtes inscrit auparavant, nous vous demanderons une seule fois le pays où vous vivez avant votre candidature.",
-            "de": "Stellen und das Visumverzeichnis sowie diesen Leitfaden können Sie ohne Registrierung nutzen. Um sich über iJobBoard zu bewerben, legen Sie ein kostenloses Bewerberkonto mit hinterlegtem Lebenslauf an. Die Nutzungsbedingungen akzeptieren Sie bei der Registrierung. Für Menschen mit Wohnsitz in einigen Ländern sind Konten noch nicht verfügbar. Sie können sich weiterhin auf der Website des jeweiligen Anbieters bewerben. Wenn Sie sich früher registriert haben, fragen wir Sie vor der Bewerbung einmal nach dem Land, in dem Sie leben.",
-            "cs": "Nabídky a Přehled víz i tuto příručku můžete procházet bez registrace. Chcete-li podat žádost přes iJobBoard, založte si bezplatný účet uchazeče s nahraným životopisem. Podmínky užívání přijímáte při registraci. Lidem s bydlištěm v některých zemích zatím účty nejsou k dispozici. Mohou se dál ucházet o práci na webu zadavatele inzerátu. Pokud jste se zaregistrovali dříve, před podáním žádosti se vás jednou zeptáme na zemi, kde žijete.",
-            "ms": "Anda boleh menyemak imbas pekerjaan dan Direktori visa, serta membaca panduan ini tanpa mendaftar. Untuk memohon melalui iJobBoard, buat akaun pencari kerja percuma yang mempunyai resume. Anda menerima Terma Penggunaan semasa mendaftar. Akaun belum tersedia bagi penduduk sesetengah negara. Mereka masih boleh memohon di laman setiap penyedia maklumat pekerjaan. Jika anda telah mendaftar lebih awal, kami akan bertanya sekali tentang negara tempat anda tinggal sebelum anda memohon.",
-            "ja": "求人やビザ一覧の閲覧、このガイドの閲覧に登録は不要です。iJobBoardを通じて応募するには、履歴書を登録した無料の求職者アカウントを作成してください。利用規約には登録時に同意します。一部の国にお住まいの方は、アカウントをまだご利用いただけません。その場合も、各掲載元のサイトで応募できます。以前に登録した方には、応募の前に一度だけお住まいの国をお尋ねします。",
-            "zh-Hans": "无需注册即可浏览职位和签证目录，并阅读本指南。如需通过 iJobBoard 申请，请创建免费的求职者账户并上传简历。您将在注册时接受使用条款。居住在部分国家/地区的用户暂时无法注册账户，但仍可在各信息提供方的网站上申请。如果您之前已注册，申请前我们会询问一次您居住的国家/地区。",
-            "zh-Hant": "無須註冊即可瀏覽職缺和簽證目錄，並閱讀本指南。如需透過 iJobBoard 申請，請建立免費的求職者帳戶並上傳履歷。您將在註冊時接受使用條款。居住在部分國家/地區的使用者暫時無法註冊帳戶，但仍可在各資訊提供者的網站上申請。如果您先前已註冊，申請前我們會詢問一次您居住的國家/地區。"
+            "en": "You can browse jobs and the Visa Directory, and read this guide, without registering. To apply through iJobBoard, create a free job-seeker account with a résumé on file. You accept the Terms of Use when you sign up. Job-seeker accounts are not yet available to people who live in, or connect from, the European Union, Iceland, Liechtenstein, Norway, the United Kingdom or Vietnam. They can still apply on each publisher’s site. If you signed up earlier, we ask once for the country where you live before you apply.",
+            "vi": "Bạn có thể xem việc làm, Danh mục Visa và đọc hướng dẫn này mà không cần đăng ký. Để ứng tuyển qua iJobBoard, hãy tạo tài khoản người tìm việc miễn phí và lưu sẵn CV. Bạn đồng ý với Điều khoản sử dụng khi đăng ký. Tài khoản người tìm việc hiện chưa mở cho người sống ở, hoặc truy cập từ, Liên minh châu Âu, Iceland, Liechtenstein, Na Uy, Vương quốc Anh hoặc Việt Nam. Họ vẫn có thể ứng tuyển trên trang của từng đơn vị đăng tin. Nếu bạn đã đăng ký từ trước, chúng tôi sẽ hỏi bạn đang sống ở quốc gia nào trước khi bạn ứng tuyển (chỉ hỏi một lần).",
+            "es": "Puedes consultar ofertas y el Directorio de visados, y leer esta guía, sin registrarte. Para postularte a través de iJobBoard, crea una cuenta de candidato gratuita con un currículum guardado. Aceptas las condiciones de uso al registrarte. Las cuentas de candidato aún no están disponibles para quienes viven en la Unión Europea, Islandia, Liechtenstein, Noruega, el Reino Unido o Vietnam, o se conectan desde allí. Esas personas pueden seguir postulándose en el sitio de origen de cada oferta. Si te registraste antes, te preguntaremos una sola vez el país donde vives antes de postularte.",
+            "fr": "Vous pouvez consulter les offres et le Répertoire des visas, et lire ce guide, sans vous inscrire. Pour postuler via iJobBoard, créez un compte candidat gratuit avec un CV enregistré. Vous acceptez les conditions d’utilisation lors de l’inscription. Les comptes candidat ne sont pas encore ouverts aux personnes qui résident dans l’Union européenne, en Islande, au Liechtenstein, en Norvège, au Royaume-Uni ou au Vietnam, ou qui s’y connectent. Elles peuvent toujours postuler sur le site d’origine de chaque annonce. Si vous vous êtes inscrit auparavant, nous vous demanderons une seule fois le pays où vous vivez avant votre candidature.",
+            "de": "Stellen und das Visumverzeichnis sowie diesen Leitfaden können Sie ohne Registrierung nutzen. Um sich über iJobBoard zu bewerben, legen Sie ein kostenloses Bewerberkonto mit hinterlegtem Lebenslauf an. Die Nutzungsbedingungen akzeptieren Sie bei der Registrierung. Bewerberkonten sind für Menschen mit Wohnsitz in der Europäischen Union, Island, Liechtenstein, Norwegen, dem Vereinigten Königreich oder Vietnam sowie bei einer Verbindung von dort noch nicht verfügbar. Sie können sich weiterhin auf der Website des jeweiligen Anbieters bewerben. Wenn Sie sich früher registriert haben, fragen wir Sie vor der Bewerbung einmal nach dem Land, in dem Sie leben.",
+            "cs": "Nabídky a Přehled víz i tuto příručku můžete procházet bez registrace. Chcete-li podat žádost přes iJobBoard, založte si bezplatný účet uchazeče s nahraným životopisem. Podmínky užívání přijímáte při registraci. Účty uchazečů zatím nejsou k dispozici lidem, kteří žijí v Evropské unii, na Islandu, v Lichtenštejnsku, Norsku, Spojeném království nebo ve Vietnamu, ani při připojení odtud. Mohou se dál ucházet o práci na webu zadavatele inzerátu. Pokud jste se zaregistrovali dříve, před podáním žádosti se vás jednou zeptáme na zemi, kde žijete.",
+            "ms": "Anda boleh menyemak imbas pekerjaan dan Direktori visa, serta membaca panduan ini tanpa mendaftar. Untuk memohon melalui iJobBoard, buat akaun pencari kerja percuma yang mempunyai resume. Anda menerima Terma Penggunaan semasa mendaftar. Akaun pencari kerja belum tersedia bagi penduduk Kesatuan Eropah, Iceland, Liechtenstein, Norway, United Kingdom atau Vietnam, atau sesiapa yang menyambung dari sana. Mereka masih boleh memohon di laman setiap penyedia maklumat pekerjaan. Jika anda telah mendaftar lebih awal, kami akan bertanya sekali tentang negara tempat anda tinggal sebelum anda memohon.",
+            "ja": "求人やビザ一覧の閲覧、このガイドの閲覧に登録は不要です。iJobBoardを通じて応募するには、履歴書を登録した無料の求職者アカウントを作成してください。利用規約には登録時に同意します。欧州連合、アイスランド、リヒテンシュタイン、ノルウェー、英国、ベトナムにお住まいの方、またはこれらの地域から接続している方は、求職者アカウントをまだご利用いただけません。その場合も、各掲載元のサイトで応募できます。以前に登録した方には、応募の前に一度だけお住まいの国をお尋ねします。",
+            "zh-Hans": "无需注册即可浏览职位和签证目录，并阅读本指南。如需通过 iJobBoard 申请，请创建免费的求职者账户并上传简历。您将在注册时接受使用条款。居住在欧盟、冰岛、列支敦士登、挪威、英国或越南，或从这些地区访问的用户，暂时无法注册求职者账户，但仍可在各信息提供方的网站上申请。如果您之前已注册，申请前我们会询问一次您居住的国家/地区。",
+            "zh-Hant": "無須註冊即可瀏覽職缺和簽證目錄，並閱讀本指南。如需透過 iJobBoard 申請，請建立免費的求職者帳戶並上傳履歷。您將在註冊時接受使用條款。居住在歐盟、冰島、列支敦斯登、挪威、英國或越南，或從這些地區連線的使用者，暫時無法註冊求職者帳戶，但仍可在各資訊提供者的網站上申請。如果您先前已註冊，申請前我們會詢問一次您居住的國家/地區。"
           }
         },
         {
@@ -1408,6 +1418,33 @@
           }
         },
         {
+          "id": "password",
+          "q": {
+            "en": "What if I forget my password?",
+            "vi": "Nếu tôi quên mật khẩu thì sao?",
+            "es": "¿Qué hago si olvido mi contraseña?",
+            "fr": "Que faire si j’oublie mon mot de passe ?",
+            "de": "Was kann ich tun, wenn ich mein Passwort vergesse?",
+            "cs": "Co když zapomenu heslo?",
+            "ms": "Bagaimana jika saya terlupa kata laluan?",
+            "ja": "パスワードを忘れた場合はどうすればよいですか？",
+            "zh-Hans": "忘记密码怎么办？",
+            "zh-Hant": "忘記密碼怎麼辦？"
+          },
+          "a": {
+            "en": "Sign in, open My account and choose Generate recovery code, then save the one-time code somewhere private. If you forget your password, choose Use a recovery code on the login form and set a new password. Each code works once, and generating a new one replaces the old one. There is no reset by email, so keep your code safe.",
+            "vi": "Đăng nhập, mở Tài khoản của tôi và chọn Tạo mã khôi phục, rồi lưu mã dùng một lần này ở nơi riêng tư. Nếu quên mật khẩu, hãy chọn Dùng mã khôi phục trong khung đăng nhập và đặt mật khẩu mới. Mỗi mã chỉ dùng được một lần, và tạo mã mới sẽ thay thế mã cũ. Không có cách đặt lại mật khẩu qua email, vì vậy hãy giữ mã cẩn thận.",
+            "es": "Inicia sesión, abre Mi cuenta y elige Generar código de recuperación; luego guarda ese código de un solo uso en un lugar privado. Si olvidas tu contraseña, elige Usar un código de recuperación en el formulario de inicio de sesión y define una nueva. Cada código sirve una sola vez, y al generar uno nuevo se sustituye el anterior. No hay restablecimiento por correo electrónico, así que guarda bien tu código.",
+            "fr": "Connectez-vous, ouvrez Mon compte et choisissez Générer un code de récupération, puis conservez ce code à usage unique en lieu sûr. Si vous oubliez votre mot de passe, choisissez Utiliser un code de récupération dans le formulaire de connexion et définissez un nouveau mot de passe. Chaque code ne sert qu’une fois, et en générer un nouveau remplace l’ancien. Il n’y a pas de réinitialisation par e-mail : gardez donc votre code en sécurité.",
+            "de": "Melden Sie sich an, öffnen Sie „Mein Konto“ und wählen Sie „Wiederherstellungscode erzeugen“. Bewahren Sie den Einmalcode sicher auf. Wenn Sie Ihr Passwort vergessen, wählen Sie im Anmeldeformular „Wiederherstellungscode verwenden“ und legen ein neues Passwort fest. Jeder Code funktioniert nur einmal, und ein neuer Code ersetzt den alten. Eine Zurücksetzung per E-Mail gibt es nicht, bewahren Sie den Code also gut auf.",
+            "cs": "Přihlaste se, otevřete Můj účet a zvolte Vygenerovat kód pro obnovení. Tento jednorázový kód si uložte na bezpečné místo. Pokud heslo zapomenete, zvolte v přihlašovacím formuláři Použít kód pro obnovení a nastavte nové heslo. Každý kód platí jen jednou a vygenerováním nového se starý zruší. Obnovení hesla e-mailem není k dispozici, proto kód dobře uschovejte.",
+            "ms": "Log masuk, buka Akaun saya dan pilih Jana kod pemulihan, kemudian simpan kod sekali guna itu di tempat yang selamat. Jika anda terlupa kata laluan, pilih Gunakan kod pemulihan pada borang log masuk dan tetapkan kata laluan baharu. Setiap kod hanya boleh digunakan sekali, dan menjana kod baharu akan menggantikan kod lama. Tiada tetapan semula melalui e-mel, jadi simpan kod anda dengan baik.",
+            "ja": "ログインして「マイアカウント」を開き、「復旧コードを発行」を選んで、1回限り使えるコードを安全な場所に保存してください。パスワードを忘れた場合は、ログイン画面で「復旧コードを使用」を選び、新しいパスワードを設定します。各コードは1回しか使えず、新しいコードを発行すると古いコードは無効になります。メールによるリセットはないため、コードは大切に保管してください。",
+            "zh-Hans": "登录后打开“我的账户”，选择“生成恢复码”，并将这个一次性恢复码保存在安全的地方。如果忘记密码，请在登录表单中选择“使用恢复码”并设置新密码。每个恢复码只能使用一次，生成新的恢复码会替换旧的。目前不提供通过电子邮件重置密码，请妥善保管恢复码。",
+            "zh-Hant": "登入後開啟「我的帳戶」，選擇「產生復原碼」，並將這組一次性復原碼保存在安全的地方。如果忘記密碼，請在登入表單中選擇「使用復原碼」並設定新密碼。每組復原碼只能使用一次，產生新的復原碼會取代舊的。目前不提供透過電子郵件重設密碼，請妥善保管復原碼。"
+          }
+        },
+        {
           "id": "withdraw",
           "q": {
             "en": "What happens if I change my résumé or withdraw an application?",
@@ -1432,6 +1469,60 @@
             "ja": "プロフィールのPDFを変更・削除しても、提出済みのコピーは変わりません。直接応募を取り下げると、当サイトを通じた雇用主のアクセスが終了し、その応募に提出されたコピーが削除されます。雇用主がすでにダウンロードしたコピーは当サイトでは管理できません。",
             "zh-Hans": "更改或删除个人资料中的 PDF 不会修改已提交的副本。撤回直接申请会终止雇主通过本站访问该申请的权限，并删除该申请中已提交的副本。雇主已经下载的副本不受本站控制。",
             "zh-Hant": "更改或刪除個人資料中的 PDF 不會修改已送出的副本。撤回直接申請會終止雇主透過本站存取該申請的權限，並刪除該申請中已送出的副本。雇主已經下載的副本不受本站控制。"
+          }
+        },
+        {
+          "id": "delete",
+          "q": {
+            "en": "How do I delete my résumé or my account?",
+            "vi": "Làm sao để xóa CV hoặc tài khoản của tôi?",
+            "es": "¿Cómo elimino mi currículum o mi cuenta?",
+            "fr": "Comment supprimer mon CV ou mon compte ?",
+            "de": "Wie lösche ich meinen Lebenslauf oder mein Konto?",
+            "cs": "Jak smažu svůj životopis nebo účet?",
+            "ms": "Bagaimana saya memadam resume atau akaun saya?",
+            "ja": "履歴書やアカウントを削除するには？",
+            "zh-Hans": "如何删除我的简历或账户？",
+            "zh-Hant": "如何刪除我的履歷或帳戶？"
+          },
+          "a": {
+            "en": "In My account, you can download, replace or delete your résumé and withdraw applications at any time. Copies already sent with a direct application stay with it until you withdraw it or 12 months after the listing ends. To delete your whole account or get a copy of your other data, email support@ijoboard.com. The Privacy notice explains what we keep and for how long.",
+            "vi": "Trong Tài khoản của tôi, bạn có thể tải xuống, thay thế hoặc xóa CV và rút đơn ứng tuyển bất cứ lúc nào. Bản sao đã gửi kèm đơn ứng tuyển trực tiếp vẫn được giữ cùng đơn đó cho đến khi bạn rút đơn hoặc 12 tháng sau khi tin kết thúc. Để xóa toàn bộ tài khoản hoặc nhận bản sao các dữ liệu khác, hãy gửi email tới support@ijoboard.com. Thông báo quyền riêng tư giải thích chúng tôi lưu gì và trong bao lâu.",
+            "es": "En Mi cuenta puedes descargar, sustituir o eliminar tu currículum y retirar candidaturas en cualquier momento. Las copias ya enviadas con una candidatura directa se conservan con ella hasta que la retires o hasta 12 meses después de que termine el anuncio. Para eliminar toda tu cuenta u obtener una copia de tus demás datos, escribe a support@ijoboard.com. El Aviso de privacidad explica qué datos guardamos y durante cuánto tiempo.",
+            "fr": "Dans Mon compte, vous pouvez télécharger, remplacer ou supprimer votre CV et retirer vos candidatures à tout moment. Les copies déjà envoyées avec une candidature directe restent jointes à celle-ci jusqu’à ce que vous la retiriez ou 12 mois après la fin de l’annonce. Pour supprimer tout votre compte ou obtenir une copie de vos autres données, écrivez à support@ijoboard.com. L’Avis de confidentialité explique ce que nous conservons et pendant combien de temps.",
+            "de": "Unter „Mein Konto“ können Sie Ihren Lebenslauf jederzeit herunterladen, ersetzen oder löschen und Bewerbungen zurückziehen. Kopien, die mit einer Direktbewerbung gesendet wurden, bleiben bei dieser Bewerbung, bis Sie sie zurückziehen oder bis 12 Monate nach Ende der Anzeige. Um Ihr gesamtes Konto zu löschen oder eine Kopie Ihrer übrigen Daten zu erhalten, schreiben Sie an support@ijoboard.com. Der Datenschutzhinweis erklärt, was wir wie lange speichern.",
+            "cs": "V části Můj účet můžete životopis kdykoli stáhnout, nahradit nebo smazat a vzít žádosti zpět. Kopie odeslané s přímou žádostí zůstávají u této žádosti, dokud ji nevezmete zpět, nebo 12 měsíců po skončení inzerátu. Chcete-li smazat celý účet nebo získat kopii ostatních údajů, napište na support@ijoboard.com. Zásady ochrany osobních údajů vysvětlují, co a jak dlouho uchováváme.",
+            "ms": "Dalam Akaun saya, anda boleh memuat turun, menggantikan atau memadam resume dan menarik balik permohonan pada bila-bila masa. Salinan yang telah dihantar bersama permohonan terus kekal bersama permohonan itu sehingga anda menariknya balik atau 12 bulan selepas iklan tamat. Untuk memadam seluruh akaun atau mendapatkan salinan data anda yang lain, e-mel support@ijoboard.com. Notis privasi menerangkan data yang kami simpan dan tempohnya.",
+            "ja": "「マイアカウント」では、履歴書のダウンロード、差し替え、削除や、応募の取り下げがいつでもできます。直接応募で送信した履歴書のコピーは、応募を取り下げるか、掲載終了から12か月が経過するまで、その応募とともに保管されます。アカウント全体の削除やその他のデータのコピーを希望する場合は、support@ijoboard.com までメールしてください。保管するデータと期間はプライバシー通知で説明しています。",
+            "zh-Hans": "在“我的账户”中，您可以随时下载、替换或删除简历，并撤回申请。随直接申请发送的简历副本会随该申请保留，直到您撤回申请或职位结束满 12 个月。如需删除整个账户或获取其他数据的副本，请发送电子邮件至 support@ijoboard.com。隐私声明说明了我们保存哪些数据以及保存多久。",
+            "zh-Hant": "在「我的帳戶」中，您可以隨時下載、替換或刪除履歷，並撤回申請。隨直接申請送出的履歷副本會隨該申請保留，直到您撤回申請或職缺結束滿 12 個月。如需刪除整個帳戶或取得其他資料的副本，請寄電子郵件至 support@ijoboard.com。隱私權聲明說明了我們保存哪些資料以及保存多久。"
+          }
+        },
+        {
+          "id": "account-type",
+          "q": {
+            "en": "Can I use one account to apply for jobs and to post them?",
+            "vi": "Tôi có thể dùng một tài khoản vừa để ứng tuyển vừa để đăng tin tuyển dụng không?",
+            "es": "¿Puedo usar una sola cuenta para postularme y para publicar ofertas?",
+            "fr": "Puis-je utiliser un seul compte pour postuler et pour publier des offres ?",
+            "de": "Kann ich mit einem Konto sowohl Bewerbungen senden als auch Stellen ausschreiben?",
+            "cs": "Mohu jedním účtem podávat žádosti i zveřejňovat nabídky?",
+            "ms": "Bolehkah saya menggunakan satu akaun untuk memohon kerja dan menyiarkan iklan?",
+            "ja": "1つのアカウントで応募と求人掲載の両方ができますか？",
+            "zh-Hans": "我能用同一个账户既申请职位又发布职位吗？",
+            "zh-Hant": "我能用同一個帳戶既申請職缺又刊登職缺嗎？"
+          },
+          "a": {
+            "en": "No. You choose Job seeker or Employer or advertiser when you sign up, and the account keeps that type. To do both, create a second account with a different email address.",
+            "vi": "Không. Bạn chọn Người tìm việc hoặc Nhà tuyển dụng hoặc nhà quảng cáo khi đăng ký, và tài khoản giữ nguyên loại đó. Nếu muốn làm cả hai, hãy tạo tài khoản thứ hai bằng một địa chỉ email khác.",
+            "es": "No. Al registrarte eliges Candidato o Empleador o anunciante, y la cuenta conserva ese tipo. Para hacer ambas cosas, crea una segunda cuenta con otra dirección de correo electrónico.",
+            "fr": "Non. Vous choisissez Candidat ou Employeur ou annonceur lors de l’inscription, et le compte conserve ce type. Pour faire les deux, créez un second compte avec une autre adresse e-mail.",
+            "de": "Nein. Bei der Registrierung wählen Sie „Arbeitsuchende“ oder „Arbeitgeber oder Werbetreibende“, und das Konto behält diesen Typ. Für beides legen Sie ein zweites Konto mit einer anderen E-Mail-Adresse an.",
+            "cs": "Ne. Při registraci zvolíte Uchazeč o práci nebo Zaměstnavatel nebo inzerent a účet si tento typ ponechá. Chcete-li obojí, založte si druhý účet s jinou e-mailovou adresou.",
+            "ms": "Tidak. Anda memilih Pencari kerja atau Majikan atau pengiklan semasa mendaftar, dan akaun itu kekal dengan jenis tersebut. Untuk melakukan kedua-duanya, buat akaun kedua dengan alamat e-mel yang berbeza.",
+            "ja": "いいえ。登録時に「求職者」か「雇用主または広告主」を選び、アカウントの種類はそのまま変わりません。両方を行うには、別のメールアドレスで2つ目のアカウントを作成してください。",
+            "zh-Hans": "不能。注册时您需选择“求职者”或“雇主或广告主”，账户会一直保持该类型。如需两者兼用，请用另一个电子邮件地址创建第二个账户。",
+            "zh-Hant": "不能。註冊時您需選擇「求職者」或「僱主或廣告主」，帳戶會一直保持該類型。如需兩者兼用，請用另一個電子郵件地址建立第二個帳戶。"
           }
         },
         {
