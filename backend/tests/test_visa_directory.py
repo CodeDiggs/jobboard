@@ -1321,6 +1321,56 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertIn(phrase, article.get_text())
         self.assertEqual(self.client.get("/api/visa-directory").get_json()["published"], 0)
 
+    def test_belgium_guide_keeps_embassy_and_regional_rules(self):
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+
+        claims = {c["topic"]: c for c in GUIDES["BE"]["claims"]}
+        sources = {s["id"]: s for s in GUIDES["BE"]["sources"]}
+        self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        self.assertEqual(len(sources), 10)
+        self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
+        self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
+        for lang, phrases in {
+            "en": {"visit": ("Schengen visa (type C)", "90 days", "VFS", "does not allow paid work"),
+                   "business": ("EUR 30,000", "at least 3 weeks", "6 months", "90 days"),
+                   "search": ("no job-seeker visa", "12 months"),
+                   "transit": ("airport transit", "international transit area"),
+                   "study": ("annex 32", "EUR 30,000", "20 hours a week", "12 months"),
+                   "work": ("single permit", "4 May 2026", "annex 46 or 47", "8 days"),
+                   "fees": ("1 October 2026", "EUR 90", "EUR 45", "EUR 250", "VND 7,750,000", "Immigration Office", "Neither fee is refunded")},
+            "vi": {"visit": ("thị thực Schengen (loại C)", "90 ngày", "VFS"),
+                   "business": ("30.000 EUR", "3 tuần", "6 tháng"),
+                   "search": ("không có thị thực tìm việc", "12 tháng"),
+                   "transit": ("quá cảnh sân bay", "khu vực quá cảnh quốc tế"),
+                   "study": ("phụ lục 32", "30.000 EUR", "20 giờ mỗi tuần"),
+                   "work": ("giấy phép tổng hợp", "04/05/2026", "phụ lục 46 hoặc 47", "8 ngày"),
+                   "fees": ("01/10/2026", "90 EUR", "45 EUR", "250 EUR", "7.750.000 VND", "không được hoàn lại")},
+        }.items():
+            for topic, tokens in phrases.items():
+                for token in tokens:
+                    self.assertIn(token, claims[topic]["text"][lang])
+
+        with patch("requests.Session.request", side_effect=AssertionError("No authority requests")):
+            for lang in UI:
+                page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                        data={"lang": lang, "mode": "guide", "code": "BE"})
+                self.assertEqual(page.status_code, 200)
+                doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                content = lang if lang in ("en", "vi") else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                self.assertEqual(len(doc.select("article")), 7)
+                for article, claim in zip(doc.select("article"), claims.values()):
+                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    self.assertEqual({a["href"] for a in article.select("a[href]")},
+                                     {sources[key]["url"] for key in claim["sources"]})
+                rows = doc.select("main section li")
+                self.assertEqual(len(rows), 10)
+                self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
+            response = self.app.test_client().get("/visa-updates.atom?country=BE")
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
     def test_iceland_search_and_study_rules_in_both_languages(self):
         claims = {c["topic"]: c for c in GUIDES["IS"]["claims"]}
         phrases = {

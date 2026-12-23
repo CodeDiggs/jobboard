@@ -6279,5 +6279,195 @@
         "locators": {}
       }
     ]
+  },
+  "BE": {
+    "verified": "2026-12-23",
+    "checker": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/types-visas",
+    "attribution": {
+      "name": "Embassy of Belgium in Hanoi (FPS Foreign Affairs), Brussels Economy and Employment, the European Commission EU Immigration Portal and EUR-Lex — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced. EU content is reused under the Commission's reuse policy with attribution.",
+      "url": "https://vietnam.diplomatie.belgium.be/en"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "be-visa-types",
+        "url": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/types-visas",
+        "heading": "Embassy of Belgium in Hanoi — types of visas (C and D) and checklists (updated 15 June 2026)",
+        "anchor": "Types of visas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-visa-apply",
+        "url": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/visa-application-belgium",
+        "heading": "Embassy of Belgium in Hanoi — how to apply, handling fee and Immigration Office contribution (updated 15 January 2026)",
+        "anchor": "How much is the handling fee",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-business",
+        "url": "https://vietnam.diplomatie.belgium.be/sites/default/files/2023-05/Business%20visa.pdf",
+        "heading": "Embassy of Belgium in Hanoi — business visa checklist",
+        "anchor": "BUSINESS VISA",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-single-permit",
+        "url": "https://vietnam.diplomatie.belgium.be/sites/default/files/2023-05/Single%20permit.pdf",
+        "heading": "Embassy of Belgium in Hanoi — single permit (work) visa checklist",
+        "anchor": "SINGLE PERMIT",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-study",
+        "url": "https://vietnam.diplomatie.belgium.be/sites/default/files/2026-06/VISA%20D%20-%20Study%20in%20a%20public%20%28recognized%29%20higher%20education%20institution.pdf",
+        "heading": "Embassy of Belgium in Hanoi — visa D checklist for study at a recognized higher education institution (art. 58), June 2026",
+        "anchor": "Study at a public (recognized) higher education institution",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-fees",
+        "url": "https://vietnam.diplomatie.belgium.be/sites/default/files/2026-10/Consular%20fees%20-%2001.10.2026.pdf",
+        "heading": "Embassy of Belgium in Hanoi — consular fees from 1 October 2026 (EUR and VND)",
+        "anchor": "Long-stay visa (Visa D)",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-bxl-work",
+        "url": "https://economie-emploi.brussels/autorisation-travail",
+        "heading": "Brussels Economy and Employment — work authorisations for non-EU employees (single window since 4 May 2026, exemptions)",
+        "anchor": "Autorisations de travail pour salarié",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-eu-student",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-belgium_en",
+        "heading": "European Commission EU Immigration Portal — student in Belgium (updated 18 September 2025)",
+        "anchor": "Student",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-eu-entry-list",
+        "url": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+        "heading": "EU Regulation 2018/1806 — dated consolidation 30 December 2025, Articles 3–4 and Annexes I–II",
+        "anchor": "2018/1806",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "be-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EU Visa Code 810/2009 — dated consolidation, Articles 3 and 16 and Annex IV",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "be-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Belgium is in the Schengen area. Vietnamese citizens need a Schengen visa (type C) for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. Apply to Belgium only if it is your main destination. Fill in the online form, then book an appointment and apply in person at the Belgian visa application centre run by VFS. Some applicants are also called to an interview at the embassy. A short stay does not allow paid work.",
+          "vi": "Bỉ thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen (loại C) để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen. Chỉ nộp hồ sơ cho Bỉ nếu Bỉ là điểm đến chính. Điền đơn trực tuyến, sau đó đặt lịch và nộp trực tiếp tại trung tâm thị thực Bỉ do VFS quản lý. Một số người còn được mời phỏng vấn tại Đại sứ quán. Lưu trú ngắn hạn không cho phép làm việc có lương."
+        },
+        "sources": [
+          "be-visa-types",
+          "be-visa-apply",
+          "be-eu-entry-list"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-business",
+        "topic": "business",
+        "text": {
+          "en": "For meetings, fairs and congresses, apply for a business visa. You need an invitation from the Belgian company stating the purpose, dates and who pays for travel and lodging, a letter from your employer in Vietnam with proof of its business, and proof of earlier dealings with the Belgian company. You also need bank statements for at least 3 months and travel insurance of at least EUR 30,000. Apply at least 3 weeks, and no more than 6 months, before you travel. Paid work usually needs a work authorisation from the Region. Only some short assignments of up to 90 days are exempt, so the host company should check first.",
+          "vi": "Để họp, dự hội chợ hoặc hội nghị, hãy xin thị thực công tác. Bạn cần thư mời của công ty Bỉ ghi rõ mục đích, thời gian và bên chi trả đi lại, chỗ ở; thư cử đi của công ty tại Việt Nam kèm giấy tờ chứng minh hoạt động kinh doanh; và bằng chứng giao dịch trước đây với công ty Bỉ. Bạn cũng cần sao kê ngân hàng ít nhất 3 tháng và bảo hiểm du lịch tối thiểu 30.000 EUR. Nộp hồ sơ ít nhất 3 tuần và không sớm hơn 6 tháng trước ngày đi. Làm việc có lương thường cần giấy phép lao động của Vùng. Chỉ một số công việc ngắn hạn tối đa 90 ngày được miễn, nên công ty tiếp nhận cần kiểm tra trước."
+        },
+        "sources": [
+          "be-business",
+          "be-bxl-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-search",
+        "topic": "search",
+        "text": {
+          "en": "The embassy's list of visas has no job-seeker visa, and a short-stay visa does not allow work. You may attend interviews or meetings on a Schengen visa, but the employer must obtain the work authorisation before you start. After graduating from a Belgian higher education institution, you can ask to extend your stay for up to 12 months to look for work or set up a business, aiming for a residence permit as an employee or self-employed person.",
+          "vi": "Danh sách thị thực của Đại sứ quán không có thị thực tìm việc, và thị thực ngắn hạn không cho phép làm việc. Bạn có thể đi phỏng vấn hoặc họp bằng thị thực Schengen, nhưng công ty phải xin được giấy phép lao động trước khi bạn bắt đầu làm. Sau khi tốt nghiệp tại một cơ sở giáo dục đại học của Bỉ, bạn có thể xin gia hạn lưu trú tối đa 12 tháng để tìm việc hoặc lập doanh nghiệp, nhằm chuyển sang giấy phép cư trú để làm thuê hoặc tự kinh doanh."
+        },
+        "sources": [
+          "be-visa-types",
+          "be-eu-student",
+          "be-bxl-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Belgium applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the embassy or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
+          "vi": "Bỉ áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Đại sứ quán hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
+        },
+        "sources": [
+          "be-eu-visa-code",
+          "be-visa-types"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-study",
+        "topic": "study",
+        "text": {
+          "en": "Studies of more than 90 days need a long-stay visa (type D). For a recognized university or college you need proof of enrolment or admission, your diploma, and proof of funds: a scholarship, a blocked account, or a guarantor's signed undertaking (annex 32). You also need health insurance of at least EUR 30,000 for your first 3 months, a medical certificate from a doctor recognized by the embassy, and, from age 18, a criminal record certificate under 6 months old, translated and legalized. Your passport must be valid for at least 12 months after your planned stay. Students may work up to 20 hours a week during term, and without a weekly limit in school holidays, as long as work does not interfere with studies.",
+          "vi": "Học trên 90 ngày cần thị thực dài hạn (loại D). Với trường đại học hoặc cao đẳng được công nhận, bạn cần giấy xác nhận nhập học hoặc trúng tuyển, bằng cấp, và chứng minh tài chính: học bổng, tài khoản phong tỏa, hoặc cam kết bảo lãnh có chữ ký của người bảo lãnh (phụ lục 32). Bạn cũng cần bảo hiểm y tế tối thiểu 30.000 EUR cho 3 tháng đầu, giấy khám sức khỏe của bác sĩ được Đại sứ quán công nhận, và nếu từ 18 tuổi, lý lịch tư pháp cấp chưa quá 6 tháng, đã dịch và hợp pháp hóa. Hộ chiếu phải còn hạn ít nhất 12 tháng sau thời gian dự định lưu trú. Sinh viên được làm thêm tối đa 20 giờ mỗi tuần trong học kỳ, và không giới hạn giờ trong kỳ nghỉ, miễn là không ảnh hưởng việc học."
+        },
+        "sources": [
+          "be-study",
+          "be-eu-student",
+          "be-bxl-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-work",
+        "topic": "work",
+        "text": {
+          "en": "For work of more than 90 days, the employer applies to the Region where you will mainly work for a single permit, which covers both work and residence. Since 4 May 2026, these applications are made through the federal single-window portal. Some short assignments of up to 90 days, and people whose residence status already allows work, are exempt. Apply for the long-stay visa only after the work and residence permits are granted, with a copy of the decision (annex 46 or 47). Your passport must be valid for at least 12 months after your stay. Within 8 days of arrival, register at the town hall where you live. EU Blue Card holders, intra-company transferees, researchers and the self-employed follow other routes.",
+          "vi": "Với công việc trên 90 ngày, công ty nộp hồ sơ xin giấy phép tổng hợp (single permit) cho cả lao động và cư trú tại Vùng nơi bạn làm việc chính. Từ ngày 04/05/2026, hồ sơ này được nộp qua cổng một cửa của liên bang. Một số công việc ngắn hạn tối đa 90 ngày, và người đã có tình trạng cư trú cho phép đi làm, được miễn. Chỉ nộp hồ sơ thị thực dài hạn sau khi đã được cấp giấy phép lao động và cư trú, kèm bản sao quyết định (phụ lục 46 hoặc 47). Hộ chiếu phải còn hạn ít nhất 12 tháng sau thời gian lưu trú. Trong vòng 8 ngày sau khi đến, hãy đăng ký tại tòa thị chính nơi bạn ở. Người có Thẻ Xanh EU, người được thuyên chuyển nội bộ công ty, nhà nghiên cứu và người tự kinh doanh đi theo diện khác."
+        },
+        "sources": [
+          "be-single-permit",
+          "be-bxl-work",
+          "be-visa-types"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "be-fees",
+        "topic": "fees",
+        "text": {
+          "en": "From 1 October 2026, the Embassy of Belgium in Hanoi lists EUR 90 (VND 2,790,000) for a Schengen visa and EUR 45 (VND 1,395,000) for children aged 6 to 12. Children under 6 pay nothing. A long-stay visa costs EUR 250 (VND 7,750,000), and holders of a scholarship from a Belgian or international organisation pay nothing. Many long-stay applications also need a separate contribution paid to the Immigration Office in Belgium, with proof of payment included in the application. Neither fee is refunded if the visa is refused. Check the current amounts before you pay.",
+          "vi": "Từ ngày 01/10/2026, Đại sứ quán Bỉ tại Hà Nội niêm yết 90 EUR (2.790.000 VND) cho thị thực Schengen và 45 EUR (1.395.000 VND) cho trẻ em từ 6 đến 12 tuổi. Trẻ dưới 6 tuổi được miễn phí. Thị thực dài hạn có phí 250 EUR (7.750.000 VND), và người có học bổng của tổ chức Bỉ hoặc quốc tế được miễn. Nhiều hồ sơ thị thực dài hạn còn phải nộp khoản đóng góp riêng cho Cơ quan Di trú Bỉ và kèm biên lai trong hồ sơ. Cả hai khoản đều không được hoàn lại nếu bị từ chối. Hãy kiểm tra mức phí hiện hành trước khi thanh toán."
+        },
+        "sources": [
+          "be-fees",
+          "be-visa-apply",
+          "be-eu-visa-code"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }
