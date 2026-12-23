@@ -293,6 +293,22 @@ class FAQSearchTests(unittest.TestCase):
         self.assertTrue(soup.select_one('.faq-results a[href="mailto:support@ijoboard.com"]'))
         self.assertEqual(len(soup.select(".faq-topics a")), len(DATA["sections"]))
 
+    def test_results_page_names_itself_and_offers_the_full_guide(self):
+        # A screen reader announces the title first, so it must say this is a results page.
+        # Every language's "show all" link must carry its own text (ui.clear once rendered dict.clear).
+        for language in LANGUAGES:
+            ui = DATA["ui"][language]
+            for query in ("password", "zzqx"):
+                with self.subTest(language=language, query=query):
+                    _, soup = self.found(query, language)
+                    heading = soup.select_one("#faq-results-title").get_text()
+                    self.assertTrue(soup.title.get_text().startswith(heading + " · "))
+                    self.assertIn(heading, (ui["results"].replace("{query}", query), ui["no_results"].replace("{query}", query)))
+                    links = [a.get_text() for a in soup.select(".faq-results a")]
+                    self.assertEqual(links[-1], ui["clear"])
+        _, soup = self.found("password", "en")
+        self.assertNotIn("·", soup.select_one("main h1").get_text())
+
     def test_query_is_escaped_trimmed_and_not_in_the_url(self):
         attack = '<script>alert(1)</script>"' + "x" * 300
         page = self.client.post("/faq/search", data={"q": attack, "lang": "en"})

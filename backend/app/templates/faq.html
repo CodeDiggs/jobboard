@@ -7,12 +7,13 @@
           {% if item.id == "delete" %}<p><a href="/privacy">{{ ui.privacy }}</a></p>{% endif %}
           {% if item.id in ("report", "impersonation", "scam-response", "visa-contact", "help") %}<p><a href="mailto:support@ijoboard.com">{{ ui.support }}</a></p>{% endif %}
 {% endmacro %}
+{% if query is not none %}{% set results_heading = (ui.results if results else ui.no_results).replace("{query}", query) %}{% endif %}
 <html lang="{{ language }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>{{ title }} · iJobBoard</title>
+  <title>{% if results_heading %}{{ results_heading }} · {% endif %}{{ title }} · iJobBoard</title>
   <meta name="description" content="{{ ui.intro }}">
   <link rel="canonical" href="https://ijoboard.com/faq">
   <link rel="stylesheet" href="/theme/palette.css">
@@ -46,7 +47,7 @@
     {% if query is not none %}
     <section class="faq-results" aria-labelledby="faq-results-title">
       {% if results %}
-      <h2 id="faq-results-title">{{ ui.results.replace("{query}", query) }}</h2>
+      <h2 id="faq-results-title">{{ results_heading }}</h2>
       {% for section, item in results %}
       <details class="faq-result" open>
         <summary>{{ item.q[content_language] }}</summary>
@@ -56,10 +57,10 @@
       </details>
       {% endfor %}
       {% else %}
-      <h2 id="faq-results-title">{{ ui.no_results.replace("{query}", query) }}</h2>
+      <h2 id="faq-results-title">{{ results_heading }}</h2>
       <p><a href="mailto:support@ijoboard.com">{{ ui.support }}</a></p>
       {% endif %}
-      <p><a href="{{ url_for('faq.directory', lang=lang_param) if lang_param else url_for('faq.directory') }}">{{ ui.clear }}</a></p>
+      <p><a href="{{ url_for('faq.directory', lang=lang_param) if lang_param else url_for('faq.directory') }}">{{ ui["clear"] }}</a></p>
     </section>
     {% endif %}
     <nav class="faq-topics" aria-label="{{ ui.contents }}">
