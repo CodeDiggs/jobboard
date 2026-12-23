@@ -121,7 +121,14 @@ def get_page(session, params):
     if response.status_code == 402:
         raise HeadcountError("Headcount free allowance exhausted (HTTP 402)")
     if response.status_code != 200:
-        raise HeadcountError(f"Headcount returned HTTP {response.status_code}")
+        # The structured error names the rejected parameter; it never echoes the key.
+        detail = ""
+        try:
+            error = response.json().get("error") or {}
+            detail = " ".join(str(error.get(k, "")) for k in ("code", "message", "request_id") if error.get(k))[:300]
+        except (ValueError, AttributeError):
+            pass
+        raise HeadcountError(f"Headcount returned HTTP {response.status_code}" + (f": {detail}" if detail else ""))
     page = response.json()
     if not isinstance(page.get("data"), list) or "next_cursor" not in page:
         raise HeadcountError("Unexpected Headcount response")

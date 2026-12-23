@@ -83,6 +83,17 @@ class HeadcountTests(unittest.TestCase):
             headcount.refresh(session, NOW + headcount.POLL_INTERVAL + 60)
             self.assertEqual(session.get.call_count, calls)
 
+    def test_rejected_request_reports_the_publisher_error_and_waits_an_hour(self):
+        session = Mock()
+        rejected = Mock(status_code=400, headers={})
+        rejected.json.return_value = {"error": {"code": "invalid_request", "message": "limit must be at most 100",
+                                                "request_id": "req_1"}}
+        session.get.side_effect = [rejected]
+        with self.app.app_context():
+            with self.assertRaisesRegex(headcount.HeadcountError, "HTTP 400: invalid_request limit must be at most 100 req_1"):
+                headcount.refresh(session, NOW)
+            self.assertEqual(db.session.get(HeadcountState, 1).next_poll, NOW + headcount.POLL_INTERVAL)
+
     def test_budget_stops_requests_before_the_free_allowance(self):
         session = Mock()
         with self.app.app_context():
