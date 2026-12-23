@@ -319,7 +319,7 @@ class ApplyGateTests(unittest.TestCase):
     def test_logs_once_whether_the_visitor_country_header_arrives(self):
         import utils.application_policy as policy
         policy._HEADER_SEEN.clear()
-        with self.assertLogs(self.app.logger, "INFO") as logged:
+        with self.assertLogs(self.app.logger, "WARNING") as logged:
             for headers in ({}, {}, {"CF-IPCountry": "US"}, {"CF-IPCountry": "DE"}, {"CF-IPCountry": "XX"}):
                 self.client.get(f"/api/jobs/{self.gated}", headers=headers)
         notes = [r.getMessage() for r in logged.records if "Visitor country header" in r.getMessage()]
