@@ -11,6 +11,7 @@ from flask import Blueprint, abort, current_app, request
 import requests
 
 from utils.feed_common import AGENT
+from utils.reader_pages import embedded_color_scheme
 from utils.site_language import LANGUAGE_VARY, reading_language, ui_text
 
 workinbelize = Blueprint("workinbelize", __name__)
@@ -22,16 +23,17 @@ REFRESH_SECONDS = 15 * 60
 _lock = Lock()
 
 PAGE = """<!doctype html>
-<html lang="{{ language }}">
+<html lang="{{ language }}"{% if theme %} data-theme="{{ theme }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="/theme/palette.css">
   <link rel="stylesheet" href="/theme/publisher.css">
+  <script src="/theme/appearance.js"></script>
   <title>Work in Belize</title>
 </head>
-<body data-theme="{{ theme }}">
+<body>
 <main>
   <p>{{ t("Source") }} · <a href="{{ index }}" target="_blank" rel="noopener">Work in Belize</a> · {{ t("Original text") }}</p>
   {% for job in jobs %}
@@ -131,7 +133,7 @@ def vacancies():
     language = reading_language(request.args.get("lang")).effective
     return current_app.jinja_env.from_string(PAGE).render(
         jobs=current_jobs(), language=language, index=INDEX,
-        theme="dark" if request.args.get("theme") == "dark" else "light",
+        theme=embedded_color_scheme(),
         t=lambda key: ui_text(language, key),
     ), {
         "Cache-Control": "no-store", "Vary": LANGUAGE_VARY,
