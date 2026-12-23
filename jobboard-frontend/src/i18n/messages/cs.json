@@ -617,5 +617,8 @@
   "Applicants ({count})": "Uchazeči ({count})",
   "Listing updated.": "Inzerát byl aktualizován.",
   "Applications stay here for 12 months after the listing ends.": "Žádosti zde zůstanou 12 měsíců po skončení inzerátu.",
-  "Only a live job listing can be updated. Refresh your placements.": "Aktualizovat lze jen aktivní pracovní inzerát. Obnovte své placené umístění."
+  "Only a live job listing can be updated. Refresh your placements.": "Aktualizovat lze jen aktivní pracovní inzerát. Obnovte své placené umístění.",
+  "Before you apply, tell us the country where you live. We ask everyone once.": "Než se přihlásíte, uveďte zemi, kde žijete. Ptáme se každého jen jednou.",
+  "Continue": "Pokračovat",
+  "Your country of residence is already recorded. Email support@ijoboard.com to change it.": "Země vašeho pobytu je již uložena. Chcete-li ji změnit, napište na support@ijoboard.com."
 }

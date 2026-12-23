@@ -44,6 +44,7 @@ export interface Job {
   apply_url?: string | null;
   /** Applying through iJobBoard needs a job seeker account with a résumé on file. */
   apply_gate?: "account_resume";
+  residence_required?: boolean;
 }
 
 export type Country = { name: string; code: string; count: number; aliases: string[];

@@ -9,7 +9,7 @@ from flask_jwt_extended import create_access_token, get_jwt, get_jwt_identity, j
 from sqlalchemy.exc import IntegrityError
 
 from extensions import bcrypt, db, jwt
-from models import AccountAccess, AccountActivity, AccountTerms, RevokedSession, User
+from models import AccountAccess, AccountActivity, AccountResidence, AccountTerms, RevokedSession, User
 from routes.visitor_terms import EDITION, RECEIPT, cookie_options, needs_transfer_consent, record_acceptance
 from utils.application_policy import applicant_signup_closed, residence_closed
 from utils.countries import COUNTRIES
@@ -90,8 +90,9 @@ def register():
     try:
         db.session.flush()
         db.session.add(AccountTerms(user_id=user.id, receipt_id=receipt_id, edition=EDITION, language=language,
-                                    accepted_at=now, minimum_age=MINIMUM_AGE, transfer_consent_at=now if transfer else None,
-                                    residence_country=residence))
+                                    accepted_at=now, minimum_age=MINIMUM_AGE, transfer_consent_at=now if transfer else None))
+        if residence:
+            db.session.add(AccountResidence(user_id=user.id, country=residence, stated_at=now))
         db.session.add(AccountActivity(user_id=user.id, last_sign_in=now))
         db.session.commit()
     except IntegrityError:

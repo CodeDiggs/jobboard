@@ -10,6 +10,7 @@ import { supportLabels } from "../data/browseFilters";
 import { jobLocation, jobPay } from "../data/jobs";
 import { recordHanoiEvent } from "../data/hanoiCampaign";
 import { DirectApplication, ResumeEditor } from "./ApplicantAccount";
+import ResidenceQuestion from "./ResidenceQuestion";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
 import { privateRequest } from "../market";
 import Modal from "./Modal";
@@ -54,6 +55,7 @@ function GatedApplication({ job, url, onResume, onAuth }: {
     <button className="text-button" onClick={() => onAuth("login")}>{t("Already have an account? Log in")}</button>
   </>;
   if (user.role !== "seeker") return <p className="muted">{t("Applicants can apply with a job seeker account.")}</p>;
+  if (job.residence_required) return <ResidenceQuestion onSaved={onResume} />;
   if (!url) return <div className="direct-apply">
     <ResumeEditor identity={String(user.id)} applying heading="Upload your résumé to apply" onReady={version => {
       // Reload the listing once a résumé is on file to receive the application link.
@@ -140,7 +142,7 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
       {shortNotice && copyLink}
     </div>}
     {full.application_method === "direct" && (user?.role === "seeker"
-      ? <DirectApplication key={`${user.id}/${full.id}`} id={full.id} company={full.company ?? t("this employer")} />
+      ? full.residence_required ? <ResidenceQuestion onSaved={() => setResumeRevision(value => value + 1)} /> : <DirectApplication key={`${user.id}/${full.id}`} id={full.id} company={full.company ?? t("this employer")} />
       : user && <p className="muted">{t("Applicants can apply with a job seeker account.")}</p>)}
     {full.application_method === "paused" && <p className="muted">{t("Direct applications are paused for this listing.")}</p>}
     {full.application_method === "unavailable" && <p className="muted">{t("Applications through iJobBoard are not available in your country yet.")}</p>}

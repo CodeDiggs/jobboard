@@ -11,13 +11,14 @@ from sqlalchemy.orm import undefer
 from werkzeug.exceptions import HTTPException
 
 from extensions import db
-from models import ApplicantResume, ApplicationHandoff, Job, JobApplication, Placement, User
+from models import AccountResidence, ApplicantResume, ApplicationHandoff, Job, JobApplication, Placement, User
 from utils import placement_billing as billing
 from utils import employer_billing
 from utils import resumes
 from utils.countries import find_country
 from utils.listing_version import mark_listings_changed
-from utils.application_policy import applicant_signup_closed, apply_gated, checkout_hold, publisher_only
+from utils.application_policy import applying_refusal, apply_gated, checkout_hold, publisher_only, residence_closed
+from utils.countries import COUNTRIES
 
 market = Blueprint("market", __name__)
 
@@ -324,8 +325,9 @@ def apply_job(user, job_id):
     order = db.session.scalar(db.select(Placement).where(*eligible))
     if publisher_only(order.country):
         abort(409, "Direct applications for this job are paused during the Japan launch review.")
-    if applicant_signup_closed():
-        abort(403, "Applications through iJobBoard are not available in your country yet.")
+    refusal = applying_refusal(user.id)
+    if refusal:
+        return jsonify(code=refusal[1], message=refusal[2]), refusal[0]
     resume = profile_document(user.id)
     if not resume:
         return resume_changed("Upload a résumé before applying.", 409)
@@ -340,6 +342,28 @@ def apply_job(user, job_id):
         db.session.rollback()
         abort(409, "You already applied to this listing.")
     return {"id": submission.id}, 201
+
+
+@market.route("/me/residence", methods=["GET", "PUT"])
+@account("seeker")
+def my_residence(user):
+    """Accounts made before signup asked for it state their country of residence once, before applying."""
+    residence = db.session.get(AccountResidence, user.id)
+    if request.method == "PUT":
+        if residence:
+            abort(409, "Your country of residence is already recorded. Email support@ijoboard.com to change it.")
+        code = payload().get("residence_country")
+        if not isinstance(code, str) or code.upper() not in COUNTRIES:
+            abort(400, "Choose the country where you live.")
+        residence = AccountResidence(user_id=user.id, country=code.upper(), stated_at=int(time.time()))
+        db.session.add(residence)
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            abort(409, "Your country of residence is already recorded. Email support@ijoboard.com to change it.")
+    country = residence.country if residence else None
+    return dict(residence_country=country, applying_available=country is not None and not residence_closed(country))
 
 
 @market.get("/me/applications")
@@ -376,6 +400,9 @@ def open_employer_application(user, job_id):
     places = [job.country, *(p.country for p in job.places)]
     if not apply_gated(job.origin and job.origin.source, places) or not job.apply_url:
         abort(409, "Apply on the publisher’s site for this listing.")
+    refusal = applying_refusal(user.id)
+    if refusal:
+        return jsonify(code=refusal[1], message=refusal[2]), refusal[0]
     if db.session.get(ApplicantResume, user.id) is None:
         return jsonify(code="resume_required", message="Upload your résumé to apply."), 412
     now = int(time.time())

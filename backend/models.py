@@ -39,7 +39,11 @@ class Job(db.Model):
     support_facts = db.relationship("JobSupportFact", cascade="all, delete-orphan", order_by="JobSupportFact.kind")
     deadline = db.relationship("JobDeadline", uselist=False, cascade="all, delete-orphan")
 
-    def to_dict(self, *, summary=False, country="", terms=(), editions=None, applicant_ready=False):
+    def to_dict(self, *, summary=False, country="", terms=(), editions=None, applicant_ready=False,
+                residence_closed=False, residence_required=False):
+        # A signed-in job seeker who lives where applying through iJobBoard is closed is treated like a
+        # visitor from there: browsing stays open and gated listings link to the publisher.
+        closed = applicant_signup_closed() or residence_closed
         locations = list(dict.fromkeys([(location_country(self.country), self.region),
                                         *((location_country(p.country), p.region) for p in self.places)]))
         selected = next(((c, r) for c, r in locations if (not country or c.casefold() == country.casefold())
@@ -57,22 +61,27 @@ class Job(db.Model):
         if self.placement:
             data.update(company=self.placement.company, salary_text=self.placement.salary_text,
                         application_method="paused" if publisher_only(self.country)
-                        else "unavailable" if applicant_signup_closed() else "direct",
+                        else "unavailable" if closed else "direct",
                         placement_plan=self.placement.plan)
+            if residence_required and not closed:
+                data["residence_required"] = True
         if self.origin:
             data.update(attribution(self.origin.source))
             if editions and self.origin.source in editions:
                 data["source_date"] = editions[self.origin.source]
         if not summary:
             data.update(description=self.description, apply_url=self.apply_url)
-            if not self.placement and apply_gated(self.origin and self.origin.source, (c for c, _ in locations)):
+            if not self.placement and not closed and apply_gated(self.origin and self.origin.source,
+                                                                 (c for c, _ in locations)):
                 # The credit and source notice stay public. Only applying through the board is gated.
                 data["apply_gate"] = ACCOUNT_RESUME
-                if not applicant_ready:
+                if residence_required:
+                    data["residence_required"] = True
+                if not applicant_ready or residence_required:
                     data["apply_url"] = None
             publisher_link = self.origin and CATALOG.get(self.origin.source, {}).get("publisher_apply")
             # Where job seeker signup is closed, a gated listing links straight to the publisher.
-            signup_closed = applicant_signup_closed() and gate_source(self.origin and self.origin.source)
+            signup_closed = closed and gate_source(self.origin and self.origin.source)
             if not self.placement and (publisher_link or signup_closed or current_app.config.get("PUBLIC_PREVIEW")
                                        or any(publisher_only(c) for c, _ in locations)):
                 data["application_method"] = "publisher"
@@ -319,8 +328,16 @@ class AccountTerms(db.Model):
     minimum_age = db.Column(db.Integer, nullable=False)
     # Separate consent to storage outside Vietnam, asked of Vietnamese visitors only.
     transfer_consent_at = db.Column(db.BigInteger)
-    # The country a job seeker says they live in. Signup is refused where it is closed.
-    residence_country = db.Column(db.String(2))
+
+
+class AccountResidence(db.Model):
+    """The country a job seeker says they live in: asked at signup, or before applying for accounts made earlier.
+
+    Job seeker accounts and applying through iJobBoard are closed where SIGNUP_CLOSED lists the country.
+    """
+    user_id = db.Column(db.ForeignKey("user.id"), primary_key=True)
+    country = db.Column(db.String(2), nullable=False)
+    stated_at = db.Column(db.BigInteger, nullable=False)
 
 
 class AccountActivity(db.Model):

@@ -20,4 +20,5 @@ def agreed_client(app):
 def ready_applicant():
     """Request job details as a signed-in job seeker with a résumé, who sees gated application links."""
     from unittest.mock import patch
-    return patch("routes.job_routes.applicant_ready", return_value=True)
+    return patch("routes.job_routes.applicant_state", return_value=dict(
+        applicant_ready=True, residence_closed=False, residence_required=False))

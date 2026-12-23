@@ -617,5 +617,8 @@
   "Applicants ({count})": "應徵者（{count}）",
   "Listing updated.": "職缺已更新。",
   "Applications stay here for 12 months after the listing ends.": "應徵資料在職缺結束後會在此保留 12 個月。",
-  "Only a live job listing can be updated. Refresh your placements.": "只能更新刊登中的職缺。請重新整理您的刊登列表。"
+  "Only a live job listing can be updated. Refresh your placements.": "只能更新刊登中的職缺。請重新整理您的刊登列表。",
+  "Before you apply, tell us the country where you live. We ask everyone once.": "應徵前，請告訴我們您居住的國家/地區。每人只需回答一次。",
+  "Continue": "繼續",
+  "Your country of residence is already recorded. Email support@ijoboard.com to change it.": "您的居住國家/地區已記錄。如需更改，請寄電子郵件至 support@ijoboard.com。"
 }

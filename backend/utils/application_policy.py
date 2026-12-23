@@ -45,6 +45,24 @@ def residence_closed(code):
     return code in SIGNUP_CLOSED
 
 
+def stated_residence(user_id):
+    """The country a job seeker told us they live in, or None for accounts made before we asked."""
+    from extensions import db
+    from models import AccountResidence
+    record = db.session.get(AccountResidence, user_id)
+    return record.country if record else None
+
+
+def applying_refusal(user_id):
+    """Why a job seeker can't apply through iJobBoard right now, as (status, code, message), or None."""
+    residence = stated_residence(user_id)
+    if applicant_signup_closed() or residence_closed(residence):
+        return 403, "region_unavailable", "Applications through iJobBoard are not available in your country yet."
+    if residence is None:
+        return 412, "residence_required", "Choose the country where you live."
+    return None
+
+
 def publisher_only(country):
     return current_app.config["JAPAN_PUBLISHER_APPLICATIONS_ONLY"] and country_code(country) == "JP"
 

@@ -617,5 +617,8 @@
   "Applicants ({count})": "Candidats ({count})",
   "Listing updated.": "Annonce mise à jour.",
   "Applications stay here for 12 months after the listing ends.": "Les candidatures restent ici 12 mois après la fin de l’annonce.",
-  "Only a live job listing can be updated. Refresh your placements.": "Seule une offre d’emploi en ligne peut être modifiée. Actualisez vos annonces."
+  "Only a live job listing can be updated. Refresh your placements.": "Seule une offre d’emploi en ligne peut être modifiée. Actualisez vos annonces.",
+  "Before you apply, tell us the country where you live. We ask everyone once.": "Avant de postuler, indiquez-nous le pays où vous vivez. Nous ne le demandons qu’une fois.",
+  "Continue": "Continuer",
+  "Your country of residence is already recorded. Email support@ijoboard.com to change it.": "Votre pays de résidence est déjà enregistré. Écrivez à support@ijoboard.com pour le modifier."
 }

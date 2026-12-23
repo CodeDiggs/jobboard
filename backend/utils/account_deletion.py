@@ -10,11 +10,11 @@ import click
 from flask.cli import with_appcontext
 
 from extensions import db
-from models import (AccountAccess, AccountActivity, AccountTerms, ApplicantResume, ApplicationHandoff,
+from models import (AccountAccess, AccountActivity, AccountResidence, AccountTerms, ApplicantResume, ApplicationHandoff,
                     EmployerBillingCustomer, JobApplication, Placement, User)
 
 PERSONAL = (ApplicantResume.owner_id, JobApplication.applicant_id, ApplicationHandoff.applicant_id,
-            AccountActivity.user_id, AccountTerms.user_id, AccountAccess.user_id, EmployerBillingCustomer.owner_id)
+            AccountActivity.user_id, AccountTerms.user_id, AccountResidence.user_id, AccountAccess.user_id, EmployerBillingCustomer.owner_id)
 
 
 def account_rows(user_id):

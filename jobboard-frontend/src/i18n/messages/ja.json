@@ -617,5 +617,8 @@
   "Applicants ({count})": "応募者（{count}）",
   "Listing updated.": "掲載内容を更新しました。",
   "Applications stay here for 12 months after the listing ends.": "応募は掲載終了後12か月間ここに保存されます。",
-  "Only a live job listing can be updated. Refresh your placements.": "更新できるのは掲載中の求人のみです。掲載一覧を更新してください。"
+  "Only a live job listing can be updated. Refresh your placements.": "更新できるのは掲載中の求人のみです。掲載一覧を更新してください。",
+  "Before you apply, tell us the country where you live. We ask everyone once.": "応募の前に、お住まいの国を教えてください。確認は一度だけです。",
+  "Continue": "続ける",
+  "Your country of residence is already recorded. Email support@ijoboard.com to change it.": "お住まいの国はすでに登録されています。変更するには support@ijoboard.com までご連絡ください。"
 }

@@ -10,7 +10,7 @@ from cryptography.fernet import Fernet
 from agreed_client import signup
 from app import create_app
 from extensions import db
-from models import (AccountActivity, AccountTerms, ApplicantResume, ApplicationHandoff, Job, JobApplication, JobDeadline,
+from models import (AccountActivity, AccountResidence, AccountTerms, ApplicantResume, ApplicationHandoff, Job, JobApplication, JobDeadline,
                     JobOrigin, Placement, User, VisitorAgreement)
 from routes.visitor_terms import EDITION, RECEIPT
 from test_marketplace import pdf
@@ -171,8 +171,8 @@ class ApplyGateTests(unittest.TestCase):
             self.client, email="ca@example.invalid", password="long-fixture-password", residence_country="ca"))
         self.assertEqual(accepted.status_code, 201)
         with self.app.app_context():
-            self.assertIsNone(db.session.get(AccountTerms, employer.json["user"]["id"]).residence_country)
-            self.assertEqual(db.session.get(AccountTerms, accepted.json["user"]["id"]).residence_country, "CA")
+            self.assertIsNone(db.session.get(AccountResidence, employer.json["user"]["id"]))
+            self.assertEqual(db.session.get(AccountResidence, accepted.json["user"]["id"]).country, "CA")
 
     def test_gated_sources_match_the_approved_design(self):
         gated = {key for key, item in CATALOG.items() if item.get("apply_gate") == "account_resume"}
@@ -232,12 +232,11 @@ class ApplyGateTests(unittest.TestCase):
             db.session.add(JobApplication(id="app-held", placement_id="held", applicant_id=applicant, name="A",
                                           email="seeker@example.invalid", filename="cv.pdf", document=b"%PDF-", created_at=1))
             db.session.commit()
-        with patch("routes.job_routes.applicant_ready", return_value=True):
-            self.assertEqual(self.client.post(f"/api/jobs/{self.gated}/apply", headers=headers).status_code, 200)
+        self.assertEqual(self.client.post(f"/api/jobs/{self.gated}/apply", headers=headers).status_code, 200)
         runner = self.app.test_cli_runner()
         preview = runner.invoke(args=["delete-account", "Seeker@Example.invalid"])
         self.assertEqual(preview.exit_code, 0, preview.output)
-        for line in ("applicant_resume=1", "job_application=1", "application_handoff=1", "account_terms=1", "Nothing deleted"):
+        for line in ("applicant_resume=1", "job_application=1", "application_handoff=1", "account_terms=1", "account_residence=1", "Nothing deleted"):
             self.assertIn(line, preview.output)
         done = runner.invoke(args=["delete-account", "seeker@example.invalid", "--yes"])
         self.assertIn("account_deleted=1", done.output)
@@ -245,7 +244,7 @@ class ApplyGateTests(unittest.TestCase):
             self.assertIsNone(db.session.get(User, applicant))
             for model, column in ((ApplicantResume, ApplicantResume.owner_id), (JobApplication, JobApplication.applicant_id),
                                   (ApplicationHandoff, ApplicationHandoff.applicant_id), (AccountTerms, AccountTerms.user_id),
-                                  (AccountActivity, AccountActivity.user_id)):
+                                  (AccountResidence, AccountResidence.user_id), (AccountActivity, AccountActivity.user_id)):
                 self.assertEqual(db.session.scalar(db.select(db.func.count()).select_from(model).where(column == applicant)), 0)
         self.assertEqual(self.client.get("/api/me/resume", headers=headers).status_code, 401)
         # An employer with purchases keeps its billing records and is handled by hand.
@@ -254,6 +253,51 @@ class ApplyGateTests(unittest.TestCase):
         self.assertIn("Billing records must be kept", refused.output)
         with self.app.app_context():
             self.assertIsNotNone(db.session.get(User, employer))
+
+    def test_accounts_made_before_the_country_question_state_it_before_applying(self):
+        # John left the EU, the UK and Vietnam out of applicant signup. Accounts made before signup
+        # asked where people live answer once; nothing in them is deleted.
+        def earlier_account(email):
+            headers = self.seeker(email)
+            with self.app.app_context():
+                user = db.session.scalar(db.select(User.id).where(User.email == email))
+                db.session.execute(db.delete(AccountResidence).where(AccountResidence.user_id == user))
+                db.session.commit()
+            return headers
+
+        def detail(headers):
+            return self.client.get(f"/api/jobs/{self.gated}", headers=headers).json
+
+        earlier = earlier_account("earlier@example.invalid")
+        waiting = detail(earlier)
+        self.assertEqual((waiting["apply_gate"], waiting["apply_url"], waiting["residence_required"]),
+                         ("account_resume", None, True))
+        refused = self.client.post(f"/api/jobs/{self.gated}/apply", headers=earlier)
+        self.assertEqual((refused.status_code, refused.json["code"]), (412, "residence_required"))
+        self.assertEqual(self.client.get("/api/me/residence", headers=earlier).json,
+                         {"residence_country": None, "applying_available": False})
+        self.assertEqual(self.client.put("/api/me/residence", headers=earlier, json={"residence_country": "ZZ"}).status_code, 400)
+        stated = self.client.put("/api/me/residence", headers=earlier, json={"residence_country": "us"})
+        self.assertEqual(stated.json, {"residence_country": "US", "applying_available": True})
+        ready = detail(earlier)
+        self.assertEqual((ready["apply_url"], "residence_required" in ready), (APPLY, False))
+        self.assertEqual(self.client.post(f"/api/jobs/{self.gated}/apply", headers=earlier).status_code, 200)
+        # The answer is recorded once; a change goes through support.
+        self.assertEqual(self.client.put("/api/me/residence", headers=earlier, json={"residence_country": "CA"}).status_code, 409)
+
+        # Someone who lives where applying is closed is treated like a visitor from there.
+        closed = earlier_account("closed@example.invalid")
+        self.assertEqual(self.client.put("/api/me/residence", headers=closed, json={"residence_country": "DE"}).json,
+                         {"residence_country": "DE", "applying_available": False})
+        publisher = detail(closed)
+        self.assertEqual((publisher["application_method"], publisher["apply_url"]), ("publisher", APPLY))
+        self.assertNotIn("apply_gate", publisher)
+        refused = self.client.post(f"/api/jobs/{self.gated}/apply", headers=closed)
+        self.assertEqual((refused.status_code, refused.json["code"]), (403, "region_unavailable"))
+        # Browsing, the profile résumé and the account itself stay.
+        self.assertEqual(self.client.get("/api/jobs?page=1", headers=closed).status_code, 200)
+        self.assertEqual(self.client.get("/api/me/resume", headers=closed).status_code, 200)
+        self.assertIsNotNone(self.client.get("/api/me/resume", headers=closed).json["resume"])
 
     def test_job_details_are_not_shared_through_caches(self):
         response = self.client.get(f"/api/jobs/{self.gated}")

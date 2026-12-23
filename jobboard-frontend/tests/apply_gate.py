@@ -5,7 +5,7 @@ from playwright.sync_api import expect
 
 from marketplace_consent import run_browser_case
 from extensions import db
-from models import Job, JobDeadline, JobOrigin
+from models import AccountResidence, Job, JobDeadline, JobOrigin, User
 from test_marketplace import pdf
 
 APPLY = "https://arbetsformedlingen.example/platsbanken/annonser/1"
@@ -62,6 +62,19 @@ def exercise(browser, origin, app):
         assert handoff.value.status == 200
         expect(employer_tab.value).to_have_url(APPLY)
         expect(dialog.get_by_text("Saved to My applications.", exact=False)).to_be_visible()
+
+        # An account made before signup asked where people live answers once before applying again.
+        with app.app_context():
+            user = db.session.scalar(db.select(User.id).where(User.email == "gate-seeker@example.invalid"))
+            db.session.execute(db.delete(AccountResidence).where(AccountResidence.user_id == user))
+            db.session.commit()
+        dialog.get_by_role("button", name="Close").click()
+        page.locator(".job-card").filter(has_text="Lager AB").get_by_role("button", name="View details").click()
+        expect(dialog.get_by_role("link", name="Apply on employer’s site")).to_have_count(0)
+        expect(dialog.get_by_text("Before you apply, tell us the country where you live.", exact=False)).to_be_visible()
+        dialog.get_by_label("Country where you live").select_option("US")
+        dialog.get_by_role("button", name="Continue").click()
+        expect(dialog.get_by_role("link", name="Apply on employer’s site")).to_have_attribute("href", APPLY)
 
         page.goto(origin + "/?view=account")
         expect(page.get_by_text("Using this site means you accept the Terms of Use.")).to_have_count(0)

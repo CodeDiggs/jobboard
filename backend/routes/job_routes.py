@@ -20,6 +20,7 @@ from utils.listing_translation import translate_listings
 from utils.translation_text import needs_title_description
 from utils.site_language import LANGUAGES
 from utils.countries import COUNTRIES, country_code, location_country
+from utils.application_policy import residence_closed, stated_residence
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
 from utils.partner_availability import available_collections
 from utils.listing_version import FRESH_INDEXED_SOURCES, fresh_sources, listing_version
@@ -191,7 +192,7 @@ def get_job_detail(job_id):
     if job is None:
         abort(404)
     country = location_country(request.args.get("country"))
-    result = job.to_dict(country=country, editions=source_editions(), applicant_ready=applicant_ready())
+    result = job.to_dict(country=country, editions=source_editions(), **applicant_state())
     if country and result["country"].casefold() != country.casefold():
         abort(404)
     result["country_code"] = country_code(result["country"])
@@ -200,17 +201,27 @@ def get_job_detail(job_id):
     return jsonify(result), 200, {"Cache-Control": "private, no-store"}
 
 
-def applicant_ready():
-    """A signed-in job seeker with a résumé on file sees gated application links."""
+def applicant_state():
+    """What the signed-in reader may do with a gated listing.
+
+    A job seeker with a résumé on file sees gated application links once they have told us where they
+    live. One who lives where applying through iJobBoard is closed is treated like a visitor from there.
+    """
+    state = dict(applicant_ready=False, residence_closed=False, residence_required=False)
     if not request.headers.get("Authorization"):
-        return False
+        return state
     try:
         verify_jwt_in_request(optional=True)
         identity = get_jwt_identity()
     except (JWTExtendedException, PyJWTError):
-        return False
+        return state
     user = identity is not None and db.session.get(User, int(identity))
-    return bool(user) and user.role == "seeker" and db.session.get(ApplicantResume, user.id) is not None
+    if not user or user.role != "seeker":
+        return state
+    residence = stated_residence(user.id)
+    state.update(applicant_ready=db.session.get(ApplicantResume, user.id) is not None,
+                 residence_closed=residence_closed(residence), residence_required=residence is None)
+    return state
 
 
 def visible_places(facts=()):
