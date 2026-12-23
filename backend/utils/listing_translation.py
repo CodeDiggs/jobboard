@@ -7,6 +7,7 @@ import sys
 import tempfile
 from collections import Counter, OrderedDict, deque
 from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from hashlib import sha256
 from html import escape
@@ -41,6 +42,11 @@ LOCAL_BATCH_CHARS = 24000
 LOCAL_ATTEMPT_HISTORY = 4096
 LOCAL_WORK_SECONDS = 30
 LOCAL_BROWSE_WAIT_SECONDS = 5
+# Background warm-up (utils.translation_warmup) runs small, short batches and only
+# when no reader is waiting, so a reader never waits longer than one warm batch.
+WARMING = ContextVar('translation_warming', default=False)
+WARM_BATCH_FIELDS = 8
+WARM_WORK_SECONDS = 4
 # Split long paragraphs at complete sentences. Leave punctuation, paragraph breaks,
 # qualifications and untranslatable sentences in the original text.
 SENTENCE_END = re.compile(r"(?:[.!?](?=\s|$)|[。！？])")
@@ -502,6 +508,10 @@ class LocalTranslationQueue:
         self.tickets = deque()
         self.changed = Condition()
 
+    def busy(self):
+        with self.changed:
+            return bool(self.tickets)
+
     @contextmanager
     def turn(self, timeout):
         ticket = object()
@@ -531,13 +541,17 @@ def local_translations(fields, target, *, detail=False):
     # separately so a cold detail that gets its turn can finish the same work
     # as an isolated reader. Directory reads still give up their place early.
     queue = current_app.extensions.setdefault('local_translation_queue', LocalTranslationQueue())
-    wait = LOCAL_WORK_SECONDS if detail else LOCAL_BROWSE_WAIT_SECONDS
+    warming = WARMING.get()
+    if warming and queue.busy():
+        return result  # A reader is waiting or translating; warm-up gives way.
+    wait = 0 if warming else LOCAL_WORK_SECONDS if detail else LOCAL_BROWSE_WAIT_SECONDS
     with queue.turn(wait) as ready:
         with cache.lock:
             result = cache.lookup(keys)
             if not ready or len(result) == len(keys):
                 return result
-            pending = cache.choose_local_batch(keys, result, LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS)
+            limit = WARM_BATCH_FIELDS if warming else LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS
+            pending = cache.choose_local_batch(keys, result, limit)
         if pending and memory_available():
             with cache.lock:
                 # If the child stops before yielding any result, a batch
@@ -547,7 +561,7 @@ def local_translations(fields, target, *, detail=False):
                 advance = max(1, len(pending) // 4)
                 retry_order = pending[advance:] + pending[:advance]
                 cache.record_local_attempt(keys[field] for field in retry_order)
-            fresh = {field: value for field, value in run_local_fields(pending, target, timeout=LOCAL_WORK_SECONDS).items()
+            fresh = {field: value for field, value in run_local_fields(pending, target, timeout=WARM_WORK_SECONDS if warming else LOCAL_WORK_SECONDS).items()
                      if safe_fragment_output(field, value, target)}
             with cache.lock:
                 for field, value in fresh.items():

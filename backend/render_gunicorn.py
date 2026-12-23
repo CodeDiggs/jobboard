@@ -18,6 +18,8 @@ def post_worker_init(worker):
     if os.environ.get("JOBBOARD_ENV") == "production" and not app.config.get("PUBLIC_PREVIEW"):
         from utils.visa_monitor import run_loop as run_visa_monitor
         Thread(target=run_visa_monitor, args=(app,), daemon=True, name="visa-monitor").start()
+        from utils.translation_warmup import run_loop as run_translation_warmup
+        Thread(target=run_translation_warmup, args=(app,), daemon=True, name="translation-warmup").start()
     if os.environ.get("JOBBOARD_REFRESH_OPEN", "").lower() == "true":
         from extensions import db
         from routes.workinbelize_website import run_loop as run_belize
