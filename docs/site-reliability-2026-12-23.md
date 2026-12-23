@@ -38,3 +38,13 @@ Three cutovers were measured from Render logs (read by the coordinator session) 
 
 1. **Coverage loss** (47 markets vanished unnoticed): addressed by PR #312, a three-hourly coverage watch that fails on sharp drops in visible markets, per-collection markets or vacancies. Workflow only, no runtime change.
 2. **Sources failing to refresh while old listings remain**: not visible from outside. Proposal: each refresh loop records its last success, consecutive failures and last error class in process memory, and a small `/health/sources` endpoint returns those aggregates (no URLs or secrets). The coverage watch then flags any source with no success for more than 24 h. This is an app change and will go through the release queue.
+
+## Combined release rehearsal and memory · IJB-SRE-0192
+
+Report: https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7980031735
+
+- The remaining queue merges onto main `92cfaf87` with two small conflicts. The #313/#298 test-file conflict is resolved by keeping both sides. The #305 overlap with the #311 fix has since been resolved by Publisher (`3106c80`).
+- On the combined tree `e1b8e70`: 443 backend tests OK, build OK, and 10 browser and rehearsal scripts passed. `faq_browser.py` also fails locally on #302's own head, which points to a local browser-version difference (NOT VERIFIED).
+- Proposed batches: A is #298 + #313, B is #296 + #300 + #302, C is #305. #312 needs no restart. Use `[skip render]` on every merge except the last in a batch.
+- Memory peaked at 416.5 MiB at December 20 11:02 UTC, about 6 days after the last restart. It starts at about 188 MiB after a restart and rises in steps during large imports. There were no out-of-memory lines. Monitor only.
+- At December 22 17:56:11 UTC, `database is locked` delayed a Swedish publication. Whether this overlapped a checkout is NOT VERIFIED.
