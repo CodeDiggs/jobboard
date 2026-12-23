@@ -63,6 +63,17 @@ class DatabaseBackupTests(unittest.TestCase):
         self.assertIn("Database backup skipped", backup.describe(report))
         self.assertEqual(len(backup.sets(self.folder / "backups")), 1)
 
+    def test_old_sets_are_removed_even_when_no_new_set_fits(self):
+        # A deleted résumé must leave every copy within MAX_AGE, whatever the free space.
+        backup.run_backup(self.catalog, now=self.at(0), disk_usage=self.roomy)
+        tight = lambda path: Usage(5 * GIB, int(4.3 * GIB), int(0.7 * GIB))
+        report = backup.run_backup(self.catalog, now=self.at(71), disk_usage=tight)
+        self.assertEqual((report["expired"], report["sets"]), (0, 1))
+        report = backup.run_backup(self.catalog, now=self.at(72), disk_usage=tight)
+        self.assertEqual((report["expired"], report["sets"]), (1, 0))
+        self.assertIn("removed 1 set(s) older than 3 days", backup.describe(report))
+        self.assertEqual(backup.sets(self.folder / "backups"), [])
+
     def test_a_failed_copy_leaves_no_partial_set_and_keeps_the_old_ones(self):
         backup.run_backup(self.catalog, now=self.at(0), disk_usage=self.roomy)
         (self.folder / "visa-monitor-v1.json").unlink()

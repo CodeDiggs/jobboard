@@ -6,7 +6,7 @@ same instant. Copying the database and its write-ahead log one after another cor
 site keeps writing, so this module uses it.
 
 Each run writes a complete set under a temporary name, checks it, and only then replaces the oldest
-set. Two sets are kept. A run is skipped with a warning when a new set would not leave comfortable
+set. Two sets are kept, and none older than three days, even when runs are being skipped. A run is skipped with a warning when a new set would not leave comfortable
 free space. One WARNING line per run records sizes, duration and free space (production drops INFO).
 
 What a set holds, and what a restore needs:
@@ -27,6 +27,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KEEP = 2
+# Deleted accounts and résumés live on in a set until it goes. Sets older than this are removed on every
+# run, even when no new set can be written, so a deletion reaches every copy within this many days.
+MAX_AGE = 3 * 24 * 3600
 INTERVAL = 24 * 3600
 START_DELAY = 15 * 60  # Let a fresh process finish starting before the first check.
 FOLDER = "backups"
@@ -52,22 +55,36 @@ def sets(folder):
     return sorted((p for p in folder.glob("set-*") if p.is_dir()), key=lambda p: p.name)
 
 
+def taken_at(backup_set):
+    return datetime.strptime(backup_set.name[4:], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+
+
+def remove_expired(folder, now):
+    expired = [s for s in sets(folder) if (now - taken_at(s)).total_seconds() >= MAX_AGE]
+    for old in expired:
+        shutil.rmtree(old, ignore_errors=True)
+    return len(expired)
+
+
 def run_backup(catalog, *, now=None, disk_usage=shutil.disk_usage):
     """Write one backup set. Returns a short report dictionary; raises nothing for a skip."""
     catalog = Path(catalog)
+    now = now or datetime.now(timezone.utc)
     folder = catalog.parent / FOLDER
     folder.mkdir(mode=0o700, exist_ok=True)
+    expired = remove_expired(folder, now)
     for leftover in folder.glob(".partial-*"):
         shutil.rmtree(leftover, ignore_errors=True)
     files = sources(catalog)
     needed = sum(database_bytes(path) if is_db else path.stat().st_size for _, path, is_db in files)
     usage = disk_usage(folder)
     reserve = max(MIN_FREE_BYTES, int(usage.total * MIN_FREE_SHARE))
-    report = {"needed": needed, "free_before": usage.free, "total": usage.total, "sets": len(sets(folder))}
+    report = {"needed": needed, "free_before": usage.free, "total": usage.total, "sets": len(sets(folder)),
+              "expired": expired}
     if usage.free - needed < reserve:
         report["skipped"] = "a new set would leave less than {:.0f} MiB free".format(reserve / 2**20)
         return report
-    stamp = (now or datetime.now(timezone.utc)).strftime("%Y%m%dT%H%M%SZ")
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
     partial = folder / f".partial-{stamp}"
     partial.mkdir(mode=0o700)
     started = time.monotonic()
@@ -101,13 +118,14 @@ def run_backup(catalog, *, now=None, disk_usage=shutil.disk_usage):
 
 def describe(report):
     mib = lambda value: value / 2**20
+    expired = ", removed {} set(s) older than {} days".format(report["expired"], MAX_AGE // 86400) if report["expired"] else ""
     if "skipped" in report:
-        return ("Database backup skipped: {}. Needed {:.0f} MiB, free {:.0f} of {:.0f} MiB, {} set(s) kept"
+        return ("Database backup skipped: {}. Needed {:.0f} MiB, free {:.0f} of {:.0f} MiB, {} set(s) kept{}"
                 .format(report["skipped"], mib(report["needed"]), mib(report["free_before"]), mib(report["total"]),
-                        report["sets"]))
-    return ("Database backup {}: {:.0f} MiB in {:.1f} s, free {:.0f} -> {:.0f} of {:.0f} MiB, {} set(s) kept"
+                        report["sets"], expired))
+    return ("Database backup {}: {:.0f} MiB in {:.1f} s, free {:.0f} -> {:.0f} of {:.0f} MiB, {} set(s) kept{}"
             .format(report["name"], mib(report["written"]), report["seconds"], mib(report["free_before"]),
-                    mib(report["free_after"]), mib(report["total"]), report["sets"]))
+                    mib(report["free_after"]), mib(report["total"]), report["sets"], expired))
 
 
 def due(catalog, now=None):
@@ -115,8 +133,7 @@ def due(catalog, now=None):
     newest = sets(folder)[-1:] if folder.is_dir() else []
     if not newest:
         return True
-    taken = datetime.strptime(newest[0].name[4:], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
-    return ((now or datetime.now(timezone.utc)) - taken).total_seconds() >= INTERVAL
+    return ((now or datetime.now(timezone.utc)) - taken_at(newest[0])).total_seconds() >= INTERVAL
 
 
 def run_loop(app, sleep=time.sleep):
