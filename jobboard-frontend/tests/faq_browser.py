@@ -310,13 +310,12 @@ def exercise_guest(context, origin, language, scheme):
     assert response.status == 200 and response.headers["content-language"] == language
     check_guide(page, language, scheme)
 
-    # A public guide, a language choice and reading terms cannot grant assent.
-    assert context.request.get(origin + "/api/jobs").status == 428
+    # Guests browse without an agreement wall. A public guide, a language choice
+    # and reading terms still record no assent.
+    assert context.request.get(origin + "/api/jobs").status == 200
     for path in ("/", "/boards/visas", "/boards/visas/updates", "/?view=account", "/?view=employer"):
         result = context.request.get(origin + path, max_redirects=0)
-        assert result.status == 303, (language, path, result.status)
-        target = urlsplit(result.headers["location"])
-        assert target.path == "/agreement" and parse_qs(target.query)["next"] == [path]
+        assert result.status == 200, (language, path, result.status)
     open_document(page, page.locator(".faq-notice a[href='/terms']"), origin + "/terms", language)
     expect(page.locator("html")).to_have_attribute("lang", language)
     expect(page.locator("h1")).to_have_text(TERMS[language]["title"])
@@ -325,15 +324,10 @@ def exercise_guest(context, origin, language, scheme):
     assert cookie(context, RECEIPT) is None
     assert not context.request.get(origin + "/agreement/status").json()["accepted"]
 
-    page.locator(".faq-actions a[href='/']").click()
-    expect(page.get_by_role("dialog")).to_be_visible()
-    expect(page.locator("html")).to_have_attribute("lang", language)
-    page.get_by_role("checkbox").check()
-    accept = page.get_by_role("button", name=TERMS[language]["accept"], exact=True)
-    open_document(page, accept, origin + "/", language)
+    open_document(page, page.locator(".faq-actions a[href='/']"), origin + "/", language)
     check_board(page, language, "International Job Board")
     receipt = cookie(context, RECEIPT)
-    assert receipt and context.request.get(origin + "/agreement/status").json()["accepted"]
+    assert receipt is None and not context.request.get(origin + "/agreement/status").json()["accepted"]
     page.locator(".workspace-header a[href='/faq']").click()
     check_faq(page, language)
 
@@ -373,8 +367,8 @@ def exercise_account(browser, origin, app):
     with browser.new_context(locale="en-US") as context:
         page = context.new_page()
         login(page, origin, "/", "faq-fixture@example.invalid", password)
+        # Signing in no longer depends on a visitor receipt; whatever the browser holds stays unchanged.
         receipt = cookie(context, RECEIPT)
-        assert receipt
         for language in LANGUAGES:
             page.locator("select.language-choice").select_option(language)
             link = page.locator(".workspace-header a[href='/faq']")

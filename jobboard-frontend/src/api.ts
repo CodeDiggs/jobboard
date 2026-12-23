@@ -34,7 +34,7 @@ export interface Job {
   company?: string | null;
   source?: string | null;
   placement_plan?: string;
-  application_method?: "direct" | "publisher" | "paused";
+  application_method?: "direct" | "publisher" | "paused" | "unavailable";
   source_date?: string;
   source_name?: string;
   source_url?: string;
@@ -42,6 +42,9 @@ export interface Job {
   credit?: string;
   locations?: { country: string; country_code?: string | null; region: string }[];
   apply_url?: string | null;
+  /** Applying through iJobBoard needs a job seeker account with a résumé on file. */
+  apply_gate?: "account_resume";
+  residence_required?: boolean;
 }
 
 export type Country = { name: string; code: string; count: number; aliases: string[];
@@ -52,6 +55,7 @@ export type Region = { name: string; code: string };
 export type RegionGroup = { name: string | null; regions: Region[] };
 
 const apiBase = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+export const tokenKey = "codediggs.jobboard.token";
 
 export const listingEventsUrl = apiBase + "/api/listing-events";
 
@@ -131,7 +135,10 @@ export async function getJobById(id: number | string, signal?: AbortSignal, lang
     const params = new URLSearchParams();
     if (language) params.set("lang", language);
     if (country) params.set("country", country);
-    return await apiRequest<Job>(path + (params.size ? "?" + params : ""), { signal, cache: "no-store" });
+    // A signed-in applicant with a résumé receives gated application links.
+    const token = sessionStorage.getItem(tokenKey);
+    return await apiRequest<Job>(path + (params.size ? "?" + params : ""),
+      { signal, cache: "no-store", headers: token ? { Authorization: "Bearer " + token } : undefined });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;

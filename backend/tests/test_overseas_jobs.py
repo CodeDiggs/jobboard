@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, ready_applicant
 from app import create_app
 from extensions import db
 from models import Job, JobOrigin, JobPlace, SourcePublication
@@ -52,7 +52,8 @@ class OverseasVacancyTests(unittest.TestCase):
                 self.assertEqual([job["id"] for job in jobs(code)], [old_id])
             self.assertEqual([j["id"] for j in jobs("AS")], [secondary_id])
             self.assertEqual({j["id"] for j in jobs("US")}, {old_id, secondary_id, local_id})
-            detail = client.get(f"/api/jobs/{old_id}").json
+            with ready_applicant():
+                detail = client.get(f"/api/jobs/{old_id}").json
             self.assertEqual(detail["apply_url"], "https://www.usajobs.gov/job/99")
             self.assertEqual(len(detail["locations"]), 3)
             self.assertEqual(client.get(f"/api/jobs/{local_id}").json["region"], "Guam")

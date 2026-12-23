@@ -8,7 +8,7 @@ from unittest.mock import patch
 from requests import HTTPError, Response
 from sqlalchemy.exc import IntegrityError
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, signup
 from app import create_app
 from extensions import db
 from models import Job
@@ -136,7 +136,7 @@ class BoardTests(GrantedGaijinPotTests):
         self.assertEqual(self.client.get("/api/jobs").json, previous)
 
     def test_account_session_and_profile(self):
-        form = {"email": "tester@example.invalid", "password": "local-test-password", "role": "seeker"}
+        form = signup(self.client, email="tester@example.invalid", password="local-test-password", role="seeker")
         result = self.client.post("/api/register", json=form)
         self.assertEqual(result.status_code, 201)
         token = result.json["access_token"]

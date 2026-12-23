@@ -52,6 +52,10 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(client.get("/health").json["status"], "ok")
         self.assertEqual(len(client.get("/api/plans").json["plans"]), 4)
         self.assertEqual(client.get("/jobboard.db").status_code, 404)
+        with client.get("/privacy") as notice:  # Served by Flask, not the single-page app.
+            self.assertEqual(notice.status_code, 200)
+            self.assertIn("Privacy notice", notice.get_data(as_text=True))
+            self.assertNotIn("Job Board</main>", notice.get_data(as_text=True))
         with app.app_context():
             db.session.add(Job(title="Persistent position", country="USA", region="New Jersey"))
             db.session.commit()
@@ -72,7 +76,8 @@ class RenderTests(unittest.TestCase):
             writer.execute("BEGIN IMMEDIATE")
             self.assertEqual(returning.get("/health").json["status"], "ok")
             listing = returning.get("/api/jobs?country=US&page=1").json["jobs"][0]
-            self.assertEqual(fresh.get("/").status_code, 303)
+            # Guests browse without the entry gate. An explicit choice still works during the write.
+            self.assertEqual(fresh.get("/").status_code, 200)
             terms = fresh.get("/terms?format=json&lang=en").json
             decision = {"decision": "accept", "agree": True, "lang": "en",
                         "edition": terms["edition"], "challenge": terms["challenge"]}
@@ -115,7 +120,8 @@ class RenderTests(unittest.TestCase):
         failure = fresh.post("/agreement", json=data)
         self.assertEqual(failure.status_code, 503)
         self.assertIsNone(fresh.get_cookie(RECEIPT))
-        self.assertEqual(fresh.get("/api/jobs").status_code, 428)
+        self.assertEqual(fresh.get("/api/jobs").status_code, 200)
+        self.assertEqual(fresh.post("/api/placements").status_code, 428)
         with app.app_context(), db.engines["agreements"].begin() as storage:
             storage.exec_driver_sql("ALTER TABLE unavailable RENAME TO visitor_agreement")
         self.assertEqual(fresh.post("/agreement", json=data).status_code, 200)

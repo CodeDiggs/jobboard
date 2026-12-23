@@ -26,7 +26,8 @@ def exercise(browser, origin, app):
     headers = {"X-iJobBoard-Event": "1", "Sec-Fetch-Site": "same-origin"}
     api = agreed_client(app)
     endpoint = EVENTS + "page/vacancy_view"
-    assert app.test_client().post(endpoint, headers=headers).status_code == 428
+    # Guests browse without a separate agreement, so their campaign counts are accepted too.
+    assert app.test_client().post(endpoint, headers=headers).status_code == 204
     assert api.get(endpoint).status_code == 405
     assert api.post(endpoint).status_code == 403
     assert api.post(endpoint, headers={**headers, "Sec-Fetch-Site": "cross-site"}).status_code == 403
@@ -36,7 +37,9 @@ def exercise(browser, origin, app):
     for suffix, placement in (("", None), (TAGS + "page", "page"), (TAGS + "group", "group"),
                               (TAGS + "page&ijb_test=1", "test-page"), (TAGS + "group&ijb_test=1", "test-group"),
                               (TAGS.replace("hanoi_jobs", "another_campaign") + "page", None)):
-        with agreed_context(browser, origin, locale="en-US") as context:
+        # Visitors in Vietnam, where job seeker signup is closed, apply on the publisher's site. English is chosen.
+        with agreed_context(browser, origin, locale="en-US", extra_http_headers={"CF-IPCountry": "VN"}) as context:
+            context.add_cookies([{"name": "ijoboard.language", "value": "en", "url": origin}])
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/")
                           else route.fulfill(status=200, content_type="text/html", body="Fixture destination"))
             page = context.new_page()

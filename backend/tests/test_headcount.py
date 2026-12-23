@@ -2,6 +2,7 @@ import os
 import unittest
 from unittest.mock import Mock, patch
 
+from utils.source_policy import CATALOG
 from agreed_client import agreed_client
 from app import create_app
 from extensions import db
@@ -110,6 +111,16 @@ class HeadcountTests(unittest.TestCase):
         for url in ("/api/jobs?country=Vietnam", "/api/jobs?country=Vietnam&page=1"):
             self.assertNotIn("hc_1", client.get(url).get_data(as_text=True))
         self.assertIn("noindex", client.get("/boards/headcount/VN").headers["X-Robots-Tag"])
+        # Guests in Vietnam and elsewhere see the same collection without an agreement or an account,
+        # and every Apply link stays open: Headcount's terms are not extended to the account step.
+        for country in ("VN", "US"):
+            guest = self.app.test_client().get("/boards/headcount/VN", headers={"CF-IPCountry": country},
+                                                 query_string={"lang": "en"})
+            self.assertEqual(guest.status_code, 200)
+            self.assertEqual(guest.get_data(as_text=True).count("Apply on original site"),
+                             client.get("/boards/headcount/VN?lang=en").get_data(as_text=True).count("Apply on original site"))
+            self.assertGreater(guest.get_data(as_text=True).count("Apply on original site"), 0)
+        self.assertNotEqual(CATALOG["headcountvn"].get("apply_gate"), "account_resume")
 
     def test_budget_is_counted_across_pages_and_stops_mid_walk(self):
         session = Mock()

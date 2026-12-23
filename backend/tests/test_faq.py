@@ -67,8 +67,9 @@ class FAQTests(unittest.TestCase):
                          "/?view=employer", "/terms", "mailto:support@ijoboard.com"}.issubset(parsed.links))
         with self.client.get("/theme/faq.css") as css:
             self.assertEqual(css.status_code, 200)
-        self.assertEqual(self.client.get("/boards/visas").status_code, 303)
-        self.assertEqual(self.client.get("/api/jobs").status_code, 428)
+        # Guests browse without the visitor agreement; reading the FAQ still records nothing.
+        self.assertEqual(self.client.get("/boards/visas").status_code, 200)
+        self.assertEqual(self.client.get("/api/jobs").status_code, 200)
         self.assertFalse(self.client.get("/agreement/status").json["accepted"])
         with self.app.app_context():
             self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
