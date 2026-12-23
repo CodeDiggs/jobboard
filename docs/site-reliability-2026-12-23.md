@@ -48,3 +48,15 @@ Report: https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7980031735
 - Proposed batches: A is #298 + #313, B is #296 + #300 + #302, C is #305. #312 needs no restart. Use `[skip render]` on every merge except the last in a batch.
 - Memory peaked at 416.5 MiB at December 20 11:02 UTC, about 6 days after the last restart. It starts at about 188 MiB after a restart and rises in steps during large imports. There were no out-of-memory lines. Monitor only.
 - At December 22 17:56:11 UTC, `database is locked` delayed a Swedish publication. Whether this overlapped a checkout is NOT VERIFIED.
+
+## December 22 database lock · IJB-SRE-0193
+
+Render logs (read-only, read by the coordinator) cover December 22, 17:40–18:05 UTC. The only "database is locked" line between December 16 and 23 appeared at 17:56:11.815 UTC.
+
+What was blocked: the Swedish change stream's own `UPDATE source_refresh`, which waited on the Platsbanken bulk publication. That publication ran from 17:56:00.57 to 17:56:14.18 and published 45,838 listings.
+
+- No billing, placement, plan or account request arrived in the window.
+- No 5xx responses and no "Storage is temporarily busy" responses.
+- `/health` returned 200 throughout.
+
+No user was affected. A checkout write landing during a publication of about 13.6 s could still wait up to the 10 s SQLite timeout and then receive the retryable 503 (the #293 finding). This remains a measurement gap, because no live checkout has been observed during a publication.
