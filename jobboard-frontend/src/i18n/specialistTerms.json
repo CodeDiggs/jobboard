@@ -145,6 +145,10 @@
     {
       "source": "^(?!.*\\b(?:navy|naval|ships?|maritime|marine|vessel)\\b).*\\bfleet\\s+(?:analyst|manager|coordinator|supervisor|administrator|technician|services?)\\b",
       "meaning": "(?:đội xe|phương tiện|xe)"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*(?:dẫn đầu|(?:^|[\\s(])chì(?=$|[\\s),.])))"
     }
   ],
   "en": [

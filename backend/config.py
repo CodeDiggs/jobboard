@@ -13,6 +13,8 @@ class Config:
     TRANSLATION_MODEL_DIR = os.environ.get("JOBBOARD_TRANSLATION_MODEL_DIR")
     if "JOBBOARD_LOCAL_TRANSLATIONS" in os.environ:
         LOCAL_TRANSLATION_ENABLED = os.environ["JOBBOARD_LOCAL_TRANSLATIONS"].lower() in {"1", "true", "yes"}
+    if "JOBBOARD_MACHINE_TRANSLATED_TITLES" in os.environ:
+        MACHINE_TRANSLATED_TITLES = os.environ["JOBBOARD_MACHINE_TRANSLATED_TITLES"].lower() in {"1", "true", "yes"}
     # Off unless both are set: the website then sends translation batches to the private translation
     # service instead of starting the model child in its own memory (IJB-SRE-0217).
     TRANSLATION_SERVICE_URL = os.environ.get("JOBBOARD_TRANSLATION_SERVICE_URL", "").rstrip("/")

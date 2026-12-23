@@ -372,6 +372,47 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(digest("66.2k"), digest("66.3k"))
         self.assertNotEqual(digest("66.2k"), digest("66.2k", rule="Công dân 14 nước được miễn thị thực 45 ngày."))
 
+    def test_swedish_pages_ignore_the_agency_news_list(self):
+        # VISA-20261223-190: Migration Agency pages end with a shared "News"
+        # list. Hashing all of <main> raised reviews when a news item changed.
+        from utils.visa_monitor import snapshot
+        sources = [s for s in GUIDES["SE"]["sources"] if s.get("root_selector") == "div.mv-mitten"]
+        self.assertEqual(len(sources), 9)
+        self.assertTrue(all(s["id"].endswith("-v2") for s in sources))
+        retired = {"se-visitor", "se-long-visit", "se-business-exempt", "se-jobseeker", "se-graduate",
+                   "se-employer-visit", "se-study", "se-employee", "se-employer"}
+        ids = {s["id"] for s in GUIDES["SE"]["sources"]}
+        self.assertFalse(retired & ids)
+        for claim in GUIDES["SE"]["claims"]:
+            self.assertFalse(retired & set(claim["sources"]), claim["id"])
+        for source in sources:
+            body = " ".join([source["anchor"], *source.get("required", []), "{rule}"])
+            page = ('<html><body><main><div class="mv-toppen">Title</div>'
+                    '<div class="mv-mitten"><p>' + body.replace("{", "{{").replace("}", "}}").replace("{{rule}}", "{rule}") +
+                    ' The agency explains the rules for this permit in detail here.</p></div>'
+                    '<div class="mv-botten">News {news}</div></main></body></html>')
+            def digest(news, rule="Salary SEK 34,470."):
+                return snapshot(page.format(news=news, rule=rule), source["anchor"], source["id"],
+                                root_selector=source["root_selector"], required=source.get("required", ()))["digest"]
+            self.assertEqual(digest("2026-12-04 Item"), digest("2026-12-22 Other item"), source["id"])
+            self.assertNotEqual(digest("x"), digest("x", rule="Salary SEK 36,000."), source["id"])
+
+    def test_vietnam_fee_table_ignores_related_article_lists(self):
+        # VISA-20261223-192: the page body has "Đọc nhiều" lists and a
+        # feedback counter; only the article content is hashed now.
+        from utils.visa_monitor import snapshot
+        source = {s["id"]: s for s in GUIDES["VN"]["sources"]}["vn-fees-28-government-table-v2"]
+        page = ('<html><body class="detail-page"><div class="sidebar">Đọc nhiều {side}</div>'
+                '<div class="detail-content afcbc-body"><p>Phí cấp thị thực và các giấy tờ khác</p>'
+                '<p>Cấp thị thực có giá trị một lần {fee} USD/chiếc. Loại có giá trị không quá 90 ngày 50 USD/chiếc.</p>'
+                '<p>Thông tư 28/2026/TT-BTC có hiệu lực thi hành từ ngày 01/4/2026.</p></div>'
+                '<div>Nội dung này, đã nhận được {side} góp ý</div></body></html>')
+        def digest(side, fee="25"):
+            return snapshot(page.format(side=side, fee=fee), source["anchor"], source["id"],
+                            root_selector=source["root_selector"], required=source["required"])["digest"]
+        self.assertEqual(digest("0"), digest("7"))
+        self.assertNotEqual(digest("0"), digest("0", fee="30"))
+
     def test_documented_access_review_releases_only_earlier_refusals(self):
         from utils import visa_monitor
         from utils.visa_monitor import origin_holds, stamp
@@ -1797,6 +1838,110 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn(b"govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
                       self.client.get("/boards/visas/US").data)
 
+    def test_guides_list_the_official_authority_contact(self):
+        # VISA-20261223-191 (John, 23 Dec): users see the visa authority's
+        # published contact. Iceland, Croatia and Austria publish none we could
+        # verify on the authority's own site, and directories don't count.
+        missing = {code for code, guide in GUIDES.items() if not guide.get("contact")}
+        self.assertEqual(missing, {"IS", "HR", "AT"})
+        self.assertFalse([c for c, g in GUIDES.items() if "consular-protection.ec.europa.eu" in g.get("contact", "")])
+        for code, guide in GUIDES.items():
+            if guide.get("contact"):
+                self.assertRegex(guide["contact"], r"^(https://|mailto:)", code)
+        self.assertEqual(GUIDES["TW"]["contact"], "https://www.boca.gov.tw/sp-foof-countrycp-01-8-f4a19-2.html")
+        page = self.client.get("/boards/visas/BE")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"vietnam.diplomatie.belgium.be/en/embassy-and-consulates/embassy-hanoi", page.data)
+        self.assertIn(b"Contact the authority", page.data)
+
+    def test_french_guiana_is_outside_schengen_in_both_languages(self):
+        # VISA-20261223-192: overseas visa, EUR 60 fee, French work rules.
+        gf = {c["topic"]: c for c in GUIDES["GF"]["claims"]}
+        self.assertEqual(set(gf), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        self.assertEqual(len(GUIDES["GF"]["sources"]), 7)
+        self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES["GF"]["sources"]))
+        for topic, en, vi in (("visit", "not of the Schengen area", "không thuộc khu vực Schengen"),
+                              ("visit", "3 months", "3 tháng"),
+                              ("fees", "EUR 60", "60 EUR"), ("fees", "EUR 99", "99 EUR"),
+                              ("study", "964 hours", "964 giờ"),
+                              ("work", "21 May 2025", "21/05/2025")):
+            self.assertIn(en, gf[topic]["text"]["en"])
+            self.assertIn(vi, gf[topic]["text"]["vi"])
+        page = self.client.get("/boards/visas/GF")
+        self.assertEqual(page.status_code, 200)
+        self.assertEqual(page.data.count(b"<article"), 7)
+
+    def test_us_territory_guides_follow_federal_rules_with_local_routes(self):
+        # VISA-20261223-193: PR, VI, GU and MP reuse the U.S. guide; Guam and
+        # the CNMI add the Guam-CNMI waiver (Vietnam not listed), CW-1 and H-2B.
+        for code in ("PR", "VI", "GU", "MP"):
+            guide = GUIDES[code]
+            claims = {c["topic"]: c for c in guide["claims"]}
+            self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
+            self.assertTrue(all(s["monitoring"] == "manual" for s in guide["sources"]), code)
+            self.assertIn(code.lower() + "-ina-definition", claims["visit"]["sources"])
+            self.assertIn("part of the United States", claims["visit"]["text"]["en"])
+            self.assertIn("một phần của Hoa Kỳ", claims["visit"]["text"]["vi"])
+            self.assertIn("USD 185", claims["fees"]["text"]["en"])
+            page = self.client.get("/boards/visas/" + code)
+            self.assertEqual(page.status_code, 200)
+            self.assertEqual(page.data.count(b"<article"), 7)
+        for code in ("GU", "MP"):
+            visit = {c["topic"]: c for c in GUIDES[code]["claims"]}["visit"]
+            self.assertIn("Vietnam is not listed", visit["text"]["en"])
+            self.assertIn("Việt Nam không có trong danh sách", visit["text"]["vi"])
+            self.assertIn("45 days", visit["text"]["en"])
+        mp = {c["topic"]: c for c in GUIDES["MP"]["claims"]}
+        self.assertIn("31 December 2029", mp["work"]["text"]["en"])
+        self.assertIn("31/12/2029", mp["work"]["text"]["vi"])
+        self.assertIn("USD 200", mp["fees"]["text"]["en"])
+        self.assertNotIn("CW-1 classification (", {c["topic"]: c for c in GUIDES["PR"]["claims"]}["work"]["text"]["en"])
+
+    def test_french_caribbean_and_reunion_guides_follow_the_overseas_rules(self):
+        # VISA-20261223-194: same overseas-visa rules and EUR 60 fee as Guiana.
+        for code, name in (("MQ", "Martinique"), ("GP", "Guadeloupe"), ("RE", "Réunion")):
+            claims = {c["topic"]: c for c in GUIDES[code]["claims"]}
+            self.assertEqual(len(claims), 7)
+            self.assertTrue(claims["visit"]["text"]["en"].startswith(name + " is part of France"))
+            self.assertIn("EUR 60", claims["fees"]["text"]["en"])
+            for claim in claims.values():
+                self.assertNotIn("Guiana", claim["text"]["en"])
+                self.assertNotIn("Guyane", claim["text"]["vi"])
+            self.assertEqual(self.client.get("/boards/visas/" + code).data.count(b"<article"), 7)
+
+    def test_swedish_study_maintenance_shows_2026_and_2027_amounts(self):
+        # VISA-20261223-195: MIGRFS 2026:14 sets 18% of the price base amount;
+        # SEK 59,200 (2026) -> 10,656 and SEK 59,600 (2027) -> 10,728.
+        study = {c["id"]: c for c in GUIDES["SE"]["claims"]}["se-study"]
+        for en, vi in (("SEK 10,656 for applications made in 2026", "10.656 SEK cho hồ sơ nộp trong năm 2026"),
+                       ("SEK 10,728 for applications made from 1 January 2027", "10.728 SEK cho hồ sơ nộp từ ngày 01/01/2027"),
+                       ("18% of the price base amount", "18% mức giá cơ sở")):
+            self.assertIn(en, study["text"]["en"])
+            self.assertIn(vi, study["text"]["vi"])
+        self.assertTrue({"se-study-maintenance-rule", "se-price-base-2027"} <= set(study["sources"]))
+        self.assertEqual(round(59600 * 0.18), 10728)
+
+    def test_luxembourg_guide_uses_the_belgian_embassy_route(self):
+        # VISA-20261223-196: Belgium handles Luxembourg visas in Hanoi; visa D
+        # applications go straight to the embassy since 1 October 2026.
+        lu = {c["topic"]: c for c in GUIDES["LU"]["claims"]}
+        self.assertEqual(set(lu), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        for topic, en, vi in (("visit", "Embassy of the Netherlands", "Đại sứ quán Hà Lan"),
+                              ("work", "EUR 65,652 a year", "65.652 EUR mỗi năm"),
+                              ("work", "1 October 2026", "01/10/2026"),
+                              ("study", "15 hours a week", "15 giờ mỗi tuần"),
+                              ("search", "12-month permit", "thẻ 12 tháng"),
+                              ("fees", "EUR 250 (VND 7,750,000)", "250 EUR (7.750.000 đồng)"),
+                              ("fees", "EUR 80", "80 EUR")):
+            self.assertIn(en, lu[topic]["text"]["en"])
+            self.assertIn(vi, lu[topic]["text"]["vi"])
+        sources = {s["id"]: s for s in GUIDES["LU"]["sources"]}
+        self.assertTrue(all(s["monitoring"] == "manual" for s in sources.values()))
+        self.assertTrue(GUIDES["LU"]["contact"].startswith("https://vietnam.diplomatie.belgium.be/"))
+        page = self.client.get("/boards/visas/LU")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("guichet.public.lu", page.get_data(as_text=True))
+
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
         search = nl["nl-search"]
@@ -1806,14 +1951,14 @@ class VisaDirectoryTests(unittest.TestCase):
         for phrase in ("22/05/2026", "ba tháng", "sáu tháng",
                        "bóc lột lao động", "hết hạn giấy phép", "Thẻ Xanh EU"):
             self.assertIn(phrase, search["text"]["vi"])
-        self.assertTrue({"nl-skilled", "nl-single-permit", "nl-blue-card"} <= set(search["sources"]))
+        self.assertTrue({"nl-skilled-v2", "nl-single-permit-v2", "nl-blue-card-v2"} <= set(search["sources"]))
         self.assertIn("accompanying document", nl["nl-work"]["text"]["en"])
         self.assertIn("giấy tờ kèm theo", nl["nl-work"]["text"]["vi"])
         nz = next(c for c in GUIDES["NZ"]["claims"] if c["id"] == "nz-work")
         self.assertIn("cannot charge workers for a job", nz["text"]["en"])
         self.assertIn("không được thu tiền", nz["text"]["vi"])
         self.assertIn("legitimate immigration application fees", nz["text"]["en"])
-        self.assertIn("nz-aewv", nz["sources"])
+        self.assertIn("nz-aewv-v2", nz["sources"])
 
     def test_dutch_2027_required_amounts_in_both_languages(self):
         nl = {c["topic"]: c for c in GUIDES["NL"]["claims"]}
@@ -1851,7 +1996,8 @@ class VisaDirectoryTests(unittest.TestCase):
                          "nl-consular-fees", "nl-visa-fees"):
             self.assertNotIn(original, nl)
             profile_id = "nl-transit-rule-body" if original == "nl-transit" else original + "-body"
-            profile = nl[profile_id]
+            # VISA-20261223-190 re-baselined the consular fee profile after a review.
+            profile = nl.get(profile_id) or nl[profile_id + "-v2"]
             self.assertEqual(profile["root_selector"], "body")
             self.assertTrue(profile["keep_forms"])
             self.assertGreaterEqual(len(profile["required"]), 2)
@@ -1882,12 +2028,12 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual(vn["vn-exemption-325-signed"]["status"], "manual")
         self.assertNotEqual(vn["vn-exemption-325-government"].get("monitoring"), "manual")
         self.assertNotIn("vn-evisa-fees", vn)
-        self.assertIn("vn-fees-28-government-table", vn)
+        self.assertIn("vn-fees-28-government-table-v2", vn)
         for key in ("vn-fees-28-signed", "vn-digital-citizen-fees-117",
                     "vn-exemption-mofa-prague"):
             self.assertEqual(vn[key]["status"], "manual")
         self.assertNotEqual(vn["vn-exemptions-v3"].get("monitoring"), "manual")
-        self.assertNotEqual(vn["vn-fees-28-government-table"].get("monitoring"), "manual")
+        self.assertNotEqual(vn["vn-fees-28-government-table-v2"].get("monitoring"), "manual")
         claims = {claim["id"]: claim for claim in GUIDES["VN"]["claims"]}
         fees = claims["vn-fees"]
         self.assertEqual(fees["locators"]["vn-fees-28-signed"]["fragment"], "#page=8")

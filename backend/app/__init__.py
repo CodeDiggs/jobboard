@@ -15,6 +15,10 @@ def create_app(config=None):
     if config:
         app.config.update(config)
     app.config.setdefault("LOCAL_TRANSLATION_ENABLED", not app.testing)
+    # Model-translated job titles were wrong in 44 of 99 live Vietnamese cards
+    # (IJB-TR-0197). The site shows reviewed wording or the published title
+    # unless JOBBOARD_MACHINE_TRANSLATED_TITLES=true. Tests keep the model path.
+    app.config.setdefault("MACHINE_TRANSLATED_TITLES", app.testing)
     if not app.config["SQLALCHEMY_DATABASE_URI"]:
         app.config["SQLALCHEMY_DATABASE_URI"] = private_database(app.instance_path)
     catalog = make_url(app.config["SQLALCHEMY_DATABASE_URI"])
