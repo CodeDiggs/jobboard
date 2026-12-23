@@ -1942,6 +1942,31 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual(page.status_code, 200)
         self.assertIn("guichet.public.lu", page.get_data(as_text=True))
 
+    def test_malta_and_peru_guides_cover_permits_and_visa_rules(self):
+        # VISA-20261223-197: Malta via VFS in Vietnam and the employer-led single
+        # permit; Peru's 12 Nov 2026 table gives Vietnam no visa exemption.
+        for code in ("MT", "PE"):
+            claims = {c["topic"]: c for c in GUIDES[code]["claims"]}
+            self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
+            self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES[code]["sources"]))
+            self.assertEqual(self.client.get("/boards/visas/" + code).data.count(b"<article"), 7)
+        mt = {c["topic"]: c for c in GUIDES["MT"]["claims"]}
+        for topic, en, vi in (("visit", "VFS Global in Hanoi and Ho Chi Minh City", "VFS Global tại Hà Nội và TP. Hồ Chí Minh"),
+                              ("fees", "EUR 600", "600 EUR"),
+                              ("study", "20 hours a week", "20 giờ mỗi tuần"),
+                              ("work", "within 180 days", "trong vòng 180 ngày"),
+                              ("search", "pre-departure course", "khóa học trước khi xuất cảnh")):
+            self.assertIn(en, mt[topic]["text"]["en"])
+            self.assertIn(vi, mt[topic]["text"]["vi"])
+        pe = {c["topic"]: c for c in GUIDES["PE"]["claims"]}
+        for topic, en, vi in (("visit", "no visa exemption for tourism", "không miễn thị thực du lịch"),
+                              ("visit", "183 days", "183 ngày"),
+                              ("work", "at least one year", "ít nhất một năm"),
+                              ("fees", "S/ 58.80", "58,80 sol")):
+            self.assertIn(en, pe[topic]["text"]["en"])
+            self.assertIn(vi, pe[topic]["text"]["vi"])
+        self.assertTrue(GUIDES["PE"]["contact"].startswith("https://www.gob.pe/institucion/seccion-consular-republica-de-vietnam/"))
+
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
         search = nl["nl-search"]

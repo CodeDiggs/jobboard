@@ -8800,5 +8800,366 @@
         "locators": {}
       }
     ]
+  },
+  "MT": {
+    "verified": "2026-12-23",
+    "checker": "https://identita.gov.mt/central-visa-unit-sec-page-schengen-visa/",
+    "contact": "https://identita.gov.mt/central-visa-unit-main-page/",
+    "attribution": {
+      "name": "Identità (Government of Malta), Central Visa Unit and Expatriates Unit, and EUR-Lex — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced. EU content is reused under the Commission's reuse policy with attribution.",
+      "url": "https://identita.gov.mt/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "mt-schengen",
+        "url": "https://identita.gov.mt/central-visa-unit-sec-page-schengen-visa/",
+        "heading": "Identità Central Visa Unit — Schengen visa",
+        "anchor": "90 days in any 180 days",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-representation",
+        "url": "https://identita.gov.mt/wp-content/uploads/2025/09/VISA-Representation-Agreements.pdf",
+        "heading": "Identità — visa representation agreements (PDF, September 2025): Vietnam via VFS in Hanoi and Ho Chi Minh City",
+        "anchor": "Vietnam, Hanoi",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-long-stay",
+        "url": "https://identita.gov.mt/central-visa-unit-national-visa-long-stay-visa/",
+        "heading": "Identità — long-stay (D) visa policy, version 2.0",
+        "anchor": "Long-stay visa (D Visa)",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-sp-eligible",
+        "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/who-is-eligible/",
+        "heading": "Identità Expatriates Unit — single permit: who is eligible",
+        "anchor": "Approval in Principle",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-sp-apply",
+        "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/",
+        "heading": "Identità Expatriates Unit — applying for a single permit (fees)",
+        "anchor": "First time Single Permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-sp-processing",
+        "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/application-processing-period/",
+        "heading": "Identità Expatriates Unit — single permit processing period",
+        "anchor": "four (4) months",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-sp-course",
+        "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/expatriates-unit-single-permit-pre-departure-course/",
+        "heading": "Identità Expatriates Unit — mandatory pre-departure course for first-time single permit applicants (from January 2026)",
+        "anchor": "Pre-Departure Course",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-student-long",
+        "url": "https://identita.gov.mt/central-visa-unit-student-visa-courses-exceeding-90-days/",
+        "heading": "Identità Central Visa Unit — student visa for courses exceeding 90 days",
+        "anchor": "National Long Stay Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-student-work",
+        "url": "https://identita.gov.mt/central-visa-unit-student-visa-employment/",
+        "heading": "Identità Central Visa Unit — employment of students",
+        "anchor": "20 hours per week",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-visa-fees",
+        "url": "https://identita.gov.mt/wp-content/uploads/2026/12/Visa-Fees_1.pdf",
+        "heading": "Identità Central Visa Unit — visa fees (PDF, version 1 dated 30.11.2026)",
+        "anchor": "Student National Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EUR-Lex — EU Visa Code, Regulation (EC) No 810/2009 (consolidated text)",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "mt-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Malta is in the Schengen area. Vietnamese citizens need a Schengen visa (type C) for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. In Vietnam, Malta's visa applications are handled by the external service provider VFS Global in Hanoi and Ho Chi Minh City. Apply to Malta only if it is your main destination.",
+          "vi": "Malta thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen (loại C) để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ 180 ngày nào, tính chung cho cả khu vực Schengen. Tại Việt Nam, hồ sơ thị thực Malta được nhận qua đơn vị dịch vụ VFS Global tại Hà Nội và TP. Hồ Chí Minh. Chỉ nộp hồ sơ cho Malta nếu đây là điểm đến chính của bạn."
+        },
+        "sources": [
+          "mt-schengen",
+          "mt-representation"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-business",
+        "topic": "business",
+        "text": {
+          "en": "Meetings and other short business visits use the Schengen visa. To work for a company in Malta, even for a short time, you need a permit that the employer applies for: the single permit covers jobs of more than 6 months. A single permit only lets you work for the named employer, in the named job and inside Malta.",
+          "vi": "Họp và các chuyến công tác ngắn khác dùng thị thực Schengen. Muốn làm việc cho một công ty ở Malta, dù chỉ trong thời gian ngắn, bạn cần giấy phép do công ty xin: giấy phép đơn (single permit) áp dụng cho công việc trên 6 tháng. Giấy phép đơn chỉ cho phép bạn làm cho đúng công ty, đúng vị trí đã đăng ký và trong lãnh thổ Malta."
+        },
+        "sources": [
+          "mt-schengen",
+          "mt-sp-apply",
+          "mt-sp-eligible"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-search",
+        "topic": "search",
+        "text": {
+          "en": "Malta has no job-seeker visa, and a Schengen visa does not allow work. You cannot apply for a single permit yourself: a company registered in Malta and with Jobsplus must offer you a job and apply online for you. Since January 2026, first-time applicants must also pass a pre-departure course with an online English interview, and tourism and hospitality jobs also need a Skills Pass.",
+          "vi": "Malta không có thị thực tìm việc, và thị thực Schengen không cho phép làm việc. Bạn không thể tự nộp đơn xin giấy phép đơn: một công ty đăng ký tại Malta và với Jobsplus phải mời bạn làm việc và nộp đơn trực tuyến thay bạn. Từ tháng 01/2026, người xin lần đầu còn phải hoàn thành khóa học trước khi xuất cảnh, có phỏng vấn tiếng Anh trực tuyến, và công việc ngành du lịch, khách sạn còn cần chứng chỉ Skills Pass."
+        },
+        "sources": [
+          "mt-sp-eligible",
+          "mt-sp-course"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Malta applies the EU airport transit rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but check with VFS or your airline before you fly. If you leave the international transit area, you need a Schengen visa.",
+          "vi": "Malta áp dụng quy định quá cảnh sân bay của EU. Việt Nam không có trong danh sách chung của EU về các quốc tịch cần thị thực quá cảnh sân bay, nhưng bạn vẫn nên hỏi VFS hoặc hãng bay trước khi đi. Nếu ra khỏi khu vực quá cảnh quốc tế, bạn cần thị thực Schengen."
+        },
+        "sources": [
+          "mt-eu-visa-code",
+          "mt-schengen"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-study",
+        "topic": "study",
+        "text": {
+          "en": "Courses of more than 90 days need a national long-stay visa (type D), applied for at an authorised external service provider. Students in a full-time course leading to a higher education qualification recognised by MQRIC may work up to 20 hours a week from their first year, once they have a residence permit and a work permit; Jobsplus sets the conditions.",
+          "vi": "Khóa học trên 90 ngày cần thị thực dài hạn quốc gia (loại D), nộp tại đơn vị dịch vụ được ủy quyền. Sinh viên học toàn thời gian chương trình lấy bằng đại học được MQRIC công nhận có thể làm thêm tối đa 20 giờ mỗi tuần từ năm thứ nhất, sau khi có thẻ cư trú và giấy phép lao động; Jobsplus đặt ra các điều kiện."
+        },
+        "sources": [
+          "mt-student-long",
+          "mt-student-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-work",
+        "topic": "work",
+        "text": {
+          "en": "For a job of more than 6 months, the employer applies online for a single permit, which combines the employment licence and the residence permit. You confirm the details through a link sent to you. The law allows 4 months for a decision, but Identità says it takes about 2 months on average. If it is approved, you receive an Approval in Principle letter and must apply for the D visa within 180 days. The letter does not let you start work: after arriving, book your biometrics appointment, and you may work once the process is finished.",
+          "vi": "Với công việc trên 6 tháng, công ty nộp đơn trực tuyến xin giấy phép đơn, gồm cả giấy phép lao động và thẻ cư trú. Bạn xác nhận thông tin qua đường liên kết được gửi đến. Luật cho phép xét trong 4 tháng, nhưng Identità cho biết trung bình mất khoảng 2 tháng. Nếu được chấp thuận, bạn nhận thư chấp thuận nguyên tắc (Approval in Principle) và phải xin thị thực D trong vòng 180 ngày. Thư này chưa cho phép bạn bắt đầu làm việc: sau khi đến, bạn đặt lịch lấy sinh trắc học, và chỉ được làm việc khi hoàn tất thủ tục."
+        },
+        "sources": [
+          "mt-sp-apply",
+          "mt-sp-eligible",
+          "mt-sp-processing"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Identità lists EUR 600 for a first single permit and EUR 150 a year for a renewal. The fees are not refunded even if the application is refused. Its visa fee table (dated 30 November 2026) gives a standard fee of EUR 150 for an employment D visa and EUR 100 for a student D visa. The premium service for applicants from countries without a Maltese mission costs EUR 300, or EUR 270 for students. The service provider may add its own charge.",
+          "vi": "Identità niêm yết phí giấy phép đơn lần đầu là 600 EUR và phí gia hạn là 150 EUR mỗi năm. Phí không được hoàn lại kể cả khi hồ sơ bị từ chối. Bảng phí thị thực của cơ quan này (ngày 30/11/2026) ghi phí chuẩn 150 EUR cho thị thực D lao động và 100 EUR cho thị thực D du học. Dịch vụ cao cấp dành cho người nộp từ nước không có cơ quan đại diện của Malta có phí 300 EUR, hoặc 270 EUR đối với sinh viên. Đơn vị dịch vụ có thể thu thêm phí riêng."
+        },
+        "sources": [
+          "mt-sp-apply",
+          "mt-visa-fees",
+          "mt-long-stay"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "PE": {
+    "verified": "2026-12-23",
+    "checker": "https://www.gob.pe/institucion/seccion-consular-republica-de-vietnam/pages/116468-solicitud-de-visa-de-turista-en-linea",
+    "contact": "https://www.gob.pe/institucion/seccion-consular-republica-de-vietnam/contacto-y-numeros-de-emergencias",
+    "attribution": {
+      "name": "Plataforma del Estado Peruano (gob.pe): Ministry of Foreign Affairs of Peru and Superintendencia Nacional de Migraciones — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced.",
+      "url": "https://www.gob.pe/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "pe-visa-table",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/10954395/2315744-requerimientos-y-exoneracion-de-visas-para-ciudadanos-extranjeros-que-cuenten-con-pasaportes-ordinarios.pdf?v=1794496901",
+        "heading": "Ministry of Foreign Affairs of Peru — visa requirements and exemptions for ordinary passports (PDF, published 12 November 2026)",
+        "anchor": "Vietnam",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-visa-table-page",
+        "url": "https://www.gob.pe/institucion/rree/informes-publicaciones/2315744-requerimientos-de-visa-pa",
+        "heading": "Ministry of Foreign Affairs of Peru — publication page for the visa requirements table",
+        "anchor": "Requerimientos y exoneración de visas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-tourist-vietnam",
+        "url": "https://www.gob.pe/institucion/seccion-consular-republica-de-vietnam/pages/116468-solicitud-de-visa-de-turista-en-linea",
+        "heading": "Consular Section of the Embassy of Peru in Vietnam — online tourist visa application (updated 18 August 2026)",
+        "anchor": "183",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-tourist-general",
+        "url": "https://www.gob.pe/36240-solicitar-visa-de-turista-para-ingresar-al-peru",
+        "heading": "gob.pe — apply for a tourist visa to enter Peru (updated 28 September 2026)",
+        "anchor": "183 días",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-worker",
+        "url": "https://www.gob.pe/12877-solicitar-calidad-migratoria-para-trabajador-residente",
+        "heading": "Migraciones — resident worker immigration status (updated 17 June 2024)",
+        "anchor": "trabajador residente",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-temp-worker",
+        "url": "https://www.gob.pe/12917-solicitud-de-visa-temporal-segun-calidad-migratoria-solicitar-calidad-migratoria-para-trabajador-temporal",
+        "heading": "Migraciones — temporary worker immigration status (updated 26 June 2024)",
+        "anchor": "trabajador temporal",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-student",
+        "url": "https://www.gob.pe/12881-solicitar-calidad-migratoria-de-formacion-residente",
+        "heading": "Migraciones — resident status for education and training (updated 17 June 2024)",
+        "anchor": "formación residente",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "pe-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Vietnamese citizens need a visa to visit Peru: the Foreign Ministry's table (12 November 2026) gives Vietnam no visa exemption for tourism. Apply online through the e-SAMI system to the Consular Section of the Embassy of Peru in Vietnam at least 15 working days before you travel. You need proof that you live in Vietnam, a passport valid for 6 months from entry, a return ticket, a hotel booking or legalised invitation, and 3 months of bank statements with an employment contract. If your file is accepted, you are invited to an interview, and the visa can be issued within 5 working days after a favourable interview. A tourist visa allows up to 183 days within 12 months, and the officer at entry decides your actual stay.",
+          "vi": "Công dân Việt Nam cần thị thực để đến Peru: bảng của Bộ Ngoại giao Peru (ngày 12/11/2026) không miễn thị thực du lịch cho Việt Nam. Bạn nộp đơn trực tuyến qua hệ thống e-SAMI tới Phòng Lãnh sự Đại sứ quán Peru tại Việt Nam, ít nhất 15 ngày làm việc trước chuyến đi. Bạn cần giấy tờ chứng minh đang cư trú tại Việt Nam, hộ chiếu còn hạn 6 tháng tính từ ngày nhập cảnh, vé khứ hồi, đặt phòng khách sạn hoặc thư mời đã hợp pháp hóa, cùng sao kê ngân hàng 3 tháng và hợp đồng lao động. Nếu hồ sơ đạt, bạn được mời phỏng vấn, và thị thực có thể được cấp trong 5 ngày làm việc sau khi phỏng vấn thuận lợi. Thị thực du lịch cho lưu trú tối đa 183 ngày trong 12 tháng, và nhân viên cửa khẩu quyết định số ngày thực tế."
+        },
+        "sources": [
+          "pe-visa-table",
+          "pe-tourist-vietnam",
+          "pe-tourist-general"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-business",
+        "topic": "business",
+        "text": {
+          "en": "The Foreign Ministry's table also gives Vietnamese citizens no visa exemption for business trips. Ask the consular section which visa fits your trip before you travel. Paid work in Peru needs a worker immigration status from Migraciones, based on a contract with the employer.",
+          "vi": "Bảng của Bộ Ngoại giao Peru cũng không miễn thị thực công tác cho công dân Việt Nam. Hãy hỏi phòng lãnh sự loại thị thực phù hợp trước khi đi. Làm việc có lương tại Peru cần tư cách cư trú lao động do Migraciones cấp, dựa trên hợp đồng với công ty."
+        },
+        "sources": [
+          "pe-visa-table",
+          "pe-worker"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-search",
+        "topic": "search",
+        "text": {
+          "en": "Peru has no job-seeker visa, and a tourist visa is for leisure, not work. You apply for worker status from outside Peru once you have a contract. For resident worker status, the contract must last at least one year and normally be approved by the labour authority. Contracts shorter than a year, or with a trial period, go through the temporary worker route instead.",
+          "vi": "Peru không có thị thực tìm việc, và thị thực du lịch chỉ dùng để tham quan, không dùng để làm việc. Bạn xin tư cách lao động khi đang ở ngoài Peru và đã có hợp đồng. Với tư cách lao động thường trú, hợp đồng phải có thời hạn ít nhất một năm và thường phải được cơ quan quản lý lao động phê duyệt. Hợp đồng dưới một năm hoặc có thời gian thử việc sẽ đi theo diện lao động tạm thời."
+        },
+        "sources": [
+          "pe-worker",
+          "pe-temp-worker",
+          "pe-tourist-general"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-transit",
+        "topic": "transit",
+        "text": {
+          "en": "The Foreign Ministry's table gives Vietnamese citizens no exemption for the short 2-day transit entry (transeúnte) either. If your route connects in Lima, ask your airline and the consular section whether you need a visa before you fly.",
+          "vi": "Bảng của Bộ Ngoại giao Peru cũng không miễn thị thực nhập cảnh quá cảnh ngắn 2 ngày (transeúnte) cho công dân Việt Nam. Nếu hành trình nối chuyến tại Lima, hãy hỏi hãng bay và phòng lãnh sự xem bạn có cần thị thực không trước khi bay."
+        },
+        "sources": [
+          "pe-visa-table"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-study",
+        "topic": "study",
+        "text": {
+          "en": "For studies of at least one year at an institution recognised by Peru, apply online to Migraciones from outside Peru for resident status for education and training. You need proof of enrolment, a sworn statement of financial means, and a certificate of no criminal record. Documents issued abroad must be legalised or apostilled and translated into Spanish. Migraciones replies by email within 30 working days.",
+          "vi": "Với khóa học ít nhất một năm tại cơ sở được Peru công nhận, bạn nộp đơn trực tuyến tới Migraciones khi đang ở ngoài Peru để xin tư cách cư trú diện học tập (formación). Bạn cần giấy xác nhận nhập học, bản cam kết về khả năng tài chính và phiếu lý lịch tư pháp. Giấy tờ cấp ở nước ngoài phải được hợp pháp hóa hoặc apostille và dịch sang tiếng Tây Ban Nha. Migraciones trả lời qua email trong vòng 30 ngày làm việc."
+        },
+        "sources": [
+          "pe-student"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-work",
+        "topic": "work",
+        "text": {
+          "en": "To work in Peru, apply from outside the country for worker status from Migraciones. Resident worker status needs a contract of at least one year, dated within 30 days and approved by the labour authority, a sworn statement from the employer's legal representative, and a certificate of no criminal record covering the last 5 years. Migraciones answers online within 30 calendar days. Temporary worker status is for shorter contracts: it is applied for in person in Lima, also needs an Interpol certificate, and is decided within 30 working days.",
+          "vi": "Muốn làm việc tại Peru, bạn xin tư cách lao động từ Migraciones khi đang ở ngoài Peru. Tư cách lao động thường trú cần hợp đồng có thời hạn ít nhất một năm, lập trong vòng 30 ngày và được cơ quan quản lý lao động phê duyệt, bản cam kết của người đại diện pháp luật của công ty, và phiếu lý lịch tư pháp cho 5 năm gần nhất. Migraciones trả lời trực tuyến trong vòng 30 ngày theo lịch. Tư cách lao động tạm thời dành cho hợp đồng ngắn hơn: hồ sơ nộp trực tiếp tại Lima, cần thêm giấy chứng nhận của Interpol, và có kết quả trong 30 ngày làm việc."
+        },
+        "sources": [
+          "pe-worker",
+          "pe-temp-worker"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Migraciones charges S/ 58.80 to process a worker or student status application, paid at Banco de la Nación or online with code 07567. For a tourist visa, the consular section in Vietnam sends the payment order by email when you ask to apply. The payment is not refunded, even if the visa is refused.",
+          "vi": "Migraciones thu 58,80 sol để xử lý hồ sơ xin tư cách lao động hoặc học tập, nộp tại Banco de la Nación hoặc trực tuyến với mã 07567. Với thị thực du lịch, phòng lãnh sự tại Việt Nam gửi lệnh thanh toán qua email khi bạn đề nghị nộp đơn. Khoản phí này không được hoàn lại, kể cả khi bị từ chối thị thực."
+        },
+        "sources": [
+          "pe-worker",
+          "pe-student",
+          "pe-tourist-vietnam",
+          "pe-tourist-general"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }
