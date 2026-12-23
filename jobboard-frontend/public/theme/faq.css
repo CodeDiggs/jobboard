@@ -40,6 +40,9 @@
 .faq-topics a { padding: .45rem .65rem; min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
 .faq-category { background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; margin: .85rem 0; padding: .3rem .85rem .7rem; overflow-wrap: anywhere; scroll-margin-top: 1rem; }
 .faq-category > summary { font-weight: 700; padding: .7rem .15rem; }
+/* Topic links target this marker so a collapsed category reopens. Keep it at the category's top so the heading stays in view. */
+.faq-category { position: relative; }
+.faq-start { position: absolute; top: 0; scroll-margin-top: 1rem; }
 .faq-category > summary h2 { display: inline; font-size: clamp(1.1rem, 4vw, 1.4rem); }
 .faq-topics a, .faq-category > summary { scroll-margin-block-start: 1rem; }
 .faq-back { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .25rem .15rem; }
@@ -52,6 +55,8 @@ summary:focus-visible, button:focus-visible, select:focus-visible { outline: 3px
 .faq-answer p { color: var(--ink); }
 .faq-notice { margin-top: 1.4rem; }
 .faq-footer { padding-top: 1rem; text-align: center; }
+/* Give stand-alone links a comfortable touch target on phones. */
+.faq-answer a, .faq-notice a, .faq-footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .15rem; }
 @media (max-width: 480px) {
   header form { margin-inline-start: 0; }
   .faq-language { width: 100%; }

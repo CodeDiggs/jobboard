@@ -45,7 +45,8 @@
     {% for section in sections %}
     <details class="faq-category" id="{{ section.id }}" open>
       {# Linking inside a question can expand its answer. Target the category control. #}
-      <summary id="{{ section.id }}-start"><h2>{{ section.title[content_language] }}</h2></summary>
+      <summary><h2>{{ section.title[content_language] }}</h2></summary>
+      <span class="faq-start" id="{{ section.id }}-start"></span>
       {% for item in section['items'] %}
       <details class="faq-question" id="{{ item.id }}">
         <summary>{{ item.q[content_language] }}</summary>

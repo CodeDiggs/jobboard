@@ -179,7 +179,11 @@ class FAQTests(unittest.TestCase):
                     topic = doc.select_one(f'.faq-topics a#topic-{section["id"]}')
                     self.assertIsNotNone(topic)
                     heading = category.find("summary", recursive=False)
-                    self.assertEqual(topic["href"], "#" + heading["id"])
+                    # Target the start of the category body, not a question or the summary.
+                    start = heading.find_next_sibling()
+                    self.assertEqual(start.name, "span")
+                    self.assertEqual(start.get("id"), section["id"] + "-start")
+                    self.assertEqual(topic["href"], "#" + start["id"])
                     self.assertEqual(topic.get_text(strip=True), heading.get_text(strip=True))
                     back = category.select_one(".faq-back")
                     self.assertEqual(back["href"], "#" + topic["id"])
