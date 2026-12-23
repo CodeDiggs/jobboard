@@ -22,6 +22,7 @@ from utils.published_fields import EMPLOYER_PASSAGES, published_description, pub
 from utils.site_language import CATALOGS, LANGUAGES, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
 from utils.school_titles import school_title
+from utils.title_qualifiers import qualified_role_title
 from utils.swedish_assignments import (CARE_UNITS, COUNTY_NAMES, assignment_heading, care_unit, clinical_social_work, location_label,
                                       needs_relief_context, regional_assignment, relief_assignment, seasonal_assignment,
                                       swedish_countries, workplace_name)
@@ -1077,7 +1078,7 @@ def fixed_translation(field, target):
             role = reviewed_occupation(role_field, target)
             if role is not None:
                 value = plan.render(field.text, role, target)
-        return value
+        return value if value is not None else qualified_role_title(field, target)
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':
