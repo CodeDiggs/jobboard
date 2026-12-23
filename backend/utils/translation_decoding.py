@@ -1,7 +1,7 @@
 """Validate one native model leg, with bounded retries for identifiable decoder errors."""
 import re
 from utils.translation_constraints import TOKEN, decode_model_bytes
-from utils.translation_text import TECHNICAL_CODE, plausible_output, same_wording
+from utils.translation_text import TECHNICAL_CODE, fact_matches, plausible_output, same_wording
 
 UNEXPECTED_MARK = re.compile(r"\[\s*(?:<0x2[Bb]>|\+)\s*\]")
 LATIN_BOUNDARY = r"(?<![A-Za-z0-9_])(?:{})(?![A-Za-z0-9_])"
@@ -21,13 +21,28 @@ def substitute_pattern(values):
     return re.compile(LATIN_BOUNDARY.format("|".join(map(re.escape, sorted(values, key=len, reverse=True)))))
 
 
+RETRY_LITERAL_CODES = frozenset(("AWS", "CI/CD"))
+
+
+def retry_codes(source):
+    # Only retry explicitly reviewed whole protected tokens. Do not mask a
+    # substring of a publisher URL or a longer word containing that spelling.
+    protected = {}
+    for match in fact_matches(source):
+        if match[0] in RETRY_LITERAL_CODES:
+            protected.setdefault(match[0], []).append(match.span())
+    literals = [code for code, spans in protected.items()
+                if [m.span() for m in substitute_pattern([code]).finditer(source)] == spans]
+    return TECHNICAL_CODE.findall(source) + literals + NUMERIC_REFERENCE.findall(source)
+
+
 def retry_spellings(engine, source, target, literals):
     # Retry names in their actual publisher spelling. Use unused markers for
     # technical codes, which a decoder may otherwise drop or invent an expansion for.
     mapping = {marker: spelling for marker, spelling in literals if marker in TOKEN.findall(source)}
     used = {int(token[3:]) for token in TOKEN.findall(source)}
     number = max(used, default=-1) + 1
-    for code in dict.fromkeys(TECHNICAL_CODE.findall(source) + NUMERIC_REFERENCE.findall(source)):
+    for code in dict.fromkeys(retry_codes(source)):
         mapping[code] = f"XQZ{number}"
         number += 1
     if not mapping or len(set(mapping.values())) != len(mapping) or any(v in source for v in mapping.values()):
@@ -78,7 +93,7 @@ def translate_line(engine, source, target, literals=()):
     raw = engine.translate_long(source)
     if value := validated(raw, source, target):
         return value
-    if literals or TECHNICAL_CODE.search(source) or NUMERIC_REFERENCE.search(source):
+    if literals or retry_codes(source):
         if value := retry_spellings(engine, source, target, literals):
             return value
     if UNEXPECTED_MARK.search(raw) and not UNEXPECTED_MARK.search(source):

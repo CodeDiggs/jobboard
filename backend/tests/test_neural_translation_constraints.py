@@ -123,6 +123,180 @@ class TranslationInputTests(unittest.TestCase):
         model.translate_long.side_effect = ['Le prestataire embauche.', 'Le client recrute.']
         self.assertIsNone(translate_line(model, 'XQZ0 is hiring.', 'fr', (('XQZ0', 'Björk AB'),)))
 
+    def test_retry_restores_reviewed_cloud_and_delivery_codes(self):
+        # Issue #171: AWS and CI/CD are protected facts but were not retried.
+        source = 'We maintain AWS and CI/CD.'
+        model = Mock()
+        model.translate_long.side_effect = ['Chúng tôi duy trì hạ tầng.', 'Chúng tôi duy trì XQZ0 và XQZ1.']
+        self.assertEqual(translate_line(model, source, 'vi'), 'Chúng tôi duy trì AWS và CI/CD.')
+        self.assertEqual(model.translate_long.call_args_list[1].args[0], 'We maintain XQZ0 and XQZ1.')
+        model = Mock()
+        model.translate_long.side_effect = ['Chúng tôi duy trì AWS và CI/CD.']
+        self.assertEqual(translate_line(model, source, 'vi'), 'Chúng tôi duy trì AWS và CI/CD.')
+        self.assertEqual(model.translate_long.call_count, 1)
+        for text, reply, expected in (
+                ('Experience with AWS is required.', 'Yêu cầu kinh nghiệm với XQZ0.', 'Yêu cầu kinh nghiệm với AWS.'),
+                ('You will own CI/CD.', 'Bạn sẽ phụ trách XQZ0.', 'Bạn sẽ phụ trách CI/CD.'),
+                ('AWS teams and AWS budgets.', 'Các nhóm XQZ0 và ngân sách XQZ0.', 'Các nhóm AWS và ngân sách AWS.')):
+            model = Mock()
+            model.translate_long.side_effect = ['Không có mã.', reply]
+            with self.subTest(text=text):
+                self.assertEqual(translate_line(model, text, 'vi'), expected)
+
+    def test_retry_rejects_lost_or_invented_cloud_and_delivery_codes(self):
+        source = 'We maintain AWS and CI/CD.'
+        for reply in ('Chúng tôi duy trì XQZ0.', 'Chúng tôi duy trì XQZ0 và XQZ0.',
+                      'Chúng tôi duy trì XQZ9 và XQZ1.', 'Chúng tôi duy trì xqz0 và XQZ1.',
+                      'Chúng tôi duy trì XQZ0và XQZ1.', 'Chúng tôi duy trì XQZ0, XQZ1 và SQL.'):
+            model = Mock()
+            model.translate_long.side_effect = ['Chúng tôi duy trì hạ tầng.', reply]
+            with self.subTest(reply=reply):
+                self.assertIsNone(translate_line(model, source, 'vi'))
+
+    def test_cloud_codes_inside_words_and_publisher_links_are_not_masked(self):
+        from utils.translation_decoding import retry_codes
+        for text in ('AWSome tooling.', 'Read https://example.org/AWS/jobs today.',
+                     'AWS docs at https://example.org/AWS/jobs today.'):
+            with self.subTest(text=text):
+                self.assertNotIn('AWS', retry_codes(text))
+        self.assertEqual(retry_codes('We maintain AWS and CI/CD.')[-2:], ['AWS', 'CI/CD'])
+
+    def test_invented_legal_form_or_language_label_is_rejected(self):
+        # Live German outputs on December 23, 2026 (usajobs 183160, werkennl 216408).
+        invented = (
+            ('CYS Facility Director NF-04', 'CYS Facility Director NF-04 GmbH', 'de'),
+            ('Medior/Senior Test Automation Engineer (Java)',
+             'Medior/Senior Test Automation Engineer (Java) (englisch)', 'de'),
+            ('Project Manager', 'Projektleiter (Ltd.)', 'de'),
+            ('Software developer', 'ソフトウェア開発者（英語）', 'ja'),
+            ('Kundtjänstmedarbetare', 'Nhân viên chăm sóc khách hàng (tiếng Anh)', 'vi'),
+        )
+        for source, value, target in invented:
+            with self.subTest(value=value):
+                self.assertFalse(plausible_output(source, value, target))
+        kept = (
+            ('Accountant at Siemens GmbH', 'Buchhalter bei Siemens GmbH', 'de'),
+            ('Lärare i engelska (English)', 'Englischlehrer (English)', 'de'),
+            ('Data analyst (English speaking)', 'Datenanalyst (englischsprachig)', 'de'),
+            ('Incident manager', 'Incident-Manager', 'de'),
+            ('Teacher of English', 'Englischlehrer', 'de'),
+        )
+        for source, value, target in kept:
+            with self.subTest(value=value):
+                self.assertTrue(plausible_output(source, value, target))
+
+    def test_swedish_wanted_headline_keeps_who_is_hiring(self):
+        # Live outputs on December 23, 2026 (platsbanken 169675, 169649, 217706).
+        thai = 'Svensktalande Säljare/Bokare sökes till Thailand!'
+        inverted = (
+            (thai, 'Schwedischsprachiger Verkäufer/Booker wollte nach Thailand!', 'de'),
+            (thai, '¡El vendedor de habla sueca/Booker quería a Tailandia!', 'es'),
+            (thai, 'スウェーデン語を話す販売業者/ブッカーはタイに希望しました!', 'ja'),
+            ('Svensktalande Säljare/Bokare sökes till Bangkok Thailand',
+             'スウェーデン語を話す販売業者/ブッカーがバンコク・タイを探していた', 'ja'),
+            ('Assistent sökes till trevlig kvinna i Bälinge', 'アシスタントはベリンゲで親切な女性を探していた', 'ja'),
+            (thai, 'Người bán hàng nói tiếng Thụy Điển/Booker đã muốn đến Thái Lan!', 'vi'),
+        )
+        for source, value, target in inverted:
+            with self.subTest(value=value):
+                self.assertFalse(plausible_output(source, value, target))
+        kept = (
+            ('Svensktalande Säljare/Bokare sökes till Chian Mai, Thailand',
+             'Schwedischsprachiger Verkäufer/Booker gesucht für Chian Mai, Thailand', 'de'),
+            ('Svensktalande Säljare/Bokare sökes till Bangkok Thailand',
+             'Vendedor de habla sueca/Booker buscado para Bangkok Tailandia', 'es'),
+            ('Assistent sökes till trevlig kvinna i Bälinge', 'Assistentin für nette Frau in Bälinge gesucht', 'de'),
+            (thai, 'タイでスウェーデン語を話す販売員/予約担当者を募集！', 'ja'),
+            (thai, 'Tuyển nhân viên bán hàng/đặt chỗ nói tiếng Thụy Điển tại Thái Lan!', 'vi'),
+            (thai, '在泰国招聘会说瑞典语的销售/预订人员！', 'zh-Hans'),
+            ('Svensktalande Säljare/Bokare till Hua Hin Thailand',
+             'Schwedischsprachiger Verkäufer/Booker nach Hua Hin Thailand', 'de'),
+        )
+        for source, value, target in kept:
+            with self.subTest(value=value):
+                self.assertTrue(plausible_output(source, value, target))
+
+    def test_english_wanted_headline_keeps_who_is_hiring(self):
+        # Live Vietnamese on December 23, 2026 (platsbanken 137484, 137485).
+        painters = 'Experienced Painters Wanted - Permanent Full Time Employment in Denmark'
+        self.assertFalse(plausible_output(
+            painters, 'Họa sĩ có kinh nghiệm muốn - Việc làm toàn thời gian vĩnh viễn ở Đan Mạch', 'vi'))
+        self.assertTrue(plausible_output(
+            painters, 'Tuyển thợ sơn có kinh nghiệm - Việc làm toàn thời gian cố định tại Đan Mạch', 'vi'))
+        self.assertFalse(plausible_output('We Are Hiring Two Woodworking Machinists',
+                                          'Chúng Tôi Đang Thuê Hai Thợ Máy Chế Biến Gỗ', 'vi'))
+        self.assertTrue(plausible_output('We Are Hiring Two Woodworking Machinists',
+                                         'Chúng tôi đang tuyển hai thợ máy chế biến gỗ', 'vi'))
+        # Ordinary prose that merely contains "wanted" is unaffected.
+        self.assertTrue(plausible_output('She wanted to stay in Denmark.', 'Cô ấy muốn ở lại Đan Mạch.', 'vi'))
+
+    def test_vietnamese_rejects_live_wrong_senses_and_travel_wording(self):
+        # Live Vietnamese title outputs on December 23, 2026.
+        wrong = (
+            ('Premises Assistant', 'Trợ lý tiền đề'),
+            ('Team Leader/Level 3 Nursery Officer', 'Trưởng nhóm/Cấp độ 3 Vị trưởng vườn ươm'),
+            ('Experienced Painters Wanted - Permanent Full Time Employment', 'Họa sĩ có kinh nghiệm muốn - Việc làm toàn thời gian'),
+            ('ELECTRONICS MECHANIC', 'Cơ khí điện tử'),
+            ('Food  and bar attendant', 'Thực phẩm và quầy bar'),
+            ('SECRETARY - LOCAL AGENT GROUP III', 'Thư ký - nhóm đại lý địa phương III'),
+            ('董事長特助', 'Sự trợ giúp đặc biệt từ chủ tịch'),
+            ('晚班計時人員(1224小徵)', 'Bộ hẹn giờ ca buổi tối (1224 tuyển dụng nhỏ)'),
+            ('(大安分局)約僱職務代理人', '(Da\'an Branch) Bổ nhiệm một đại lý việc làm'),
+            ('Software Engineer to Geneva, Switzerland', 'Kỹ sư phần mềm đến Geneva, Thụy Sĩ'),
+        )
+        right = (
+            ('Premises Assistant', 'Nhân viên quản lý cơ sở vật chất'),
+            ('Team Leader/Level 3 Nursery Officer', 'Trưởng nhóm/Nhân viên nhà trẻ cấp độ 3'),
+            ('Experienced Painters Wanted - Permanent Full Time Employment', 'Tuyển thợ sơn có kinh nghiệm - Việc làm toàn thời gian'),
+            ('ELECTRONICS MECHANIC', 'Thợ cơ khí điện tử'),
+            ('Food  and bar attendant', 'Nhân viên phục vụ đồ ăn và quầy bar'),
+            ('董事長特助', 'Trợ lý đặc biệt của Chủ tịch HĐQT'),
+            ('晚班計時人員(1224小徵)', 'Nhân viên làm theo giờ ca tối (1224 tuyển dụng nhỏ)'),
+            ('(大安分局)約僱職務代理人', '(Chi cục Đại An) Nhân viên hợp đồng làm thay'),
+            ('Software Engineer to Geneva, Switzerland', 'Kỹ sư phần mềm làm việc tại Geneva, Thụy Sĩ'),
+            # Controls: a genuine move, a person rather than a place, and art.
+            ('Relocation support to Geneva, Switzerland', 'Hỗ trợ chuyển đến Geneva, Thụy Sĩ'),
+            ('Assistant to the Director', 'Trợ lý đến giám đốc'),
+            ('Portrait painter for art studio', 'Họa sĩ vẽ chân dung cho xưởng nghệ thuật'),
+            ('Plant nursery worker', 'Công nhân vườn ươm cây'),
+        )
+        for source, value in wrong:
+            with self.subTest(value=value):
+                self.assertFalse(plausible_output(source, value, 'vi'))
+        for source, value in right:
+            with self.subTest(value=value):
+                self.assertTrue(plausible_output(source, value, 'vi'))
+
+    def test_vietnamese_second_round_from_unseen_titles(self):
+        # A second live set (December 23, 2026) that the first checks never saw.
+        wrong = (
+            ('Svensktalande Säljare sökes till Malta! (flyttpaket ingår)',
+             'Người bán nói tiếng Thụy Điển đang tìm kiếm Malta! (Đã bao gồm gói chuyển động)'),
+            ('Administrative Support Agent', 'Đại lý hỗ trợ hành chính'),
+            ('Recreation Aid', 'Viện trợ giải trí'),
+            ('Regional People Partner', 'Đối tác nhân dân khu vực'),
+            ('Looking for Skilled Tilers Who Take Pride in Quality Work', 'Tìm kiếm những người thợ vệ sinh lành nghề'),
+            ('FLEET ANALYST', 'Nhà phân tích hạm đội'),
+        )
+        right = (
+            ('Svensktalande Säljare sökes till Malta! (flyttpaket ingår)',
+             'Tuyển nhân viên bán hàng nói tiếng Thụy Điển làm việc tại Malta! (Có hỗ trợ chuyển chỗ ở)'),
+            ('Administrative Support Agent', 'Nhân viên hỗ trợ hành chính'),
+            ('Recreation Aid', 'Nhân viên hỗ trợ giải trí'),
+            ('Regional People Partner', 'Chuyên viên đối tác nhân sự khu vực'),
+            ('Looking for Skilled Tilers Who Take Pride in Quality Work', 'Tìm thợ lát gạch lành nghề'),
+            ('FLEET ANALYST', 'Chuyên viên phân tích đội xe'),
+            ('Travel Agent', 'Đại lý du lịch'),
+            ('Naval fleet analyst', 'Nhà phân tích hạm đội hải quân'),
+            ('Humanitarian aid coordinator', 'Điều phối viên viện trợ nhân đạo'),
+        )
+        for source, value in wrong:
+            with self.subTest(value=value):
+                self.assertFalse(plausible_output(source, value, 'vi'))
+        for source, value in right:
+            with self.subTest(value=value):
+                self.assertTrue(plausible_output(source, value, 'vi'))
+
     def test_malay_decoder_retranslates_the_sentence_with_an_invented_marker(self):
         model = Mock()
         translations = {'Report promptly.': 'Lapor segera. [<0x2B>]', 'Report promptly': 'Lapor segera'}

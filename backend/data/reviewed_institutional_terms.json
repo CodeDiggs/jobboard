@@ -35,6 +35,18 @@
       "ja": "政治・報道・広報課",
       "zh-Hans": "政治、新闻与信息科",
       "zh-Hant": "政治、新聞與資訊組"
+    },
+    "political": {
+      "en": "Political Section",
+      "cs": "Politické oddělení",
+      "de": "Politische Abteilung",
+      "es": "Sección Política",
+      "fr": "Section politique",
+      "ms": "Bahagian Politik",
+      "vi": "Ban Chính trị",
+      "ja": "政治課",
+      "zh-Hans": "政治科",
+      "zh-Hant": "政治組"
     }
   },
   "secretary": {
@@ -112,5 +124,31 @@
       "zh-Hans": "可再生能源",
       "zh-Hant": "再生能源"
     }
+  },
+  "roles": {
+    "political officer": {
+      "en": "Political Officer",
+      "cs": "Referent pro politické záležitosti",
+      "de": "Referent für politische Angelegenheiten",
+      "es": "Oficial de asuntos políticos",
+      "fr": "Chargé des affaires politiques",
+      "ms": "Pegawai hal ehwal politik",
+      "vi": "Chuyên viên chính trị",
+      "ja": "政治担当官",
+      "zh-Hans": "政治事务专员",
+      "zh-Hant": "政治事務專員"
+    }
+  },
+  "local_agent": {
+    "en": null,
+    "cs": "{role} – místní zaměstnanec, skupina {grade}",
+    "de": "{role} – Ortskraft, Funktionsgruppe {grade}",
+    "es": "{role} – Agente local, grupo {grade}",
+    "fr": "{role} – Agent local, groupe {grade}",
+    "ms": "{role} – Kakitangan tempatan, kumpulan {grade}",
+    "vi": "{role} – Nhân viên địa phương, nhóm {grade}",
+    "ja": "{role}（現地職員・グループ{grade}）",
+    "zh-Hans": "{role}（当地雇员，第{grade}组）",
+    "zh-Hant": "{role}（當地雇員，第{grade}組）"
   }
 }
