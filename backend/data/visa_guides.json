@@ -2852,6 +2852,7 @@
   "FI": {
     "verified": "2026-12-11",
     "checker": "https://um.fi/visa-requirement-and-travel-documents-accepted-by-finland",
+    "contact": "https://finlandabroad.fi/web/vnm/mission",
     "attribution": {
       "name": "Finlex — Ministry of Justice of Finland, Finnish statutes; original EN/VI summaries",
       "license": "Open data CC BY 4.0; see Finlex reuse information and Copyright Act 404/1961 § 9",
@@ -3107,6 +3108,7 @@
   "NO": {
     "verified": "2026-12-12",
     "checker": "https://www.udi.no/en/want-to-apply/visit-and-holiday/",
+    "contact": "https://www.udi.no/en/contact-us/",
     "attribution": {
       "name": "Norwegian Directorate of Immigration (UDI), Norwegian government and NAV — original factual summaries with official links",
       "license": "Official factual references; no blanket automated reuse or third-party content licence asserted",
@@ -3364,6 +3366,7 @@
   "DK": {
     "verified": "2026-12-13",
     "checker": "https://www.nyidanmark.dk/en-GB/Applying/Short%20stay%20visa",
+    "contact": "https://um.dk/vietnam/en/travel-and-residence/visa",
     "attribution": {
       "name": "Danish Immigration Service, SIRI and Ministry of Immigration and Integration — original factual summaries and official links",
       "license": "Official factual references; no blanket automated agency reuse or access permission asserted",
@@ -4254,6 +4257,7 @@
   "SG": {
     "verified": "2026-12-23",
     "checker": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+    "contact": "https://www.ica.gov.sg/contact-us",
     "attribution": {
       "name": "Singapore Government (ICA and MOM) — original factual summaries and official links",
       "license": "Government websites' terms of use apply; only links and original summaries are used",
@@ -4431,6 +4435,7 @@
   "TW": {
     "verified": "2026-12-23",
     "checker": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
+    "contact": "https://www.boca.gov.tw/sp-foof-countrycp-01-8-f4a19-2.html",
     "attribution": {
       "name": "Taiwan Bureau of Consular Affairs and Ministry of Justice laws database — original factual summaries and official links",
       "license": "Government websites' terms of use apply; only links and original summaries are used",
@@ -4600,6 +4605,7 @@
   "MY": {
     "verified": "2026-12-23",
     "checker": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+    "contact": "https://www.imi.gov.my/index.php/en/contact-us/",
     "attribution": {
       "name": "Immigration Department of Malaysia and Ministry of Foreign Affairs — original factual summaries and official links",
       "license": "Government websites' terms of use apply; only links and original summaries are used",
@@ -4753,6 +4759,7 @@
   "PL": {
     "verified": "2026-12-23",
     "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "contact": "https://consular-protection.ec.europa.eu/representation-offices/poland-pl-representation-vietnam-vn_en",
     "attribution": {
       "name": "Sejm of the Republic of Poland — Journal of Laws texts via the Sejm legal acts API, and EUR-Lex — original factual summaries and official links",
       "license": "Official legal texts; normative acts are not subject to copyright under Article 4 of the Polish Copyright Act; only links and original summaries are used",
@@ -4919,6 +4926,7 @@
   "CZ": {
     "verified": "2026-12-23",
     "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "contact": "https://mzv.gov.cz/hanoi/en/about_the_embassy/how_to_find_us/index.html",
     "attribution": {
       "name": "Czech statutes as consolidated by Zákony pro lidi (AION CS), and EUR-Lex — original factual summaries and links",
       "license": "Official legal texts are not protected by copyright under § 3 of the Czech Copyright Act; the consolidation site is a private publisher, so only links and original summaries are used",
@@ -5073,6 +5081,7 @@
   "RO": {
     "verified": "2026-12-23",
     "checker": "https://igi.mai.gov.ro/wp-content/uploads/2024/05/necesita-viza.pdf",
+    "contact": "https://igi.mai.gov.ro/contact/",
     "attribution": {
       "name": "General Inspectorate for Immigration of Romania (published legislation and visa list) and EUR-Lex — original factual summaries and official links",
       "license": "Official legal texts are not subject to copyright under Article 9 of Romanian Law No. 8/1996; only links and original summaries are used",
@@ -5218,6 +5227,7 @@
   "LV": {
     "verified": "2026-12-23",
     "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "contact": "https://mfa.gov.lv/en/diplomatic-and-consular-missions-other-schengen-member-states-issuing-visas-enter-latvia",
     "attribution": {
       "name": "Latvijas Vēstnesis — likumi.lv official consolidated legislation, and EUR-Lex — original factual summaries and official links",
       "license": "Official legal texts are not protected by copyright under Article 6 of the Latvian Copyright Law; only links and original summaries are used",
@@ -5352,6 +5362,7 @@
   "BQ": {
     "verified": "2026-12-23",
     "checker": "https://www.rijksdienstcn.com/immigratie-naturalisatie/toeristisch-verblijf",
+    "contact": "https://www.rijksdienstcn.com/service/contact",
     "attribution": {
       "name": "Rijksdienst Caribisch Nederland (IND Caribisch Nederland and RCN-unit SZW) — original factual summaries and official links",
       "license": "Government website terms apply; only links and original summaries are used",
@@ -5514,6 +5525,7 @@
   "ES": {
     "verified": "2026-12-23",
     "checker": "https://www.exteriores.gob.es/Embajadas/hanoi/es/ServiciosConsulares/Paginas/VISADO-NACIONAL.aspx",
+    "contact": "https://www.exteriores.gob.es/Embajadas/hanoi/es/Embajada/Paginas/Contacto.aspx",
     "attribution": {
       "name": "Agencia Estatal Boletín Oficial del Estado (BOE) consolidated legislation, and the Spanish Ministry of Foreign Affairs (Embassy of Spain in Hanoi) — original factual summaries and official links",
       "license": "Laws and regulations are excluded from copyright under Article 13 of the Spanish Intellectual Property Law; only links and original summaries are used",
@@ -5849,6 +5861,7 @@
   "IT": {
     "verified": "2026-12-23",
     "checker": "https://vistoperitalia.esteri.it/",
+    "contact": "https://ambhanoi.esteri.it/en/servizi-consolari-e-visti/",
     "attribution": {
       "name": "Normattiva (Italian State Printing Office), the Italian Ministry of Foreign Affairs visa portal and EUR-Lex — original factual summaries and official links",
       "license": "Official legislative texts are excluded from copyright protection under Article 5 of Italian Law 633/1941; only links and original summaries are used",
@@ -6019,6 +6032,7 @@
   "AT": {
     "verified": "2026-12-16",
     "checker": "https://www.bmi.gv.at/202/fremdenpolizei_und_grenzkontrolle/visumpflichtige_laender/start.html",
+    "contact": "https://consular-protection.ec.europa.eu/representation-offices/austria-representation-vietnam-vn_en",
     "attribution": {
       "name": "Austrian Interior Ministry, oesterreich.gv.at — original summaries with links to Austrian authorities",
       "license": "CC BY 4.0 for eligible oesterreich.gv.at text. Other sites have separate terms",
@@ -6291,6 +6305,7 @@
   "BE": {
     "verified": "2026-12-23",
     "checker": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/types-visas",
+    "contact": "https://vietnam.diplomatie.belgium.be/en/embassy-and-consulates/embassy-hanoi/address-and-opening-hours",
     "attribution": {
       "name": "Embassy of Belgium in Hanoi (FPS Foreign Affairs), Brussels Economy and Employment, the European Commission EU Immigration Portal and EUR-Lex — original factual summaries and official links",
       "license": "Only links and original summaries are used; no official text, images or logos are reproduced. EU content is reused under the Commission's reuse policy with attribution.",
@@ -6481,6 +6496,7 @@
   "FR": {
     "verified": "2026-12-23",
     "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2728",
+    "contact": "https://consular-protection.ec.europa.eu/representation-offices/france-fr-representation-vietnam-vn_en",
     "attribution": {
       "name": "Service-Public.fr (Direction de l'information légale et administrative) and EUR-Lex — original factual summaries and official links",
       "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
@@ -6640,6 +6656,7 @@
   "CL": {
     "verified": "2026-12-23",
     "checker": "https://serviciomigraciones.cl/residencia-temporal/",
+    "contact": "https://www.chile.gob.cl/vietnam/site/tax/port/all/taxport_4___1.html",
     "attribution": {
       "name": "Servicio Nacional de Migraciones (SERMIG) and the Chilean Ministry of Foreign Affairs consular service, under Law 21.325 — original factual summaries and official links",
       "license": "Only links and original summaries are used; no official text, images or logos are reproduced",
