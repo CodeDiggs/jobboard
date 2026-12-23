@@ -280,10 +280,8 @@ def detail(soup, code, url, now, *, office=None):
                 region=city, expires_at=until, apply_url=url, **extra)
 
 
-def fetch_delegation(source):
-    policy = CATALOG[source]
-    code, base = policy["markets"][0], policy["site"]
-    office = policy.get("eeas_office", OFFICES[code])
+def index_paths(base, namespace=None, *, first_page_only=False):
+    """Yield open Local Agent and Trainee notice paths from every page of a vacancy index."""
     next_url, seen = base, set()
     page_number = 0
     while next_url:
@@ -304,25 +302,194 @@ def fetch_delegation(source):
             seen.add(path)
             if not (set(status.get("class", [])) & STATUS) or plain(card.select_one(CATEGORY)) not in ("Local Agent", "Trainee"):
                 continue
-            if not re.fullmatch("/delegations/" + office[0] + r"/[\w%-]+_en", path):
+            if not re.fullmatch("/delegations/" + (re.escape(namespace) if namespace else r"[a-z0-9-]+") + r"/[\w%-]+_en", path):
                 continue
-            url = HOST + path
-            try:
-                notice = page(url)
-                job = detail(notice, code, url, time.time(), office=office)
-                if job:
-                    form = job.pop("form_url", None)
-                    if form and not paced_read(form, current_traineeship_form):
-                        continue
-            except PublisherHTTPError as error:
-                if error.status in (404, 410) or (code == "GN" and error.status in (301, 302, 303, 307, 308)):
-                    continue  # A withdrawn or rerouted Guinea application cannot qualify the market.
-                raise
-            if job:
-                yield job
+            yield path
         next_link = results.select_one('li.pager__item--next a[href], a[rel="next"][href]')
-        next_url = urljoin(base, next_link["href"]) if next_link else None
+        next_url = urljoin(base, next_link["href"]) if next_link and not first_page_only else None
         page_number += 1
         if next_url and (urlsplit(next_url).netloc != urlsplit(base).netloc or
                          urlsplit(next_url).path != urlsplit(base).path or urlsplit(next_url).query != f"page={page_number}"):
             raise ValueError("Unexpected EEAS country pagination")
+
+
+def fetch_delegation(source):
+    policy = CATALOG[source]
+    if policy.get("eeas_discovery"):
+        yield from discovered_delegations(source)
+        return
+    code, base = policy["markets"][0], policy["site"]
+    office = policy.get("eeas_office", OFFICES[code])
+    for path in index_paths(base, office[0]):
+        url = HOST + path
+        try:
+            notice = page(url)
+            job = detail(notice, code, url, time.time(), office=office)
+            if job:
+                form = job.pop("form_url", None)
+                if form and not paced_read(form, current_traineeship_form):
+                    continue
+        except PublisherHTTPError as error:
+            if error.status in (404, 410) or (code == "GN" and error.status in (301, 302, 303, 307, 308)):
+                continue  # A withdrawn or rerouted Guinea application cannot qualify the market.
+            raise
+        if job:
+            yield job
+
+
+# Delegations with their own catalogue entry keep their reviewed rules; discovery leaves them alone.
+EXCLUDED_NAMESPACES = {"un-geneva", "world-trade-organization-wto"}
+FORGET_AFTER = 120 * 24 * 60 * 60
+SITE_LINK = re.compile(r"^/vacancies/site/(\d+)_en$")
+
+
+def configured_namespaces():
+    names = {office[0] for office in OFFICES.values()} | EXCLUDED_NAMESPACES
+    for policy in CATALOG.values():
+        if policy.get("collector") == "eeas" and not policy.get("eeas_discovery"):
+            names.add(policy.get("eeas_office", OFFICES.get(policy["markets"][0], ("",)))[0])
+    return names
+
+
+def namespace_words(namespace):
+    return r"[\s-]+".join(map(re.escape, namespace.split("-")))
+
+
+def office_code(namespace):
+    from utils.feed_common import country_code
+    return country_code(namespace.replace("-", " "))
+
+
+def country_from_location(location):
+    from utils.feed_common import country_code
+    if not location:
+        return None
+    return country_code(location) or country_code(location.rsplit(",", 1)[-1].strip())
+
+
+def earliest_zone(code, day):
+    """The country's timezone whose midnight comes first, so a date-only deadline never runs late."""
+    zones = []
+    try:
+        with open("/usr/share/zoneinfo/zone.tab", encoding="utf-8") as table:
+            zones = [line.rstrip("\n").split("\t")[2] for line in table
+                     if not line.startswith("#") and line.split("\t")[0] == code]
+    except (OSError, IndexError):
+        zones = []
+    if not zones:
+        return "Pacific/Kiritimati"  # UTC+14: the earliest midnight anywhere.
+    return max(zones, key=lambda name: day.replace(tzinfo=ZoneInfo(name)).utcoffset())
+
+
+def discovered_detail(soup, namespace, url, now):
+    """Generic rules for a delegation without a reviewed entry: the notice must show where the job is."""
+    article = soup.select_one("article.node--type-vacancy.node--view-mode-full")
+    key = next((c.removeprefix("page-node-") for c in soup.body.get("class", []) if re.fullmatch(r"page-node-\d+", c)), None) if soup.body else None
+    canonical = soup.select_one('link[rel="canonical"][href]')
+    original = urlsplit(canonical["href"]) if canonical else None
+    if (not article or not key or not original or original.netloc != urlsplit(HOST).netloc or
+            original.path.removesuffix("_en") != urlsplit(url).path.removesuffix("_en")):
+        raise ValueError("Missing original EEAS vacancy")
+    if not urlsplit(url).path.startswith("/delegations/" + namespace + "/"):
+        return None
+    status = article.select_one("span.vacancy")
+    if not status or not STATUS.intersection(status.get("class", [])):
+        return None
+    category, title = plain(article.select_one(CATEGORY)), plain(article.select_one("h1"))
+    notice = plain(article)
+    if not title or restricted(notice):
+        return None
+    heading = re.sub(r"^eeas vacancy:\s*", "", title.casefold())
+    funded = category == "Trainee" and "traineeship" in heading and "monthly grant" in notice.casefold()
+    if category != "Local Agent" and not funded:
+        return None
+    # The host office must be named, so a regional or headquarters post is never placed here.
+    host = re.search(r"\b(?:EU|European Union) Delegation (?:to|in) (?:the )?" + namespace_words(namespace) + r"\b",
+                     title + " " + notice, re.I)
+    if not host or re.search(r"\bLOCATION\s*:", notice, re.I):
+        return None
+    location = plain(article.select_one(".field--name-field-location-text .field__item"))
+    named = country_from_location(location)
+    expected = office_code(namespace)
+    if location and not named:
+        return None  # A city alone cannot be checked against the delegation's country.
+    code = named or expected
+    if not code or code not in COUNTRIES or (expected and named and named != expected):
+        return None
+    country = COUNTRIES[code].name
+    parts = [p.strip() for p in location.split(",")]
+    region = parts[0] if len(parts) == 2 and country_from_location(parts[1]) == code else ""
+    date_tag = article.select_one(".field--name-field-deadline time[datetime]")
+    if not date_tag:
+        return None
+    zone = earliest_zone(code, datetime.strptime(plain(date_tag), "%d.%m.%Y"))
+    until = closing_time(article, code, zone)
+    if not until or until <= now:
+        return None
+    return dict(id=key, title=title, company="European External Action Service", country=country,
+                region=region, expires_at=until, apply_url=url)
+
+
+def site_of(notice):
+    for link in notice.select("a[href]"):
+        found = SITE_LINK.match(urlsplit(urljoin(HOST, link["href"])).path)
+        if found and urlsplit(urljoin(HOST, link["href"])).netloc == urlsplit(HOST).netloc:
+            return int(found[1])
+    return None
+
+
+def discovered_delegations(source):
+    """Watch every delegation that has advertised a local post, without a release per office."""
+    from extensions import db
+    from models import EeasOffice
+
+    policy = CATALOG[source]
+    now = int(time.time())
+    skip = configured_namespaces()
+    offices = {row.slug: row for row in db.session.scalars(db.select(EeasOffice))}
+    for slug, site in policy.get("eeas_seed_sites", {}).items():
+        if slug not in skip and slug not in offices:
+            offices[slug] = EeasOffice(slug=slug, site=site, last_qualified=now)
+            db.session.add(offices[slug])
+    notices = {}
+    # The EEAS-wide list serves its newest notices on one page and ignores its own pager.
+    # Offices found there stay watched through their own paginated index afterwards.
+    for path in index_paths(policy["site"], first_page_only=True):
+        namespace = path.split("/")[2]
+        if namespace in skip or namespace in offices:
+            continue
+        url = HOST + path
+        try:
+            notice = page(url)
+        except PublisherHTTPError as error:
+            if error.status in (404, 410):
+                continue
+            raise
+        notices[url] = notice
+        site = site_of(notice)
+        if site and discovered_detail(notice, namespace, url, now):
+            offices[namespace] = EeasOffice(slug=namespace, site=site, last_qualified=now)
+            db.session.add(offices[namespace])
+    jobs = []
+    for slug, office in sorted(offices.items()):
+        if slug in skip:
+            continue
+        found = False
+        for path in index_paths(f"{HOST}/vacancies/site/{office.site}_en", slug):
+            url = HOST + path
+            try:
+                notice = notices.get(url) or page(url)
+            except PublisherHTTPError as error:
+                if error.status in (404, 410):
+                    continue
+                raise
+            job = discovered_detail(notice, slug, url, time.time())
+            if job:
+                found = True
+                jobs.append(job)
+        if found:
+            office.last_qualified = now
+        elif office.last_qualified < now - FORGET_AFTER and slug not in policy.get("eeas_seed_sites", {}):
+            db.session.delete(office)
+    db.session.commit()
+    yield from jobs

@@ -79,7 +79,12 @@ def un_deadline(page, code, slug):
     for row in page.select('a.job[href^="https://unvacancies.org/jobs/"]'):
         title = row.select_one(".t")
         date = row.select_one(".dl[title]")
-        if not title or NON_VACANCY.search(title.get_text(" ", strip=True)) or not date or not workplace(row.select_one(".m"), places, code, comma_after_employer=True):
+        meta = row.select_one(".m")
+        if not title or NON_VACANCY.search(title.get_text(" ", strip=True)) or not date or not meta:
+            continue
+        # The UNV feed lists volunteer assignments. Staff posts can still mention volunteers in the title.
+        if (re.match(r"^UNV\s*[·,]", meta.get_text(" ", strip=True), re.I)
+                or not workplace(meta, places, code, comma_after_employer=True)):
             continue
         closing_date = UN_DEADLINE.fullmatch(date["title"].strip())
         if not closing_date:
@@ -154,8 +159,11 @@ def available_collections(app):
     available = {code: name for (code, name), until in app.extensions.get("partner_widgets", {}).items() if until > now}
     # Use the same fresh, unexpired dataset the first-party HTML collection renders.
     from routes import acer_website, workinbelize_website
+    from utils import headcount
     if acer_website.has_current_jobs(app):
         available["SI"] = "ACER"
+    if headcount.has_current_jobs(app):
+        available["VN"] = "Headcount Labs"
     if workinbelize_website.has_current_jobs(app):
         available["BZ"] = "Work in Belize"
     return available

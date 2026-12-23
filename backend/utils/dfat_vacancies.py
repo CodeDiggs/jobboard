@@ -112,7 +112,12 @@ def singapore(soup, site):
         link = next((a for n in body for a in n.select("a[href]") if "online job application" in plain(a).lower()), None)
         if not closing or not link:
             raise ValueError("Incomplete Singapore vacancy notice")
-        key, _ = application(link)
+        try:
+            key, _ = application(link)
+        except ValueError:
+            # Some notices link only to the general locally engaged staff list, which does not identify
+            # the position. Withhold that notice and keep checking the others.
+            continue
         yield key, plain(title), "Singapore", site, local_time(closing[1], "%H:%M, %d %B %Y", "Asia/Singapore")
 
 

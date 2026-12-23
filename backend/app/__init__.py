@@ -44,6 +44,7 @@ def create_app(config=None):
     from routes.nav_website import nav_website
     from routes.workinbelize_website import workinbelize
     from routes.acer_website import acer
+    from routes.headcount_website import headcount_website
     from routes.job_routes import job_bp
     from routes.marketplace import market
     from utils.import_jobs import refresh_jobs, upgrade_usajobs_places
@@ -68,6 +69,7 @@ def create_app(config=None):
     app.register_blueprint(nav_website)
     app.register_blueprint(workinbelize)
     app.register_blueprint(acer)
+    app.register_blueprint(headcount_website)
     app.cli.add_command(refresh_jobs)
     app.cli.add_command(source_coverage)
     app.cli.add_command(setup_billing_portal)
