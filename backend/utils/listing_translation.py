@@ -705,6 +705,12 @@ def translate_listings(listings, target, *, summary=False, title_descriptions=No
     if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_TITLES", True):
         # A title without reviewed wording keeps its published text.
         pending = [field for field in pending if field.kind not in ("title", "title_qualifier")]
+    if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_DESCRIPTIONS", True):
+        # Description lines without reviewed wording keep the published text.
+        pending = [field for field in pending if field.kind not in ("description", "qualification_subject")]
+    if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_PAY_AND_VISA", True):
+        # Pay and visa text without a reviewed rule keeps the published wording.
+        pending = [field for field in pending if field.kind not in ("salary_text", "visa_type")]
     cache_path = current_app.config.get("PUBLIC_TRANSLATION_CACHE_PATH") if pending and has_app_context() else None
     durable = {field: value for field, value in translation_progress.load(cache_path, pending, target).items()
                if plausible_output(field.text, value, target) and safe_fragment_output(field, value, target)}
