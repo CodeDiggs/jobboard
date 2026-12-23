@@ -355,6 +355,23 @@ class VisaMonitorTests(unittest.TestCase):
             self.assertEqual(origin_holds(self.state, self.now)[host], dict(reason="HTTP 403", until=None))
             self.state["sources"] = dict(reversed(list(self.state["sources"].items())))
 
+    def test_vietnam_exemption_list_ignores_view_counter(self):
+        # VISA-20261223-189: the body-wide v2 profile hashed the page's view
+        # counter (66.2k -> 66.3k) and raised a false review on 23 Dec 2026.
+        from utils.visa_monitor import snapshot
+        source = {s["id"]: s for s in GUIDES["VN"]["sources"]}["vn-exemptions-v3"]
+        page = ('<html><body><div class="toolbar"><div class="count">{views}</div><span>09:35 | 23/11/2026</span></div>'
+                '<div class="main-content"><div class="article-content"><p>DANH MỤC MIỄN THỊ THỰC</p>'
+                '<p>I. MIỄN THỊ THỰC SONG PHƯƠNG: Việt Nam đã ký các hiệp định miễn thị thực với hơn 90 nước.</p>'
+                '<p>II. MIỄN THỊ THỰC ĐƠN PHƯƠNG: {rule} Phú Quốc 30 ngày. Khánh Hòa, Cam Ranh.</p></div></div>'
+                '<aside>Tin liên quan {views}</aside></body></html>')
+        def digest(views, rule="Công dân 12 nước được miễn thị thực 45 ngày."):
+            return snapshot(page.format(views=views, rule=rule), source["anchor"], source["id"],
+                            root_selector=source["root_selector"], keep_forms=source.get("keep_forms", False),
+                            required=source["required"])["digest"]
+        self.assertEqual(digest("66.2k"), digest("66.3k"))
+        self.assertNotEqual(digest("66.2k"), digest("66.2k", rule="Công dân 14 nước được miễn thị thực 45 ngày."))
+
     def test_documented_access_review_releases_only_earlier_refusals(self):
         from utils import visa_monitor
         from utils.visa_monitor import origin_holds, stamp
@@ -1860,7 +1877,8 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertTrue(vn[key]["url"].startswith("https://baochinhphu.vn/"))
         self.assertNotIn("vn-exemption-44-government", vn)
         self.assertNotIn("vn-exemption-229-government", vn)
-        self.assertIn("vn-exemptions-v2", vn)
+        self.assertNotIn("vn-exemptions-v2", vn)
+        self.assertIn("vn-exemptions-v3", vn)
         self.assertEqual(vn["vn-exemption-325-signed"]["status"], "manual")
         self.assertNotEqual(vn["vn-exemption-325-government"].get("monitoring"), "manual")
         self.assertNotIn("vn-evisa-fees", vn)
@@ -1868,7 +1886,7 @@ class VisaDirectoryTests(unittest.TestCase):
         for key in ("vn-fees-28-signed", "vn-digital-citizen-fees-117",
                     "vn-exemption-mofa-prague"):
             self.assertEqual(vn[key]["status"], "manual")
-        self.assertNotEqual(vn["vn-exemptions-v2"].get("monitoring"), "manual")
+        self.assertNotEqual(vn["vn-exemptions-v3"].get("monitoring"), "manual")
         self.assertNotEqual(vn["vn-fees-28-government-table"].get("monitoring"), "manual")
         claims = {claim["id"]: claim for claim in GUIDES["VN"]["claims"]}
         fees = claims["vn-fees"]
