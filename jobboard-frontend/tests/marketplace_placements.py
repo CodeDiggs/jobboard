@@ -48,6 +48,7 @@ def confirm_checkout(api, headers, order, receiver):
                 assert receiver.post("/api/billing/webhook", **event).status_code == 200
             stripe.checkout.sessions.retrieve.assert_not_called()
         stripe.checkout.sessions.create.assert_called_once()
+    return paid
 
 
 def show_banner(slot, title, count):

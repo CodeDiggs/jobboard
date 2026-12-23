@@ -1,7 +1,7 @@
 import { useLocale } from "./i18n/locale";
 import visaUI from "./i18n/visa_ui.json";
 import { useEffect, useRef, useState } from "react";
-import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, type Region } from "./api";
+import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, type Job, type Region } from "./api";
 import { useAuth } from "./context/auth";
 import AuthDialog, { type AuthMode } from "./components/AuthDialog";
 import AccountAccess from "./components/AccountAccess";
@@ -16,6 +16,7 @@ import AjiraPlexListings from "./components/AjiraPlexListings";
 import { getPolishPage } from "./data/polishListings";
 import BannerSlot from "./components/BannerSlot";
 import JobList from "./components/JobList";
+import JobModal from "./components/JobModal";
 import BrowseFilters from "./components/BrowseFilters";
 import { benefitQuery, emptyFilters, inGeography, type BrowseFilters as Filters } from "./data/browseFilters";
 import CountryDirectory from "./components/CountryDirectory";
@@ -39,6 +40,8 @@ export default function App() {
   const [auth, setAuth] = useState<AuthMode | null>(null);
   const main = useRef<HTMLElement>(null);
   const [route, setRoute] = useState(readBrowseLocation);
+  const [openedCard, setOpenedCard] = useState<Job>();
+  const [originals, setOriginals] = useState<Set<string>>(() => new Set());
   const [search, setSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const { revision, streaming } = useListingUpdates();
@@ -63,6 +66,7 @@ export default function App() {
 
   useEffect(() => {
     function readHistory() {
+      setOpenedCard(undefined);
       setRoute(readBrowseLocation());
       setMenuOpen(false);
     }
@@ -77,6 +81,36 @@ export default function App() {
     setRoute(readBrowseLocation());
     setMenuOpen(false);
   }
+  function openJob(job: Job) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("job", String(job.id));
+    window.history.pushState({ fromResults: true }, "", url);
+    setOpenedCard(job);
+    setRoute(readBrowseLocation());
+  }
+  function closeJob() {
+    if (window.history.state?.fromResults) {
+      window.history.back();
+      return;
+    }
+    // A pasted link has no preceding results entry. Keep the recipient on this board.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("job");
+    window.history.replaceState(null, "", url);
+    setOpenedCard(undefined);
+    setRoute(readBrowseLocation());
+  }
+  function controls(id: string) {
+    const key = language + "/" + id;
+    return { original: originals.has(key), toggleOriginal: () => setOriginals(previous => {
+      const next = new Set(previous);
+      if (next.has(key)) next.delete(key); else next.add(key);
+      return next;
+    }) };
+  }
+  const actions = { open: openJob, controls };
+  const banner = { openJob, showingJob: route.job !== null };
+
   function changeFilters(next: Filters) {
     navigate(route.country, route.region, 1, 1, next);
   }
@@ -140,7 +174,7 @@ export default function App() {
             <div><h1>{t("International Job Board")}</h1><p>{t("Find job openings by country, territory, or region.")}</p><p><a className="secondary-button" href="/boards/visas">{visaUI[language].directory}</a>{" "}<a className="secondary-button" href="/boards/visas/updates">{visaUI[language].updates}</a></p></div>
             <div className="globe" aria-hidden="true"><i /><b /></div>
           </section>
-          <BannerSlot />
+          <BannerSlot {...banner} />
           <section aria-labelledby="countries-heading">
             <h2 id="countries-heading" className="section-heading">{t("Browse by country")}</h2>
             <BrowseFilters filters={filters} geography change={changeFilters} clear={clearFilters} />
@@ -166,17 +200,17 @@ export default function App() {
                   {board.name} <span aria-hidden="true">↗</span></a>)}
               </nav>
             </details>}
-          <BannerSlot country={country.code} />
+          <BannerSlot {...banner} country={country.code} />
           {websiteCollection && <p className="collection-credit">{t("Source")}{" "}<a className="secondary-button" href={websiteCollection.url}>
             {websiteCollection.name} · {listingCount(websiteCollection.total)} <span aria-hidden="true">→</span></a></p>}
-          {priority.length > 0 && <><h2 className="section-heading">{t("Featured jobs")}</h2><JobList jobs={priority} /></>}
-          {hasCollection && country.code === "BE" && <BelgianListings {...belgian} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
+          {priority.length > 0 && <><h2 className="section-heading">{t("Featured jobs")}</h2><JobList actions={actions} jobs={priority} /></>}
+          {hasCollection && country.code === "BE" && <BelgianListings actions={actions} {...belgian} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
           {hasCollection && country.code === "PL" && <PolishListings {...polish} selectPage={page => navigate(country.code, route.region, route.page, page)} />}
           {partnerBoard && !displayedTotal && <PublisherListings board={partnerBoard} />}
           {hasCollection && regular.length > 0 && <h2 className="section-heading">{t("Other listings in {place}", { place: region?.name ?? label ?? "" })}</h2>}
           {listings.failed ? <Retry message={t("Job listings could not be loaded.")} onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">{t("Loading listings…")}</p> :
-            <><JobList key={query.toString()} jobs={regular} />{!jobs.length && !websiteCollection && !remoteCollection && !showAjiraPlex && !partnerBoard && (!hasCollection || collection.data?.total === 0) && !polish.data?.pending &&
+            <><JobList actions={actions} jobs={regular} />{!jobs.length && !websiteCollection && !remoteCollection && !showAjiraPlex && !partnerBoard && (!hasCollection || collection.data?.total === 0) && !polish.data?.pending &&
             <div className="notice"><h2>{t(hasBenefits ? "No listings match these filters" : "No current listings")}</h2>{!hasBenefits && <p>{region ? t("Try browsing the whole country.") : country.has_domestic_source
               ? t("Our connected sources have no current listings here.") : t("We haven’t connected a domestic job board for {place} yet.", { place: label ?? "" })}</p>}
               <button className="secondary-button" onClick={() => hasBenefits ? clearFilters() : region ? chooseRegion(null) : navigate(null)}>
@@ -202,6 +236,8 @@ export default function App() {
           <ThemeToggle key={user.id} />}
       </div>
     </main>
+    {route.job !== null && !route.view && <JobModal key={route.job} jobId={route.job} country={route.country}
+      openedCard={openedCard} {...controls(route.job)} onClose={closeJob} onBrowse={() => navigate(null, null, 1, 1, emptyFilters)} />}
     {auth && <AuthDialog mode={auth} onClose={() => setAuth(null)} />}
     <footer className="workspace-footer"><span>© {new Date().getFullYear()} CodeDiggs</span>
       {!user && <span>{t("Using this site means you accept the Terms of Use.")}</span>}

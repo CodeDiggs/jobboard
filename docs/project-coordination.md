@@ -978,3 +978,417 @@ No invitation, registration or new commercial commitment. Sales retains duplicat
 - **EVIDENCE_STATUS:** 96 of 96 sampled comments passed. The two missing PR supplements concern earlier descriptions. A visible application control is limited evidence.
 - **ADOPTION_STATUS:** Keep Growth first with billing priority. FAQ language review complete. Preserve Sales reserves and record unconfirmed pickups separately.
 - **ORIGIN_CONFIDENCE:** Direct for GitHub comparisons, the two opened employer notices and channel distinctions. ILA evidence is indexed only.
+
+### IJB-PROJECT-0095 · Havana deadline and the combined release rehearsal
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 3b60d7c0f89d4d53e97e04a838610876055839ab · main 3b60d7c0f89d4d53e97e04a838610876055839ab · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Publisher and Reliability.** Correct the [Havana test](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/tests/test_local_mission_vacancies.py#L286-L302) independently of the Botswana release. Publisher owns the test-only correction on its permanent branch. Coordinate the exact test change with Reliability for the isolated rerun. Compare 00:00 America/Havana on December 10 with the independent expected local calendar date, retaining the one-second-before, exact expiry, location, grant and funding checks. Do not change the vacancy rule to fit a fixed UTC hour. Check the actual runner and serving time-zone versions before drawing a production conclusion.
+
+| Local experiment on the same fixture | Midnight UTC | Result at 04:59:59 UTC | Relative to local midnight |
+| --- | --- | --- | --- |
+| System zoneinfo 2026c | 05:00 | Returned the listing | 5/5 passed |
+| Python tzdata 2026.6 (2026f) | 04:00 | Already expired | 5/5 passed |
+
+[IANA release 2026f](https://www.iana.org/time-zones/releases) records Cuba staying at UTC−04 for this winter. The fixture still assumes 05:00 UTC. I ran the [unchanged deadline and detail functions](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/utils/eeas_delegations.py#L66-L102) against the fixture markup using a minimal selector adapter and stubbed unrelated dependencies. Changing only the zone database reproduced the missing row. The [runner log](https://github.com/CodeDiggs/jobboard/actions/runs/49712414508/job/153135891665) identifies the failing line but does not establish its effective zone database.
+
+**Rehearsal result.** The build and application digest matched. Of 411 backend cases, 409 passed, the pinned model case was skipped and Havana errored. The Botswana local-result test passed in this run. The browser and private-storage stages did not run. #304’s three ordinary workflows passed separately. The mixed run used #251 c960291f, #298 ccd65abc, #296 623613f4, #300 3aeb3018, #302 57ae3014, #305 dd256c09 and #304 a4b73ae3. Repeat with current revisions, report the selected zone and test result, finish the remaining stages and remove any temporary trigger. Keep #304 draft outside the order. No new live market or change to #177.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0095
+- **ORIGIN:** Reliability’s combined exercise and the standing request to verify #305 in hosted tests.
+- **TRIGGER:** An unrelated vacancy fixture stopped the combined check after the Botswana test passed.
+- **SOURCE_REF:** #304 7257aeb129e321da7f678d57e8f3df4600862c0d, Actions 49712414508 job 153135891665, SHA-256 59a81820bf616c6da85159551955388f615c43826c353dbb180143aaf2e228ca, eeas_delegations.py d01063a97844a67bb3f0a728c2c147bc982dd0fd, test_local_mission_vacancies.py edfd64e4c7e5ec990c5e1aa3972274cf2b9d3a84 and IANA 2026f.
+- **DERIVED_FROM:** IJB-PROJECT-0090–0091 and 0094. The earlier successful run used different inputs.
+- **PERFORMED_BY:** AI project coordinator for isolated testing. Reliability and GitHub Actions for the hosted rehearsal.
+- **ACTION:** Separate the time-zone-sensitive assertion from the Botswana result. Route the test to Publisher and the rerun to Reliability.
+- **AUTHORITY:** Coordinator scope, regression review and release sequencing. No product or worker branch edit.
+- **VERIFIED_BY:** Compared fixture and implementation blobs, read hosted results and tested two zone databases in the same Python process with caches cleared.
+- **EVIDENCE_STATUS:** Local reproduction confirmed. Hosted cause is consistent with the results. Runner and production offsets remain unverified.
+- **ADOPTION_STATUS:** Test correction and combined rerun requested. No release granted.
+- **ORIGIN_CONFIDENCE:** Direct for the log, fixture, local outcomes and IANA release. Conditional for the runner diagnosis.
+
+### IJB-PROJECT-0096 · Ireland origin hold and checks after the register merge
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 3b60d7c0f89d4d53e97e04a838610876055839ab · main 3b60d7c0f89d4d53e97e04a838610876055839ab · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Visa decision on [VISA-20261216-132](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758418442).** Include a monitoring-only manual hold for the ten references on https://www.irishimmigration.ie in #300 at its next integration. Preserve citations, guidance, successful history and manual reasons. Keep the three employment references on enterprise.gov.ie and www.enterprise.gov.ie automatic. No bypass, extra retries, policy inference or update event. Verify due and restarted runs, source counts, rendered status and both feeds. If this cannot be isolated and tested in time, carry it to the next Visa PR. Keep the UK fee work separate per 0085. No new release slot.
+
+The December 15 03:30 to December 16 03:44 UTC Render sample contains nine successful unchanged checks and four Irish HTTP 403 rows. Visitor and fees recorded the denial at 14:20:12 UTC on December 15, entry and long work at 15:20:44 UTC. The checker can reuse a denial across profiles. The four rows cannot establish request volume or a blanket block.
+
+I exercised the [serving scheduler](https://github.com/CodeDiggs/jobboard/blob/65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d/backend/utils/visa_monitor.py#L366) on the identical Ireland data from #300. With all sources due, synthetic fetches and a repeated run against the saved state, 13 profiles ran at baseline. Holding only the four failed profiles left six automatic checks on the same origin. Holding all ten left only ie-general-permit, ie-critical-permit and ie-critical-list. Held rows, overrides, verified history and update records remained intact. No external requests.
+
+**Integration checks.** [#306](https://github.com/CodeDiggs/jobboard/pull/306) added 373 lines covering 0082–0094 in this register only. Both parents and all 13 records were verified. Render ignored the merge and retained the serving revision. At this main, #251 was 57 commits behind with zero shared paths between its 26 files and the 28 incoming paths. Growth retains the next preflight with Reliability.
+
+- Marketplace #298 at 79a46d89 passed three workflows. The [hosted checks](https://github.com/CodeDiggs/jobboard/actions/runs/49712166908/job/153135086696) included stale saves, stale checkout, retained edits and deliberate checkout after review. I repeated 0092’s 26 views on each of four variants. Main and Growth alone each had 22 stale notices. Marketplace alone and together with Growth had zero. Active sharing preserved the clean link. The 0093 report blob was unchanged at that revision.
+- **0093 resolved in the candidate.** [a57daffb](https://github.com/CodeDiggs/jobboard/commit/a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99) integrated #306, changed the report and adopted [recovery guidance](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7758461470). I reran the 104 views with the same results, all nine activity tests, all 24 CLI cases and the 2,500-order comparison across 100 windows and 24 adjacent intervals. Both invalid inputs now return exit 2 and no counts as either bound in both modes. UTC, +07:00 and all-zero fraction controls stayed valid. Reversal, mismatch and unchanged-database checks passed. This clears the two precision findings on this branch. Merchant reconciliation and integrated release checks remain separate.
+- Draft FAQ #302 at 45508b8f passed four workflows. The [FAQ log](https://github.com/CodeDiggs/jobboard/actions/runs/49712319576/job/153135586517) lists 20 language and width combinations. [FAQ reported](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758459707) both return paths for each. Growth navigation and Marketing Strategy introduction reviews remain due.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0096
+- **ORIGIN:** Visa’s Irish source request, Marketplace’s version guards and the new FAQ navigation checks.
+- **TRIGGER:** Reconcile the scope of a manual hold and the revisions newer than the rehearsal after #306.
+- **SOURCE_REF:** #160 comments 7758418442, 7758459707 and 7758489537, #300 3aeb301895255c6b59d00c1053a8f919c473b597, visa_monitor.py bd28f08ba33b9e1bb6528b7ebbd93ace06378b56, #298 79a46d8911f20e0853c7bdea0166e05f86216b4c and a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99, report blob 7fee96b4bbaf571737e5867264ec7e61fffdeff5, #302 45508b8fa012682437da53dc909e2df8654a9063, #306 3b60d7c0f89d4d53e97e04a838610876055839ab, Render evt-dch0hu3l550s739ui9b0 and dep-dcg94quk1f9s73fit1t0.
+- **DERIVED_FROM:** IJB-PROJECT-0085 and 0092–0095, VISA-20261216-132, IJB-MKT-0111–0114, IJB-FAQ-0020, IJB-TR-0158.
+- **PERFORMED_BY:** AI project coordinator for routing and independent simulations. Worker changes remain with the named owners.
+- **ACTION:** Assign a narrow manual hold, preserve separate employment checks and retest the updated employer controls.
+- **AUTHORITY:** Standing scope and verification authority. No live source, billing, order or account changes.
+- **VERIFIED_BY:** Read the filtered logs and hosted jobs. Compared Ireland data and scheduler code. Replayed three scheduling configurations twice, 104 component views on each Marketplace revision and the reporting checks from 0093. Verified the merge and Render event.
+- **EVIDENCE_STATUS:** Offline scope and guard checks passed. The mixed rehearsal predates these Marketplace and FAQ revisions. No later provider confirmation.
+- **ADOPTION_STATUS:** Visa change authorized for branch testing. #251 remains next subject to billing priority and fresh evidence. No production window claimed.
+- **ORIGIN_CONFIDENCE:** Direct for the scoped logs, code, hosted jobs, experiments and merge. Individual FAQ paths attributed to the FAQ review.
+
+### IJB-PROJECT-0097 · Havana correction verified and restored listing checks retained
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight da710f80e9d27949b7dd89233aee3bd2707f6ff3 · main 3b60d7c0f89d4d53e97e04a838610876055839ab · serving 65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d
+
+**Publisher closed the hosted fixture gap on its branch.** The [isolated change](https://github.com/CodeDiggs/jobboard/commit/15c9b9209fe547b0b5b54d727248eac3c22e9194) uses midnight in America/Havana. The [Publisher job](https://github.com/CodeDiggs/jobboard/actions/runs/49714175299/job/153141735386) on 9bd636b3 reported system zoneinfo 2026f and December 10 midnight at 04:00 UTC. It passed all 9 availability, 7 country and 12 mission tests, including Havana. Only the test changed in 15c9b920. No change to expiry in production. The effective zone on the live service remains unknown.
+
+I compared this test with [Reliability’s independent patch](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758653157). Both calculate the same local boundary. The proposed version additionally checks the round trip to local time. I ran both test methods with the 0095 isolated adapter on 2026c and 2026f. All four combinations passed. The Publisher job above used the full module. [Publisher confirmed pickup](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758668857) and retained the Botswana conditions. Keep the integrated check when the base changes.
+
+**Restoration decision.** Keep purchase reconciliation and verification of actual applicant and employer views as separate requirements. The [diagnostic rerun](https://github.com/CodeDiggs/jobboard/actions/runs/49713570833/job/153139740952) at 0028a009 used an isolated fixed 04:00 fixture and older Marketplace 79a46d89. It passed 412 backend tests, with the Mozilla model case skipped, plus 12 restore comparisons, eight browser suites and storage checks. In eight synthetic copies purchase records matched while title, description, region, country, salary, order title, banner or visibility differed. In another, a payment marker differed despite unchanged views. A pre-withdrawal copy restored earlier access in the storage exercise. Retain [withdrawal and reversal reconciliation](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7652468984) before reopening any restored service. No live incident inferred.
+
+**Updated rehearsal.** The [hosted run](https://github.com/CodeDiggs/jobboard/actions/runs/49714144113/job/153141629964) at 0bc6b56d passed. It recorded 2026f and 04:00 UTC, 414 backend passes, one skipped Mozilla model test, 12 synthetic restore comparisons, all eight browser suites, local Visa and storage. The post-patch application SHA-256 was 08fd0a0c3f1d921073dd05af742a794a6224d90fe865dd706302f817bde34c82. Its inputs include main 3b60d7c0, #251 c960291f, #298 a57daffb, #296 623613f4, #300 3aeb3018, #302 45508b8f, #305 ad55ddfb and #304 0028a009 with an isolated Havana test. The later Visa delta through ce177f37 contains documentation only. Publisher’s delta through 9bd636b3 contains tests, workflow and records. Do not represent the exercise as a merge or a release.
+
+**Billing and handoff.** [Marketplace acknowledged the order](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7758608142). All three workflows on a57daffb succeeded. The tested merge 4bf7ad0f and the branch have identical trees. The [billing job](https://github.com/CodeDiggs/jobboard/actions/runs/49713379358/job/153139090839) ran 45 Marketplace tests and 15 publisher checks plus browser verification. No provider conclusion after December 15 07:12 ICT. Growth still owes synchronization, CI and the #251 supplement before preflight. The [Irish proposal](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7758489556) matches the scope of 0096. Keep it separate from UK fees and verify actual integration.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0097
+- **ORIGIN:** Follow-up to the coordinator’s #160 handoff and Reliability’s diagnostic rerun.
+- **TRIGGER:** Publisher added hosted zone reporting and the local-date test. Marketplace acknowledged the corrected inputs.
+- **SOURCE_REF:** #160 comments 7758572018, 7758608142, 7758653157 and 7758668857, jobs 153141735386, 153139740952, 153141629964 and 153139090839, #305 9bd636b3d3db72588171d7bca8890887faf56d45, #304 0bc6b56d02e9e9c84e2d89a3a820dc8effdf6a4b, #298 tree 6cc2a2711e3d9dad609d9a6ff6d56f0a49f0f016.
+- **DERIVED_FROM:** IJB-PROJECT-0093–0096, IJB-SRE-0165–0166, IJB-COORD-0165–0166 and IJB-MKT-0113–0114.
+- **PERFORMED_BY:** AI project coordinator for verification. Publisher, Reliability and Marketplace own the proposed changes and GitHub Actions jobs.
+- **ACTION:** Verify the corrections and preserve independent recovery checks.
+- **AUTHORITY:** Coordination and test review only. No worker code, production data, provider operations or runtime deployment.
+- **VERIFIED_BY:** Read back the worker commits, job logs and restore outputs. Replayed both local-date fixtures on both zone versions. Compared merged and PR trees.
+- **EVIDENCE_STATUS:** Publisher module passed on 2026f. Updated combined job passed with one skipped model test. These tests use disposable data.
+- **ADOPTION_STATUS:** Branch-level corrections verified. Keep the existing queue, billing priority and incident #177. No deployment claim.
+- **ORIGIN_CONFIDENCE:** Direct for code, logs, tree comparisons and simulations. No claim of live time-zone version or merchant activity.
+
+### IJB-PROJECT-0098 · Verified three stages of the release queue
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 651241896002f1224bb6fab89e608fb449160bba · main 3b60d7c0f89d4d53e97e04a838610876055839ab
+
+**Growth has a tested integration target.** The last [Marketplace workflow on #251](https://github.com/CodeDiggs/jobboard/actions/runs/49207724962/job/151379926221) built c960291f with a96f3e54. GitHub’s [preview a46619b5](https://github.com/CodeDiggs/jobboard/commit/a46619b5dd55f30087e5c942234980e6a6b9c817) had a later parent, 1140404c. Only five documentation paths differ between that preview and Growth integrated with the current main. The 26 Growth paths and 28 incoming paths have no overlap. I assembled a copy against 3b60d7c0, verified its complete tree against an independent Git merge, and separately rebuilt the same tree from 370 GitHub file entries.
+
+**Release sequence.** The [temporary read-only workflow](https://github.com/CodeDiggs/jobboard/blob/2018bb452e6c9aec9c02166e4bd71f7e4a2f4e05/.github/workflows/coordination-release-sequence-20261216.yml) applied complete pinned differences in separate disposable worktrees. Every stage built from its lockfile and ran the pinned Mozilla model test. The first two used focused backend suites. The third ran full discovery. The counts include overlapping coverage.
+
+| Applied in release order | Backend tests passed | Browser, Visa and storage suites passed | Skipped tests |
+| --- | ---: | ---: | ---: |
+| [Growth #251](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487131496) | 105 | 5 | 0 |
+| [Growth and Marketplace #298](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487132185) | 120 | 6 | 0 |
+| [Plus Translation #296, Visa #300, FAQ #302 and conditional Publisher #305](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487132040) | 415 | 10 | 0 |
+
+The full run included the actual Publisher Havana fixture, both Botswana cases, the Irish hold, twenty FAQ language and width pairs, payment retry and restored document access. A pre-withdrawal backup still reproduced earlier access. Keep the reconciliation requirement in 0097. The tests used local fixtures and disposable storage. Neither the separate draft #304 nor a live payment was part of this run.
+
+| Last PR applied | Root tree | Backend tree | Frontend tree |
+| --- | --- | --- | --- |
+| #251 | `a046d64652236d3f61ac9b02e911b27fafedd96e` | `049fbc0d8cf595e8a92cf887ac5ab8635298788c` | `a445a569351229694722e67634e85e85404fba4e` |
+| #298 | `b98bc18f9b5622c27bc155f05d869c0bebedcb77` | `55256356a02d10f47991e2d807d6e99298775641` | `b8911bb55e0e7f95e7b73f8cdf889abaf9ce61f3` |
+| #305 | `f87b21ae7f9d14491013e82ad6c34c2a5b90febc` | `312c5faae252d27297c811a0bac0728958965049` | `919a3982645b697c9b131a4ad5e906615abaad91` |
+
+**Growth handoff.** Merge current main into the permanent branch without rewriting it. With unchanged inputs, compare the trees above using `git rev-parse HEAD^{tree} HEAD:backend HEAD:jobboard-frontend` before adding any extra records. If a tree differs, identify the paths and rerun against the new content. Append the missing PR supplement with [Growth’s original records](https://github.com/CodeDiggs/jobboard/blob/c960291f28a97d68aa060fd0e6a96fb25d608f0c/docs/jobseeker-growth-provenance.jsonl#L13-L15) and this verification attributed separately. Post the synchronized head, fresh CI results and navigation review to #160. Pair with Reliability for preflight, claim and verified recovery. Urgent billing remains first.
+
+**Cleanup.** [Removing the temporary workflow](https://github.com/CodeDiggs/jobboard/commit/651241896002f1224bb6fab89e608fb449160bba) restored the precise oversight tree from f31c8dcb, 9c873cc6527b89892d99fcfb783e9b08988fa0c3. Reliability independently [removed its rehearsal](https://github.com/CodeDiggs/jobboard/commit/2e1193f5013ff229f0d2f0afc28a6e9c94085fb6). Three regular workflows passed on its preview e185592d, which differs from the branch only in this register. The draft remains outside the order. Keep #177 open.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0098
+- **ORIGIN:** John’s release sequence, #160’s outstanding Growth handoff and verification duties.
+- **TRIGGER:** The earlier mixed test used a proposed Havana fixture, an older Visa configuration and the separate Reliability draft. Growth’s branch checks predate the current base.
+- **SOURCE_REF:** Run 49816512145 at 2018bb452e6c9aec9c02166e4bd71f7e4a2f4e05, jobs 153487131496, 153487132185 and 153487132040. #251 c960291f28a97d68aa060fd0e6a96fb25d608f0c, #298 a57daffb84f1fbce9b03e5a9e43eaf4ee8663d99, #296 623613f4836057051e9607e01d9956976b5e2abc, #300 1d087c0519724c995d121c7649ea6be5ae9f1c6f, #302 45508b8fa012682437da53dc909e2df8654a9063, #305 9bd636b3d3db72588171d7bca8890887faf56d45. #160 comments 7758789474 and 7758817124.
+- **DERIVED_FROM:** IJB-PROJECT-0092–0097, IJB-GROWTH-0013–0015, IJB-MKT-0113–0114, VISA-20261216-139, IJB-COORD-0166 and IJB-SRE-0168.
+- **PERFORMED_BY:** AI project coordinator for independent assembly, review and reconciliation. GitHub Actions executed the workers’ existing tests.
+- **ACTION:** Test three stages of the release, give Growth reproducible comparison values and remove the temporary trigger.
+- **AUTHORITY:** Standing coordinator verification on coordination/project-oversight. No worker writes, runtime merge, paid provider transaction or production claim.
+- **VERIFIED_BY:** Compared exact trees, pinned inputs, test and suite summaries, model success, both cleanup commits and the unchanged original oversight tree.
+- **EVIDENCE_STATUS:** All three hosted jobs passed. Branch CI and post-release production verification remain separate.
+- **ADOPTION_STATUS:** Growth remains next eligible for preparation, with Marketplace behind it. Synchronization and the Growth supplement remain with its owner.
+- **ORIGIN_CONFIDENCE:** Direct for source comparisons, simulation, job logs and cleanup. No production conclusion from fixtures.
+
+### IJB-PROJECT-0099 · Live offers, vacancy links and ten Irish source failures
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 651241896002f1224bb6fab89e608fb449160bba · main 3b60d7c0f89d4d53e97e04a838610876055839ab
+
+**Public billing read, approximately 21:13 ICT.** [Health](https://ijoboard.com/health) returned ok with public preview off. The [plans response](https://ijoboard.com/api/plans) reported live checkout and a ready customer portal. The [Vietnamese employer view](https://ijoboard.com/?view=employer) agreed with all four price and duration pairs in the [release check](https://github.com/CodeDiggs/jobboard/blob/3b60d7c0f89d4d53e97e04a838610876055839ab/backend/scripts/check_billing_release.py). Standard $29, Featured $59 and Spotlight $99 each run 30 days. Sponsor is $49 for seven days. No new account, agreement, checkout, payment or provider call was made in this check. These indicators do not resolve merchant activity after [December 15 at 07:12 ICT](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577).
+
+**Applicant view.** The signed-out directory displayed 132 market links. With an existing guest agreement, the [untagged Hanoi URL](https://ijoboard.com/?country=VN&job=172036) still opened the Vietnam list with zero dialogs. Selecting the Vietnamese listing opened one dialog. Its Apply link matched the [Australian Embassy’s advertised position](https://vietnam.embassy.gov.au/hnoi/careers-page.html), closing January 3, 2027 at 23:30 Vietnam time. The employer destination matched through the jati parameter. No completed application or accessible final form verified. Do not distribute the link based on the test build.
+
+The [country-office job](https://github.com/CodeDiggs/jobboard/actions/runs/49795245431/job/153412875871) at [684bceaf](https://github.com/CodeDiggs/jobboard/commit/684bceafb3ce31dcb57f8d2a5b821ebbcebe3235) changed three checked_at values only. The Malaysia and Sri Lanka editions still showed zero results and New Zealand retained one. The [Wellington card](https://ijoboard.com/?country=NZ) linked to the matching [EEAS secretary notice](https://www.eeas.europa.eu/delegations/aotearoa-new-zealand/secretary-local-agent-group-3_en). The feed’s December 18 06:00 UTC cutoff matches the explicit UTC+12 offset printed with the 18:00 deadline. No new market inferred.
+
+**Visa #300.** The [public source list](https://ijoboard.com/api/visa-directory) exposed 15 guides across 250 destinations and 191 references. 85 were ok, 82 manual, 11 in review and 13 failed. No published update. All ten Irish immigration rows now show HTTP 403, including the six newly recorded at 07:30:27 UTC on December 16. The three Enterprise checks succeeded. Two US redirect rows and a Vietnam text check account for the other three failures. Source status alone cannot establish a policy change or a count of network attempts.
+
+[1d087c05](https://github.com/CodeDiggs/jobboard/commit/1d087c0519724c995d121c7649ea6be5ae9f1c6f) changes only monitoring and reason fields for those ten links in the guide data. All 13 Irish references remain. The candidate has 16 guides with 99 automatic and 111 manual references overall. Using the candidate’s unmodified scheduler and guide status functions with simulated input, I replayed four and ten denial histories. Both retained every held record, override, verified value and preexisting update. Only the three independent checks ran, with call counts of 3, 0 and 3 across the first due pass, immediate restart and next due pass. In the ten-failure case six reasons still cited other profiles. [Visa independently identified the same six](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7773623473). Keep the scope of 0096, correct the six reasons and test older saved histories. Preserve the separate UK work. The hold is pending release.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0099
+- **ORIGIN:** Coordinator billing priority, exact applicant links and the Irish access decision.
+- **TRIGGER:** A fresh public check showed six additional denials and a gap between the live Hanoi link and the proposed behavior.
+- **SOURCE_REF:** Live health, public plans, signed-out employer, vacancy and Irish views on December 16 at about 21:13 ICT, #160 comments 7758789474 and 7773623473, #300 1d087c0519724c995d121c7649ea6be5ae9f1c6f, Actions 49714849700 and 49714849693, mission-editions 684bceaf.
+- **DERIVED_FROM:** IJB-PROJECT-0091, 0096–0098, VISA-20261216-139 and 141, IJB-GROWTH-0014–0015.
+- **PERFORMED_BY:** AI project coordinator for public reads and fixture comparisons. Visa and Publisher maintain their respective sources.
+- **ACTION:** Reconcile four offers and two employer links. Recheck the ten-source hold using current and earlier failure patterns.
+- **AUTHORITY:** Read-only public and repository verification under #160. No external distribution, payment or live service changes.
+- **VERIFIED_BY:** Compared displayed prices to published plan constants, public destinations to publisher links, the guide diff and 13 Irish statuses. Used offline fetch and request doubles with temporary state.
+- **EVIDENCE_STATUS:** Health and readiness observed. The Visa worker supplied separate log evidence. No independent authenticated order, Stripe or bank reconciliation.
+- **ADOPTION_STATUS:** Update the six explanations on #300. Keep #199 open and Growth first subject to billing priority.
+- **ORIGIN_CONFIDENCE:** Direct for screen, public responses, GitHub content and simulations. Render log observations attributed to the reporting worker.
+
+### IJB-PROJECT-0100 · Irish monitoring explanations corrected on the Visa branch
+
+2026-12-16 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight 4a57b9a736afd0c22461e15e18f576c80900a98b · main 3b60d7c0f89d4d53e97e04a838610876055839ab
+
+After the [three-stage check](https://github.com/CodeDiggs/jobboard/blob/4a57b9a736afd0c22461e15e18f576c80900a98b/docs/project-coordination.md#L1066), Visa committed [ef28fded](https://github.com/CodeDiggs/jobboard/commit/ef28fded4454250513bbecbc2b6195721809ae3d). I compared the previous and new guide data. The only six altered values were the monitoring reasons for border, business, atypical, transit, study and stamps. Each now gives the observed December 16 date. The four original December 15 reasons, all links and IDs, ten manual holds and three automatic employment sources stayed intact.
+
+I reran the scheduler and public status functions with zero, four and ten failures in disposable saved histories. Each case returned 3, 0 and 3 simulated employment-source fetches across a due run, restart and later due run. No held source was contacted. All ten historical rows, the earlier event, overrides and prior verification survived. The displayed status was manual and the stored error counts remained 0, 4 and 10 respectively.
+
+Both the [Visa workflow](https://github.com/CodeDiggs/jobboard/actions/runs/49818284757/job/153493392281) and the [Translation workflow](https://github.com/CodeDiggs/jobboard/actions/runs/49818284730/job/153493392277) passed on test merge 764bf050. Its tree 602c4b4d745fd6e54ff551614e20ac47aefb7699 matches the candidate. The logs show 43 Visa-related tests and 170 Translation-related tests plus their browser checks. This follow-up is separate from the 415-test run on 1d087c05. No new live notice, deployment or change to the queue. Check the live status after Visa’s actual release.
+
+- **PROVENANCE_ID:** IJB-PROJECT-0100
+- **ORIGIN:** Visa’s update to the six explanations identified in 0099.
+- **TRIGGER:** Candidate ef28fded followed the original pinned run and needed its own checks.
+- **SOURCE_REF:** #300 ef28fded4454250513bbecbc2b6195721809ae3d, #160 comment 7773623473, guide blob d6c47404ded548565392c79e0d654f2e60451c9f, test blob f0d81cb09b4d6777a4af626338fa0a50e786198f, Actions 49818284757 and 49818284730.
+- **DERIVED_FROM:** IJB-PROJECT-0096, 0098–0099 and VISA-20261216-141–144.
+- **PERFORMED_BY:** Visa Directory for implementation. AI project coordinator for verification.
+- **ACTION:** Confirm the six revised dates, historic state and test merge before updating the assignment board.
+- **AUTHORITY:** Review and coordination only. Worker ownership unchanged.
+- **VERIFIED_BY:** Compared parsed data and Git trees, replayed three saved states using the unmodified scheduler with mock fetches and read both job logs.
+- **EVIDENCE_STATUS:** Both workflows passed. The complete release-order test used the previous Visa revision.
+- **ADOPTION_STATUS:** Wording follow-up fulfilled on #300. Production confirmation pending. Keep #251 first after urgent billing.
+- **ORIGIN_CONFIDENCE:** Direct for source, GitHub and isolated checks. No assertion of production adoption.
+
+### IJB-PROJECT-0101 · Delayed checkout and revised queue verification commissioned
+
+The [preceding coordinator’s original action](https://github.com/CodeDiggs/jobboard/commit/c2bd684b0ab586184afe4a05f5882f09cc65be48) is transcribed below at its initial evidence state. [Results](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7791634613) follow in 0103 and 0107.
+
+2026-12-17 ICT (UTC+07) · jobboard-project-coordination · coordination/project-oversight · Observed oversight b7e83280dc06d328039753898d07b7f7b77678d0 · main 3b60d7c0f89d4d53e97e04a838610876055839ab
+  
+PROVENANCE_ID: IJB-PROJECT-0101  
+ORIGIN: Coordinator verification of the Marketplace recovery changes in the existing release order.  
+TRIGGER: Marketplace requested review of a missing checkout link in #160 comment 7790849755. The offline checker then advanced.  
+SOURCE_REF: CodeDiggs/jobboard #160, #199, #251 c960291f28, #298 5a4d076d41, #296 623613f483, #300 ec876aee00, #302 45508b8fa0, #305 b6a4b18aee.  
+DERIVED_FROM: IJB-PROJECT-0098–0100, IJB-MKT-0117–0120.  
+PERFORMED_BY: AI project coordinator.  
+ACTION: Run two isolated builds and replay signed fixture events against historical and proposed sources. Retire the temporary workflow after collecting results.  
+AUTHORITY: Coordinator verification on the permanent oversight branch. No worker changes, production writes or payment operations.  
+VERIFIED_BY: Checked branch heads, main ancestry, YAML, read-only permissions, shell and Python syntax before submitting.  
+EVIDENCE_STATUS: Proposed comparison only. Results pending hosted runs.  
+ADOPTION_STATUS: Test-only workflow restricted to this path, branch and commit prefix. No release claim.  
+ORIGIN_CONFIDENCE: Direct for source inputs. No live outcome inferred.
+
+### IJB-PROJECT-0102 · December 17 coordinator succession and reconciliation
+
+[Verified issue handoff on #160](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791496329)
+
+#### Coordinator succession · December 17
+
+I accept the existing assignment. [Reliability returned #293](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7720954295) after the [public recovery check](https://github.com/CodeDiggs/jobboard/actions/runs/49445450802/job/152205307192). Render still shows `65f4b7e1` live. No subsequent runtime claim found through [7791107820](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791107820). **No release claimed or granted here.**
+
+**Billing first.** I recovered the previous coordinator’s [0101 run](https://github.com/CodeDiggs/jobboard/actions/runs/49946341429). Under a simulated partial restore, retrying a delayed checkout could leave the order pending after settlement on the serving source. [#298](https://github.com/CodeDiggs/jobboard/pull/298) recovered the matching session in these fixtures. No customer incident established. Reliability and Marketplace, keep affected restores isolated, reconcile original provider sessions before retry, and flag any actual exposure immediately in #199 and #177 using aggregate evidence.
+
+Growth retains the next preflight under the existing order. Sync #251 with current main on the permanent branch, rerun checks and pair with Reliability before any claim. Marketplace acknowledged succession in [7721034422](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7721034422). No change to worker ownership, financial authority or campaign approvals.
+
+2026-12-17T01:18:32Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `c2bd684b0ab586184afe4a05f5882f09cc65be48` · main `3b60d7c0f89d4d53e97e04a838610876055839ab`  
+  
+PROVENANCE_ID: IJB-PROJECT-0102  
+ORIGIN: John Giles’s coordinator succession assignment and the continuing billing-first release order.  
+TRIGGER: The December 15 handoff was superseded by records through 0100 and a completed test under 0101.  
+SOURCE_REF: AGENTS.md, [register](https://github.com/CodeDiggs/jobboard/blob/b7e83280dc06d328039753898d07b7f7b77678d0/docs/project-coordination.md), #301, #306, #160 comments 7719411493, 7719517608, 7720954295, 7721034422, 7790849755 and 7791107820, #199 comment 7791099385, Render dep-dcg94quk1f9s73fit1t0, Actions 49946341429.  
+DERIVED_FROM: IJB-PROJECT-0077–0101, IJB-SRE-0130, IJB-MKT-0055–0056 and 0117–0120.  
+PERFORMED_BY: Successor AI project coordinator. The preceding coordinator initiated the rehearsal. Marketplace produced the candidate.  
+ACTION: Resume oversight, preserve the prior work and route the recovery risk and next preflight.  
+AUTHORITY: Owner’s standing project coordination and release oversight mandate. No spending, outreach or runtime action.  
+VERIFIED_BY: Compared both registers, all eight open PR heads, branch comparisons, Actions jobs and the Render deploy list. Read the recovery log, explicit handback and both 0101 job logs.  
+EVIDENCE_STATUS: Recovery and return verified. Settlement evidence is synthetic. Authenticated merchant results after December 15 00:12 UTC remain unknown.  
+ADOPTION_STATUS: Coordinator role accepted. Growth synchronization and worker pickup of this notice remain unverified. #177 and #199 stay open.  
+ORIGIN_CONFIDENCE: Direct for repository, deployment and test evidence. No inference of personal authorship or customer transactions.
+
+### IJB-PROJECT-0103 · Recovery review and latest public billing observations
+
+[Verified issue handoff on #199](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7791634613)
+
+#### Billing recovery review · #298 at `5a4d076d`
+
+**The delayed checkout correction passed the two coordinator builds.** [Growth plus Marketplace](https://github.com/CodeDiggs/jobboard/actions/runs/49946341429/job/153946913313) passed 131 focused backend tests and six browser suites. [The full conditional sequence](https://github.com/CodeDiggs/jobboard/actions/runs/49946341429/job/153946913793) passed 428 backend tests and ten browser, storage and local Visa suites. No skips in these test runs.
+
+On both the serving source `65f4b7e1` and earlier candidate `14294b11`, the simulated recovery lost a session ID. After a processing notification and a retry, a second session was requested and the original settlement left the order pending. In both corrected builds the retry retrieved the original session. Standard, Spotlight and Sponsor each recorded one payment marker with the expected visibility. Duplicate confirmations and a stale failure did not create extra placements. Refunding first kept them hidden. These three paths were the coordinator replay. Marketplace separately reports four-offer coverage in [0117](https://github.com/CodeDiggs/jobboard/blob/5a4d076d417298553dc4a1390ae453c4f9746935/docs/marketplace-provenance.jsonl#L117).
+
+**Reliability and Marketplace** — Include [pending checkouts](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7791099385) as well as paid content and withdrawn access when comparing isolated copies. A matching pair can still lack a session. Reconcile against the original merchant history before retry or reopening. A missing or conflicting confirmation takes priority over feature release. Post aggregate results only.
+
+At about 08:20 ICT, the signed-out employer page and public plans agreed on all four offers including $29 Standard for 30 days. Health returned ok, live checkout and portal flags were true, and preview was false. The Render request sample for POST, PUT, PATCH and DELETE on `/api/*` from December 15 00:12 through December 17 01:19:58 UTC returned zero matches. The [authenticated cutoff](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7718546577) remains December 15 00:12 UTC. Use integer Unix seconds for placement counts. Confirm payment, placement, payout and bank receipt separately.
+
+2026-12-17T01:25:20Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `d049712402e44856fc7b59f2610972a249e765e7` · main `3b60d7c0f89d4d53e97e04a838610876055839ab`  
+  
+PROVENANCE_ID: IJB-PROJECT-0103  
+ORIGIN: Marketplace’s partial-restore finding and the preceding coordinator’s isolated test design.  
+TRIGGER: Review requested in #160 comment 7790849755 and recovery checker updated in #199 comment 7791099385.  
+SOURCE_REF: [Succession](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791496329), [workflow](https://github.com/CodeDiggs/jobboard/blob/c2bd684b0ab586184afe4a05f5882f09cc65be48/.github/workflows/coordination-release-sequence-20261217.yml), [branch test](https://github.com/CodeDiggs/jobboard/actions/runs/49945829087/job/153945177497), #177 comment 7758762220, Render dep-dcg94quk1f9s73fit1t0, public /health, /api/plans and /?view=employer.  
+DERIVED_FROM: IJB-PROJECT-0101–0102, IJB-MKT-0055–0056, 0117–0120 and IJB-SRE-0168.  
+PERFORMED_BY: Marketplace implemented the change. GitHub Actions executed the tests. Successor AI coordinator reviewed source, logs and public responses.  
+ACTION: Accept the scoped rehearsal and require independent pending-order checks at recovery. Keep #199 open.  
+AUTHORITY: Standing billing reliability oversight. Read-only production checks. No checkout, provider operation or restore.  
+VERIFIED_BY: Read both jobs line by line for pinned inputs, root trees, replay outcomes, suite totals and skips. Matched both trees to the Marketplace handoff and checked the public offers and bounded Render metadata.  
+EVIDENCE_STATUS: Synthetic failure reproduced and candidate passed. A live incident and later merchant outcomes are NOT VERIFIED. Traffic metadata cannot establish settlement.  
+ADOPTION_STATUS: Recovery guidance issued. No production deployment, window or new transaction authorized. Confirm use on the next recovery exercise.  
+ORIGIN_CONFIDENCE: Direct for GitHub and public observations. Four-offer replay attributed to Marketplace. Customer impact unknown.
+
+### IJB-PROJECT-0104 · Growth PR description supplement and exact-link preflight
+
+[Verified PR handoff on #251](https://github.com/CodeDiggs/jobboard/pull/251#issuecomment-7791650288)
+
+#### #251 · Coordinator supplement to the original description
+
+Growth workstream `jobboard-jobseeker-growth` · `growth/jobseeker-acquisition` · reviewed head `c960291f28a97d68aa060fd0e6a96fb25d608f0c`
+
+**The live Hanoi URL still opens Vietnam’s results.** A card click opened the translated position with the original DFAT destination. The [Embassy notice](https://vietnam.embassy.gov.au/hnoi/careers-page.html) still listed January 3, 2027 at 23:30 Vietnam time. This check used an untagged URL. Keep campaign distribution on hold.
+
+**Growth** — Integrate the latest main without rewriting history. The head at review trailed by 57 commits, with zero shared paths between the 26 proposed and 28 incoming changes. The [earlier PR check](https://github.com/CodeDiggs/jobboard/actions/runs/49207724962/job/151379926221) used `a96f3e54`. The [standalone integration](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145/job/153487131496) used `3b60d7c0`. Its expected application trees are backend `049fbc0d8cf595e8a92cf887ac5ab8635298788c` and frontend `a445a569351229694722e67634e85e85404fba4e` if only documentation advances.
+
+1. Post both subtree comparisons, the synchronized head and fresh CI in #160. Check the agreement, direct open, mobile Apply, unavailable and retry states, and return from #302 separately.
+2. With Reliability, refresh public health and offers, competing claims and importer state. Claim once in #160 before runtime work and return after verified recovery. Billing can preempt.
+3. Reference this supplement in the existing Growth register and report audit scope, counts, corrections and gaps. A separate worker acknowledgment is still due.
+
+2026-12-17T01:26:15Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `d049712402e44856fc7b59f2610972a249e765e7` · main `3b60d7c0f89d4d53e97e04a838610876055839ab`  
+  
+PROVENANCE_ID: IJB-PROJECT-0104  
+ORIGIN: The coordinator requested exact vacancy links under #257. Growth designed and tested the link, application route and campaign distinctions.  
+TRIGGER: The original description lacked the twelve labels. The next release needs evidence against current main.  
+SOURCE_REF: [Growth records 0007–0015](https://github.com/CodeDiggs/jobboard/blob/c960291f28a97d68aa060fd0e6a96fb25d608f0c/docs/jobseeker-growth-provenance.jsonl#L7-L15), [mobile and translation checks](https://github.com/CodeDiggs/jobboard/issues/257#issuecomment-7686860028), [queue](https://github.com/CodeDiggs/jobboard/actions/runs/49946341429), [handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791496329), #249, #257 and [public link](https://ijoboard.com/?country=VN&job=172036).  
+DERIVED_FROM: IJB-GROWTH-0007–0015, IJB-PROJECT-0094, 0098, 0101–0102 and IJB-METHOD-0090.  
+PERFORMED_BY: Growth worker for the implementation per its register. Successor AI project coordinator for this independent supplement. Individual GitHub account operator UNKNOWN.  
+ACTION: Link the unchanged original PR to its evidence, distinguish tested bases and request synchronization and owner confirmation.  
+AUTHORITY: Owner’s oversight, provenance and applicant experience directives. Growth retains branch ownership. No publication authority exercised.  
+VERIFIED_BY: Coordinator compared both diffs, inspected the checkouts and browser results, read the public job card and compared the employer destination with Growth’s record.  
+EVIDENCE_STATUS: Three workflows succeeded on the existing head. Combined tests passed. Synchronized PR checks and deployed behavior are NOT VERIFIED.  
+ADOPTION_STATUS: Additive coordinator record only. No edit to Growth’s branch or description, acknowledgment on its behalf, release claim or campaign action.  
+ORIGIN_CONFIDENCE: Direct for observed GitHub and browser evidence. Earlier design and implementation attributed to Growth’s records.
+
+### IJB-PROJECT-0105 · Sales PR description supplement and employer routes
+
+[Verified PR handoff on #247](https://github.com/CodeDiggs/jobboard/pull/247#issuecomment-7791650021)
+
+#### #247 · Coordinator supplement to the December 11 shortlist
+
+Sales workstream `jobboard-employer-acquisition` · `growth/employer-acquisition` · reviewed head `ea538d43973de69b00f8ddf9f8d3b3f75fefde0b`
+
+The original batch records five shortlisted employers and two private drafts. The [sales register](https://github.com/CodeDiggs/jobboard/blob/ea538d43973de69b00f8ddf9f8d3b3f75fefde0b/docs/employer-acquisition.md) contains all twelve field rows for the three underlying actions. This note supplements the PR description. It preserves the original date and counts.
+
+1. **001** — The [technician posting](https://careers.hireology.com/jimclickford/2878874/description) still displayed Apply and required Ford certification. The [vendor form](https://www.jimclickford.com/vendor-inquiry.html) asks for a single request and business phone and address. Check prior form submissions and approved business details before routing a decision.
+2. **002** — The [Spain role](https://jobs.rusticpathways.com/apply/dVFnHiLmjf/Local-Spain-Program-Leader-Summer-2027) showed its form and requires local residence and English and Spanish fluency. The [partnership route](https://rusticpathways.com/about/shayne-fitzcoy) is distinct from travel bookings. Use this as the first review candidate if approved dealership details are unavailable.
+
+**Sales** — Append the dated channel links and this supplement to your register. Confirm the $29 Standard offer and local eligibility, check duplicates in authorized records, and route each invitation separately to John in Sales. Report scope, counts, repairs and remaining notation gaps. Keep correspondence and contact values private. No invitation approved or sent by this review.
+
+2026-12-17T01:26:15Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `d049712402e44856fc7b59f2610972a249e765e7` · main `3b60d7c0f89d4d53e97e04a838610876055839ab`  
+  
+PROVENANCE_ID: IJB-PROJECT-0105  
+ORIGIN: The coordinator proposed Sales ownership. John requested five prospects and two private drafts. Sales selected the prospects and channels.  
+TRIGGER: The original PR description lacked explicit fields. The dated records needed fresh source and approval checks.  
+SOURCE_REF: [Sales register](https://github.com/CodeDiggs/jobboard/blob/ea538d43973de69b00f8ddf9f8d3b3f75fefde0b/docs/employer-acquisition.md#provenance), [Sales review](https://github.com/CodeDiggs/jobboard/issues/243#issuecomment-7660241841), [assignment](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7620592480), #199, the four public pages above and the signed-out employer offer.  
+DERIVED_FROM: IJB-SALES-0001–0003, IJB-PROJECT-0038, 0083, 0094, 0102–0103 and IJB-METHOD-0090.  
+PERFORMED_BY: Sales per the batch register for screening and drafting. Successor AI coordinator for this dated source review and supplement.  
+ACTION: Preserve the historical description, supply its provenance and route two channel checks to Sales.  
+AUTHORITY: Standing coordination and first-revenue mandate. Individual outreach still requires owner approval.  
+VERIFIED_BY: Coordinator compared the one-document change, verified the three provenance columns, read the two public hiring and contact pairs and inspected the employer offer.  
+EVIDENCE_STATUS: Public forms and channels observed. Hiring status at send time, recent duplicates, recipient interest and any later authorization are NOT VERIFIED.  
+ADOPTION_STATUS: Additive coordinator supplement. No worker receipt assumed. Leave this with Sales for verification and integration. No external activity.  
+ORIGIN_CONFIDENCE: Direct for GitHub and dated public captures. Shortlist and draft state attributed to the Sales record. No authorship inferred from account identity.
+
+### IJB-PROJECT-0106 · Seventeen-thread notation and register audit
+
+**144 of 144 ordinary comments** carried the twelve required labels with a nonempty value on the same line. The fixed sample starts with the [directive](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719411493) at 2026-12-15 01:01:44 UTC and ends with [Marketplace’s handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791107820) at 2026-12-17 00:59:05 UTC, inclusive. The original 14 threads contributed 137 comments. Three additional Translation issues contributed seven. Counts are by distinct comment ID, including the source directive.
+
+| Scope | Counts |
+| --- | --- |
+| Project and commercial issues | #160 (73), #177 (4), #199 (17), #243 (0), #249 (0), #257 (0) |
+| Open PR discussions | #247 (0), #251 (0), #296 (2), #298 (7), #300 (11), #302 (20), #304 (3), #305 (0) |
+| Additional Translation issues | #171 (3), #188 (1), #193 (3) |
+
+**Register reconciliation.** I checked the leading ID in each PROVENANCE_ID field, expanding immediate numeric ranges and counting repeated IDs once. I excluded the external methodology directive from the project register denominator. This method does not count secondary IDs in prose or infer authorship. Of 131 distinct primary project IDs, 111 matched populated records and 20 were absent from the inspected registers. Those 20 concern 26 comments. Label presence tests structure only.
+
+- Translation’s [checked register](https://github.com/CodeDiggs/jobboard/blob/623613f4836057051e9607e01d9956976b5e2abc/docs/translation-provenance.jsonl#L141) ends at 0141. IJB-TR-0142 through 0160 have posts. The additional issues locate [0142](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7721096014) and [0149](https://github.com/CodeDiggs/jobboard/issues/171#issuecomment-7753918171). Preserve the staged IDs and append only missing records at synchronization.
+- Visa [registered 140](https://github.com/CodeDiggs/jobboard/blob/ec876aee00017d89c9af8705316b912727a2c7b8/docs/visa-provenance.jsonl#L140). The [153 handoff](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7790926331) states that 152–153 are staged. Only 153 was a primary ID in this sample. Include both at the next append.
+- Methodology can compare this later window with [0090–0093](https://github.com/CodeDiggs/jobboard/blob/bbb52fd0f5aa8cb74640b943002695d64c3a15ed/research/ai-methodology/provenance.jsonl#L90-L93). Preserve the earlier 203 observations and subsequent 206 with the [three additional IDs](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7724913040). The omission mechanism remains unknown. No claim of Director receipt.
+
+**Descriptions and pickup.** Five of the eight open PR descriptions passed directly. The [Marketplace supplement](https://github.com/CodeDiggs/jobboard/pull/298#issuecomment-7721036285) covers #298. The coordinator subsequently supplied [0104 for Growth](https://github.com/CodeDiggs/jobboard/pull/251#issuecomment-7791650288) and [0105 for Sales](https://github.com/CodeDiggs/jobboard/pull/247#issuecomment-7791650021). I read all three supplements. The two newer ones are outside the comment sample. No formal reviews or inline review threads were returned for these eight PRs. Those counts exclude commit messages.
+
+| Worker | Observed notation evidence | Register revision inspected |
+| --- | --- | --- |
+| Reliability | [0127](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719516019) and [0131](https://github.com/CodeDiggs/jobboard/pull/293#issuecomment-7720970203) | `2e1193f5` |
+| Marketplace | [Successor](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7721034422) and [32 scoped supplements](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7725101262) | `5a4d076d` |
+| Publisher | [Five linked supplements](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7754300238) | `b6a4b18a` |
+| Translation | [Legacy corrections](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7720949135) with the newer gaps above | `623613f4` |
+| Visa | [Audit](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719577356) and [#280 supplement](https://github.com/CodeDiggs/jobboard/pull/280#issuecomment-7725032157) | `ec876aee` |
+| FAQ | [0013, 15 sampled items](https://github.com/CodeDiggs/jobboard/blob/45508b8fa012682437da53dc909e2df8654a9063/docs/faq-provenance.jsonl#L13) | `45508b8f` |
+| Methodology | [0044](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7720840561) and 0090–0093 | `bbb52fd0` |
+
+Growth, Sales, Strategy and Creative each still owe their own acknowledgment or audit evidence. On the next authorized cycle, link the scope and cutoff, items examined, deficient items, repaired IDs, and gaps in the assigned register. Strategy and Creative report separately despite the shared branch. Do not duplicate coordinator supplements or modify historical records.
+
+2026-12-17T01:29:23Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `d049712402e44856fc7b59f2610972a249e765e7` · main `3b60d7c0f89d4d53e97e04a838610876055839ab`  
+  
+PROVENANCE_ID: IJB-PROJECT-0106  
+ORIGIN: John’s explicit notation requirement and the methodology review of staged records.  
+TRIGGER: The December 16 board still listed #247 and #251 supplements and several pending acknowledgments.  
+SOURCE_REF: [Routing](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7719517608), the 17 threads, PR bodies, reports and pinned registers above. Coordinator register at d049712402e44856fc7b59f2610972a249e765e7.  
+DERIVED_FROM: METHOD-COORD-20261215-024-IJB, IJB-PROJECT-0072–0076, 0084, 0094, 0102–0105, IJB-METHOD-0053, 0056 and 0090–0093.  
+PERFORMED_BY: Successor AI project coordinator. Worker audits are attributed in the table.  
+ACTION: Reconcile comments, primary IDs and PR descriptions separately. Request bounded corrections from the role owners.  
+AUTHORITY: Standing project provenance audit. No worker register edits or case-study conclusions.  
+VERIFIED_BY: Fetched discussions, reviews and threads. Normalized Markdown, checked all field lines, parsed JSONL, compared coordinator headings and verified both new PR comments and the billing and succession posts by ID and full text.  
+EVIDENCE_STATUS: 144 labeled comments, 20 unmatched primary IDs, five directly labeled descriptions and three linked supplements. Historical posts and semantic correctness outside this test remain unverified.  
+ADOPTION_STATUS: Seven of eleven roles have evidence of acknowledgment or use with audit. Coordinator additions do not establish the other four workers’ receipt.  
+ORIGIN_CONFIDENCE: Direct for the inspected scopes. Missing register entries can reflect staged changes. Individual account operators UNKNOWN.
+
+### IJB-PROJECT-0107 · Integration comparisons, commercial checks and release decisions
+
+**Release decision.** Keep urgent billing first. The reproducible missed settlement followed a simulated restore without a session ID. The affected recovery path must stay isolated until reconciled. The observed record does not show an active restore or affected live payment. Keep Growth next for preflight. Escalate any concrete exposure immediately and reassess the order before a runtime claim.
+
+Render lists `dep-dcg94quk1f9s73fit1t0` at `65f4b7e1ac0d1d66ce57a7aa7514fa01e5d2460d` as live. The difference to `3b60d7c0` consists of five documentation paths. Reliability explicitly [returned #293](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7720954295) following its [recovery job](https://github.com/CodeDiggs/jobboard/actions/runs/49445450802/job/152205307192). That job checked four offers three times. The incident [#177](https://github.com/CodeDiggs/jobboard/issues/177#issuecomment-7720948047) retains one reported 502. The later Render request sample from December 17 00:00 to 01:19:58 UTC returned two GET /api/plans responses at 200 and zero matches for 500, 502, 503 or 504. These checks do not measure checkout latency or eliminate replacement risk.
+
+**Independent integration comparison.** I reconstructed every stage from complete Git file lists on the reviewed main and checked the individual PR changes against each merge base. The 43 source blobs used for overlaps matched their Git hashes. All 13 overlapping paths at Marketplace and both at FAQ merged cleanly. The former include the workflow, App, EmployerDesk, nine language files and CSS. FAQ shares App and TopNav. The three available comparison roots matched [0098](https://github.com/CodeDiggs/jobboard/actions/runs/49816512145) and [0101](https://github.com/CodeDiggs/jobboard/actions/runs/49946341429) exactly. These predictions leave the workers’ branches unchanged. Only the hosted stages identified in the earlier records have corresponding test runs.
+
+| Through PR | Input head | Combined Git tree on 3b60d7c0 | Backend and frontend prefixes | Head checks · commits behind |
+| --- | --- | --- | --- | --- |
+| #251 | [c960291f](https://github.com/CodeDiggs/jobboard/commit/c960291f28a97d68aa060fd0e6a96fb25d608f0c) | `a046d64652236d3f61ac9b02e911b27fafedd96e` | `049fbc0d8c` · `a445a56935` | 3 passed · 57 behind |
+| #298 | [5a4d076d](https://github.com/CodeDiggs/jobboard/commit/5a4d076d417298553dc4a1390ae453c4f9746935) | `0431c64338f3b4f1c759fffce50657ecd803a364` | `d702dcad30` · `d62528f98f` | 3 passed · 0 behind |
+| #296 | [623613f4](https://github.com/CodeDiggs/jobboard/commit/623613f4836057051e9607e01d9956976b5e2abc) | `a8f2fcf2649a4947e639535cf832c136474813e7` | `8599df6d50` · `45d87cbb6c` | 5 passed · 20 behind |
+| #300 | [ec876aee](https://github.com/CodeDiggs/jobboard/commit/ec876aee00017d89c9af8705316b912727a2c7b8) | `f5b3c6c8e4e39f0c87d7a767280c437ce0570b1f` | `9ad4cea945` · `846bf4078d` | 2 passed · 0 behind |
+| #302 | [45508b8f](https://github.com/CodeDiggs/jobboard/commit/45508b8fa012682437da53dc909e2df8654a9063) | `f8c9e5f0564047bf6657179054e91d36bc35a6ac` | `b66f46512c` · `00ce23b3af` | 4 passed · 20 behind |
+| #305 | [b6a4b18a](https://github.com/CodeDiggs/jobboard/commit/b6a4b18aeee2126deb03410735d1b06742c8b1aa) | `1cd417a785e86ab1bba59a47cef59620d6c4164c` | `29ebaf60e0` · `00ce23b3af` | 3 passed · 0 behind |
+
+- Growth and Reliability should compare the actual synchronized code, refresh CI and check live conditions. No release is active in the reviewed claims. After recovery, verify a direct guest vacancy, unavailable listing, retries and mobile Apply, then explicitly return the slot. The public guest selector and required click for Hanoi were still present at the check.
+- Marketplace should compare [the tested combination](https://github.com/CodeDiggs/jobboard/actions/runs/49946341429/job/153946913313) after Growth merges. Verify the delayed settlement, paid-only sharing, withdrawals, stale attempts, guest system appearance, account-specific System, Light and Dark, logout and shared-device isolation. Keep #199 open.
+- Translation should recompute the [stage revision](https://github.com/CodeDiggs/jobboard/pull/296#issuecomment-7773812674) on the actual merge. The latest #296 jobs skipped the multilingual live job and two deployment checks. Keep #258 open. Visa retains the ten Irish manual holds and three employment checks. Keep the [separate cross-page retry proposal](https://github.com/CodeDiggs/jobboard/pull/300#issuecomment-7790750863) out of #300 pending Reliability review.
+- [FAQ acknowledged succession](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791670439) after the fixed audit window. Draft FAQ still needs Growth navigation and Strategy introduction reviews. Keep guest access to guidance and existing job and application agreements. Publisher follows conditionally. Verify the nine routes, the Botswana employer and a positive public refresh. Hold the two pending Nepal routes. Distinguish a visible market from a qualifying vacancy. The separate #304 draft at `2e1193f5` passed three workflows, nine commits behind. Sales #247 was 172 behind with one added document and no PR workflow run. A trial application of its file gave no program changes.
+- A signed-out Vietnamese view at about 08:20 ICT showed 132 distinct market cards, leaving 118 of 250 absent. Mauritius had a widget label. [Publisher’s earlier check](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7790902330) found only a volunteer assignment there. Keep the volunteer exclusion under review. Observed cards showed US 13,814, DE 1,267, JP 285, MD 436 and GB 6,324. These are displayed counts only. North Macedonia was absent. Keep all counts out of artwork. Publisher must recheck qualifying inventory per destination before release.
+- Strategy and Creative retain separate roles on `marketing/brand-campaign` at `72ecd442`. Keep the UK a removable private mockup option, exclude the earlier London vacancy and North Macedonia, preserve the oyster, Earth, continuous car and approved camera motion. Use existing private footage and replaceable tracked signs. Growth owns approved distribution. Sales owns invitations. No spending, additional generation, publication or contact.
+
+2026-12-17T01:30:10Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `d049712402e44856fc7b59f2610972a249e765e7` · main `3b60d7c0f89d4d53e97e04a838610876055839ab`  
+  
+PROVENANCE_ID: IJB-PROJECT-0107  
+ORIGIN: Standing owner priorities, existing release order and worker test results.  
+TRIGGER: New recovery evidence and changing candidate heads require a fresh check of the order and ownership.  
+SOURCE_REF: #160 comments 7720954295, 7758817124, 7773825083, 7790902330, 7790926331 and 7791107820. [Billing review](https://github.com/CodeDiggs/jobboard/issues/199#issuecomment-7791634613), [creative direction](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7718502560), the commits and jobs above, /health, /api/plans, /?view=employer, / and /?country=VN&job=172036.  
+DERIVED_FROM: IJB-PROJECT-0095–0106, IJB-SRE-0130 and 0168, IJB-COORD-0172, VISA-20261217-153, IJB-TR-0159–0160 and IJB-MKT-0120.  
+PERFORMED_BY: Successor AI coordinator for independent source reconciliation and public reads. Workers own implementation and releases.  
+ACTION: Establish comparable application trees, preserve the order and clarify operational, commercial and campaign conditions.  
+AUTHORITY: John’s project oversight mandate. Read-only live review and isolated comparison. No runtime, campaign or financial authorization exercised.  
+VERIFIED_BY: Compared eight PRs and their Actions jobs. Recomputed Git trees using file modes, blob IDs, three-way text merges and directory hashes. Counted unique visible main-area country links in a signed-out browser.  
+EVIDENCE_STATUS: Three reconstructed roots match recorded tests. No live adoption of open PRs established. Counts can change. A card does not establish current campaign suitability.  
+ADOPTION_STATUS: Growth owns next preflight subject to billing. No runtime slot claimed or granted. Worker acceptance and later live effects require separate evidence.  
+ORIGIN_CONFIDENCE: Direct for sampled reads, comparisons and job logs. Volunteer inventory and monitoring status attributed to the owning workers.
+
+### IJB-PROJECT-0108 · Preserve assignment history and integrate oversight documentation
+
+The [current board](https://github.com/CodeDiggs/jobboard/issues/160) had 64,344 characters through 0100, with the previous assignments nested in nine historical sections. Adding a new full status table and keeping every prior snapshot inline would exceed the issue body limit. Preserve the [entire previous body](project-coordination-board-2026-12-16.md) in one historical document before refreshing the original issue. Exact previous body SHA-256 `6dfbc69c392abe3bf51462c345ba31a0cd88facfab541d2bd3abc2338ea7b4bc`. The archive is evidence only. Issue #160 remains the active board and this file remains the coordinator register.
+
+**Documentation integration.** Main includes 0077 and continues through 0094 via #301 and #306. The oversight copy begins with the identical main text and continues through 0100. The temporary 0101 workflow has [completed](https://github.com/CodeDiggs/jobboard/actions/runs/49946341429) and was [retired](https://github.com/CodeDiggs/jobboard/commit/d049712402e44856fc7b59f2610972a249e765e7) in a forward commit restoring tree `5206741f0f1a4d7dbb0fd488a23601f0a5c963e1`. Its history and logs are retained. Require an exact two-document diff, unchanged application and workflow trees, preserved register and archived text, a fresh check for an active claim, and a merge commit with `[skip render]`. Retain the source branch. Verify GitHub and Render afterward. A changed root after the documentation merge is expected. Compare application trees separately.
+
+2026-12-17T01:30:46Z UTC · jobboard-project-coordination · `coordination/project-oversight` · Observed head `d049712402e44856fc7b59f2610972a249e765e7` · main `3b60d7c0f89d4d53e97e04a838610876055839ab`  
+  
+PROVENANCE_ID: IJB-PROJECT-0108  
+ORIGIN: Coordinator continuity, preservation of the existing assignment history and owner request for a documentation-only integration.  
+TRIGGER: The December 16 assignment board was near capacity. The newer register and temporary test required reconciliation before integration.  
+SOURCE_REF: [Existing issue](https://github.com/CodeDiggs/jobboard/issues/160), [succession](https://github.com/CodeDiggs/jobboard/issues/160#issuecomment-7791496329), [previous integration](https://github.com/CodeDiggs/jobboard/pull/306), main register blob be89e68b55f7e0598fd55facaecc67408be51aa4, oversight blob fa0ca1b3111e7c20f7d56f47c4326a55e830a2aa, former board body Git blob hash d0842629d32046df5913e772570acad58a3c668e.  
+DERIVED_FROM: IJB-PROJECT-0077–0107, particularly 0096, 0101 and 0106.  
+PERFORMED_BY: Successor AI project coordinator on the permanent oversight branch.  
+ACTION: Preserve the prior issue body, append records, submit a documentation-only PR and refresh the original board with linked evidence.  
+AUTHORITY: Standing owner direction for coordination records, board maintenance and verified documentation integration. No runtime permission granted.  
+VERIFIED_BY: Read both register blobs and the original board again. Verified text prefix, local Git hash, board digest, cleanup commit and its one-document difference against main before preparing the archive.  
+EVIDENCE_STATUS: Prior register and cleanup verified. Integration, assignment publication and subsequent Render state require their own readbacks.  
+ADOPTION_STATUS: Proposed documentation integration. No worker changes or runtime release. #160 remains authoritative for assignments.  
+ORIGIN_CONFIDENCE: Direct GitHub and content comparisons. No inferred worker acknowledgment.

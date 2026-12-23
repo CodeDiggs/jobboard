@@ -75,7 +75,9 @@ def signed_in_browser():
 
 
 # Signup carries its own acceptance. Account holders accepted at signup or at the former entry gate.
-OWN_ACCEPTANCE = {"market.webhook", "auth.register", "auth.login", "auth.reset_password"}
+OWN_ACCEPTANCE = {"market.webhook", "auth.register", "auth.login", "auth.reset_password",
+                  # Signed-out campaign counts follow guest browsing, which no longer needs a separate agreement.
+                  "job.hanoi_campaign_event"}
 
 
 def protected():

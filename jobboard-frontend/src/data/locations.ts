@@ -51,13 +51,15 @@ export function readBrowseLocation() {
   const params = new URLSearchParams(window.location.search);
   const page = Number(params.get("page"));
   const collectionPage = Number(params.get("collection_page"));
-  return { filters: readFilters(params), collectionPage: Number.isSafeInteger(collectionPage) && collectionPage > 0 ? collectionPage : 1, view: params.get("view"), country: params.get("country"), region: params.get("region"),
+  const jobs = params.getAll("job");
+  const job = jobs.length > 1 ? "" : jobs[0] ?? null;
+  return { job, filters: readFilters(params), collectionPage: Number.isSafeInteger(collectionPage) && collectionPage > 0 ? collectionPage : 1, view: params.get("view"), country: params.get("country"), region: params.get("region"),
     page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
 }
 
 export function browseHref(country: string | null, region: string | null = null, page = 1, collectionPage = 1, filters?: BrowseFilters) {
   const url = new URL(window.location.href);
-  for (const key of ["country", "region", "page", "collection_page", "view", "checkout", "plan"]) url.searchParams.delete(key);
+  for (const key of ["country", "region", "page", "collection_page", "job", "view", "checkout", "plan"]) url.searchParams.delete(key);
   if (filters) {
     for (const [key, value] of Object.entries(filters)) {
       if (value) url.searchParams.set(key, value);

@@ -125,13 +125,16 @@ export const getBelgianPage = (query: string, signal: AbortSignal) =>
   apiRequest<BelgianPage>("/api/collections/leforem?" + query, { signal, cache: "no-store" });
 export const belgianDownload = apiBase + "/api/collections/leforem/download";
 
-export async function getJobById(id: number | string, signal?: AbortSignal, language?: string): Promise<Job | null> {
+export async function getJobById(id: number | string, signal?: AbortSignal, language?: string, country?: string): Promise<Job | null> {
   try {
     const path = typeof id === "string" && /^forem-\d+$/.test(id)
       ? "/api/collections/leforem/" + id.slice(6) : "/api/jobs/" + encodeURIComponent(id);
+    const params = new URLSearchParams();
+    if (language) params.set("lang", language);
+    if (country) params.set("country", country);
     // A signed-in applicant with a résumé receives gated application links.
     const token = sessionStorage.getItem(tokenKey);
-    return await apiRequest<Job>(path + (language ? "?" + new URLSearchParams({ lang: language }) : ""),
+    return await apiRequest<Job>(path + (params.size ? "?" + params : ""),
       { signal, cache: "no-store", headers: token ? { Authorization: "Bearer " + token } : undefined });
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;
@@ -139,7 +142,13 @@ export async function getJobById(id: number | string, signal?: AbortSignal, lang
   }
 }
 
-export function getLocalizedJob(query: string, signal: AbortSignal) {
+export async function getLocalizedJob(query: string, signal: AbortSignal) {
   const params = new URLSearchParams(query);
-  return getJobById(params.get("id") ?? "", signal, params.get("lang") ?? undefined);
+  const id = params.get("id") ?? "";
+  const country = params.get("country") || undefined;
+  const match = /^(forem-)?([1-9]\d{0,15})$/.exec(id);
+  if (!match || !Number.isSafeInteger(Number(match[2]))) return null;
+  if (match[1] && country && !/^(be|belgium)$/i.test(country)) return null;
+  const job = await getJobById(id, signal, params.get("lang") ?? undefined, country);
+  return job && String(job.id) === id ? job : null;
 }
