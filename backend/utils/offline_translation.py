@@ -27,6 +27,9 @@ CODE_LABEL = re.compile(r'(?P<open>\(\s*)?[A-Z0-9]{1,4}(?:[/&.\s-]+[A-Z0-9]{1,4}
 # "(SEND Team)": a capitals word inside an ordinary qualifier is an abbreviation;
 # alone, the model reads it as the English verb ("Team SENDEN").
 QUALIFIER_CODE = re.compile(r'(?<![\w-])[A-Z]{2,5}(?![\w-])')
+# Abbreviations that are also English words ("SEND Class" -> "ENVIAR Clase")
+# and platform names the decoder garbles (".NET" -> "MỐI LỖI") stay as written in any title.
+WORD_CODE = re.compile(r'(?<![\w.-])(?:SEND|SENCO|SEN)(?![\w-])|(?<![\w.])\.NET(?!\w)|(?<!\w)[CF]#')
 REVIEWED_HEAD = re.compile(r'(?P<head>[^\-–—()\[\]]{2,80}?)(?:\s+[-–—]\s+(?P<rest>\S.*)|\s*(?P<paren>\(.+\)))')
 # The web process starts this child only with this much memory free (listing_translation.memory_available).
 CHILD_ADDRESS_LIMIT = 256 * 1024**2
@@ -184,12 +187,13 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
         if pivots.get(index):
             cached_english[index] = pivots[index]
             continue
-        if qualifier and not qualifier.isupper():
-            found = list(dict.fromkeys(QUALIFIER_CODE.findall(qualifier)))
+        text = notice[1] if notice else (qualifier or body)
+        if field.kind == 'title' and not text.isupper():
+            pattern = QUALIFIER_CODE if qualifier else WORD_CODE
+            found = list(dict.fromkeys(pattern.findall(text)))
             if found:
                 codes[index] = {f'XQZ{90 + n}': code for n, code in enumerate(found)}
-                qualifier = QUALIFIER_CODE.sub(lambda m: f'XQZ{90 + found.index(m[0])}', qualifier)
-        text = notice[1] if notice else (qualifier or body)
+                text = pattern.sub(lambda m: f'XQZ{90 + found.index(m[0])}', text)
         groups[language][index] = title_case(text, body) if field.kind == 'title' else text
 
     alternatives = {i for i in suffixes if destination in GENDER_NEUTRAL_TITLES
@@ -232,8 +236,8 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
 
     def to_english(source, batch):
         for index, value in leg(source + '-en', batch, store, literal_maps):
-            # A qualifier-only pivot is not the English of the whole title.
-            if emit_pivot and index in pivots and index not in heads:
+            # A qualifier-only pivot, or one with code markers, is not the English of the whole title.
+            if emit_pivot and index in pivots and index not in heads and index not in codes:
                 emit_pivot(index, value)
             yield index, value
 
