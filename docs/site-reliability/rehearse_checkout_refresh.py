@@ -91,6 +91,8 @@ def compare(case, app, size, changed, step):
             api.customers.create.return_value.id = f"cus_fixture_{step}"
             api.checkout.sessions.create.return_value.to_dict.return_value = dict(
                 id=f"cs_test_fixture_{step}", livemode=False, status="open",
+                mode="payment", payment_status="unpaid", currency="usd", amount_total=order["amount"],
+                client_reference_id=order["id"], metadata={"placement": order["id"], "attempt": "1"},
                 url="https://checkout.stripe.com/c/pay/fixture")
             publishing = pool.submit(publish, staged)
             try:

@@ -7,7 +7,7 @@
   <title>{{ terms.title }} · iJobBoard</title>
   <link rel="stylesheet" href="/theme/palette.css">
   <link rel="stylesheet" href="/theme/agreement.css">
-  <script src="/theme/appearance.js"></script>
+  <script src="/theme/appearance.js"{% if not can_read_profile %} data-system-only{% endif %}></script>
 </head>
 <body>
 <main>

@@ -5,6 +5,7 @@ import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, type Job, ty
 import { useAuth } from "./context/auth";
 import AuthDialog, { type AuthMode } from "./components/AuthDialog";
 import AccountAccess from "./components/AccountAccess";
+import ThemeToggle from "./components/ThemeToggle";
 import ApplicantAccount from "./components/ApplicantAccount";
 import EmployerDesk from "./components/EmployerDesk";
 import BelgianListings from "./components/BelgianListings";
@@ -231,6 +232,8 @@ export default function App() {
           {partnerBoard && displayedTotal > 0 && <PublisherListings board={partnerBoard} />}
           {showAjiraPlex && <AjiraPlexListings />}
         </>}
+        {route.view === "account" && publicPreview === false && (user?.role === "seeker" || user?.role === "employer") &&
+          <ThemeToggle key={user.id} />}
       </div>
     </main>
     {route.job !== null && !route.view && <JobModal key={route.job} jobId={route.job} country={route.country}
