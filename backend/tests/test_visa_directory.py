@@ -1421,6 +1421,56 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
 
+    def test_chile_guide_keeps_transitory_stay_and_residence_rules(self):
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+
+        claims = {c["topic"]: c for c in GUIDES["CL"]["claims"]}
+        sources = {s["id"]: s for s in GUIDES["CL"]["sources"]}
+        self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        self.assertEqual(len(sources), 8)
+        self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
+        self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
+        for lang, phrases in {
+            "en": {"visit": ("do not need a visa", "90 days", "once", "does not allow paid work"),
+                   "business": ("150%", "multiple-entry business permit"),
+                   "search": ("no job-seeker permit", "90 days", "45 days", "1 year"),
+                   "transit": ("2025 table",),
+                   "study": ("60 days", "30 hours a week"),
+                   "work": ("2 years", "5 years", "Habilitación Laboral"),
+                   "fees": ("USD 100", "150%", "CLP 142,726")},
+            "vi": {"visit": ("không cần thị thực", "90 ngày"),
+                   "business": ("150%",),
+                   "search": ("không có giấy phép tìm việc", "45 ngày", "1 năm"),
+                   "transit": ("năm 2025",),
+                   "study": ("60 ngày", "30 giờ mỗi tuần"),
+                   "work": ("2 năm", "5 năm", "Habilitación Laboral"),
+                   "fees": ("100 USD", "150%", "142.726 CLP")},
+        }.items():
+            for topic, tokens in phrases.items():
+                for token in tokens:
+                    self.assertIn(token, claims[topic]["text"][lang])
+
+        with patch("requests.Session.request", side_effect=AssertionError("No authority requests")):
+            for lang in UI:
+                page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                        data={"lang": lang, "mode": "guide", "code": "CL"})
+                self.assertEqual(page.status_code, 200)
+                doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                content = lang if lang in ("en", "vi") else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                self.assertEqual(len(doc.select("article")), 7)
+                for article, claim in zip(doc.select("article"), claims.values()):
+                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    self.assertEqual({a["href"] for a in article.select("a[href]")},
+                                     {sources[key]["url"] for key in claim["sources"]})
+                rows = doc.select("main section li")
+                self.assertEqual(len(rows), 8)
+                self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
+            response = self.app.test_client().get("/visa-updates.atom?country=CL")
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
     def test_iceland_search_and_study_rules_in_both_languages(self):
         claims = {c["topic"]: c for c in GUIDES["IS"]["claims"]}
         phrases = {

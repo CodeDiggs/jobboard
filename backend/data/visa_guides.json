@@ -6628,5 +6628,177 @@
         "locators": {}
       }
     ]
+  },
+  "CL": {
+    "verified": "2026-12-23",
+    "checker": "https://serviciomigraciones.cl/residencia-temporal/",
+    "attribution": {
+      "name": "Servicio Nacional de Migraciones (SERMIG) and the Chilean Ministry of Foreign Affairs consular service, under Law 21.325 — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced",
+      "url": "https://serviciomigraciones.cl/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "cl-visa-table",
+        "url": "https://www.consulado.gob.cl/consulados/site/docs/20190220/20190220161313/cuadro_de_visas_resumido_2025.pdf",
+        "heading": "Chilean Foreign Ministry (Consulado) — 2025 table of transitory-stay visa requirements and fees by nationality, row 199 Vietnam",
+        "anchor": "199 VIETNAM",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-transitory",
+        "url": "https://serviciomigraciones.cl/permanencia-transitoria/",
+        "heading": "National Migration Service (SERMIG) — transitory stay: 90 days, one extension, no paid work (updated 14 October 2025)",
+        "anchor": "Permanencia Transitoria",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-tourist",
+        "url": "https://serviciomigraciones.cl/permanencia-transitoria/subcategorias/turistas/",
+        "heading": "SERMIG — transitory stay for tourism, business and similar purposes; exceptional work authorisation (updated 14 October 2025)",
+        "anchor": "SUBCATEGORÍA 1",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-temporary",
+        "url": "https://serviciomigraciones.cl/residencia-temporal/",
+        "heading": "SERMIG — temporary residence: up to 2 years, general documents, apply from abroad (updated 16 December 2025)",
+        "anchor": "Residencia Temporal",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-work",
+        "url": "https://serviciomigraciones.cl/residencia-temporal/subcategorias/actividades-remuneradas/",
+        "heading": "SERMIG — temporary residence for paid activities: contract or formal job offer (updated 18 December 2025)",
+        "anchor": "SUBCATEGORÍA 2",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-study",
+        "url": "https://serviciomigraciones.cl/residencia-temporal/subcategorias/estudiantes/",
+        "heading": "SERMIG — temporary residence for students at state-recognized institutions, 30 hours of work a week (updated 18 December 2025)",
+        "anchor": "SUBCATEGORÍA 3",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-work-check",
+        "url": "https://serviciomigraciones.cl/conoce-el-paso-a-paso-del-tramite-de-habilitacion-laboral/",
+        "heading": "SERMIG news — online work eligibility certificate (Habilitación Laboral), published 18 August 2026",
+        "anchor": "Habilitación Laboral",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-fees",
+        "url": "https://serviciomigraciones.cl/aranceles-migratorios/",
+        "heading": "SERMIG — migration fees (updated 1 December 2026)",
+        "anchor": "Aranceles migratorios",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "cl-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Chile's Foreign Ministry table for 2025 lists Vietnam among the nationalities that do not need a visa for a transitory stay. You receive a stay of up to 90 days for tourism, family visits, business or similar purposes, and you must be able to show enough money for your stay. The stay can be extended once, for up to 90 more days, and cannot run past your passport's validity. A transitory stay does not allow paid work, and you cannot apply for temporary residence from inside Chile with it, except in cases set out in law. Check the current list before you travel.",
+          "vi": "Bảng năm 2025 của Bộ Ngoại giao Chile ghi Việt Nam thuộc nhóm quốc tịch không cần thị thực khi lưu trú tạm thời. Bạn được ở tối đa 90 ngày để du lịch, thăm thân, công việc kinh doanh hoặc mục đích tương tự, và phải chứng minh đủ tiền chi tiêu. Thời gian này được gia hạn một lần, thêm tối đa 90 ngày, và không được vượt quá hạn hộ chiếu. Lưu trú tạm thời không cho phép làm việc có lương, và bạn không thể xin cư trú tạm thời từ trong Chile với diện này, trừ trường hợp luật quy định. Hãy kiểm tra danh sách hiện hành trước khi đi."
+        },
+        "sources": [
+          "cl-visa-table",
+          "cl-transitory"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-business",
+        "topic": "business",
+        "text": {
+          "en": "Business meetings fall under a transitory stay, which does not allow paid work. As an exception, the National Migration Service (SERMIG) can authorise specific, occasional paid activities, for example for speakers, expert advisers and technicians, performers and athletes. Apply online through SERMIG's portal. The authorisation costs 150% of the temporary residence fee for paid activities, which depends on nationality. Business people who travel often can apply for a separate multiple-entry business permit.",
+          "vi": "Họp công việc thuộc diện lưu trú tạm thời, không cho phép làm việc có lương. Ngoại lệ, Cơ quan Di trú Quốc gia (SERMIG) có thể cho phép một số hoạt động có thù lao cụ thể và không thường xuyên, ví dụ cho diễn giả, cố vấn và kỹ thuật viên chuyên gia, nghệ sĩ biểu diễn và vận động viên. Nộp hồ sơ trực tuyến qua cổng của SERMIG. Phí bằng 150% phí cư trú tạm thời diện làm việc có lương, tùy theo quốc tịch. Người kinh doanh đi lại thường xuyên có thể xin giấy phép kinh doanh nhập cảnh nhiều lần riêng."
+        },
+        "sources": [
+          "cl-tourist",
+          "cl-fees",
+          "cl-temporary"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-search",
+        "topic": "search",
+        "text": {
+          "en": "Chile has no job-seeker permit, and a transitory stay does not allow work or a change to residence from inside Chile. If a Chilean employer gives you a formal job offer that you accept, you can apply from abroad for temporary residence. If approved, you first get 90 days, and after you arrive you have 45 days to present the final employment contract, which extends the permit by 1 year.",
+          "vi": "Chile không có giấy phép tìm việc, và diện lưu trú tạm thời không cho phép làm việc hay chuyển sang cư trú từ trong Chile. Nếu một công ty Chile gửi bạn thư mời làm việc chính thức và bạn chấp nhận, bạn có thể xin cư trú tạm thời từ nước ngoài. Nếu được duyệt, ban đầu bạn được 90 ngày, và sau khi đến bạn có 45 ngày để nộp hợp đồng lao động chính thức, khi đó giấy phép được gia hạn thêm 1 năm."
+        },
+        "sources": [
+          "cl-work",
+          "cl-transitory"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Vietnamese citizens do not need a visa for a transitory stay in Chile under the 2025 table, so a connection that passes through immigration is covered by the ordinary 90-day stay. Check with your airline about the transit rules of any other country on your route.",
+          "vi": "Theo bảng năm 2025, công dân Việt Nam không cần thị thực khi lưu trú tạm thời tại Chile, nên chuyến nối có đi qua cửa khẩu nhập cảnh thuộc diện lưu trú thông thường 90 ngày. Hãy hỏi hãng bay về quy định quá cảnh của các nước khác trên hành trình."
+        },
+        "sources": [
+          "cl-visa-table",
+          "cl-transitory"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-study",
+        "topic": "study",
+        "text": {
+          "en": "To study at a state-recognized school or university, apply from abroad on SERMIG's online portal for temporary residence as a student. You need a passport valid for at least one year, a criminal record certificate issued within 60 days if you are 18 or older, a certificate of enrolment, and proof of funds such as bank deposits, regular transfers, a sponsor's notarised declaration or a scholarship certificate. Documents not in Spanish or English need an official translation. Students may do paid work for up to 30 hours a week without any further authorisation.",
+          "vi": "Để học tại trường phổ thông hoặc đại học được Nhà nước công nhận, hãy xin cư trú tạm thời diện sinh viên từ nước ngoài qua cổng trực tuyến của SERMIG. Bạn cần hộ chiếu còn hạn ít nhất một năm, lý lịch tư pháp cấp trong vòng 60 ngày nếu từ 18 tuổi, giấy xác nhận nhập học, và chứng minh tài chính như tiền gửi ngân hàng, chuyển tiền định kỳ, cam kết có công chứng của người bảo trợ hoặc giấy xác nhận học bổng. Giấy tờ không bằng tiếng Tây Ban Nha hoặc tiếng Anh cần bản dịch chính thức. Sinh viên được làm việc có lương tối đa 30 giờ mỗi tuần mà không cần giấy phép thêm."
+        },
+        "sources": [
+          "cl-study",
+          "cl-temporary"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-work",
+        "topic": "work",
+        "text": {
+          "en": "Temporary residence for paid work is applied for from abroad on SERMIG's portal. With an employment contract with an employer based in Chile, the permit lasts up to 2 years and can be extended for 2 more. Include the employer's tax file, or proof that it can meet the contract. You also need a passport valid for at least one year, a criminal record certificate from the countries where you lived in the last 5 years, issued within 60 days, and a recent photo. Once you hold a permit, you can get SERMIG's online work eligibility certificate (Habilitación Laboral), with a QR code, to show employers.",
+          "vi": "Cư trú tạm thời để làm việc có lương được nộp từ nước ngoài qua cổng của SERMIG. Với hợp đồng lao động với công ty có trụ sở tại Chile, giấy phép có thời hạn tối đa 2 năm và được gia hạn thêm 2 năm. Hãy nộp kèm hồ sơ thuế của công ty, hoặc giấy tờ chứng minh công ty có khả năng thực hiện hợp đồng. Bạn cũng cần hộ chiếu còn hạn ít nhất một năm, lý lịch tư pháp của các nước đã sống trong 5 năm qua, cấp trong vòng 60 ngày, và ảnh mới chụp. Khi đã có giấy phép, bạn có thể lấy giấy xác nhận đủ điều kiện làm việc trực tuyến (Habilitación Laboral) của SERMIG, có mã QR, để xuất trình với công ty."
+        },
+        "sources": [
+          "cl-work",
+          "cl-temporary",
+          "cl-work-check"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "cl-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The 2025 table lists no visa fee for Vietnamese citizens for a transitory stay. Extending a transitory stay costs USD 100, paid in Chilean pesos, and children are exempt. A work authorisation during a transitory stay costs 150% of the fee for temporary residence for paid activities. Temporary residence fees depend on nationality, so check SERMIG's table for Vietnam before you apply. Permanent residence costs CLP 142,726.",
+          "vi": "Bảng năm 2025 không ghi lệ phí thị thực cho công dân Việt Nam khi lưu trú tạm thời. Gia hạn lưu trú tạm thời có phí 100 USD, nộp bằng peso Chile, trẻ em được miễn. Giấy phép làm việc trong thời gian lưu trú tạm thời có phí bằng 150% phí cư trú tạm thời diện làm việc có lương. Phí cư trú tạm thời tùy theo quốc tịch, nên hãy xem bảng của SERMIG cho Việt Nam trước khi nộp. Cư trú vĩnh viễn có phí 142.726 CLP."
+        },
+        "sources": [
+          "cl-visa-table",
+          "cl-fees",
+          "cl-transitory"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }
