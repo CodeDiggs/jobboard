@@ -24,6 +24,10 @@ def create_app(config=None):
     # the rest keeps the published text unless
     # JOBBOARD_MACHINE_TRANSLATED_DESCRIPTIONS=true. Tests keep the model path.
     app.config.setdefault("MACHINE_TRANSLATED_DESCRIPTIONS", app.testing)
+    # Pay and visa text is shown in the reader's language only from reviewed
+    # rules (IJB-TR-0199); anything else keeps the published wording unless
+    # JOBBOARD_MACHINE_TRANSLATED_PAY_AND_VISA=true. Tests keep the model path.
+    app.config.setdefault("MACHINE_TRANSLATED_PAY_AND_VISA", app.testing)
     if not app.config["SQLALCHEMY_DATABASE_URI"]:
         app.config["SQLALCHEMY_DATABASE_URI"] = private_database(app.instance_path)
     catalog = make_url(app.config["SQLALCHEMY_DATABASE_URI"])
