@@ -282,6 +282,166 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(len(self.state["updates"]), 1)
         self.assertEqual(self.state["overrides"][self.claim["id"]][-1]["text"], self.entry["replacements"][self.claim["id"]])
 
+    def test_access_holds_and_cooldowns_across_runs(self):
+        from email.utils import formatdate
+        from unittest.mock import MagicMock
+        for status in (401, 403, 429, 503):
+            for on_robots in (False, True):
+                with self.subTest(status=status, robots=on_robots), tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "monitor.json"
+                    a = dict(id="a", url="https://example.invalid/a", anchor="Rule")
+                    b = dict(id="b", url="https://EXAMPLE.invalid:443/b", anchor="Rule")
+                    c = dict(id="c", url="https://example.invalid/c", anchor="Rule")
+                    other = dict(id="other", url="https://other.invalid/d", anchor="Rule")
+                    guides = {"GB": {"sources": [a]}, "IE": {"sources": [b, c, other]}}
+                    state = empty_state()
+                    for src in (a, b):
+                        apply_success(state, "GB" if src is a else "IE", src, self.before, self.now - 86400)
+                    apply_success(state, "IE", b, self.after, self.now - 86100, [])
+                    history = state["sources"]["b"].copy()
+                    save_state(path, state)
+                    calls = []
+                    retry = (formatdate(self.now + 7200, usegmt=True) if on_robots else " 7200 ")
+                    recovered = False
+
+                    def response(url, **kwargs):
+                        calls.append(url)
+                        self.assertFalse(kwargs["allow_redirects"])
+                        robots = url.endswith("/robots.txt")
+                        blocked = not recovered and "other.invalid" not in url and robots == on_robots
+                        r = MagicMock(status_code=status if blocked else 404 if robots else 200,
+                                      headers={"Retry-After": retry, "Content-Type": "text/html"})
+                        r.__enter__.return_value = r
+                        r.iter_content.return_value = [b"<main>" + b"Rule " * 25 + b"</main>"]
+                        return r
+
+                    with patch.dict(GUIDES, guides, clear=True), patch("requests.Session.get", side_effect=response), \
+                            patch("utils.visa_monitor.time.sleep"), patch("utils.visa_monitor.time.time",
+                                                                        return_value=self.now + 0.25):
+                        run_due(path, clock=lambda: self.now)
+                        expected = ["https://example.invalid/robots.txt"] + ([] if on_robots else [a["url"]])
+                        self.assertEqual(calls, expected + ["https://other.invalid/robots.txt", other["url"]])
+                        calls.clear()
+                        for delta in (300, 7199):
+                            run_due(path, clock=lambda: self.now + delta)
+                        self.assertEqual(calls, [])
+                        saved = load_state(path)
+                        self.assertEqual(saved["sources"]["a"]["error"], f"HTTP {status}")
+                        self.assertEqual(saved["sources"]["a"]["baseline"], self.before)
+                        self.assertEqual(saved["sources"]["b"], history)
+                        self.assertNotIn("c", saved["sources"])
+                        self.assertEqual(saved["updates"], {})
+                        self.assertEqual(saved["overrides"], {})
+                        recovered = True
+                        if status in (401, 403):
+                            run_due(path, clock=lambda: self.now + 30 * 86400)
+                            self.assertEqual(calls, ["https://other.invalid/robots.txt", other["url"]])
+                            self.assertEqual(load_state(path)["sources"]["a"], saved["sources"]["a"])
+                        else:
+                            run_due(path, clock=lambda: self.now + 7200)
+                            self.assertEqual(calls, ["https://example.invalid/robots.txt", a["url"], b["url"], c["url"]])
+                            self.assertEqual(load_state(path)["updates"], {})
+
+    def test_legacy_holds_use_latest_deadline_and_refusals_win(self):
+        from utils.visa_monitor import origin_holds
+        host = "https://example.invalid"
+        for key, reason, delay in (("long", "HTTP 429", 8000), ("short", "HTTP 503", 4200),
+                                   ("redirect", "HTTP 302", 86400), ("path", "robots.txt disallows access", 86400)):
+            apply_failure(self.state, "GB", dict(id=key, url=f"{host}/{key}"), CheckFailure(reason, delay), self.now)
+        self.assertEqual(origin_holds(self.state, self.now)[host]["until"], self.now + 8000)
+        self.assertEqual(origin_holds(self.state, self.now + 8000), {})
+        apply_failure(self.state, "GB", dict(id="deny", url=host + "/denied"), CheckFailure("HTTP 403"), self.now)
+        for _ in range(2):
+            self.assertEqual(origin_holds(self.state, self.now)[host], dict(reason="HTTP 403", until=None))
+            self.state["sources"] = dict(reversed(list(self.state["sources"].items())))
+
+    def test_documented_access_review_releases_only_earlier_refusals(self):
+        from utils import visa_monitor
+        from utils.visa_monitor import origin_holds, stamp
+        host = "https://denied.invalid"
+        source = dict(id="deny", url=host + "/page")
+        apply_failure(self.state, "GB", source, CheckFailure("HTTP 403"), self.now)
+        held = dict(reason="HTTP 403", until=None)
+        self.assertEqual(origin_holds(self.state, self.now, {})[host], held)
+        review = {host: {"reviewed": stamp(self.now + 60), "record": "VISA-TEST-001", "decision": "permitted"}}
+        for incomplete in ({host: dict(review[host], decision="refused")}, {host: dict(review[host], record="")},
+                           {host: dict(review[host], reviewed=stamp(self.now - 60))}, {"https://other.invalid": review[host]}):
+            self.assertEqual(origin_holds(self.state, self.now + 120, incomplete)[host], held)
+        self.assertEqual(origin_holds(self.state, self.now + 120, review), {})
+        # A pause is not an access decision and is never released by a review.
+        apply_failure(self.state, "GB", dict(id="pause", url=host + "/busy"), CheckFailure("HTTP 503", 4000), self.now + 90)
+        self.assertEqual(origin_holds(self.state, self.now + 120, review)[host]["reason"], "HTTP 503")
+        del self.state["sources"]["pause"]
+        # A refusal after the review holds the origin again, in the row and the persisted record.
+        with patch.dict(visa_monitor.ACCESS_REVIEWS, review, clear=True):
+            apply_failure(self.state, "GB", source, CheckFailure("HTTP 403"), self.now + 3600)
+            self.assertEqual(self.state["origin_holds"][host]["recorded"], stamp(self.now + 3600))
+            self.assertEqual(origin_holds(self.state, self.now + 3700)[host], held)
+            del self.state["sources"]["deny"]
+            self.assertEqual(origin_holds(self.state, self.now + 3700)[host], held)
+
+    def test_refusal_survives_source_moving_to_another_host(self):
+        # IJB-SRE-0173: reusing a refused source ID on another host must not
+        # release the original host, whether the new host succeeds or pauses.
+        for status in (401, 403):
+            for replacement in ("success", 503):
+                with self.subTest(status=status, replacement=replacement), tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "monitor.json"
+                    a = dict(id="a", url="https://denied.invalid/a", anchor="Rule")
+                    sibling = dict(id="sibling", url="https://denied.invalid/b", anchor="Rule")
+                    moved = dict(a, url="https://new.invalid/a")
+                    calls = []
+
+                    def fetch(session, source, cache):
+                        calls.append(source["url"])
+                        if source["url"].startswith("https://denied.invalid/"):
+                            raise CheckFailure(f"HTTP {status}", 86400, block_host=True)
+                        if replacement == 503:
+                            raise CheckFailure("HTTP 503", 3600, block_host=True)
+                        return self.before
+
+                    with patch.dict(GUIDES, {"IE": {"sources": [a, sibling]}}, clear=True):
+                        run_due(path, clock=lambda: self.now, fetch=fetch)
+                    self.assertEqual(calls, [a["url"]])
+                    calls.clear()
+                    with patch.dict(GUIDES, {"IE": {"sources": [moved, sibling]}}, clear=True):
+                        # Same run as the replacement's result, then later runs after restarts.
+                        for delta in (86400, 86700, 30 * 86400):
+                            run_due(path, clock=lambda: self.now + delta, fetch=fetch)
+                    self.assertNotIn(sibling["url"], calls)
+                    self.assertEqual(calls[0], moved["url"])
+                    saved = load_state(path)
+                    hold = saved["origin_holds"]["https://denied.invalid"]
+                    self.assertEqual((hold["reason"], hold["until"], hold["source"], hold["url"]),
+                                     (f"HTTP {status}", None, "a", a["url"]))
+                    self.assertNotIn("sibling", saved["sources"])
+                    if replacement == 503:
+                        self.assertEqual(saved["origin_holds"]["https://new.invalid"]["reason"], "HTTP 503")
+                    else:
+                        self.assertEqual(saved["sources"]["a"]["url"], moved["url"])
+                        self.assertNotIn("https://new.invalid", saved["origin_holds"])
+
+    def test_recorded_holds_are_never_weakened_and_old_state_loads(self):
+        from utils.visa_monitor import origin_holds
+        host = "https://example.invalid"
+        src = dict(id="x", url=host + "/x")
+        apply_failure(self.state, "GB", src, CheckFailure("HTTP 403"), self.now)
+        apply_failure(self.state, "GB", src, CheckFailure("HTTP 429", 60), self.now + 1)
+        apply_success(self.state, "GB", dict(src, url="https://elsewhere.invalid/x"), self.before, self.now + 2)
+        self.assertEqual(origin_holds(self.state, self.now + 400 * 86400)[host], dict(reason="HTTP 403", until=None))
+        state = empty_state()
+        apply_failure(state, "GB", src, CheckFailure("HTTP 503", 20000), self.now)
+        apply_failure(state, "GB", src, CheckFailure("HTTP 429", 60), self.now + 10)
+        self.assertEqual(state["origin_holds"][host]["until"], self.now + 20000)
+        self.assertEqual(origin_holds(state, self.now + 20000), {})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "monitor.json"
+            path.write_text(json.dumps(empty_state()), encoding="utf-8")
+            self.assertNotIn("origin_holds", load_state(path))
+            path.write_text(json.dumps(dict(empty_state(), origin_holds=[])), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_state(path)
+
     def test_persistent_baselines_and_daily_due_checks(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "monitor.json"
@@ -1423,6 +1583,40 @@ class VisaDirectoryTests(unittest.TestCase):
             response = self.app.test_client().get("/visa-updates.atom" + query)
             self.assertEqual(response.status_code, 200)
             self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
+    def test_access_pause_keeps_guest_dates_and_feed(self):
+        from routes.visa_directory import UI
+        path = Path(self.app.config["VISA_STATE_PATH"])
+        state = empty_state()
+        first, peer, *_ = GUIDES["GB"]["sources"]
+        now = 1796774400
+        apply_success(state, "GB", peer, "a" * 64, now - 86400)
+        for reason in ("HTTP 429", "HTTP 403"):
+            apply_failure(state, "GB", first, CheckFailure(reason, 7200), now)
+            save_state(path, state)
+            with patch("routes.visa_directory.time") as clock, \
+                    patch("requests.Session.request", side_effect=AssertionError("unexpected network access")):
+                clock.time.return_value = now + 1
+                response = self.client.get("/api/visa-directory")
+                self.assertEqual(response.status_code, 200)
+                data = response.get_json()
+                gb = next(row for row in data["destinations"] if row["code"] == "GB")
+                self.assertEqual(gb["status"], "manual")
+                for src in gb["sources"]:
+                    self.assertNotIn("monitoring", src)
+                    self.assertEqual(src["status"], "manual")
+                    self.assertEqual(src["origin_hold"]["reason"], reason)
+                    self.assertEqual(src.get("last_attempt"), state["sources"].get(src["id"], {}).get("last_attempt"))
+                self.assertEqual(gb["sources"][1]["last_success"], state["sources"][peer["id"]]["last_success"])
+                for lang in ("en", "vi"):
+                    self.client.post("/boards/visas/language", data={"lang": lang, "mode": "guide", "code": "GB"})
+                    page = self.client.get("/boards/visas/GB").get_data(as_text=True)
+                    self.assertIn(UI[lang]["manual"], page)
+                    self.assertIn(reason, page)
+                for suffix in ("", "?country=GB"):
+                    feed = ET.fromstring(self.client.get("/visa-updates.atom" + suffix).data)
+                    self.assertIsNone(feed.find("{http://www.w3.org/2005/Atom}entry"))
+                self.assertEqual(load_state(path), state)
 
     def test_us_access_denials_preserved_and_legal_source_candidate(self):
         data = self.client.get("/api/visa-directory").get_json()

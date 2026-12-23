@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import logging
+import math
 import os
 import re
 import time
@@ -18,6 +19,9 @@ from bs4 import BeautifulSoup
 DATA = Path(__file__).resolve().parents[1] / "data"
 GUIDES = json.loads((DATA / "visa_guides.json").read_text(encoding="utf-8"))
 TRANSITIONS = json.loads((DATA / "visa_transitions.json").read_text(encoding="utf-8"))
+# Editorial access reviews: origin -> {"reviewed": ISO time, "record": provenance ID, "decision": "permitted"}.
+# A review clears 401/403 refusals recorded at or before its time; a later refusal holds the origin again.
+ACCESS_REVIEWS = json.loads((DATA / "visa_access_reviews.json").read_text(encoding="utf-8"))
 NOTICE = ("iJobBoard provides general information. Visa and work-permit rules can change and depend on your "
           "circumstances. Confirm your requirements with the official authority before paying fees, traveling, "
           "or starting work. For advice about your case, consult a qualified immigration professional. "
@@ -115,13 +119,13 @@ def get_bytes(session, url, *, robots=False, kind="html"):
             return None
         if response.status_code != 200:
             delay = DAY if response.status_code in (401, 403) or 300 <= response.status_code < 400 else 3600
-            retry = response.headers.get("Retry-After", "")
-            if retry.isdigit():
+            retry = response.headers.get("Retry-After", "").strip()
+            if retry.isascii() and retry.isdigit():
                 delay = max(delay, int(retry))
             elif retry:
                 from email.utils import parsedate_to_datetime
                 try:
-                    delay = max(delay, int(parsedate_to_datetime(retry).timestamp() - time.time()))
+                    delay = max(delay, math.ceil(parsedate_to_datetime(retry).timestamp() - time.time()))
                 except (ValueError, TypeError, OverflowError):
                     pass
             raise CheckFailure("HTTP " + str(response.status_code), delay,
@@ -140,9 +144,105 @@ def get_bytes(session, url, *, robots=False, kind="html"):
         return bytes(chunks)
 
 
+def origin_of(url):
+    parts = urlsplit(url)
+    host = (parts.hostname or "").rstrip(".")
+    if ":" in host:
+        host = "[" + host + "]"
+    port = "" if parts.port is None or (parts.scheme == "https" and parts.port == 443) else f":{parts.port}"
+    return f"{parts.scheme}://{host}{port}"
+
+
+def _epoch(value):
+    try:
+        moment = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment.timestamp()
+
+
+def _reviewed(origin, reason, recorded, reviews):
+    """True when a documented access review postdates this refusal."""
+    if reason not in ("HTTP 401", "HTTP 403"):
+        return False
+    review = reviews.get(origin)
+    if not isinstance(review, dict) or review.get("decision") != "permitted" or not review.get("record"):
+        return False
+    reviewed, when = _epoch(review.get("reviewed")), _epoch(recorded)
+    return reviewed is not None and when is not None and when <= reviewed
+
+
+def origin_holds(state, now, reviews=None):
+    """Recover holds from existing failure rows, without rewriting source histories.
+
+    An explicit refusal requires access review. A temporary pause expires at
+    the latest applicable backoff. A denied path in robots.txt is path-specific.
+    A refusal is released only by an entry in visa_access_reviews.json dated
+    after it; the state file and source rows are never edited to clear it.
+    """
+    reviews = ACCESS_REVIEWS if reviews is None else reviews
+    holds = {}
+
+    def keep(origin, reason, until, recorded=None):
+        if _reviewed(origin, reason, recorded, reviews):
+            return
+        prior = holds.get(origin)
+        if prior and (prior["until"] is None or (until is not None and until <= prior["until"])):
+            return
+        holds[origin] = {"reason": reason, "until": until}
+
+    # Holds recorded against an origin outlive the source row that caused them.
+    # A source ID that later points to another host, or a newer result for that
+    # ID, must not erase the earlier decision about the original host.
+    for origin, hold in state.get("origin_holds", {}).items():
+        until = hold.get("until")
+        if until is not None and until <= now:
+            continue
+        keep(origin, hold.get("reason"), until, hold.get("recorded"))
+    for row in state["sources"].values():
+        if row.get("status") != "failed" or not row.get("url"):
+            continue
+        reason = row.get("error")
+        if reason in ("HTTP 401", "HTTP 403"):
+            until = None
+        elif reason in ("HTTP 429", "HTTP 503"):
+            until = row.get("next_due")
+            if until is not None and until <= now:
+                continue
+        else:
+            continue
+        keep(origin_of(row["url"]), reason, until, row.get("last_attempt"))
+    return holds
+
+
+def record_origin_hold(state, source, error, now, next_due):
+    """Persist a refusal or pause for the source's origin, separately from its row.
+
+    A refusal (401/403) has no expiry and is removed only by an editor after a
+    documented access review. A temporary pause (429/503) expires at next_due.
+    A later, weaker result never shortens or downgrades an existing hold.
+    """
+    reason = str(error)[:200]
+    if reason in ("HTTP 401", "HTTP 403"):
+        until = None
+    elif reason in ("HTTP 429", "HTTP 503"):
+        until = next_due
+    else:
+        return
+    holds = state.setdefault("origin_holds", {})
+    origin = origin_of(source["url"])
+    prior = holds.get(origin)
+    released = prior and _reviewed(origin, prior.get("reason"), prior.get("recorded"), ACCESS_REVIEWS)
+    if prior and not released and (prior.get("until") is None or (until is not None and until <= prior["until"])):
+        return
+    holds[origin] = {"reason": reason, "until": until, "source": source["id"],
+                     "url": source["url"], "recorded": stamp(now)}
+
+
 def fetch_source(session, source, robots_cache):
-    parts = urlsplit(source["url"])
-    origin = parts.scheme + "://" + parts.netloc
+    origin = origin_of(source["url"])
     if origin not in robots_cache:
         try:
             robots = get_bytes(session, origin + "/robots.txt", robots=True)
@@ -186,6 +286,8 @@ def load_state(path):
     except FileNotFoundError:
         return empty_state()
     if not all(isinstance(state.get(k), dict) for k in empty_state()):
+        raise ValueError("invalid visa state")
+    if not isinstance(state.get("origin_holds", {}), dict):
         raise ValueError("invalid visa state")
     return state
 
@@ -378,6 +480,7 @@ def apply_failure(state, code, source, error, now):
     delay = max(getattr(error, "delay", 3600), min(DAY, 3600 * 2 ** min(failures - 1, 5)))
     row.update(country=code, url=source["url"], last_attempt=stamp(now), status="failed",
                error=str(error)[:200], failures=failures, next_due=now + delay)
+    record_origin_hold(state, source, error, now, now + delay)
     # Do not erase baseline, last success, pending review, public summaries or notices.
 
 
@@ -391,6 +494,7 @@ def run_due(path, *, clock=time.time, fetch=fetch_source):
         except BlockingIOError:
             return
         state = load_state(path)
+        holds = origin_holds(state, clock())
         with requests.Session() as session:
             session.headers.update({"User-Agent": AGENT, "Accept": "text/html, application/pdf;q=0.9, text/plain;q=0.8"})
             cache = {}
@@ -400,6 +504,8 @@ def run_due(path, *, clock=time.time, fetch=fetch_source):
                     # the editorial guide and historical observations, but do
                     # not contact manually monitored sources until reviewed.
                     if source.get("monitoring") == "manual":
+                        continue
+                    if origin_of(source["url"]) in holds:
                         continue
                     now = clock()
                     if state["sources"].get(source["id"], {}).get("next_due", 0) > now:
@@ -417,6 +523,7 @@ def run_due(path, *, clock=time.time, fetch=fetch_source):
                             LOG.info("visa check %s %s", source["id"], outcome)
                     except (CheckFailure, requests.RequestException, ValueError) as error:
                         apply_failure(state, code, source, error, clock())
+                        holds = origin_holds(state, clock())
                         LOG.warning("visa check %s failed: %s", source["id"], str(error)[:200])
                     save_state(path, state)
 
