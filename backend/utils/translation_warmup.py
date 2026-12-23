@@ -23,7 +23,7 @@ WARMUP_LANGUAGES = ("vi", "es", "fr", "de", "ja", "zh-Hans", "zh-Hant", "ms", "c
 WARMUP_COUNTRIES = 20       # Largest countries by vacancies, page 1 each.
 WARMUP_PAGE_SIZE = 25       # The site's own page size (App.tsx).
 START_DELAY = 60            # Let the process finish starting first.
-BATCH_PAUSE = 15            # Seconds between batches.
+BATCH_PAUSE = 8             # Seconds between batches (one 8-title batch takes about 2.5 s at half a CPU).
 RETRY_AFTER = 3600          # After memory is short, try again an hour later.
 MAX_BATCHES_PER_PAGE = 4    # 4 x 8 titles covers a 25-card page.
 
