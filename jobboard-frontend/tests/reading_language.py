@@ -1135,7 +1135,9 @@ def run():
         "RESUME_ENCRYPTION_KEY": Fernet.generate_key().decode(),
     }):
         app = create_web_app()
-        app.config.update(TRANSLATOR_KEY="fixture", LOCAL_TRANSLATION_ENABLED=False, PUBLIC_PREVIEW=True)
+        # This browser run exercises the machine-title labels, so it opts in to model titles.
+        app.config.update(TRANSLATOR_KEY="fixture", LOCAL_TRANSLATION_ENABLED=False, PUBLIC_PREVIEW=True,
+                          MACHINE_TRANSLATED_TITLES=True)
         with app.app_context():
             db.session.add_all([
                 # These markets exercise search aliases in the populated-country directory.
