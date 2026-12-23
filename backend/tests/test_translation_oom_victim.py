@@ -19,5 +19,28 @@ class TranslationChildOomVictimTests(unittest.TestCase):
             self.assertNotEqual(adj.read().strip(), "1000")
 
 
+class MemoryReportTests(unittest.TestCase):
+    def test_reports_v2_limit_and_oom_group(self):
+        import tempfile
+        from utils.listing_translation import memory_report
+        root = Path(tempfile.mkdtemp())
+        v2 = root / "v2"
+        v2.mkdir()
+        (v2 / "memory.max").write_text("536870912\n")
+        (v2 / "memory.current").write_text("300000000\n")
+        (v2 / "memory.stat").write_text("anon 1\n")
+        (v2 / "memory.oom.group").write_text("1\n")
+        line = memory_report((v2, root / "v1"))
+        self.assertIn("memory.max=536870912", line)
+        self.assertIn("memory.oom.group=1", line)
+        self.assertIn("memory.stat=readable", line)
+
+    def test_reports_missing_files(self):
+        import tempfile
+        from utils.listing_translation import memory_report
+        root = Path(tempfile.mkdtemp())
+        self.assertIn("no cgroup memory files", memory_report((root / "a", root / "b")))
+
+
 if __name__ == "__main__":
     unittest.main()

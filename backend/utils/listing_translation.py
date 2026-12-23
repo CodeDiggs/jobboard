@@ -447,6 +447,26 @@ def memory_available(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'
     return current_app.config.get('JOBBOARD_ENV') != 'production'
 
 
+def memory_report(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'))):
+    """One line on what this process can read about its memory limit (IJB-SRE-0210)."""
+    def read(path):
+        try:
+            return path.read_text().strip().split('\n')[0]
+        except OSError:
+            return 'unreadable'
+    v2, v1 = roots
+    if (v2 / 'memory.max').exists():
+        return ('cgroup v2: memory.max={} memory.current={} memory.stat={} memory.oom.group={}'
+                .format(read(v2 / 'memory.max'), read(v2 / 'memory.current'),
+                        'readable' if read(v2 / 'memory.stat') != 'unreadable' else 'unreadable',
+                        read(v2 / 'memory.oom.group')))
+    if (v1 / 'memory.limit_in_bytes').exists():
+        return ('cgroup v1: memory.limit_in_bytes={} memory.usage_in_bytes={} memory.stat={} memory.oom.group=n/a'
+                .format(read(v1 / 'memory.limit_in_bytes'), read(v1 / 'memory.usage_in_bytes'),
+                        'readable' if read(v1 / 'memory.stat') != 'unreadable' else 'unreadable'))
+    return 'no cgroup memory files found; local translation is off in production'
+
+
 def local_cache_key(field):
     return sha256(json.dumps(field, ensure_ascii=False).encode()).digest()
 
