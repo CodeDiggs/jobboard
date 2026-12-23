@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 from app import create_app
 from extensions import db
 from models import JobDeadline
-from tests.agreed_client import agreed_client
+from tests.agreed_client import agreed_client, ready_applicant
 from utils import eeas_civil_posts as feed
 from utils.feed_common import PublisherHTTPError
 from utils.import_jobs import refresh_source
@@ -89,7 +89,9 @@ MA 081 Finance Officer Bangui ASAP YES -
         finance = f"/api/jobs/{first['Finance Officer']['id']}"
         nurse = f"/api/jobs/{first['Nurse']['id']}"
         self.assertIn("EU citizens", client.get(finance).json["description"])
-        self.assertEqual(client.get(finance).json["apply_url"], URL)
+        self.assertEqual(client.get(finance).json["apply_gate"], "account_resume")
+        with ready_applicant():
+            self.assertEqual(client.get(finance).json["apply_url"], URL)
         refresh(roster=ROSTER.replace("CA 15 Finance Officer Bangui ASAP YES -", "CA 15 Finance Officer Bangui ASAP - -"))
         self.assertEqual(client.get(finance).status_code, 404)
         self.assertEqual(client.get(nurse).status_code, 200)

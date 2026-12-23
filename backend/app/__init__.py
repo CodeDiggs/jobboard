@@ -32,6 +32,7 @@ def create_app(config=None):
     from routes.visitor_terms import agreement
     from routes.visa_directory import visa
     from routes.faq import faq
+    from routes.privacy import privacy
     from routes.auth_routes import auth_bp
     from routes.external.gaijinpot_routes import gaijinpot_bp
     from routes.external.indeed_routes import indeed_bp
@@ -50,10 +51,13 @@ def create_app(config=None):
     from utils.import_jobs import refresh_jobs, upgrade_usajobs_places
     from utils.coverage import source_coverage
     from utils.employer_billing import setup_billing_portal
+    from utils.resume_retention import resume_retention
+    from utils.account_deletion import delete_account
 
     app.register_blueprint(agreement)
     app.register_blueprint(visa)
     app.register_blueprint(faq)
+    app.register_blueprint(privacy)
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(market, url_prefix="/api")
     app.register_blueprint(job_bp, url_prefix="/api")
@@ -73,6 +77,8 @@ def create_app(config=None):
     app.cli.add_command(refresh_jobs)
     app.cli.add_command(source_coverage)
     app.cli.add_command(setup_billing_portal)
+    app.cli.add_command(resume_retention)
+    app.cli.add_command(delete_account)
     with app.app_context():
         from models import deadline_index, job_location_index
         db.create_all()

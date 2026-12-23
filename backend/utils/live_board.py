@@ -5,9 +5,7 @@ from contextlib import suppress
 
 from a2wsgi import WSGIMiddleware
 
-from werkzeug.http import parse_cookie
 
-from routes.visitor_terms import RECEIPT, has_agreement
 from utils.listing_version import listing_version
 
 
@@ -84,14 +82,8 @@ class LiveBoard:
               and scope["path"].startswith("/api/placements/") and scope["path"].endswith("/checkout")):
             await self.checkouts(scope, receive, send)
         elif scope["type"] == "http" and scope["path"] == "/api/listing-events" and scope["method"] == "GET":
-            cookie = dict(scope.get("headers", [])).get(b"cookie", b"").decode("latin1")
-            if has_agreement(self.app, parse_cookie(cookie).get(RECEIPT)):
-                await self.subscribe(scope, receive, send)
-            else:
-                await send({"type": "http.response.start", "status": 428, "headers": [
-                    (b"content-type", b"application/json"), (b"cache-control", b"private, no-store"),
-                    (b"link", b'</terms>; rel="terms-of-service"')]})
-                await send({"type": "http.response.body", "body": b'{"terms":"/terms"}'})
+            # Guests browse without first accepting the Terms of Use. They accept at signup.
+            await self.subscribe(scope, receive, send)
         else:
             await self.http(scope, receive, send)
 
