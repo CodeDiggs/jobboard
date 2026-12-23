@@ -15,6 +15,8 @@ class Config:
         LOCAL_TRANSLATION_ENABLED = os.environ["JOBBOARD_LOCAL_TRANSLATIONS"].lower() in {"1", "true", "yes"}
     if "JOBBOARD_MACHINE_TRANSLATED_TITLES" in os.environ:
         MACHINE_TRANSLATED_TITLES = os.environ["JOBBOARD_MACHINE_TRANSLATED_TITLES"].lower() in {"1", "true", "yes"}
+    if "JOBBOARD_MACHINE_TRANSLATED_DESCRIPTIONS" in os.environ:
+        MACHINE_TRANSLATED_DESCRIPTIONS = os.environ["JOBBOARD_MACHINE_TRANSLATED_DESCRIPTIONS"].lower() in {"1", "true", "yes"}
     if "JOBBOARD_MACHINE_TRANSLATED_PAY_AND_VISA" in os.environ:
         MACHINE_TRANSLATED_PAY_AND_VISA = os.environ["JOBBOARD_MACHINE_TRANSLATED_PAY_AND_VISA"].lower() in {"1", "true", "yes"}
     TRANSLATOR_KEY = os.environ.get("AZURE_TRANSLATOR_KEY")
