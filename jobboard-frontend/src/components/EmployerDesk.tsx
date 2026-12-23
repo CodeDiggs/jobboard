@@ -5,6 +5,7 @@ import { useAuth } from "../context/auth";
 import { countryName } from "../data/locations";
 import { useResource } from "../hooks/useResource";
 import { date, downloadPdf, errorText, getCandidates, getOffers, getPlacements, money, privateRequest, type Offer, type Plan, type Placement } from "../market";
+import CopyJobLink from "./CopyJobLink";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
 
 function ListingForm({ plan, countries, draft, onCancel, onSave, onConflict }: {
@@ -146,6 +147,7 @@ function MyPlacements({ identity, offers, version, editingId, onEdit, onModeChan
           <button className="secondary-button" disabled={editingId === o.id || !offers?.checkout_ready || !offers.checkout_mode || !!o.checkout_hold || !!busy}
             onClick={() => void action(o, "checkout")}>{t("Open checkout")}</button>}
           {o.has_payment_document && <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling(o)}>{t("Invoice or receipt")}</button>}
+          {o.status === "active" && o.job_id && o.country && <CopyJobLink id={o.job_id} country={o.country} />}
           {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>{t("Applicants")}</button>}
           {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>{t("End placement")}</button>}</div>
         {selected === o.id && <Candidates order={o} />}

@@ -275,3 +275,17 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 .filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; color: var(--muted); font-size: .9rem; }
 .filter-actions .text-button { min-height: 44px; }
 .support-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; color: var(--ink); font-size: .875rem; }
+
+.copy-job-link { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; max-width: 100%; }
+.copy-job-link input { min-width: 0; width: 22rem; max-width: 100%; }
+.job-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.job-actions .primary-button { text-align: center; text-wrap: balance; }
+@media (max-width: 480px) {
+  .modal-body:has(> .job-facts) { padding: 16px; }
+  .modal-body:has(> .job-facts) h2 { font-size: 1.25rem; }
+  .job-facts { grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 12px 0; line-height: 1.4; }
+  .job-facts dt { font-size: .85rem; font-weight: 600; }
+  .job-facts dd + dt { margin-top: 6px; }
+  .job-facts dd { font-size: .94rem; }
+  .job-actions > *, .job-actions .secondary-button { width: 100%; }
+}
