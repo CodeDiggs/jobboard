@@ -8,9 +8,11 @@ import { date, downloadPdf, errorText, getCandidates, getOffers, getPlacements, 
 import CopyJobLink from "./CopyJobLink";
 import AuthDialog, { type AuthMode } from "./AuthDialog";
 
-function ListingForm({ plan, countries, draft, onCancel, onSave, onConflict }: {
-  plan: Plan; countries: Country[]; draft?: Placement; onCancel: () => void; onSave: () => void; onConflict: () => void;
+function ListingForm({ plan, countries, draft, template, onCancel, onSave, onConflict }: {
+  plan: Plan; countries: Country[]; draft?: Placement; template?: Placement; onCancel: () => void; onSave: () => void; onConflict: () => void;
 }) {
+  // "Post again" starts a new draft from an earlier placement's wording.
+  const source = draft ?? template;
   const { t, known, language, feedback } = useLocale();
   const banner = plan.id === "sponsor";
   const [error, setError] = useState<{ text: string; conflict: boolean }>();
@@ -32,17 +34,17 @@ function ListingForm({ plan, countries, draft, onCancel, onSave, onConflict }: {
   }
   return <section className="market-panel" id="placement-editor"><h2>{t(draft ? "Edit draft" : banner ? "Create a banner" : "Create a job listing")}</h2>
     <form className="auth-form employer-form" onSubmit={submit}>
-      <label>{t(banner ? "Banner headline" : "Job title")}<input name="title" defaultValue={draft?.title} required maxLength={120} /></label>
-      <label>{t(banner ? "Advertiser" : "Company")}<input name="company" defaultValue={draft?.company} autoComplete="organization" required maxLength={120} /></label>
-      <label>{t(banner ? "Audience" : "Country or territory")}<select name="country" required={!banner} defaultValue={draft?.country ?? ""}>
+      <label>{t(banner ? "Banner headline" : "Job title")}<input name="title" defaultValue={source?.title} required maxLength={120} /></label>
+      <label>{t(banner ? "Advertiser" : "Company")}<input name="company" defaultValue={source?.company} autoComplete="organization" required maxLength={120} /></label>
+      <label>{t(banner ? "Audience" : "Country or territory")}<select name="country" required={!banner} defaultValue={source?.country ?? ""}>
         <option value="">{t(banner ? "Worldwide" : "Choose location")}</option>
         {countries.map(c => <option key={c.code} value={c.code}>{countryName(c.name, c.code, language)}</option>)}</select></label>
-      {banner ? <label>{t("Destination URL")}<input name="url" defaultValue={draft?.url ?? ""} type="url" placeholder="https://" required maxLength={2048} /></label>
-        : <><label>{t("Region or city")}<input name="region" defaultValue={draft?.region} required maxLength={120} /></label>
-          <label>{t("Pay range (optional)")}<input name="salary_text" defaultValue={draft?.salary_text} placeholder={t("e.g. USD 65,000–80,000 per year")} maxLength={120} /></label></>}
-      <label className="full-span">{t(banner ? "Banner message" : "Job description")}<textarea rows={banner ? 2 : 5} name="description" defaultValue={draft?.description} required maxLength={banner ? 180 : 12000} /></label>
+      {banner ? <label>{t("Destination URL")}<input name="url" defaultValue={source?.url ?? ""} type="url" placeholder="https://" required maxLength={2048} /></label>
+        : <><label>{t("Region or city")}<input name="region" defaultValue={source?.region} required maxLength={120} /></label>
+          <label>{t("Pay range (optional)")}<input name="salary_text" defaultValue={source?.salary_text} placeholder={t("e.g. USD 65,000–80,000 per year")} maxLength={120} /></label></>}
+      <label className="full-span">{t(banner ? "Banner message" : "Job description")}<textarea rows={banner ? 2 : 5} name="description" defaultValue={source?.description} required maxLength={banner ? 180 : 12000} /></label>
       <div className="form-footer full-span"><span>{known(plan.name)} · {money(draft?.amount ?? plan.amount, language)} · {t("{count} days", { count: draft?.days ?? plan.days })}</span>
-        {draft && <button type="button" className="text-button" onClick={onCancel}>{t("Cancel edit")}</button>}
+        {source && <button type="button" className="text-button" onClick={onCancel}>{t("Cancel edit")}</button>}
         <button className="primary-button" disabled={busy}>{t(busy ? "Saving…" : draft ? "Save changes" : "Save draft")}</button></div>
       {error && <p className="error-text full-span" role="alert">{feedback(error.text)}
         {error.conflict && <>{" "}{t("Copy any edits you want to keep before choosing “{cancel}”. Then check “{placements}” for the latest version.",
@@ -74,9 +76,34 @@ function Candidates({ order }: { order: Placement }) {
   </section>;
 }
 
-function MyPlacements({ identity, offers, version, editingId, onEdit, onModeChanged }: {
-  identity: string; offers?: Offer; version: number; editingId?: string; onEdit: (order: Placement) => void; onModeChanged: () => void;
+function LiveListingEdit({ order, onDone }: { order: Placement; onDone: (saved: boolean) => void }) {
+  const { t, feedback } = useLocale();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true); setError("");
+    try {
+      await privateRequest("/placements/" + order.id + "/listing", "PUT", Object.fromEntries(new FormData(event.currentTarget)));
+      onDone(true);
+    } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
+  }
+  return <form className="live-edit" onSubmit={submit}>
+    <p className="muted">{t("You can correct the description, place and pay while the listing runs. The title, company and country stay as purchased.")}</p>
+    <label>{t("Region or city")}<input name="region" defaultValue={order.region} required maxLength={120} /></label>
+    <label>{t("Pay range (optional)")}<input name="salary_text" defaultValue={order.salary_text} maxLength={120} /></label>
+    <label className="full-span">{t("Description")}<textarea name="description" defaultValue={order.description} required maxLength={12000} rows={8} /></label>
+    <div className="record-actions"><button className="primary-button" disabled={busy}>{busy ? t("Please wait…") : t("Save changes")}</button>
+      <button type="button" className="text-button" disabled={busy} onClick={() => onDone(false)}>{t("Cancel edit")}</button></div>
+    {error && <p className="error-text" role="alert">{feedback(error)}</p>}
+  </form>;
+}
+
+function MyPlacements({ identity, offers, version, editingId, onEdit, onRepeat, onModeChanged }: {
+  identity: string; offers?: Offer; version: number; editingId?: string; onEdit: (order: Placement) => void;
+  onRepeat: (order: Placement) => void; onModeChanged: () => void;
 }) {
+  const [liveEdit, setLiveEdit] = useState("");
   const { t, language, known, feedback } = useLocale();
   const orders = useResource(getPlacements, identity + "/" + version, undefined, gatewayReadDelay);
   const [selected, setSelected] = useState("");
@@ -148,8 +175,17 @@ function MyPlacements({ identity, offers, version, editingId, onEdit, onModeChan
             onClick={() => void action(o, "checkout")}>{t("Pay {amount}", { amount: money(o.amount, language) })}</button>}
           {o.has_payment_document && <button className="secondary-button" disabled={!!busy} onClick={() => void openBilling(o)}>{t("Invoice or receipt")}</button>}
           {o.status === "active" && o.job_id && o.country && <CopyJobLink id={o.job_id} country={o.country} />}
-          {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>{t("Applicants")}</button>}
+          {o.job_id && <button className="secondary-button" aria-expanded={selected === o.id} onClick={() => setSelected(selected === o.id ? "" : o.id)}>{typeof o.applications === "number" ? t("Applicants ({count})", { count: o.applications }) : t("Applicants")}</button>}
+          {o.status === "active" && o.job_id && <button className="secondary-button" aria-expanded={liveEdit === o.id}
+            onClick={() => setLiveEdit(liveEdit === o.id ? "" : o.id)}>{t("Edit listing")}</button>}
+          {["expired", "closed", "reversed"].includes(o.status) && <button className="secondary-button" disabled={!!busy}
+            onClick={() => onRepeat(o)}>{t("Post again")}</button>}
           {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>{t("End placement")}</button>}</div>
+        {liveEdit === o.id && <LiveListingEdit order={o} onDone={saved => {
+          setLiveEdit(""); if (saved) { setMessage({ text: "Listing updated." }); orders.retry(); }
+        }} />}
+        {o.job_id && !["draft", "pending", "active"].includes(o.status) &&
+          <p className="muted">{t("Applications stay here for 12 months after the listing ends.")}</p>}
         {selected === o.id && <Candidates order={o} />}
       </li>)}</ul>}
   </section>;
@@ -164,6 +200,7 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
   const [selected, setSelected] = useState(() => new URLSearchParams(window.location.search).get("plan") ?? "standard");
   const [auth, setAuth] = useState<AuthMode | null>(null);
   const [draft, setDraft] = useState<Placement>();
+  const [template, setTemplate] = useState<Placement>();
   const [version, setVersion] = useState(0);
   const [message, setMessage] = useState("");
   const plan = catalog?.plans.find(p => p.id === selected) ?? catalog?.plans[0];
@@ -196,19 +233,22 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
       {offers.data?.checkout_mode === "test" && <p className="merchant-note" role="status">{t("Stripe test mode is active. Use a test payment method. No money is collected.")}</p>}
       {previousOffers && offers.data?.checkout_mode === "live" && <p className="merchant-note" role="alert">{t("Checkout is now live. Paying will charge your payment method.")}</p>}
       {catalog.public_preview ? <p className="merchant-note">{t("Employer accounts and paid placements will open after the public preview.")}</p> : user?.role === "employer" && plan ? <>
-        <ListingForm key={draft?.id ?? plan.id} plan={plan} draft={draft} countries={countries}
+        <ListingForm key={draft?.id ?? (template ? "again-" + template.id : plan.id)} plan={plan} draft={draft} template={template} countries={countries}
           onCancel={() => {
-            setDraft(undefined);
+            setDraft(undefined); setTemplate(undefined);
             document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
           }}
           onConflict={() => setVersion(v => v + 1)} onSave={() => {
-            setVersion(v => v + 1); setDraft(undefined); setMessage("Draft saved to My placements.");
+            setVersion(v => v + 1); setDraft(undefined); setTemplate(undefined); setMessage("Draft saved to My placements.");
             document.getElementById("my-placements")?.scrollIntoView({ block: "start" });
           }} />
         {message && <p className="feedback" role="status">{feedback(message)}</p>}
         <MyPlacements identity={String(user.id)} offers={offers.data} version={version} editingId={draft?.id} onModeChanged={refreshMode} onEdit={order => {
           // Scrolling back to an open editor must preserve the version its inputs came from.
-          if (draft?.id !== order.id) { setSelected(order.plan); setDraft(order); setMessage(""); }
+          if (draft?.id !== order.id) { setSelected(order.plan); setDraft(order); setTemplate(undefined); setMessage(""); }
+          document.getElementById("placement-editor")?.scrollIntoView({ block: "start" });
+        }} onRepeat={order => {
+          setSelected(order.plan); setDraft(undefined); setTemplate(order); setMessage("");
           document.getElementById("placement-editor")?.scrollIntoView({ block: "start" });
         }} />
       </> : user ? <p className="market-panel">{t("You’re signed in as a job seeker. Use an employer account to post a listing or sponsor a banner.")}</p> :

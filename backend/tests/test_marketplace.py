@@ -1096,6 +1096,44 @@ class MarketplaceTests(unittest.TestCase):
         self.assertEqual([a["id"] for a in applications.json], [sent.json["id"]])
         self.assertTrue(placement["has_payment_document"])
 
+    def test_paying_employer_can_fix_a_live_listing_count_applicants_and_post_again(self):
+        order = self.draft("standard")
+        self.event("checkout.session.completed", self.checkout(order))
+        mine = lambda: self.client.get("/api/placements", headers=self.employer).json[0]
+        job = mine()["job_id"]
+        self.assertEqual(mine()["applications"], 0)
+        self.assertEqual(self.upload(pdf(), "cv.pdf").status_code, 200)
+        version = self.client.get("/api/me/resume", headers=self.seeker).json["resume"]["version"]
+        self.assertEqual(self.client.post(f"/api/jobs/{job}/applications", headers=self.seeker, json={
+            "name": "Fixture Applicant", "consent": True, "resume_version": version}).status_code, 201)
+        self.assertEqual(mine()["applications"], 1)
+
+        # A typo found after paying can be fixed; title, company and country stay as bought.
+        fix = {"description": "Teaching position, corrected.", "region": "Newark", "salary_text": "USD 70,000",
+               "title": "Something else", "company": "Other", "country": "DE"}
+        other = self.register("live-edit-rival", "employer")
+        self.assertEqual(self.client.put(f"/api/placements/{order['id']}/listing", json=fix, headers=other).status_code, 404)
+        saved = self.client.put(f"/api/placements/{order['id']}/listing", json=fix, headers=self.employer)
+        self.assertEqual(saved.status_code, 200, saved.data)
+        detail = self.client.get(f"/api/jobs/{job}").json
+        self.assertEqual((detail["description"], detail["region"], detail["salary_text"], detail["title"], detail["company"]),
+                         ("Teaching position, corrected.", "Newark", "USD 70,000", "Systems instructor", "Fixture School"))
+        self.assertEqual(mine()["country"], "US")
+        self.assertEqual(self.client.put(f"/api/placements/{order['id']}/listing", json={**fix, "description": ""},
+                                         headers=self.employer).status_code, 400)
+
+        # Once the time runs out the listing can't be edited, applications stay, and a new draft can reuse it.
+        with self.app.app_context():
+            db.session.get(Placement, order["id"]).ends_at = int(time.time()) - 1
+            db.session.commit()
+        self.assertEqual(mine()["status"], "expired")
+        self.assertEqual(mine()["applications"], 1)
+        self.assertEqual(self.client.put(f"/api/placements/{order['id']}/listing", json=fix,
+                                         headers=self.employer).status_code, 409)
+        again = self.draft("standard", description=mine()["description"])
+        self.assertEqual((again["status"], again["description"], again["applications"]),
+                         ("draft", "Teaching position, corrected.", None))
+
     def test_private_immutable_application_and_withdrawal(self):
         other_employer = self.register("other-buyer", "employer")
         other_seeker = self.register("other-applicant", "seeker")

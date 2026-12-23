@@ -610,5 +610,12 @@
   "You can end a placement early. After the first 24 hours, unused time is not refunded.": "Sie können eine Platzierung vorzeitig beenden. Nach den ersten 24 Stunden wird nicht genutzte Zeit nicht erstattet.",
   "Country where you live": "Land, in dem Sie leben",
   "Choose your country": "Land auswählen",
-  "Choose the country where you live.": "Wählen Sie das Land, in dem Sie leben."
+  "Choose the country where you live.": "Wählen Sie das Land, in dem Sie leben.",
+  "You can correct the description, place and pay while the listing runs. The title, company and country stay as purchased.": "Beschreibung, Ort und Vergütung können Sie korrigieren, solange die Anzeige läuft. Titel, Unternehmen und Land bleiben wie gekauft.",
+  "Edit listing": "Anzeige bearbeiten",
+  "Post again": "Erneut schalten",
+  "Applicants ({count})": "Bewerbungen ({count})",
+  "Listing updated.": "Anzeige aktualisiert.",
+  "Applications stay here for 12 months after the listing ends.": "Bewerbungen bleiben hier 12 Monate nach Ende der Anzeige verfügbar.",
+  "Only a live job listing can be updated. Refresh your placements.": "Nur eine laufende Stellenanzeige kann aktualisiert werden. Laden Sie Ihre Anzeigen neu."
 }

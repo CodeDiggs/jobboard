@@ -610,5 +610,12 @@
   "You can end a placement early. After the first 24 hours, unused time is not refunded.": "Bạn có thể kết thúc tin đăng sớm. Sau 24 giờ đầu, thời gian chưa dùng không được hoàn tiền.",
   "Country where you live": "Quốc gia bạn đang sống",
   "Choose your country": "Chọn quốc gia của bạn",
-  "Choose the country where you live.": "Hãy chọn quốc gia bạn đang sống."
+  "Choose the country where you live.": "Hãy chọn quốc gia bạn đang sống.",
+  "You can correct the description, place and pay while the listing runs. The title, company and country stay as purchased.": "Bạn có thể sửa mô tả, địa điểm và mức lương khi tin đang hiển thị. Chức danh, công ty và quốc gia giữ nguyên như khi mua.",
+  "Edit listing": "Sửa tin tuyển dụng",
+  "Post again": "Đăng lại",
+  "Applicants ({count})": "Ứng viên ({count})",
+  "Listing updated.": "Đã cập nhật tin tuyển dụng.",
+  "Applications stay here for 12 months after the listing ends.": "Hồ sơ ứng tuyển được giữ tại đây 12 tháng sau khi tin kết thúc.",
+  "Only a live job listing can be updated. Refresh your placements.": "Chỉ có thể cập nhật tin tuyển dụng đang hiển thị. Hãy tải lại danh sách tin của bạn."
 }

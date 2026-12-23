@@ -8,6 +8,8 @@ One-time purchases in USD start when the board confirms a paid Stripe Checkout S
 
 Refunds: John decided on December 23, 2026 that a refund is available within 24 hours of purchase. Employers request it by email to support@ijoboard.com, and an operator issues a full refund in Stripe, which ends the placement automatically. After 24 hours, ending a placement early does not refund unused time. The Terms of Use do not yet state this; add it at the next Terms edition.
 
+After purchase: **My placements** shows each listing's applicant count. A live job listing's description, region and pay can be corrected with `PUT /api/placements/<id>/listing`; the title, company and country stay as purchased so a paid slot cannot be turned into a different job. When a placement has ended, expired or been refunded, **Post again** opens a new draft filled from it. Applications stay available for 12 months after the listing ends. The site has no outbound email, so employers are not notified of new applications and get no reminder before a placement ends; it also does not count listing views.
+
 | Offer | Introductory price | Term | Placement |
 | --- | ---: | ---: | --- |
 | Standard | $29 | 30 days | A direct job listing with applicant management |

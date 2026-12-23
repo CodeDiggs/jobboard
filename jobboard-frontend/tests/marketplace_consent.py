@@ -126,7 +126,7 @@ def exercise(browser, origin, app):
     owner_b, employer_b, _ = register(client, "employer", "employer-b")
     _, seeker_a, password = register(client, "seeker", "applicant-a")
     _, seeker_b, _ = register(client, "seeker", "applicant-b")
-    roster_a, _ = listing(app, owner_a, "Fixture listing A")
+    roster_a, job_a = listing(app, owner_a, "Fixture listing A")
     roster_b, job_b = listing(app, owner_b, "Fixture listing B")
 
     upload(client, seeker_a, 1)
@@ -151,8 +151,14 @@ def exercise(browser, origin, app):
     try:
         desk = employer_context.new_page()
         login(desk, origin, "/?view=employer", "employer-a@example.invalid", employer_password)
-        desk.get_by_role("button", name="Applicants", exact=True).click()
+        desk.get_by_role("button", name="Applicants (0)", exact=True).click()
         expect(desk.get_by_text("No applications yet.")).to_be_visible()
+        # A paying employer can correct the live listing without buying again.
+        desk.get_by_role("button", name="Edit listing").click()
+        desk.get_by_label("Region or city").last.fill("Corrected city")
+        desk.get_by_role("button", name="Save changes").click()
+        expect(desk.get_by_text("Listing updated.")).to_be_visible()
+        assert client.get(f"/api/jobs/{job_a}").json["region"] == "Corrected city"
         page = context.new_page()
         login(page, origin, "/?country=CA", "applicant-a@example.invalid", password)
         dialog = page.get_by_role("dialog")

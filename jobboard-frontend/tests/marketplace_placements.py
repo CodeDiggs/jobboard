@@ -153,6 +153,18 @@ def exercise(browser, origin, app, *, via_webhook=False):
             result = api.post("/api/placements/" + paid[title]["id"] + "/close", headers=employer)
             assert result.status_code == 200 and result.json["status"] == "closed"
         assert banners({}) == {"Worldwide sponsor"}
+        # An employer whose placement ended can start a new draft from it in one step.
+        desk.get_by_role("button", name="Refresh").click()
+        ended = desk.locator("#my-placements li").filter(has_text="Spotlight opening")
+        expect(ended.get_by_text("Applications stay here for 12 months after the listing ends.")).to_be_visible()
+        ended.get_by_role("button", name="Post again").click()
+        editor = desk.locator("#placement-editor")
+        expect(editor.get_by_label("Job title")).to_have_value("Spotlight opening")
+        editor.get_by_role("button", name="Save draft").click()
+        expect(desk.get_by_text("Draft saved to My placements.")).to_be_visible()
+        again = [o for o in api.get("/api/placements", headers=employer).json if o["title"] == "Spotlight opening"]
+        assert sorted(o["status"] for o in again) == ["closed", "draft"]
+        assert again[0]["plan"] == again[1]["plan"] == "spotlight"
         page.reload()
         expect(slot.get_by_role("heading")).to_have_text("Worldwide sponsor")
         page.goto(origin + "/?country=CA")

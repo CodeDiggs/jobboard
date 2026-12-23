@@ -610,5 +610,12 @@
   "You can end a placement early. After the first 24 hours, unused time is not refunded.": "您可以提前結束刊登。超過最初 24 小時後，未使用的時間不予退款。",
   "Country where you live": "居住國家/地區",
   "Choose your country": "選擇您的國家/地區",
-  "Choose the country where you live.": "請選擇您居住的國家/地區。"
+  "Choose the country where you live.": "請選擇您居住的國家/地區。",
+  "You can correct the description, place and pay while the listing runs. The title, company and country stay as purchased.": "刊登期間，您可以修改說明、地點和薪資。職位名稱、公司和國家/地區維持購買時的內容。",
+  "Edit listing": "編輯職缺",
+  "Post again": "再次刊登",
+  "Applicants ({count})": "應徵者（{count}）",
+  "Listing updated.": "職缺已更新。",
+  "Applications stay here for 12 months after the listing ends.": "應徵資料在職缺結束後會在此保留 12 個月。",
+  "Only a live job listing can be updated. Refresh your placements.": "只能更新刊登中的職缺。請重新整理您的刊登列表。"
 }

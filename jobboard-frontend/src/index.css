@@ -218,6 +218,8 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 .merchant-note { margin:14px 0; font-size:.91rem; }
 .employer-howto { margin:14px 0; font-size:.91rem; }
 .employer-howto summary { cursor:pointer; font-weight:600; }
+.live-edit { display:grid; gap:10px; margin-top:12px; }
+.live-edit textarea { width:100%; }
 .employer-howto ul { margin:8px 0 0; padding-left:1.2em; color:var(--muted); }
 .account-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
 .account-grid .market-panel { margin:0; }

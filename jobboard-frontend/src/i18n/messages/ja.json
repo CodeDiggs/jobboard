@@ -610,5 +610,12 @@
   "You can end a placement early. After the first 24 hours, unused time is not refunded.": "掲載は途中で終了できます。最初の24時間を過ぎると、未使用の期間は返金されません。",
   "Country where you live": "お住まいの国",
   "Choose your country": "国を選択",
-  "Choose the country where you live.": "お住まいの国を選択してください。"
+  "Choose the country where you live.": "お住まいの国を選択してください。",
+  "You can correct the description, place and pay while the listing runs. The title, company and country stay as purchased.": "掲載中は、説明・勤務地・給与を修正できます。職種名、会社名、国は購入時のままです。",
+  "Edit listing": "掲載内容を編集",
+  "Post again": "もう一度掲載",
+  "Applicants ({count})": "応募者（{count}）",
+  "Listing updated.": "掲載内容を更新しました。",
+  "Applications stay here for 12 months after the listing ends.": "応募は掲載終了後12か月間ここに保存されます。",
+  "Only a live job listing can be updated. Refresh your placements.": "更新できるのは掲載中の求人のみです。掲載一覧を更新してください。"
 }

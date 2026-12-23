@@ -610,5 +610,12 @@
   "You can end a placement early. After the first 24 hours, unused time is not refunded.": "Umístění můžete ukončit předčasně. Po prvních 24 hodinách se nevyužitá doba nevrací.",
   "Country where you live": "Země, kde žijete",
   "Choose your country": "Vyberte svou zemi",
-  "Choose the country where you live.": "Vyberte zemi, kde žijete."
+  "Choose the country where you live.": "Vyberte zemi, kde žijete.",
+  "You can correct the description, place and pay while the listing runs. The title, company and country stay as purchased.": "Popis, místo a mzdu můžete opravit, dokud inzerát běží. Název, společnost a země zůstávají podle nákupu.",
+  "Edit listing": "Upravit inzerát",
+  "Post again": "Zveřejnit znovu",
+  "Applicants ({count})": "Uchazeči ({count})",
+  "Listing updated.": "Inzerát byl aktualizován.",
+  "Applications stay here for 12 months after the listing ends.": "Žádosti zde zůstanou 12 měsíců po skončení inzerátu.",
+  "Only a live job listing can be updated. Refresh your placements.": "Aktualizovat lze jen aktivní pracovní inzerát. Obnovte své placené umístění."
 }

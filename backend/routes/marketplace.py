@@ -16,6 +16,7 @@ from utils import placement_billing as billing
 from utils import employer_billing
 from utils import resumes
 from utils.countries import find_country
+from utils.listing_version import mark_listings_changed
 from utils.application_policy import applicant_signup_closed, apply_gated, checkout_hold, publisher_only
 
 market = Blueprint("market", __name__)
@@ -144,8 +145,15 @@ def edit_draft(user, order_id):
     return order_data(order)
 
 
+def application_count(order):
+    if not order.job_id:
+        return None
+    return db.session.scalar(db.select(db.func.count()).select_from(JobApplication)
+                             .where(JobApplication.placement_id == order.id))
+
+
 def order_data(order):
-    return dict(id=order.id, title=order.title, company=order.company, plan=order.plan, amount=order.amount,
+    return dict(applications=application_count(order), id=order.id, title=order.title, company=order.company, plan=order.plan, amount=order.amount,
                 days=order.days, country=order.country, status=billing.remaining_status(order), job_id=order.job_id,
                 starts_at=order.starts_at, ends_at=order.ends_at, description=order.description, region=order.region,
                 salary_text=order.salary_text, url=order.url, checkout_hold=checkout_hold(order),
@@ -181,6 +189,28 @@ def billing_portal(user):
 @account("employer")
 def payment_document(user, order_id):
     return employer_billing.payment_document(owner_order(user, order_id))
+
+
+@market.put("/placements/<order_id>/listing")
+@account("employer")
+def edit_live_listing(user, order_id):
+    """Fix the description, place or pay of a live job listing. Title, company and country stay as bought."""
+    order = owner_order(user, order_id)
+    if billing.remaining_status(order) != "active" or not order.job_id:
+        abort(409, "Only a live job listing can be updated. Refresh your placements.")
+    data = payload()
+    fields = dict(description=field(data, "description", 12000), region=field(data, "region", 120),
+                  salary_text=field(data, "salary_text", 120, False))
+    changed = db.session.execute(db.update(Placement).where(Placement.id == order.id, Placement.status == "active")
+                                 .values(**fields))
+    if not changed.rowcount:
+        abort(409, "This placement has changed. Refresh your placements.")
+    db.session.execute(db.update(Job).where(Job.id == order.job_id)
+                       .values(description=fields["description"], region=fields["region"]))
+    mark_listings_changed()
+    db.session.commit()
+    db.session.refresh(order)
+    return order_data(order)
 
 
 @market.post("/placements/<order_id>/close")
