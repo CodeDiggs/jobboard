@@ -332,10 +332,11 @@
         "language": "vi"
       },
       {
-        "id": "vn-fees-28-government-table",
+        "id": "vn-fees-28-government-table-v2",
         "url": "https://xaydungchinhsach.chinhphu.vn/muc-thu-le-phi-cap-ho-chieu-giay-thong-hanh-giay-phep-xuat-canh-tem-ab-119260401102312629.htm",
         "heading": "Báo Điện tử Chính phủ — biểu phí theo Thông tư 28/2026/TT-BTC, mục phí thị thực người nước ngoài",
         "anchor": "Phí cấp thị thực và các giấy tờ khác",
+        "root_selector": "div.detail-content.afcbc-body",
         "language": "vi",
         "required": [
           "Cấp thị thực có giá trị một lần",
@@ -586,7 +587,7 @@
         },
         "sources": [
           "vn-evisa-information",
-          "vn-fees-28-government-table",
+          "vn-fees-28-government-table-v2",
           "vn-fees-28-gazette",
           "vn-fees-81-gazette",
           "vn-fees-28-signed",
@@ -6820,6 +6821,167 @@
           "cl-visa-table",
           "cl-fees",
           "cl-transitory"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "GF": {
+    "verified": "2026-12-23",
+    "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10610",
+    "contact": "https://vn.diplomatie.gouv.fr/fr/demander-un-visa",
+    "attribution": {
+      "name": "Service-Public.fr (Direction de l'information légale et administrative), French Ministry of the Interior and France-Visas — original factual summaries and official links",
+      "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
+      "url": "https://www.service-public.gouv.fr/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "gf-overseas-visa",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10610",
+        "heading": "Service-Public.fr — does a foreigner need a visa for overseas France? (verified 20 November 2024)",
+        "anchor": "outre-mer",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gf-overseas-visa-interior",
+        "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/visas-en-france/visas-pour-loutre-mer",
+        "heading": "Ministry of the Interior — visas for overseas France (arrêté of 26 July 2011 for Guiana)",
+        "anchor": "outre-mer",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gf-visa-fees",
+        "url": "https://france-visas.gouv.fr/documents/d/france-visas/frais-de-visa-francais",
+        "heading": "France-Visas — French visa fee table (Schengen EUR 90, overseas departments EUR 60, long stay EUR 99)",
+        "anchor": "Guyane",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gf-work-auth",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2728",
+        "heading": "Service-Public.fr — work authorisation for a foreign employee (checked 1 December 2026)",
+        "anchor": "Autorisation de travail",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gf-shortage-list",
+        "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/liste-des-metiers-en-tension-pour-travailleurs-etrangers",
+        "heading": "Ministry of the Interior — shortage occupations by geographic zone (arrêté of 21 May 2025)",
+        "anchor": "métiers en tension",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gf-student-work",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2713",
+        "heading": "Service-Public.fr — can a non-European student work in France? (checked 7 October 2025)",
+        "anchor": "964 heures",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gf-fees-2026",
+        "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18881",
+        "heading": "Service-Public.fr news — residence permit and VLS-TS taxes from 1 May 2026 (Finance Act 2026, article 128)",
+        "anchor": "1er mai 2026",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "gf-visit",
+        "topic": "visit",
+        "text": {
+          "en": "French Guiana is part of France but not of the Schengen area, so a Schengen visa does not cover it. Non-EU nationals, including Vietnamese citizens, generally need a separate short-stay visa issued for French Guiana, for a maximum of 3 months. Apply at the French consulate where you live before you travel. A valid French residence permit or long-stay (D) visa can exempt you, and some nationalities are exempt. An overseas visa does not let you enter the Schengen area. Check the France-Visas assistant for your case.",
+          "vi": "Guyane thuộc Pháp nhưng không thuộc khu vực Schengen, nên thị thực Schengen không có giá trị tại đây. Công dân ngoài EU, kể cả công dân Việt Nam, thường cần một thị thực ngắn hạn riêng cấp cho Guyane, tối đa 3 tháng. Hãy nộp hồ sơ tại cơ quan lãnh sự Pháp nơi bạn cư trú trước khi đi. Thẻ cư trú Pháp hoặc thị thực dài hạn (D) còn hiệu lực có thể giúp bạn được miễn, và một số quốc tịch được miễn thị thực. Thị thực cho vùng hải ngoại không cho phép vào khu vực Schengen. Hãy kiểm tra trường hợp của bạn bằng công cụ hỗ trợ của France-Visas."
+        },
+        "sources": [
+          "gf-overseas-visa",
+          "gf-overseas-visa-interior"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "gf-business",
+        "topic": "business",
+        "text": {
+          "en": "A short-stay visa for French Guiana covers visits such as meetings and negotiations, not paid work. Before a foreign employee starts work, the employer must usually obtain a work authorisation online. Ask the host company to confirm which permit applies before you travel.",
+          "vi": "Thị thực ngắn hạn cho Guyane dùng cho các chuyến thăm như họp và đàm phán, không cho phép làm việc có lương. Trước khi người lao động nước ngoài bắt đầu làm việc, công ty thường phải xin giấy phép lao động trực tuyến. Hãy đề nghị công ty tiếp nhận xác nhận loại giấy phép phù hợp trước khi bạn đi."
+        },
+        "sources": [
+          "gf-overseas-visa",
+          "gf-work-auth"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "gf-search",
+        "topic": "search",
+        "text": {
+          "en": "There is no job-seeker visa for French Guiana. A short-stay visa does not allow you to start work, and a job offer alone is not permission to work. A person who already holds a French residence permit should check whether it allows work before accepting a job.",
+          "vi": "Không có thị thực tìm việc cho Guyane. Thị thực ngắn hạn không cho phép bắt đầu làm việc, và lời mời làm việc tự nó không phải là giấy phép lao động. Người đã có thẻ cư trú Pháp nên kiểm tra thẻ có cho phép làm việc hay không trước khi nhận việc."
+        },
+        "sources": [
+          "gf-overseas-visa",
+          "gf-work-auth"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "gf-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Official pages do not set out a separate airport transit rule for French Guiana. Because it is outside Schengen, a Schengen or airport transit visa does not cover a stop there. If your trip connects through French Guiana or through mainland France, ask the airline and the French consulate which visa each stop needs before you book.",
+          "vi": "Các trang chính thức không nêu quy định quá cảnh sân bay riêng cho Guyane. Vì Guyane nằm ngoài Schengen, thị thực Schengen hoặc thị thực quá cảnh sân bay không có giá trị cho điểm dừng tại đây. Nếu hành trình nối chuyến qua Guyane hoặc qua Pháp lục địa, hãy hỏi hãng hàng không và cơ quan lãnh sự Pháp về thị thực cần cho từng điểm dừng trước khi đặt vé."
+        },
+        "sources": [
+          "gf-overseas-visa",
+          "gf-overseas-visa-interior"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "gf-study",
+        "topic": "study",
+        "text": {
+          "en": "For studies longer than 3 months, apply for a long-stay student visa at the French consulate. Under French rules, a student visa that serves as a residence permit (VLS-TS) or a student residence card allows work of up to 964 hours a year, 60% of full-time hours, without a separate work authorisation. The employer must declare you to the prefecture at least 2 working days before you start. Check with the Prefecture of French Guiana how these rules apply to your programme.",
+          "vi": "Với khóa học trên 3 tháng, hãy xin thị thực dài hạn du học tại cơ quan lãnh sự Pháp. Theo quy định của Pháp, thị thực du học có giá trị như thẻ cư trú (VLS-TS) hoặc thẻ cư trú sinh viên cho phép làm thêm tối đa 964 giờ mỗi năm, tức 60% thời gian toàn thời gian, mà không cần giấy phép lao động riêng. Công ty phải khai báo với tỉnh ít nhất 2 ngày làm việc trước khi bạn bắt đầu. Hãy hỏi Tỉnh Guyane cách áp dụng các quy định này cho chương trình của bạn."
+        },
+        "sources": [
+          "gf-student-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "gf-work",
+        "topic": "work",
+        "text": {
+          "en": "For an ordinary job, the employer applies online for a work authorisation before you are hired, then you apply for a long-stay visa at the French consulate. Unless the job is on the shortage occupation list for the area (the national list is set by area, under the arrêté of 21 May 2025), it must first be advertised with the public employment service. Pay must be at least the minimum wage or the collective agreement rate. Ask the Prefecture of French Guiana and the employer which list and rules apply.",
+          "vi": "Với công việc thông thường, công ty nộp hồ sơ trực tuyến xin giấy phép lao động trước khi tuyển bạn, sau đó bạn xin thị thực dài hạn tại cơ quan lãnh sự Pháp. Nếu công việc không thuộc danh sách nghề thiếu nhân lực của khu vực (danh sách quốc gia được lập theo khu vực theo nghị định ngày 21/05/2025), công việc phải được đăng tuyển với cơ quan việc làm công trước. Lương phải ít nhất bằng mức lương tối thiểu hoặc mức theo thỏa ước tập thể. Hãy hỏi Tỉnh Guyane và công ty về danh sách và quy định áp dụng."
+        },
+        "sources": [
+          "gf-work-auth",
+          "gf-shortage-list"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "gf-fees",
+        "topic": "fees",
+        "text": {
+          "en": "France-Visas lists EUR 60 for a short-stay visa for French Guiana and the other overseas departments (EUR 35 for children aged 6 to 11), compared with EUR 90 for a Schengen visa. A long-stay visa costs EUR 99. From 1 May 2026, French residence taxes also apply, for example EUR 300 to validate a VLS-TS (EUR 100 at the reduced rate). Check the current amounts before paying.",
+          "vi": "France-Visas niêm yết phí thị thực ngắn hạn cho Guyane và các tỉnh hải ngoại khác là 60 EUR (35 EUR cho trẻ em từ 6 đến 11 tuổi), so với 90 EUR cho thị thực Schengen. Thị thực dài hạn có phí 99 EUR. Từ ngày 01/05/2026 còn có thuế cư trú của Pháp, ví dụ 300 EUR để xác nhận VLS-TS (100 EUR với mức giảm). Hãy kiểm tra mức phí hiện hành trước khi thanh toán."
+        },
+        "sources": [
+          "gf-visa-fees",
+          "gf-fees-2026"
         ],
         "locators": {}
       }

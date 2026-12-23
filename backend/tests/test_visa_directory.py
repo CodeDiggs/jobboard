@@ -397,6 +397,22 @@ class VisaMonitorTests(unittest.TestCase):
             self.assertEqual(digest("2026-12-04 Item"), digest("2026-12-22 Other item"), source["id"])
             self.assertNotEqual(digest("x"), digest("x", rule="Salary SEK 36,000."), source["id"])
 
+    def test_vietnam_fee_table_ignores_related_article_lists(self):
+        # VISA-20261223-192: the page body has "Đọc nhiều" lists and a
+        # feedback counter; only the article content is hashed now.
+        from utils.visa_monitor import snapshot
+        source = {s["id"]: s for s in GUIDES["VN"]["sources"]}["vn-fees-28-government-table-v2"]
+        page = ('<html><body class="detail-page"><div class="sidebar">Đọc nhiều {side}</div>'
+                '<div class="detail-content afcbc-body"><p>Phí cấp thị thực và các giấy tờ khác</p>'
+                '<p>Cấp thị thực có giá trị một lần {fee} USD/chiếc. Loại có giá trị không quá 90 ngày 50 USD/chiếc.</p>'
+                '<p>Thông tư 28/2026/TT-BTC có hiệu lực thi hành từ ngày 01/4/2026.</p></div>'
+                '<div>Nội dung này, đã nhận được {side} góp ý</div></body></html>')
+        def digest(side, fee="25"):
+            return snapshot(page.format(side=side, fee=fee), source["anchor"], source["id"],
+                            root_selector=source["root_selector"], required=source["required"])["digest"]
+        self.assertEqual(digest("0"), digest("7"))
+        self.assertNotEqual(digest("0"), digest("0", fee="30"))
+
     def test_documented_access_review_releases_only_earlier_refusals(self):
         from utils import visa_monitor
         from utils.visa_monitor import origin_holds, stamp
@@ -1838,6 +1854,23 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn(b"vietnam.diplomatie.belgium.be/en/embassy-and-consulates/embassy-hanoi", page.data)
         self.assertIn(b"Contact the authority", page.data)
 
+    def test_french_guiana_is_outside_schengen_in_both_languages(self):
+        # VISA-20261223-192: overseas visa, EUR 60 fee, French work rules.
+        gf = {c["topic"]: c for c in GUIDES["GF"]["claims"]}
+        self.assertEqual(set(gf), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        self.assertEqual(len(GUIDES["GF"]["sources"]), 7)
+        self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES["GF"]["sources"]))
+        for topic, en, vi in (("visit", "not of the Schengen area", "không thuộc khu vực Schengen"),
+                              ("visit", "3 months", "3 tháng"),
+                              ("fees", "EUR 60", "60 EUR"), ("fees", "EUR 99", "99 EUR"),
+                              ("study", "964 hours", "964 giờ"),
+                              ("work", "21 May 2025", "21/05/2025")):
+            self.assertIn(en, gf[topic]["text"]["en"])
+            self.assertIn(vi, gf[topic]["text"]["vi"])
+        page = self.client.get("/boards/visas/GF")
+        self.assertEqual(page.status_code, 200)
+        self.assertEqual(page.data.count(b"<article"), 7)
+
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
         search = nl["nl-search"]
@@ -1924,12 +1957,12 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual(vn["vn-exemption-325-signed"]["status"], "manual")
         self.assertNotEqual(vn["vn-exemption-325-government"].get("monitoring"), "manual")
         self.assertNotIn("vn-evisa-fees", vn)
-        self.assertIn("vn-fees-28-government-table", vn)
+        self.assertIn("vn-fees-28-government-table-v2", vn)
         for key in ("vn-fees-28-signed", "vn-digital-citizen-fees-117",
                     "vn-exemption-mofa-prague"):
             self.assertEqual(vn[key]["status"], "manual")
         self.assertNotEqual(vn["vn-exemptions-v3"].get("monitoring"), "manual")
-        self.assertNotEqual(vn["vn-fees-28-government-table"].get("monitoring"), "manual")
+        self.assertNotEqual(vn["vn-fees-28-government-table-v2"].get("monitoring"), "manual")
         claims = {claim["id"]: claim for claim in GUIDES["VN"]["claims"]}
         fees = claims["vn-fees"]
         self.assertEqual(fees["locators"]["vn-fees-28-signed"]["fragment"], "#page=8")
