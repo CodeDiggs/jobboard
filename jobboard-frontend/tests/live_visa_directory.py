@@ -29,19 +29,61 @@ GUIDES = json.loads((ROOT / "backend/data/visa_guides.json").read_text(encoding=
 TRANSIENT = {502, 503, 504}
 
 
-def request_with_retry(call, *, attempts=3):
-    """Bounded retries for deployment/gateway transients, not assertion errors."""
-    for attempt in range(attempts):
+# A Render replacement can return gateway errors for about 50 s while the new
+# process takes over (Reliability, December 23 #251 smoke). Retry transients
+# over a window that covers that switchover, never assertion errors.
+TRANSIENT_WINDOW = 150
+
+
+def request_with_retry(call, *, window=TRANSIENT_WINDOW, interval=5, clock=time.monotonic, sleep=time.sleep):
+    """Bounded, time-based retries for deployment/gateway transients only."""
+    deadline = clock() + window
+    while True:
         try:
             response = call()
         except BrowserTimeout:
-            if attempt + 1 == attempts:
+            if clock() >= deadline:
                 raise
+            print("Transient request timeout", flush=True)
         else:
-            if response.status not in TRANSIENT or attempt + 1 == attempts:
+            if response.status not in TRANSIENT or clock() >= deadline:
                 return response
             print(f"Transient HTTP {response.status}: {response.url}", flush=True)
-        time.sleep(2 * (attempt + 1))
+        sleep(interval)
+
+
+def wait_for_fresh_process(context, origin, since, *, limit=420, interval=10, clock=time.time, sleep=time.sleep):
+    """Wait until /health reports a process started after `since` (Unix time).
+
+    A release that leaves the visa edition unchanged already matches on the old
+    process, so the edition probe alone cannot tell when the switchover ends.
+    If no fresh process appears within `limit`, continue with a warning: some
+    pushes do not redeploy, and the retry window still covers gateway errors.
+    """
+    deadline = clock() + limit
+    while True:
+        try:
+            response = context.request.get(origin + "/health", timeout=10000,
+                                           headers={"Cache-Control": "no-cache"})
+            uptime = response.json().get("uptime_seconds") if response.ok else None
+        except (BrowserTimeout, ValueError, AttributeError):
+            uptime = None
+        if isinstance(uptime, (int, float)) and clock() - uptime >= since:
+            print(f"FRESH PROCESS: started {clock() - uptime - since:.0f}s after the pushed commit", flush=True)
+            return True
+        if clock() >= deadline:
+            print("FRESH PROCESS WARNING: no restart observed; continuing with transient retries", flush=True)
+            return False
+        sleep(interval)
+
+
+def smoke_since():
+    """Commit time of the push that triggered the smoke, if the workflow provides it."""
+    value = os.environ.get("VISA_SMOKE_SINCE", "").strip()
+    if not value:
+        return None
+    from datetime import datetime
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
 
 
 def open_page(page, url):
@@ -184,6 +226,9 @@ def exercise_applicant(browser, origin, *, local=False):
         if local:
             wait_for_deployment(context, origin, attempts=1, interval=0, consecutive=1)
         else:
+            since = smoke_since()
+            if since is not None:
+                wait_for_fresh_process(context, origin, since)
             wait_for_deployment(context, origin)
         page = context.new_page()
         atom(context, origin)
