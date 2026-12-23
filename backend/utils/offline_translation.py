@@ -11,7 +11,7 @@ from utils.site_language import ui_text
 from utils.translation_constraints import OTHER_EDUCATION, SCHOOL_PUPIL
 from utils.translation_decoding import translate_line
 from utils.translation_models import load_model, manifest
-from utils.translation_text import ListingField, NOTICE, facts_preserved, plausible_output, same_wording, title_parts
+from utils.translation_text import ListingField, NOTICE, facts_preserved, keeps_person_role, occupation_title, plausible_output, same_wording, title_parts
 from utils.specialist_terms import specialist_meaning_preserved
 
 MODEL_LANG = {'zh-Hans': 'zh', 'zh-Hant': 'zh_hant'}
@@ -21,6 +21,10 @@ REPEATED_ROLE = re.compile(
     re.IGNORECASE,
 )
 MAX_FIELD = 12000
+# "Policy Officer - Fusion Energy": a reviewed role followed by a qualifier.
+# A code such as "(SEMH SRB)", "(T5)" or "- SEND": capitals and digits only, no word longer than four letters.
+CODE_LABEL = re.compile(r'(?P<open>\(\s*)?[A-Z0-9]{1,4}(?:[/&.\s-]+[A-Z0-9]{1,4}){0,3}(?(open)\s*\))')
+REVIEWED_HEAD = re.compile(r'(?P<head>[^\-–—()\[\]]{2,80}?)(?:\s+[-–—]\s+(?P<rest>\S.*)|\s*(?P<paren>\(.+\)))')
 # The web process starts this child only with this much memory free (listing_translation.memory_available).
 CHILD_ADDRESS_LIMIT = 256 * 1024**2
 HAN_ONLY = re.compile(r'(?=[^\u3040-\u30ff\uac00-\ud7af]*[\u4e00-\u9fff])[\u4e00-\u9fff0-9A-Za-z\s()（）/／・、,.:：\-–]+')
@@ -62,9 +66,11 @@ def source_language(text, hint, context=''):
     return best['lang']
 
 
-def title_case(text):
+def title_case(text, headline=None):
     # Newspaper-style capitals can turn the occupation into another word during a pivot.
-    if not text.isupper() or len(text.split()) < 2:
+    # headline is the whole title when only part of it (a qualifier) is translated.
+    headline = text if headline is None else headline
+    if not headline.isupper() or len(headline.split()) < 2:
         return text
     lowered = re.sub(r'(?u)\b[^\W\d_]{4,}\b', lambda m: m[0] if m[0] in ACRONYMS else m[0].lower(), text)
     return lowered[:1].upper() + lowered[1:]
@@ -121,12 +127,33 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
     literal_maps = {i: field.literal_slots for i, field in enumerate(fields) if field.literal_slots}
     cached_english = {}
     notices = set()
+    heads = {}
     suffixes = {}
     for index, field in enumerate(fields):
         if not field.text.strip() or len(field.text) > MAX_FIELD:
             continue
         body, suffix = title_parts(field, target) if field.kind == 'title' else (field.text, '')
         notice = NOTICE.fullmatch(body) if field.kind == 'title' else None
+        # Reviewed wording for the role must not depend on whether the publisher
+        # added a qualifier: "Policy Officer" was reviewed, while "Policy Officer -
+        # Fusion Energy" became "Politický referent" (political officer). Keep the
+        # reviewed role and send only the qualifier to the model.
+        head = REVIEWED_HEAD.fullmatch(body.strip()) if field.kind == 'title' and not notice and not pivots.get(index) else None
+        reviewed = head and occupation_title(field._replace(text=head['head'].strip()), target)
+        qualifier = None
+        if reviewed and reviewed.casefold() != head['head'].strip().casefold():
+            qualifier = head['rest'] or head['paren']
+            # Some publishers repeat the role: "Policy Officer - Policy Officer - Pharmaceuticals".
+            repeated = re.match(re.escape(head['head'].strip()) + r'\s+[-–—]\s+(?=\S)', qualifier, re.I)
+            if repeated:
+                qualifier = qualifier[repeated.end():]
+            # A code such as "(SEMH SRB)" or "- SEND" is a label, not words to translate.
+            if CODE_LABEL.fullmatch(qualifier):
+                value = reviewed + (' – ' if head['rest'] else ' ') + qualifier + suffix
+                if plausible_output(field.text, value, target):
+                    emit(index, value)
+                continue
+            heads[index] = reviewed + (' – ' if head['rest'] else ' ')
         try:
             language = 'en' if notice else source_language(field.detection_text or body, field.language, field.context)
         except (ValueError, RuntimeError):
@@ -153,18 +180,22 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
         if pivots.get(index):
             cached_english[index] = pivots[index]
             continue
-        text = notice[1] if notice else body
-        groups[language][index] = title_case(text) if field.kind == 'title' else text
+        text = notice[1] if notice else (qualifier or body)
+        groups[language][index] = title_case(text, body) if field.kind == 'title' else text
 
     alternatives = {i for i in suffixes if destination in GENDER_NEUTRAL_TITLES
                     and fields[i].kind == 'title' and '/' in fields[i].text}
+
+    pivot_text = {}
 
     def finish(index, value):
         if index in alternatives:
             value = REPEATED_ROLE.sub(r'\g<role>', value)
         if index in notices:
             value = ui_text(target, 'Vacancy notice: {role}', role=value)
-        value += suffixes[index]
+        value = heads.get(index, '') + value + suffixes[index]
+        if fields[index].kind == 'title' and not keeps_person_role(pivot_text.get(index), value, target):
+            return
         if value.casefold() != fields[index].text.strip().casefold() and plausible_output(fields[index].text, value, target):
             emit(index, value)
 
@@ -182,12 +213,14 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
                     if re.search(r'\bnärvaro\b', original, re.I):
                         value = re.sub(r'\battendance\b(?! (?:at|in)\b)', 'attendance at school', value, flags=re.I)
                     intermediate[index] = value
+        pivot_text.update(intermediate)
         for index, value in leg('en-' + destination, intermediate, store, literal_maps):
             finish(index, value)
 
     def to_english(source, batch):
         for index, value in leg(source + '-en', batch, store, literal_maps):
-            if emit_pivot and index in pivots:
+            # A qualifier-only pivot is not the English of the whole title.
+            if emit_pivot and index in pivots and index not in heads:
                 emit_pivot(index, value)
             yield index, value
 
@@ -214,8 +247,21 @@ def translate(fields, target, store, emit, *, pivots=None, emit_pivot=None):
         from_english(english)
 
 
+def prefer_as_oom_victim():
+    # If the instance runs out of memory anyway (an importer can grow while this child
+    # runs), the kernel must stop this disposable child first, not the web process.
+    # A polling watchdog in the web process cannot do this: the child can grow 135 MiB
+    # in 100 ms, and a large parse in the web process holds the GIL (IJB-SRE-0210).
+    try:
+        with open('/proc/self/oom_score_adj', 'w') as adj:
+            adj.write('1000')
+    except OSError:
+        pass
+
+
 def run():
     if sys.platform.startswith('linux'):
+        prefer_as_oom_victim()
         import resource
         resource.setrlimit(resource.RLIMIT_AS, (CHILD_ADDRESS_LIMIT, CHILD_ADDRESS_LIMIT))
         resource.setrlimit(resource.RLIMIT_CPU, (12, 14))

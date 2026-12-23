@@ -20,7 +20,7 @@ from bs4 import BeautifulSoup
 from flask import current_app, has_app_context
 
 from utils.countries import country_code
-from utils import translation_progress
+from utils import memory_turns, translation_progress
 from utils.offline_translation import CHILD_ADDRESS_LIMIT
 from utils.translation_constraints import constrained_text, source_domain
 from utils.employment_terms import qualified_title
@@ -453,6 +453,26 @@ def memory_available(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'
     return current_app.config.get('JOBBOARD_ENV') != 'production'
 
 
+def memory_report(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'))):
+    """One line on what this process can read about its memory limit (IJB-SRE-0210)."""
+    def read(path):
+        try:
+            return path.read_text().strip().split('\n')[0]
+        except OSError:
+            return 'unreadable'
+    v2, v1 = roots
+    if (v2 / 'memory.max').exists():
+        return ('cgroup v2: memory.max={} memory.current={} memory.stat={} memory.oom.group={}'
+                .format(read(v2 / 'memory.max'), read(v2 / 'memory.current'),
+                        'readable' if read(v2 / 'memory.stat') != 'unreadable' else 'unreadable',
+                        read(v2 / 'memory.oom.group')))
+    if (v1 / 'memory.limit_in_bytes').exists():
+        return ('cgroup v1: memory.limit_in_bytes={} memory.usage_in_bytes={} memory.stat={} memory.oom.group=n/a'
+                .format(read(v1 / 'memory.limit_in_bytes'), read(v1 / 'memory.usage_in_bytes'),
+                        'readable' if read(v1 / 'memory.stat') != 'unreadable' else 'unreadable'))
+    return 'no cgroup memory files found; local translation is off in production'
+
+
 def local_cache_key(field):
     return sha256(json.dumps(field, ensure_ascii=False).encode()).digest()
 
@@ -552,7 +572,9 @@ def local_translations(fields, target, *, detail=False):
                 return result
             limit = WARM_BATCH_FIELDS if warming else LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS
             pending = cache.choose_local_batch(keys, result, limit)
-        if pending and memory_available():
+        with memory_turns.TURNS.translation_child() as allowed:
+            if not (pending and allowed and memory_available()):
+                return result
             with cache.lock:
                 # If the child stops before yielding any result, a batch
                 # smaller than the field cap must still change retry order.

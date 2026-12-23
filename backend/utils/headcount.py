@@ -10,6 +10,7 @@ import fcntl
 import os
 import re
 import time
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from extensions import db
 from models import HeadcountOffer, HeadcountState
 from utils.feed_common import AGENT, PublisherRateLimit, public_url
 from utils.listing_version import mark_listings_changed
+from utils.memory_turns import TURNS
 from utils.source_policy import CATALOG
 
 API = "https://api.headcountlabs.com/v1/jobs"
@@ -188,6 +190,11 @@ def refresh(session, now):
         state.next_full = now + FULL_RETRY
         db.session.commit()
         full = False
+    with TURNS.large_import("headcount", current_app.logger) if full else nullcontext():
+        _apply(session, state, now, full)
+
+
+def _apply(session, state, now, full):
     try:
         jobs = list(pull(session, state, now, since=None if full else state.watermark))
     except HeadcountAuthorizationError as error:
@@ -244,6 +251,10 @@ def refresh(session, now):
     state.last_success = now
     state.next_poll = now + POLL_INTERVAL
     db.session.commit()
+    if full:
+        offers = db.session.scalars(db.select(HeadcountOffer)).all()
+        current_app.logger.info("Headcount full pull: %d offers, %d distinct postings shown", len(offers),
+                                len(distinct_offers(offers)))
     if changed:
         mark_listings_changed()
 
@@ -252,6 +263,21 @@ def visible():
     if not enabled():
         return db.select(HeadcountOffer).where(db.false())
     return db.select(HeadcountOffer).where(HeadcountOffer.confirmed > int(time.time()) - CONFIRM_WINDOW)
+
+
+def distinct_offers(offers):
+    """Show each posting once. Headcount can list one posting under several job IDs, sometimes with another
+    job's title (an iOS card linking to an Android posting), so a link shared by different titles is withheld."""
+    titles = {}
+    for offer in offers:
+        titles.setdefault(offer.posting_url, set()).add(offer.title.casefold())
+    shown, seen = [], set()
+    for offer in offers:
+        if len(titles[offer.posting_url]) > 1 or offer.posting_url in seen:
+            continue
+        seen.add(offer.posting_url)
+        shown.append(offer)
+    return shown
 
 
 def count():

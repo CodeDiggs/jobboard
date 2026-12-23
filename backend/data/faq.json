@@ -1229,6 +1229,33 @@
           }
         },
         {
+          "id": "impersonation",
+          "q": {
+            "en": "Will iJobBoard ever ask me for money or my password?",
+            "vi": "iJobBoard có bao giờ yêu cầu tôi trả tiền hoặc cung cấp mật khẩu không?",
+            "es": "¿iJobBoard me pedirá alguna vez dinero o mi contraseña?",
+            "fr": "iJobBoard me demandera-t-il un jour de l’argent ou mon mot de passe ?",
+            "de": "Fragt iJobBoard jemals nach Geld oder meinem Passwort?",
+            "cs": "Požádá mě iJobBoard někdy o peníze nebo heslo?",
+            "ms": "Adakah iJobBoard akan meminta wang atau kata laluan saya?",
+            "ja": "iJobBoardがお金やパスワードを求めることはありますか？",
+            "zh-Hans": "iJobBoard 会向我要钱或索取密码吗？",
+            "zh-Hant": "iJobBoard 會向我要錢或索取密碼嗎？"
+          },
+          "a": {
+            "en": "No. iJobBoard does not charge applicants and does not sell jobs, interviews or visas. It will not ask for your password, bank details or identity documents by message. If someone using the iJobBoard name asks for any of these, do not reply or pay, and report it to support using the link below.",
+            "vi": "Không. iJobBoard không thu phí người ứng tuyển và không bán việc làm, suất phỏng vấn hay thị thực. iJobBoard sẽ không nhắn tin yêu cầu mật khẩu, thông tin ngân hàng hay giấy tờ tùy thân của bạn. Nếu có ai dùng tên iJobBoard để yêu cầu những thứ này, đừng trả lời hay chuyển tiền, và hãy báo cho bộ phận hỗ trợ qua liên kết bên dưới.",
+            "es": "No. iJobBoard no cobra a los candidatos ni vende empleos, entrevistas ni visados. No te pedirá por mensaje tu contraseña, tus datos bancarios ni documentos de identidad. Si alguien que usa el nombre de iJobBoard te pide algo de esto, no respondas ni pagues, y avisa al servicio de asistencia con el enlace de abajo.",
+            "fr": "Non. iJobBoard ne fait pas payer les candidats et ne vend ni emplois, ni entretiens, ni visas. Il ne vous demandera jamais par message votre mot de passe, vos coordonnées bancaires ou vos pièces d’identité. Si quelqu’un utilisant le nom d’iJobBoard vous demande l’un de ces éléments, ne répondez pas et ne payez pas, et signalez-le à l’assistance via le lien ci-dessous.",
+            "de": "Nein. iJobBoard verlangt von Bewerbern keine Gebühren und verkauft weder Stellen noch Vorstellungsgespräche oder Visa. Per Nachricht wird iJobBoard nie nach Ihrem Passwort, Ihren Bankdaten oder Ausweisdokumenten fragen. Wenn jemand unter dem Namen iJobBoard danach fragt, antworten und zahlen Sie nicht und melden Sie es über den Link unten an den Support.",
+            "cs": "Ne. iJobBoard uchazečům nic neúčtuje a neprodává pracovní místa, pohovory ani víza. Nikdy vás zprávou nepožádá o heslo, bankovní údaje ani doklady totožnosti. Pokud vás o něco z toho žádá někdo pod jménem iJobBoard, neodpovídejte, neplaťte a nahlaste to podpoře pomocí odkazu níže.",
+            "ms": "Tidak. iJobBoard tidak mengenakan bayaran kepada pemohon dan tidak menjual pekerjaan, temu duga atau visa. iJobBoard tidak akan meminta kata laluan, butiran bank atau dokumen pengenalan anda melalui mesej. Jika seseorang menggunakan nama iJobBoard untuk meminta perkara ini, jangan balas atau bayar, dan laporkan kepada sokongan melalui pautan di bawah.",
+            "ja": "いいえ。iJobBoardは応募者に料金を請求せず、仕事、面接、ビザを販売することもありません。メッセージでパスワード、銀行情報、身分証明書を求めることもありません。iJobBoardの名前を使う人からこれらを求められた場合は、返信や支払いをせず、下のリンクからサポートに報告してください。",
+            "zh-Hans": "不会。iJobBoard 不向求职者收费，也不出售工作、面试机会或签证。iJobBoard 不会通过消息索取您的密码、银行信息或身份证件。如果有人以 iJobBoard 的名义索取这些信息，请不要回复或付款，并通过下方链接向客服举报。",
+            "zh-Hant": "不會。iJobBoard 不向求職者收費，也不出售工作、面試機會或簽證。iJobBoard 不會透過訊息索取您的密碼、銀行資訊或身分證件。如果有人以 iJobBoard 的名義索取這些資訊，請不要回覆或付款，並透過下方連結向客服檢舉。"
+          }
+        },
+        {
           "id": "documents-safety",
           "q": {
             "en": "How do I protect my passport, identity and finances?",

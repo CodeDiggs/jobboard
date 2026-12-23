@@ -610,7 +610,10 @@ class OccupationWordingTests(unittest.TestCase):
                     ('eeasmd', 'UNKNOWN ROLE - LOCAL AGENT GROUP III'),
                     ('eeasmd', 'SECRETARY OR DRIVER - LOCAL AGENT GROUP III'),
                     ('eeasmd', 'Travel agent - Local Agent Group II'),
+                    # The long Jordan form is reviewed only with a reviewed role and unit.
                     ('eeasjo', 'BUDGET AND ACCOUNTS OFFICER LOCAL AGENT GROUP I JOB POSITION NUMBER 231201'
+                               '– PROCUREMENT SECTION'),
+                    ('eeasjo', 'CHAUFFEUR MECHANIC LOCAL AGENT GROUP I JOB POSITION NUMBER 231201'
                                '– FINANCE AND CONTRACTS AND AUDIT SECTION'),
             ):
                 field = listing_field({'source': source, 'title': original}, 'title')

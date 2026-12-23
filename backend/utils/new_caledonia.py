@@ -3,7 +3,7 @@ import re
 from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
 
-from utils.feed_common import PublisherHTTPError, PublisherRateLimit, fetch_response
+from utils.feed_common import PublisherHTTPError, PublisherRateLimit, fetch_response, mailbox_digest
 from utils.notice_documents import page, pdf_text, plain, restricted
 
 DATASET = "avis-de-vacances-de-poste-avp-drhfpnc"
@@ -12,6 +12,8 @@ PORTAL = "https://drhfpnc.gouv.nc/avis-vacances-postes-AVP"
 NOTICES = "https://drhfpnc.gouv.nc/sites/default/files/"
 FORM = "https://drhfpnc.gouv.nc/sites/default/files/atoms/files/recrutement_-_fiche_de_renseignements_candidature_vf_0.pdf"
 ZONE = ZoneInfo("Pacific/Noumea")
+# SHA-256 of the DRHFPNC application mailbox (utils.feed_common.mailbox_digest), kept instead of the address.
+MAILBOX = "8734b25170bfd665f0a05d17d0b718c6c13c051b7b1ed19a7171dbf371839b5d"
 MONTHS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 WHERE = ("statut='PUBLIE' AND communique=0 AND libellecollectivite='Nouvelle-Calédonie' "
          "AND acronymedirection='DRHFPNC' AND lieutravail='Nouméa'")
@@ -85,7 +87,7 @@ def verified_job(row, originals, now):
     reference = re.search(r"Référence\s*:\s*(" + ref + r"(?:/MPRH)?)\s+du\b", cover)
     if (not cover.startswith(title + " Référence") or not reference
             or not re.search(r"Lieu de travail\s*:\s*Nouméa\s+Date de dépôt", cover)
-            or not re.search(deadline, cover, re.I) or not re.search(r"\bmail\s*:\s*drhfpnc\.recrutement@gouv\.nc\b", instructions, re.I)
+            or not re.search(deadline, cover, re.I) or not any(mailbox_digest(found) == MAILBOX for found in re.findall(r"\bmail\s*:\s*([\w.+-]+@[\w-]+(?:\.[\w-]+)+)", instructions, re.I))
             or "fiche de renseignements" not in instructions.casefold() or restricted(document)):
         return None
     return {"id": str(row["id"]), "title": title, "company": "Gouvernement de la Nouvelle-Calédonie · DRHFPNC",

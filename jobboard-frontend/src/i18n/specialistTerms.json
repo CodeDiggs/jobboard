@@ -229,6 +229,10 @@
     {
       "source": "\\bgymnasielärare i svenska\\b",
       "meaning": "(?:docente|profesor(?:a)?).{0,50}sueco"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*\\bplomo\\b)"
     }
   ],
   "de": [
@@ -247,6 +251,10 @@
     {
       "source": "\\bgymnasielärare i svenska\\b",
       "meaning": "(?:lehrkraft|lehrer(?:in)?).{0,50}schwedisch"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*\\bblei(?!b))"
     }
   ],
   "cs": [
@@ -265,6 +273,10 @@
     {
       "source": "\\bgymnasielärare i svenska\\b",
       "meaning": "(?:učitel|učitelka).{0,50}švédštiny"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*\\bolov)"
     }
   ],
   "fr": [
@@ -299,6 +311,10 @@
     {
       "source": "\\badvocates?\\b",
       "meaning": "(?:défens|représentant|porte-parole|avoca|conseill|accompagn|médiat|intervenant|référent)"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*\\bplomb\\b)"
     }
   ],
   "ms": [

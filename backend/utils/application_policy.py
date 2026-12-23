@@ -29,10 +29,11 @@ def visitor_country():
     country = request.headers.get("CF-IPCountry", "").strip().upper()
     # Whether the edge sends the header is unverified. Log the first request with and without it in
     # each process, so the server logs show it. No country value or visitor detail is logged.
+    # WARNING, not INFO: production has no logging setup, so the app logger drops INFO lines.
     state = "present" if country and country not in ("XX", "T1") else "missing"
     if state not in _HEADER_SEEN:
         _HEADER_SEEN.add(state)
-        current_app.logger.info("Visitor country header %s on a request to %s.", state, request.path)
+        current_app.logger.warning("Visitor country header %s on a request to %s.", state, request.path)
     return country
 
 
