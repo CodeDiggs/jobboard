@@ -176,7 +176,7 @@ class ApplyGateTests(unittest.TestCase):
 
     def test_gated_sources_match_the_approved_design(self):
         gated = {key for key, item in CATALOG.items() if item.get("apply_gate") == "account_resume"}
-        self.assertEqual(len(gated), 55)
+        self.assertEqual(len(gated), 56)
         self.assertTrue(all(CATALOG[key]["access"] == "open" for key in gated))
         # Japan waits for its launch review. Re-clearance sources and hosted widgets stay open.
         self.assertTrue(gated.isdisjoint({"jinji", "workinbelize", "getonboard", "solidjobs", "nav", "ajiraplex"}))
