@@ -69,6 +69,61 @@ class HeadcountTests(unittest.TestCase):
             self.assertEqual([o.job_id for o in db.session.query(HeadcountOffer)], ["hc_1"])
             self.assertEqual(db.session.get(HeadcountState, 1).records, 3)
 
+    def test_every_page_repeats_the_filters_and_keeps_the_accepted_limits(self):
+        # John's December 21 acceptance: Vietnam only, credit shown, no employer names or descriptions,
+        # no public export, and the free-tier budget counted across every page.
+        session = Mock()
+        abroad = job("hc_abroad", country="TH", city="Bangkok")
+        with self.app.app_context():
+            session.get.side_effect = [reply([job("hc_1")], cursor="c1"), reply([job("hc_2"), abroad], cursor="c2"),
+                                       reply([job("hc_3")]), reply([job("hc_4")])]
+            headcount.refresh(session, NOW)
+            calls = [c.kwargs["params"] for c in session.get.call_args_list]
+            self.assertEqual(len(calls), 4)
+            first = {k: v for k, v in calls[0].items()}
+            self.assertEqual(calls[1], {**first, "cursor": "c1"})
+            self.assertEqual(calls[2], {**first, "cursor": "c2"})
+            self.assertEqual(calls[3]["source_class"], "ats")
+            self.assertNotIn("cursor", calls[3])
+            for params in calls:
+                self.assertEqual(params["country"], "VN")
+                self.assertLessEqual(params["limit"], 250)
+                self.assertNotIn("employer_name", params["fields"])
+                self.assertNotIn("description", params["fields"])
+                self.assertNotIn("include", params)
+            self.assertEqual(sorted(o.job_id for o in db.session.query(HeadcountOffer)), ["hc_1", "hc_2", "hc_3", "hc_4"])
+            self.assertEqual(db.session.get(HeadcountState, 1).records, 5)
+            stored = " ".join(str(v) for o in db.session.query(HeadcountOffer) for v in vars(o).values())
+            self.assertNotIn("Must never be stored", stored)
+            for offer in db.session.query(HeadcountOffer):
+                db.session.query(HeadcountOffer).filter_by(job_id=offer.job_id).update({"confirmed": 2**40})
+            db.session.commit()
+
+        client = agreed_client(self.app)
+        page = client.get("/boards/headcount/VN").get_data(as_text=True)
+        self.assertIn("Job data: Headcount Labs (https://headcountlabs.com), ODbL 1.0", page)
+        self.assertNotIn("Must never be stored", page)
+        self.assertNotIn("Bangkok", page)
+        # No public export: the collection is not in the job API, and the page sends noindex.
+        for url in ("/api/jobs?country=Vietnam", "/api/jobs?country=Vietnam&page=1"):
+            self.assertNotIn("hc_1", client.get(url).get_data(as_text=True))
+        self.assertIn("noindex", client.get("/boards/headcount/VN").headers["X-Robots-Tag"])
+
+    def test_budget_is_counted_across_pages_and_stops_mid_walk(self):
+        session = Mock()
+        with self.app.app_context():
+            db.session.add(HeadcountState(id=1, next_poll=0, next_full=0, month=headcount.month_of(NOW),
+                                          records=headcount.MONTHLY_BUDGET - headcount.PAGE_SIZE))
+            db.session.add(HeadcountOffer(job_id="hc_old", title="Kế toán", city="Hà Nội", posting_url="https://e.vn/1",
+                                          apply_url="https://e.vn/1", confirmed=NOW))
+            db.session.commit()
+            session.get.side_effect = [reply([job("hc_1")], cursor="c1")]
+            with self.assertRaisesRegex(headcount.HeadcountError, "budget"):
+                headcount.refresh(session, NOW)
+            self.assertEqual(session.get.call_count, 1)
+            self.assertEqual(db.session.get(HeadcountState, 1).records, headcount.MONTHLY_BUDGET - headcount.PAGE_SIZE + 1)
+            self.assertEqual([o.job_id for o in db.session.query(HeadcountOffer)], ["hc_old"])
+
     def test_authorization_failure_waits_fifteen_minutes_and_keeps_offers(self):
         session = Mock()
         with self.app.app_context():

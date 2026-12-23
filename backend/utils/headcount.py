@@ -139,10 +139,11 @@ def pull(session, state, now, since=None):
     """Yield every job for both source classes. Raises before a partial result is applied."""
     watermark = None
     for source_class in CLASSES:
-        params = {"country": MARKET, "source_class": source_class, "fields": FIELDS, "limit": PAGE_SIZE}
-        params["currentness"] = "current,uncertain,not_current" if since else "current"
+        query = {"country": MARKET, "source_class": source_class, "fields": FIELDS, "limit": PAGE_SIZE}
+        query["currentness"] = "current,uncertain,not_current" if since else "current"
         if since:
-            params["updated_since"] = since
+            query["updated_since"] = since
+        params = query
         seen = set()
         while True:
             if not within_budget(state, now):
@@ -158,7 +159,8 @@ def pull(session, state, now, since=None):
             if cursor in seen:
                 raise HeadcountError("Headcount repeated a cursor")
             seen.add(cursor)
-            params = {"cursor": cursor, "limit": PAGE_SIZE}
+            # Headcount ties a cursor to the same filters, fields and page size, so every page repeats them.
+            params = {**query, "cursor": cursor}
     state.watermark = watermark
 
 
