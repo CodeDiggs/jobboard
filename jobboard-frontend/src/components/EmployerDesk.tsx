@@ -187,6 +187,9 @@ function MyPlacements({ identity, offers, version, editingId, onEdit, onRepeat, 
           {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>{t("End placement")}</button>}</div>
         {o.status === "active" && o.starts_at && Date.now() / 1000 < o.starts_at + 86400 &&
           <p className="muted">{t("You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.")}</p>}
+        {/* "Reversed" covers a full refund and a payment dispute; the badge alone doesn't say what happened. */}
+        {o.status === "reversed" &&
+          <p className="muted">{t("The payment for this placement was refunded or reversed, so it has ended. Applications you received stay here.")}</p>}
         {liveEdit === o.id && <LiveListingEdit order={o} onDone={saved => {
           setLiveEdit(""); if (saved) { setMessage({ text: "Listing updated." }); orders.retry(); }
         }} />}
