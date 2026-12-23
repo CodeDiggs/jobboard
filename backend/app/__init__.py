@@ -19,6 +19,11 @@ def create_app(config=None):
     # (IJB-TR-0197). The site shows reviewed wording or the published title
     # unless JOBBOARD_MACHINE_TRANSLATED_TITLES=true. Tests keep the model path.
     app.config.setdefault("MACHINE_TRANSLATED_TITLES", app.testing)
+    # Free-text descriptions translated by the model changed a fact in 4 of 5
+    # live Swedish samples (IJB-TR-0198). Reviewed lines and phrases still show;
+    # the rest keeps the published text unless
+    # JOBBOARD_MACHINE_TRANSLATED_DESCRIPTIONS=true. Tests keep the model path.
+    app.config.setdefault("MACHINE_TRANSLATED_DESCRIPTIONS", app.testing)
     if not app.config["SQLALCHEMY_DATABASE_URI"]:
         app.config["SQLALCHEMY_DATABASE_URI"] = private_database(app.instance_path)
     catalog = make_url(app.config["SQLALCHEMY_DATABASE_URI"])
