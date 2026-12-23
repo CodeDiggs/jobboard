@@ -34,7 +34,7 @@ def reply(data, cursor=None, code=200):
 
 class HeadcountTests(unittest.TestCase):
     def setUp(self):
-        env = patch.dict(os.environ, {"HEADCOUNT_API_KEY": "test-key"})
+        env = patch.dict(os.environ, {"HEADCOUNT_API_KEY": "test-key", "HEADCOUNT_TERMS_ACCEPTED": "yes"})
         env.start()
         self.addCleanup(env.stop)
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
@@ -121,6 +121,13 @@ class HeadcountTests(unittest.TestCase):
     def test_disabled_without_key(self):
         with patch.dict(os.environ, {"HEADCOUNT_API_KEY": ""}):
             self.assertEqual(agreed_client(self.app).get("/boards/headcount/VN").status_code, 404)
+
+    def test_disabled_until_terms_are_accepted(self):
+        session = Mock()
+        with patch.dict(os.environ, {"HEADCOUNT_TERMS_ACCEPTED": ""}):
+            self.assertEqual(agreed_client(self.app).get("/boards/headcount/VN").status_code, 404)
+            with self.app.app_context():
+                self.assertFalse(headcount.enabled())
 
 
 if __name__ == "__main__":
