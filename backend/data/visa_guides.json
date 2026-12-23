@@ -286,15 +286,16 @@
         "language": "vi"
       },
       {
-        "id": "vn-exemptions-v2",
+        "id": "vn-exemptions-v3",
         "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/danh-muc-mien-thi-thuc-cua-viet-nam-voi-cac-nuoc-cap-nhat-den-thang-112026--63578-596.html",
         "heading": "Bộ Ngoại giao — Danh mục miễn thị thực, cập nhật tháng 11/2026, phần I và II",
         "anchor": "MIỄN THỊ THỰC SONG PHƯƠNG",
         "language": "vi",
-        "root_selector": "body",
-        "keep_forms": true,
+        "root_selector": "div.article-content",
         "required": [
-          "MIỄN THỊ THỰC ĐƠN PHƯƠNG"
+          "MIỄN THỊ THỰC ĐƠN PHƯƠNG",
+          "Phú Quốc",
+          "Khánh Hòa"
         ]
       },
       {
@@ -448,7 +449,7 @@
           "vi": "Người mang hộ chiếu nước ngoài vào Việt Nam cần tra danh mục miễn thị thực hiện hành của Bộ Ngoại giao theo quốc tịch, loại hộ chiếu và mục đích nhập cảnh. Người ở nước ngoài đủ điều kiện có thể xin thị thực điện tử một lần hoặc nhiều lần, tối đa 90 ngày, và phải qua cửa khẩu được phép. Công dân một số nước được miễn thị thực 45 ngày; danh mục chính thức cập nhật tháng 11/2026 phân biệt diện miễn chung với diện chỉ áp dụng cho một số mục đích. Thẻ cư trú có thể cho phép nhập cảnh theo quy định riêng. Có thị thực hoặc được miễn thị thực không đồng nghĩa với quyền làm việc. Nghị quyết 44/NQ-CP miễn thị thực 45 ngày cho công dân đủ điều kiện của 12 nước được liệt kê, không phân biệt mục đích nhập cảnh, đến hết ngày 14/03/2028 nếu đáp ứng điều kiện nhập cảnh; Nghị quyết 229/NQ-CP miễn thị thực 45 ngày cho một danh sách quốc tịch khác theo mục đích du lịch, từ 15/08/2025 đến hết ngày 14/08/2028. Hãy tra văn bản chính thức; đây không phải toàn bộ danh mục miễn thị thực. Theo Nghị quyết 325/NQ-CP, từ ngày 12/10/2026 đến hết ngày 31/12/2027 có chương trình thí điểm riêng cho công dân Trung Quốc đại lục đủ điều kiện, mang hộ chiếu phổ thông còn giá trị (không áp dụng cho hộ chiếu Hồng Kông hay Ma Cao). Chỉ áp dụng cho tour trọn gói tối đa 30 ngày do doanh nghiệp lữ hành quốc tế của Việt Nam tổ chức, đoàn ít nhất hai người, bay thẳng từ Trung Quốc đại lục đến sân bay quốc tế Cam Ranh, nhập cảnh và xuất cảnh qua cùng sân bay đó, và chỉ du lịch trong tỉnh Khánh Hòa. Hãy xác nhận cách thực hiện và điều kiện của doanh nghiệp lữ hành trước khi đặt tour; đây không phải diện miễn thị thực du lịch trên toàn quốc hay diện lao động. Chỉ có hộ chiếu British National (Overseas) (BN(O)) thì chưa đủ căn cứ hưởng diện miễn thị thực theo Nghị quyết 44. Phú Quốc có diện miễn thị thực riêng cho người mang hộ chiếu nước ngoài đủ điều kiện nhập cảnh từ nước ngoài, lưu trú trên đảo tối đa 30 ngày; áp dụng cả khi nối chuyến tại cửa khẩu quốc tế của Việt Nam mà vẫn ở trong khu vực quá cảnh trước khi đi tiếp đến đảo. Diện này không cho phép tự do nhập cảnh vào đất liền hoặc làm việc; hãy xác nhận điều kiện và hành trình với cơ quan xuất nhập cảnh và hãng vận chuyển."
         },
         "sources": [
-          "vn-exemptions-v2",
+          "vn-exemptions-v3",
           "vn-evisa-information",
           "vn-entry-law",
           "vn-exemption-44-canonical",
