@@ -945,6 +945,15 @@
           "500.411",
           "16601"
         ]
+      },
+      {
+        "id": "au-points-reform-2026",
+        "url": "https://www.legislation.gov.au/F2026L01742/asmade/2026-12-15/text/original/pdf",
+        "heading": "Federal Register of Legislation — F2026L01742, section 2, Schedule 1 and application provision 17401 (see final page)",
+        "anchor": "Migration Amendment (Points Test Reform) Regulations 2026",
+        "format": "pdf",
+        "monitoring": "manual",
+        "monitoring_reason": "Registered on 15 December 2026. Check later amendments and any instrument for the occupation separately."
       }
     ],
     "claims": [
@@ -1024,13 +1033,14 @@
         "id": "au-work",
         "topic": "work",
         "text": {
-          "en": "The Skills in Demand visa (subclass 482) Core Skills stream generally requires an approved sponsor to nominate a qualifying occupation, satisfy the applicable market salary and income threshold, and complete sponsorship requirements. The worker must meet relevant experience (generally at least one year), skills, English and other criteria. The grant can last up to four years, or up to five for eligible Hong Kong passport holders. Work generally must match the nominated occupation and sponsor or associated entity, subject to exceptions and visa conditions. Confirm sponsor status, nomination, and work rights before accepting or starting work; other immigration pathways may apply.",
-          "vi": "Diện Core Skills của Skills in Demand visa (subclass 482) thường yêu cầu doanh nghiệp bảo lãnh được phê duyệt đề cử nghề đủ điều kiện, đáp ứng mức lương thị trường và ngưỡng thu nhập áp dụng, đồng thời hoàn tất nghĩa vụ bảo lãnh. Người lao động phải đáp ứng yêu cầu kinh nghiệm liên quan (thường ít nhất một năm), tay nghề, tiếng Anh và các tiêu chí khác. Thị thực có thể có thời hạn tối đa bốn năm, hoặc tối đa năm năm đối với người mang hộ chiếu Hồng Kông đủ điều kiện. Công việc thường phải đúng nghề được đề cử và doanh nghiệp bảo lãnh hoặc đơn vị liên kết, tùy ngoại lệ và điều kiện thị thực. Hãy xác minh tình trạng bảo lãnh, đề cử và quyền lao động trước khi nhận hoặc bắt đầu làm việc; có thể có diện nhập cư khác phù hợp."
+          "en": "The Skills in Demand visa (subclass 482) Core Skills stream generally requires an approved sponsor to nominate a qualifying occupation, satisfy the applicable market salary and income threshold, and complete sponsorship requirements. The worker must meet relevant experience (generally at least one year), skills, English and other criteria. The grant can last up to four years, or up to five for eligible Hong Kong passport holders. Work generally must match the nominated occupation and sponsor or associated entity, subject to exceptions and visa conditions. Confirm sponsor status, nomination, and work rights before accepting or starting work; other immigration pathways may apply. For points-tested visas (189, 190 and 491), check when you applied. From 16 December 2026, changes to skills assessment validity also cover earlier applications still awaiting a final decision. Check the rules for your occupation. If a change in your relationship affects partner points in your invitation, the decision maker may allow a lower score than you were invited with, including in pending cases. This is discretionary and you must still meet the qualifying score. For applications made from that date, the invitation time is the end of the day the invitation was issued. The new points table applies to applications made on or after 1 July 2027. Ask Home Affairs before lodging if your invitation predates that cutoff.",
+          "vi": "Diện Core Skills của Skills in Demand visa (subclass 482) thường yêu cầu doanh nghiệp bảo lãnh được phê duyệt đề cử nghề đủ điều kiện, đáp ứng mức lương thị trường và ngưỡng thu nhập áp dụng, đồng thời hoàn tất nghĩa vụ bảo lãnh. Người lao động phải đáp ứng yêu cầu kinh nghiệm liên quan (thường ít nhất một năm), tay nghề, tiếng Anh và các tiêu chí khác. Thị thực có thể có thời hạn tối đa bốn năm, hoặc tối đa năm năm đối với người mang hộ chiếu Hồng Kông đủ điều kiện. Công việc thường phải đúng nghề được đề cử và doanh nghiệp bảo lãnh hoặc đơn vị liên kết, tùy ngoại lệ và điều kiện thị thực. Hãy xác minh tình trạng bảo lãnh, đề cử và quyền lao động trước khi nhận hoặc bắt đầu làm việc; có thể có diện nhập cư khác phù hợp. Nếu xin thị thực tính điểm (diện 189, 190 hay 491), quý vị nhớ kiểm tra ngày nộp hồ sơ. Từ 16/12/2026, quy định mới về thời hạn của kết quả thẩm định tay nghề áp dụng cả cho hồ sơ đã nộp trước đó nhưng chưa có quyết định cuối cùng. Hãy kiểm tra quy định cho nghề của mình. Nếu tình trạng hôn nhân hoặc quan hệ chung sống thay đổi làm quý vị mất điểm liên quan đến người bạn đời, cơ quan xét duyệt có thể cân nhắc chấp nhận mức điểm thấp hơn mức ghi trong thư mời, kể cả với hồ sơ đang chờ giải quyết. Việc này tùy từng trường hợp và quý vị vẫn phải đạt mức điểm tối thiểu. Với hồ sơ nộp từ ngày này, thời điểm được mời là cuối ngày cấp thư mời. Bảng điểm mới áp dụng cho hồ sơ nộp từ 01/07/2027. Nếu nhận thư mời trước mốc này nhưng nộp hồ sơ sau đó, quý vị nên hỏi Bộ Nội vụ Úc trước khi nộp."
         },
         "sources": [
           "au-sid",
           "au-work-rights",
-          "au-nz-entry"
+          "au-nz-entry",
+          "au-points-reform-2026"
         ],
         "locators": {}
       },
@@ -1057,6 +1067,11 @@
         "name": "Commonwealth of Australia — based on content from the Federal Register of Legislation at 11 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
         "license": "CC BY 4.0 International",
         "url": "https://www.legislation.gov.au/terms-of-use"
+      },
+      {
+        "name": "Commonwealth of Australia (F2026L01742) — Based on content from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "license": "CC BY 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
       }
     ]
   },
@@ -2709,6 +2724,15 @@
           "2 December 2026",
           "Certain people are exempt from the salary requirement"
         ]
+      },
+      {
+        "id": "se-study-ordinance",
+        "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/utlanningsforordning-200697_sfs-2006-97/",
+        "heading": "Swedish Parliament — Aliens Ordinance (2006:97), Chapter 5, section 2 a and transitional rules for 2026:459",
+        "language": "sv",
+        "anchor": "Utlänningsförordning",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the consolidated Swedish text, the commencement provisions and later amendments manually."
       }
     ],
     "claims": [
@@ -2772,13 +2796,14 @@
         "id": "se-study",
         "topic": "study",
         "text": {
-          "en": "For longer higher education, non-EU/EEA applicants generally need a residence permit granted before travel, final admission to full-time on-site studies, applicable tuition payment, funds and insurance. The usual maintenance amount for 2026 applications is SEK 10,656 monthly, subject to adjustments. First- or second-cycle study permits decided from 11 June 2026 normally limit work to 15 hours per week in semesters, with exceptions in June–August and for qualifying institution/course-related work. Earlier permits retain the previous conditions until an extension is granted. Study progress and address reporting also changed. Check programme and actual permit conditions.",
-          "vi": "Đối với chương trình giáo dục đại học dài hạn, người ngoài EU/EEA thường cần giấy phép cư trú được cấp trước chuyến đi, được tiếp nhận chính thức vào chương trình toàn thời gian học trực tiếp, đóng học phí nếu áp dụng, đủ tài chính và bảo hiểm. Mức sinh hoạt phí thông thường cho hồ sơ năm 2026 là 10.656 SEK mỗi tháng, tùy điều chỉnh. Giấy phép học bậc cử nhân hoặc thạc sĩ được quyết định từ ngày 11/06/2026 thường giới hạn việc làm tối đa 15 giờ mỗi tuần trong học kỳ, có ngoại lệ trong tháng 6–8 và với công việc đủ điều kiện liên quan cơ sở hoặc chương trình học. Giấy phép cấp trước đó giữ điều kiện cũ cho tới khi được gia hạn. Quy định về tiến độ học và thông báo địa chỉ cũng thay đổi. Hãy kiểm tra chương trình và điều kiện giấy phép thực tế."
+          "en": "For longer higher education, non-EU/EEA applicants generally need a residence permit granted before travel, final admission to full-time on-site studies, applicable tuition payment, funds and insurance. The usual maintenance amount for 2026 applications is SEK 10,656 monthly, subject to adjustments. First- or second-cycle study permits decided from 11 June 2026 normally limit work to 15 hours per week in semesters, with exceptions in June–August and for qualifying institution/course-related work. For the rest of a valid permit, the limit may also be lifted if you completed a higher education programme equivalent to at least two semesters, hold a degree or completion certificate and are not applying for another permit to study below doctoral level. Completing two semesters of an unfinished programme is insufficient. Earlier permits retain the previous conditions until an extension is granted. Study progress and address reporting also changed. Check programme and actual permit conditions.",
+          "vi": "Đối với chương trình giáo dục đại học dài hạn, người ngoài EU/EEA thường cần giấy phép cư trú được cấp trước chuyến đi, được tiếp nhận chính thức vào chương trình toàn thời gian học trực tiếp, đóng học phí nếu áp dụng, đủ tài chính và bảo hiểm. Mức sinh hoạt phí thông thường cho hồ sơ năm 2026 là 10.656 SEK mỗi tháng, tùy điều chỉnh. Giấy phép học bậc cử nhân hoặc thạc sĩ được quyết định từ ngày 11/06/2026 thường giới hạn việc làm tối đa 15 giờ mỗi tuần trong học kỳ, có ngoại lệ trong tháng 6–8 và với công việc đủ điều kiện liên quan cơ sở hoặc chương trình học. Trong thời gian giấy phép còn hiệu lực, quý vị cũng có thể được làm quá mức này nếu đã hoàn tất một chương trình đại học hoặc sau đại học tương đương ít nhất hai học kỳ, có bằng hoặc giấy chứng nhận hoàn tất và không xin giấy phép cư trú mới để học dưới bậc tiến sĩ. Chỉ học xong hai học kỳ mà chưa hoàn tất chương trình thì chưa đủ điều kiện này. Giấy phép cấp trước đó giữ điều kiện cũ cho tới khi được gia hạn. Quy định về tiến độ học và thông báo địa chỉ cũng thay đổi. Hãy kiểm tra chương trình và điều kiện giấy phép thực tế."
         },
         "sources": [
           "se-study",
           "se-study-rules",
-          "se-graduate"
+          "se-graduate",
+          "se-study-ordinance"
         ],
         "locators": {}
       },
@@ -3623,6 +3648,286 @@
           "dk-grad-work"
         ],
         "locators": {}
+      }
+    ]
+  },
+  "EE": {
+    "verified": "2026-12-17",
+    "checker": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/who-does-not-need-visa-visit-estonia",
+    "contact": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/estonian-representations-which-are-handling",
+    "attribution": {
+      "name": "Estonian authorities and Riigi Teataja — original summaries of published facts",
+      "license": "Dated Estonian legislation",
+      "url": "https://www.riigiteataja.ee/et/akt/130062026103"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Commission — Migration and Home Affairs",
+        "license": "CC BY 4.0 for EU-owned material unless otherwise indicated",
+        "url": "https://commission.europa.eu/legal-notice_en"
+      }
+    ],
+    "sources": [
+      {
+        "id": "ee-check",
+        "url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/who-does-not-need-visa-visit-estonia",
+        "heading": "Ministry of Foreign Affairs — visa exemptions by nationality and travel document",
+        "anchor": "Who does not need a visa to visit Estonia?",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-limits",
+        "url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/restrictions-accepting-visa-applications",
+        "heading": "Ministry of Foreign Affairs — restrictions and exceptions for Russian and Belarusian citizens",
+        "anchor": "Restrictions on accepting visa applications for Russian and Belarusian citizens",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-short",
+        "url": "https://www.vm.ee/en/consular-visa-and-travel-information/visa-information/application-schengen-visa",
+        "heading": "Ministry of Foreign Affairs — Schengen visits, airport transit, business evidence and fees",
+        "anchor": "Application for a Schengen visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-missions",
+        "url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/estonian-representations-which-are-handling",
+        "heading": "Ministry of Foreign Affairs — where to submit a visa application",
+        "anchor": "Estonian representations which are handling visa applications",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-long",
+        "url": "https://vm.ee/en/consular-visa-and-travel-information/visa-information/application-long-stay-d-visa",
+        "heading": "Ministry of Foreign Affairs — national D visas, evidence and fees",
+        "anchor": "Application for a long-stay (D) visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-act",
+        "url": "https://www.riigiteataja.ee/et/akt/130062026103",
+        "heading": "Riigi Teataja — Välismaalaste seadus, RT I, 30.06.2026, 103 (1 Oct–31 Dec 2026)",
+        "anchor": "Välismaalaste seadus",
+        "language": "et",
+        "monitoring": "manual",
+        "monitoring_reason": "Checked in the official gazette. Automated retrieval and version tracking have not been verified."
+      },
+      {
+        "id": "ee-registration",
+        "url": "https://www.riigiteataja.ee/et/akt/119052026008",
+        "heading": "Riigi Teataja — siseministri määrus nr 67, §§ 1, 5–7 (22 May 2026)",
+        "anchor": "Välismaalase lühiajalise Eestis töötamise registreerimise kord",
+        "language": "et",
+        "monitoring": "manual",
+        "monitoring_reason": "Checked in the official gazette. Automated retrieval and version tracking have not been verified."
+      },
+      {
+        "id": "ee-interior",
+        "url": "https://www.siseministeerium.ee/en/activities/efficient-population-management/migration",
+        "heading": "Ministry of the Interior — employment of foreigners, duration and exceptions",
+        "anchor": "Employment of foreigners in Estonia",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-student",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-estonia_en",
+        "heading": "European Commission — student residence and work during studies in Estonia",
+        "anchor": "Employment during studies",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-expiry",
+        "url": "https://ut.ee/en/visainfo",
+        "heading": "University of Tartu — study permit expiry and the additional period of stay",
+        "anchor": "If your TRP for studies expires normally",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-wages",
+        "url": "https://stat.ee/en/news/average-wages-increased-by-56-last-year",
+        "heading": "Statistics Estonia — 2025 national gross monthly average and separate quarterly figures",
+        "anchor": "Average wages increased by 5.6% last year",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      },
+      {
+        "id": "ee-jan-act",
+        "url": "https://www.riigiteataja.ee/et/akt/104122026043",
+        "heading": "Riigi Teataja — Välismaalaste seadus, RT I, 04.12.2026, 43 (from 1 Jan 2027)",
+        "anchor": "Välismaalaste seadus",
+        "language": "et",
+        "monitoring": "manual",
+        "monitoring_reason": "Checked in the official gazette. Automated retrieval and version tracking have not been verified."
+      },
+      {
+        "id": "ee-sectors",
+        "url": "https://valitsus.ee/uudised/valitsus-kinnitas-toojoupuudusega-tegevusalade-loetelu-ja-valistoojou-kaasamise-piirarvu",
+        "heading": "Vabariigi Valitsus — tööjõupuudusega tegevusalad ja 2027. aasta piirarv, 10.12.2026",
+        "anchor": "Valitsus kinnitas tööjõupuudusega tegevusalade loetelu ja välistööjõu kaasamise piirarvu",
+        "language": "et",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual review only. Automated access and extraction have not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "ee-visit",
+        "topic": "visit",
+        "text": {
+          "en": "If you have EU free movement rights, check the rules for your status. Otherwise, look up your nationality and travel document on Estonia’s visa list. The usual short-stay limit is 90 days in any 180 across the whole Schengen area. Include earlier trips and check whether your visa allows fewer days. Russian and Belarusian citizens should check separate restrictions and exceptions before applying.",
+          "vi": "Nếu bạn có quyền tự do đi lại trong EU, hãy kiểm tra quy định dành cho mình. Trong các trường hợp khác, hãy tra theo quốc tịch và giấy tờ đi lại trên trang thị thực của Estonia. Thông thường, bạn được ở tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cả khối Schengen. Nhớ tính cả những chuyến trước và xem thị thực của bạn có cho phép ở ít ngày hơn không. Công dân Nga và Belarus cần xem các hạn chế và ngoại lệ riêng trước khi nộp hồ sơ."
+        },
+        "sources": [
+          "ee-check",
+          "ee-limits",
+          "ee-short",
+          "ee-act"
+        ],
+        "locators": {
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 1, 43–44 — scope and temporary stay"
+          }
+        }
+      },
+      {
+        "id": "ee-business",
+        "topic": "business",
+        "text": {
+          "en": "For a meeting, trade fair or conference, keep the invitation, evidence of your role and the business relationship, and any event ticket. Describe what you will actually do in Estonia. A contract with a company abroad can still involve work in Estonia. Ask whether registration or an exception applies before doing a trial shift or providing a service.",
+          "vi": "Nếu sang Estonia họp, dự hội chợ hay hội nghị, bạn nên mang theo thư mời, giấy tờ cho thấy vai trò của bạn và quan hệ làm ăn giữa hai bên, cùng vé dự sự kiện nếu có. Hãy nói rõ bạn sẽ làm gì ở Estonia. Dù ký hợp đồng với công ty ở nước khác, bạn vẫn có thể thuộc diện làm việc tại Estonia. Trước khi làm thử một ca hoặc cung cấp dịch vụ, hãy hỏi xem bạn có cần đăng ký làm việc hay được miễn."
+        },
+        "sources": [
+          "ee-short",
+          "ee-act"
+        ],
+        "locators": {
+          "ee-short": {
+            "label": "Ministry of Foreign Affairs — supporting documents for business trips"
+          },
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 8, 104–105 — work and statutory exceptions"
+          }
+        }
+      },
+      {
+        "id": "ee-search",
+        "topic": "search",
+        "text": {
+          "en": "A job offer alone does not authorize work. If your Estonian study residence permit expires on its scheduled date, you can normally stay in Estonia for up to 270 more days to look for work. During that lawful stay, Estonian law allows work without a separate employment residence permit. Count from permit expiry, even if graduation falls on another date. A D visa alone does not give you this period. If you left your course early, fell behind on required studies or had your permit revoked, check your status with the Police and Border Guard Board before relying on extra time.",
+          "vi": "Có thư mời làm việc thôi thì chưa đủ để bạn bắt đầu đi làm. Nếu giấy phép cư trú để học ở Estonia hết hạn đúng ngày ghi trên giấy, thông thường bạn được ở lại Estonia thêm tối đa 270 ngày để tìm việc. Trong thời gian ở lại hợp pháp theo diện này, bạn được đi làm mà không cần xin riêng giấy phép cư trú để làm việc. Hãy tính từ ngày giấy phép hết hạn, đừng lấy ngày tốt nghiệp làm mốc. Chỉ có thị thực D thì bạn không được hưởng thời gian này. Nếu bạn nghỉ học giữa chừng, không theo kịp tiến độ học bắt buộc hoặc bị thu hồi giấy phép, hãy hỏi Cơ quan Cảnh sát và Biên phòng Estonia trước khi tính chuyện ở lại."
+        },
+        "sources": [
+          "ee-act",
+          "ee-expiry",
+          "ee-long",
+          "ee-jan-act"
+        ],
+        "locators": {
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 43(1)(8), 43(5), 104, 105(4)(4), 118(3), 173–173¹ — qualifying study permit and work after expiry"
+          },
+          "ee-jan-act": {
+            "label": "From 1 January 2027 — §§ 43(5), 105(4)(4) and 118(3) on the study route"
+          }
+        }
+      },
+      {
+        "id": "ee-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Check every connection. An airport transit visa (A) covers a transfer inside the international transit area. It does not let you enter Schengen. If you have to pass border control to collect bags, change airports or take a flight within Schengen, check the entry rules. For an airside transfer, check your passport, the airport country’s list and any exemption.",
+          "vi": "Hãy kiểm tra từng chặng nối chuyến. Thị thực quá cảnh sân bay loại A chỉ cho phép bạn chuyển chuyến trong khu quá cảnh quốc tế. Bạn không thể dùng thị thực này để nhập cảnh Schengen. Nếu phải qua cửa khẩu để lấy hành lý, đổi sân bay hoặc bay tiếp trong khối Schengen, hãy kiểm tra điều kiện nhập cảnh. Nếu chỉ ở trong khu quá cảnh, hãy xem nước nơi bạn đổi máy bay có yêu cầu thị thực cho hộ chiếu của bạn không và bạn có được miễn không."
+        },
+        "sources": [
+          "ee-short",
+          "ee-check"
+        ],
+        "locators": {
+          "ee-short": {
+            "label": "Ministry of Foreign Affairs — airport transit, national lists and exemptions"
+          }
+        }
+      },
+      {
+        "id": "ee-study",
+        "topic": "study",
+        "text": {
+          "en": "Ask your school which document you need for your course. A national D visa and a residence permit for study are different. A D visa can cover up to 365 days in 12 consecutive months. With an Estonian study residence permit you can work without an extra work permit as long as the job does not interfere with your studies. Check your work rights separately if you only hold a visa.",
+          "vi": "Hãy hỏi trường xem khóa học của bạn cần giấy tờ gì. Thị thực dài hạn loại D và giấy phép cư trú để học là hai loại giấy tờ khác nhau. Thị thực D có thể cho phép bạn ở tối đa 365 ngày trong 12 tháng liên tiếp. Nếu có giấy phép cư trú để học ở Estonia, bạn được đi làm mà không cần xin thêm giấy phép lao động, miễn là công việc không ảnh hưởng đến việc học. Nếu chỉ có thị thực, bạn cần kiểm tra riêng xem mình có được đi làm không."
+        },
+        "sources": [
+          "ee-long",
+          "ee-student",
+          "ee-act"
+        ],
+        "locators": {
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 173¹ and 175 — study progress and conditions for work"
+          }
+        }
+      },
+      {
+        "id": "ee-work",
+        "topic": "work",
+        "text": {
+          "en": "For ordinary short-term work, stay lawfully and wait for the Police and Border Guard Board to approve the employer’s registration. Only specified categories can start while it is pending. The usual limit is 365 days in 455 consecutive days, or 270 in 365 for seasonal work. Neither extends your stay. The standard pay floor uses the latest national annual average gross monthly wage when the employer applies. Exceptions apply. For longer employment, check the job and employer on the permit. From 1 January 2027, the separate § 176² residence permit closes to new applications. Earlier filings follow the old rules. Issued permits remain valid until expiry or revocation. Short-term registration continues. For the new shortage-sector route, check the employer’s registered main activity and the annual cap.",
+          "vi": "Để làm việc ngắn hạn theo diện thông thường, bạn phải ở Estonia hợp pháp và chờ Cơ quan Cảnh sát và Biên phòng chấp thuận đăng ký của chủ lao động. Chỉ một số diện được đi làm trong lúc chờ xét. Thông thường, bạn được làm tối đa 365 ngày trong 455 ngày liên tiếp. Với việc thời vụ, giới hạn là 270 ngày trong 365 ngày. Cả hai mốc này đều không kéo dài thời gian được phép ở lại. Mức lương tối thiểu thường dựa trên lương tháng bình quân trước thuế của cả nước theo số liệu năm mới nhất đã công bố khi nộp hồ sơ. Một số diện có quy định riêng. Nếu làm lâu dài, hãy kiểm tra công việc và chủ lao động ghi trên giấy phép. Từ 01/01/2027, Estonia ngừng nhận hồ sơ mới xin giấy phép cư trú theo § 176². Hồ sơ nộp trước đó được xét theo quy định cũ. Giấy phép đã cấp vẫn có giá trị đến khi hết hạn hoặc bị thu hồi. Thủ tục đăng ký làm việc ngắn hạn vẫn tiếp tục. Với diện mới dành cho ngành thiếu nhân lực, hãy kiểm tra ngành chính đã đăng ký của chủ lao động và hạn mức cấp phép hằng năm."
+        },
+        "sources": [
+          "ee-act",
+          "ee-registration",
+          "ee-interior",
+          "ee-wages",
+          "ee-jan-act",
+          "ee-sectors"
+        ],
+        "locators": {
+          "ee-act": {
+            "label": "Välismaalaste seadus §§ 104–107¹, 176–178 and 185 — registration, pay, start date and employment permits"
+          },
+          "ee-registration": {
+            "label": "Regulation 67 §§ 1, 5–7 — employer filing, documents and exceptions while a decision is pending"
+          },
+          "ee-jan-act": {
+            "label": "From 1 January 2027 — §§ 106, 176², 178, 181 and 309¹⁹ on continuing registration, new permits and older cases"
+          },
+          "ee-sectors": {
+            "label": "Government of Estonia, 10 December 2026 — listed employer activities and the separate annual cap"
+          }
+        }
+      },
+      {
+        "id": "ee-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Estonia lists standard application fees of EUR 90 for a Schengen visa and EUR 120 for a national D visa. For children aged 6–11 the usual fees are EUR 45 and EUR 60 respectively. Children under 6 are exempt. Other waivers or special rates may apply. A service provider may charge extra. Check the relevant mission’s instructions before paying. Check residence permit and employment registration charges separately.",
+          "vi": "Phí xét hồ sơ thông thường là 90 EUR cho thị thực Schengen và 120 EUR cho thị thực D của Estonia. Trẻ từ 6 đến 11 tuổi thường đóng 45 EUR cho thị thực Schengen hoặc 60 EUR cho thị thực D. Trẻ dưới 6 tuổi được miễn phí. Một số trường hợp khác cũng được miễn hoặc áp dụng mức phí riêng. Trung tâm tiếp nhận hồ sơ có thể thu thêm phí dịch vụ. Trước khi đóng tiền, hãy xem hướng dẫn của cơ quan lãnh sự nhận hồ sơ của bạn. Hãy tra riêng phí xin giấy phép cư trú và phí đăng ký làm việc."
+        },
+        "sources": [
+          "ee-short",
+          "ee-long",
+          "ee-missions",
+          "ee-registration"
+        ],
+        "locators": {
+          "ee-short": {
+            "label": "Ministry of Foreign Affairs — Schengen application fees and exemptions"
+          },
+          "ee-long": {
+            "label": "Ministry of Foreign Affairs — national D application fees and exemptions"
+          },
+          "ee-registration": {
+            "label": "Regulation 67 § 5 — payment evidence for short-term registration"
+          }
+        }
       }
     ]
   },
@@ -5698,6 +6003,278 @@
           "it-eu-visa-code",
           "it-immigration-act",
           "it-visa-portal"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "AT": {
+    "verified": "2026-12-16",
+    "checker": "https://www.bmi.gv.at/202/fremdenpolizei_und_grenzkontrolle/visumpflichtige_laender/start.html",
+    "attribution": {
+      "name": "Austrian Interior Ministry, oesterreich.gv.at — original summaries with links to Austrian authorities",
+      "license": "CC BY 4.0 for eligible oesterreich.gv.at text. Other sites have separate terms",
+      "url": "https://www.oesterreich.gv.at/en/ueber-oesterreichgvat/impressum"
+    },
+    "additional_attributions": [
+      {
+        "name": "European Commission — Migration and Home Affairs",
+        "license": "CC BY 4.0 for EU-owned material unless otherwise indicated",
+        "url": "https://commission.europa.eu/legal-notice_en"
+      }
+    ],
+    "sources": [
+      {
+        "id": "at-bmi",
+        "url": "https://www.bmi.gv.at/202/fremdenpolizei_und_grenzkontrolle/visumpflichtige_laender/start.html",
+        "heading": "Austrian Interior Ministry (BMI) — passport and airport-transit requirements",
+        "anchor": "Vietnam",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-short",
+        "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+        "heading": "European Commission — Schengen visits, visa types and fees",
+        "anchor": "Applying for a Schengen visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-visa",
+        "url": "https://www.bmeia.gv.at/en/entry-and-residence/visa",
+        "heading": "Austrian Foreign Ministry (BMEIA) — visits, work, job search and charges",
+        "anchor": "Visa Categories",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-apply",
+        "url": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/visum_fuer_oesterreich/Seite.3550010",
+        "heading": "Austrian government — which consulate handles your application",
+        "anchor": "Applying for a visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-job",
+        "url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/very-highly-qualified-workers/",
+        "heading": "Austrian migration portal — highly qualified workers, points and fees",
+        "anchor": "Very Highly Qualified Workers",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-points",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=1&Gesetzesnummer=10008365",
+        "heading": "RIS — AuslBG, Annex A, points for very highly qualified workers",
+        "anchor": "erforderliche Mindestpunkteanzahl",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-search-law",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004241&Paragraf=24a",
+        "heading": "RIS — FPG § 24a, conditions for a job search visa",
+        "anchor": "Arbeitssuche",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-card",
+        "url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/2/Seite.120232",
+        "heading": "Interior Ministry — filing, permission to stay, changing employer and card fee",
+        "anchor": "Besonders Hochqualifizierte",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-filing",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&Gesetzesnummer=20004242&Paragraf=21&Uebergangsrecht=",
+        "heading": "RIS — NAG § 21(2)(7) and (6), initial applications in Austria",
+        "anchor": "Inlandsantragstellung",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-employer",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008365&Paragraf=20d",
+        "heading": "RIS — AuslBG § 20d(2)–(2b), named employer and provisional start",
+        "anchor": "Arbeitgeberwechsel",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-gazette",
+        "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_81/BGBLA_2026_I_81.html",
+        "heading": "Austrian Federal Law Gazette I 81/2026, Article 2, items 3 and 8",
+        "anchor": "Arbeitgeberwechsel",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-ams",
+        "url": "https://www.ams.at/unternehmen/service-zur-personalsuche/beschaeftigung-auslaendischer-arbeitskraefte/beschaeftigung-auslaendischer-schuelerinnen-und-schueler--studen",
+        "heading": "Austrian Public Employment Service (AMS) — hiring students",
+        "anchor": "20 Wochenstunden",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-study",
+        "url": "https://www.migration.gv.at/en/living-and-working-in-austria/study-in-austria/",
+        "heading": "Austrian migration portal — student employment and graduation",
+        "anchor": "Labour market access for students",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-permit",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008365&Paragraf=4",
+        "heading": "RIS — AuslBG § 4, student employment permits and labour market tests",
+        "anchor": "20 Wochenstunden",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-grad",
+        "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20004242&Paragraf=64",
+        "heading": "RIS — NAG § 64(4), renewal for eligible graduates",
+        "anchor": "Arbeitssuche",
+        "language": "de",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-mobility",
+        "url": "https://www.migration.gv.at/en/types-of-immigration/mobility-within-the-eu/?L=0",
+        "heading": "Austrian migration portal — EEA and Swiss workers and registration",
+        "anchor": "free movement of workers",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      },
+      {
+        "id": "at-transit",
+        "url": "https://home-affairs.ec.europa.eu/document/download/d87524c3-693b-4206-b57d-3c0903a9f984_en?filename=FAQs_en_0.pdf",
+        "heading": "European Commission — visa FAQ, question 17 on connecting flights",
+        "anchor": "airport transit visa",
+        "format": "pdf",
+        "monitoring": "manual",
+        "monitoring_reason": "Check the official source directly. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "at-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Check your passport type, nationality and any existing residence rights before booking. With an ordinary Vietnamese passport, you generally need a visa to visit Austria. For a short stay, count days across the whole Schengen area. The usual limit is 90 days in any 180-day period. Your visa may allow fewer. If Austria is your main destination, apply through the Austrian mission responsible for where you live.",
+          "vi": "Trước khi đặt vé, bạn nên kiểm tra theo quốc tịch, loại hộ chiếu và giấy tờ cư trú mình đang có. Nếu dùng hộ chiếu phổ thông Việt Nam, bạn thường phải xin thị thực để đến Áo. Khi đi ngắn ngày, bạn cộng số ngày ở tất cả các nước Schengen. Mức thông thường là tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào. Thị thực của bạn có thể cho ở ít ngày hơn. Nếu Áo là điểm đến chính, bạn nộp hồ sơ qua cơ quan đại diện Áo phụ trách nơi bạn cư trú."
+        },
+        "sources": [
+          "at-bmi",
+          "at-short",
+          "at-visa",
+          "at-apply"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-business",
+        "topic": "business",
+        "text": {
+          "en": "An ordinary business visit can cover a meeting without taking up employment. A short stay or visa exemption alone does not authorize work. If the company wants you to perform duties, even for a short internship, describe the tasks to the Austrian consulate before you travel. Ask which visa and employment approvals you need.",
+          "vi": "Nếu chỉ qua Áo dự họp và không làm việc cho công ty, bạn có thể đi theo diện công tác thông thường. Thị thực ngắn hạn hay việc được miễn thị thực không tự cho phép bạn đi làm. Nếu công ty muốn bạn làm việc, dù chỉ thực tập ngắn ngày, hãy nói rõ công việc với lãnh sự quán Áo trước khi đi để biết cần xin thị thực và giấy phép nào."
+        },
+        "sources": [
+          "at-visa",
+          "at-apply"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-search",
+        "topic": "search",
+        "text": {
+          "en": "Austria’s six-month Job Seeker Visa is for very highly qualified applicants. The standard threshold is 70 out of 100 points. Apply in person abroad with evidence of your qualifications. The visa lets you look for a job, but you cannot start work on it. With a suitable offer, check eligibility for a Red-White-Red Card. You need a job offer before you apply for the card. If you file it in person at the residence authority while you are legally in Austria, you may stay in Austria until the decision, even after your visa ends. If your employer filed for you or you applied abroad, leave when your visa or visa-free stay ends and wait abroad. Family members applying with you must also leave when their own permitted stay ends.",
+          "vi": "Thị thực tìm việc sáu tháng của Áo dành cho người có trình độ chuyên môn đặc biệt cao. Mức điểm thông thường là ít nhất 70 trên 100. Bạn phải đích thân nộp hồ sơ ở nước ngoài, kèm giấy tờ chứng minh năng lực. Bạn được tìm việc nhưng chưa được đi làm bằng thị thực này. Khi có lời mời làm việc phù hợp, hãy xem mình có đủ điều kiện xin thẻ Đỏ–Trắng–Đỏ (Red-White-Red Card) không. Bạn cần có lời mời làm việc trước khi nộp hồ sơ xin thẻ. Nếu bạn đích thân nộp hồ sơ tại cơ quan cư trú khi còn được phép lưu trú ở Áo, bạn được ở lại Áo chờ kết quả, kể cả khi thị thực đã hết hạn. Nếu công ty nộp hồ sơ giùm bạn hoặc bạn nộp ở nước ngoài, bạn phải rời Áo khi hết thị thực hoặc hết thời gian miễn thị thực và chờ kết quả ở nước ngoài. Người nhà nộp hồ sơ cùng bạn cũng phải rời Áo khi hết thời gian được phép ở của họ."
+        },
+        "sources": [
+          "at-visa",
+          "at-job",
+          "at-points",
+          "at-search-law",
+          "at-card",
+          "at-filing"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-transit",
+        "topic": "transit",
+        "text": {
+          "en": "For an ordinary Vietnamese passport, Austria lists no airport transit visa requirement for a connection that stays entirely in the international transit area. Check that your next flight goes outside Schengen and that you can stay airside. Flying through Vienna and then Frankfurt means entering Schengen. A type A airport transit visa cannot cover that route. Check entry requirements if you need to pass border control to collect bags.",
+          "vi": "Với hộ chiếu phổ thông Việt Nam, theo danh sách của Áo, bạn không cần thị thực quá cảnh sân bay nếu chỉ nối chuyến trong khu quá cảnh quốc tế. Nhớ kiểm tra xem chuyến kế tiếp có bay ra ngoài Schengen và bạn có phải qua cửa nhập cảnh không. Nếu bay qua Vienna rồi tới Frankfurt, bạn phải nhập cảnh Schengen. Thị thực quá cảnh loại A không đủ cho hành trình này. Nếu phải qua cửa nhập cảnh để lấy hành lý, bạn cũng cần kiểm tra giấy tờ nhập cảnh."
+        },
+        "sources": [
+          "at-bmi",
+          "at-visa",
+          "at-short",
+          "at-transit"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-study",
+        "topic": "study",
+        "text": {
+          "en": "For ordinary paid work on a third-country student permit, your employer generally needs to obtain permission from the Austrian Public Employment Service (AMS) before you start. Up to 20 hours a week can be approved without a labour market test. More hours require that test and your studies must remain the main purpose of your stay. Eligible graduates can apply once to renew their student permit for 12 months to look for a job or start a business. Check your course and intended residence category under section 64(4).",
+          "vi": "Nếu bạn là sinh viên không mang quốc tịch EEA hay Thụy Sĩ và muốn đi làm thêm hưởng lương, thông thường chủ lao động phải xin giấy phép cho bạn từ cơ quan việc làm Áo (AMS) trước khi bạn bắt đầu. Làm tối đa 20 giờ mỗi tuần có thể được duyệt mà không cần xét thị trường lao động. Làm nhiều giờ hơn thì phải qua bước xét này. Việc học vẫn phải là mục đích chính. Sau khi tốt nghiệp, nếu đủ điều kiện, bạn có thể xin gia hạn giấy phép cư trú diện sinh viên một lần thêm 12 tháng để tìm việc hoặc mở doanh nghiệp. Hãy đối chiếu chương trình học và diện cư trú dự tính với khoản 4 Điều 64."
+        },
+        "sources": [
+          "at-ams",
+          "at-permit",
+          "at-study",
+          "at-grad"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-work",
+        "topic": "work",
+        "text": {
+          "en": "EEA and Swiss citizens have free access to employment. For residence over three months as a worker, request a registration certificate within four months of arrival. If you use the very highly qualified worker route instead, the Red-White-Red Card normally covers a named employer for up to two years. To switch employers, apply first. A provisional start may be possible after 45 days from filing under section 20d(2b). Missing documents can pause the clock. Confirm the start date with AMS. EU Blue Card holders have separate rules.",
+          "vi": "Công dân EEA và Thụy Sĩ được tự do làm việc tại Áo. Nếu ở trên ba tháng để đi làm, bạn cần xin giấy xác nhận đăng ký cư trú trong vòng bốn tháng kể từ ngày đến. Với diện lao động có trình độ chuyên môn đặc biệt cao, thẻ Đỏ–Trắng–Đỏ thường cho phép bạn làm cho chủ ghi trong hồ sơ tối đa hai năm. Muốn đổi chủ, bạn phải nộp hồ sơ trước. Theo khoản 2b Điều 20d, bạn có thể được tạm thời bắt đầu công việc mới sau 45 ngày kể từ khi nộp hồ sơ. Nếu thiếu giấy tờ, thời hạn 45 ngày có thể tạm ngưng cho tới khi bạn bổ sung đủ hồ sơ. Hãy xác nhận ngày bắt đầu với AMS. Thẻ Xanh EU có quy định riêng về việc đổi chủ."
+        },
+        "sources": [
+          "at-mobility",
+          "at-card",
+          "at-employer",
+          "at-gazette"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "at-fees",
+        "topic": "fees",
+        "text": {
+          "en": "As of 16 December 2026, the usual adult Schengen application fee is EUR 90. Austria lists EUR 195 for the Job Seeker Visa and EUR 218 for a Red-White-Red Card application for very highly qualified workers. These are separate applications. Check which you need and whether a reduction, exemption or service fee applies before paying.",
+          "vi": "Tính đến ngày 16/12/2026, phí xin thị thực Schengen thông thường cho người lớn là 90 EUR. Áo niêm yết phí xin thị thực tìm việc là 195 EUR và phí xin thẻ Đỏ–Trắng–Đỏ diện lao động có trình độ chuyên môn đặc biệt cao là 218 EUR. Đây là các hồ sơ riêng. Trước khi đóng tiền, bạn nên kiểm tra mình cần nộp hồ sơ nào, có được miễn hay giảm phí không và có phải trả thêm phí dịch vụ không."
+        },
+        "sources": [
+          "at-short",
+          "at-visa",
+          "at-job",
+          "at-card"
         ],
         "locators": {}
       }

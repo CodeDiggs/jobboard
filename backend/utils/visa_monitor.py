@@ -238,11 +238,26 @@ def approved_transition(transitions, code, source, before, after, *, previous_ev
     return None
 
 
+def visitor_fee_value(amount):
+    """Return a comparison key for an unambiguous positive GBP amount."""
+    if not isinstance(amount, str) or not re.fullmatch(
+            r"(?:0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+)(?:\.[0-9]{2})?", amount):
+        return None
+    # Ignore formatting-only differences without rounding or using floats.
+    value = amount.replace(",", "").removesuffix(".00")
+    return value if value != "0" else None
+
+
 def confirmed_fee_change(state, source, previous, observed, now):
     if source["id"] != "gb-visitor" or not previous or not observed:
         return None
     old, new = previous.get("fee"), observed.get("fee")
-    if not old or not new or old == new or previous.get("context") != observed.get("context"):
+    context = previous.get("context")
+    if (not isinstance(context, str) or not re.fullmatch(r"[0-9a-f]{64}", context)
+            or context != observed.get("context")):
+        return None
+    old_value, new_value = visitor_fee_value(old), visitor_fee_value(new)
+    if not old_value or not new_value or old_value == new_value:
         return None
     claim = next(c for c in GUIDES["GB"]["claims"] if c["id"] == "gb-entry")
     versions = state["overrides"].get(claim["id"], [])
@@ -253,12 +268,15 @@ def confirmed_fee_change(state, source, previous, observed, now):
     # available language; a mismatch needs a person to reconcile it.
     replacements = {}
     for language, value in values.items():
-        original = old.replace(",", ".") if language == "vi" else "£" + old
-        target = new.replace(",", ".") if language == "vi" else "£" + new
         if language == "vi":
-            original += " bảng Anh"
-            target += " bảng Anh"
-        if value.count(original) != 1:
+            separators = str.maketrans(",.", ".,")
+            original = old.translate(separators) + " bảng Anh"
+            target = new.translate(separators) + " bảng Anh"
+        else:
+            original, target = "£" + old, "£" + new
+        # Never substitute part of a larger amount in a stale translation.
+        token = r"(?<![\d.,])" + re.escape(original) + r"(?!\d|[.,]\d)"
+        if value.count(original) != 1 or not re.search(token, value):
             return None
         replacements[language] = value.replace(original, target, 1)
     return {

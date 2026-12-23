@@ -62,6 +62,63 @@ class VisaMonitorTests(unittest.TestCase):
         self.assertEqual(apply_success(self.state, "GB", self.source, ambiguous, self.now + 3), "review")
         self.assertEqual(len(self.state["updates"]), 1)
 
+    def visitor_price(self, amount):
+        body = ("<main><p>Standard Visitor information for people planning their journey. "
+                f"A Standard Visitor visa costs £{amount} for up to 6 months.</p></main>")
+        return snapshot(body, "Standard Visitor", "gb-visitor")
+
+    def test_ambiguous_visitor_fee_keeps_the_baseline_and_claim(self):
+        for amount in ("1,,40", "1,40", "140,", "0135", "0140", "0", "0.00", "140.5", "135.00"):
+            with self.subTest(amount=amount):
+                state = empty_state()
+                before, after = self.visitor_price("135"), self.visitor_price(amount)
+                self.assertEqual(apply_success(state, "GB", self.source, before, self.now), "baseline")
+                self.assertEqual(apply_success(state, "GB", self.source, after, self.now + 1), "review")
+                row = state["sources"]["gb-visitor"]
+                self.assertEqual((row["baseline"], row["pending"]), (before["digest"], after["digest"]))
+                self.assertFalse(state["updates"])
+                self.assertFalse(state["overrides"])
+                self.assertEqual(apply_success(state, "GB", self.source, before, self.now + 2), "unchanged")
+                self.assertNotIn("pending", row)
+
+    def test_visitor_fee_needs_a_real_matching_context_digest(self):
+        for context in (None, "", "unverified"):
+            with self.subTest(context=context):
+                state = empty_state()
+                before, after = self.visitor_price("135"), self.visitor_price("140")
+                for snapshot_data in (before, after):
+                    if context is None:
+                        snapshot_data.pop("context")
+                    else:
+                        snapshot_data["context"] = context
+                apply_success(state, "GB", self.source, before, self.now)
+                self.assertEqual(apply_success(state, "GB", self.source, after, self.now + 1), "review")
+                self.assertFalse(state["updates"])
+
+    def test_visitor_fee_localizes_pence_and_rejects_regrouping(self):
+        apply_success(self.state, "GB", self.source, self.visitor_price("135"), self.now)
+        for step, (price, expected) in enumerate((("1,140.50", "published"), ("1140.50", "review"),
+                                                  ("140.50", "published"), ("135", "published")), 1):
+            self.assertEqual(apply_success(self.state, "GB", self.source, self.visitor_price(price),
+                                           self.now + step), expected)
+        versions = self.state["overrides"]["gb-entry"]
+        self.assertEqual(len(versions), 3)
+        for version, en, vi in zip(versions, ("£1,140.50", "£140.50", "£135"),
+                                   ("1.140,50 bảng Anh", "140,50 bảng Anh", "135 bảng Anh")):
+            self.assertIn(en, version["text"]["en"])
+            self.assertIn(vi, version["text"]["vi"])
+
+    def test_visitor_fee_does_not_replace_part_of_a_different_price(self):
+        claim = next(c for c in GUIDES["GB"]["claims"] if c["id"] == "gb-entry")
+        for lang, token, other in (("en", "£135", "£1350"), ("en", "£135", "£135.50"),
+                                   ("vi", "135 bảng Anh", "1.135 bảng Anh")):
+            with self.subTest(other=other), patch.dict(claim["text"], {lang: claim["text"][lang].replace(token, other)}):
+                state = empty_state()
+                apply_success(state, "GB", self.source, self.visitor_price("135"), self.now)
+                self.assertEqual(apply_success(state, "GB", self.source, self.visitor_price("140"),
+                                               self.now + 1), "review")
+                self.assertFalse(state["overrides"])
+
     def test_repeated_automatic_fee_change_is_a_new_occurrence(self):
         body = ("<main><p>Standard Visitor information for people planning their journey. "
                 "A Standard Visitor visa costs £135 for up to 6 months.</p></main>")
@@ -256,6 +313,68 @@ class VisaDirectoryTests(unittest.TestCase):
         self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
                                "VISA_STATE_PATH": str(Path(self.temp.name) / "state.json")})
         self.client = agreed_client(self.app)
+
+    def test_visitor_fee_review_and_repeat_after_restart_in_guide_updates_and_atom(self):
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+        path = Path(self.app.config["VISA_STATE_PATH"])
+        guest = self.app.test_client()
+        source = next(s for s in GUIDES["GB"]["sources"] if s["id"] == "gb-visitor")
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        body = ("<main><p>Standard Visitor information for people planning their journey. "
+                "A Standard Visitor visa costs £{} for up to 6 months.</p></main>")
+
+        def observe(value, outcome, step):
+            state = load_state(path)
+            data = snapshot(body.format(value), source["anchor"], source["id"])
+            self.assertEqual(apply_success(state, "GB", source, data, 1796774400 + step), outcome)
+            save_state(path, state)
+
+        def check(en, vi, events):
+            for lang, expected in (("en", en), ("vi", vi), ("de", en)):
+                page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                        data={"mode": "guide", "code": "GB", "lang": lang})
+                self.assertEqual(page.status_code, 200)
+                doc = BeautifulSoup(page.data, "html.parser", from_encoding="utf-8")
+                claim = doc.select_one("article p[lang]")
+                self.assertEqual(claim["lang"], "vi" if lang == "vi" else "en")
+                self.assertIn(expected, claim.get_text())
+                if lang == "de":
+                    self.assertIn(UI[lang]["fallback"], doc.get_text())
+                updates = self.client.get("/boards/visas/updates?country=GB")
+                notices = BeautifulSoup(updates.data, "html.parser", from_encoding="utf-8")
+                self.assertEqual(len(notices.select("article")), len(events))
+                if events:
+                    self.assertIn(events[0], notices.select_one("article p[lang=en]").get_text())
+                    if lang != "en":
+                        self.assertIn(UI[lang]["fallback"], notices.get_text())
+            for query in ("", "?country=GB", "?country=DK"):
+                response = guest.get("/visa-updates.atom" + query)
+                self.assertEqual(response.mimetype, "application/atom+xml")
+                feed = ET.fromstring(response.data)
+                self.assertEqual(feed.findtext("a:id", namespaces=ns), "https://ijoboard.com/visa-updates.atom" + query)
+                entries = feed.findall("a:entry", ns)
+                expected = [] if query == "?country=DK" else events
+                self.assertEqual(len(entries), len(expected))
+                self.assertEqual(len({e.findtext("a:id", namespaces=ns) for e in entries}), len(entries))
+                for entry, change in zip(entries, expected):
+                    self.assertIn(change, entry.findtext("a:summary", namespaces=ns))
+                    self.assertEqual(entry.find("a:link", ns).get("href"), source["url"])
+                    self.assertEqual(entry.find("a:category", ns).get("term"), "GB")
+
+        observe("135", "baseline", 0)
+        for step, invalid in enumerate(("1,,40", "135.00", "0135", "140,", "140,"), 1):
+            observe(invalid, "review", step)
+        check("£135", "135 bảng Anh", [])
+        observe("1,140.50", "published", 6)
+        observe("1,140.50", "unchanged", 7)
+        observe("1140.50", "review", 8)
+        check("£1,140.50", "1.140,50 bảng Anh", ["£135 to £1,140.50"])
+        observe("135", "published", 9)
+        observe("1,140.50", "published", 10)
+        observe("1,140.50", "unchanged", 11)
+        check("£1,140.50", "1.140,50 bảng Anh",
+              ["£135 to £1,140.50", "£1,140.50 to £135", "£135 to £1,140.50"])
 
     def test_reconciles_country_directory_and_distinct_territory(self):
         with patch("requests.Session.request", side_effect=AssertionError("Browsing must never contact authorities")):
@@ -963,6 +1082,85 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
 
+    def test_austria_routes_stay_distinct_and_preserve_guest_access(self):
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+
+        claims = {c["topic"]: c for c in GUIDES["AT"]["claims"]}
+        sources = {s["id"]: s for s in GUIDES["AT"]["sources"]}
+        self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        self.assertEqual(len(sources), 17)
+        self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
+        self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"]
+                            for s in sources.values()))
+        for topic, key in (("transit", "at-bmi"), ("study", "at-grad"), ("work", "at-employer"),
+                           ("search", "at-points"), ("search", "at-filing"), ("fees", "at-card")):
+            self.assertIn(key, claims[topic]["sources"])
+        for lang, phrases in {
+            "en": {"search": ("six-month", "70 out of 100", "cannot start work", "in person", "job offer",
+                              "employer filed for you", "wait abroad", "Family members"),
+                   "transit": ("Vietnamese", "Frankfurt", "type A"),
+                   "study": ("20 hours", "12 months"), "work": ("45 days", "EU Blue Card"),
+                   "fees": ("EUR 90", "EUR 195", "EUR 218")},
+            "vi": {"search": ("sáu tháng", "70 trên 100", "chưa được đi làm", "đích thân"),
+                   "transit": ("Việt Nam", "Frankfurt", "loại A"),
+                   "study": ("20 giờ", "12 tháng"), "work": ("45 ngày", "Thẻ Xanh EU"),
+                   "fees": ("90 EUR", "195 EUR", "218 EUR")}
+        }.items():
+            for topic, tokens in phrases.items():
+                for token in tokens:
+                    self.assertIn(token, claims[topic]["text"][lang])
+
+        with patch("requests.Session.request", side_effect=AssertionError("No authority requests")):
+            for lang in UI:
+                page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                        data={"lang": lang, "mode": "guide", "code": "AT"})
+                self.assertEqual(page.status_code, 200)
+                doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                content = lang if lang in ("en", "vi") else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                self.assertEqual(len(doc.select("article")), 7)
+                for article, claim in zip(doc.select("article"), claims.values()):
+                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    self.assertEqual({a["href"] for a in article.select("a[href]")},
+                                     {sources[key]["url"] for key in claim["sources"]})
+                rows = doc.select("main section li")
+                self.assertEqual(len(rows), 17)
+                self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
+            response = self.app.test_client().get("/visa-updates.atom?country=AT")
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
+    def test_points_transition_and_swedish_completion_exception(self):
+        from bs4 import BeautifulSoup
+        cases = [
+            ("AU", "au-work", "au-points-reform-2026",
+             ("189, 190 and 491", "16 December 2026", "awaiting a final decision",
+              "discretionary", "qualifying score", "end of the day", "1 July 2027"),
+             ("189, 190 hay 491", "16/12/2026", "chưa có quyết định cuối cùng",
+              "tùy từng trường hợp", "mức điểm tối thiểu", "cuối ngày", "01/07/2027")),
+            ("SE", "se-study", "se-study-ordinance",
+             ("11 June 2026", "15 hours per week", "at least two semesters",
+              "degree or completion certificate", "not applying", "unfinished programme"),
+             ("11/06/2026", "15 giờ mỗi tuần", "ít nhất hai học kỳ",
+              "bằng hoặc giấy chứng nhận", "không xin", "chưa hoàn tất chương trình")),
+        ]
+        for code, claim_id, source_id, en, vi in cases:
+            guide = GUIDES[code]
+            claim = next(c for c in guide["claims"] if c["id"] == claim_id)
+            src = next(s for s in guide["sources"] if s["id"] == source_id)
+            self.assertIn(source_id, claim["sources"])
+            self.assertEqual(src["monitoring"], "manual")
+            for lang, expected in (("en", en), ("vi", vi), ("de", en)):
+                response = self.client.post("/boards/visas/language", follow_redirects=True,
+                                            data={"mode": "guide", "code": code, "lang": lang})
+                doc = BeautifulSoup(response.data, "html.parser", from_encoding="utf-8")
+                article = doc.find("a", href=src["url"]).find_parent("article")
+                self.assertEqual(article.find("p")["lang"], "vi" if lang == "vi" else "en")
+                for phrase in expected:
+                    self.assertIn(phrase, article.get_text())
+        self.assertEqual(self.client.get("/api/visa-directory").get_json()["published"], 0)
+
     def test_iceland_search_and_study_rules_in_both_languages(self):
         claims = {c["topic"]: c for c in GUIDES["IS"]["claims"]}
         phrases = {
@@ -1026,6 +1224,66 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(feed.status_code, 200)
             self.assertFalse(ET.fromstring(feed.data).findall("{http://www.w3.org/2005/Atom}entry"))
 
+    def test_estonia_study_expiry_registration_and_2027_transition(self):
+        claims = {c["topic"]: c for c in GUIDES["EE"]["claims"]}
+        expected = {
+            "search": (("scheduled date", "270", "work without a separate", "D visa alone", "revoked"),
+                       ("đúng ngày", "270", "được đi làm", "Chỉ có thị thực D", "thu hồi")),
+            "study": (("365 days in 12", "does not interfere"), ("365 ngày trong 12", "không ảnh hưởng")),
+            "work": (("365 days in 455", "270 in 365", "1 January 2027", "§ 176²",
+                      "Earlier filings", "expiry or revocation", "registration continues", "registered main activity"),
+                     ("365 ngày trong 455", "270 ngày trong 365", "01/01/2027", "§ 176²",
+                      "nộp trước đó", "hết hạn hoặc bị thu hồi", "vẫn tiếp tục", "ngành chính đã đăng ký")),
+            "fees": (("EUR 90", "EUR 120", "EUR 45", "EUR 60"), ("90 EUR", "120 EUR", "45 EUR", "60 EUR")),
+        }
+        for topic, pair in expected.items():
+            for lang, phrases in zip(("en", "vi"), pair):
+                with self.subTest(topic=topic, language=lang):
+                    for phrase in phrases:
+                        self.assertIn(phrase, claims[topic]["text"][lang])
+        self.assertTrue({"ee-act", "ee-jan-act", "ee-expiry"} <= set(claims["search"]["sources"]))
+        self.assertTrue({"ee-registration", "ee-act", "ee-jan-act", "ee-sectors"} <= set(claims["work"]["sources"]))
+        self.assertIn("309¹⁹", claims["work"]["locators"]["ee-jan-act"]["label"])
+
+    def test_estonia_manual_evidence_guest_fallback_and_empty_feed(self):
+        from bs4 import BeautifulSoup
+        from routes.visa_directory import UI
+
+        guide = GUIDES["EE"]
+        sources = {s["id"]: s for s in guide["sources"]}
+        self.assertEqual(len(sources), 13)
+        self.assertTrue(sources["ee-act"]["url"].endswith("/130062026103"))
+        self.assertTrue(sources["ee-jan-act"]["url"].endswith("/104122026043"))
+        self.assertEqual({i for c in guide["claims"] for i in c["sources"]}, set(sources))
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(GUIDES, {"EE": guide}, clear=True):
+            run_due(Path(tmp) / "state.json", fetch=lambda *_: self.fail("unverified automated request"))
+        with patch("requests.Session.request", side_effect=AssertionError("external request while browsing")):
+            data = self.client.get("/api/visa-directory").get_json()
+            country = next(d for d in data["destinations"] if d["code"] == "EE")
+            self.assertEqual(country["status"], "manual")
+            self.assertTrue(all(s["status"] == "manual" and s["monitoring_reason"] and not s.get("last_attempt")
+                                for s in country["sources"]))
+            for lang in UI:
+                with self.subTest(language=lang):
+                    page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                            data={"lang": lang, "mode": "guide", "code": "EE"})
+                    self.assertEqual(page.status_code, 200)
+                    self.assertEqual(page.headers["Content-Language"], lang)
+                    doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                    content = lang if lang in ("en", "vi") else "en"
+                    self.assertIn(UI[lang]["disclaimer"], doc.get_text())
+                    self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                    self.assertEqual(len(doc.select("article")), 7)
+                    for article, claim in zip(doc.select("article"), guide["claims"]):
+                        self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                        self.assertEqual({a["href"] for a in article.select("a[href]")},
+                                         {sources[i]["url"] for i in claim["sources"]})
+            guest = self.app.test_client()
+            self.assertEqual(guest.get("/boards/visas/EE").status_code, 303)
+            feed = guest.get("/visa-updates.atom?country=EE")
+            self.assertEqual(feed.status_code, 200)
+            self.assertFalse(ET.fromstring(feed.data).findall("{http://www.w3.org/2005/Atom}entry"))
+
     def test_language_and_visitor_agreement(self):
         anonymous = self.app.test_client()
         self.assertEqual(anonymous.get("/boards/visas/GB").status_code, 303)
@@ -1070,7 +1328,10 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(au["status"], "manual")
             manual = [s for s in au["sources"] if s.get("monitoring") == "manual"]
             automatic = [s for s in au["sources"] if s.get("monitoring") != "manual"]
-            self.assertEqual(len(manual), 9)
+            home_affairs = [s for s in manual if "immi.homeaffairs.gov.au/" in s["url"]]
+            self.assertEqual(len(home_affairs), 9)
+            self.assertTrue(all("HTTP 403" in s["monitoring_reason"] for s in home_affairs))
+            self.assertEqual({s["id"] for s in manual if s not in home_affairs}, {"au-points-reform-2026"})
             self.assertTrue(all(s["status"] == "manual" for s in manual))
             self.assertTrue(automatic)
             self.assertTrue(all(s.get("status", "never") == "never" for s in automatic))
