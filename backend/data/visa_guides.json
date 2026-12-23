@@ -4136,8 +4136,16 @@
       {
         "id": "tw-tac-rules",
         "url": "https://www.boca.gov.tw/cp-220-1885-b6ae7-2.html",
-        "heading": "BOCA — Travel Authorization Certificate requirements, validity and stay",
+        "heading": "BOCA — Travel Authorization Certificate requirements (notice dated 2017; superseded on length of stay)",
         "anchor": "Basic requirements",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "tw-nsb-table",
+        "url": "https://www.boca.gov.tw/dl-4750-9804fc4d943a4d75ae534cbe285210fc.html",
+        "heading": "BOCA — visa treatment table for the 18 New Southbound countries (updated 7 October 2026), Travel Authorization Certificate conditions for Vietnam",
+        "anchor": "越南",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
       },
@@ -4187,11 +4195,12 @@
         "id": "tw-visit",
         "topic": "visit",
         "text": {
-          "en": "Ordinary Vietnamese passport holders normally need a visa for Taiwan. You may instead qualify for the online Travel Authorization Certificate if you hold a valid or recently expired visa or residence card from Australia, Canada, Japan, Korea, New Zealand, a Schengen country, the UK or the US, or a Taiwan visa or residence card from the past 10 years. Former blue-collar workers in Taiwan and holders of Taiwan FL or X visas are not eligible. The certificate is valid for 90 days with multiple entries, and each stay is up to 30 days. It does not allow work.",
-          "vi": "Người mang hộ chiếu phổ thông Việt Nam thường phải có thị thực để vào Đài Loan. Bạn có thể xin Giấy chứng nhận cho phép nhập cảnh (Travel Authorization Certificate) trực tuyến nếu có thị thực hoặc thẻ cư trú còn hạn, hoặc hết hạn chưa quá 10 năm, của Úc, Canada, Nhật Bản, Hàn Quốc, New Zealand, một nước Schengen, Anh hoặc Mỹ. Bạn cũng có thể xin nếu đã có thị thực hoặc thẻ cư trú Đài Loan trong 10 năm qua. Người từng làm lao động phổ thông ở Đài Loan và người có thị thực Đài Loan loại FL hoặc X không được xin. Giấy này có hiệu lực 90 ngày, nhập cảnh nhiều lần, mỗi lần ở tối đa 30 ngày. Giấy này không cho phép đi làm."
+          "en": "Ordinary Vietnamese passport holders normally need a visa for Taiwan. You may instead apply online to the National Immigration Agency for a Travel Authorization Certificate if you hold a permanent residence card, or a residence card or visa that is valid or expired less than 10 years ago, from Australia, Canada, New Zealand, the UK, the US or an EU or Schengen country. An Australian or New Zealand eVisa must still be valid. Vietnamese citizens cannot use Japanese or Korean visas or residence cards for this. A Taiwan visa or residence card issued in the past 10 years also qualifies if you have no record of violations, except a labour visa, a Kuan-Hong group-tour visa, an \"other purpose\" visa or a residence card issued for migrant work. Former blue-collar workers in Taiwan are not eligible. The certificate is valid for 3 months with multiple entries, and each stay is up to 14 days. It does not allow work.",
+          "vi": "Người mang hộ chiếu phổ thông Việt Nam thường phải có thị thực để vào Đài Loan. Bạn có thể xin trực tuyến với Sở Di dân Giấy chứng nhận cho phép nhập cảnh (Travel Authorization Certificate) nếu có thẻ thường trú, hoặc thẻ cư trú hay thị thực còn hạn hoặc hết hạn chưa quá 10 năm, của Úc, Canada, New Zealand, Anh, Mỹ hoặc một nước EU hay Schengen. Thị thực điện tử của Úc hoặc New Zealand phải còn hạn. Công dân Việt Nam không được dùng thị thực hay thẻ cư trú của Nhật Bản hoặc Hàn Quốc để xin giấy này. Thị thực hoặc thẻ cư trú Đài Loan cấp trong 10 năm qua cũng được chấp nhận nếu bạn không có vi phạm, trừ thị thực lao động, thị thực đoàn du lịch Quan Hoằng (Kuan-Hong), thị thực \"mục đích khác\" và thẻ cư trú cấp để làm lao động di trú. Người từng làm lao động phổ thông ở Đài Loan không được xin. Giấy này có hiệu lực 3 tháng, nhập cảnh nhiều lần, mỗi lần ở tối đa 14 ngày. Giấy này không cho phép đi làm."
         },
         "sources": [
           "tw-tac",
+          "tw-nsb-table",
           "tw-tac-rules"
         ],
         "locators": {}

@@ -478,16 +478,16 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["TW"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["TW"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 7)
+        self.assertEqual(len(sources), 8)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
-            "en": {"visit": ("Travel Authorization Certificate", "90 days", "30 days", "blue-collar", "does not allow work"),
+            "en": {"visit": ("Travel Authorization Certificate", "3 months", "14 days", "Japanese or Korean", "blue-collar", "does not allow work"),
                    "business": ("Article 43",), "search": ("NT$47,971", "1,500", "NT$100,000", "not for working"),
                    "transit": ("international transit area",), "study": ("20 a week", "Article 50", "Article 43"),
                    "work": ("Article 46", "three years", "12 years", "more than six months"),
                    "fees": ("NT$1,600", "NT$3,200", "NT$2,200", "not refunded")},
-            "vi": {"visit": ("90 ngày", "30 ngày", "lao động phổ thông", "không cho phép đi làm"),
+            "vi": {"visit": ("3 tháng", "14 ngày", "Nhật Bản hoặc Hàn Quốc", "lao động phổ thông", "không cho phép đi làm"),
                    "business": ("Điều 43",), "search": ("47.971", "1.500", "100.000"),
                    "transit": ("khu vực quá cảnh quốc tế",), "study": ("20 giờ", "Điều 50"),
                    "work": ("Điều 46", "ba năm", "12 năm", "trên sáu tháng"),
@@ -496,6 +496,8 @@ class VisaDirectoryTests(unittest.TestCase):
             for topic, tokens in phrases.items():
                 for token in tokens:
                     self.assertIn(token, claims[topic]["text"][lang])
+        self.assertNotIn("30 days", claims["visit"]["text"]["en"])
+        self.assertNotIn("30 ngày", claims["visit"]["text"]["vi"])
 
         with patch("requests.Session.request", side_effect=AssertionError("No authority requests")):
             for lang in UI:
@@ -511,7 +513,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 7)
+                self.assertEqual(len(rows), 8)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=TW")
             self.assertEqual(response.status_code, 200)
