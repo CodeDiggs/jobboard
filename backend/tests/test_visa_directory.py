@@ -1822,6 +1822,20 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn(b"govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
                       self.client.get("/boards/visas/US").data)
 
+    def test_guides_list_the_official_authority_contact(self):
+        # VISA-20261223-191 (John, 23 Dec): users see the visa authority's
+        # published contact. Iceland and Croatia publish none we could verify.
+        missing = {code for code, guide in GUIDES.items() if not guide.get("contact")}
+        self.assertEqual(missing, {"IS", "HR"})
+        for code, guide in GUIDES.items():
+            if guide.get("contact"):
+                self.assertRegex(guide["contact"], r"^(https://|mailto:)", code)
+        self.assertEqual(GUIDES["TW"]["contact"], "https://www.boca.gov.tw/sp-foof-countrycp-01-8-f4a19-2.html")
+        page = self.client.get("/boards/visas/BE")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"vietnam.diplomatie.belgium.be/en/embassy-and-consulates/embassy-hanoi", page.data)
+        self.assertIn(b"Contact the authority", page.data)
+
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
         search = nl["nl-search"]
