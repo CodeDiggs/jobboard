@@ -52,6 +52,10 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(client.get("/health").json["status"], "ok")
         self.assertEqual(len(client.get("/api/plans").json["plans"]), 4)
         self.assertEqual(client.get("/jobboard.db").status_code, 404)
+        with client.get("/privacy") as notice:  # Served by Flask, not the single-page app.
+            self.assertEqual(notice.status_code, 200)
+            self.assertIn("Privacy notice", notice.get_data(as_text=True))
+            self.assertNotIn("Job Board</main>", notice.get_data(as_text=True))
         with app.app_context():
             db.session.add(Job(title="Persistent position", country="USA", region="New Jersey"))
             db.session.commit()

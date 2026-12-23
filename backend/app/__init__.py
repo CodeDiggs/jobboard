@@ -32,6 +32,7 @@ def create_app(config=None):
     from routes.visitor_terms import agreement
     from routes.visa_directory import visa
     from routes.faq import faq
+    from routes.privacy import privacy
     from routes.auth_routes import auth_bp
     from routes.external.gaijinpot_routes import gaijinpot_bp
     from routes.external.indeed_routes import indeed_bp
@@ -56,6 +57,7 @@ def create_app(config=None):
     app.register_blueprint(agreement)
     app.register_blueprint(visa)
     app.register_blueprint(faq)
+    app.register_blueprint(privacy)
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(market, url_prefix="/api")
     app.register_blueprint(job_bp, url_prefix="/api")

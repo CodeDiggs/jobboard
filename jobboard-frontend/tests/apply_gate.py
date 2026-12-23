@@ -32,6 +32,7 @@ def exercise(browser, origin, app):
         dialog.get_by_role("button", name="Create a free account to apply").click()
 
         signup = page.get_by_role("dialog")
+        expect(signup.get_by_role("link", name="Privacy notice")).to_have_attribute("href", "/privacy")
         signup.get_by_label("Email", exact=True).fill("gate-seeker@example.invalid")
         signup.get_by_label("Password", exact=True).fill("long-browser-password")
         create = signup.get_by_role("button", name="Create an account")

@@ -299,6 +299,18 @@ class ApplyGateTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/me/resume", headers=closed).status_code, 200)
         self.assertIsNotNone(self.client.get("/api/me/resume", headers=closed).json["resume"])
 
+    def test_privacy_notice_is_public_and_matches_day_one(self):
+        page = self.client.get("/privacy")
+        self.assertEqual((page.status_code, page.headers["Content-Language"]), (200, "en"))
+        self.assertNotIn("Set-Cookie", page.headers)
+        text = page.get_data(as_text=True)
+        for fact in ("CodeDiggs LLC, PO Box 52, Bloomfield, NJ 07003", "the country where you live",
+                     "Iceland, Liechtenstein, Norway, the United Kingdom or Vietnam", "12 months after the listing ends",
+                     "That starts only once we can send those emails", "16 or older", "Stripe", "Render", "Cloudflare"):
+            self.assertIn(fact, text)
+        with self.app.app_context():
+            self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
+
     def test_job_details_are_not_shared_through_caches(self):
         response = self.client.get(f"/api/jobs/{self.gated}")
         self.assertEqual(response.headers["Cache-Control"], "private, no-store")
