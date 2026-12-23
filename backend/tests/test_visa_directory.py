@@ -1824,9 +1824,11 @@ class VisaDirectoryTests(unittest.TestCase):
 
     def test_guides_list_the_official_authority_contact(self):
         # VISA-20261223-191 (John, 23 Dec): users see the visa authority's
-        # published contact. Iceland and Croatia publish none we could verify.
+        # published contact. Iceland, Croatia and Austria publish none we could
+        # verify on the authority's own site, and directories don't count.
         missing = {code for code, guide in GUIDES.items() if not guide.get("contact")}
-        self.assertEqual(missing, {"IS", "HR"})
+        self.assertEqual(missing, {"IS", "HR", "AT"})
+        self.assertFalse([c for c, g in GUIDES.items() if "consular-protection.ec.europa.eu" in g.get("contact", "")])
         for code, guide in GUIDES.items():
             if guide.get("contact"):
                 self.assertRegex(guide["contact"], r"^(https://|mailto:)", code)
