@@ -19,7 +19,7 @@ from bs4 import BeautifulSoup
 from flask import current_app, has_app_context
 
 from utils.countries import country_code
-from utils import translation_progress
+from utils import memory_turns, translation_progress
 from utils.offline_translation import CHILD_ADDRESS_LIMIT
 from utils.translation_constraints import constrained_text, source_domain
 from utils.employment_terms import qualified_title
@@ -558,7 +558,9 @@ def local_translations(fields, target, *, detail=False):
             if not ready or len(result) == len(keys):
                 return result
             pending = cache.choose_local_batch(keys, result, LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS)
-        if pending and memory_available():
+        with memory_turns.TURNS.translation_child() as allowed:
+            if not (pending and allowed and memory_available()):
+                return result
             with cache.lock:
                 # If the child stops before yielding any result, a batch
                 # smaller than the field cap must still change retry order.
