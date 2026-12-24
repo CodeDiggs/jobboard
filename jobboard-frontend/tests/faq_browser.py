@@ -273,6 +273,8 @@ def check_search_return(page, origin, language, receipt):
 
     for area, question in ((".workspace-header", "apply"), (".workspace-footer", "available")):
         link = page.locator(f"{area} a[href='/faq']")
+        # On phones the footer now sits at the end of the page instead of being fixed (job board a11y).
+        link.scroll_into_view_if_needed()
         expect(link).to_be_in_viewport()
         open_document(page, link, origin + "/faq", language)
         check_faq(page, language)
