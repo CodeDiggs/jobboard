@@ -1848,5 +1848,115 @@
         "Penitentiair Inrichtingswerker"
       ]
     }
+  },
+  "Management and program analyst": {
+    "cs": "Analytik řízení a programů",
+    "de": "Analyst für Management und Programme",
+    "es": "Analista de gestión y programas",
+    "fr": "Analyste en gestion et programmes",
+    "ms": "Penganalisis pengurusan dan program",
+    "vi": "Chuyên viên phân tích quản lý và chương trình",
+    "ja": "管理・プログラム分析官",
+    "zh-Hans": "管理与项目分析师",
+    "zh-Hant": "管理與計畫分析師"
+  },
+  "Management analyst": {
+    "cs": "Analytik řízení",
+    "de": "Managementanalyst",
+    "es": "Analista de gestión",
+    "fr": "Analyste en gestion",
+    "ms": "Penganalisis pengurusan",
+    "vi": "Chuyên viên phân tích quản lý",
+    "ja": "管理分析官",
+    "zh-Hans": "管理分析师",
+    "zh-Hant": "管理分析師"
+  },
+  "Financial management analyst": {
+    "cs": "Analytik finančního řízení",
+    "de": "Analyst für Finanzmanagement",
+    "es": "Analista de gestión financiera",
+    "fr": "Analyste en gestion financière",
+    "ms": "Penganalisis pengurusan kewangan",
+    "vi": "Chuyên viên phân tích quản lý tài chính",
+    "ja": "財務管理アナリスト",
+    "zh-Hans": "财务管理分析师",
+    "zh-Hant": "財務管理分析師"
+  },
+  "Child and youth program assistant": {
+    "cs": "Asistent programu pro děti a mládež",
+    "de": "Betreuungskraft im Kinder- und Jugendprogramm",
+    "es": "Auxiliar del programa infantil y juvenil",
+    "fr": "Assistant du programme enfance et jeunesse",
+    "ms": "Pembantu program kanak-kanak dan belia",
+    "vi": "Trợ lý chương trình thiếu nhi và thanh thiếu niên",
+    "ja": "児童・青少年プログラム補助員",
+    "zh-Hans": "儿童与青少年项目助理",
+    "zh-Hant": "兒童與青少年計畫助理"
+  },
+  "Environmental protection specialist": {
+    "cs": "Specialista na ochranu životního prostředí",
+    "de": "Fachkraft für Umweltschutz",
+    "es": "Especialista en protección ambiental",
+    "fr": "Spécialiste de la protection de l’environnement",
+    "ms": "Pakar perlindungan alam sekitar",
+    "vi": "Chuyên viên bảo vệ môi trường",
+    "ja": "環境保護専門職",
+    "zh-Hans": "环境保护专员",
+    "zh-Hant": "環境保護專員"
+  },
+  "Paralegal specialist": {
+    "cs": "Právní asistent",
+    "de": "Juristische Assistenz",
+    "es": "Asistente jurídico",
+    "fr": "Assistant juridique",
+    "ms": "Pembantu guaman",
+    "vi": "Trợ lý pháp lý",
+    "ja": "パラリーガル",
+    "zh-Hans": "法律助理",
+    "zh-Hant": "法律助理"
+  },
+  "Security specialist": {
+    "cs": "Specialista na bezpečnost",
+    "de": "Sicherheitsspezialist",
+    "es": "Especialista en seguridad",
+    "fr": "Spécialiste de la sécurité",
+    "ms": "Pakar keselamatan",
+    "vi": "Chuyên viên an ninh",
+    "ja": "セキュリティ専門職",
+    "zh-Hans": "安全专员",
+    "zh-Hant": "安全專員"
+  },
+  "Medical support assistant": {
+    "cs": "Asistent zdravotnické administrativy",
+    "de": "Medizinische Verwaltungsassistenz",
+    "es": "Auxiliar administrativo sanitario",
+    "fr": "Assistant administratif médical",
+    "ms": "Pembantu sokongan perubatan",
+    "vi": "Trợ lý hành chính y tế",
+    "ja": "医療事務アシスタント",
+    "zh-Hans": "医疗行政助理",
+    "zh-Hant": "醫療行政助理"
+  },
+  "Administrative officer": {
+    "cs": "Správní referent",
+    "de": "Verwaltungsreferent",
+    "es": "Oficial administrativo",
+    "fr": "Responsable administratif",
+    "ms": "Pegawai tadbir",
+    "vi": "Chuyên viên hành chính",
+    "ja": "総務担当官",
+    "zh-Hans": "行政主任",
+    "zh-Hant": "行政主任"
+  },
+  "Diagnostic radiologic technologist": {
+    "cs": "Radiologický asistent",
+    "de": "Radiologietechnologe",
+    "es": "Técnico en radiodiagnóstico",
+    "fr": "Manipulateur en radiologie",
+    "ms": "Juruteknologi radiologi diagnostik",
+    "vi": "Kỹ thuật viên chẩn đoán hình ảnh",
+    "ja": "診療放射線技師",
+    "zh-Hans": "放射诊断技师",
+    "zh-Hant": "放射診斷技術師"
   }
 }
