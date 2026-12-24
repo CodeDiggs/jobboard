@@ -60,7 +60,8 @@
   <p><a href="{{ guide.checker }}" rel="external noreferrer">{{ labels.checker }}</a>{% if guide.contact %} · <a href="{{ guide.contact }}" rel="external noreferrer">{{ labels.contact }}</a>{% endif %}</p>
   {% set english_claims = claims | selectattr('content_language', 'equalto', 'en') | list %}
   {% set translated_claims = claims | selectattr('translated') | list %}
-  {% if english_claims and language != 'en' %}<p>{% if translated_claims %}{{ labels.partial | replace('{n}', translated_claims | length | string) | replace('{total}', claims | length | string) }}{% else %}{{ labels.fallback }}{% endif %}</p>{% endif %}
+  {% if translated_claims and not english_claims %}<p>{{ labels.translatedAll }}</p>
+  {% elif english_claims and language != 'en' %}<p>{% if translated_claims %}{{ labels.partial | replace('{n}', translated_claims | length | string) | replace('{total}', claims | length | string) }}{% else %}{{ labels.fallback }}{% endif %}</p>{% endif %}
   {% for claim in claims %}
   <article>
     <h2>{{ labels['jobSearch' if claim.topic == 'search' else claim.topic] }}</h2>

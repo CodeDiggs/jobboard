@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 
 from agreed_client import agreed_client
 from app import create_app
+from routes.visa_directory import TRANSLATIONS
 from utils.countries import COUNTRIES
 from utils.visa_monitor import (GUIDES, apply_failure, apply_success, empty_state,
                                 fingerprint, snapshot, pdf_snapshot, load_state, save_state, CheckFailure, run_due)
@@ -987,11 +988,14 @@ class VisaDirectoryTests(unittest.TestCase):
                                         data={"lang": lang, "mode": "guide", "code": "CZ"})
                 self.assertEqual(page.status_code, 200)
                 doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
-                content = lang if lang in ("en", "vi") else "en"
-                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                translated = TRANSLATIONS.get(lang, {})
+                content = lang if lang in ("en", "vi") or translated else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang not in ("en", "vi") and not translated)
+                self.assertEqual(UI[lang]["translatedAll"] in doc.get_text(), bool(translated))
                 self.assertEqual(len(doc.select("article")), 7)
                 for article, claim in zip(doc.select("article"), claims.values()):
-                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    expected = translated[claim["id"]]["text"] if translated else claim["text"][content]
+                    self.assertEqual(article.find("p", lang=content).get_text(), expected)
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
@@ -1416,11 +1420,14 @@ class VisaDirectoryTests(unittest.TestCase):
                                         data={"lang": lang, "mode": "guide", "code": "BE"})
                 self.assertEqual(page.status_code, 200)
                 doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
-                content = lang if lang in ("en", "vi") else "en"
-                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                translated = TRANSLATIONS.get(lang, {})
+                content = lang if lang in ("en", "vi") or translated else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang not in ("en", "vi") and not translated)
+                self.assertEqual(UI[lang]["translatedAll"] in doc.get_text(), bool(translated))
                 self.assertEqual(len(doc.select("article")), 7)
                 for article, claim in zip(doc.select("article"), claims.values()):
-                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    expected = translated[claim["id"]]["text"] if translated else claim["text"][content]
+                    self.assertEqual(article.find("p", lang=content).get_text(), expected)
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
@@ -2141,7 +2148,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertTrue(entry["text"].strip())
                     self.assertRegex(entry.get("reviewed", ""), r"^\d{4}-\d{2}-\d{2}$")
         for lang, labels in visa_directory.UI.items():
-            for key in ("partial", "reviewedTranslation", "showEnglish"):
+            for key in ("partial", "reviewedTranslation", "showEnglish", "translatedAll"):
                 self.assertTrue(labels[key].strip(), (lang, key))
             self.assertIn("{n}", labels["partial"])
             self.assertIn("{total}", labels["partial"])

@@ -1,4 +1,401 @@
 {
   "note": "Reviewed whole-section translations of visa guide claims. Each entry is keyed by claim id and holds en_sha256, the SHA-256 of the exact English text it was made from. A section shows translated only when reviewed is set and the hash matches the English now shown; the official sources remain what counts.",
-  "languages": {}
+  "languages": {
+    "es": {
+      "se-visit": {
+        "en_sha256": "bbddf91da59f9b3b902a1f54dc60988ad53ca109e9e4ed8635c0c32e4b71d1e6",
+        "text": "Suecia forma parte del espacio Schengen. La nacionalidad, el pasaporte, los derechos de residencia y el motivo del viaje determinan los requisitos de entrada. Las visitas cortas suelen contar para el límite común de 90 días en cualquier período de 180 días, según el visado y la decisión en la frontera. La Agencia de Migración (Migrationsverket) indica 700 SEK por día como importe normal de medios económicos para visitantes, con reducciones o garantías cuando proceda. Quienes solicitan visado normalmente necesitan un seguro médico de viaje con una cobertura de 30 000 EUR. Las visitas de más de 90 días suelen requerir un permiso de residencia para visitantes. Consulte la lista oficial de nacionalidades y la misión diplomática competente. Un permiso de visita no da un derecho general a trabajar. Desde el 10 de abril de 2026, el Sistema de Entradas y Salidas de la UE (SES; en inglés, Entry/Exit System, EES) registra las huellas dactilares y una imagen facial de la mayoría de los viajeros de fuera de la UE que realizan estancias cortas, en la frontera exterior de Schengen, tengan o no visado. La autorización de viaje ETIAS (en español, SEIAV) para los viajeros exentos de visado aún no está en funcionamiento, y la UE anunciará su fecha de entrada en funcionamiento con meses de antelación.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-business": {
+        "en_sha256": "361bd4a2bab9a6d0e28d29637b7a0c9dbcf0b0d1112d0e455aa6cdd791f58d4a",
+        "text": "Las visitas de negocios cortas pueden incluir reuniones y conferencias, con pruebas del motivo real y una invitación adecuada. Existen exenciones específicas del permiso de trabajo (arbetstillstånd) para la formación interna que cumpla los requisitos dentro de un grupo internacional o para tareas relacionadas con una operación comercial, de hasta tres meses en un período de doce meses para esas categorías. Estas excepciones limitadas no son un permiso general para trabajar en el país. Confirme la exención exacta y los requisitos de entrada antes de realizar cualquier trabajo.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-search": {
+        "en_sha256": "ee6f995a8306005f6a6812722ea3cc655b4a952f91dd8491154361eb8517325c",
+        "text": "Los solicitantes altamente cualificados que estén fuera de Suecia pueden pedir un permiso de residencia para buscar empleo o estudiar la posibilidad de crear una empresa. Se exige un título de segundo ciclo o superior equivalente que cumpla los requisitos, medios económicos equivalentes normalmente a 13 000 SEK al mes más el viaje de regreso, y un seguro médico completo; el permiso dura como máximo nueve meses. Los titulados que cumplan los requisitos y estén en Suecia pueden solicitarlo antes de que venza su permiso actual: hasta un año tras estudios de grado o máster, o de un año a 18 meses tras estudios de doctorado. Una excepción limitada permite solicitarlo dentro del país a quienes entraron precisamente para reunirse con un empleador de una ocupación con escasez de personal que necesita con urgencia sus competencias. No cubre a los turistas que simplemente encuentran trabajo. Obtenga la autorización que corresponda antes de trabajar.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-transit": {
+        "en_sha256": "0b0480cbbead3af9e2da1f3ea30b96671393c0b14effb9c84734668705d7d904",
+        "text": "Algunas nacionalidades necesitan un visado de tránsito aeroportuario incluso para una conexión sin salir de la zona de tránsito. El Código de visados de la UE prevé exenciones concretas, y los Estados miembros pueden imponer requisitos adicionales. Un visado de tránsito aeroportuario no autoriza la entrada en el espacio Schengen. Recoger el equipaje después del control de inmigración, salir de la zona de tránsito o hacer conexión con otro aeropuerto Schengen puede exigir un permiso de entrada. Confirme su itinerario, pasaporte y documentos de residencia o visado con la misión sueca y con la compañía aérea.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-study": {
+        "en_sha256": "4ba1662981bb44bed6e196e10e50a46b04a3659b85275a146aab033482d26c77",
+        "text": "Para estudios superiores de larga duración, los solicitantes de fuera de la UE/EEE suelen necesitar un permiso de residencia concedido antes del viaje, la admisión definitiva a estudios presenciales a tiempo completo, el pago de la matrícula que corresponda, medios económicos y seguro. El requisito de medios de vida es el 18 % del importe base de precios (prisbasbelopp) al mes: 10 656 SEK para solicitudes presentadas en 2026 y 10 728 SEK para solicitudes presentadas a partir del 1 de enero de 2027, con reducciones si la comida o el alojamiento son gratuitos. Los permisos de estudios de primer o segundo ciclo resueltos a partir del 11 de junio de 2026 limitan normalmente el trabajo a 15 horas semanales durante el semestre, con excepciones de junio a agosto y para trabajos relacionados con la institución o el curso que cumplan los requisitos. Durante el resto de un permiso válido, el límite también puede levantarse si ha completado un programa de educación superior equivalente a al menos dos semestres, tiene un título o un certificado de finalización y no solicita otro permiso para estudiar por debajo del nivel de doctorado. Haber cursado dos semestres de un programa sin terminar no basta. Los permisos anteriores mantienen las condiciones previas hasta que se conceda una prórroga. También han cambiado las normas sobre el progreso de los estudios y la comunicación del domicilio. Compruebe las condiciones del programa y de su permiso concreto.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-work": {
+        "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
+        "text": "Los trabajadores de fuera de la UE/EEE suelen necesitar autorización para el empleo antes de empezar, salvo que estén exentos. La vía ordinaria para empleados exige un contrato firmado, condiciones del sector o de convenio colectivo y seguros a cargo del empleador. Normalmente el empleador anuncia el puesto durante al menos diez días en Suecia, la UE/EEE y Suiza antes de firmar e iniciar la solicitud. Un permiso puede durar hasta dos años, limitado por el contrato y el pasaporte. La norma salarial general cambió el 1 de junio de 2026; el período transitorio para renovar permisos anteriores terminó el 1 de diciembre de 2026. Para las solicitudes presentadas a partir del 16 de junio de 2026 sujetas al nuevo requisito, el mínimo normal es el 90 % del salario mediano (34 470 SEK al mes); los grupos exentos que cumplan los requisitos suelen necesitar el 75 % (28 725 SEK). El salario habitual del sector puede ser mayor. Los recolectores de bayas silvestres y los asistentes personales quedan excluidos de la vía ordinaria. Compruebe el salario vigente, la ocupación, las excepciones aplicables y las normas según la fecha. Una oferta de empleo por sí sola no equivale a un patrocinio. Los familiares cercanos de una persona con permiso como empleado o trabajador por cuenta propia reciben un permiso de trabajo mientras dure su permiso de residencia; esto se aplica a los adultos y a los menores que cumplan al menos 16 años durante el año en curso. Desde el 1 de octubre de 2026 se aplican nuevas normas a los familiares.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-fees": {
+        "en_sha256": "3623bb3face8bba4c67325579851ef9eaf000a2ef66a5cb4d00bbb20194a5628",
+        "text": "La Agencia de Migración (Migrationsverket) indica 90 EUR por una solicitud ordinaria de visado Schengen para adultos, 1500 SEK por un permiso de residencia de visitante o de estudios superiores para adultos, y 2200 SEK por el permiso ordinario de empleado o el permiso para buscar empleo de personas altamente cualificadas que están en el extranjero. Pueden aplicarse exenciones según la nacionalidad o el programa, tasas reducidas y otros cargos por permisos. Consulte la tarifa de tránsito y los cargos por servicio de la misión responsable, así como la tasa de solicitud vigente. Por lo general, la denegación no da derecho a reembolso.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-visit": {
+        "en_sha256": "04c5b5879cee171127343a0cc5833b03fa3090133605d96dfe996f53fa9f9555",
+        "text": "La República Checa forma parte del espacio Schengen. Los nacionales de países incluidos en la lista de visados de la UE necesitan un visado Schengen para una estancia corta; los nacionales de países exentos de visado, no. El límite habitual es de 90 días en cualquier período de 180 días en todo el espacio Schengen, no 90 días en cada país. La ley checa solo permite trabajar a un extranjero con una tarjeta de empleado (zaměstnanecká karta), una tarjeta azul UE o un permiso de trabajo (povolení k zaměstnání), salvo que se aplique una exención, por lo que una estancia turística no es un permiso para trabajar. Desde el 10 de abril de 2026, el Sistema de Entradas y Salidas de la UE (SES; en inglés, Entry/Exit System, EES) registra las huellas dactilares y una imagen facial de la mayoría de los viajeros de fuera de la UE que realizan estancias cortas, en la frontera exterior de Schengen, tengan o no visado. La autorización de viaje ETIAS (en español, SEIAV) para los viajeros exentos de visado aún no está en funcionamiento, y la UE anunciará su fecha de entrada en funcionamiento con meses de antelación.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-business": {
+        "en_sha256": "2f72a16ef35fd99ff86978f628670a2ba2f61baeb2414005f8278de05098d069",
+        "text": "Algunos trabajos cortos no necesitan permiso si no duran más de 7 días seguidos o 30 días en total en un año natural. Esto incluye a artistas intérpretes, docentes, profesores universitarios, científicos que asisten a una reunión científica, alumnos y estudiantes menores de 26 años, deportistas y personas que entregan bienes o prestan servicios, instalan bienes o realizan trabajos de garantía y reparación en virtud de un contrato comercial. Cualquier otro trabajo remunerado para un empleador checo requiere una tarjeta de empleado o un permiso de trabajo.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-search": {
+        "en_sha256": "5b3aa67f8509ed70a1a25a6720f6db9a61deff75460a6827d59db385ed75e0d7",
+        "text": "La ley checa no prevé un visado general para buscar empleo. Un titulado que tenía un permiso de residencia de larga duración para estudios universitarios puede solicitar, al terminar, un permiso de residencia de larga duración para buscar trabajo o crear una empresa, que se concede por 9 meses. Los titulados de una escuela secundaria, un centro de educación superior profesional o una universidad checos no necesitan permiso de trabajo ni tarjeta de empleado.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-transit": {
+        "en_sha256": "8f300f2e64555af8b34c4c746b3d07b89dc79020b42db840af6286d44f4e3007",
+        "text": "Solo las nacionalidades que figuran en la lista común de la UE necesitan visado de tránsito aeroportuario, pero un Estado Schengen puede añadir otras. Si sale de la zona de tránsito internacional, por ejemplo para recoger el equipaje o volar a otro aeropuerto Schengen, debe cumplir las condiciones de entrada en el espacio Schengen que se aplican a su nacionalidad, lo que puede exigir un visado Schengen. Consulte con su compañía aérea y con la embajada checa antes de volar.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-study": {
+        "en_sha256": "025aaaaa81dfd7b358ca8e8fa061529aa79ded5bcd8035a28c9317f273cbfb6f",
+        "text": "Los estudios en un programa universitario acreditado cuentan como finalidad de estudios para un visado o un permiso de residencia de larga duración. Los estudiantes universitarios a tiempo completo y los alumnos de modalidad diurna de escuelas secundarias, conservatorios y centros de educación superior profesional pueden trabajar sin permiso de trabajo ni tarjeta de empleado, también durante las vacaciones escolares. Tras titularse tampoco necesita permiso.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-work": {
+        "en_sha256": "49c357d452ecbea044c2a292b4b33421dc5b3dfe16896db28ba442cce7ca94b7",
+        "text": "La vía habitual es la tarjeta de empleado (zaměstnanecká karta), que se solicita en la embajada checa para un puesto inscrito en el registro central de vacantes abiertas a titulares de tarjeta de empleado. El contrato debe pagar al menos el salario mínimo mensual por al menos 15 horas semanales. La tarjeta dura lo mismo que el contrato, hasta 2 años. En la mayoría de los casos solo puede cambiar de empleador después de 6 meses, y debe comunicarlo al Ministerio del Interior con al menos 30 días de antelación. El Gobierno fija un cupo de solicitudes de tarjeta de empleado en cada embajada, así que compruebe el cupo donde vaya a solicitarla. En la embajada de Hanói, por ejemplo, el cupo es de 200 solicitudes al año, todas reservadas al programa de Personal Clave y Científico (Klíčový a vědecký personál). Los ciudadanos de los países de la UE y de Suiza en general no necesitan permiso de trabajo; la vía descrita arriba es para otras nacionalidades. Un familiar con un permiso de residencia de larga duración por reagrupación familiar con un extranjero que tiene residencia permanente o un permiso de residencia de larga duración válido, como una tarjeta de empleado, no necesita permiso de trabajo ni tarjeta de empleado propios (artículo 98, letra l, de la Ley de Empleo).",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-fees": {
+        "en_sha256": "5642c3c8a3597c991f1e01f3f482a49a7c79ac15ce7332fc43f8ccce61624b60",
+        "text": "En una embajada checa, la solicitud de un visado de larga duración cuesta 2500 Kč, o 5000 Kč si es por negocios, y la solicitud de una tarjeta de empleado cuesta 5000 Kč. Reservar una cita para una solicitud de visado o residencia de larga duración cuesta 1000 Kč. Una solicitud de permiso de residencia presentada en la República Checa cuesta 2500 Kč. La tasa habitual del visado Schengen para adultos según el Código de visados de la UE es de 90 EUR.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-visit": {
+        "en_sha256": "50f9c37b7e88658566aedc1ccdd61dd82552ce205e14ab80eb231ce6589f05a5",
+        "text": "Bélgica forma parte del espacio Schengen. Los nacionales de países incluidos en la lista de visados de la UE necesitan un visado Schengen (tipo C) para una estancia corta de hasta 90 días en cualquier período de 180 días, contados en todo el espacio Schengen; los nacionales de países exentos de visado pueden permanecer el mismo período sin visado. Solicítelo a Bélgica solo si es su destino principal. Rellene el formulario en línea y luego pida cita y presente la solicitud en persona donde la misión belga para su país recibe las solicitudes, a menudo un centro de visados gestionado por VFS. A algunos solicitantes también se les cita a una entrevista en la embajada o el consulado. Una estancia corta no permite el trabajo remunerado. Desde el 10 de abril de 2026, el Sistema de Entradas y Salidas de la UE (SES; en inglés, Entry/Exit System, EES) registra las huellas dactilares y una imagen facial de la mayoría de los viajeros de fuera de la UE que realizan estancias cortas, en la frontera exterior de Schengen, tengan o no visado. La autorización de viaje ETIAS (en español, SEIAV) para los viajeros exentos de visado aún no está en funcionamiento, y la UE anunciará su fecha de entrada en funcionamiento con meses de antelación.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-business": {
+        "en_sha256": "16c6d4cde2f15cc69f91b78c625c1d73ac23a6ddc423a179c8da2fe05541e69c",
+        "text": "Si su nacionalidad necesita visado Schengen, solicite un visado de negocios para reuniones, ferias y congresos. Necesita una invitación de la empresa belga en la que consten el motivo, las fechas y quién paga el viaje y el alojamiento, una carta de su empleador en su país de origen con pruebas de su actividad, y pruebas de relaciones comerciales anteriores con la empresa belga. También necesita extractos bancarios de al menos 3 meses y un seguro de viaje de al menos 30 000 EUR. Presente la solicitud al menos 3 semanas, y no más de 6 meses, antes del viaje. El trabajo remunerado suele requerir una autorización de trabajo de la Región (autorisation de travail / arbeidsvergunning). Solo algunas misiones cortas de hasta 90 días están exentas, así que la empresa de acogida debe comprobarlo antes.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-search": {
+        "en_sha256": "72532efe6b26b6705231a31aa1de1091be8d2245f98478705db3cece59b041b1",
+        "text": "La lista de visados de la embajada no incluye un visado para buscar empleo, y un visado de corta duración no permite trabajar. Puede asistir a entrevistas o reuniones con un visado Schengen, pero el empleador debe obtener la autorización de trabajo antes de que empiece. Tras titularse en un centro de educación superior belga, puede pedir que se prorrogue su estancia hasta 12 meses para buscar trabajo o crear una empresa, con vistas a un permiso de residencia como empleado o trabajador por cuenta propia.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-transit": {
+        "en_sha256": "b1efcf65de93b1b5349d6d6e771e6ac91db870e344b24c6c36a1629220671cbb",
+        "text": "Bélgica aplica las normas de la UE sobre visados de tránsito aeroportuario. Solo las nacionalidades que figuran en la lista común de la UE necesitan visado de tránsito aeroportuario, pero un Estado Schengen puede añadir otras, así que consulte con la embajada o con su compañía aérea antes de volar. Un visado de tránsito aeroportuario solo permite permanecer en la zona de tránsito internacional. Si sale de ella, por ejemplo para cambiar de aeropuerto o recoger el equipaje, debe cumplir las condiciones de entrada en el espacio Schengen que se aplican a su nacionalidad, lo que puede exigir un visado Schengen.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-study": {
+        "en_sha256": "1f9a340b52500ef4d8e7b1227d60bfb59e5d36c5e0c8258d3fcc79d68102adf1",
+        "text": "Los estudios de más de 90 días requieren un visado de larga duración (tipo D). Para una universidad o un centro de educación superior reconocidos necesita prueba de matrícula o admisión, su título y prueba de medios económicos: una beca, una cuenta bloqueada o el compromiso firmado de un garante (anexo 32). También necesita un seguro médico de al menos 30 000 EUR para los primeros 3 meses, un certificado médico de un médico reconocido por la embajada y, a partir de los 18 años, un certificado de antecedentes penales de menos de 6 meses, traducido y legalizado. Su pasaporte debe ser válido al menos 12 meses después de la estancia prevista. Los estudiantes pueden trabajar hasta 20 horas semanales durante el curso, y sin límite semanal en las vacaciones escolares, siempre que el trabajo no interfiera con los estudios.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-work": {
+        "en_sha256": "af1055ee996ef6b148375f150b36a49e55dfee37c07a12071dcb40e964904a14",
+        "text": "Para trabajos de más de 90 días, el empleador solicita a la Región donde usted trabajará principalmente un permiso único (permis unique / gecombineerde vergunning), que cubre el trabajo y la residencia. Desde el 4 de mayo de 2026, estas solicitudes se presentan a través del portal federal de ventanilla única. Algunas misiones cortas de hasta 90 días, y las personas cuya situación de residencia ya les permite trabajar, están exentas. Solicite el visado de larga duración solo después de que se concedan los permisos de trabajo y residencia, con una copia de la decisión (anexo 46 o 47). Su pasaporte debe ser válido al menos 12 meses después de su estancia. En los 8 días siguientes a su llegada, inscríbase en el ayuntamiento (commune / gemeente) de su lugar de residencia. Los titulares de la tarjeta azul UE, los trabajadores trasladados dentro de una empresa, los investigadores y los trabajadores por cuenta propia siguen otras vías. Las personas admitidas por reagrupación familiar están entre aquellas cuyo documento de residencia les permite trabajar sin autorización de trabajo de la Región (Real Decreto de 2 de septiembre de 2018; arrêté royal / koninklijk besluit); obtienen ese documento en su ayuntamiento.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-fees": {
+        "en_sha256": "a05e35d7176502d51f1352b3eaa1cd1edd224016c2b960db97e83407a4e6aa4c",
+        "text": "La tasa común del visado Schengen es de 90 EUR, o 45 EUR para niños de 6 a 12 años, y las misiones pueden cobrarla en moneda local; la Embajada de Bélgica en Hanói, por ejemplo, indica estos importes desde el 1 de octubre de 2026. Los menores de 6 años no pagan. En esa embajada, un visado de larga duración cuesta 250 EUR, y los becarios de una organización belga o internacional no pagan. Muchas solicitudes de larga duración también requieren una contribución aparte que se paga a la Oficina de Extranjería de Bélgica (Office des étrangers / Dienst Vreemdelingenzaken); el justificante de pago debe adjuntarse a la solicitud. Ninguna de las dos se reembolsa si se deniega el visado. Compruebe los importes vigentes antes de pagar.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-visit": {
+        "en_sha256": "81d3a54aa18c874cc03c7e54b2eb2d49ebaeb51d9d1e01c47e13066ececd4b55",
+        "text": "Los visitantes normalmente necesitan una autorización de categoría B-2 o B-1/B-2, o una exención de visado aplicable. Los titulares de pasaportes del Programa de Exención de Visados (Visa Waiver Program) que cumplan los requisitos pueden visitar el país hasta 90 días con una autorización ESTA aprobada; el historial de viajes y la doble nacionalidad pueden afectar a la elegibilidad. Los ciudadanos de Canadá y de las Bermudas tienen exenciones propias. En una admisión con estatus B, la estancia la determina la fecha del registro de admisión (I-94), no la fecha de caducidad del visado. Las restricciones por nacionalidad y por tipo de documento de la Proclamación 10998, vigente desde el 1 de enero de 2026, pueden impedir la expedición del visado o la entrada, con excepciones limitadas. Consulte el aviso oficial de restricciones y el consulado antes de reservar.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-business": {
+        "en_sha256": "369ca01f7ff4c891f21324d090e1ce8af4559bc99b0d28d5ebc5555c71165336",
+        "text": "El estatus B-1 y los viajes de negocios que cumplan los requisitos del Programa de Exención de Visados permiten actividades como consultas de negocios, negociaciones y reuniones profesionales, pero no un empleo productivo ordinario en Estados Unidos. Puede aplicarse una excepción limitada a ciertas actividades especializadas; compruebe que la actividad prevista se ajusta a las indicaciones oficiales sobre el B-1 y a su estatus de admisión. Un visado de negocios no otorga autorización para trabajar en el país.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-search": {
+        "en_sha256": "8cf54cd47cb65133d08b7565c727cbf328973496c9121c6991535f98f7e8bab0",
+        "text": "Las indicaciones del USCIS sobre el estatus B-1/B-2 señalan que buscar empleo y asistir a entrevistas son actividades permitidas. Esto no autoriza a empezar a trabajar ni garantiza la admisión inicial o un cambio de estatus. Declare con exactitud el motivo del viaje. Antes de comenzar un empleo ordinario, la petición exigida y el cambio de estatus deben estar aprobados y en vigor, o el solicitante debe salir del país y ser admitido en la categoría adecuada con autorización de trabajo. Los visitantes del Programa de Exención de Visados por lo general no pueden prorrogar ni cambiar su estatus; no dé por hecho que el procedimiento del estatus B se les aplica. Compruebe las restricciones según la nacionalidad y consulte su caso con el consulado.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-transit": {
+        "en_sha256": "9a213ab2e7921482a3cde3b841ac4908f8aa2731c9f9618848a982e439712552",
+        "text": "Los viajeros internacionales que hacen escala en Estados Unidos en general necesitan un permiso de entrada adecuado incluso para el tránsito. Un visado C cubre el viaje de continuación ininterrumpido que cumpla los requisitos, no una visita turística ni un trabajo. En algunos casos puede bastar un visado B válido, una admisión con ESTA o en el Programa de Exención de Visados, o una exención por nacionalidad. Los ciudadanos de Canadá y de las Bermudas en general están exentos del visado de tránsito. La estancia la determinan las condiciones reales de admisión y el itinerario de continuación; consulte con la compañía aérea y el consulado antes de volar.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-study": {
+        "en_sha256": "5e942e66fac3fa5969ae67dbf7cac60532b7d172ee6acbcbe0efcb66ebfa371f",
+        "text": "Los estudios académicos a tiempo completo suelen requerir el estatus F; los estudios de formación profesional suelen usar el estatus M. Un centro autorizado entrega el formulario I-20 tras el registro obligatorio en SEVIS. La admisión y el mantenimiento del estatus determinan la estancia permitida. Los estudiantes F-1 que cumplan los requisitos pueden trabajar en el campus con la autorización del centro y dentro de los límites aplicables, normalmente hasta 20 horas semanales durante el curso; el empleo fuera del campus necesita una autorización específica, como CPT u OPT. El trabajo con estatus M-1 está más restringido. No utilice un visado de visitante para cursar una carrera ni para trabajar sin restricciones. Compruebe las restricciones por nacionalidad antes de presentar la solicitud.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-work": {
+        "en_sha256": "93496497168b9655f7bd1c20291a1f0661b9eaf762706a0e27ce5f4c952e23c4",
+        "text": "Quienes no tienen ya derecho a trabajar en Estados Unidos necesitan una categoría con autorización de empleo u otra autorización aplicable. Muchas vías temporales patrocinadas por un empleador (por ejemplo, H o L) exigen que el empleador obtenga la certificación laboral o la aprobación de condiciones laborales que corresponda y presente una petición ante el USCIS antes de que el trabajador solicite el visado. Los requisitos varían según la categoría, la nacionalidad, el empleador y el puesto; algunas categorías tienen restricciones o cargos adicionales. La categoría aprobada y el registro de admisión determinan la duración y el trabajo permitido. No empiece a trabajar solo porque se haya presentado una petición o se haya publicado una vacante. Consulte las instrucciones consulares y del USCIS para la categoría concreta. Los familiares no comparten automáticamente el derecho a trabajar del trabajador. Los cónyuges con estatus L-2 están autorizados a trabajar en virtud de su estatus (en inglés, «employment authorized incident to status»), y un registro I-94 con la anotación L-2S es prueba válida. El estatus H-4 no permite trabajar por sí solo; el cónyuge H-4 de un trabajador H-1B solo puede solicitar un documento de autorización de empleo (EAD, Employment Authorization Document) si el trabajador H-1B tiene una petición de inmigrante aprobada (formulario I-140) o una prórroga de estancia H-1B según la ley AC21.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-fees": {
+        "en_sha256": "0c79e09d6bbed1fd9316e9061802882622738735f536d6dafa39e8de3c8fa793",
+        "text": "El Departamento de Estado indica tasas estándar no reembolsables de tramitación de solicitudes de visado de 185 USD para los visados B, C-1 y F/M, y de 205 USD para muchas categorías de visado de trabajador temporal basadas en una petición. Son tasas de tramitación consular, no el coste total. Pueden aplicarse cargos de ESTA, SEVIS, la petición, reciprocidad, fianza u otros propios de cada categoría. Consulte la tabla oficial de tasas vigente y las instrucciones del consulado antes de pagar; nunca pague por una aprobación garantizada.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      }
+    },
+    "fr": {
+      "se-visit": {
+        "en_sha256": "bbddf91da59f9b3b902a1f54dc60988ad53ca109e9e4ed8635c0c32e4b71d1e6",
+        "text": "La Suède fait partie de l'espace Schengen. La nationalité, le passeport, les droits de séjour et le motif du voyage déterminent les conditions d'entrée. Les courts séjours sont en général décomptés de la limite commune de 90 jours sur toute période de 180 jours, sous réserve du visa et de la décision prise à la frontière. L'Agence des migrations (Migrationsverket) indique 700 SEK par jour comme montant normal de ressources pour les visiteurs, avec des réductions ou garanties lorsque les conditions sont remplies. Les demandeurs de visa doivent normalement avoir une assurance médicale de voyage couvrant 30 000 EUR. Les séjours de plus de 90 jours exigent en général un titre de séjour de visiteur. Consultez la liste officielle des nationalités et la représentation compétente. Une autorisation de visite ne donne pas un droit général de travailler. Depuis le 10 avril 2026, le système d'entrée/de sortie de l'UE (EES, Entry/Exit System) enregistre les empreintes digitales et une image faciale de la plupart des voyageurs non ressortissants de l'UE en court séjour, à la frontière extérieure de Schengen, qu'ils aient ou non un visa. L'autorisation de voyage ETIAS, destinée aux voyageurs exemptés de visa, n'est pas encore en service, et l'UE annoncera sa date de mise en service plusieurs mois à l'avance.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-business": {
+        "en_sha256": "361bd4a2bab9a6d0e28d29637b7a0c9dbcf0b0d1112d0e455aa6cdd791f58d4a",
+        "text": "Les courts voyages d'affaires peuvent comprendre des réunions et des conférences, avec des justificatifs du motif réel et une invitation adaptée. Il existe des dispenses précises de permis de travail (arbetstillstånd) pour une formation interne remplissant les conditions au sein d'un groupe international ou pour des tâches liées à une opération commerciale, jusqu'à trois mois sur une période de douze mois pour ces catégories. Ces exceptions limitées ne valent pas autorisation générale de travailler sur place. Vérifiez la dispense exacte et les conditions d'entrée avant d'effectuer tout travail.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-search": {
+        "en_sha256": "ee6f995a8306005f6a6812722ea3cc655b4a952f91dd8491154361eb8517325c",
+        "text": "Les candidats hautement qualifiés qui se trouvent hors de Suède peuvent demander un titre de séjour pour chercher un emploi ou étudier la création d'une entreprise. Il faut un diplôme de deuxième cycle ou d'un niveau supérieur équivalent remplissant les conditions, des ressources équivalant normalement à 13 000 SEK par mois plus le voyage de retour, et une assurance maladie complète ; le titre dure au maximum neuf mois. Les diplômés en Suède qui remplissent les conditions peuvent le demander avant l'expiration de leur titre actuel : jusqu'à un an après des études de licence ou de master, ou d'un an à 18 mois après un doctorat. Une exception limitée permet de déposer la demande sur place si vous êtes entré(e) précisément pour rencontrer un employeur d'un métier en pénurie qui a un besoin urgent de vos compétences. Elle ne couvre pas les touristes qui trouvent simplement un emploi. Obtenez l'autorisation requise avant de travailler.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-transit": {
+        "en_sha256": "0b0480cbbead3af9e2da1f3ea30b96671393c0b14effb9c84734668705d7d904",
+        "text": "Certaines nationalités ont besoin d'un visa de transit aéroportuaire même pour une correspondance sans quitter la zone internationale de transit. Le code des visas de l'UE prévoit des exemptions précises, et les États membres peuvent imposer des exigences supplémentaires. Un visa de transit aéroportuaire n'autorise pas l'entrée dans l'espace Schengen. Récupérer ses bagages après le contrôle d'immigration, quitter la zone de transit ou prendre une correspondance vers un autre aéroport Schengen peut exiger une autorisation d'entrée. Vérifiez votre itinéraire, votre passeport et vos documents de séjour ou de visa auprès de la représentation suédoise et du transporteur.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-study": {
+        "en_sha256": "4ba1662981bb44bed6e196e10e50a46b04a3659b85275a146aab033482d26c77",
+        "text": "Pour des études supérieures de longue durée, les candidats non ressortissants de l'UE/EEE ont en général besoin d'un titre de séjour accordé avant le voyage, d'une admission définitive à des études à temps plein en présentiel, du paiement des frais de scolarité applicables, de ressources et d'une assurance. L'exigence de ressources est de 18 % du montant de base des prix (prisbasbelopp) par mois : 10 656 SEK pour les demandes déposées en 2026 et 10 728 SEK pour les demandes déposées à partir du 1er janvier 2027, avec des réductions si le logement ou les repas sont gratuits. Les titres de séjour pour études de premier ou deuxième cycle décidés à partir du 11 juin 2026 limitent normalement le travail à 15 heures par semaine pendant les semestres, avec des exceptions de juin à août et pour un travail lié à l'établissement ou au cursus remplissant les conditions. Pour le reste de la durée d'un titre valide, la limite peut aussi être levée si vous avez achevé un programme d'enseignement supérieur équivalant à au moins deux semestres, si vous détenez un diplôme ou une attestation de fin d'études et si vous ne demandez pas d'autre titre pour étudier en dessous du niveau du doctorat. Avoir suivi deux semestres d'un programme inachevé ne suffit pas. Les titres plus anciens conservent les conditions antérieures jusqu'à l'octroi d'une prolongation. Les règles sur la progression des études et la déclaration d'adresse ont aussi changé. Vérifiez les conditions du programme et celles de votre titre.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-work": {
+        "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
+        "text": "Les travailleurs non ressortissants de l'UE/EEE ont en général besoin d'une autorisation pour l'emploi avant de commencer, sauf dispense. La voie ordinaire pour les salariés exige un contrat signé, des conditions conformes à la branche ou à la convention collective et des assurances souscrites par l'employeur. L'employeur publie normalement l'offre pendant au moins dix jours en Suède, dans l'UE/EEE et en Suisse avant de signer et de lancer la demande. Un permis peut durer jusqu'à deux ans, dans la limite du contrat et du passeport. La règle générale de salaire a changé le 1er juin 2026 ; la période transitoire pour le renouvellement des anciens permis a pris fin le 1er décembre 2026. Pour les demandes déposées à partir du 16 juin 2026 soumises à la nouvelle exigence, le plancher normal est de 90 % du salaire médian (34 470 SEK par mois) ; les groupes dispensés remplissant les conditions doivent en général atteindre 75 % (28 725 SEK). Le salaire d'usage peut être plus élevé. Les cueilleurs de baies sauvages et les assistants personnels sont exclus de la voie ordinaire. Vérifiez le salaire en vigueur, le métier, les exceptions applicables et les règles selon la date. Une offre d'emploi seule ne vaut pas parrainage. Les proches d'une personne titulaire d'un permis de salarié ou de travailleur indépendant obtiennent un permis de travail pour toute la durée de leur titre de séjour ; cela vaut pour les adultes et pour les enfants qui atteignent au moins l'âge de 16 ans au cours de l'année civile. De nouvelles règles s'appliquent aux membres de la famille depuis le 1er octobre 2026.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-fees": {
+        "en_sha256": "3623bb3face8bba4c67325579851ef9eaf000a2ef66a5cb4d00bbb20194a5628",
+        "text": "L'Agence des migrations (Migrationsverket) indique 90 EUR pour une demande ordinaire de visa Schengen pour adulte, 1 500 SEK pour un titre de séjour de visiteur ou d'études supérieures pour adulte, et 2 200 SEK pour le permis ordinaire de salarié ou le permis de recherche d'emploi pour personne hautement qualifiée résidant à l'étranger. Des exemptions selon la nationalité ou le programme, des tarifs réduits et d'autres frais de permis peuvent s'appliquer. Vérifiez le tarif de transit et les frais de service de la représentation compétente, ainsi que le montant actuel des frais de demande. En cas de refus, les frais ne sont en général pas remboursés.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-visit": {
+        "en_sha256": "04c5b5879cee171127343a0cc5833b03fa3090133605d96dfe996f53fa9f9555",
+        "text": "La République tchèque fait partie de l'espace Schengen. Les ressortissants des pays figurant sur la liste des visas de l'UE ont besoin d'un visa Schengen pour un court séjour ; les ressortissants des pays exemptés de visa, non. La limite habituelle est de 90 jours sur toute période de 180 jours dans l'ensemble de l'espace Schengen, et non de 90 jours dans chaque pays. La loi tchèque ne permet à un étranger de travailler qu'avec une carte d'employé (zaměstnanecká karta), une carte bleue européenne ou un permis de travail (povolení k zaměstnání), sauf dispense ; un séjour touristique ne vaut donc pas autorisation de travailler. Depuis le 10 avril 2026, le système d'entrée/de sortie de l'UE (EES, Entry/Exit System) enregistre les empreintes digitales et une image faciale de la plupart des voyageurs non ressortissants de l'UE en court séjour, à la frontière extérieure de Schengen, qu'ils aient ou non un visa. L'autorisation de voyage ETIAS, destinée aux voyageurs exemptés de visa, n'est pas encore en service, et l'UE annoncera sa date de mise en service plusieurs mois à l'avance.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-business": {
+        "en_sha256": "2f72a16ef35fd99ff86978f628670a2ba2f61baeb2414005f8278de05098d069",
+        "text": "Certains travaux de courte durée ne nécessitent pas de permis s'ils ne dépassent pas 7 jours consécutifs ou 30 jours au total sur une année civile. Cela concerne les artistes interprètes, les enseignants, les universitaires, les scientifiques participant à une réunion scientifique, les élèves et étudiants de moins de 26 ans, les sportifs, ainsi que les personnes qui livrent des biens ou fournissent des services, installent des biens ou effectuent des travaux de garantie et de réparation dans le cadre d'un contrat commercial. Tout autre travail rémunéré pour un employeur tchèque exige une carte d'employé ou un permis de travail.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-search": {
+        "en_sha256": "5b3aa67f8509ed70a1a25a6720f6db9a61deff75460a6827d59db385ed75e0d7",
+        "text": "La loi tchèque ne prévoit pas de visa général de recherche d'emploi. Un diplômé qui détenait un titre de séjour de longue durée pour des études universitaires peut demander, à la fin de ses études, un titre de séjour de longue durée pour chercher un emploi ou créer une entreprise, délivré pour 9 mois. Les diplômés d'un lycée, d'un établissement d'enseignement supérieur professionnel ou d'une université tchèques n'ont pas besoin de permis de travail ni de carte d'employé.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-transit": {
+        "en_sha256": "8f300f2e64555af8b34c4c746b3d07b89dc79020b42db840af6286d44f4e3007",
+        "text": "Seules les nationalités figurant sur la liste commune de l'UE ont besoin d'un visa de transit aéroportuaire, mais un État Schengen peut en ajouter d'autres. Si vous quittez la zone internationale de transit, par exemple pour récupérer vos bagages ou prendre un vol vers un autre aéroport Schengen, vous devez remplir les conditions d'entrée dans l'espace Schengen applicables à votre nationalité, ce qui peut impliquer un visa Schengen. Renseignez-vous auprès de votre compagnie aérienne et de l'ambassade tchèque avant de partir.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-study": {
+        "en_sha256": "025aaaaa81dfd7b358ca8e8fa061529aa79ded5bcd8035a28c9317f273cbfb6f",
+        "text": "Les études dans un programme universitaire accrédité constituent un motif d'études pour un visa ou un titre de séjour de longue durée. Les étudiants à temps plein des universités, ainsi que les élèves en formation de jour des lycées, conservatoires et établissements d'enseignement supérieur professionnel, peuvent travailler sans permis de travail ni carte d'employé, y compris pendant les vacances scolaires. Après l'obtention du diplôme, aucun permis n'est nécessaire non plus.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-work": {
+        "en_sha256": "49c357d452ecbea044c2a292b4b33421dc5b3dfe16896db28ba442cce7ca94b7",
+        "text": "La voie habituelle est la carte d'employé (zaměstnanecká karta), demandée à l'ambassade tchèque pour un poste inscrit au registre central des offres ouvertes aux titulaires de la carte d'employé. Le contrat doit prévoir au moins le salaire minimum mensuel pour au moins 15 heures par semaine. La carte dure aussi longtemps que le contrat, dans la limite de 2 ans. Dans la plupart des cas, vous ne pouvez changer d'employeur qu'après 6 mois, et vous devez en informer le ministère de l'Intérieur au moins 30 jours à l'avance. Le gouvernement plafonne le nombre de demandes de carte d'employé dans chaque ambassade ; vérifiez donc le plafond là où vous déposeriez votre demande. À l'ambassade de Hanoï, par exemple, le plafond est de 200 demandes par an, toutes réservées au programme Personnel clé et scientifique (Klíčový a vědecký personál). Les citoyens des pays de l'UE et de la Suisse n'ont en général pas besoin d'autorisation de travail ; la procédure ci-dessus concerne les autres nationalités. Un membre de la famille titulaire d'un titre de séjour de longue durée pour regroupement familial avec un étranger qui détient un titre de séjour permanent ou un titre de séjour de longue durée valide, comme une carte d'employé, n'a pas besoin de son propre permis de travail ni de sa propre carte d'employé (article 98, point l, de la loi sur l'emploi).",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-fees": {
+        "en_sha256": "5642c3c8a3597c991f1e01f3f482a49a7c79ac15ce7332fc43f8ccce61624b60",
+        "text": "Dans une ambassade tchèque, une demande de visa de longue durée coûte 2 500 Kč, ou 5 000 Kč pour un motif d'affaires, et une demande de carte d'employé coûte 5 000 Kč. La prise de rendez-vous pour une demande de visa ou de séjour de longue durée coûte 1 000 Kč. Une demande de titre de séjour déposée en République tchèque coûte 2 500 Kč. Les frais habituels de visa Schengen pour adulte selon le code des visas de l'UE sont de 90 EUR.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-visit": {
+        "en_sha256": "50f9c37b7e88658566aedc1ccdd61dd82552ce205e14ab80eb231ce6589f05a5",
+        "text": "La Belgique fait partie de l'espace Schengen. Les ressortissants des pays figurant sur la liste des visas de l'UE ont besoin d'un visa Schengen (type C) pour un court séjour de 90 jours au maximum sur toute période de 180 jours, décomptés dans l'ensemble de l'espace Schengen ; les ressortissants des pays exemptés de visa peuvent séjourner pendant la même durée sans visa. Adressez votre demande à la Belgique uniquement si elle est votre destination principale. Remplissez le formulaire en ligne, puis prenez rendez-vous et déposez la demande en personne là où la représentation belge pour votre pays reçoit les demandes, souvent un centre de visas géré par VFS. Certains demandeurs sont aussi convoqués à un entretien à l'ambassade ou au consulat. Un court séjour ne permet pas de travail rémunéré. Depuis le 10 avril 2026, le système d'entrée/de sortie de l'UE (EES, Entry/Exit System) enregistre les empreintes digitales et une image faciale de la plupart des voyageurs non ressortissants de l'UE en court séjour, à la frontière extérieure de Schengen, qu'ils aient ou non un visa. L'autorisation de voyage ETIAS, destinée aux voyageurs exemptés de visa, n'est pas encore en service, et l'UE annoncera sa date de mise en service plusieurs mois à l'avance.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-business": {
+        "en_sha256": "16c6d4cde2f15cc69f91b78c625c1d73ac23a6ddc423a179c8da2fe05541e69c",
+        "text": "Si votre nationalité est soumise au visa Schengen, demandez un visa d'affaires pour des réunions, salons et congrès. Il vous faut une invitation de l'entreprise belge précisant le motif, les dates et qui prend en charge le voyage et l'hébergement, une lettre de votre employeur dans votre pays d'origine avec une preuve de son activité, et une preuve de relations commerciales antérieures avec l'entreprise belge. Il vous faut aussi des relevés bancaires d'au moins 3 mois et une assurance voyage d'au moins 30 000 EUR. Déposez la demande au moins 3 semaines, et au plus 6 mois, avant le voyage. Un travail rémunéré exige en général une autorisation de travail délivrée par la Région. Seules certaines missions courtes de 90 jours au maximum en sont dispensées ; l'entreprise d'accueil doit donc vérifier au préalable.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-search": {
+        "en_sha256": "72532efe6b26b6705231a31aa1de1091be8d2245f98478705db3cece59b041b1",
+        "text": "La liste des visas de l'ambassade ne comporte pas de visa de recherche d'emploi, et un visa de court séjour ne permet pas de travailler. Vous pouvez assister à des entretiens ou à des réunions avec un visa Schengen, mais l'employeur doit obtenir l'autorisation de travail avant que vous ne commenciez. Après l'obtention d'un diplôme dans un établissement d'enseignement supérieur belge, vous pouvez demander à prolonger votre séjour jusqu'à 12 mois pour chercher un emploi ou créer une entreprise, en vue d'un titre de séjour de salarié ou d'indépendant.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-transit": {
+        "en_sha256": "b1efcf65de93b1b5349d6d6e771e6ac91db870e344b24c6c36a1629220671cbb",
+        "text": "La Belgique applique les règles de l'UE sur les visas de transit aéroportuaire. Seules les nationalités figurant sur la liste commune de l'UE ont besoin d'un visa de transit aéroportuaire, mais un État Schengen peut en ajouter d'autres ; renseignez-vous donc auprès de l'ambassade ou de votre compagnie aérienne avant de partir. Un visa de transit aéroportuaire permet seulement de rester dans la zone internationale de transit. Si vous en sortez, par exemple pour changer d'aéroport ou récupérer vos bagages, vous devez remplir les conditions d'entrée dans l'espace Schengen applicables à votre nationalité, ce qui peut impliquer un visa Schengen.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-study": {
+        "en_sha256": "1f9a340b52500ef4d8e7b1227d60bfb59e5d36c5e0c8258d3fcc79d68102adf1",
+        "text": "Les études de plus de 90 jours nécessitent un visa de long séjour (type D). Pour une université ou une haute école reconnue, il vous faut une attestation d'inscription ou d'admission, votre diplôme et une preuve de ressources : une bourse, un compte bloqué ou l'engagement de prise en charge signé par un garant (annexe 32). Il vous faut aussi une assurance maladie d'au moins 30 000 EUR pour vos 3 premiers mois, un certificat médical établi par un médecin agréé par l'ambassade et, à partir de 18 ans, un extrait de casier judiciaire de moins de 6 mois, traduit et légalisé. Votre passeport doit être valable au moins 12 mois après la fin du séjour prévu. Les étudiants peuvent travailler jusqu'à 20 heures par semaine pendant l'année académique, et sans limite hebdomadaire pendant les vacances scolaires, à condition que le travail ne nuise pas aux études.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-work": {
+        "en_sha256": "af1055ee996ef6b148375f150b36a49e55dfee37c07a12071dcb40e964904a14",
+        "text": "Pour un travail de plus de 90 jours, l'employeur demande à la Région où vous travaillerez principalement un permis unique, qui couvre à la fois le travail et le séjour. Depuis le 4 mai 2026, ces demandes se font par le guichet unique fédéral en ligne. Certaines missions courtes de 90 jours au maximum, ainsi que les personnes dont le statut de séjour permet déjà de travailler, en sont dispensées. Ne demandez le visa de long séjour qu'après l'octroi des autorisations de travail et de séjour, avec une copie de la décision (annexe 46 ou 47). Votre passeport doit être valable au moins 12 mois après la fin de votre séjour. Dans les 8 jours suivant votre arrivée, inscrivez-vous auprès de la commune où vous habitez. Les titulaires d'une carte bleue européenne, les travailleurs faisant l'objet d'un transfert temporaire intragroupe, les chercheurs et les indépendants suivent d'autres procédures. Les personnes admises au titre du regroupement familial font partie de celles dont le document de séjour permet de travailler sans autorisation de travail de la Région (arrêté royal du 2 septembre 2018) ; elles obtiennent ce document auprès de leur commune.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-fees": {
+        "en_sha256": "a05e35d7176502d51f1352b3eaa1cd1edd224016c2b960db97e83407a4e6aa4c",
+        "text": "Les frais communs de visa Schengen sont de 90 EUR, ou 45 EUR pour les enfants de 6 à 12 ans, et les représentations peuvent les percevoir en monnaie locale ; l'ambassade de Belgique à Hanoï, par exemple, indique ces montants depuis le 1er octobre 2026. Les enfants de moins de 6 ans ne paient rien. Dans cette ambassade, un visa de long séjour coûte 250 EUR, et les boursiers d'une organisation belge ou internationale ne paient rien. De nombreuses demandes de long séjour exigent aussi une redevance distincte payée à l'Office des étrangers en Belgique, avec la preuve de paiement jointe à la demande. Aucun de ces montants n'est remboursé en cas de refus du visa. Vérifiez les montants en vigueur avant de payer.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-visit": {
+        "en_sha256": "81d3a54aa18c874cc03c7e54b2eb2d49ebaeb51d9d1e01c47e13066ececd4b55",
+        "text": "Les visiteurs ont normalement besoin d'une autorisation de catégorie B-2 ou B-1/B-2, ou d'une exemption de visa applicable. Les titulaires d'un passeport du programme d'exemption de visa (Visa Waiver Program) qui remplissent les conditions peuvent séjourner jusqu'à 90 jours avec une autorisation ESTA approuvée ; l'historique de voyage et la double nationalité peuvent avoir une incidence sur l'éligibilité. Les citoyens du Canada et des Bermudes bénéficient d'exemptions distinctes. Pour une admission en statut B, c'est la date inscrite sur le relevé d'admission (I-94) qui détermine la durée du séjour, et non la date d'expiration du visa. Les restrictions liées à la nationalité et au type de document prévues par la proclamation 10998, en vigueur depuis le 1er janvier 2026, peuvent empêcher la délivrance du visa ou l'entrée, avec des exceptions limitées. Consultez l'avis officiel de restrictions et le consulat avant de réserver.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-business": {
+        "en_sha256": "369ca01f7ff4c891f21324d090e1ce8af4559bc99b0d28d5ebc5555c71165336",
+        "text": "Le statut B-1 et les voyages d'affaires remplissant les conditions du programme d'exemption de visa permettent des activités telles que des consultations d'affaires, des négociations et des réunions professionnelles, mais pas un emploi productif ordinaire aux États-Unis. Une exception limitée peut s'appliquer à certaines activités spécialisées ; vérifiez que l'activité prévue correspond aux indications officielles sur le B-1 et à votre statut d'admission. Un visa d'affaires ne confère pas d'autorisation de travailler sur place.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-search": {
+        "en_sha256": "8cf54cd47cb65133d08b7565c727cbf328973496c9121c6991535f98f7e8bab0",
+        "text": "Les indications de l'USCIS sur le statut B-1/B-2 précisent que chercher un emploi et passer des entretiens sont des activités permises. Cela n'autorise pas à commencer un emploi et ne garantit ni l'admission initiale ni un changement de statut. Déclarez avec exactitude le motif du voyage. Avant le début d'un emploi ordinaire, la pétition requise et le changement de statut doivent être approuvés et effectifs, ou le demandeur doit quitter le pays et être admis dans la catégorie appropriée autorisant le travail. Les visiteurs du programme d'exemption de visa ne peuvent en général ni prolonger ni changer de statut ; ne présumez pas que la procédure du statut B s'applique à eux. Vérifiez les restrictions liées à la nationalité et interrogez le consulat sur votre situation.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-transit": {
+        "en_sha256": "9a213ab2e7921482a3cde3b841ac4908f8aa2731c9f9618848a982e439712552",
+        "text": "Les voyageurs internationaux en correspondance aux États-Unis ont en général besoin d'une autorisation d'entrée appropriée, même pour un simple transit. Un visa C couvre un voyage de continuation ininterrompu remplissant les conditions, et non une visite touristique ou un travail. Un visa B valide, une admission avec ESTA ou au titre du programme d'exemption de visa, ou une exemption liée à la nationalité peuvent suffire dans certains cas. Les citoyens du Canada et des Bermudes sont en général exemptés de visa de transit. Ce sont les conditions réelles d'admission et l'itinéraire de continuation qui déterminent le séjour ; renseignez-vous auprès de la compagnie aérienne et du consulat avant de partir.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-study": {
+        "en_sha256": "5e942e66fac3fa5969ae67dbf7cac60532b7d172ee6acbcbe0efcb66ebfa371f",
+        "text": "Les études académiques à temps plein exigent en général le statut F ; les formations professionnelles relèvent en général du statut M. Un établissement agréé délivre le formulaire I-20 après l'enregistrement obligatoire dans SEVIS. L'admission et le maintien du statut déterminent la durée de séjour autorisée. Les étudiants F-1 remplissant les conditions peuvent travailler sur le campus avec l'autorisation de l'établissement et dans les limites applicables, en général jusqu'à 20 heures par semaine pendant les cours ; un emploi hors campus exige une autorisation spécifique, comme le CPT ou l'OPT. Le travail en statut M-1 est plus restreint. Ne comptez pas sur un visa de visiteur pour suivre un cursus diplômant ou travailler sans restriction. Vérifiez les éventuelles restrictions liées à la nationalité avant de déposer votre demande.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-work": {
+        "en_sha256": "93496497168b9655f7bd1c20291a1f0661b9eaf762706a0e27ce5f4c952e23c4",
+        "text": "Les candidats qui n'ont pas déjà le droit de travailler aux États-Unis ont besoin d'une catégorie autorisant l'emploi ou d'une autre autorisation applicable. De nombreuses voies temporaires parrainées par un employeur (par exemple H ou L) exigent que l'employeur obtienne la certification de travail ou l'approbation des conditions de travail requise et dépose une pétition auprès de l'USCIS avant que le travailleur ne demande le visa. Les conditions varient selon la catégorie, la nationalité, l'employeur et le poste ; certaines catégories comportent des restrictions ou des frais supplémentaires. La catégorie approuvée et le relevé d'admission déterminent la durée et le travail autorisé. Ne commencez pas à travailler simplement parce qu'une pétition a été déposée ou qu'une offre a été publiée. Consultez les instructions consulaires et de l'USCIS pour la catégorie concernée. Les membres de la famille ne partagent pas automatiquement le droit de travailler du travailleur. Les conjoints en statut L-2 sont autorisés à travailler du fait de leur statut (en anglais, « employment authorized incident to status »), et un relevé I-94 portant la mention L-2S en est une preuve recevable. Le statut H-4 ne permet pas, à lui seul, de travailler ; le conjoint H-4 d'un travailleur H-1B ne peut demander un document d'autorisation de travail (EAD, Employment Authorization Document) que si le travailleur H-1B bénéficie d'une pétition d'immigrant approuvée (formulaire I-140) ou d'une prolongation de séjour H-1B au titre de la loi AC21.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-fees": {
+        "en_sha256": "0c79e09d6bbed1fd9316e9061802882622738735f536d6dafa39e8de3c8fa793",
+        "text": "Le département d'État indique des frais standard non remboursables de traitement des demandes de visa de 185 USD pour les visas B, C-1 et F/M, et de 205 USD pour de nombreuses catégories de visas de travailleur temporaire fondées sur une pétition. Il s'agit de frais de traitement consulaire, et non du coût total. Des frais d'ESTA, de SEVIS, de pétition, de réciprocité, de caution ou d'autres frais propres à chaque catégorie peuvent s'appliquer. Consultez le barème officiel en vigueur et les instructions du consulat avant de payer ; ne payez jamais pour une approbation garantie.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      }
+    }
+  }
 }

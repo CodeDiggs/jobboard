@@ -38,7 +38,8 @@
     "manual": "Manual verification required",
     "partial": "{n} of {total} sections have a reviewed translation; the rest are in English. Use the official sources, which are what counts.",
     "reviewedTranslation": "Reviewed translation",
-    "showEnglish": "Show English"
+    "showEnglish": "Show English",
+    "translatedAll": "Every section here has a reviewed translation. Use the official sources, which are what counts."
   },
   "vi": {
     "directory": "Danh mục thị thực",
@@ -79,7 +80,8 @@
     "manual": "Cần xác minh thủ công",
     "partial": "{n}/{total} mục có bản dịch đã được xem xét; các mục còn lại bằng tiếng Anh. Hãy dùng nguồn chính thức, vì đó là căn cứ.",
     "reviewedTranslation": "Bản dịch đã được xem xét",
-    "showEnglish": "Xem bản tiếng Anh"
+    "showEnglish": "Xem bản tiếng Anh",
+    "translatedAll": "Mọi mục ở đây đều có bản dịch đã được xem xét. Hãy dùng nguồn chính thức, vì đó là căn cứ."
   },
   "cs": {
     "directory": "Přehled víz",
@@ -120,7 +122,8 @@
     "manual": "Nutné ruční ověření",
     "partial": "{n} z {total} oddílů má zkontrolovaný překlad; ostatní jsou v angličtině. Rozhodující jsou oficiální zdroje.",
     "reviewedTranslation": "Zkontrolovaný překlad",
-    "showEnglish": "Zobrazit anglicky"
+    "showEnglish": "Zobrazit anglicky",
+    "translatedAll": "Všechny oddíly zde mají zkontrolovaný překlad. Rozhodující jsou oficiální zdroje."
   },
   "de": {
     "directory": "Visumverzeichnis",
@@ -161,7 +164,8 @@
     "manual": "Manuelle Prüfung erforderlich",
     "partial": "{n} von {total} Abschnitten sind geprüft übersetzt; die übrigen sind auf Englisch. Maßgeblich sind die offiziellen Quellen.",
     "reviewedTranslation": "Geprüfte Übersetzung",
-    "showEnglish": "Englisch anzeigen"
+    "showEnglish": "Englisch anzeigen",
+    "translatedAll": "Alle Abschnitte hier sind geprüft übersetzt. Maßgeblich sind die offiziellen Quellen."
   },
   "es": {
     "directory": "Directorio de visados",
@@ -202,7 +206,8 @@
     "manual": "Se requiere verificación manual",
     "partial": "{n} de {total} secciones tienen una traducción revisada; las demás están en inglés. Lo que cuenta son las fuentes oficiales.",
     "reviewedTranslation": "Traducción revisada",
-    "showEnglish": "Ver en inglés"
+    "showEnglish": "Ver en inglés",
+    "translatedAll": "Todas las secciones tienen una traducción revisada. Lo que cuenta son las fuentes oficiales."
   },
   "fr": {
     "directory": "Répertoire des visas",
@@ -243,7 +248,8 @@
     "manual": "Vérification manuelle nécessaire",
     "partial": "{n} sections sur {total} ont une traduction vérifiée ; les autres sont en anglais. Seules les sources officielles font foi.",
     "reviewedTranslation": "Traduction vérifiée",
-    "showEnglish": "Afficher l'anglais"
+    "showEnglish": "Afficher l'anglais",
+    "translatedAll": "Toutes les sections ont une traduction vérifiée. Seules les sources officielles font foi."
   },
   "ms": {
     "directory": "Direktori visa",
@@ -284,7 +290,8 @@
     "manual": "Pengesahan manual diperlukan",
     "partial": "{n} daripada {total} bahagian mempunyai terjemahan yang telah disemak; selebihnya dalam bahasa Inggeris. Sumber rasmi yang menjadi rujukan.",
     "reviewedTranslation": "Terjemahan yang telah disemak",
-    "showEnglish": "Tunjukkan bahasa Inggeris"
+    "showEnglish": "Tunjukkan bahasa Inggeris",
+    "translatedAll": "Semua bahagian di sini mempunyai terjemahan yang telah disemak. Sumber rasmi yang menjadi rujukan."
   },
   "ja": {
     "directory": "ビザ一覧",
@@ -325,7 +332,8 @@
     "manual": "手動での確認が必要です",
     "partial": "{total}項目中{n}項目は確認済みの翻訳です。その他は英語です。公式情報源が優先されます。",
     "reviewedTranslation": "確認済みの翻訳",
-    "showEnglish": "英語で表示"
+    "showEnglish": "英語で表示",
+    "translatedAll": "すべての項目が確認済みの翻訳です。公式情報源が優先されます。"
   },
   "zh-Hans": {
     "directory": "签证目录",
@@ -366,7 +374,8 @@
     "manual": "需要人工核实",
     "partial": "{total}个部分中有{n}个已有经审核的译文；其余为英文。以官方来源为准。",
     "reviewedTranslation": "经审核的译文",
-    "showEnglish": "显示英文"
+    "showEnglish": "显示英文",
+    "translatedAll": "所有部分均有经审核的译文。以官方来源为准。"
   },
   "zh-Hant": {
     "directory": "簽證目錄",
@@ -407,6 +416,7 @@
     "manual": "需要人工查核",
     "partial": "{total}個部分中有{n}個已有經審核的譯文；其餘為英文。以官方來源為準。",
     "reviewedTranslation": "經審核的譯文",
-    "showEnglish": "顯示英文"
+    "showEnglish": "顯示英文",
+    "translatedAll": "所有部分均有經審核的譯文。以官方來源為準。"
   }
 }
