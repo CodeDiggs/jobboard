@@ -3276,7 +3276,7 @@
     "zh-Hant": "清潔員"
   },
   "Custodial worker": {
-    "cs": "Pracovník úklidu",
+    "cs": "Pracovník úklidu a drobné údržby",
     "de": "Reinigungskraft",
     "es": "Trabajador de limpieza",
     "fr": "Agent d’entretien",
@@ -3284,7 +3284,7 @@
     "vi": "Nhân viên vệ sinh",
     "ja": "清掃作業員",
     "zh-Hans": "保洁人员",
-    "zh-Hant": "清潔人員"
+    "zh-Hant": "清潔工友"
   },
   "Chemist": {
     "cs": "Chemik",
@@ -3309,7 +3309,7 @@
     "zh-Hant": "稽核人員"
   },
   "Accounting technician": {
-    "cs": "Účetní",
+    "cs": "Účetní asistent/ka",
     "de": "Buchhaltungsfachkraft",
     "es": "Técnico contable",
     "fr": "Technicien comptable",
