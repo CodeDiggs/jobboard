@@ -2064,6 +2064,26 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn("us-l2-work", us_work["sources"])
         self.assertIn("L-2S", us_work["text"]["vi"])
 
+    def test_register_time_fields_hold_dates(self):
+        # VISA-20261224-207: records 196-203 were written with guide codes in
+        # their time fields; corrections 205 and 207 supersede those fields.
+        register = Path(__file__).resolve().parents[2] / "docs" / "visa-provenance.jsonl"
+        records = [json.loads(line) for line in register.read_text(encoding="utf-8").splitlines() if line.strip()]
+        corrected = set()
+        for record in records:
+            if record.get("TYPE") == "correction" and "RECORDED_ON" in record.get("ACTION", ""):
+                corrected.update(re.findall(r"VISA-\d{8}-\d{3}", record.get("DERIVED_FROM", "")))
+        date = re.compile(r"\d{4}-\d{2}-\d{2}|Dec(ember)? ?\d{1,2}")
+        for record in records:
+            rid = record["PROVENANCE_ID"]
+            if rid in corrected:
+                continue
+            with self.subTest(record=rid):
+                self.assertRegex(record["RECORDED_ON"], r"^\d{4}-\d{2}-\d{2}$")
+                if record.get("EVENT_TIME") is not None:
+                    self.assertRegex(record["EVENT_TIME"], date)
+        self.assertTrue({"VISA-20261223-%03d" % n for n in range(196, 204)} <= corrected)
+
     def test_guides_serve_applicants_of_every_nationality(self):
         # VISA-20261223-200: guides are for applicants of every nationality.
         # Vietnamese is a display language, not the reader's assumed passport:
