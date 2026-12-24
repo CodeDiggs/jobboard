@@ -1487,7 +1487,7 @@ class VisaDirectoryTests(unittest.TestCase):
         claims = {c["topic"]: c for c in GUIDES["CL"]["claims"]}
         sources = {s["id"]: s for s in GUIDES["CL"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 8)
+        self.assertEqual(len(sources), 9)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -1524,7 +1524,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 8)
+                self.assertEqual(len(rows), 9)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=CL")
             self.assertEqual(response.status_code, 200)
@@ -1859,7 +1859,7 @@ class VisaDirectoryTests(unittest.TestCase):
         # VISA-20261223-192: overseas visa, EUR 60 fee, French work rules.
         gf = {c["topic"]: c for c in GUIDES["GF"]["claims"]}
         self.assertEqual(set(gf), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(GUIDES["GF"]["sources"]), 7)
+        self.assertEqual(len(GUIDES["GF"]["sources"]), 8)
         self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES["GF"]["sources"]))
         for topic, en, vi in (("visit", "not of the Schengen area", "không thuộc khu vực Schengen"),
                               ("visit", "3 months", "3 tháng"),
@@ -2031,7 +2031,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn("Công dân Hoa Kỳ không cần thị thực.", visit["text"]["vi"])
 
     def test_largest_guides_state_family_members_work_rights(self):
-        # VISA-20261223-204: family members' work rights in the largest guides.
+        # VISA-20261223-204 and -206: family members' work rights in the largest guides.
         guides = GUIDES
         expected = {
             "SE": ("granted a permit to work", "se-family-work"),
@@ -2043,6 +2043,16 @@ class VisaDirectoryTests(unittest.TestCase):
             "DE": ("work without restriction once their residence permit", "de-family-work"),
             "NL": ("partners of students may not work", "nl-partner-work"),
             "TW": ("apply directly to the Ministry of Labor", "tw-fp-act"),
+            "LV": ("Article 44(20)", "lv-immigration"),
+            "GF": ("talent-family card", "gf-talent-family"),
+            "MQ": ("talent-family card", "mq-talent-family"),
+            "PR": ("H-4 status does not allow work by itself", "pr-h4-work"),
+            "GU": ("H-4 status does not allow work by itself", "gu-h4-work"),
+            "CL": ("as dependents may take up paid work", "cl-dependent"),
+            "ES": ("Royal Decree 1155/2024, Article 65", "es-regulation"),
+            "NO": ("without a separate work permit", "no-family-work"),
+            "IT": ("Article 30(2)", "it-immigration-act"),
+            "CA": ("at least 16 months left", "ca-family-owp"),
         }
         for code, (phrase, source_id) in expected.items():
             with self.subTest(code=code):
@@ -2139,7 +2149,7 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertNotIn("nl-transit-body", nl)
         self.assertEqual(len(nl), 16)
         no = by_code["NO"]["sources"]
-        self.assertEqual(len(no), 17)
+        self.assertEqual(len(no), 18)
         self.assertEqual({s["id"] for s in no if s.get("monitoring") != "manual"}, {"no-schengen"})
         ca = {s["id"]: s for s in by_code["CA"]["sources"]}
         for source_id in ("ca-regulations", "ca-stay", "ca-business"):

@@ -1152,6 +1152,14 @@
           "Visitor visa",
           "Study permit"
         ]
+      },
+      {
+        "id": "ca-family-owp",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/special-instructions/spouses-dependent-children/eligibility.html",
+        "heading": "IRCC — open work permits for family members of foreign workers: who can apply (modified 12 June 2026)",
+        "anchor": "Who can apply",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -1241,13 +1249,14 @@
         "id": "ca-work",
         "topic": "work",
         "text": {
-          "en": "People without an existing right to work generally need a permit unless a specific exemption applies. For an employer-specific permit, the employer normally supplies a genuine job offer and obtains a positive Labour Market Impact Assessment (LMIA) if required. In many LMIA-exempt cases the employer must submit the offer through the official system and pay the applicable compliance fee before the worker applies. Open permits exist only for eligible categories. Duration and employer, occupation or location conditions depend on the grant. Confirm employer compliance, eligibility and any entry visa or eTA separately. The listing alone is not evidence of sponsorship.",
-          "vi": "Người chưa có quyền làm việc thường cần giấy phép lao động, trừ trường hợp được miễn theo quy định. Đối với giấy phép gắn với doanh nghiệp cụ thể, doanh nghiệp thường phải cung cấp lời mời làm việc có thật và xin kết quả Đánh giá tác động thị trường lao động (LMIA) thuận lợi nếu được yêu cầu. Trong nhiều trường hợp miễn LMIA, doanh nghiệp phải gửi thông tin tuyển dụng qua hệ thống chính thức và đóng phí tuân thủ áp dụng trước khi người lao động nộp hồ sơ. Giấy phép lao động mở chỉ dành cho các diện đủ điều kiện. Thời hạn và điều kiện về doanh nghiệp, nghề hoặc địa điểm tùy giấy phép được cấp. Hãy xác minh việc tuân thủ của doanh nghiệp, điều kiện của mình và thị thực hoặc eTA nhập cảnh cần thiết. Tin tuyển dụng không phải bằng chứng có bảo lãnh."
+          "en": "People without an existing right to work generally need a permit unless a specific exemption applies. For an employer-specific permit, the employer normally supplies a genuine job offer and obtains a positive Labour Market Impact Assessment (LMIA) if required. In many LMIA-exempt cases the employer must submit the offer through the official system and pay the applicable compliance fee before the worker applies. Open permits exist only for eligible categories. Duration and employer, occupation or location conditions depend on the grant. Confirm employer compliance, eligibility and any entry visa or eTA separately. The listing alone is not evidence of sponsorship. Family members of foreign workers can get an open work permit only in set cases. If the worker is not on a pathway to permanent residence, only a spouse or common-law partner can apply, and only if the worker is in a TEER 0 or 1 job or a select TEER 2 or 3 job and the worker's permit has at least 16 months left; dependent children no longer qualify, and families of workers in TEER 4 or 5 jobs cannot get a new open permit. Wider rules apply when the worker is on a pathway to permanent residence.",
+          "vi": "Người chưa có quyền làm việc thường cần giấy phép lao động, trừ trường hợp được miễn theo quy định. Đối với giấy phép gắn với doanh nghiệp cụ thể, doanh nghiệp thường phải cung cấp lời mời làm việc có thật và xin kết quả Đánh giá tác động thị trường lao động (LMIA) thuận lợi nếu được yêu cầu. Trong nhiều trường hợp miễn LMIA, doanh nghiệp phải gửi thông tin tuyển dụng qua hệ thống chính thức và đóng phí tuân thủ áp dụng trước khi người lao động nộp hồ sơ. Giấy phép lao động mở chỉ dành cho các diện đủ điều kiện. Thời hạn và điều kiện về doanh nghiệp, nghề hoặc địa điểm tùy giấy phép được cấp. Hãy xác minh việc tuân thủ của doanh nghiệp, điều kiện của mình và thị thực hoặc eTA nhập cảnh cần thiết. Tin tuyển dụng không phải bằng chứng có bảo lãnh. Thân nhân của lao động nước ngoài chỉ được cấp giấy phép lao động mở trong một số trường hợp nhất định. Nếu người lao động không theo lộ trình thường trú, chỉ vợ, chồng hoặc bạn đời chung sống được nộp đơn, và chỉ khi người lao động làm công việc TEER 0 hoặc 1 hoặc một số công việc TEER 2 hoặc 3 được chọn và giấy phép của người đó còn ít nhất 16 tháng; con phụ thuộc không còn đủ điều kiện, và gia đình của người làm công việc TEER 4 hoặc 5 không được cấp giấy phép mở mới. Quy định rộng hơn áp dụng khi người lao động đang theo lộ trình thường trú."
         },
         "sources": [
           "ca-regulations",
           "ca-employer",
-          "ca-inland"
+          "ca-inland",
+          "ca-family-owp"
         ],
         "locators": {
           "ca-regulations": {
@@ -3365,6 +3374,14 @@
         "anchor": "10 April 2026",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "no-family-work",
+        "url": "https://www.udi.no/en/answer-pages/answers-family-immigration/",
+        "heading": "UDI — frequently asked questions about family immigration (work)",
+        "anchor": "You do not need to apply for a separate work permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -3446,15 +3463,16 @@
         "id": "no-work",
         "topic": "work",
         "text": {
-          "en": "Non-EU/EEA workers generally need a work-authorizing residence permit unless exempt; obtain authorization before beginning, including any specifically approved early-start exception. The ordinary skilled-worker route requires appropriate qualifications, a genuine offer for a role requiring those skills from a specific employer, and normal Norwegian pay and conditions. The position is normally full time; UDI accepts an offer of at least 80%. Occupational recognition may be mandatory. Apply the relevant collective wage rate where one exists. Without a collective agreement, UDI currently lists NOK 545,400 gross annually for jobs requiring a bachelor's degree and NOK 624,700 for master's-level jobs, with a documented normal-local-pay exception. Do not treat these amounts as universal minimum wages. For covered self-filed applications from abroad, the employer confirms the offer to UDI and supplies a four-word code; this is not a work permit. Vocational roles usually receive up to one year at a time; degree-level roles can normally receive up to three years, subject to the decision and circumstances. A vacancy does not establish immigration sponsorship.",
-          "vi": "Người lao động ngoài EU/EEA thường cần giấy phép cư trú cho phép lao động, trừ diện miễn; phải có quyền trước khi bắt đầu, kể cả trường hợp được phê duyệt đi làm sớm. Diện lao động có tay nghề thông thường yêu cầu trình độ phù hợp, lời mời thực sự từ doanh nghiệp cụ thể cho công việc cần kỹ năng đó, cùng mức lương và điều kiện lao động thông thường tại Na Uy. Công việc thường toàn thời gian; UDI chấp nhận lời mời từ 80% thời gian làm việc trở lên. Một số nghề bắt buộc có công nhận chuyên môn. Nếu ngành có thỏa ước tập thể thì áp dụng mức lương theo thỏa ước. Nếu không có thỏa ước, UDI hiện công bố mức lương gộp 545.400 NOK mỗi năm cho công việc cần bằng cử nhân và 624.700 NOK cho công việc cần bằng thạc sĩ, có ngoại lệ khi chứng minh được mức lương thông thường tại địa phương. Đây không phải mức lương tối thiểu chung cho mọi nghề. Với diện tự nộp hồ sơ từ nước ngoài thuộc quy định, doanh nghiệp xác nhận lời mời với UDI và cung cấp mã gồm bốn từ; mã này không phải giấy phép lao động. Công việc cần đào tạo nghề thường được cấp tối đa một năm mỗi lần; công việc cần bằng đại học thường có thể tối đa ba năm, tùy quyết định và hoàn cảnh. Tin tuyển dụng không đồng nghĩa có bảo lãnh nhập cư."
+          "en": "Non-EU/EEA workers generally need a work-authorizing residence permit unless exempt; obtain authorization before beginning, including any specifically approved early-start exception. The ordinary skilled-worker route requires appropriate qualifications, a genuine offer for a role requiring those skills from a specific employer, and normal Norwegian pay and conditions. The position is normally full time; UDI accepts an offer of at least 80%. Occupational recognition may be mandatory. Apply the relevant collective wage rate where one exists. Without a collective agreement, UDI currently lists NOK 545,400 gross annually for jobs requiring a bachelor's degree and NOK 624,700 for master's-level jobs, with a documented normal-local-pay exception. Do not treat these amounts as universal minimum wages. For covered self-filed applications from abroad, the employer confirms the offer to UDI and supplies a four-word code; this is not a work permit. Vocational roles usually receive up to one year at a time; degree-level roles can normally receive up to three years, subject to the decision and circumstances. A vacancy does not establish immigration sponsorship. Adults granted a family immigration permit can work without a separate work permit, and younger family members can work under Norway's rules for young people; a permit to visit children for up to nine months does not allow work.",
+          "vi": "Người lao động ngoài EU/EEA thường cần giấy phép cư trú cho phép lao động, trừ diện miễn; phải có quyền trước khi bắt đầu, kể cả trường hợp được phê duyệt đi làm sớm. Diện lao động có tay nghề thông thường yêu cầu trình độ phù hợp, lời mời thực sự từ doanh nghiệp cụ thể cho công việc cần kỹ năng đó, cùng mức lương và điều kiện lao động thông thường tại Na Uy. Công việc thường toàn thời gian; UDI chấp nhận lời mời từ 80% thời gian làm việc trở lên. Một số nghề bắt buộc có công nhận chuyên môn. Nếu ngành có thỏa ước tập thể thì áp dụng mức lương theo thỏa ước. Nếu không có thỏa ước, UDI hiện công bố mức lương gộp 545.400 NOK mỗi năm cho công việc cần bằng cử nhân và 624.700 NOK cho công việc cần bằng thạc sĩ, có ngoại lệ khi chứng minh được mức lương thông thường tại địa phương. Đây không phải mức lương tối thiểu chung cho mọi nghề. Với diện tự nộp hồ sơ từ nước ngoài thuộc quy định, doanh nghiệp xác nhận lời mời với UDI và cung cấp mã gồm bốn từ; mã này không phải giấy phép lao động. Công việc cần đào tạo nghề thường được cấp tối đa một năm mỗi lần; công việc cần bằng đại học thường có thể tối đa ba năm, tùy quyết định và hoàn cảnh. Tin tuyển dụng không đồng nghĩa có bảo lãnh nhập cư. Người lớn được cấp giấy phép đoàn tụ gia đình có thể làm việc mà không cần giấy phép lao động riêng, còn thân nhân dưới 18 tuổi được làm việc theo quy định của Na Uy dành cho người trẻ; giấy phép thăm con đến chín tháng không cho phép làm việc."
         },
         "sources": [
           "no-skilled",
           "no-salary",
           "no-confirmation",
           "no-business-exempt",
-          "no-regulations"
+          "no-regulations",
+          "no-family-work"
         ],
         "locators": {}
       },
@@ -5564,8 +5582,8 @@
         "id": "lv-work",
         "topic": "work",
         "text": {
-          "en": "The employer first gets an invitation approved for you. A long-term visa for work lasts up to one year, and a seasonal work visa up to six months in any 12 months. A residence permit for employment is issued for up to one year, but not if the employer pays the micro-enterprise tax. The right to work is usually limited to that employer and profession. A long-term visa decision is due within 15 days, or 60 days if extra checks are needed. Citizens of EU countries and Switzerland generally need no work permit; the route above is for other nationals.",
-          "vi": "Trước tiên công ty phải xin phê duyệt thư mời cho bạn. Thị thực dài hạn để làm việc có thời hạn tối đa một năm, còn thị thực lao động thời vụ tối đa sáu tháng trong bất kỳ 12 tháng nào. Giấy phép cư trú để làm việc được cấp tối đa một năm, nhưng không cấp nếu công ty nộp thuế doanh nghiệp siêu nhỏ. Quyền làm việc thường chỉ áp dụng cho công ty và nghề đó. Quyết định về thị thực dài hạn được đưa ra trong 15 ngày, hoặc 60 ngày nếu cần kiểm tra thêm. Công dân các nước EU và Thụy Sĩ thường không cần giấy phép lao động; quy trình trên dành cho công dân các nước khác."
+          "en": "The employer first gets an invitation approved for you. A long-term visa for work lasts up to one year, and a seasonal work visa up to six months in any 12 months. A residence permit for employment is issued for up to one year, but not if the employer pays the micro-enterprise tax. The right to work is usually limited to that employer and profession. A long-term visa decision is due within 15 days, or 60 days if extra checks are needed. Citizens of EU countries and Switzerland generally need no work permit; the route above is for other nationals. A family member with a temporary residence permit who joins a foreigner with the right to work (with any employer, a specific employer, or in business) gets the right to work without restrictions (Immigration Law, Article 44(20)).",
+          "vi": "Trước tiên công ty phải xin phê duyệt thư mời cho bạn. Thị thực dài hạn để làm việc có thời hạn tối đa một năm, còn thị thực lao động thời vụ tối đa sáu tháng trong bất kỳ 12 tháng nào. Giấy phép cư trú để làm việc được cấp tối đa một năm, nhưng không cấp nếu công ty nộp thuế doanh nghiệp siêu nhỏ. Quyền làm việc thường chỉ áp dụng cho công ty và nghề đó. Quyết định về thị thực dài hạn được đưa ra trong 15 ngày, hoặc 60 ngày nếu cần kiểm tra thêm. Công dân các nước EU và Thụy Sĩ thường không cần giấy phép lao động; quy trình trên dành cho công dân các nước khác. Thân nhân có giấy phép cư trú tạm thời đi theo người nước ngoài có quyền làm việc (với bất kỳ chủ lao động nào, với một chủ lao động cụ thể hoặc để kinh doanh) được quyền làm việc không hạn chế (Luật Nhập cư, điều 44 điểm 20)."
         },
         "sources": [
           "lv-immigration",
@@ -5916,8 +5934,8 @@
         "id": "es-work",
         "topic": "work",
         "text": {
-          "en": "For an ordinary job, the employer applies in Spain for your first residence and work authorization. The job must be on the quarterly list of hard-to-fill occupations for that region, or the employer must show it could not fill the post locally after an eight-day public job offer. The contract must meet the law and the collective agreement. After approval, apply for the visa within one month. The first authorization lasts up to one year and is limited to one region and one occupation. You must register with Social Security within three months of entry. Highly qualified workers and EU Blue Card holders have a separate route. The Blue Card needs a contract of at least six months and a salary between 1.0 and 1.6 times the average gross annual salary, set by regulation.",
-          "vi": "Với công việc thông thường, công ty nộp hồ sơ tại Tây Ban Nha xin giấy phép cư trú và lao động lần đầu cho bạn. Công việc phải có trong danh sách nghề khó tuyển hằng quý của vùng đó, hoặc công ty phải chứng minh không tuyển được người trong nước sau khi đăng tin tuyển dụng công khai tám ngày. Hợp đồng phải đúng luật và thỏa ước lao động tập thể. Sau khi được duyệt, hãy nộp hồ sơ thị thực trong vòng một tháng. Giấy phép lần đầu có thời hạn tối đa một năm và chỉ áp dụng cho một vùng và một nghề. Bạn phải đăng ký An sinh xã hội trong vòng ba tháng sau khi nhập cảnh. Lao động trình độ cao và người có Thẻ Xanh EU đi theo diện riêng. Thẻ Xanh cần hợp đồng ít nhất sáu tháng và mức lương từ 1,0 đến 1,6 lần mức lương bình quân năm, theo quy định."
+          "en": "For an ordinary job, the employer applies in Spain for your first residence and work authorization. The job must be on the quarterly list of hard-to-fill occupations for that region, or the employer must show it could not fill the post locally after an eight-day public job offer. The contract must meet the law and the collective agreement. After approval, apply for the visa within one month. The first authorization lasts up to one year and is limited to one region and one occupation. You must register with Social Security within three months of entry. Highly qualified workers and EU Blue Card holders have a separate route. The Blue Card needs a contract of at least six months and a salary between 1.0 and 1.6 times the average gross annual salary, set by regulation. A residence permit for family reunification lets a spouse, partner or child who has reached the minimum working age work as an employee or self-employed, anywhere in Spain and in any occupation, with no further procedure (Royal Decree 1155/2024, Article 65).",
+          "vi": "Với công việc thông thường, công ty nộp hồ sơ tại Tây Ban Nha xin giấy phép cư trú và lao động lần đầu cho bạn. Công việc phải có trong danh sách nghề khó tuyển hằng quý của vùng đó, hoặc công ty phải chứng minh không tuyển được người trong nước sau khi đăng tin tuyển dụng công khai tám ngày. Hợp đồng phải đúng luật và thỏa ước lao động tập thể. Sau khi được duyệt, hãy nộp hồ sơ thị thực trong vòng một tháng. Giấy phép lần đầu có thời hạn tối đa một năm và chỉ áp dụng cho một vùng và một nghề. Bạn phải đăng ký An sinh xã hội trong vòng ba tháng sau khi nhập cảnh. Lao động trình độ cao và người có Thẻ Xanh EU đi theo diện riêng. Thẻ Xanh cần hợp đồng ít nhất sáu tháng và mức lương từ 1,0 đến 1,6 lần mức lương bình quân năm, theo quy định. Giấy phép cư trú theo diện đoàn tụ gia đình cho phép vợ hoặc chồng, bạn đời hoặc con đã đủ tuổi lao động tối thiểu được làm thuê hoặc tự kinh doanh ở bất kỳ đâu tại Tây Ban Nha và trong mọi nghề nghiệp, không cần thêm thủ tục (Nghị định Hoàng gia 1155/2024, điều 65)."
         },
         "sources": [
           "es-regulation",
@@ -6260,8 +6278,8 @@
         "id": "it-work",
         "topic": "work",
         "text": {
-          "en": "Most non-EU workers enter through yearly quotas set by government decree. The employer first checks with the local job centre that no worker in Italy is available. If the centre does not reply within eight days, the check counts as negative. The employer then applies online to the immigration desk (Sportello Unico), which issues the work authorization (nulla osta) within 60 days, subject to the quota. You then apply for the visa, and after arrival you and the employer sign the residence contract within 15 days. The EU Blue Card is outside the quotas. It needs a contract or binding offer of at least six months and pay at least equal to the collective agreement and to the average gross annual salary published by ISTAT.",
-          "vi": "Hầu hết lao động ngoài EU nhập cảnh theo hạn ngạch hằng năm do nghị định chính phủ quy định. Trước tiên công ty kiểm tra với trung tâm việc làm địa phương rằng không có lao động nào tại Ý phù hợp. Nếu trung tâm không trả lời trong tám ngày, việc kiểm tra được coi là không có người. Sau đó công ty nộp hồ sơ trực tuyến cho bộ phận một cửa về nhập cư (Sportello Unico), nơi cấp giấy phép lao động (nulla osta) trong vòng 60 ngày, tùy hạn ngạch. Tiếp theo bạn xin thị thực, và sau khi đến bạn cùng công ty ký hợp đồng cư trú trong vòng 15 ngày. Thẻ Xanh EU nằm ngoài hạn ngạch. Diện này cần hợp đồng hoặc lời mời ràng buộc ít nhất sáu tháng và mức lương không thấp hơn thỏa ước tập thể và mức lương gộp bình quân năm do ISTAT công bố."
+          "en": "Most non-EU workers enter through yearly quotas set by government decree. The employer first checks with the local job centre that no worker in Italy is available. If the centre does not reply within eight days, the check counts as negative. The employer then applies online to the immigration desk (Sportello Unico), which issues the work authorization (nulla osta) within 60 days, subject to the quota. You then apply for the visa, and after arrival you and the employer sign the residence contract within 15 days. The EU Blue Card is outside the quotas. It needs a contract or binding offer of at least six months and pay at least equal to the collective agreement and to the average gross annual salary published by ISTAT. A residence permit for family reasons allows employed or self-employed work, subject to the minimum working age (Consolidated Immigration Act, Article 30(2)).",
+          "vi": "Hầu hết lao động ngoài EU nhập cảnh theo hạn ngạch hằng năm do nghị định chính phủ quy định. Trước tiên công ty kiểm tra với trung tâm việc làm địa phương rằng không có lao động nào tại Ý phù hợp. Nếu trung tâm không trả lời trong tám ngày, việc kiểm tra được coi là không có người. Sau đó công ty nộp hồ sơ trực tuyến cho bộ phận một cửa về nhập cư (Sportello Unico), nơi cấp giấy phép lao động (nulla osta) trong vòng 60 ngày, tùy hạn ngạch. Tiếp theo bạn xin thị thực, và sau khi đến bạn cùng công ty ký hợp đồng cư trú trong vòng 15 ngày. Thẻ Xanh EU nằm ngoài hạn ngạch. Diện này cần hợp đồng hoặc lời mời ràng buộc ít nhất sáu tháng và mức lương không thấp hơn thỏa ước tập thể và mức lương gộp bình quân năm do ISTAT công bố. Giấy phép cư trú vì lý do gia đình cho phép làm thuê hoặc tự kinh doanh, với điều kiện đủ tuổi lao động tối thiểu (Bộ luật Hợp nhất về Nhập cư, điều 30 khoản 2)."
         },
         "sources": [
           "it-immigration-act",
@@ -7018,6 +7036,14 @@
         "anchor": "Aranceles migratorios",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "cl-dependent",
+        "url": "https://serviciomigraciones.cl/en/residencia-temporal-permit/dependent/",
+        "heading": "Servicio Nacional de Migraciones — Residencia Temporal as a dependent",
+        "anchor": "Can I work if I have the Residencia Temporal permit as a dependent?",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -7091,13 +7117,14 @@
         "id": "cl-work",
         "topic": "work",
         "text": {
-          "en": "Temporary residence for paid work is applied for from abroad on SERMIG's portal. With an employment contract with an employer based in Chile, the permit lasts up to 2 years and can be extended for 2 more. Include the employer's tax file, or proof that it can meet the contract. You also need a passport valid for at least one year, a criminal record certificate from the countries where you lived in the last 5 years, issued within 60 days, and a recent photo. Once you hold a permit, you can get SERMIG's online work eligibility certificate (Habilitación Laboral), with a QR code, to show employers.",
-          "vi": "Cư trú tạm thời để làm việc có lương được nộp từ nước ngoài qua cổng của SERMIG. Với hợp đồng lao động với công ty có trụ sở tại Chile, giấy phép có thời hạn tối đa 2 năm và được gia hạn thêm 2 năm. Hãy nộp kèm hồ sơ thuế của công ty, hoặc giấy tờ chứng minh công ty có khả năng thực hiện hợp đồng. Bạn cũng cần hộ chiếu còn hạn ít nhất một năm, lý lịch tư pháp của các nước đã sống trong 5 năm qua, cấp trong vòng 60 ngày, và ảnh mới chụp. Khi đã có giấy phép, bạn có thể lấy giấy xác nhận đủ điều kiện làm việc trực tuyến (Habilitación Laboral) của SERMIG, có mã QR, để xuất trình với công ty."
+          "en": "Temporary residence for paid work is applied for from abroad on SERMIG's portal. With an employment contract with an employer based in Chile, the permit lasts up to 2 years and can be extended for 2 more. Include the employer's tax file, or proof that it can meet the contract. You also need a passport valid for at least one year, a criminal record certificate from the countries where you lived in the last 5 years, issued within 60 days, and a recent photo. Once you hold a permit, you can get SERMIG's online work eligibility certificate (Habilitación Laboral), with a QR code, to show employers. Family members who hold a Residencia Temporal permit as dependents may take up paid work, subject to the general rules on work by minors.",
+          "vi": "Cư trú tạm thời để làm việc có lương được nộp từ nước ngoài qua cổng của SERMIG. Với hợp đồng lao động với công ty có trụ sở tại Chile, giấy phép có thời hạn tối đa 2 năm và được gia hạn thêm 2 năm. Hãy nộp kèm hồ sơ thuế của công ty, hoặc giấy tờ chứng minh công ty có khả năng thực hiện hợp đồng. Bạn cũng cần hộ chiếu còn hạn ít nhất một năm, lý lịch tư pháp của các nước đã sống trong 5 năm qua, cấp trong vòng 60 ngày, và ảnh mới chụp. Khi đã có giấy phép, bạn có thể lấy giấy xác nhận đủ điều kiện làm việc trực tuyến (Habilitación Laboral) của SERMIG, có mã QR, để xuất trình với công ty. Thân nhân có giấy phép Residencia Temporal theo diện người phụ thuộc được làm việc có thu nhập, theo các quy định chung về lao động của người chưa thành niên."
         },
         "sources": [
           "cl-work",
           "cl-temporary",
-          "cl-work-check"
+          "cl-work-check",
+          "cl-dependent"
         ],
         "locators": {}
       },
@@ -7183,6 +7210,14 @@
         "anchor": "1er mai 2026",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gf-talent-family",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35792?lang=en",
+        "heading": "Service-Public.fr — multi-year \"talent-family\" residence card",
+        "anchor": "talent-family",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -7254,12 +7289,13 @@
         "id": "gf-work",
         "topic": "work",
         "text": {
-          "en": "For an ordinary job, the employer applies online for a work authorisation before you are hired, then you apply for a long-stay visa at the French consulate. Unless the job is on the shortage occupation list for the area (the national list is set by area, under the arrêté of 21 May 2025), it must first be advertised with the public employment service. Pay must be at least the minimum wage or the collective agreement rate. Ask the Prefecture of French Guiana and the employer which list and rules apply.",
-          "vi": "Với công việc thông thường, công ty nộp hồ sơ trực tuyến xin giấy phép lao động trước khi tuyển bạn, sau đó bạn xin thị thực dài hạn tại cơ quan lãnh sự Pháp. Nếu công việc không thuộc danh sách nghề thiếu nhân lực của khu vực (danh sách quốc gia được lập theo khu vực theo nghị định ngày 21/05/2025), công việc phải được đăng tuyển với cơ quan việc làm công trước. Lương phải ít nhất bằng mức lương tối thiểu hoặc mức theo thỏa ước tập thể. Hãy hỏi Tỉnh Guyane và công ty về danh sách và quy định áp dụng."
+          "en": "For an ordinary job, the employer applies online for a work authorisation before you are hired, then you apply for a long-stay visa at the French consulate. Unless the job is on the shortage occupation list for the area (the national list is set by area, under the arrêté of 21 May 2025), it must first be advertised with the public employment service. Pay must be at least the minimum wage or the collective agreement rate. Ask the Prefecture of French Guiana and the employer which list and rules apply. Under French rules, spouses and certain children of a talent card holder can get a talent-family card, which allows employed and self-employed work and lasts as long as the remaining validity of the holder's talent card.",
+          "vi": "Với công việc thông thường, công ty nộp hồ sơ trực tuyến xin giấy phép lao động trước khi tuyển bạn, sau đó bạn xin thị thực dài hạn tại cơ quan lãnh sự Pháp. Nếu công việc không thuộc danh sách nghề thiếu nhân lực của khu vực (danh sách quốc gia được lập theo khu vực theo nghị định ngày 21/05/2025), công việc phải được đăng tuyển với cơ quan việc làm công trước. Lương phải ít nhất bằng mức lương tối thiểu hoặc mức theo thỏa ước tập thể. Hãy hỏi Tỉnh Guyane và công ty về danh sách và quy định áp dụng. Theo quy định của Pháp, vợ hoặc chồng và một số con của người có thẻ talent có thể được cấp thẻ talent-famille, cho phép làm thuê và tự kinh doanh, có thời hạn bằng thời hạn còn lại của thẻ talent của người đó."
         },
         "sources": [
           "gf-work-auth",
-          "gf-shortage-list"
+          "gf-shortage-list",
+          "gf-talent-family"
         ],
         "locators": {}
       },
@@ -7416,6 +7452,22 @@
         "anchor": "Commonwealth of the Northern Mariana Islands",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-l2-work",
+        "url": "https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/70-evidence-of-employment-authorization-for-certain-categories/79-other-temporary-workers/792-l-nonimmigrant-status",
+        "heading": "USCIS Handbook for Employers M-274, 7.9.2 L nonimmigrant status (L-2S spouses)",
+        "anchor": "employment authorized incident to their status",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pr-h4-work",
+        "url": "https://www.ecfr.gov/current/title-8/section-214.2#p-214.2(h)(9)(iv)",
+        "heading": "8 CFR 214.2(h)(9)(iv) — H-4 dependents and employment authorization",
+        "anchor": "H-4 dependents",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -7513,15 +7565,17 @@
         "id": "pr-work",
         "topic": "work",
         "text": {
-          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category.",
-          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể."
+          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category. Family members do not automatically share the worker's right to work. L-2 spouses are employment authorized incident to status, and an I-94 showing L-2S is acceptable proof. H-4 status does not allow work by itself; an H-4 spouse of an H-1B worker may apply for an employment authorization document only if the H-1B worker has an approved immigrant petition (Form I-140) or an AC21 extension of H-1B stay.",
+          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể. Thân nhân không tự động có quyền làm việc như người lao động chính. Vợ hoặc chồng diện L-2 được phép làm việc theo tình trạng cư trú, và tờ I-94 ghi L-2S là giấy tờ chứng minh hợp lệ. Tình trạng H-4 tự nó không cho phép làm việc; vợ hoặc chồng diện H-4 của người lao động H-1B chỉ được xin giấy phép làm việc (EAD) nếu người H-1B đã có đơn bảo lãnh định cư (mẫu I-140) được chấp thuận hoặc được gia hạn H-1B theo luật AC21."
         },
         "sources": [
           "pr-worker",
           "pr-search",
           "pr-stay",
           "pr-restrictions",
-          "pr-proclamation-10998-gpo"
+          "pr-proclamation-10998-gpo",
+          "pr-l2-work",
+          "pr-h4-work"
         ],
         "locators": {
           "pr-proclamation-10998-gpo": {
@@ -7966,6 +8020,22 @@
         "anchor": "Guam",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-l2-work",
+        "url": "https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/70-evidence-of-employment-authorization-for-certain-categories/79-other-temporary-workers/792-l-nonimmigrant-status",
+        "heading": "USCIS Handbook for Employers M-274, 7.9.2 L nonimmigrant status (L-2S spouses)",
+        "anchor": "employment authorized incident to their status",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "gu-h4-work",
+        "url": "https://www.ecfr.gov/current/title-8/section-214.2#p-214.2(h)(9)(iv)",
+        "heading": "8 CFR 214.2(h)(9)(iv) — H-4 dependents and employment authorization",
+        "anchor": "H-4 dependents",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -8064,8 +8134,8 @@
         "id": "gu-work",
         "topic": "work",
         "text": {
-          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category. H-2B petitions for work in Guam or the CNMI are exempt from the annual H-2B cap through 31 December 2029. The CNMI-only CW-1 classification does not cover work in Guam.",
-          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể. Đơn H-2B cho công việc tại Guam hoặc CNMI được miễn hạn ngạch H-2B hằng năm đến ngày 31/12/2029. Diện CW-1 chỉ dành cho CNMI không áp dụng cho công việc tại Guam."
+          "en": "Applicants without an existing U.S. work right need an employment-authorized classification or other applicable authorization. Many temporary employer-sponsored routes (for example H or L) require the employer to obtain any required labour certification or labour condition approval and file a petition with USCIS before the worker applies for the visa. Requirements differ by category, nationality, employer and job; certain categories have additional restrictions or charges. The approved classification and admission record determine duration and permitted work. Do not start work merely because a petition was filed or a vacancy was posted. Check consular and USCIS instructions for the specific category. H-2B petitions for work in Guam or the CNMI are exempt from the annual H-2B cap through 31 December 2029. The CNMI-only CW-1 classification does not cover work in Guam. Family members do not automatically share the worker's right to work. L-2 spouses are employment authorized incident to status, and an I-94 showing L-2S is acceptable proof. H-4 status does not allow work by itself; an H-4 spouse of an H-1B worker may apply for an employment authorization document only if the H-1B worker has an approved immigrant petition (Form I-140) or an AC21 extension of H-1B stay.",
+          "vi": "Người chưa có quyền làm việc tại Hoa Kỳ cần được cấp diện cư trú cho phép lao động hoặc giấy phép phù hợp khác. Nhiều diện lao động tạm thời có doanh nghiệp bảo lãnh (ví dụ H hoặc L) yêu cầu doanh nghiệp hoàn tất giấy chứng nhận lao động hoặc thủ tục phê duyệt điều kiện lao động nếu áp dụng, rồi nộp hồ sơ bảo lãnh cho USCIS trước khi người lao động xin thị thực. Yêu cầu khác nhau theo diện, quốc tịch, doanh nghiệp và công việc; một số diện có hạn chế hoặc phụ phí riêng. Diện được chấp thuận và hồ sơ nhập cảnh xác định thời hạn cùng công việc được phép. Không bắt đầu làm việc chỉ vì đã nộp hồ sơ bảo lãnh hoặc có tin tuyển dụng. Hãy tra hướng dẫn của lãnh sự và USCIS theo diện cụ thể. Đơn H-2B cho công việc tại Guam hoặc CNMI được miễn hạn ngạch H-2B hằng năm đến ngày 31/12/2029. Diện CW-1 chỉ dành cho CNMI không áp dụng cho công việc tại Guam. Thân nhân không tự động có quyền làm việc như người lao động chính. Vợ hoặc chồng diện L-2 được phép làm việc theo tình trạng cư trú, và tờ I-94 ghi L-2S là giấy tờ chứng minh hợp lệ. Tình trạng H-4 tự nó không cho phép làm việc; vợ hoặc chồng diện H-4 của người lao động H-1B chỉ được xin giấy phép làm việc (EAD) nếu người H-1B đã có đơn bảo lãnh định cư (mẫu I-140) được chấp thuận hoặc được gia hạn H-1B theo luật AC21."
         },
         "sources": [
           "gu-worker",
@@ -8073,7 +8143,9 @@
           "gu-stay",
           "gu-restrictions",
           "gu-proclamation-10998-gpo",
-          "gu-h2b"
+          "gu-h2b",
+          "gu-l2-work",
+          "gu-h4-work"
         ],
         "locators": {
           "gu-proclamation-10998-gpo": {
@@ -8467,6 +8539,14 @@
         "anchor": "1er mai 2026",
         "monitoring": "manual",
         "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mq-talent-family",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35792?lang=en",
+        "heading": "Service-Public.fr — multi-year \"talent-family\" residence card",
+        "anchor": "talent-family",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
       }
     ],
     "claims": [
@@ -8538,12 +8618,13 @@
         "id": "mq-work",
         "topic": "work",
         "text": {
-          "en": "For an ordinary job, the employer applies online for a work authorisation before you are hired, then you apply for a long-stay visa at the French consulate. Unless the job is on the shortage occupation list for the area (the national list is set by area, under the arrêté of 21 May 2025), it must first be advertised with the public employment service. Pay must be at least the minimum wage or the collective agreement rate. Ask the Prefecture of Martinique and the employer which list and rules apply.",
-          "vi": "Với công việc thông thường, công ty nộp hồ sơ trực tuyến xin giấy phép lao động trước khi tuyển bạn, sau đó bạn xin thị thực dài hạn tại cơ quan lãnh sự Pháp. Nếu công việc không thuộc danh sách nghề thiếu nhân lực của khu vực (danh sách quốc gia được lập theo khu vực theo nghị định ngày 21/05/2025), công việc phải được đăng tuyển với cơ quan việc làm công trước. Lương phải ít nhất bằng mức lương tối thiểu hoặc mức theo thỏa ước tập thể. Hãy hỏi Tỉnh Martinique và công ty về danh sách và quy định áp dụng."
+          "en": "For an ordinary job, the employer applies online for a work authorisation before you are hired, then you apply for a long-stay visa at the French consulate. Unless the job is on the shortage occupation list for the area (the national list is set by area, under the arrêté of 21 May 2025), it must first be advertised with the public employment service. Pay must be at least the minimum wage or the collective agreement rate. Ask the Prefecture of Martinique and the employer which list and rules apply. Under French rules, spouses and certain children of a talent card holder can get a talent-family card, which allows employed and self-employed work and lasts as long as the remaining validity of the holder's talent card.",
+          "vi": "Với công việc thông thường, công ty nộp hồ sơ trực tuyến xin giấy phép lao động trước khi tuyển bạn, sau đó bạn xin thị thực dài hạn tại cơ quan lãnh sự Pháp. Nếu công việc không thuộc danh sách nghề thiếu nhân lực của khu vực (danh sách quốc gia được lập theo khu vực theo nghị định ngày 21/05/2025), công việc phải được đăng tuyển với cơ quan việc làm công trước. Lương phải ít nhất bằng mức lương tối thiểu hoặc mức theo thỏa ước tập thể. Hãy hỏi Tỉnh Martinique và công ty về danh sách và quy định áp dụng. Theo quy định của Pháp, vợ hoặc chồng và một số con của người có thẻ talent có thể được cấp thẻ talent-famille, cho phép làm thuê và tự kinh doanh, có thời hạn bằng thời hạn còn lại của thẻ talent của người đó."
         },
         "sources": [
           "mq-work-auth",
-          "mq-shortage-list"
+          "mq-shortage-list",
+          "mq-talent-family"
         ],
         "locators": {}
       },
