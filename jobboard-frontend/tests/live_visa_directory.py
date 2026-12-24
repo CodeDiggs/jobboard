@@ -255,7 +255,7 @@ def exercise_applicant(browser, origin, *, local=False):
         expect(page.locator(".visa-grid li")).to_have_count(data["total"])
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Mobile visa directory overflows"
 
-        page.get_by_role("searchbox").fill("Hong Kong")
+        page.locator(".country-search input").fill("Hong Kong")
         follow(page, page.locator('.visa-filter button[type="submit"]'))
         expect(page.locator(".visa-grid a[href='/boards/visas/HK']")).to_be_visible()
         follow(page, page.locator(".visa-grid a[href='/boards/visas/HK']"))
