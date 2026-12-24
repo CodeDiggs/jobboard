@@ -467,6 +467,43 @@ def memory_report(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory')))
     return 'no cgroup memory files found; local translation is off in production'
 
 
+MEMORY_SPLIT = {
+    # cgroup v2 memory.stat keys, then cgroup v1 (hierarchical totals).
+    'v2': ('memory.current', 'memory.max', {'anon': 'anon', 'file': 'file', 'active_file': 'active_file',
+                                            'inactive_file': 'inactive_file', 'shmem': 'shmem'}),
+    'v1': ('memory.usage_in_bytes', 'memory.limit_in_bytes', {'anon': 'total_rss', 'file': 'total_cache',
+                                                              'active_file': 'total_active_file',
+                                                              'inactive_file': 'total_inactive_file', 'shmem': 'total_shmem'}),
+}
+
+
+def memory_split(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'))):
+    """The instance's memory use split into process memory and file cache, in MiB (IJB-SRE-0218).
+
+    The hosting graph and memory.current include the kernel's cache of files read from
+    the attached disk, such as the SQLite database. The kernel hands that cache back
+    under pressure instead of ending the service, so it should be read apart from the
+    process memory (anon) that can. None when no cgroup memory files are readable.
+    """
+    for base, version in zip(roots, ('v2', 'v1')):
+        used, maximum, keys = MEMORY_SPLIT[version]
+        try:
+            stats = dict(line.split()[:2] for line in (base / 'memory.stat').read_text().splitlines())
+            split = {'used': int((base / used).read_text()) >> 20}
+            limit = (base / maximum).read_text().strip()
+            split['limit'] = None if limit == 'max' or int(limit) >= 1 << 60 else int(limit) >> 20
+            split.update({name: int(stats.get(key, 0)) >> 20 for name, key in keys.items()})
+            return split
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def memory_split_line(split):
+    return ('used {used} MiB of {limit} MiB: process memory {anon} MiB, file cache {file} MiB '
+            '(active {active_file}, inactive {inactive_file}), shared {shmem} MiB').format(**split)
+
+
 def local_cache_key(field):
     return sha256(json.dumps(field, ensure_ascii=False).encode()).digest()
 
@@ -658,6 +695,15 @@ def translate_listings(listings, target, *, summary=False, title_descriptions=No
     # The same batch can still supply a faithful translation of the complete title.
     work.update(dict.fromkeys(tail for _, tail in qualifiers.values()))
     pending = [field for field in work if field not in translated and field not in published_names]
+    if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_TITLES", True):
+        # A title without reviewed wording keeps its published text.
+        pending = [field for field in pending if field.kind not in ("title", "title_qualifier")]
+    if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_DESCRIPTIONS", True):
+        # Description lines without reviewed wording keep the published text.
+        pending = [field for field in pending if field.kind not in ("description", "qualification_subject")]
+    if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_PAY_AND_VISA", True):
+        # Pay and visa text without a reviewed rule keeps the published wording.
+        pending = [field for field in pending if field.kind not in ("salary_text", "visa_type")]
     cache_path = current_app.config.get("PUBLIC_TRANSLATION_CACHE_PATH") if pending and has_app_context() else None
     durable = {field: value for field, value in translation_progress.load(cache_path, pending, target).items()
                if plausible_output(field.text, value, target) and safe_fragment_output(field, value, target)}

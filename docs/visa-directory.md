@@ -19,6 +19,14 @@ and are explicitly labelled as English fallback.
   heading locators; editorial verification date is separate from fetch date.
 - backend/data/visa_transitions.json — approved substantive changes only. Empty
   on first deployment; fixtures never enter this file.
+- Every guide serves applicants of every nationality (decision of 23 December
+  2026, VISA-20261223-200). State the rule for everyone and link the official
+  nationality checker; a single country, such as Vietnam, may appear only as an
+  example or in a list. Vietnamese is a display language, not the reader's
+  assumed passport. "Check your eligibility" and "Contact the authority" go to
+  the authority's own pages, not to one of its missions. The Vietnam guide is
+  the only exception, and test_guides_serve_applicants_of_every_nationality
+  enforces this.
 
 ## Monitoring
 
