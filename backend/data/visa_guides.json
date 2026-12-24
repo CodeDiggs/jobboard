@@ -2873,7 +2873,7 @@
   "FI": {
     "verified": "2026-12-11",
     "checker": "https://um.fi/visa-requirement-and-travel-documents-accepted-by-finland",
-    "contact": "https://finlandabroad.fi/web/vnm/mission",
+    "contact": "https://migri.fi/en/contact-information",
     "attribution": {
       "name": "Finlex — Ministry of Justice of Finland, Finnish statutes; original EN/VI summaries",
       "license": "Open data CC BY 4.0; see Finlex reuse information and Copyright Act 404/1961 § 9",
@@ -3387,7 +3387,7 @@
   "DK": {
     "verified": "2026-12-13",
     "checker": "https://www.nyidanmark.dk/en-GB/Applying/Short%20stay%20visa",
-    "contact": "https://um.dk/vietnam/en/travel-and-residence/visa",
+    "contact": "https://www.nyidanmark.dk/en-GB/Contact-us",
     "attribution": {
       "name": "Danish Immigration Service, SIRI and Ministry of Immigration and Integration — original factual summaries and official links",
       "license": "Official factual references; no blanket automated agency reuse or access permission asserted",
@@ -4364,8 +4364,8 @@
         "id": "sg-visit",
         "topic": "visit",
         "text": {
-          "en": "Singapore does not list ordinary Vietnamese passports among those that need a visa. Submit the free SG Arrival Card within 3 days before you arrive. Use only the official ICA site or app. The officer at the checkpoint decides whether to admit you and how long you may stay. Your allowed period is shown in the e-Pass sent to your email. To stay longer, apply to ICA for an extension before it ends.",
-          "vi": "Singapore không yêu cầu thị thực đối với hộ chiếu phổ thông Việt Nam. Bạn hãy khai Thẻ nhập cảnh SG Arrival Card miễn phí trong vòng 3 ngày trước khi đến. Chỉ khai trên trang web hoặc ứng dụng chính thức của ICA. Nhân viên cửa khẩu quyết định cho bạn nhập cảnh và cho ở bao lâu. Thời hạn được phép ở ghi trong e-Pass gửi qua email của bạn. Muốn ở lâu hơn, hãy xin ICA gia hạn trước khi hết hạn."
+          "en": "Whether you need a visa depends on your passport: ICA lists the nationalities that must get one before travelling, and other visitors need none. Submit the free SG Arrival Card within 3 days before you arrive. Use only the official ICA site or app. The officer at the checkpoint decides whether to admit you and how long you may stay. Your allowed period is shown in the e-Pass sent to your email. To stay longer, apply to ICA for an extension before it ends.",
+          "vi": "Việc có cần thị thực hay không tùy vào hộ chiếu: ICA công bố danh sách các quốc tịch phải xin thị thực trước khi đi, còn khách thuộc quốc tịch khác thì không cần. Bạn hãy khai Thẻ nhập cảnh SG Arrival Card miễn phí trong vòng 3 ngày trước khi đến. Chỉ khai trên trang web hoặc ứng dụng chính thức của ICA. Nhân viên cửa khẩu quyết định cho bạn nhập cảnh và cho ở bao lâu. Thời hạn được phép ở ghi trong e-Pass gửi qua email của bạn. Muốn ở lâu hơn, hãy xin ICA gia hạn trước khi hết hạn."
         },
         "sources": [
           "sg-visa",
@@ -4402,8 +4402,8 @@
         "id": "sg-transit",
         "topic": "transit",
         "text": {
-          "en": "Ordinary Vietnamese passports do not need a visa for Singapore, so the Visa Free Transit Facility does not apply to you. If you leave the airport during a connection, you go through immigration as a visitor. In that case you need the SG Arrival Card like any arriving traveller. Check the onward country's entry rules before you fly.",
-          "vi": "Hộ chiếu phổ thông Việt Nam không cần thị thực vào Singapore, nên Chương trình quá cảnh miễn thị thực (VFTF) không áp dụng cho bạn. Nếu bạn ra khỏi sân bay trong lúc nối chuyến, bạn làm thủ tục nhập cảnh như khách thăm viếng. Khi đó bạn cũng phải khai SG Arrival Card như mọi hành khách nhập cảnh. Hãy kiểm tra quy định nhập cảnh của nước đến tiếp theo trước khi bay."
+          "en": "The Visa Free Transit Facility is only for some travellers whose passport would otherwise need a visa; if your passport needs no visa for Singapore, it does not concern you. If you leave the airport during a connection, you go through immigration as a visitor. In that case you need the SG Arrival Card like any arriving traveller. Check the onward country's entry rules before you fly.",
+          "vi": "Chương trình quá cảnh miễn thị thực (VFTF) chỉ dành cho một số hành khách có hộ chiếu vốn phải xin thị thực; nếu hộ chiếu của bạn không cần thị thực vào Singapore thì chương trình này không liên quan đến bạn. Nếu bạn ra khỏi sân bay trong lúc nối chuyến, bạn làm thủ tục nhập cảnh như khách thăm viếng. Khi đó bạn cũng phải khai SG Arrival Card như mọi hành khách nhập cảnh. Hãy kiểm tra quy định nhập cảnh của nước đến tiếp theo trước khi bay."
         },
         "sources": [
           "sg-transit",
@@ -4428,8 +4428,8 @@
         "id": "sg-work",
         "topic": "work",
         "text": {
-          "en": "For an Employment Pass, the minimum qualifying salary is $5,600 a month ($6,200 in financial services), rising with age. Most candidates must also pass the COMPASS points test. For new applications from 1 Jan 2027 the minimum rises to $6,000 ($6,600). For an S Pass the minimum is $3,300 ($3,800), rising to $3,600 ($4,000) for new applications from 1 Jan 2027. Vietnam is not an approved source country for Work Permits in the manufacturing and services sectors. Amounts are in Singapore dollars.",
-          "vi": "Với Employment Pass, lương tối thiểu là 5.600 đô Singapore mỗi tháng (ngành tài chính 6.200), và tăng theo tuổi. Hầu hết ứng viên còn phải đạt bài chấm điểm COMPASS. Hồ sơ nộp mới từ ngày 1/1/2027 có mức tối thiểu 6.000 (ngành tài chính 6.600). Với S Pass, mức tối thiểu là 3.300 (ngành tài chính 3.800), và tăng lên 3.600 (4.000) cho hồ sơ nộp mới từ ngày 1/1/2027. Việt Nam không nằm trong danh sách nước được tuyển lao động diện Work Permit cho ngành sản xuất và dịch vụ."
+          "en": "For an Employment Pass, the minimum qualifying salary is $5,600 a month ($6,200 in financial services), rising with age. Most candidates must also pass the COMPASS points test. For new applications from 1 Jan 2027 the minimum rises to $6,000 ($6,600). For an S Pass the minimum is $3,300 ($3,800), rising to $3,600 ($4,000) for new applications from 1 Jan 2027. Renewals keep the current minimums for passes expiring before 1 Jan 2028; the higher amounts apply to renewals of passes expiring from that date. Work Permits in the manufacturing and services sectors are open only to workers from MOM's approved source countries and regions, so check that list for your nationality; Vietnam, for example, is not on it. Amounts are in Singapore dollars.",
+          "vi": "Với Employment Pass, lương tối thiểu là 5.600 đô Singapore mỗi tháng (ngành tài chính 6.200), và tăng theo tuổi. Hầu hết ứng viên còn phải đạt bài chấm điểm COMPASS. Hồ sơ nộp mới từ ngày 1/1/2027 có mức tối thiểu 6.000 (ngành tài chính 6.600). Với S Pass, mức tối thiểu là 3.300 (ngành tài chính 3.800), và tăng lên 3.600 (4.000) cho hồ sơ nộp mới từ ngày 1/1/2027. Khi gia hạn, thẻ hết hạn trước ngày 1/1/2028 vẫn áp dụng mức tối thiểu hiện hành; mức cao hơn áp dụng khi gia hạn thẻ hết hạn từ ngày đó. Work Permit cho ngành sản xuất và dịch vụ chỉ dành cho lao động đến từ các nước và vùng lãnh thổ trong danh sách nguồn được MOM chấp thuận, nên hãy kiểm tra quốc tịch của bạn trong danh sách đó; ví dụ, Việt Nam không có tên."
         },
         "sources": [
           "sg-ep",
@@ -4534,8 +4534,8 @@
         "id": "tw-visit",
         "topic": "visit",
         "text": {
-          "en": "Ordinary Vietnamese passport holders normally need a visa for Taiwan. You may instead apply online to the National Immigration Agency for a Travel Authorization Certificate if you hold a permanent residence card, or a residence card or visa that is valid or expired less than 10 years ago, from Australia, Canada, New Zealand, the UK, the US or an EU or Schengen country. An Australian or New Zealand eVisa must still be valid. Vietnamese citizens cannot use Japanese or Korean visas or residence cards for this. A Taiwan visa or residence card issued in the past 10 years also qualifies if you have no record of violations, except a labour visa, a Kuan-Hong group-tour visa, an \"other purpose\" visa or a residence card issued for migrant work. Former blue-collar workers in Taiwan are not eligible. The certificate is valid for 3 months with multiple entries, and each stay is up to 14 days. It does not allow work.",
-          "vi": "Người mang hộ chiếu phổ thông Việt Nam thường phải có thị thực để vào Đài Loan. Bạn có thể xin trực tuyến với Sở Di dân Giấy chứng nhận cho phép nhập cảnh (Travel Authorization Certificate) nếu có thẻ thường trú, hoặc thẻ cư trú hay thị thực còn hạn hoặc hết hạn chưa quá 10 năm, của Úc, Canada, New Zealand, Anh, Mỹ hoặc một nước EU hay Schengen. Thị thực điện tử của Úc hoặc New Zealand phải còn hạn. Công dân Việt Nam không được dùng thị thực hay thẻ cư trú của Nhật Bản hoặc Hàn Quốc để xin giấy này. Thị thực hoặc thẻ cư trú Đài Loan cấp trong 10 năm qua cũng được chấp nhận nếu bạn không có vi phạm, trừ thị thực lao động, thị thực đoàn du lịch Quan Hoằng (Kuan-Hong), thị thực \"mục đích khác\" và thẻ cư trú cấp để làm lao động di trú. Người từng làm lao động phổ thông ở Đài Loan không được xin. Giấy này có hiệu lực 3 tháng, nhập cảnh nhiều lần, mỗi lần ở tối đa 14 ngày. Giấy này không cho phép đi làm."
+          "en": "Whether you need a visa for Taiwan depends on your nationality; check BOCA's list. Nationals of Cambodia, India, Indonesia, Laos, Myanmar, the Philippines and Vietnam who would otherwise need a visa may instead apply online to the National Immigration Agency for a Travel Authorization Certificate if you hold a permanent residence card, or a residence card or visa that is valid or expired less than 10 years ago, from Australia, Canada, New Zealand, the UK, the US or an EU or Schengen country. An Australian or New Zealand eVisa must still be valid. Japanese and Korean visas or residence cards do not count for Vietnamese citizens. A Taiwan visa or residence card issued in the past 10 years also qualifies if you have no record of violations, except a labour visa, a Kuan-Hong group-tour visa, an \"other purpose\" visa or a residence card issued for migrant work. Former blue-collar workers in Taiwan are not eligible. The certificate is valid for 3 months with multiple entries, and each stay is up to 14 days. It does not allow work.",
+          "vi": "Việc có cần thị thực vào Đài Loan hay không tùy vào quốc tịch; hãy xem danh sách của Cục Lãnh sự (BOCA). Công dân Campuchia, Ấn Độ, Indonesia, Lào, Myanmar, Philippines và Việt Nam, vốn phải có thị thực, có thể xin trực tuyến với Sở Di dân Giấy chứng nhận cho phép nhập cảnh (Travel Authorization Certificate) nếu có thẻ thường trú, hoặc thẻ cư trú hay thị thực còn hạn hoặc hết hạn chưa quá 10 năm, của Úc, Canada, New Zealand, Anh, Mỹ hoặc một nước EU hay Schengen. Thị thực điện tử của Úc hoặc New Zealand phải còn hạn. Với công dân Việt Nam, thị thực hay thẻ cư trú của Nhật Bản hoặc Hàn Quốc không được chấp nhận để xin giấy này. Thị thực hoặc thẻ cư trú Đài Loan cấp trong 10 năm qua cũng được chấp nhận nếu bạn không có vi phạm, trừ thị thực lao động, thị thực đoàn du lịch Quan Hoằng (Kuan-Hong), thị thực \"mục đích khác\" và thẻ cư trú cấp để làm lao động di trú. Người từng làm lao động phổ thông ở Đài Loan không được xin. Giấy này có hiệu lực 3 tháng, nhập cảnh nhiều lần, mỗi lần ở tối đa 14 ngày. Giấy này không cho phép đi làm."
         },
         "sources": [
           "tw-tac",
@@ -4688,8 +4688,8 @@
         "id": "my-visit",
         "topic": "visit",
         "text": {
-          "en": "ASEAN nationals other than Myanmar, including Vietnamese citizens, do not need a visa for a stay of less than one month. A longer stay needs a visa. Complete the Malaysia Digital Arrival Card online within three days before you arrive. The visit pass is given on arrival, and extensions are granted only on special grounds such as illness or accident.",
-          "vi": "Công dân ASEAN, trừ Myanmar, trong đó có công dân Việt Nam, không cần thị thực nếu ở dưới một tháng. Muốn ở lâu hơn thì phải có thị thực. Bạn hãy khai Thẻ nhập cảnh điện tử Malaysia (MDAC) trực tuyến trong vòng ba ngày trước khi đến. Thẻ thăm viếng được cấp khi nhập cảnh. Chỉ được gia hạn trong trường hợp đặc biệt như ốm đau hoặc tai nạn."
+          "en": "Whether you need a visa depends on your nationality: check the Immigration Department's visa requirement by country. For example, ASEAN nationals other than Myanmar need no visa for a stay of less than one month, and a longer stay needs one. Complete the Malaysia Digital Arrival Card online within three days before you arrive. The visit pass is given on arrival, and extensions are granted only on special grounds such as illness or accident.",
+          "vi": "Việc có cần thị thực hay không tùy vào quốc tịch: hãy xem bảng yêu cầu thị thực theo từng nước của Sở Di trú. Ví dụ, công dân ASEAN, trừ Myanmar, không cần thị thực nếu ở dưới một tháng, còn ở lâu hơn thì phải có thị thực. Bạn hãy khai Thẻ nhập cảnh điện tử Malaysia (MDAC) trực tuyến trong vòng ba ngày trước khi đến. Thẻ thăm viếng được cấp khi nhập cảnh. Chỉ được gia hạn trong trường hợp đặc biệt như ốm đau hoặc tai nạn."
         },
         "sources": [
           "my-visa",
@@ -4728,8 +4728,8 @@
         "id": "my-transit",
         "topic": "transit",
         "text": {
-          "en": "Vietnamese citizens do not need a visa for a stay of less than one month, so a short stopover is covered. If you pass through immigration, you also need the Malaysia Digital Arrival Card, submitted within three days before arrival. Check the onward country's rules too.",
-          "vi": "Công dân Việt Nam không cần thị thực nếu ở dưới một tháng, nên dừng chân ngắn ngày không cần thị thực. Nếu bạn làm thủ tục nhập cảnh, bạn cũng phải khai MDAC trong vòng ba ngày trước khi đến. Hãy kiểm tra cả quy định của nước đến tiếp theo."
+          "en": "If your nationality needs no visa for a short stay, a short stopover is covered; otherwise check the Immigration Department's rules before you fly. If you pass through immigration, you also need the Malaysia Digital Arrival Card, submitted within three days before arrival. Check the onward country's rules too.",
+          "vi": "Nếu quốc tịch của bạn không cần thị thực khi lưu trú ngắn hạn thì dừng chân ngắn ngày cũng không cần; nếu không, hãy xem quy định của Sở Di trú trước khi bay. Nếu bạn làm thủ tục nhập cảnh, bạn cũng phải khai MDAC trong vòng ba ngày trước khi đến. Hãy kiểm tra cả quy định của nước đến tiếp theo."
         },
         "sources": [
           "my-visa",
@@ -4753,8 +4753,8 @@
         "id": "my-work",
         "topic": "work",
         "text": {
-          "en": "Vietnam is on the Immigration Department's list of permitted source countries for foreign workers. The employer applies for a visa approval letter (VDR), and you get an entry visa from the Malaysian mission at home. You enter through a designated entry point. Within 30 days you must pass the FOMEMA medical check before the Visit Pass (Temporary Employment) is issued. It is valid for 12 months, and the employer can apply to extend it before it expires. Professional jobs use the Employment Pass instead.",
-          "vi": "Việt Nam nằm trong danh sách nước được phép đưa lao động sang Malaysia. Công ty xin thư chấp thuận thị thực (VDR), còn bạn xin thị thực nhập cảnh tại cơ quan đại diện của Malaysia ở trong nước. Bạn nhập cảnh qua cửa khẩu được chỉ định. Trong vòng 30 ngày bạn phải khám sức khỏe đạt yêu cầu tại cơ sở FOMEMA, sau đó mới được cấp Thẻ thăm viếng (làm việc tạm thời). Thẻ có hiệu lực 12 tháng, và công ty có thể xin gia hạn trước khi hết hạn. Công việc chuyên môn thì dùng Employment Pass."
+          "en": "These jobs are open only to nationals of the Immigration Department's permitted source countries, so check the list for your nationality; Vietnam, for example, is on it. The employer applies for a visa approval letter (VDR), and you get an entry visa from the Malaysian mission in your country. You enter through a designated entry point. Within 30 days you must pass the FOMEMA medical check before the Visit Pass (Temporary Employment) is issued. It is valid for 12 months, and the employer can apply to extend it before it expires. Professional jobs use the Employment Pass instead.",
+          "vi": "Diện này chỉ dành cho công dân các nước trong danh sách nguồn lao động được Sở Di trú cho phép, nên hãy kiểm tra quốc tịch của bạn; ví dụ, Việt Nam có tên trong danh sách. Công ty xin thư chấp thuận thị thực (VDR), còn bạn xin thị thực nhập cảnh tại cơ quan đại diện của Malaysia ở nước bạn. Bạn nhập cảnh qua cửa khẩu được chỉ định. Trong vòng 30 ngày bạn phải khám sức khỏe đạt yêu cầu tại cơ sở FOMEMA, sau đó mới được cấp Thẻ thăm viếng (làm việc tạm thời). Thẻ có hiệu lực 12 tháng, và công ty có thể xin gia hạn trước khi hết hạn. Công việc chuyên môn thì dùng Employment Pass."
         },
         "sources": [
           "my-fw",
@@ -4766,8 +4766,8 @@
         "id": "my-fees",
         "topic": "fees",
         "text": {
-          "en": "The Immigration Department lists RM60 for a Student Pass and RM90 for the social visit pass of a student's dependant or guardian. Short visits under one month need no visa for Vietnamese citizens. Check fees for work passes with your employer, who applies for them.",
-          "vi": "Sở Di trú Malaysia thu 60 ringgit (RM) cho Thẻ sinh viên và 90 ringgit cho thẻ thăm viếng của người phụ thuộc hoặc người giám hộ của sinh viên. Công dân Việt Nam đi ngắn ngày dưới một tháng không cần thị thực. Phí các loại thẻ lao động thì hãy hỏi công ty, vì công ty là bên nộp hồ sơ."
+          "en": "The Immigration Department lists RM60 for a Student Pass and RM90 for the social visit pass of a student's dependant or guardian. Whether a short visit needs a visa depends on your nationality. Check fees for work passes with your employer, who applies for them.",
+          "vi": "Sở Di trú Malaysia thu 60 ringgit (RM) cho Thẻ sinh viên và 90 ringgit cho thẻ thăm viếng của người phụ thuộc hoặc người giám hộ của sinh viên. Chuyến đi ngắn ngày có cần thị thực hay không tùy vào quốc tịch. Phí các loại thẻ lao động thì hãy hỏi công ty, vì công ty là bên nộp hồ sơ."
         },
         "sources": [
           "my-student",
@@ -4780,7 +4780,7 @@
   "PL": {
     "verified": "2026-12-23",
     "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
-    "contact": "https://www.gov.pl/web/vietnam/c-type-schengen-visa",
+    "contact": "https://www.gov.pl/web/udsc-en/visas",
     "attribution": {
       "name": "Sejm of the Republic of Poland — Journal of Laws texts via the Sejm legal acts API, and EUR-Lex — original factual summaries and official links",
       "license": "Official legal texts; normative acts are not subject to copyright under Article 4 of the Polish Copyright Act; only links and original summaries are used",
@@ -4850,8 +4850,8 @@
         "id": "pl-visit",
         "topic": "visit",
         "text": {
-          "en": "Poland is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay. The usual limit is 90 days in any 180-day period across the whole Schengen area, not 90 days in each country. Poland's Act on Foreigners lists the purposes a visa is issued for, such as tourism or visiting family or friends. A visa issued for tourism or a family visit does not let you work, even if an employer gets a work permit for you.",
-          "vi": "Ba Lan thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn. Giới hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước. Luật Người nước ngoài của Ba Lan liệt kê các mục đích cấp thị thực, chẳng hạn du lịch hoặc thăm gia đình, bạn bè. Thị thực cấp để du lịch hoặc thăm gia đình không cho phép bạn đi làm, kể cả khi công ty đã xin được giấy phép lao động cho bạn."
+          "en": "Poland is in the Schengen area. Nationals of countries on the EU visa list need a Schengen visa for a short stay; nationals of visa-exempt countries do not. The usual limit is 90 days in any 180-day period across the whole Schengen area, not 90 days in each country. Poland's Act on Foreigners lists the purposes a visa is issued for, such as tourism or visiting family or friends. A visa issued for tourism or a family visit does not let you work, even if an employer gets a work permit for you.",
+          "vi": "Ba Lan thuộc khu vực Schengen. Công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực Schengen để lưu trú ngắn hạn, còn công dân các nước được miễn thị thực thì không cần. Giới hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước. Luật Người nước ngoài của Ba Lan liệt kê các mục đích cấp thị thực, chẳng hạn du lịch hoặc thăm gia đình, bạn bè. Thị thực cấp để du lịch hoặc thăm gia đình không cho phép bạn đi làm, kể cả khi công ty đã xin được giấy phép lao động cho bạn."
         },
         "sources": [
           "pl-eu-entry-list",
@@ -4879,8 +4879,8 @@
         "id": "pl-search",
         "topic": "search",
         "text": {
-          "en": "The visa purposes in the Act on Foreigners do not include looking for work. The simpler employer declaration route covers only citizens of Armenia, Belarus, Moldova and Ukraine, so for Vietnamese citizens the employer must get a work permit before you start. Graduates of a Polish university, holders of a Polish doctorate and students of a Polish doctoral school may work without a permit while they stay legally in Poland.",
-          "vi": "Các mục đích cấp thị thực trong Luật Người nước ngoài không có mục đích tìm việc. Hình thức khai báo đơn giản của công ty (oświadczenie) chỉ áp dụng cho công dân Armenia, Belarus, Moldova và Ukraine, nên với công dân Việt Nam, công ty phải xin giấy phép lao động trước khi bạn bắt đầu làm. Người tốt nghiệp đại học ở Ba Lan, người có bằng tiến sĩ do Ba Lan cấp và nghiên cứu sinh tại trường tiến sĩ ở Ba Lan được làm việc không cần giấy phép khi đang lưu trú hợp pháp tại Ba Lan."
+          "en": "The visa purposes in the Act on Foreigners do not include looking for work. The simpler employer declaration route covers only citizens of Armenia, Belarus, Moldova and Ukraine, so for everyone else the employer must get a work permit before you start. Graduates of a Polish university, holders of a Polish doctorate and students of a Polish doctoral school may work without a permit while they stay legally in Poland.",
+          "vi": "Các mục đích cấp thị thực trong Luật Người nước ngoài không có mục đích tìm việc. Hình thức khai báo đơn giản của công ty (oświadczenie) chỉ áp dụng cho công dân Armenia, Belarus, Moldova và Ukraine, nên với công dân các nước khác, công ty phải xin giấy phép lao động trước khi bạn bắt đầu làm. Người tốt nghiệp đại học ở Ba Lan, người có bằng tiến sĩ do Ba Lan cấp và nghiên cứu sinh tại trường tiến sĩ ở Ba Lan được làm việc không cần giấy phép khi đang lưu trú hợp pháp tại Ba Lan."
         },
         "sources": [
           "pl-foreigners",
@@ -4893,8 +4893,8 @@
         "id": "pl-transit",
         "topic": "transit",
         "text": {
-          "en": "Poland issues airport transit visas only as Schengen visas. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Polish consulate before you fly.",
-          "vi": "Ba Lan chỉ cấp thị thực quá cảnh sân bay dưới dạng thị thực Schengen. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và lãnh sự quán Ba Lan trước khi bay."
+          "en": "Poland issues airport transit visas only as Schengen visas. Only nationalities on the common EU list need an airport transit visa, but a Schengen state may add nationalities. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Polish consulate before you fly.",
+          "vi": "Ba Lan chỉ cấp thị thực quá cảnh sân bay dưới dạng thị thực Schengen. Chỉ các quốc tịch thuộc danh sách chung của EU mới cần thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và lãnh sự quán Ba Lan trước khi bay."
         },
         "sources": [
           "pl-eu-visa-code",
@@ -4932,8 +4932,8 @@
         "id": "pl-fees",
         "topic": "fees",
         "text": {
-          "en": "The employer pays the work permit fee: 200 zł for work of up to 3 months, 400 zł for longer work, 800 zł for posting a worker to Poland and 100 zł for a seasonal work permit. Registering an employer declaration costs 400 zł, but that route is not open to Vietnamese citizens. The usual adult Schengen visa fee under the EU Visa Code is EUR 90.",
-          "vi": "Công ty là bên đóng phí giấy phép lao động: 200 zł cho công việc tối đa 3 tháng, 400 zł cho công việc dài hơn, 800 zł khi cử người lao động sang Ba Lan và 100 zł cho giấy phép lao động thời vụ. Đăng ký tờ khai của công ty tốn 400 zł, nhưng hình thức này không áp dụng cho công dân Việt Nam. Lệ phí thị thực Schengen thông thường cho người lớn theo Bộ luật Thị thực EU là 90 EUR."
+          "en": "The employer pays the work permit fee: 200 zł for work of up to 3 months, 400 zł for longer work, 800 zł for posting a worker to Poland and 100 zł for a seasonal work permit. Registering an employer declaration costs 400 zł, but that route is open only to citizens of Armenia, Belarus, Moldova and Ukraine. The usual adult Schengen visa fee under the EU Visa Code is EUR 90.",
+          "vi": "Công ty là bên đóng phí giấy phép lao động: 200 zł cho công việc tối đa 3 tháng, 400 zł cho công việc dài hơn, 800 zł khi cử người lao động sang Ba Lan và 100 zł cho giấy phép lao động thời vụ. Đăng ký tờ khai của công ty tốn 400 zł, nhưng hình thức này chỉ áp dụng cho công dân Armenia, Belarus, Moldova và Ukraine. Lệ phí thị thực Schengen thông thường cho người lớn theo Bộ luật Thị thực EU là 90 EUR."
         },
         "sources": [
           "pl-work-fees",
@@ -4947,7 +4947,7 @@
   "CZ": {
     "verified": "2026-12-23",
     "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
-    "contact": "https://mzv.gov.cz/hanoi/en/about_the_embassy/how_to_find_us/index.html",
+    "contact": "https://mzv.gov.cz/jnp/en/information_for_aliens/faq/index.html",
     "attribution": {
       "name": "Czech statutes as consolidated by Zákony pro lidi (AION CS), and EUR-Lex — original factual summaries and links",
       "license": "Official legal texts are not protected by copyright under § 3 of the Czech Copyright Act; the consolidation site is a private publisher, so only links and original summaries are used",
@@ -5009,8 +5009,8 @@
         "id": "cz-visit",
         "topic": "visit",
         "text": {
-          "en": "The Czech Republic is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay. The usual limit is 90 days in any 180-day period across the whole Schengen area, not 90 days in each country. Czech law lets a foreigner work only with an employee card, an EU Blue Card or a work permit, unless an exemption applies, so a tourist stay is not permission to work.",
-          "vi": "Cộng hòa Séc thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn. Giới hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước. Luật Séc chỉ cho phép người nước ngoài làm việc khi có thẻ lao động (zaměstnanecká karta), Thẻ Xanh EU hoặc giấy phép lao động, trừ trường hợp được miễn, nên đi du lịch không có nghĩa là được đi làm."
+          "en": "The Czech Republic is in the Schengen area. Nationals of countries on the EU visa list need a Schengen visa for a short stay; nationals of visa-exempt countries do not. The usual limit is 90 days in any 180-day period across the whole Schengen area, not 90 days in each country. Czech law lets a foreigner work only with an employee card, an EU Blue Card or a work permit, unless an exemption applies, so a tourist stay is not permission to work.",
+          "vi": "Cộng hòa Séc thuộc khu vực Schengen. Công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực Schengen để lưu trú ngắn hạn, còn công dân các nước được miễn thị thực thì không cần. Giới hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước. Luật Séc chỉ cho phép người nước ngoài làm việc khi có thẻ lao động (zaměstnanecká karta), Thẻ Xanh EU hoặc giấy phép lao động, trừ trường hợp được miễn, nên đi du lịch không có nghĩa là được đi làm."
         },
         "sources": [
           "cz-eu-entry-list",
@@ -5048,8 +5048,8 @@
         "id": "cz-transit",
         "topic": "transit",
         "text": {
-          "en": "Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Czech embassy before you fly.",
-          "vi": "Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và Đại sứ quán Séc trước khi bay."
+          "en": "Only nationalities on the common EU list need an airport transit visa, but a Schengen state may add nationalities. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Czech embassy before you fly.",
+          "vi": "Chỉ các quốc tịch thuộc danh sách chung của EU mới cần thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và Đại sứ quán Séc trước khi bay."
         },
         "sources": [
           "cz-eu-visa-code",
@@ -5074,8 +5074,8 @@
         "id": "cz-work",
         "topic": "work",
         "text": {
-          "en": "The usual route is an employee card, applied for at the Czech embassy for a job listed in the central register of vacancies open to employee-card holders. The contract must pay at least the monthly minimum wage for at least 15 hours a week. The card lasts as long as the contract, up to 2 years. In most cases you may change employer only after 6 months, and you must tell the Interior Ministry at least 30 days before. At the Czech embassy in Hanoi, the government caps employee card applications at 200 a year, all reserved for the Key and Scientific Personnel programme.",
-          "vi": "Cách thông thường là thẻ lao động (zaměstnanecká karta), nộp hồ sơ tại Đại sứ quán Séc cho một công việc có trong danh sách trung ương các chỗ làm dành cho người có thẻ lao động. Hợp đồng phải trả ít nhất bằng lương tối thiểu hằng tháng, với ít nhất 15 giờ mỗi tuần. Thẻ có thời hạn bằng hợp đồng, tối đa 2 năm. Trong đa số trường hợp, bạn chỉ được đổi công ty sau 6 tháng, và phải báo Bộ Nội vụ ít nhất 30 ngày trước. Tại Đại sứ quán Séc ở Hà Nội, chính phủ giới hạn 200 hồ sơ thẻ lao động mỗi năm, toàn bộ dành cho Chương trình Nhân sự chủ chốt và khoa học."
+          "en": "The usual route is an employee card, applied for at the Czech embassy for a job listed in the central register of vacancies open to employee-card holders. The contract must pay at least the monthly minimum wage for at least 15 hours a week. The card lasts as long as the contract, up to 2 years. In most cases you may change employer only after 6 months, and you must tell the Interior Ministry at least 30 days before. The government caps employee card applications at each embassy, so check the cap where you would apply. At the embassy in Hanoi, for example, the cap is 200 a year, all reserved for the Key and Scientific Personnel programme.",
+          "vi": "Cách thông thường là thẻ lao động (zaměstnanecká karta), nộp hồ sơ tại Đại sứ quán Séc cho một công việc có trong danh sách trung ương các chỗ làm dành cho người có thẻ lao động. Hợp đồng phải trả ít nhất bằng lương tối thiểu hằng tháng, với ít nhất 15 giờ mỗi tuần. Thẻ có thời hạn bằng hợp đồng, tối đa 2 năm. Trong đa số trường hợp, bạn chỉ được đổi công ty sau 6 tháng, và phải báo Bộ Nội vụ ít nhất 30 ngày trước. Chính phủ giới hạn số hồ sơ thẻ lao động tại từng đại sứ quán, nên hãy kiểm tra hạn mức nơi bạn nộp. Ví dụ, tại Đại sứ quán ở Hà Nội, hạn mức là 200 hồ sơ mỗi năm, toàn bộ dành cho Chương trình Nhân sự chủ chốt và khoa học."
         },
         "sources": [
           "cz-residence",
@@ -5156,8 +5156,8 @@
         "id": "ro-visit",
         "topic": "visit",
         "text": {
-          "en": "Romania applies the Schengen rules. Vietnam is on the Immigration Inspectorate's list of countries whose citizens need a visa. Vietnamese applicants do not need an invitation approved by the Inspectorate, which is required only for nationalities marked on that list. The usual short-stay limit is 90 days in any 180-day period across the whole Schengen area. For paid work you need a long-stay employment visa instead.",
-          "vi": "Romania áp dụng quy định Schengen. Việt Nam có tên trong danh sách các nước mà công dân phải có thị thực của Tổng Thanh tra Nhập cư Romania. Người Việt Nam không cần thư mời được Tổng Thanh tra phê duyệt, vì yêu cầu này chỉ áp dụng cho các quốc tịch được đánh dấu trong danh sách. Giới hạn ngắn hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen. Muốn đi làm có lương, bạn phải có thị thực dài hạn để làm việc."
+          "en": "Romania applies the Schengen rules. The Immigration Inspectorate lists the countries whose citizens need a visa. Nationalities marked on that list also need an invitation approved by the Inspectorate. The usual short-stay limit is 90 days in any 180-day period across the whole Schengen area. For paid work you need a long-stay employment visa instead.",
+          "vi": "Romania áp dụng quy định Schengen. Tổng Thanh tra Nhập cư Romania công bố danh sách các nước mà công dân phải có thị thực. Các quốc tịch được đánh dấu trong danh sách còn cần thư mời được Tổng Thanh tra phê duyệt. Giới hạn ngắn hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen. Muốn đi làm có lương, bạn phải có thị thực dài hạn để làm việc."
         },
         "sources": [
           "ro-visa-list",
@@ -5196,8 +5196,8 @@
         "id": "ro-transit",
         "topic": "transit",
         "text": {
-          "en": "Romania's list marks the nationalities that need an airport transit visa, and Vietnam is not marked. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Romanian consulate before you fly.",
-          "vi": "Danh sách của Romania có đánh dấu các quốc tịch phải có thị thực quá cảnh sân bay, và Việt Nam không bị đánh dấu. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và lãnh sự quán Romania trước khi bay."
+          "en": "Romania's list marks the nationalities that need an airport transit visa. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Romanian consulate before you fly.",
+          "vi": "Danh sách của Romania có đánh dấu các quốc tịch phải có thị thực quá cảnh sân bay. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và lãnh sự quán Romania trước khi bay."
         },
         "sources": [
           "ro-visa-list",
@@ -5294,8 +5294,8 @@
         "id": "lv-visit",
         "topic": "visit",
         "text": {
-          "en": "Latvia is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay. The usual limit is 90 days in any 180-day period across the whole Schengen area, not 90 days in each country. To work, a foreigner normally needs a right to work, which is written into the visa or residence permit.",
-          "vi": "Latvia thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn. Giới hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước. Muốn đi làm, người nước ngoài thường phải có quyền làm việc được ghi trong thị thực hoặc giấy phép cư trú."
+          "en": "Latvia is in the Schengen area. Nationals of countries on the EU visa list need a Schengen visa for a short stay; nationals of visa-exempt countries do not. The usual limit is 90 days in any 180-day period across the whole Schengen area, not 90 days in each country. To work, a foreigner normally needs a right to work, which is written into the visa or residence permit.",
+          "vi": "Latvia thuộc khu vực Schengen. Công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực Schengen để lưu trú ngắn hạn, còn công dân các nước được miễn thị thực thì không cần. Giới hạn thông thường là 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, không phải 90 ngày riêng tại từng nước. Muốn đi làm, người nước ngoài thường phải có quyền làm việc được ghi trong thị thực hoặc giấy phép cư trú."
         },
         "sources": [
           "lv-eu-entry-list",
@@ -5332,8 +5332,8 @@
         "id": "lv-transit",
         "topic": "transit",
         "text": {
-          "en": "Latvia issues airport transit visas under the EU Visa Code. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Latvian embassy before you fly.",
-          "vi": "Latvia cấp thị thực quá cảnh sân bay theo Bộ luật Thị thực EU. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và Đại sứ quán Latvia trước khi bay."
+          "en": "Latvia issues airport transit visas under the EU Visa Code. Only nationalities on the common EU list need an airport transit visa, but a Schengen state may add nationalities. If you leave the international transit area, for example to collect bags or fly on to another Schengen airport, you need a Schengen visa. Check with your airline and the Latvian embassy before you fly.",
+          "vi": "Latvia cấp thị thực quá cảnh sân bay theo Bộ luật Thị thực EU. Chỉ các quốc tịch thuộc danh sách chung của EU mới cần thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch. Nếu bạn ra khỏi khu vực quá cảnh quốc tế, chẳng hạn để nhận hành lý hoặc bay tiếp đến sân bay Schengen khác, bạn cần thị thực Schengen. Hãy hỏi hãng hàng không và Đại sứ quán Latvia trước khi bay."
         },
         "sources": [
           "lv-eu-visa-code",
@@ -5504,8 +5504,8 @@
         "id": "bq-study",
         "topic": "study",
         "text": {
-          "en": "Applicants from Asia, including Vietnam, must get a provisional residence authorization (MVV) before travelling and then apply for a residence permit for study. You must show monthly means of at least 50% of the island's gross minimum wage, plus tuition fees, or a lump sum of 12 months of that amount plus tuition.",
-          "vi": "Người nộp hồ sơ từ châu Á, trong đó có Việt Nam, phải xin giấy phép cư trú tạm thời (MVV) trước khi đi, sau đó xin giấy phép cư trú để học. Bạn phải chứng minh có ít nhất 50% lương tối thiểu gộp của đảo mỗi tháng, cộng học phí, hoặc một khoản trọn gói bằng 12 tháng số tiền đó cộng học phí."
+          "en": "Nationals of countries in Africa, the Middle East, Asia, South and Central America and the Caribbean must get a provisional residence authorization (MVV) before travelling and then apply for a residence permit for study. You must show monthly means of at least 50% of the island's gross minimum wage, plus tuition fees, or a lump sum of 12 months of that amount plus tuition.",
+          "vi": "Công dân các nước ở châu Phi, Trung Đông, châu Á, Nam Mỹ, Trung Mỹ và vùng Caribe phải xin giấy phép cư trú tạm thời (MVV) trước khi đi, sau đó xin giấy phép cư trú để học. Bạn phải chứng minh có ít nhất 50% lương tối thiểu gộp của đảo mỗi tháng, cộng học phí, hoặc một khoản trọn gói bằng 12 tháng số tiền đó cộng học phí."
         },
         "sources": [
           "bq-residence",
@@ -5517,8 +5517,8 @@
         "id": "bq-work",
         "topic": "work",
         "text": {
-          "en": "Applicants from Asia, including Vietnam, must get an MVV before travelling and then a residence permit for employment. The employer needs a work permit (TWV) and must show it could not hire locally. Your pay must be at least the island's gross minimum wage, which differs by island. From 1 November 2026, work permit applications also need a statement of no tax debt and, for renewals, a payroll statement, and applicants must submit all documents themselves.",
-          "vi": "Người nộp hồ sơ từ châu Á, trong đó có Việt Nam, phải xin MVV trước khi đi, sau đó xin giấy phép cư trú để làm việc. Công ty cần giấy phép lao động (TWV) và phải chứng minh không tuyển được người địa phương. Lương của bạn phải ít nhất bằng lương tối thiểu gộp của đảo, mức này khác nhau giữa các đảo. Từ ngày 1 tháng 11 năm 2026, hồ sơ giấy phép lao động còn cần giấy xác nhận không nợ thuế và, khi gia hạn, bảng kê lương, và người nộp phải tự nộp toàn bộ giấy tờ."
+          "en": "Nationals of countries in Africa, the Middle East, Asia, South and Central America and the Caribbean must get an MVV before travelling and then a residence permit for employment. The employer needs a work permit (TWV) and must show it could not hire locally. Your pay must be at least the island's gross minimum wage, which differs by island. From 1 November 2026, work permit applications also need a statement of no tax debt and, for renewals, a payroll statement, and applicants must submit all documents themselves.",
+          "vi": "Công dân các nước ở châu Phi, Trung Đông, châu Á, Nam Mỹ, Trung Mỹ và vùng Caribe phải xin MVV trước khi đi, sau đó xin giấy phép cư trú để làm việc. Công ty cần giấy phép lao động (TWV) và phải chứng minh không tuyển được người địa phương. Lương của bạn phải ít nhất bằng lương tối thiểu gộp của đảo, mức này khác nhau giữa các đảo. Từ ngày 1 tháng 11 năm 2026, hồ sơ giấy phép lao động còn cần giấy xác nhận không nợ thuế và, khi gia hạn, bảng kê lương, và người nộp phải tự nộp toàn bộ giấy tờ."
         },
         "sources": [
           "bq-residence",
@@ -5545,8 +5545,8 @@
   },
   "ES": {
     "verified": "2026-12-23",
-    "checker": "https://www.exteriores.gob.es/Embajadas/hanoi/es/ServiciosConsulares/Paginas/VISADO-NACIONAL.aspx",
-    "contact": "https://www.exteriores.gob.es/Embajadas/hanoi/es/Embajada/Paginas/Contacto.aspx",
+    "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "contact": "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Servicios-consulares.aspx",
     "attribution": {
       "name": "Agencia Estatal Boletín Oficial del Estado (BOE) consolidated legislation, and the Spanish Ministry of Foreign Affairs (Embassy of Spain in Hanoi) — original factual summaries and official links",
       "license": "Laws and regulations are excluded from copyright under Article 13 of the Spanish Intellectual Property Law; only links and original summaries are used",
@@ -5632,8 +5632,8 @@
         "id": "es-visit",
         "topic": "visit",
         "text": {
-          "en": "Spain is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. A short stay covers tourism, business meetings, family visits and short unpaid study or volunteering, but not paid work. At the border you may be asked for a return ticket, proof of accommodation and money for the stay. The embassy page gives the 2025 amount of EUR 118 per person per day, with a minimum of EUR 1,065, so check the current figure. Your passport must be valid for three months after you leave the Schengen area and have been issued within the last 10 years.",
-          "vi": "Tây Ban Nha thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen. Lưu trú ngắn hạn gồm du lịch, họp công việc, thăm thân và học hoặc tình nguyện ngắn hạn không lương, nhưng không gồm làm việc có lương. Tại cửa khẩu, bạn có thể bị yêu cầu xuất trình vé khứ hồi, chỗ ở và tiền chi tiêu cho chuyến đi. Trang của Đại sứ quán ghi mức năm 2025 là 118 EUR mỗi người mỗi ngày, tối thiểu 1.065 EUR, nên hãy kiểm tra mức hiện hành. Hộ chiếu phải còn hạn ba tháng sau ngày rời khu vực Schengen và được cấp trong vòng 10 năm."
+          "en": "Spain is in the Schengen area. Nationals of countries on the EU visa list need a Schengen visa for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area; nationals of visa-exempt countries can stay for the same period without one. A short stay covers tourism, business meetings, family visits and short unpaid study or volunteering, but not paid work. At the border you may be asked for a return ticket, proof of accommodation and money for the stay. The Embassy of Spain in Vietnam's page gives the 2025 amount of EUR 118 per person per day, with a minimum of EUR 1,065, so check the current figure. Your passport must be valid for three months after you leave the Schengen area and have been issued within the last 10 years.",
+          "vi": "Tây Ban Nha thuộc khu vực Schengen. Công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen, còn công dân các nước được miễn thị thực có thể ở cùng thời hạn mà không cần thị thực. Lưu trú ngắn hạn gồm du lịch, họp công việc, thăm thân và học hoặc tình nguyện ngắn hạn không lương, nhưng không gồm làm việc có lương. Tại cửa khẩu, bạn có thể bị yêu cầu xuất trình vé khứ hồi, chỗ ở và tiền chi tiêu cho chuyến đi. Trang của Đại sứ quán Tây Ban Nha tại Việt Nam ghi mức năm 2025 là 118 EUR mỗi người mỗi ngày, tối thiểu 1.065 EUR, nên hãy kiểm tra mức hiện hành. Hộ chiếu phải còn hạn ba tháng sau ngày rời khu vực Schengen và được cấp trong vòng 10 năm."
         },
         "sources": [
           "es-entry",
@@ -5672,8 +5672,8 @@
         "id": "es-transit",
         "topic": "transit",
         "text": {
-          "en": "Spain applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the embassy or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
-          "vi": "Tây Ban Nha áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Đại sứ quán hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
+          "en": "Spain applies the EU airport transit visa rules. Only nationalities on the common EU list need an airport transit visa, but a Schengen state may add nationalities, so check with the embassy or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
+          "vi": "Tây Ban Nha áp dụng quy định của EU về thị thực quá cảnh sân bay. Chỉ các quốc tịch thuộc danh sách chung của EU mới cần thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Đại sứ quán hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
         },
         "sources": [
           "es-eu-visa-code",
@@ -5714,8 +5714,8 @@
         "id": "es-fees",
         "topic": "fees",
         "text": {
-          "en": "The Embassy of Spain in Hanoi charges visa fees in Vietnamese dong. Its fee table, printed on 17 December 2025, lists VND 2,779,000 for a national visa or an adult Schengen visa, and VND 1,389,000 for a Schengen visa for children aged 6 to 12. Children under 6 pay nothing. Applications made through the BLS visa centre also pay a service fee of VND 522,000. Work and residence authorizations have separate fees paid in Spain. Check the current table before you pay.",
-          "vi": "Đại sứ quán Tây Ban Nha tại Hà Nội thu lệ phí thị thực bằng đồng Việt Nam. Bảng phí in ngày 17/12/2025 ghi 2.779.000 VND cho thị thực quốc gia hoặc thị thực Schengen người lớn, và 1.389.000 VND cho thị thực Schengen trẻ em từ 6 đến 12 tuổi. Trẻ dưới 6 tuổi được miễn phí. Hồ sơ nộp qua trung tâm thị thực BLS phải trả thêm phí dịch vụ 522.000 VND. Giấy phép lao động và cư trú có lệ phí riêng nộp tại Tây Ban Nha. Hãy kiểm tra bảng phí hiện hành trước khi thanh toán."
+          "en": "Spanish missions charge visa fees in local currency, so check the table of the mission where you apply. For example, the Embassy of Spain in Hanoi's table, printed on 17 December 2025, lists VND 2,779,000 for a national visa or an adult Schengen visa, and VND 1,389,000 for a Schengen visa for children aged 6 to 12. Children under 6 pay nothing. Applications made through the BLS visa centre also pay a service fee of VND 522,000. Work and residence authorizations have separate fees paid in Spain. Check the current table before you pay.",
+          "vi": "Cơ quan đại diện Tây Ban Nha thu lệ phí thị thực bằng tiền địa phương, nên hãy xem bảng phí của nơi bạn nộp hồ sơ. Ví dụ, bảng phí của Đại sứ quán Tây Ban Nha tại Hà Nội in ngày 17/12/2025 ghi 2.779.000 VND cho thị thực quốc gia hoặc thị thực Schengen người lớn, và 1.389.000 VND cho thị thực Schengen trẻ em từ 6 đến 12 tuổi. Trẻ dưới 6 tuổi được miễn phí. Hồ sơ nộp qua trung tâm thị thực BLS phải trả thêm phí dịch vụ 522.000 VND. Giấy phép lao động và cư trú có lệ phí riêng nộp tại Tây Ban Nha. Hãy kiểm tra bảng phí hiện hành trước khi thanh toán."
         },
         "sources": [
           "es-fees",
@@ -5789,8 +5789,8 @@
         "id": "hr-visit",
         "topic": "visit",
         "text": {
-          "en": "Croatia applies the Schengen rules on short stays. Vietnamese citizens need a Schengen visa. A short stay is at most 90 days in any 180-day period across the Schengen area. You are not on a lawful short stay if you entered illegally, have no visa when you need one, have used up your visa or have already stayed more than 90 days in the past 180. A short-stay visa does not allow work, except for the specific short jobs described under business visits.",
-          "vi": "Croatia áp dụng quy định Schengen về lưu trú ngắn hạn. Công dân Việt Nam cần thị thực Schengen. Lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen. Bạn không được coi là lưu trú ngắn hạn hợp pháp nếu nhập cảnh trái phép, không có thị thực khi cần, đã dùng hết thị thực hoặc đã ở quá 90 ngày trong 180 ngày trước đó. Thị thực ngắn hạn không cho phép làm việc, trừ một số công việc ngắn ngày nêu ở phần công tác."
+          "en": "Croatia applies the Schengen rules on short stays. Nationals of countries on the EU visa list need a Schengen visa; nationals of visa-exempt countries do not. A short stay is at most 90 days in any 180-day period across the Schengen area. You are not on a lawful short stay if you entered illegally, have no visa when you need one, have used up your visa or have already stayed more than 90 days in the past 180. A short-stay visa does not allow work, except for the specific short jobs described under business visits.",
+          "vi": "Croatia áp dụng quy định Schengen về lưu trú ngắn hạn. Công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực Schengen, còn công dân các nước được miễn thị thực thì không cần. Lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen. Bạn không được coi là lưu trú ngắn hạn hợp pháp nếu nhập cảnh trái phép, không có thị thực khi cần, đã dùng hết thị thực hoặc đã ở quá 90 ngày trong 180 ngày trước đó. Thị thực ngắn hạn không cho phép làm việc, trừ một số công việc ngắn ngày nêu ở phần công tác."
         },
         "sources": [
           "hr-eu-entry-list",
@@ -5828,8 +5828,8 @@
         "id": "hr-transit",
         "topic": "transit",
         "text": {
-          "en": "Croatia applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the Croatian mission or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, you need a Schengen visa.",
-          "vi": "Croatia áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi cơ quan đại diện Croatia hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, bạn cần thị thực Schengen."
+          "en": "Croatia applies the EU airport transit visa rules. Only nationalities on the common EU list need an airport transit visa, but a Schengen state may add nationalities, so check with the Croatian mission or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, you need a Schengen visa.",
+          "vi": "Croatia áp dụng quy định của EU về thị thực quá cảnh sân bay. Chỉ các quốc tịch thuộc danh sách chung của EU mới cần thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi cơ quan đại diện Croatia hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, bạn cần thị thực Schengen."
         },
         "sources": [
           "hr-eu-visa-code",
@@ -5882,7 +5882,7 @@
   "IT": {
     "verified": "2026-12-23",
     "checker": "https://vistoperitalia.esteri.it/",
-    "contact": "https://ambhanoi.esteri.it/en/servizi-consolari-e-visti/",
+    "contact": "https://vistoperitalia.esteri.it/",
     "attribution": {
       "name": "Normattiva (Italian State Printing Office), the Italian Ministry of Foreign Affairs visa portal and EUR-Lex — original factual summaries and official links",
       "license": "Official legislative texts are excluded from copyright protection under Article 5 of Italian Law 633/1941; only links and original summaries are used",
@@ -5960,8 +5960,8 @@
         "id": "it-visit",
         "topic": "visit",
         "text": {
-          "en": "Italy is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay of up to 90 days in any 180-day period across the Schengen area. Visits of up to three months for tourism, business, study or visiting people need no Italian residence permit, but you must declare your presence. If you arrive from outside the Schengen area, the entry stamp in your passport counts, so make sure it is stamped. If you arrive from another Schengen country, declare your presence at the police headquarters (Questura) within eight days. A hotel registration also counts.",
-          "vi": "Ý thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen. Chuyến đi đến ba tháng để du lịch, công tác, học tập hoặc thăm người quen không cần giấy phép cư trú của Ý, nhưng bạn phải khai báo sự có mặt. Nếu bạn đến từ ngoài khu vực Schengen, dấu nhập cảnh trên hộ chiếu được tính là khai báo, nên hãy đảm bảo hộ chiếu được đóng dấu. Nếu bạn đến từ một nước Schengen khác, hãy khai báo tại trụ sở cảnh sát (Questura) trong vòng tám ngày. Đăng ký lưu trú tại khách sạn cũng được tính."
+          "en": "Italy is in the Schengen area. Nationals of countries on the EU visa list need a Schengen visa for a short stay of up to 90 days in any 180-day period across the Schengen area; nationals of visa-exempt countries can stay for the same period without one. Visits of up to three months for tourism, business, study or visiting people need no Italian residence permit, but you must declare your presence. If you arrive from outside the Schengen area, the entry stamp in your passport counts, so make sure it is stamped. If you arrive from another Schengen country, declare your presence at the police headquarters (Questura) within eight days. A hotel registration also counts.",
+          "vi": "Ý thuộc khu vực Schengen. Công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào trên toàn khu vực Schengen, còn công dân các nước được miễn thị thực có thể ở cùng thời hạn mà không cần thị thực. Chuyến đi đến ba tháng để du lịch, công tác, học tập hoặc thăm người quen không cần giấy phép cư trú của Ý, nhưng bạn phải khai báo sự có mặt. Nếu bạn đến từ ngoài khu vực Schengen, dấu nhập cảnh trên hộ chiếu được tính là khai báo, nên hãy đảm bảo hộ chiếu được đóng dấu. Nếu bạn đến từ một nước Schengen khác, hãy khai báo tại trụ sở cảnh sát (Questura) trong vòng tám ngày. Đăng ký lưu trú tại khách sạn cũng được tính."
         },
         "sources": [
           "it-eu-entry-list",
@@ -5999,8 +5999,8 @@
         "id": "it-transit",
         "topic": "transit",
         "text": {
-          "en": "Italy applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so use the Italian visa check or ask your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, you need a Schengen visa.",
-          "vi": "Ý áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy dùng công cụ kiểm tra thị thực của Ý hoặc hỏi hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, bạn cần thị thực Schengen."
+          "en": "Italy applies the EU airport transit visa rules. Only nationalities on the common EU list need an airport transit visa, but a Schengen state may add nationalities, so use the Italian visa check or ask your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, you need a Schengen visa.",
+          "vi": "Ý áp dụng quy định của EU về thị thực quá cảnh sân bay. Chỉ các quốc tịch thuộc danh sách chung của EU mới cần thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy dùng công cụ kiểm tra thị thực của Ý hoặc hỏi hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, bạn cần thị thực Schengen."
         },
         "sources": [
           "it-eu-visa-code",
@@ -6219,8 +6219,8 @@
         "id": "at-visit",
         "topic": "visit",
         "text": {
-          "en": "Check your passport type, nationality and any existing residence rights before booking. With an ordinary Vietnamese passport, you generally need a visa to visit Austria. For a short stay, count days across the whole Schengen area. The usual limit is 90 days in any 180-day period. Your visa may allow fewer. If Austria is your main destination, apply through the Austrian mission responsible for where you live.",
-          "vi": "Trước khi đặt vé, bạn nên kiểm tra theo quốc tịch, loại hộ chiếu và giấy tờ cư trú mình đang có. Nếu dùng hộ chiếu phổ thông Việt Nam, bạn thường phải xin thị thực để đến Áo. Khi đi ngắn ngày, bạn cộng số ngày ở tất cả các nước Schengen. Mức thông thường là tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào. Thị thực của bạn có thể cho ở ít ngày hơn. Nếu Áo là điểm đến chính, bạn nộp hồ sơ qua cơ quan đại diện Áo phụ trách nơi bạn cư trú."
+          "en": "Check your passport type, nationality and any existing residence rights before booking. Austria's Interior Ministry lists the nationalities that need a visa to visit. For a short stay, count days across the whole Schengen area. The usual limit is 90 days in any 180-day period. Your visa may allow fewer. If Austria is your main destination, apply through the Austrian mission responsible for where you live.",
+          "vi": "Trước khi đặt vé, bạn nên kiểm tra theo quốc tịch, loại hộ chiếu và giấy tờ cư trú mình đang có. Bộ Nội vụ Áo công bố danh sách các quốc tịch phải có thị thực khi đến Áo. Khi đi ngắn ngày, bạn cộng số ngày ở tất cả các nước Schengen. Mức thông thường là tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào. Thị thực của bạn có thể cho ở ít ngày hơn. Nếu Áo là điểm đến chính, bạn nộp hồ sơ qua cơ quan đại diện Áo phụ trách nơi bạn cư trú."
         },
         "sources": [
           "at-bmi",
@@ -6264,8 +6264,8 @@
         "id": "at-transit",
         "topic": "transit",
         "text": {
-          "en": "For an ordinary Vietnamese passport, Austria lists no airport transit visa requirement for a connection that stays entirely in the international transit area. Check that your next flight goes outside Schengen and that you can stay airside. Flying through Vienna and then Frankfurt means entering Schengen. A type A airport transit visa cannot cover that route. Check entry requirements if you need to pass border control to collect bags.",
-          "vi": "Với hộ chiếu phổ thông Việt Nam, theo danh sách của Áo, bạn không cần thị thực quá cảnh sân bay nếu chỉ nối chuyến trong khu quá cảnh quốc tế. Nhớ kiểm tra xem chuyến kế tiếp có bay ra ngoài Schengen và bạn có phải qua cửa nhập cảnh không. Nếu bay qua Vienna rồi tới Frankfurt, bạn phải nhập cảnh Schengen. Thị thực quá cảnh loại A không đủ cho hành trình này. Nếu phải qua cửa nhập cảnh để lấy hành lý, bạn cũng cần kiểm tra giấy tờ nhập cảnh."
+          "en": "Austria's list also shows which nationalities need an airport transit visa for a connection that stays entirely in the international transit area. Check that your next flight goes outside Schengen and that you can stay airside. Flying through Vienna and then Frankfurt means entering Schengen. A type A airport transit visa cannot cover that route. Check entry requirements if you need to pass border control to collect bags.",
+          "vi": "Danh sách của Áo cũng cho biết quốc tịch nào cần thị thực quá cảnh sân bay khi chỉ nối chuyến trong khu quá cảnh quốc tế. Nhớ kiểm tra xem chuyến kế tiếp có bay ra ngoài Schengen và bạn có phải qua cửa nhập cảnh không. Nếu bay qua Vienna rồi tới Frankfurt, bạn phải nhập cảnh Schengen. Thị thực quá cảnh loại A không đủ cho hành trình này. Nếu phải qua cửa nhập cảnh để lấy hành lý, bạn cũng cần kiểm tra giấy tờ nhập cảnh."
         },
         "sources": [
           "at-bmi",
@@ -6324,8 +6324,8 @@
   },
   "BE": {
     "verified": "2026-12-23",
-    "checker": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/types-visas",
-    "contact": "https://vietnam.diplomatie.belgium.be/en/embassy-and-consulates/embassy-hanoi/address-and-opening-hours",
+    "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "contact": "https://dofi.ibz.be/en/contact",
     "attribution": {
       "name": "Embassy of Belgium in Hanoi (FPS Foreign Affairs), Brussels Economy and Employment, the European Commission EU Immigration Portal and EUR-Lex — original factual summaries and official links",
       "license": "Only links and original summaries are used; no official text, images or logos are reproduced. EU content is reused under the Commission's reuse policy with attribution.",
@@ -6419,8 +6419,8 @@
         "id": "be-visit",
         "topic": "visit",
         "text": {
-          "en": "Belgium is in the Schengen area. Vietnamese citizens need a Schengen visa (type C) for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. Apply to Belgium only if it is your main destination. Fill in the online form, then book an appointment and apply in person at the Belgian visa application centre run by VFS. Some applicants are also called to an interview at the embassy. A short stay does not allow paid work.",
-          "vi": "Bỉ thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen (loại C) để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen. Chỉ nộp hồ sơ cho Bỉ nếu Bỉ là điểm đến chính. Điền đơn trực tuyến, sau đó đặt lịch và nộp trực tiếp tại trung tâm thị thực Bỉ do VFS quản lý. Một số người còn được mời phỏng vấn tại Đại sứ quán. Lưu trú ngắn hạn không cho phép làm việc có lương."
+          "en": "Belgium is in the Schengen area. Nationals of countries on the EU visa list need a Schengen visa (type C) for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area; nationals of visa-exempt countries can stay for the same period without one. Apply to Belgium only if it is your main destination. Fill in the online form, then book an appointment and apply in person where the Belgian mission for your country takes applications, often a visa centre run by VFS. Some applicants are also called to an interview at the embassy or consulate. A short stay does not allow paid work.",
+          "vi": "Bỉ thuộc khu vực Schengen. Công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực Schengen (loại C) để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen, còn công dân các nước được miễn thị thực có thể ở cùng thời hạn mà không cần thị thực. Chỉ nộp hồ sơ cho Bỉ nếu Bỉ là điểm đến chính. Điền đơn trực tuyến, sau đó đặt lịch và nộp trực tiếp tại nơi cơ quan đại diện Bỉ ở nước bạn nhận hồ sơ, thường là trung tâm thị thực do VFS quản lý. Một số người còn được mời phỏng vấn tại đại sứ quán hoặc lãnh sự quán. Lưu trú ngắn hạn không cho phép làm việc có lương."
         },
         "sources": [
           "be-visa-types",
@@ -6433,8 +6433,8 @@
         "id": "be-business",
         "topic": "business",
         "text": {
-          "en": "For meetings, fairs and congresses, apply for a business visa. You need an invitation from the Belgian company stating the purpose, dates and who pays for travel and lodging, a letter from your employer in Vietnam with proof of its business, and proof of earlier dealings with the Belgian company. You also need bank statements for at least 3 months and travel insurance of at least EUR 30,000. Apply at least 3 weeks, and no more than 6 months, before you travel. Paid work usually needs a work authorisation from the Region. Only some short assignments of up to 90 days are exempt, so the host company should check first.",
-          "vi": "Để họp, dự hội chợ hoặc hội nghị, hãy xin thị thực công tác. Bạn cần thư mời của công ty Bỉ ghi rõ mục đích, thời gian và bên chi trả đi lại, chỗ ở; thư cử đi của công ty tại Việt Nam kèm giấy tờ chứng minh hoạt động kinh doanh; và bằng chứng giao dịch trước đây với công ty Bỉ. Bạn cũng cần sao kê ngân hàng ít nhất 3 tháng và bảo hiểm du lịch tối thiểu 30.000 EUR. Nộp hồ sơ ít nhất 3 tuần và không sớm hơn 6 tháng trước ngày đi. Làm việc có lương thường cần giấy phép lao động của Vùng. Chỉ một số công việc ngắn hạn tối đa 90 ngày được miễn, nên công ty tiếp nhận cần kiểm tra trước."
+          "en": "For meetings, fairs and congresses, apply for a business visa. You need an invitation from the Belgian company stating the purpose, dates and who pays for travel and lodging, a letter from your employer in your home country with proof of its business, and proof of earlier dealings with the Belgian company. You also need bank statements for at least 3 months and travel insurance of at least EUR 30,000. Apply at least 3 weeks, and no more than 6 months, before you travel. Paid work usually needs a work authorisation from the Region. Only some short assignments of up to 90 days are exempt, so the host company should check first.",
+          "vi": "Để họp, dự hội chợ hoặc hội nghị, hãy xin thị thực công tác. Bạn cần thư mời của công ty Bỉ ghi rõ mục đích, thời gian và bên chi trả đi lại, chỗ ở; thư cử đi của công ty ở nước bạn kèm giấy tờ chứng minh hoạt động kinh doanh; và bằng chứng giao dịch trước đây với công ty Bỉ. Bạn cũng cần sao kê ngân hàng ít nhất 3 tháng và bảo hiểm du lịch tối thiểu 30.000 EUR. Nộp hồ sơ ít nhất 3 tuần và không sớm hơn 6 tháng trước ngày đi. Làm việc có lương thường cần giấy phép lao động của Vùng. Chỉ một số công việc ngắn hạn tối đa 90 ngày được miễn, nên công ty tiếp nhận cần kiểm tra trước."
         },
         "sources": [
           "be-business",
@@ -6460,8 +6460,8 @@
         "id": "be-transit",
         "topic": "transit",
         "text": {
-          "en": "Belgium applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the embassy or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
-          "vi": "Bỉ áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Đại sứ quán hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
+          "en": "Belgium applies the EU airport transit visa rules. Only nationalities on the common EU list need an airport transit visa, but a Schengen state may add nationalities, so check with the embassy or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
+          "vi": "Bỉ áp dụng quy định của EU về thị thực quá cảnh sân bay. Chỉ các quốc tịch thuộc danh sách chung của EU mới cần thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Đại sứ quán hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
         },
         "sources": [
           "be-eu-visa-code",
@@ -6501,8 +6501,8 @@
         "id": "be-fees",
         "topic": "fees",
         "text": {
-          "en": "From 1 October 2026, the Embassy of Belgium in Hanoi lists EUR 90 (VND 2,790,000) for a Schengen visa and EUR 45 (VND 1,395,000) for children aged 6 to 12. Children under 6 pay nothing. A long-stay visa costs EUR 250 (VND 7,750,000), and holders of a scholarship from a Belgian or international organisation pay nothing. Many long-stay applications also need a separate contribution paid to the Immigration Office in Belgium, with proof of payment included in the application. Neither fee is refunded if the visa is refused. Check the current amounts before you pay.",
-          "vi": "Từ ngày 01/10/2026, Đại sứ quán Bỉ tại Hà Nội niêm yết 90 EUR (2.790.000 VND) cho thị thực Schengen và 45 EUR (1.395.000 VND) cho trẻ em từ 6 đến 12 tuổi. Trẻ dưới 6 tuổi được miễn phí. Thị thực dài hạn có phí 250 EUR (7.750.000 VND), và người có học bổng của tổ chức Bỉ hoặc quốc tế được miễn. Nhiều hồ sơ thị thực dài hạn còn phải nộp khoản đóng góp riêng cho Cơ quan Di trú Bỉ và kèm biên lai trong hồ sơ. Cả hai khoản đều không được hoàn lại nếu bị từ chối. Hãy kiểm tra mức phí hiện hành trước khi thanh toán."
+          "en": "The common Schengen visa fee is EUR 90, or EUR 45 for children aged 6 to 12, and missions may charge it in local currency; the Embassy of Belgium in Hanoi, for example, lists these amounts from 1 October 2026. Children under 6 pay nothing. At that embassy a long-stay visa costs EUR 250, and holders of a scholarship from a Belgian or international organisation pay nothing. Many long-stay applications also need a separate contribution paid to the Immigration Office in Belgium, with proof of payment included in the application. Neither fee is refunded if the visa is refused. Check the current amounts before you pay.",
+          "vi": "Phí thị thực Schengen chung là 90 EUR, trẻ em từ 6 đến 12 tuổi là 45 EUR, và cơ quan đại diện có thể thu bằng tiền địa phương; ví dụ, Đại sứ quán Bỉ tại Hà Nội niêm yết các mức này từ ngày 01/10/2026. Trẻ dưới 6 tuổi được miễn phí. Tại đại sứ quán này, thị thực dài hạn có phí 250 EUR, và người có học bổng của tổ chức Bỉ hoặc quốc tế được miễn. Nhiều hồ sơ thị thực dài hạn còn phải nộp khoản đóng góp riêng cho Cơ quan Di trú Bỉ và kèm biên lai trong hồ sơ. Cả hai khoản đều không được hoàn lại nếu bị từ chối. Hãy kiểm tra mức phí hiện hành trước khi thanh toán."
         },
         "sources": [
           "be-fees",
@@ -6516,7 +6516,7 @@
   "FR": {
     "verified": "2026-12-23",
     "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2728",
-    "contact": "https://vn.diplomatie.gouv.fr/fr/demander-un-visa",
+    "contact": "https://france-visas.gouv.fr/en/faq",
     "attribution": {
       "name": "Service-Public.fr (Direction de l'information légale et administrative) and EUR-Lex — original factual summaries and official links",
       "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
@@ -6586,8 +6586,8 @@
         "id": "fr-visit",
         "topic": "visit",
         "text": {
-          "en": "France is in the Schengen area. Vietnamese citizens need a Schengen visa for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. A short stay covers tourism, family visits and business meetings, but not paid work. Apply to France if it is your main destination. For stays of more than 90 days, apply for a long-stay visa for your purpose before you travel.",
-          "vi": "Pháp thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen. Lưu trú ngắn hạn gồm du lịch, thăm thân và họp công việc, nhưng không gồm làm việc có lương. Hãy nộp hồ sơ cho Pháp nếu Pháp là điểm đến chính. Nếu ở trên 90 ngày, hãy xin thị thực dài hạn đúng mục đích trước khi đi."
+          "en": "France is in the Schengen area. Nationals of countries on the EU visa list need a Schengen visa for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area; nationals of visa-exempt countries can stay for the same period without one. A short stay covers tourism, family visits and business meetings, but not paid work. Apply to France if it is your main destination. For stays of more than 90 days, apply for a long-stay visa for your purpose before you travel.",
+          "vi": "Pháp thuộc khu vực Schengen. Công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực Schengen để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ khoảng 180 ngày nào, tính chung cho toàn khu vực Schengen, còn công dân các nước được miễn thị thực có thể ở cùng thời hạn mà không cần thị thực. Lưu trú ngắn hạn gồm du lịch, thăm thân và họp công việc, nhưng không gồm làm việc có lương. Hãy nộp hồ sơ cho Pháp nếu Pháp là điểm đến chính. Nếu ở trên 90 ngày, hãy xin thị thực dài hạn đúng mục đích trước khi đi."
         },
         "sources": [
           "fr-eu-entry-list",
@@ -6624,8 +6624,8 @@
         "id": "fr-transit",
         "topic": "transit",
         "text": {
-          "en": "France applies the EU airport transit visa rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but a Schengen state may add nationalities, so check with the French consulate or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
-          "vi": "Pháp áp dụng quy định của EU về thị thực quá cảnh sân bay. Việt Nam không có tên trong danh sách chung của EU các quốc tịch phải có thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Lãnh sự quán Pháp hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
+          "en": "France applies the EU airport transit visa rules. Only nationalities on the common EU list need an airport transit visa, but a Schengen state may add nationalities, so check with the French consulate or your airline before you fly. An airport transit visa only lets you stay in the international transit area. If you leave it, for example to change airports or collect bags, you need a Schengen visa.",
+          "vi": "Pháp áp dụng quy định của EU về thị thực quá cảnh sân bay. Chỉ các quốc tịch thuộc danh sách chung của EU mới cần thị thực quá cảnh sân bay, nhưng một nước Schengen có thể bổ sung quốc tịch, nên hãy hỏi Lãnh sự quán Pháp hoặc hãng bay trước khi đi. Thị thực quá cảnh sân bay chỉ cho phép ở trong khu vực quá cảnh quốc tế. Nếu ra khỏi khu vực này, ví dụ để đổi sân bay hoặc lấy hành lý, bạn cần thị thực Schengen."
         },
         "sources": [
           "fr-eu-visa-code"
@@ -6676,7 +6676,7 @@
   "CL": {
     "verified": "2026-12-23",
     "checker": "https://serviciomigraciones.cl/residencia-temporal/",
-    "contact": "https://www.chile.gob.cl/vietnam/site/tax/port/all/taxport_4___1.html",
+    "contact": "https://serviciomigraciones.cl/",
     "attribution": {
       "name": "Servicio Nacional de Migraciones (SERMIG) and the Chilean Ministry of Foreign Affairs consular service, under Law 21.325 — original factual summaries and official links",
       "license": "Only links and original summaries are used; no official text, images or logos are reproduced",
@@ -6754,8 +6754,8 @@
         "id": "cl-visit",
         "topic": "visit",
         "text": {
-          "en": "Chile's Foreign Ministry table for 2025 lists Vietnam among the nationalities that do not need a visa for a transitory stay. You receive a stay of up to 90 days for tourism, family visits, business or similar purposes, and you must be able to show enough money for your stay. The stay can be extended once, for up to 90 more days, and cannot run past your passport's validity. A transitory stay does not allow paid work, and you cannot apply for temporary residence from inside Chile with it, except in cases set out in law. Check the current list before you travel.",
-          "vi": "Bảng năm 2025 của Bộ Ngoại giao Chile ghi Việt Nam thuộc nhóm quốc tịch không cần thị thực khi lưu trú tạm thời. Bạn được ở tối đa 90 ngày để du lịch, thăm thân, công việc kinh doanh hoặc mục đích tương tự, và phải chứng minh đủ tiền chi tiêu. Thời gian này được gia hạn một lần, thêm tối đa 90 ngày, và không được vượt quá hạn hộ chiếu. Lưu trú tạm thời không cho phép làm việc có lương, và bạn không thể xin cư trú tạm thời từ trong Chile với diện này, trừ trường hợp luật quy định. Hãy kiểm tra danh sách hiện hành trước khi đi."
+          "en": "Chile's Foreign Ministry table for 2025 lists, by nationality, who needs a visa for a transitory stay; many nationalities, including Vietnam, need none. If yours needs a visa, apply at the Chilean consulate that covers where you live. Without a visa you receive a stay of up to 90 days for tourism, family visits, business or similar purposes, and you must be able to show enough money for your stay. The stay can be extended once, for up to 90 more days, and cannot run past your passport's validity. A transitory stay does not allow paid work, and you cannot apply for temporary residence from inside Chile with it, except in cases set out in law. Check the current list before you travel.",
+          "vi": "Bảng năm 2025 của Bộ Ngoại giao Chile ghi rõ, theo từng quốc tịch, ai cần thị thực khi lưu trú tạm thời; nhiều quốc tịch, trong đó có Việt Nam, không cần. Nếu quốc tịch của bạn cần thị thực, hãy nộp hồ sơ tại lãnh sự quán Chile phụ trách nơi bạn cư trú. Khi không cần thị thực, bạn được ở tối đa 90 ngày để du lịch, thăm thân, công việc kinh doanh hoặc mục đích tương tự, và phải chứng minh đủ tiền chi tiêu. Thời gian này được gia hạn một lần, thêm tối đa 90 ngày, và không được vượt quá hạn hộ chiếu. Lưu trú tạm thời không cho phép làm việc có lương, và bạn không thể xin cư trú tạm thời từ trong Chile với diện này, trừ trường hợp luật quy định. Hãy kiểm tra danh sách hiện hành trước khi đi."
         },
         "sources": [
           "cl-visa-table",
@@ -6794,8 +6794,8 @@
         "id": "cl-transit",
         "topic": "transit",
         "text": {
-          "en": "Vietnamese citizens do not need a visa for a transitory stay in Chile under the 2025 table, so a connection that passes through immigration is covered by the ordinary 90-day stay. Check with your airline about the transit rules of any other country on your route.",
-          "vi": "Theo bảng năm 2025, công dân Việt Nam không cần thị thực khi lưu trú tạm thời tại Chile, nên chuyến nối có đi qua cửa khẩu nhập cảnh thuộc diện lưu trú thông thường 90 ngày. Hãy hỏi hãng bay về quy định quá cảnh của các nước khác trên hành trình."
+          "en": "If the 2025 table shows your nationality needs no visa for a transitory stay, a connection that passes through immigration is covered by the ordinary 90-day stay; if it does, ask the consulate before you fly. Check with your airline about the transit rules of any other country on your route.",
+          "vi": "Nếu bảng năm 2025 ghi quốc tịch của bạn không cần thị thực khi lưu trú tạm thời, chuyến nối có đi qua cửa khẩu nhập cảnh thuộc diện lưu trú thông thường 90 ngày; nếu cần thị thực, hãy hỏi lãnh sự quán trước khi bay. Hãy hỏi hãng bay về quy định quá cảnh của các nước khác trên hành trình."
         },
         "sources": [
           "cl-visa-table",
@@ -6834,8 +6834,8 @@
         "id": "cl-fees",
         "topic": "fees",
         "text": {
-          "en": "The 2025 table lists no visa fee for Vietnamese citizens for a transitory stay. Extending a transitory stay costs USD 100, paid in Chilean pesos, and children are exempt. A work authorisation during a transitory stay costs 150% of the fee for temporary residence for paid activities. Temporary residence fees depend on nationality, so check SERMIG's table for Vietnam before you apply. Permanent residence costs CLP 142,726.",
-          "vi": "Bảng năm 2025 không ghi lệ phí thị thực cho công dân Việt Nam khi lưu trú tạm thời. Gia hạn lưu trú tạm thời có phí 100 USD, nộp bằng peso Chile, trẻ em được miễn. Giấy phép làm việc trong thời gian lưu trú tạm thời có phí bằng 150% phí cư trú tạm thời diện làm việc có lương. Phí cư trú tạm thời tùy theo quốc tịch, nên hãy xem bảng của SERMIG cho Việt Nam trước khi nộp. Cư trú vĩnh viễn có phí 142.726 CLP."
+          "en": "The 2025 table lists visa fees for a transitory stay by nationality; for example, it lists none for Vietnamese citizens. Extending a transitory stay costs USD 100, paid in Chilean pesos, and children are exempt. A work authorisation during a transitory stay costs 150% of the fee for temporary residence for paid activities. Temporary residence fees depend on nationality, so check SERMIG's table for your nationality before you apply. Permanent residence costs CLP 142,726.",
+          "vi": "Bảng năm 2025 ghi lệ phí thị thực lưu trú tạm thời theo từng quốc tịch; ví dụ, bảng không ghi lệ phí nào cho công dân Việt Nam. Gia hạn lưu trú tạm thời có phí 100 USD, nộp bằng peso Chile, trẻ em được miễn. Giấy phép làm việc trong thời gian lưu trú tạm thời có phí bằng 150% phí cư trú tạm thời diện làm việc có lương. Phí cư trú tạm thời tùy theo quốc tịch, nên hãy xem bảng của SERMIG cho quốc tịch của bạn trước khi nộp. Cư trú vĩnh viễn có phí 142.726 CLP."
         },
         "sources": [
           "cl-visa-table",
@@ -6849,7 +6849,7 @@
   "GF": {
     "verified": "2026-12-23",
     "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10610",
-    "contact": "https://vn.diplomatie.gouv.fr/fr/demander-un-visa",
+    "contact": "https://france-visas.gouv.fr/en/faq",
     "attribution": {
       "name": "Service-Public.fr (Direction de l'information légale et administrative), French Ministry of the Interior and France-Visas — original factual summaries and official links",
       "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
@@ -6919,8 +6919,8 @@
         "id": "gf-visit",
         "topic": "visit",
         "text": {
-          "en": "French Guiana is part of France but not of the Schengen area, so a Schengen visa does not cover it. Non-EU nationals, including Vietnamese citizens, generally need a separate short-stay visa issued for French Guiana, for a maximum of 3 months. Apply at the French consulate where you live before you travel. A valid French residence permit or long-stay (D) visa can exempt you, and some nationalities are exempt. An overseas visa does not let you enter the Schengen area. Check the France-Visas assistant for your case.",
-          "vi": "Guyane thuộc Pháp nhưng không thuộc khu vực Schengen, nên thị thực Schengen không có giá trị tại đây. Công dân ngoài EU, kể cả công dân Việt Nam, thường cần một thị thực ngắn hạn riêng cấp cho Guyane, tối đa 3 tháng. Hãy nộp hồ sơ tại cơ quan lãnh sự Pháp nơi bạn cư trú trước khi đi. Thẻ cư trú Pháp hoặc thị thực dài hạn (D) còn hiệu lực có thể giúp bạn được miễn, và một số quốc tịch được miễn thị thực. Thị thực cho vùng hải ngoại không cho phép vào khu vực Schengen. Hãy kiểm tra trường hợp của bạn bằng công cụ hỗ trợ của France-Visas."
+          "en": "French Guiana is part of France but not of the Schengen area, so a Schengen visa does not cover it. Many non-EU nationals need a separate short-stay visa issued for French Guiana, for a maximum of 3 months. Apply at the French consulate where you live before you travel. A valid French residence permit or long-stay (D) visa can exempt you, and some nationalities are exempt. An overseas visa does not let you enter the Schengen area. Check the France-Visas assistant for your case.",
+          "vi": "Guyane thuộc Pháp nhưng không thuộc khu vực Schengen, nên thị thực Schengen không có giá trị tại đây. Nhiều công dân ngoài EU cần một thị thực ngắn hạn riêng cấp cho Guyane, tối đa 3 tháng. Hãy nộp hồ sơ tại cơ quan lãnh sự Pháp nơi bạn cư trú trước khi đi. Thẻ cư trú Pháp hoặc thị thực dài hạn (D) còn hiệu lực có thể giúp bạn được miễn, và một số quốc tịch được miễn thị thực. Thị thực cho vùng hải ngoại không cho phép vào khu vực Schengen. Hãy kiểm tra trường hợp của bạn bằng công cụ hỗ trợ của France-Visas."
         },
         "sources": [
           "gf-overseas-visa",
@@ -7702,8 +7702,8 @@
         "id": "gu-visit",
         "topic": "visit",
         "text": {
-          "en": "Guam is part of the United States under U.S. immigration law, so U.S. federal visa and entry rules apply. The Guam-CNMI Visa Waiver Program allows visits of up to 45 days without a visa only for nationals of listed countries and areas (Australia, Brunei, Japan, Malaysia, Nauru, New Zealand, Papua New Guinea, the Republic of Korea, Singapore, the United Kingdom, and qualifying Hong Kong and Taiwan travelers). Vietnam is not listed, so Vietnamese citizens need a U.S. visa or another U.S. permission. Visitors normally need B-2 or B-1/B-2 permission, or an applicable visa exemption. Eligible Visa Waiver Program passport holders can visit for up to 90 days with approved ESTA; travel history and dual nationality can affect eligibility. Canadian and Bermudian citizens have separate exemptions. For B-status admission, the date on the admission record (I-94) controls stay, not the visa expiry. Nationality- and document-specific restrictions under Proclamation 10998, effective January 1, 2026, can prevent visa issuance or entry, with limited exceptions. Check the official restriction notice and consulate before booking.",
-          "vi": "Guam là một phần của Hoa Kỳ theo luật di trú Hoa Kỳ, nên áp dụng quy định thị thực và nhập cảnh liên bang của Hoa Kỳ. Chương trình Miễn thị thực Guam-CNMI chỉ cho phép lưu trú tối đa 45 ngày không cần thị thực đối với công dân các nước và vùng lãnh thổ có tên trong danh sách (Úc, Brunei, Nhật Bản, Malaysia, Nauru, New Zealand, Papua New Guinea, Hàn Quốc, Singapore, Vương quốc Anh, và một số người đi từ Hồng Kông, Đài Loan đủ điều kiện). Việt Nam không có trong danh sách, nên công dân Việt Nam cần thị thực Hoa Kỳ hoặc giấy phép khác của Hoa Kỳ. Khách thăm viếng thường cần thị thực B-2 hoặc B-1/B-2, hoặc thuộc diện miễn thị thực phù hợp. Người mang hộ chiếu đủ điều kiện theo chương trình miễn thị thực có thể lưu trú tối đa 90 ngày với ESTA được chấp thuận; lịch sử đi lại và quốc tịch kép có thể ảnh hưởng điều kiện. Công dân Canada và Bermuda có quy định miễn riêng. Đối với diện B, thời hạn lưu trú căn cứ vào hồ sơ nhập cảnh I-94, không phải ngày hết hạn thị thực. Tuyên cáo 10998 có hiệu lực từ ngày 01/01/2026 quy định hạn chế cấp thị thực hoặc nhập cảnh theo quốc tịch và giấy tờ đi lại, với một số ngoại lệ. Hãy tra thông báo chính thức và hỏi lãnh sự trước khi đặt vé."
+          "en": "Guam is part of the United States under U.S. immigration law, so U.S. federal visa and entry rules apply. The Guam-CNMI Visa Waiver Program allows visits of up to 45 days without a visa only for nationals of listed countries and areas (Australia, Brunei, Japan, Malaysia, Nauru, New Zealand, Papua New Guinea, the Republic of Korea, Singapore, the United Kingdom, and qualifying Hong Kong and Taiwan travelers). Nationals of other countries need a U.S. visa or another U.S. permission. Visitors normally need B-2 or B-1/B-2 permission, or an applicable visa exemption. Eligible Visa Waiver Program passport holders can visit for up to 90 days with approved ESTA; travel history and dual nationality can affect eligibility. Canadian and Bermudian citizens have separate exemptions. For B-status admission, the date on the admission record (I-94) controls stay, not the visa expiry. Nationality- and document-specific restrictions under Proclamation 10998, effective January 1, 2026, can prevent visa issuance or entry, with limited exceptions. Check the official restriction notice and consulate before booking.",
+          "vi": "Guam là một phần của Hoa Kỳ theo luật di trú Hoa Kỳ, nên áp dụng quy định thị thực và nhập cảnh liên bang của Hoa Kỳ. Chương trình Miễn thị thực Guam-CNMI chỉ cho phép lưu trú tối đa 45 ngày không cần thị thực đối với công dân các nước và vùng lãnh thổ có tên trong danh sách (Úc, Brunei, Nhật Bản, Malaysia, Nauru, New Zealand, Papua New Guinea, Hàn Quốc, Singapore, Vương quốc Anh, và một số người đi từ Hồng Kông, Đài Loan đủ điều kiện). Công dân các nước khác cần thị thực Hoa Kỳ hoặc giấy phép khác của Hoa Kỳ. Khách thăm viếng thường cần thị thực B-2 hoặc B-1/B-2, hoặc thuộc diện miễn thị thực phù hợp. Người mang hộ chiếu đủ điều kiện theo chương trình miễn thị thực có thể lưu trú tối đa 90 ngày với ESTA được chấp thuận; lịch sử đi lại và quốc tịch kép có thể ảnh hưởng điều kiện. Công dân Canada và Bermuda có quy định miễn riêng. Đối với diện B, thời hạn lưu trú căn cứ vào hồ sơ nhập cảnh I-94, không phải ngày hết hạn thị thực. Tuyên cáo 10998 có hiệu lực từ ngày 01/01/2026 quy định hạn chế cấp thị thực hoặc nhập cảnh theo quốc tịch và giấy tờ đi lại, với một số ngoại lệ. Hãy tra thông báo chính thức và hỏi lãnh sự trước khi đặt vé."
         },
         "sources": [
           "gu-ina-definition",
@@ -8003,8 +8003,8 @@
         "id": "mp-visit",
         "topic": "visit",
         "text": {
-          "en": "The Northern Mariana Islands (CNMI) is part of the United States under U.S. immigration law, so U.S. federal visa and entry rules apply. The Guam-CNMI Visa Waiver Program allows visits of up to 45 days without a visa only for nationals of listed countries and areas (Australia, Brunei, Japan, Malaysia, Nauru, New Zealand, Papua New Guinea, the Republic of Korea, Singapore, the United Kingdom, and qualifying Hong Kong and Taiwan travelers). Vietnam is not listed, so Vietnamese citizens need a U.S. visa or another U.S. permission. Visitors normally need B-2 or B-1/B-2 permission, or an applicable visa exemption. Eligible Visa Waiver Program passport holders can visit for up to 90 days with approved ESTA; travel history and dual nationality can affect eligibility. Canadian and Bermudian citizens have separate exemptions. For B-status admission, the date on the admission record (I-94) controls stay, not the visa expiry. Nationality- and document-specific restrictions under Proclamation 10998, effective January 1, 2026, can prevent visa issuance or entry, with limited exceptions. Check the official restriction notice and consulate before booking.",
-          "vi": "Quần đảo Bắc Mariana (CNMI) là một phần của Hoa Kỳ theo luật di trú Hoa Kỳ, nên áp dụng quy định thị thực và nhập cảnh liên bang của Hoa Kỳ. Chương trình Miễn thị thực Guam-CNMI chỉ cho phép lưu trú tối đa 45 ngày không cần thị thực đối với công dân các nước và vùng lãnh thổ có tên trong danh sách (Úc, Brunei, Nhật Bản, Malaysia, Nauru, New Zealand, Papua New Guinea, Hàn Quốc, Singapore, Vương quốc Anh, và một số người đi từ Hồng Kông, Đài Loan đủ điều kiện). Việt Nam không có trong danh sách, nên công dân Việt Nam cần thị thực Hoa Kỳ hoặc giấy phép khác của Hoa Kỳ. Khách thăm viếng thường cần thị thực B-2 hoặc B-1/B-2, hoặc thuộc diện miễn thị thực phù hợp. Người mang hộ chiếu đủ điều kiện theo chương trình miễn thị thực có thể lưu trú tối đa 90 ngày với ESTA được chấp thuận; lịch sử đi lại và quốc tịch kép có thể ảnh hưởng điều kiện. Công dân Canada và Bermuda có quy định miễn riêng. Đối với diện B, thời hạn lưu trú căn cứ vào hồ sơ nhập cảnh I-94, không phải ngày hết hạn thị thực. Tuyên cáo 10998 có hiệu lực từ ngày 01/01/2026 quy định hạn chế cấp thị thực hoặc nhập cảnh theo quốc tịch và giấy tờ đi lại, với một số ngoại lệ. Hãy tra thông báo chính thức và hỏi lãnh sự trước khi đặt vé."
+          "en": "The Northern Mariana Islands (CNMI) is part of the United States under U.S. immigration law, so U.S. federal visa and entry rules apply. The Guam-CNMI Visa Waiver Program allows visits of up to 45 days without a visa only for nationals of listed countries and areas (Australia, Brunei, Japan, Malaysia, Nauru, New Zealand, Papua New Guinea, the Republic of Korea, Singapore, the United Kingdom, and qualifying Hong Kong and Taiwan travelers). Nationals of other countries need a U.S. visa or another U.S. permission. Visitors normally need B-2 or B-1/B-2 permission, or an applicable visa exemption. Eligible Visa Waiver Program passport holders can visit for up to 90 days with approved ESTA; travel history and dual nationality can affect eligibility. Canadian and Bermudian citizens have separate exemptions. For B-status admission, the date on the admission record (I-94) controls stay, not the visa expiry. Nationality- and document-specific restrictions under Proclamation 10998, effective January 1, 2026, can prevent visa issuance or entry, with limited exceptions. Check the official restriction notice and consulate before booking.",
+          "vi": "Quần đảo Bắc Mariana (CNMI) là một phần của Hoa Kỳ theo luật di trú Hoa Kỳ, nên áp dụng quy định thị thực và nhập cảnh liên bang của Hoa Kỳ. Chương trình Miễn thị thực Guam-CNMI chỉ cho phép lưu trú tối đa 45 ngày không cần thị thực đối với công dân các nước và vùng lãnh thổ có tên trong danh sách (Úc, Brunei, Nhật Bản, Malaysia, Nauru, New Zealand, Papua New Guinea, Hàn Quốc, Singapore, Vương quốc Anh, và một số người đi từ Hồng Kông, Đài Loan đủ điều kiện). Công dân các nước khác cần thị thực Hoa Kỳ hoặc giấy phép khác của Hoa Kỳ. Khách thăm viếng thường cần thị thực B-2 hoặc B-1/B-2, hoặc thuộc diện miễn thị thực phù hợp. Người mang hộ chiếu đủ điều kiện theo chương trình miễn thị thực có thể lưu trú tối đa 90 ngày với ESTA được chấp thuận; lịch sử đi lại và quốc tịch kép có thể ảnh hưởng điều kiện. Công dân Canada và Bermuda có quy định miễn riêng. Đối với diện B, thời hạn lưu trú căn cứ vào hồ sơ nhập cảnh I-94, không phải ngày hết hạn thị thực. Tuyên cáo 10998 có hiệu lực từ ngày 01/01/2026 quy định hạn chế cấp thị thực hoặc nhập cảnh theo quốc tịch và giấy tờ đi lại, với một số ngoại lệ. Hãy tra thông báo chính thức và hỏi lãnh sự trước khi đặt vé."
         },
         "sources": [
           "mp-ina-definition",
@@ -8133,7 +8133,7 @@
   "MQ": {
     "verified": "2026-12-23",
     "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10610",
-    "contact": "https://vn.diplomatie.gouv.fr/fr/demander-un-visa",
+    "contact": "https://france-visas.gouv.fr/en/faq",
     "attribution": {
       "name": "Service-Public.fr (Direction de l'information légale et administrative), French Ministry of the Interior and France-Visas — original factual summaries and official links",
       "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
@@ -8203,8 +8203,8 @@
         "id": "mq-visit",
         "topic": "visit",
         "text": {
-          "en": "Martinique is part of France but not of the Schengen area, so a Schengen visa does not cover it. Non-EU nationals, including Vietnamese citizens, generally need a separate short-stay visa issued for Martinique, for a maximum of 3 months. Apply at the French consulate where you live before you travel. A valid French residence permit or long-stay (D) visa can exempt you, and some nationalities are exempt. An overseas visa does not let you enter the Schengen area. Check the France-Visas assistant for your case.",
-          "vi": "Martinique thuộc Pháp nhưng không thuộc khu vực Schengen, nên thị thực Schengen không có giá trị tại đây. Công dân ngoài EU, kể cả công dân Việt Nam, thường cần một thị thực ngắn hạn riêng cấp cho Martinique, tối đa 3 tháng. Hãy nộp hồ sơ tại cơ quan lãnh sự Pháp nơi bạn cư trú trước khi đi. Thẻ cư trú Pháp hoặc thị thực dài hạn (D) còn hiệu lực có thể giúp bạn được miễn, và một số quốc tịch được miễn thị thực. Thị thực cho vùng hải ngoại không cho phép vào khu vực Schengen. Hãy kiểm tra trường hợp của bạn bằng công cụ hỗ trợ của France-Visas."
+          "en": "Martinique is part of France but not of the Schengen area, so a Schengen visa does not cover it. Many non-EU nationals need a separate short-stay visa issued for Martinique, for a maximum of 3 months. Apply at the French consulate where you live before you travel. A valid French residence permit or long-stay (D) visa can exempt you, and some nationalities are exempt. An overseas visa does not let you enter the Schengen area. Check the France-Visas assistant for your case.",
+          "vi": "Martinique thuộc Pháp nhưng không thuộc khu vực Schengen, nên thị thực Schengen không có giá trị tại đây. Nhiều công dân ngoài EU cần một thị thực ngắn hạn riêng cấp cho Martinique, tối đa 3 tháng. Hãy nộp hồ sơ tại cơ quan lãnh sự Pháp nơi bạn cư trú trước khi đi. Thẻ cư trú Pháp hoặc thị thực dài hạn (D) còn hiệu lực có thể giúp bạn được miễn, và một số quốc tịch được miễn thị thực. Thị thực cho vùng hải ngoại không cho phép vào khu vực Schengen. Hãy kiểm tra trường hợp của bạn bằng công cụ hỗ trợ của France-Visas."
         },
         "sources": [
           "mq-overseas-visa",
@@ -8294,7 +8294,7 @@
   "GP": {
     "verified": "2026-12-23",
     "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10610",
-    "contact": "https://vn.diplomatie.gouv.fr/fr/demander-un-visa",
+    "contact": "https://france-visas.gouv.fr/en/faq",
     "attribution": {
       "name": "Service-Public.fr (Direction de l'information légale et administrative), French Ministry of the Interior and France-Visas — original factual summaries and official links",
       "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
@@ -8364,8 +8364,8 @@
         "id": "gp-visit",
         "topic": "visit",
         "text": {
-          "en": "Guadeloupe is part of France but not of the Schengen area, so a Schengen visa does not cover it. Non-EU nationals, including Vietnamese citizens, generally need a separate short-stay visa issued for Guadeloupe, for a maximum of 3 months. Apply at the French consulate where you live before you travel. A valid French residence permit or long-stay (D) visa can exempt you, and some nationalities are exempt. An overseas visa does not let you enter the Schengen area. Check the France-Visas assistant for your case.",
-          "vi": "Guadeloupe thuộc Pháp nhưng không thuộc khu vực Schengen, nên thị thực Schengen không có giá trị tại đây. Công dân ngoài EU, kể cả công dân Việt Nam, thường cần một thị thực ngắn hạn riêng cấp cho Guadeloupe, tối đa 3 tháng. Hãy nộp hồ sơ tại cơ quan lãnh sự Pháp nơi bạn cư trú trước khi đi. Thẻ cư trú Pháp hoặc thị thực dài hạn (D) còn hiệu lực có thể giúp bạn được miễn, và một số quốc tịch được miễn thị thực. Thị thực cho vùng hải ngoại không cho phép vào khu vực Schengen. Hãy kiểm tra trường hợp của bạn bằng công cụ hỗ trợ của France-Visas."
+          "en": "Guadeloupe is part of France but not of the Schengen area, so a Schengen visa does not cover it. Many non-EU nationals need a separate short-stay visa issued for Guadeloupe, for a maximum of 3 months. Apply at the French consulate where you live before you travel. A valid French residence permit or long-stay (D) visa can exempt you, and some nationalities are exempt. An overseas visa does not let you enter the Schengen area. Check the France-Visas assistant for your case.",
+          "vi": "Guadeloupe thuộc Pháp nhưng không thuộc khu vực Schengen, nên thị thực Schengen không có giá trị tại đây. Nhiều công dân ngoài EU cần một thị thực ngắn hạn riêng cấp cho Guadeloupe, tối đa 3 tháng. Hãy nộp hồ sơ tại cơ quan lãnh sự Pháp nơi bạn cư trú trước khi đi. Thẻ cư trú Pháp hoặc thị thực dài hạn (D) còn hiệu lực có thể giúp bạn được miễn, và một số quốc tịch được miễn thị thực. Thị thực cho vùng hải ngoại không cho phép vào khu vực Schengen. Hãy kiểm tra trường hợp của bạn bằng công cụ hỗ trợ của France-Visas."
         },
         "sources": [
           "gp-overseas-visa",
@@ -8455,7 +8455,7 @@
   "RE": {
     "verified": "2026-12-23",
     "checker": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10610",
-    "contact": "https://vn.diplomatie.gouv.fr/fr/demander-un-visa",
+    "contact": "https://france-visas.gouv.fr/en/faq",
     "attribution": {
       "name": "Service-Public.fr (Direction de l'information légale et administrative), French Ministry of the Interior and France-Visas — original factual summaries and official links",
       "license": "Service-Public.fr content is reusable under the Licence Ouverte / Open Licence 2.0 with attribution; only links and original summaries are used",
@@ -8525,8 +8525,8 @@
         "id": "re-visit",
         "topic": "visit",
         "text": {
-          "en": "Réunion is part of France but not of the Schengen area, so a Schengen visa does not cover it. Non-EU nationals, including Vietnamese citizens, generally need a separate short-stay visa issued for Réunion, for a maximum of 3 months. Apply at the French consulate where you live before you travel. A valid French residence permit or long-stay (D) visa can exempt you, and some nationalities are exempt. An overseas visa does not let you enter the Schengen area. Check the France-Visas assistant for your case.",
-          "vi": "La Réunion thuộc Pháp nhưng không thuộc khu vực Schengen, nên thị thực Schengen không có giá trị tại đây. Công dân ngoài EU, kể cả công dân Việt Nam, thường cần một thị thực ngắn hạn riêng cấp cho La Réunion, tối đa 3 tháng. Hãy nộp hồ sơ tại cơ quan lãnh sự Pháp nơi bạn cư trú trước khi đi. Thẻ cư trú Pháp hoặc thị thực dài hạn (D) còn hiệu lực có thể giúp bạn được miễn, và một số quốc tịch được miễn thị thực. Thị thực cho vùng hải ngoại không cho phép vào khu vực Schengen. Hãy kiểm tra trường hợp của bạn bằng công cụ hỗ trợ của France-Visas."
+          "en": "Réunion is part of France but not of the Schengen area, so a Schengen visa does not cover it. Many non-EU nationals need a separate short-stay visa issued for Réunion, for a maximum of 3 months. Apply at the French consulate where you live before you travel. A valid French residence permit or long-stay (D) visa can exempt you, and some nationalities are exempt. An overseas visa does not let you enter the Schengen area. Check the France-Visas assistant for your case.",
+          "vi": "La Réunion thuộc Pháp nhưng không thuộc khu vực Schengen, nên thị thực Schengen không có giá trị tại đây. Nhiều công dân ngoài EU cần một thị thực ngắn hạn riêng cấp cho La Réunion, tối đa 3 tháng. Hãy nộp hồ sơ tại cơ quan lãnh sự Pháp nơi bạn cư trú trước khi đi. Thẻ cư trú Pháp hoặc thị thực dài hạn (D) còn hiệu lực có thể giúp bạn được miễn, và một số quốc tịch được miễn thị thực. Thị thực cho vùng hải ngoại không cho phép vào khu vực Schengen. Hãy kiểm tra trường hợp của bạn bằng công cụ hỗ trợ của France-Visas."
         },
         "sources": [
           "re-overseas-visa",
@@ -8615,8 +8615,8 @@
   },
   "LU": {
     "verified": "2026-12-23",
-    "checker": "https://vietnam.diplomatie.belgium.be/en/travel-belgium/visa-belgium/visa-application-luxembourg",
-    "contact": "https://vietnam.diplomatie.belgium.be/en/embassy-and-consulates/embassy-hanoi/address-and-opening-hours",
+    "checker": "https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng",
+    "contact": "https://guichet.public.lu/en/citoyens/organismes/organismes/ministere-affaires-interieures/direction-immigration/departement-etrangers.html",
     "attribution": {
       "name": "Guichet.lu (Government of Luxembourg), the Embassy of Belgium in Hanoi (representing Luxembourg) and EUR-Lex — original factual summaries and official links",
       "license": "Only links and original summaries are used; no official text, images or logos are reproduced. EU content is reused under the Commission's reuse policy with attribution.",
@@ -8710,8 +8710,8 @@
         "id": "lu-visit",
         "topic": "visit",
         "text": {
-          "en": "Luxembourg is in the Schengen area. Vietnamese citizens need a Schengen visa (type C) for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area. Luxembourg has no visa section in Vietnam: in the north, the Embassy of Belgium in Hanoi handles Luxembourg Schengen visas, and in the south the Embassy of the Netherlands does. For the Belgian embassy, fill in the form on Visa on Web, then apply in person at VFS Global in Hanoi. You need a passport valid at least 3 months after you leave, proof of the purpose of your trip and of enough money, and travel medical insurance of at least EUR 30,000. Within 3 days of arriving, declare your arrival at the commune, or fill in the hotel registration form.",
-          "vi": "Luxembourg thuộc khu vực Schengen. Công dân Việt Nam cần thị thực Schengen (loại C) để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ 180 ngày nào, tính chung cho cả khu vực Schengen. Luxembourg không có bộ phận thị thực tại Việt Nam: ở miền Bắc, Đại sứ quán Bỉ tại Hà Nội nhận hồ sơ thị thực Schengen cho Luxembourg, còn ở miền Nam là Đại sứ quán Hà Lan. Nếu nộp qua Đại sứ quán Bỉ, bạn điền tờ khai trên Visa on Web rồi nộp hồ sơ trực tiếp tại VFS Global ở Hà Nội. Bạn cần hộ chiếu còn hạn ít nhất 3 tháng sau ngày rời đi, giấy tờ chứng minh mục đích chuyến đi và đủ tiền chi tiêu, cùng bảo hiểm y tế du lịch tối thiểu 30.000 EUR. Trong vòng 3 ngày sau khi đến, bạn phải khai báo tạm trú tại xã nơi ở, hoặc điền phiếu đăng ký lưu trú tại khách sạn."
+          "en": "Luxembourg is in the Schengen area. Whether you need a Schengen visa (type C) depends on your nationality: nationals of countries on the EU visa list need one for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area, while nationals of visa-exempt countries can visit for the same period without one. Check your passport with the official checker linked on this page. Apply where Luxembourg, or the Schengen state representing it, takes visa applications for your country of residence. For example, in Vietnam the Embassy of Belgium handles Luxembourg Schengen visas in the north and the Embassy of the Netherlands in the south. You need a passport valid at least 3 months after you leave, proof of the purpose of your trip and of enough money, and travel medical insurance of at least EUR 30,000. Within 3 days of arriving, declare your arrival at the commune, or fill in the hotel registration form.",
+          "vi": "Luxembourg thuộc khu vực Schengen. Việc có cần thị thực Schengen (loại C) hay không tùy vào quốc tịch: công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ 180 ngày nào, tính chung cho cả khu vực Schengen, còn công dân các nước được miễn thị thực có thể lưu trú cùng thời hạn mà không cần thị thực. Hãy kiểm tra hộ chiếu của bạn bằng công cụ chính thức có đường dẫn trên trang này. Bạn nộp hồ sơ tại nơi Luxembourg, hoặc nước Schengen đại diện cho Luxembourg, nhận hồ sơ thị thực cho nước bạn đang cư trú. Ví dụ, tại Việt Nam, Đại sứ quán Bỉ nhận hồ sơ thị thực Schengen cho Luxembourg ở miền Bắc, còn Đại sứ quán Hà Lan nhận ở miền Nam. Bạn cần hộ chiếu còn hạn ít nhất 3 tháng sau ngày rời đi, giấy tờ chứng minh mục đích chuyến đi và đủ tiền chi tiêu, cùng bảo hiểm y tế du lịch tối thiểu 30.000 EUR. Trong vòng 3 ngày sau khi đến, bạn phải khai báo tạm trú tại xã nơi ở, hoặc điền phiếu đăng ký lưu trú tại khách sạn."
         },
         "sources": [
           "lu-visa-hanoi",
@@ -8749,8 +8749,8 @@
         "id": "lu-transit",
         "topic": "transit",
         "text": {
-          "en": "Luxembourg applies the EU airport transit rules. Vietnam is not on the common EU list of nationalities that need an airport transit visa, but check with the embassy or your airline before you fly. If you leave the international transit area, you need a Schengen visa.",
-          "vi": "Luxembourg áp dụng quy định quá cảnh sân bay của EU. Việt Nam không có trong danh sách chung của EU về các quốc tịch cần thị thực quá cảnh sân bay, nhưng bạn vẫn nên hỏi đại sứ quán hoặc hãng bay trước khi đi. Nếu ra khỏi khu vực quá cảnh quốc tế, bạn cần thị thực Schengen."
+          "en": "Luxembourg applies the EU airport transit rules. Airport transit visas are needed only by nationals on the common EU list, plus any nationalities a Schengen state adds, so check your passport against the list and ask the consulate or your airline before you fly. If you leave the international transit area, you need to meet the Schengen entry rules for your nationality.",
+          "vi": "Luxembourg áp dụng quy định quá cảnh sân bay của EU. Chỉ công dân các nước thuộc danh sách chung của EU, cùng các quốc tịch mà một nước Schengen bổ sung, mới cần thị thực quá cảnh sân bay, nên hãy đối chiếu hộ chiếu của bạn với danh sách và hỏi cơ quan lãnh sự hoặc hãng bay trước khi đi. Nếu ra khỏi khu vực quá cảnh quốc tế, bạn phải đáp ứng quy định nhập cảnh Schengen áp dụng cho quốc tịch của mình."
         },
         "sources": [
           "lu-eu-visa-code",
@@ -8762,8 +8762,8 @@
         "id": "lu-study",
         "topic": "study",
         "text": {
-          "en": "For studies of more than 90 days at the University of Luxembourg, a BTS school or an approved private institution, apply for a long-stay visa (type D) through the Embassy of Belgium in Hanoi via VFS Global in Hanoi, Da Nang or Ho Chi Minh City. You need proof of admission, a criminal record extract under 3 months old, health insurance, and monthly resources of at least 80% of Luxembourg's social inclusion income. The answer normally comes within 60 days, and the visa D is valid for 6 months. After arriving, declare your arrival, have the medical check and apply for the residence permit. Students may work up to 15 hours a week on average, with no limit in school holidays. The employer must declare the job to the immigration department first.",
-          "vi": "Với khóa học trên 90 ngày tại Đại học Luxembourg, trường đào tạo BTS hoặc cơ sở tư thục được công nhận, bạn xin thị thực dài hạn (loại D) qua Đại sứ quán Bỉ tại Hà Nội, nộp tại VFS Global ở Hà Nội, Đà Nẵng hoặc TP. Hồ Chí Minh. Bạn cần giấy báo nhập học, phiếu lý lịch tư pháp cấp chưa quá 3 tháng, bảo hiểm y tế và nguồn tài chính hằng tháng tối thiểu 80% mức thu nhập hòa nhập xã hội của Luxembourg. Thông thường có kết quả trong vòng 60 ngày, và thị thực D có hạn 6 tháng. Sau khi đến, bạn khai báo tạm trú, khám sức khỏe và nộp đơn xin thẻ cư trú. Sinh viên được làm thêm trung bình tối đa 15 giờ mỗi tuần, không giới hạn trong kỳ nghỉ. Công ty phải khai báo công việc với cơ quan di trú trước."
+          "en": "For studies of more than 90 days at the University of Luxembourg, a BTS school or an approved private institution, non-EU students apply for a long-stay visa (type D) at the Luxembourg mission, or the mission of the country representing Luxembourg, that covers where they live. For example, in Vietnam the Embassy of Belgium takes them through VFS Global. You need proof of admission, a criminal record extract under 3 months old, health insurance, and monthly resources of at least 80% of Luxembourg's social inclusion income. The answer normally comes within 60 days, and the visa D is valid for 6 months. After arriving, declare your arrival, have the medical check and apply for the residence permit. Students may work up to 15 hours a week on average, with no limit in school holidays. The employer must declare the job to the immigration department first.",
+          "vi": "Với khóa học trên 90 ngày tại Đại học Luxembourg, trường đào tạo BTS hoặc cơ sở tư thục được công nhận, sinh viên ngoài EU xin thị thực dài hạn (loại D) tại cơ quan đại diện của Luxembourg, hoặc của nước đại diện cho Luxembourg, phụ trách nơi mình cư trú. Ví dụ, tại Việt Nam Đại sứ quán Bỉ nhận hồ sơ thông qua VFS Global. Bạn cần giấy báo nhập học, phiếu lý lịch tư pháp cấp chưa quá 3 tháng, bảo hiểm y tế và nguồn tài chính hằng tháng tối thiểu 80% mức thu nhập hòa nhập xã hội của Luxembourg. Thông thường có kết quả trong vòng 60 ngày, và thị thực D có hạn 6 tháng. Sau khi đến, bạn khai báo tạm trú, khám sức khỏe và nộp đơn xin thẻ cư trú. Sinh viên được làm thêm trung bình tối đa 15 giờ mỗi tuần, không giới hạn trong kỳ nghỉ. Công ty phải khai báo công việc với cơ quan di trú trước."
         },
         "sources": [
           "lu-student",
@@ -8775,8 +8775,8 @@
         "id": "lu-work",
         "topic": "work",
         "text": {
-          "en": "Since 1 October 2026, a long-stay application for Luxembourg is made directly as a visa D application through the Embassy of Belgium in Hanoi, via Visa on Web and VFS Global. The old separate temporary residence authorisation is no longer used for new applications. Luxembourg's Ministry of Home Affairs decides. For a salaried job you need a contract paying at least the social minimum wage and ADEM's certificate allowing the employer to hire you. For an EU Blue Card, the contract must last at least 6 months and pay at least EUR 65,652 a year. After arriving, declare your arrival, have the medical check and apply for the residence permit before the visa D ends. Guichet.lu notes that new single-permit rules (Bill No. 8586) are pending.",
-          "vi": "Từ ngày 01/10/2026, hồ sơ lưu trú dài hạn cho Luxembourg được nộp trực tiếp dưới dạng đơn xin thị thực D qua Đại sứ quán Bỉ tại Hà Nội, trên Visa on Web và tại VFS Global. Thủ tục xin giấy phép lưu trú tạm thời riêng như trước không còn dùng cho hồ sơ mới. Bộ Nội vụ Luxembourg là cơ quan quyết định. Với công việc làm công ăn lương, bạn cần hợp đồng có mức lương ít nhất bằng lương tối thiểu xã hội và giấy chứng nhận của ADEM cho phép công ty tuyển bạn. Với Thẻ xanh EU, hợp đồng phải có thời hạn ít nhất 6 tháng và lương tối thiểu 65.652 EUR mỗi năm. Sau khi đến, bạn khai báo tạm trú, khám sức khỏe và nộp đơn xin thẻ cư trú trước khi thị thực D hết hạn. Guichet.lu lưu ý rằng quy định mới về giấy phép đơn (Dự luật số 8586) đang chờ thông qua."
+          "en": "Non-EU workers apply for a long-stay visa (type D) before travelling, at the Luxembourg mission, or the mission of the country representing Luxembourg, that covers where they live. Luxembourg's Ministry of Home Affairs decides. Where a Belgian embassy represents Luxembourg, the visa D application has replaced the separate temporary residence authorisation since 1 October 2026. For a salaried job you need a contract paying at least the social minimum wage and ADEM's certificate allowing the employer to hire you. For an EU Blue Card, the contract must last at least 6 months and pay at least EUR 65,652 a year. After arriving, declare your arrival, have the medical check and apply for the residence permit before the visa D ends. Guichet.lu notes that new single-permit rules (Bill No. 8586) are pending.",
+          "vi": "Người lao động ngoài EU xin thị thực dài hạn (loại D) trước khi đi, tại cơ quan đại diện của Luxembourg, hoặc của nước đại diện cho Luxembourg, phụ trách nơi mình cư trú. Bộ Nội vụ Luxembourg là cơ quan quyết định. Ở những nơi đại sứ quán Bỉ đại diện cho Luxembourg, từ ngày 01/10/2026 đơn xin thị thực D đã thay cho thủ tục xin giấy phép lưu trú tạm thời riêng. Với công việc làm công ăn lương, bạn cần hợp đồng có mức lương ít nhất bằng lương tối thiểu xã hội và giấy chứng nhận của ADEM cho phép công ty tuyển bạn. Với Thẻ xanh EU, hợp đồng phải có thời hạn ít nhất 6 tháng và lương tối thiểu 65.652 EUR mỗi năm. Sau khi đến, bạn khai báo tạm trú, khám sức khỏe và nộp đơn xin thẻ cư trú trước khi thị thực D hết hạn. Guichet.lu lưu ý rằng quy định mới về giấy phép đơn (Dự luật số 8586) đang chờ thông qua."
         },
         "sources": [
           "lu-visa-hanoi",
@@ -8789,13 +8789,540 @@
         "id": "lu-fees",
         "topic": "fees",
         "text": {
-          "en": "From 1 October 2026, the Embassy of Belgium in Hanoi lists EUR 90 (VND 2,790,000) for a Schengen visa and EUR 250 (VND 7,750,000) for a Luxembourg visa D. The visa fee is not refunded, and you do not pay the separate Belgian contribution for a Luxembourg visa D. After you arrive, Luxembourg charges EUR 80 to issue the first residence permit. VFS Global may add its own service charge.",
-          "vi": "Từ ngày 01/10/2026, Đại sứ quán Bỉ tại Hà Nội niêm yết phí thị thực Schengen là 90 EUR (2.790.000 đồng) và thị thực D cho Luxembourg là 250 EUR (7.750.000 đồng). Phí thị thực không được hoàn lại, và bạn không phải đóng khoản phí riêng của Bỉ cho thị thực D Luxembourg. Sau khi đến, Luxembourg thu 80 EUR để cấp thẻ cư trú lần đầu. VFS Global có thể thu thêm phí dịch vụ riêng."
+          "en": "The common Schengen visa fee is EUR 90. Luxembourg charges EUR 80 to issue the first residence permit after you arrive. Visa D fees are set by the mission that takes your application: for example, from 1 October 2026 the Embassy of Belgium in Vietnam lists EUR 250 for a Luxembourg visa D, and you do not pay the separate Belgian contribution for it. Visa fees are not refunded, and service providers such as VFS Global may add their own charge.",
+          "vi": "Phí thị thực Schengen chung là 90 EUR. Sau khi đến, Luxembourg thu 80 EUR để cấp thẻ cư trú lần đầu. Phí thị thực D do cơ quan đại diện nhận hồ sơ của bạn quy định: ví dụ, từ ngày 01/10/2026 Đại sứ quán Bỉ tại Việt Nam niêm yết 250 EUR cho thị thực D Luxembourg, và bạn không phải đóng khoản phí riêng của Bỉ. Phí thị thực không được hoàn lại, và các đơn vị dịch vụ như VFS Global có thể thu thêm phí riêng."
         },
         "sources": [
           "lu-hanoi-fees",
           "lu-visa-hanoi",
           "lu-first-permit"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "MT": {
+    "verified": "2026-12-23",
+    "checker": "https://identita.gov.mt/central-visa-unit-sec-page-schengen-visa/",
+    "contact": "https://identita.gov.mt/central-visa-unit-main-page/",
+    "attribution": {
+      "name": "Identità (Government of Malta), Central Visa Unit and Expatriates Unit, and EUR-Lex — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced. EU content is reused under the Commission's reuse policy with attribution.",
+      "url": "https://identita.gov.mt/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "mt-schengen",
+        "url": "https://identita.gov.mt/central-visa-unit-sec-page-schengen-visa/",
+        "heading": "Identità Central Visa Unit — Schengen visa",
+        "anchor": "90 days in any 180 days",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-representation",
+        "url": "https://identita.gov.mt/wp-content/uploads/2025/09/VISA-Representation-Agreements.pdf",
+        "heading": "Identità — visa representation agreements by country (PDF, September 2025)",
+        "anchor": "Vietnam, Hanoi",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-long-stay",
+        "url": "https://identita.gov.mt/central-visa-unit-national-visa-long-stay-visa/",
+        "heading": "Identità — long-stay (D) visa policy, version 2.0",
+        "anchor": "Long-stay visa (D Visa)",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-sp-eligible",
+        "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/who-is-eligible/",
+        "heading": "Identità Expatriates Unit — single permit: who is eligible",
+        "anchor": "Approval in Principle",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-sp-apply",
+        "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/single-permit-application/",
+        "heading": "Identità Expatriates Unit — applying for a single permit (fees)",
+        "anchor": "First time Single Permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-sp-processing",
+        "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/application-processing-period/",
+        "heading": "Identità Expatriates Unit — single permit processing period",
+        "anchor": "four (4) months",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-sp-course",
+        "url": "https://identita.gov.mt/expatriates-unit-main-page/noneu-nationals/employment-related-permits/single-permit/expatriates-unit-single-permit-pre-departure-course/",
+        "heading": "Identità Expatriates Unit — mandatory pre-departure course for first-time single permit applicants (from January 2026)",
+        "anchor": "Pre-Departure Course",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-student-long",
+        "url": "https://identita.gov.mt/central-visa-unit-student-visa-courses-exceeding-90-days/",
+        "heading": "Identità Central Visa Unit — student visa for courses exceeding 90 days",
+        "anchor": "National Long Stay Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-student-work",
+        "url": "https://identita.gov.mt/central-visa-unit-student-visa-employment/",
+        "heading": "Identità Central Visa Unit — employment of students",
+        "anchor": "20 hours per week",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-visa-fees",
+        "url": "https://identita.gov.mt/wp-content/uploads/2026/12/Visa-Fees_1.pdf",
+        "heading": "Identità Central Visa Unit — visa fees (PDF, version 1 dated 30.11.2026)",
+        "anchor": "Student National Visa",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "mt-eu-visa-code",
+        "url": "https://eur-lex.europa.eu/eli/reg/2009/810/2024-06-28/eng",
+        "heading": "EUR-Lex — EU Visa Code, Regulation (EC) No 810/2009 (consolidated text)",
+        "anchor": "Visa Code",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "mt-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Malta is in the Schengen area. Whether you need a Schengen visa (type C) depends on your nationality: nationals of countries on the EU visa list need one for a short stay of up to 90 days in any 180-day period, counted across the whole Schengen area, while nationals of visa-exempt countries can visit for the same period without one. Check your passport with the official checker linked on this page. Apply where Malta takes visa applications for your country of residence: Identità's list of representation agreements shows, for each country, whether Malta, another Schengen state or the service provider VFS Global handles them. Apply to Malta only if it is your main destination.",
+          "vi": "Malta thuộc khu vực Schengen. Việc có cần thị thực Schengen (loại C) hay không tùy vào quốc tịch: công dân các nước thuộc danh sách phải có thị thực của EU cần thị thực để lưu trú ngắn hạn tối đa 90 ngày trong bất kỳ 180 ngày nào, tính chung cho cả khu vực Schengen, còn công dân các nước được miễn thị thực có thể lưu trú cùng thời hạn mà không cần thị thực. Hãy kiểm tra hộ chiếu của bạn bằng công cụ chính thức có đường dẫn trên trang này. Bạn nộp hồ sơ tại nơi Malta nhận hồ sơ thị thực cho nước bạn đang cư trú: danh sách thỏa thuận đại diện của Identità cho biết, ở từng nước, hồ sơ do Malta, một nước Schengen khác hay đơn vị dịch vụ VFS Global tiếp nhận. Chỉ nộp hồ sơ cho Malta nếu đây là điểm đến chính của bạn."
+        },
+        "sources": [
+          "mt-schengen",
+          "mt-representation"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-business",
+        "topic": "business",
+        "text": {
+          "en": "Meetings and other short business visits use the Schengen visa. To work for a company in Malta, even for a short time, you need a permit that the employer applies for: the single permit covers jobs of more than 6 months. A single permit only lets you work for the named employer, in the named job and inside Malta.",
+          "vi": "Họp và các chuyến công tác ngắn khác dùng thị thực Schengen. Muốn làm việc cho một công ty ở Malta, dù chỉ trong thời gian ngắn, bạn cần giấy phép do công ty xin: giấy phép đơn (single permit) áp dụng cho công việc trên 6 tháng. Giấy phép đơn chỉ cho phép bạn làm cho đúng công ty, đúng vị trí đã đăng ký và trong lãnh thổ Malta."
+        },
+        "sources": [
+          "mt-schengen",
+          "mt-sp-apply",
+          "mt-sp-eligible"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-search",
+        "topic": "search",
+        "text": {
+          "en": "Malta has no job-seeker visa, and a Schengen visa does not allow work. You cannot apply for a single permit yourself: a company registered in Malta and with Jobsplus must offer you a job and apply online for you. Since January 2026, first-time applicants must also pass a pre-departure course with an online English interview, and tourism and hospitality jobs also need a Skills Pass.",
+          "vi": "Malta không có thị thực tìm việc, và thị thực Schengen không cho phép làm việc. Bạn không thể tự nộp đơn xin giấy phép đơn: một công ty đăng ký tại Malta và với Jobsplus phải mời bạn làm việc và nộp đơn trực tuyến thay bạn. Từ tháng 01/2026, người xin lần đầu còn phải hoàn thành khóa học trước khi xuất cảnh, có phỏng vấn tiếng Anh trực tuyến, và công việc ngành du lịch, khách sạn còn cần chứng chỉ Skills Pass."
+        },
+        "sources": [
+          "mt-sp-eligible",
+          "mt-sp-course"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Malta applies the EU airport transit rules. Airport transit visas are needed only by nationals on the common EU list, plus any nationalities a Schengen state adds, so check your passport against the list and ask the consulate or your airline before you fly. If you leave the international transit area, you need to meet the Schengen entry rules for your nationality.",
+          "vi": "Malta áp dụng quy định quá cảnh sân bay của EU. Chỉ công dân các nước thuộc danh sách chung của EU, cùng các quốc tịch mà một nước Schengen bổ sung, mới cần thị thực quá cảnh sân bay, nên hãy đối chiếu hộ chiếu của bạn với danh sách và hỏi cơ quan lãnh sự hoặc hãng bay trước khi đi. Nếu ra khỏi khu vực quá cảnh quốc tế, bạn phải đáp ứng quy định nhập cảnh Schengen áp dụng cho quốc tịch của mình."
+        },
+        "sources": [
+          "mt-eu-visa-code",
+          "mt-schengen"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-study",
+        "topic": "study",
+        "text": {
+          "en": "Courses of more than 90 days need a national long-stay visa (type D), applied for at an authorised external service provider. Students in a full-time course leading to a higher education qualification recognised by MQRIC may work up to 20 hours a week from their first year, once they have a residence permit and a work permit; Jobsplus sets the conditions.",
+          "vi": "Khóa học trên 90 ngày cần thị thực dài hạn quốc gia (loại D), nộp tại đơn vị dịch vụ được ủy quyền. Sinh viên học toàn thời gian chương trình lấy bằng đại học được MQRIC công nhận có thể làm thêm tối đa 20 giờ mỗi tuần từ năm thứ nhất, sau khi có thẻ cư trú và giấy phép lao động; Jobsplus đặt ra các điều kiện."
+        },
+        "sources": [
+          "mt-student-long",
+          "mt-student-work"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-work",
+        "topic": "work",
+        "text": {
+          "en": "For a job of more than 6 months, the employer applies online for a single permit, which combines the employment licence and the residence permit. You confirm the details through a link sent to you. The law allows 4 months for a decision, but Identità says it takes about 2 months on average. If it is approved, you receive an Approval in Principle letter and must apply for the D visa within 180 days. The letter does not let you start work: after arriving, book your biometrics appointment, and you may work once the process is finished.",
+          "vi": "Với công việc trên 6 tháng, công ty nộp đơn trực tuyến xin giấy phép đơn, gồm cả giấy phép lao động và thẻ cư trú. Bạn xác nhận thông tin qua đường liên kết được gửi đến. Luật cho phép xét trong 4 tháng, nhưng Identità cho biết trung bình mất khoảng 2 tháng. Nếu được chấp thuận, bạn nhận thư chấp thuận nguyên tắc (Approval in Principle) và phải xin thị thực D trong vòng 180 ngày. Thư này chưa cho phép bạn bắt đầu làm việc: sau khi đến, bạn đặt lịch lấy sinh trắc học, và chỉ được làm việc khi hoàn tất thủ tục."
+        },
+        "sources": [
+          "mt-sp-apply",
+          "mt-sp-eligible",
+          "mt-sp-processing"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "mt-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Identità lists EUR 600 for a first single permit and EUR 150 a year for a renewal. The fees are not refunded even if the application is refused. Its visa fee table (dated 30 November 2026) gives a standard fee of EUR 150 for an employment D visa and EUR 100 for a student D visa. The premium service for applicants from countries without a Maltese mission costs EUR 300, or EUR 270 for students. The service provider may add its own charge.",
+          "vi": "Identità niêm yết phí giấy phép đơn lần đầu là 600 EUR và phí gia hạn là 150 EUR mỗi năm. Phí không được hoàn lại kể cả khi hồ sơ bị từ chối. Bảng phí thị thực của cơ quan này (ngày 30/11/2026) ghi phí chuẩn 150 EUR cho thị thực D lao động và 100 EUR cho thị thực D du học. Dịch vụ cao cấp dành cho người nộp từ nước không có cơ quan đại diện của Malta có phí 300 EUR, hoặc 270 EUR đối với sinh viên. Đơn vị dịch vụ có thể thu thêm phí riêng."
+        },
+        "sources": [
+          "mt-sp-apply",
+          "mt-visa-fees",
+          "mt-long-stay"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "PE": {
+    "verified": "2026-12-23",
+    "checker": "https://www.gob.pe/institucion/rree/informes-publicaciones/2315744-requerimientos-de-visa-pa",
+    "contact": "https://www.gob.pe/migraciones",
+    "attribution": {
+      "name": "Plataforma del Estado Peruano (gob.pe): Ministry of Foreign Affairs of Peru and Superintendencia Nacional de Migraciones — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced.",
+      "url": "https://www.gob.pe/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "pe-visa-table",
+        "url": "https://cdn.www.gob.pe/uploads/document/file/10954395/2315744-requerimientos-y-exoneracion-de-visas-para-ciudadanos-extranjeros-que-cuenten-con-pasaportes-ordinarios.pdf?v=1794496901",
+        "heading": "Ministry of Foreign Affairs of Peru — visa requirements and exemptions for ordinary passports (PDF, published 12 November 2026)",
+        "anchor": "Vietnam",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-visa-table-page",
+        "url": "https://www.gob.pe/institucion/rree/informes-publicaciones/2315744-requerimientos-de-visa-pa",
+        "heading": "Ministry of Foreign Affairs of Peru — publication page for the visa requirements table",
+        "anchor": "Requerimientos y exoneración de visas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-tourist-vietnam",
+        "url": "https://www.gob.pe/institucion/seccion-consular-republica-de-vietnam/pages/116468-solicitud-de-visa-de-turista-en-linea",
+        "heading": "Consular Section of the Embassy of Peru in Vietnam — online tourist visa application (updated 18 August 2026)",
+        "anchor": "183",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-tourist-general",
+        "url": "https://www.gob.pe/36240-solicitar-visa-de-turista-para-ingresar-al-peru",
+        "heading": "gob.pe — apply for a tourist visa to enter Peru (updated 28 September 2026)",
+        "anchor": "183 días",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-worker",
+        "url": "https://www.gob.pe/12877-solicitar-calidad-migratoria-para-trabajador-residente",
+        "heading": "Migraciones — resident worker immigration status (updated 17 June 2024)",
+        "anchor": "trabajador residente",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-temp-worker",
+        "url": "https://www.gob.pe/12917-solicitud-de-visa-temporal-segun-calidad-migratoria-solicitar-calidad-migratoria-para-trabajador-temporal",
+        "heading": "Migraciones — temporary worker immigration status (updated 26 June 2024)",
+        "anchor": "trabajador temporal",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "pe-student",
+        "url": "https://www.gob.pe/12881-solicitar-calidad-migratoria-de-formacion-residente",
+        "heading": "Migraciones — resident status for education and training (updated 17 June 2024)",
+        "anchor": "formación residente",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "pe-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Whether you need a visa for Peru depends on your nationality. The Foreign Ministry's table (12 November 2026) lists, for each nationality, whether tourism, business and short transit stays are visa-free and for how long. If you need a visa, apply online through the e-SAMI system to the Peruvian consular office where you live, which sets its own documents and payment. For example, the consular section in Vietnam asks for proof of residence there, a passport valid for 6 months from entry, a return ticket, a hotel booking or legalised invitation, and 3 months of bank statements with an employment contract, at least 15 working days before travel. A tourist visa allows up to 183 days within 12 months, and the officer at entry decides your actual stay.",
+          "vi": "Việc có cần thị thực vào Peru hay không tùy vào quốc tịch. Bảng của Bộ Ngoại giao Peru (ngày 12/11/2026) ghi rõ, với từng quốc tịch, du lịch, công tác và quá cảnh ngắn có được miễn thị thực hay không và trong bao lâu. Nếu cần thị thực, bạn nộp đơn trực tuyến qua hệ thống e-SAMI tới cơ quan lãnh sự Peru nơi bạn cư trú; mỗi cơ quan quy định giấy tờ và cách nộp phí riêng. Ví dụ, phòng lãnh sự tại Việt Nam yêu cầu giấy tờ chứng minh cư trú tại đây, hộ chiếu còn hạn 6 tháng tính từ ngày nhập cảnh, vé khứ hồi, đặt phòng khách sạn hoặc thư mời đã hợp pháp hóa, cùng sao kê ngân hàng 3 tháng và hợp đồng lao động, nộp ít nhất 15 ngày làm việc trước chuyến đi. Thị thực du lịch cho lưu trú tối đa 183 ngày trong 12 tháng, và nhân viên cửa khẩu quyết định số ngày thực tế."
+        },
+        "sources": [
+          "pe-visa-table",
+          "pe-tourist-vietnam",
+          "pe-tourist-general"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-business",
+        "topic": "business",
+        "text": {
+          "en": "The Foreign Ministry's table also shows, by nationality, whether business trips are visa-free. If yours is not, ask the consular office where you live which visa fits your trip. Paid work in Peru needs a worker immigration status from Migraciones, based on a contract with the employer.",
+          "vi": "Bảng của Bộ Ngoại giao Peru cũng cho biết, theo từng quốc tịch, chuyến công tác có được miễn thị thực hay không. Nếu quốc tịch của bạn không được miễn, hãy hỏi cơ quan lãnh sự nơi bạn cư trú loại thị thực phù hợp. Làm việc có lương tại Peru cần tư cách cư trú lao động do Migraciones cấp, dựa trên hợp đồng với công ty."
+        },
+        "sources": [
+          "pe-visa-table",
+          "pe-worker"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-search",
+        "topic": "search",
+        "text": {
+          "en": "Peru has no job-seeker visa, and a tourist visa is for leisure, not work. You apply for worker status from outside Peru once you have a contract. For resident worker status, the contract must last at least one year and normally be approved by the labour authority. Contracts shorter than a year, or with a trial period, go through the temporary worker route instead.",
+          "vi": "Peru không có thị thực tìm việc, và thị thực du lịch chỉ dùng để tham quan, không dùng để làm việc. Bạn xin tư cách lao động khi đang ở ngoài Peru và đã có hợp đồng. Với tư cách lao động thường trú, hợp đồng phải có thời hạn ít nhất một năm và thường phải được cơ quan quản lý lao động phê duyệt. Hợp đồng dưới một năm hoặc có thời gian thử việc sẽ đi theo diện lao động tạm thời."
+        },
+        "sources": [
+          "pe-worker",
+          "pe-temp-worker",
+          "pe-tourist-general"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-transit",
+        "topic": "transit",
+        "text": {
+          "en": "The Foreign Ministry's table shows, by nationality, who may use the short 2-day transit entry (transeúnte) without a visa. If your route connects in Lima and your nationality is not exempt, ask your airline and the consular office whether you need a visa before you fly.",
+          "vi": "Bảng của Bộ Ngoại giao Peru cho biết, theo từng quốc tịch, ai được nhập cảnh quá cảnh ngắn 2 ngày (transeúnte) mà không cần thị thực. Nếu hành trình nối chuyến tại Lima và quốc tịch của bạn không được miễn, hãy hỏi hãng bay và cơ quan lãnh sự xem bạn có cần thị thực không trước khi bay."
+        },
+        "sources": [
+          "pe-visa-table"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-study",
+        "topic": "study",
+        "text": {
+          "en": "For studies of at least one year at an institution recognised by Peru, apply online to Migraciones from outside Peru for resident status for education and training. You need proof of enrolment, a sworn statement of financial means, and a certificate of no criminal record. Documents issued abroad must be legalised or apostilled and translated into Spanish. Migraciones replies by email within 30 working days.",
+          "vi": "Với khóa học ít nhất một năm tại cơ sở được Peru công nhận, bạn nộp đơn trực tuyến tới Migraciones khi đang ở ngoài Peru để xin tư cách cư trú diện học tập (formación). Bạn cần giấy xác nhận nhập học, bản cam kết về khả năng tài chính và phiếu lý lịch tư pháp. Giấy tờ cấp ở nước ngoài phải được hợp pháp hóa hoặc apostille và dịch sang tiếng Tây Ban Nha. Migraciones trả lời qua email trong vòng 30 ngày làm việc."
+        },
+        "sources": [
+          "pe-student"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-work",
+        "topic": "work",
+        "text": {
+          "en": "To work in Peru, apply from outside the country for worker status from Migraciones. Resident worker status needs a contract of at least one year, dated within 30 days and approved by the labour authority, a sworn statement from the employer's legal representative, and a certificate of no criminal record covering the last 5 years. Migraciones answers online within 30 calendar days. Temporary worker status is for shorter contracts: it is applied for in person in Lima, also needs an Interpol certificate, and is decided within 30 working days.",
+          "vi": "Muốn làm việc tại Peru, bạn xin tư cách lao động từ Migraciones khi đang ở ngoài Peru. Tư cách lao động thường trú cần hợp đồng có thời hạn ít nhất một năm, lập trong vòng 30 ngày và được cơ quan quản lý lao động phê duyệt, bản cam kết của người đại diện pháp luật của công ty, và phiếu lý lịch tư pháp cho 5 năm gần nhất. Migraciones trả lời trực tuyến trong vòng 30 ngày theo lịch. Tư cách lao động tạm thời dành cho hợp đồng ngắn hơn: hồ sơ nộp trực tiếp tại Lima, cần thêm giấy chứng nhận của Interpol, và có kết quả trong 30 ngày làm việc."
+        },
+        "sources": [
+          "pe-worker",
+          "pe-temp-worker"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "pe-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Migraciones charges S/ 58.80 to process a worker or student status application, paid at Banco de la Nación or online with code 07567. For a tourist visa, the consular office that takes your application tells you the fee and how to pay it. The payment is not refunded, even if the visa is refused.",
+          "vi": "Migraciones thu 58,80 sol để xử lý hồ sơ xin tư cách lao động hoặc học tập, nộp tại Banco de la Nación hoặc trực tuyến với mã 07567. Với thị thực du lịch, cơ quan lãnh sự nhận hồ sơ sẽ cho bạn biết mức phí và cách nộp. Khoản phí này không được hoàn lại, kể cả khi bị từ chối thị thực."
+        },
+        "sources": [
+          "pe-worker",
+          "pe-student",
+          "pe-tourist-vietnam",
+          "pe-tourist-general"
+        ],
+        "locators": {}
+      }
+    ]
+  },
+  "UY": {
+    "verified": "2026-12-23",
+    "checker": "https://www.gub.uy/ministerio-relaciones-exteriores/comunicacion/publicaciones/visas-para-ingresar-uruguay",
+    "contact": "https://www.gub.uy/ministerio-relaciones-exteriores/tramites-y-servicios/servicios/directorio-embajadas-uruguayas-mundo",
+    "attribution": {
+      "name": "Government of Uruguay (gub.uy): Ministry of Foreign Affairs and Ministry of the Interior, Dirección Nacional de Migración — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced.",
+      "url": "https://www.gub.uy/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "uy-visa-regime",
+        "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+        "heading": "Ministry of the Interior (Dirección Nacional de Migración) — admission visa regime by country (19 August 2025)",
+        "anchor": "República Socialista de Vietnam",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-visa-types",
+        "url": "https://www.gub.uy/ministerio-relaciones-exteriores/comunicacion/publicaciones/visas-para-ingresar-uruguay",
+        "heading": "Ministry of Foreign Affairs — visas to enter Uruguay and the Decree 356/2018 categories",
+        "anchor": "20 días hábiles",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-visa-procedure",
+        "url": "https://www.gub.uy/tramites/inicio-solicitud-visas",
+        "heading": "Ministry of Foreign Affairs, Consular Affairs — starting a visa application (requirements, cost, validity)",
+        "anchor": "pesos consulares",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-residence",
+        "url": "https://www.gub.uy/tramites/residencia-legal-temporaria",
+        "heading": "Dirección Nacional de Migración — legal residence, temporary residence for workers and students (updated 20 October 2026)",
+        "anchor": "Temporaria",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-work-visa-example",
+        "url": "https://www.gub.uy/ministerio-relaciones-exteriores/embajada-republica-oriental-del-uruguay-cuba/tramites-consulares/visa-trabajo",
+        "heading": "Consulate of Uruguay in Havana — work visa (example of the consular work-visa procedure)",
+        "anchor": "30 días a efectos de gestionar su residencia",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-missions",
+        "url": "https://www.gub.uy/ministerio-relaciones-exteriores/tramites-y-servicios/servicios/directorio-embajadas-uruguayas-mundo",
+        "heading": "Ministry of Foreign Affairs — directory of Uruguayan embassies",
+        "anchor": "Directorio de embajadas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-missions-book",
+        "url": "https://www.gub.uy/ministerio-relaciones-exteriores/book/5848/download",
+        "heading": "Ministry of Foreign Affairs — embassies and consulates of Uruguay (PDF, lists the Embassy in Vietnam)",
+        "anchor": "Embajada en Vietnam",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "uy-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Whether you need a visa for Uruguay depends on your nationality. Some nationalities must get a visa before travelling, whatever the length of stay; the National Migration Directorate keeps the list by country. Each such visa needs prior authorisation from the Directorate. If you need a visa, apply at the Uruguayan consulate that covers where you live. The consul interviews you and sends the application to the National Migration Directorate, which usually takes at least 20 working days to authorise it. You need the form, a passport valid for 6 months after arrival, a photo, a travel booking, and an invitation letter or hotel booking with proof of funds. Once approved, the visa must be issued within 60 days, and you then have 60 days to enter.",
+          "vi": "Việc có cần thị thực vào Uruguay hay không tùy vào quốc tịch. Một số quốc tịch phải xin thị thực trước khi đi, bất kể thời gian lưu trú; Tổng cục Di trú Quốc gia công bố danh sách theo từng nước. Mỗi thị thực như vậy đều cần Tổng cục cho phép trước. Nếu cần thị thực, bạn nộp hồ sơ tại cơ quan lãnh sự Uruguay phụ trách nơi bạn cư trú. Lãnh sự phỏng vấn bạn và gửi hồ sơ cho Tổng cục Di trú Quốc gia, nơi thường mất ít nhất 20 ngày làm việc để cho phép. Bạn cần tờ khai, hộ chiếu còn hạn 6 tháng sau ngày đến, ảnh, đặt chỗ chuyến đi, và thư mời hoặc đặt phòng khách sạn kèm chứng minh tài chính. Sau khi được chấp thuận, thị thực phải được cấp trong vòng 60 ngày, và sau đó bạn có 60 ngày để nhập cảnh."
+        },
+        "sources": [
+          "uy-visa-regime",
+          "uy-visa-types",
+          "uy-visa-procedure",
+          "uy-missions-book"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-business",
+        "topic": "business",
+        "text": {
+          "en": "Uruguay has a separate business visa for company activities, investment or trade with Uruguayan firms or public bodies, and a visa for conferences and seminars of public interest, which needs an invitation from the organisers. Neither is a work visa. Ask the consulate which one fits your trip.",
+          "vi": "Uruguay có thị thực công tác riêng cho hoạt động doanh nghiệp, đầu tư hoặc giao thương với công ty hay cơ quan nhà nước của Uruguay, và thị thực dự hội nghị, hội thảo có lợi ích công cộng, cần thư mời của ban tổ chức. Cả hai đều không phải thị thực lao động. Hãy hỏi cơ quan lãnh sự loại nào phù hợp với chuyến đi của bạn."
+        },
+        "sources": [
+          "uy-visa-types",
+          "uy-visa-procedure"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-search",
+        "topic": "search",
+        "text": {
+          "en": "Uruguay has no job-seeker visa, and a tourist visa is for leisure, not work. To come for a job, you need a work visa, which the consulate issues on the basis of a job offer from a company registered in Uruguay. After entering, you apply for temporary residence. For workers, the employer's letter must state the job, the length of the contract and a monthly pay of at least the national minimum wage.",
+          "vi": "Uruguay không có thị thực tìm việc, và thị thực du lịch chỉ dùng để tham quan, không dùng để làm việc. Muốn sang làm việc, bạn cần thị thực lao động, do cơ quan lãnh sự cấp dựa trên lời mời làm việc của một công ty đăng ký tại Uruguay. Sau khi nhập cảnh, bạn xin thẻ cư trú tạm thời. Với người lao động, thư của công ty phải ghi rõ công việc, thời hạn hợp đồng và mức lương hằng tháng ít nhất bằng lương tối thiểu quốc gia."
+        },
+        "sources": [
+          "uy-visa-types",
+          "uy-residence",
+          "uy-work-visa-example"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Uruguay's official pages give no separate visa-free transit. If your nationality needs a visa, the visa is needed whatever the length of stay, so if your route stops in Uruguay, ask your airline and the consulate before you fly.",
+          "vi": "Các trang chính thức của Uruguay không nêu chế độ miễn thị thực quá cảnh riêng. Nếu quốc tịch của bạn cần thị thực thì thị thực là bắt buộc bất kể thời gian lưu trú, nên nếu hành trình có điểm dừng tại Uruguay, hãy hỏi hãng bay và cơ quan lãnh sự trước khi bay."
+        },
+        "sources": [
+          "uy-visa-regime",
+          "uy-visa-types"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-study",
+        "topic": "study",
+        "text": {
+          "en": "For studies, scholarships or internships at an authorised institution, apply for a study visa at the consulate, then for temporary residence in Uruguay. You need an official certificate from the school (a private institute also needs a notarial certificate) and proof of enough money to live on, which may come from a family member. Student residence is granted for up to one year at a time, renewable for the length of the course.",
+          "vi": "Với việc học, học bổng hoặc thực tập tại cơ sở được cấp phép, bạn xin thị thực du học tại cơ quan lãnh sự, sau đó xin thẻ cư trú tạm thời tại Uruguay. Bạn cần giấy xác nhận chính thức của trường (trường tư cần thêm giấy chứng nhận công chứng) và chứng minh đủ tiền sinh sống, có thể do người thân hỗ trợ. Thẻ cư trú sinh viên được cấp tối đa một năm mỗi lần và được gia hạn trong suốt khóa học."
+        },
+        "sources": [
+          "uy-visa-types",
+          "uy-residence"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-work",
+        "topic": "work",
+        "text": {
+          "en": "Apply for a work visa at the consulate with a job offer from a company registered in Uruguay, with its tax (DGI) and social security (BPS) registration numbers. The Havana consulate's procedure shows how this works: the visa is valid for 60 days to enter, and you then have 30 days to start the temporary residence application with the National Migration Directorate. Temporary residence for work lasts from 6 months to 2 years and can be renewed. You need a criminal record certificate covering the last 5 years, a Uruguayan vaccination certificate and a valid health card. If the activity lasts less than 180 days, you can ask for a provisional identity sheet instead.",
+          "vi": "Bạn xin thị thực lao động tại cơ quan lãnh sự với lời mời làm việc của một công ty đăng ký tại Uruguay, kèm mã số thuế (DGI) và mã số bảo hiểm xã hội (BPS) của công ty. Thủ tục của lãnh sự quán tại La Habana cho thấy cách làm: thị thực có giá trị 60 ngày để nhập cảnh, sau đó bạn có 30 ngày để nộp hồ sơ cư trú tạm thời tại Tổng cục Di trú Quốc gia. Cư trú tạm thời để làm việc có thời hạn từ 6 tháng đến 2 năm và được gia hạn. Bạn cần phiếu lý lịch tư pháp cho 5 năm gần nhất, giấy chứng nhận tiêm chủng cấp tại Uruguay và thẻ sức khỏe còn hạn. Nếu công việc kéo dài dưới 180 ngày, bạn có thể xin giấy tờ tùy thân tạm thời thay thế."
+        },
+        "sources": [
+          "uy-work-visa-example",
+          "uy-residence"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The Foreign Ministry's procedure page lists the visa fee as 3 consular pesos (USD 42 when the page was last updated in October 2020), charged only if the visa is granted. Consular fees change every 1 January, and some consulates collect the fee when you apply and do not refund it, so confirm the current amount with the consulate. If you miss your residence appointment in Uruguay, the fee you paid is not refunded.",
+          "vi": "Trang thủ tục của Bộ Ngoại giao ghi phí thị thực là 3 peso lãnh sự (42 USD khi trang được cập nhật lần cuối vào tháng 10/2020), chỉ thu khi thị thực được cấp. Phí lãnh sự thay đổi vào ngày 01/01 hằng năm, và một số cơ quan lãnh sự thu phí ngay khi nộp hồ sơ và không hoàn lại, nên hãy hỏi cơ quan lãnh sự mức phí hiện hành. Nếu bạn lỡ buổi hẹn làm thủ tục cư trú tại Uruguay, khoản phí đã nộp sẽ không được hoàn lại."
+        },
+        "sources": [
+          "uy-visa-procedure",
+          "uy-work-visa-example",
+          "uy-residence"
         ],
         "locators": {}
       }

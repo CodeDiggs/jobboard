@@ -1,6 +1,7 @@
 name: Source freshness endpoint
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'backend/routes/health_routes.py'
       - 'backend/utils/hosted_refresh.py'
@@ -12,6 +13,7 @@ permissions:
   contents: read
 jobs:
   freshness:
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

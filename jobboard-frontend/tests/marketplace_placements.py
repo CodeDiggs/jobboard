@@ -114,6 +114,15 @@ def exercise(browser, origin, app, *, via_webhook=False):
     try:
         desk = owner.new_page()
         login(desk, origin, "/?view=employer", "inventory-employer@example.invalid", password)
+        # A returning employer reaches applicants without scrolling past the plans and the listing form.
+        desk.get_by_role("button", name="Go to my placements and applicants").click()
+        expect(desk.locator("#my-placements")).to_be_in_viewport()
+        desk.get_by_text("How it works", exact=True).click()
+        howto = desk.locator(".employer-howto")
+        # An employer learns, before paying, who can apply and that applications are not emailed yet.
+        expect(howto).to_contain_text("You see each applicant’s name, email address and résumé.")
+        expect(howto).to_contain_text("We don’t email you when someone applies yet")
+        expect(howto).to_contain_text("Norway or Vietnam can see your listing but can’t apply through iJobBoard yet.")
         for plan in ("standard", "featured", "spotlight"):
             row = desk.locator("#my-placements li").filter(has_text="Japan draft " + plan)
             expect(row.get_by_role("button", name="Edit draft")).to_be_enabled()
@@ -131,7 +140,7 @@ def exercise(browser, origin, app, *, via_webhook=False):
         slot.get_by_role("button", name="View the job").click()
         dialog = page.get_by_role("dialog")
         expect(dialog.get_by_role("heading", name="Spotlight opening")).to_be_visible()
-        expect(dialog.get_by_role("button", name="Log in to apply")).to_be_visible()
+        expect(dialog.get_by_role("button", name="Create a free account to apply")).to_be_visible()
         dialog.get_by_role("button", name="Close", exact=True).click()
 
         page.goto(origin + "/?country=JP")
@@ -146,7 +155,7 @@ def exercise(browser, origin, app, *, via_webhook=False):
         popup.value.close()
         page.get_by_role("button", name="Publisher opening", exact=True).click()
         expect(dialog.get_by_role("link", name="Apply on original site")).to_have_attribute("href", publisher_url)
-        expect(dialog.get_by_role("button", name="Log in to apply")).to_have_count(0)
+        expect(dialog.get_by_role("button", name="Create a free account to apply")).to_have_count(0)
         dialog.get_by_role("button", name="Close", exact=True).click()
 
         for title in ("Japan sponsor", "Spotlight opening"):

@@ -43,7 +43,9 @@ class ReviewedHeadRulesTests(unittest.TestCase):
                  ('Budget Analyst', 'usajobs', 'es', 'Analista presupuestario'),
                  ('Arbetsledare', 'platsbanken', 'vi', 'Tổ trưởng giám sát công việc'),
                  ('Penitentiair Inrichtingswerker', 'werkennl', 'de', 'Fachkraft im Justizvollzugsdienst'),
-                 ('MAINTENANCE WORKER', 'usajobs', 'fr', 'Agent de maintenance')]
+                 ('MAINTENANCE WORKER', 'usajobs', 'fr', 'Agent de maintenance'),
+                 ('MANAGEMENT AND PROGRAM ANALYST', 'usajobs', 'vi', 'Chuyên viên phân tích quản lý và chương trình'),
+                 ('Diagnostic Radiologic Technologist', 'usajobs', 'ja', '診療放射線技師')]
         for title, source, target, expected in cases:
             self.assertEqual(occupation_title(ListingField('title', title, None, source=source), target), expected)
 

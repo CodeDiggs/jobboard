@@ -486,6 +486,8 @@ def exercise(browser, origin, app):
                 db.session.commit()
             page.goto(desk)
             expect(page.get_by_text("reversed", exact=True)).to_be_visible()
+            # The badge alone doesn't say a refund or dispute ended the listing; the employer is told.
+            expect(page.get_by_text("The payment for this placement was refunded or reversed, so it has ended.", exact=False)).to_be_visible()
             expect(checkout_button).to_have_count(0)
             expect(page.get_by_role("button", name="Invoice or receipt")).to_be_enabled()
             check_cancel_return(page, desk)

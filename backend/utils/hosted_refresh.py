@@ -10,6 +10,7 @@ from models import JobOrigin, SourcePublication, SourceRefresh
 from utils import getonboard
 from utils.feed_common import PublisherRateLimit
 from utils.import_jobs import RefreshStopped, refresh_source, refresh_worker_running
+from utils.listing_translation import memory_split, memory_split_line
 from utils.memory_turns import TURNS
 from utils.mission_editions import EDITION_SOURCES
 from utils.source_policy import CATALOG
@@ -119,11 +120,28 @@ def refresh_due(app, *, group=None, retry_after=None):
                 retry_after[source] = time.monotonic() + min(3600, minutes * 60)
 
 
+MEMORY_LOG_SECONDS = 3600
+
+
+def log_memory_split(app):
+    """One WARNING line on what the instance's memory holds (production drops INFO)."""
+    split = memory_split()
+    if split:
+        app.logger.warning("Memory split: %s", memory_split_line(split))
+
+
 def run_refresh_loop(app, group):
     retry_after = {}
+    next_memory_line = time.monotonic()
     while refresh_worker_running(app):
         try:
             refresh_due(app, group=group, retry_after=retry_after)
         except Exception:
             app.logger.exception("Could not start the approved feed refresh")
+        if group == "bulk" and time.monotonic() >= next_memory_line:
+            next_memory_line = time.monotonic() + MEMORY_LOG_SECONDS
+            try:
+                log_memory_split(app)
+            except Exception:
+                app.logger.exception("Could not read the memory split")
         time.sleep(60)

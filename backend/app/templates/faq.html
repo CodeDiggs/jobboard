@@ -28,6 +28,11 @@
   <h1>{{ title }}</h1>
   {% if fallback %}<p class="faq-fallback" role="status">{{ fallback }}</p>{% endif %}
   <div lang="{{ content_language }}">
+    <nav class="faq-topics" aria-label="{{ ui.contents }}">
+      {% for section in sections %}
+      <a id="topic-{{ section.id }}" href="#{{ section.id }}-start">{{ section.title[content_language] }}</a>
+      {% endfor %}
+    </nav>
     <section class="faq-intro" aria-label="{{ ui.guide }}">
       <h2>{{ ui.tagline }}</h2>
       <p>{{ ui.intro }}</p>
@@ -37,11 +42,6 @@
         <a href="/boards/visas/updates">{{ ui.updates }}</a>
       </div>
     </section>
-    <nav class="faq-topics" aria-label="{{ ui.contents }}">
-      {% for section in sections %}
-      <a id="topic-{{ section.id }}" href="#{{ section.id }}-start">{{ section.title[content_language] }}</a>
-      {% endfor %}
-    </nav>
     {% for section in sections %}
     <details class="faq-category" id="{{ section.id }}" open>
       {# Linking inside a question can expand its answer. Target the category control. #}

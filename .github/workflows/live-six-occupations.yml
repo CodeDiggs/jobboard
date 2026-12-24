@@ -1,14 +1,8 @@
 name: Live six-occupation audit
+# On demand only until replacement open fixtures exist. Closed: New Caledonia
+# 177376/177377 (publisher 65775/67097) and EEAS Washington 162672/162671;
+# see IJB-TR-0184. Restore the push/pull_request triggers when fixtures are replaced.
 on:
-  pull_request:
-    paths:
-      - 'jobboard-frontend/tests/live_six_occupations.py'
-      - '.github/workflows/live-six-occupations.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'jobboard-frontend/tests/live_six_occupations.py'
-      - '.github/workflows/live-six-occupations.yml'
   workflow_dispatch:
 permissions:
   contents: read

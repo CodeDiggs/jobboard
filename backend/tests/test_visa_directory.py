@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -776,12 +777,12 @@ class VisaDirectoryTests(unittest.TestCase):
             "en": {"visit": ("SG Arrival Card", "3 days", "e-Pass"), "business": ("90 days", "offence"),
                    "search": ("no job-seeker visa", "Do not start work"), "transit": ("Visa Free Transit Facility",),
                    "study": ("16 hours", "Exchange students"),
-                   "work": ("$5,600", "$6,000", "1 Jan 2027", "$3,300", "$3,600", "not an approved source country"),
+                   "work": ("$5,600", "$6,000", "1 Jan 2027", "$3,300", "$3,600", "1 Jan 2028", "approved source countries"),
                    "fees": ("$105", "$225", "$30")},
             "vi": {"visit": ("SG Arrival Card", "3 ngày", "e-Pass"), "business": ("90 ngày", "vi phạm"),
                    "search": ("không có thị thực tìm việc",), "transit": ("VFTF",),
                    "study": ("16 giờ", "Sinh viên trao đổi"),
-                   "work": ("5.600", "6.000", "1/1/2027", "3.300", "3.600", "Work Permit"),
+                   "work": ("5.600", "6.000", "1/1/2027", "3.300", "3.600", "1/1/2028", "Work Permit"),
                    "fees": ("105", "225", "30 đô")},
         }.items():
             for topic, tokens in phrases.items():
@@ -819,7 +820,7 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
-            "en": {"visit": ("Travel Authorization Certificate", "3 months", "14 days", "Japanese or Korean", "blue-collar", "does not allow work"),
+            "en": {"visit": ("Travel Authorization Certificate", "3 months", "14 days", "Japanese and Korean", "blue-collar", "does not allow work"),
                    "business": ("Article 43",), "search": ("NT$47,971", "1,500", "NT$100,000", "not for working"),
                    "transit": ("international transit area",), "study": ("20 a week", "Article 50", "Article 43"),
                    "work": ("Article 46", "three years", "12 years", "more than six months"),
@@ -869,11 +870,11 @@ class VisaDirectoryTests(unittest.TestCase):
         for lang, phrases in {
             "en": {"visit": ("less than one month", "Digital Arrival Card", "three days"), "business": ("does not cover employment",),
                    "search": ("Expatriate Committee", "Do not start work"), "transit": ("three days",),
-                   "study": ("20 hours", "Front desk"), "work": ("Vietnam", "VDR", "FOMEMA", "30 days", "12 months"),
+                   "study": ("20 hours", "Front desk"), "work": ("permitted source countries", "VDR", "FOMEMA", "30 days", "12 months"),
                    "fees": ("RM60", "RM90")},
             "vi": {"visit": ("dưới một tháng", "MDAC", "ba ngày"), "business": ("không cho phép đi làm",),
                    "search": ("Expatriate Committee",), "transit": ("ba ngày",),
-                   "study": ("20 giờ", "lễ tân"), "work": ("Việt Nam", "VDR", "FOMEMA", "30 ngày", "12 tháng"),
+                   "study": ("20 giờ", "lễ tân"), "work": ("danh sách nguồn lao động", "VDR", "FOMEMA", "30 ngày", "12 tháng"),
                    "fees": ("60 ringgit", "90 ringgit")},
         }.items():
             for topic, tokens in phrases.items():
@@ -966,7 +967,7 @@ class VisaDirectoryTests(unittest.TestCase):
                    "search": ("no general job-seeker visa", "9 months", "do not need a work permit"),
                    "transit": ("airport transit", "international transit area"),
                    "study": ("Full-time university students", "including during school holidays"),
-                   "work": ("employee card", "central register", "minimum wage", "15 hours", "2 years", "6 months", "30 days", "Hanoi", "200", "Key and Scientific Personnel"),
+                   "work": ("employee card", "central register", "minimum wage", "15 hours", "2 years", "6 months", "30 days", "each embassy", "200", "Key and Scientific Personnel"),
                    "fees": ("2,500 Kč", "5,000 Kč", "1,000 Kč", "EUR 90")},
             "vi": {"visit": ("thị thực Schengen", "90 ngày", "180 ngày", "không có nghĩa là được đi làm"),
                    "business": ("7 ngày liên tục", "30 ngày", "bảo hành, sửa chữa"),
@@ -1011,17 +1012,17 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
-            "en": {"visit": ("Vietnam", "do not need an invitation", "90 days", "long-stay employment visa"),
+            "en": {"visit": ("lists the countries", "invitation approved", "90 days", "long-stay employment visa"),
                    "business": ("commercial activities", "right to work"),
                    "search": ("WorkinRomania.gov.ro", "shortage occupations", "must not take any commission"),
-                   "transit": ("airport transit visa", "Vietnam is not marked"),
+                   "transit": ("airport transit visa", "marks the nationalities"),
                    "study": ("part-time", "6 hours a day"),
                    "work": ("WorkinRomania.gov.ro", "D/AM2", "single application", "quota", "EUR 30,000", "criminal record", "90 days", "30 days", "4 hours a day"),
                    "fees": ("EUR 300", "EUR 90", "must not charge you")},
-            "vi": {"visit": ("Việt Nam", "không cần thư mời", "90 ngày", "thị thực dài hạn để làm việc"),
+            "vi": {"visit": ("danh sách các nước", "thư mời được Tổng Thanh tra phê duyệt", "90 ngày", "thị thực dài hạn để làm việc"),
                    "business": ("thương mại", "quyền làm việc"),
                    "search": ("WorkinRomania.gov.ro", "nghề thiếu lao động", "không được thu"),
-                   "transit": ("quá cảnh sân bay", "Việt Nam không bị đánh dấu"),
+                   "transit": ("quá cảnh sân bay", "đánh dấu các quốc tịch"),
                    "study": ("bán thời gian", "6 giờ mỗi ngày"),
                    "work": ("WorkinRomania.gov.ro", "D/AM2", "một bộ hồ sơ duy nhất", "hạn ngạch", "30.000 EUR", "lý lịch tư pháp", "90 ngày", "30 ngày", "4 giờ mỗi ngày"),
                    "fees": ("300 EUR", "90 EUR", "không được thu")},
@@ -1317,11 +1318,11 @@ class VisaDirectoryTests(unittest.TestCase):
         for lang, phrases in {
             "en": {"search": ("six-month", "70 out of 100", "cannot start work", "in person", "job offer",
                               "employer filed for you", "wait abroad", "Family members"),
-                   "transit": ("Vietnamese", "Frankfurt", "type A"),
+                   "transit": ("which nationalities", "Frankfurt", "type A"),
                    "study": ("20 hours", "12 months"), "work": ("45 days", "EU Blue Card"),
                    "fees": ("EUR 90", "EUR 195", "EUR 218")},
             "vi": {"search": ("sáu tháng", "70 trên 100", "chưa được đi làm", "đích thân"),
-                   "transit": ("Việt Nam", "Frankfurt", "loại A"),
+                   "transit": ("quốc tịch nào", "Frankfurt", "loại A"),
                    "study": ("20 giờ", "12 tháng"), "work": ("45 ngày", "Thẻ Xanh EU"),
                    "fees": ("90 EUR", "195 EUR", "218 EUR")}
         }.items():
@@ -1396,14 +1397,14 @@ class VisaDirectoryTests(unittest.TestCase):
                    "transit": ("airport transit", "international transit area"),
                    "study": ("annex 32", "EUR 30,000", "20 hours a week", "12 months"),
                    "work": ("single permit", "4 May 2026", "annex 46 or 47", "8 days"),
-                   "fees": ("1 October 2026", "EUR 90", "EUR 45", "EUR 250", "VND 7,750,000", "Immigration Office", "Neither fee is refunded")},
+                   "fees": ("1 October 2026", "EUR 90", "EUR 45", "EUR 250", "local currency", "Immigration Office", "Neither fee is refunded")},
             "vi": {"visit": ("thị thực Schengen (loại C)", "90 ngày", "VFS"),
                    "business": ("30.000 EUR", "3 tuần", "6 tháng"),
                    "search": ("không có thị thực tìm việc", "12 tháng"),
                    "transit": ("quá cảnh sân bay", "khu vực quá cảnh quốc tế"),
                    "study": ("phụ lục 32", "30.000 EUR", "20 giờ mỗi tuần"),
                    "work": ("giấy phép tổng hợp", "04/05/2026", "phụ lục 46 hoặc 47", "8 ngày"),
-                   "fees": ("01/10/2026", "90 EUR", "45 EUR", "250 EUR", "7.750.000 VND", "không được hoàn lại")},
+                   "fees": ("01/10/2026", "90 EUR", "45 EUR", "250 EUR", "tiền địa phương", "không được hoàn lại")},
         }.items():
             for topic, tokens in phrases.items():
                 for token in tokens:
@@ -1490,7 +1491,7 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
-            "en": {"visit": ("do not need a visa", "90 days", "once", "does not allow paid work"),
+            "en": {"visit": ("who needs a visa", "90 days", "once", "does not allow paid work"),
                    "business": ("150%", "multiple-entry business permit"),
                    "search": ("no job-seeker permit", "90 days", "45 days", "1 year"),
                    "transit": ("2025 table",),
@@ -1851,7 +1852,7 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertEqual(GUIDES["TW"]["contact"], "https://www.boca.gov.tw/sp-foof-countrycp-01-8-f4a19-2.html")
         page = self.client.get("/boards/visas/BE")
         self.assertEqual(page.status_code, 200)
-        self.assertIn(b"vietnam.diplomatie.belgium.be/en/embassy-and-consulates/embassy-hanoi", page.data)
+        self.assertIn(b"https://dofi.ibz.be/en/contact", page.data)
         self.assertIn(b"Contact the authority", page.data)
 
     def test_french_guiana_is_outside_schengen_in_both_languages(self):
@@ -1888,8 +1889,8 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(page.data.count(b"<article"), 7)
         for code in ("GU", "MP"):
             visit = {c["topic"]: c for c in GUIDES[code]["claims"]}["visit"]
-            self.assertIn("Vietnam is not listed", visit["text"]["en"])
-            self.assertIn("Việt Nam không có trong danh sách", visit["text"]["vi"])
+            self.assertIn("Nationals of other countries need a U.S. visa", visit["text"]["en"])
+            self.assertIn("Công dân các nước khác cần thị thực Hoa Kỳ", visit["text"]["vi"])
             self.assertIn("45 days", visit["text"]["en"])
         mp = {c["topic"]: c for c in GUIDES["MP"]["claims"]}
         self.assertIn("31 December 2029", mp["work"]["text"]["en"])
@@ -1924,23 +1925,88 @@ class VisaDirectoryTests(unittest.TestCase):
     def test_luxembourg_guide_uses_the_belgian_embassy_route(self):
         # VISA-20261223-196: Belgium handles Luxembourg visas in Hanoi; visa D
         # applications go straight to the embassy since 1 October 2026.
+        # VISA-20261223-200: the guide now states the general route for every
+        # nationality and keeps Vietnam only as an example.
         lu = {c["topic"]: c for c in GUIDES["LU"]["claims"]}
         self.assertEqual(set(lu), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        for topic, en, vi in (("visit", "Embassy of the Netherlands", "Đại sứ quán Hà Lan"),
+        for topic, en, vi in (("visit", "country of residence", "nước bạn đang cư trú"),
                               ("work", "EUR 65,652 a year", "65.652 EUR mỗi năm"),
                               ("work", "1 October 2026", "01/10/2026"),
                               ("study", "15 hours a week", "15 giờ mỗi tuần"),
                               ("search", "12-month permit", "thẻ 12 tháng"),
-                              ("fees", "EUR 250 (VND 7,750,000)", "250 EUR (7.750.000 đồng)"),
+                              ("fees", "EUR 250", "250 EUR"),
                               ("fees", "EUR 80", "80 EUR")):
             self.assertIn(en, lu[topic]["text"]["en"])
             self.assertIn(vi, lu[topic]["text"]["vi"])
         sources = {s["id"]: s for s in GUIDES["LU"]["sources"]}
         self.assertTrue(all(s["monitoring"] == "manual" for s in sources.values()))
-        self.assertTrue(GUIDES["LU"]["contact"].startswith("https://vietnam.diplomatie.belgium.be/"))
+        self.assertTrue(GUIDES["LU"]["contact"].startswith("https://guichet.public.lu/"))
         page = self.client.get("/boards/visas/LU")
         self.assertEqual(page.status_code, 200)
         self.assertIn("guichet.public.lu", page.get_data(as_text=True))
+
+    def test_malta_and_peru_guides_cover_permits_and_visa_rules(self):
+        # VISA-20261223-197: Malta via VFS in Vietnam and the employer-led single
+        # permit; Peru's 12 Nov 2026 table gives Vietnam no visa exemption.
+        for code in ("MT", "PE"):
+            claims = {c["topic"]: c for c in GUIDES[code]["claims"]}
+            self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
+            self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES[code]["sources"]))
+            self.assertEqual(self.client.get("/boards/visas/" + code).data.count(b"<article"), 7)
+        mt = {c["topic"]: c for c in GUIDES["MT"]["claims"]}
+        for topic, en, vi in (("visit", "representation agreements", "thỏa thuận đại diện"),
+                              ("fees", "EUR 600", "600 EUR"),
+                              ("study", "20 hours a week", "20 giờ mỗi tuần"),
+                              ("work", "within 180 days", "trong vòng 180 ngày"),
+                              ("search", "pre-departure course", "khóa học trước khi xuất cảnh")):
+            self.assertIn(en, mt[topic]["text"]["en"])
+            self.assertIn(vi, mt[topic]["text"]["vi"])
+        pe = {c["topic"]: c for c in GUIDES["PE"]["claims"]}
+        for topic, en, vi in (("visit", "depends on your nationality", "tùy vào quốc tịch"),
+                              ("visit", "183 days", "183 ngày"),
+                              ("work", "at least one year", "ít nhất một năm"),
+                              ("fees", "S/ 58.80", "58,80 sol")):
+            self.assertIn(en, pe[topic]["text"]["en"])
+            self.assertIn(vi, pe[topic]["text"]["vi"])
+        self.assertEqual(GUIDES["PE"]["contact"], "https://www.gob.pe/migraciones")
+
+    def test_uruguay_guide_requires_a_prior_authorised_visa(self):
+        # VISA-20261223-198: DNM table marks Vietnam "Necesita Visa (5)" (prior
+        # authorisation); work visa then temporary residence within 30 days.
+        uy = {c["topic"]: c for c in GUIDES["UY"]["claims"]}
+        self.assertEqual(set(uy), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        for topic, en, vi in (("visit", "prior authorisation", "cho phép trước"),
+                              ("visit", "20 working days", "20 ngày làm việc"),
+                              ("work", "30 days", "30 ngày"),
+                              ("search", "national minimum wage", "lương tối thiểu quốc gia"),
+                              ("fees", "3 consular pesos", "3 peso lãnh sự")):
+            self.assertIn(en, uy[topic]["text"]["en"])
+            self.assertIn(vi, uy[topic]["text"]["vi"])
+        self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES["UY"]["sources"]))
+        self.assertEqual(self.client.get("/boards/visas/UY").data.count(b"<article"), 7)
+
+    def test_guides_serve_applicants_of_every_nationality(self):
+        # VISA-20261223-200: guides are for applicants of every nationality.
+        # Vietnamese is a display language, not the reader's assumed passport:
+        # outside the Vietnam guide, a rule is stated for everyone (with the
+        # official nationality checker) and Vietnam appears only as an example
+        # or in a list. Contacts and checkers go to the authority's own pages,
+        # not to its mission in Hanoi.
+        single_nationality = re.compile(
+            r"(^|[.;:] )(Ordinary )?Vietnam(ese)? |including Vietnamese citizens"
+            r"|Vietnamese (citizens|applicants|passports?) (need|do not need|must|cannot)"
+            r"|Vietnam is (not )?(on|listed|an approved|marked)|ordinary Vietnamese passport")
+        single_nationality_vi = re.compile(
+            r"(^|[.;:] )Công dân Việt Nam (cần|không cần)|kể cả công dân Việt Nam|trong đó có công dân Việt Nam"
+            r"|hộ chiếu phổ thông Việt Nam|Người Việt Nam không")
+        for code, guide in GUIDES.items():
+            if code == "VN":
+                continue
+            for link in (guide.get("contact") or "", guide["checker"]):
+                self.assertNotRegex(link.lower(), r"vietnam|hanoi|/vnm/|vn\.diplomatie", code)
+            for claim in guide["claims"]:
+                self.assertNotRegex(claim["text"]["en"], single_nationality, claim["id"])
+                self.assertNotRegex(claim["text"]["vi"], single_nationality_vi, claim["id"])
 
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}

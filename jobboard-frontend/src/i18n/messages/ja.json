@@ -624,5 +624,12 @@
   "Your country of residence is already recorded. Email support@ijoboard.com to change it.": "お住まいの国はすでに登録されています。変更するには support@ijoboard.com までご連絡ください。",
   "How we use your data:": "データの取り扱いについて:",
   "Privacy notice": "プライバシー通知",
-  "Payment confirmed. Your listing is live on the board.": "お支払いを確認しました。広告は求人サイトに掲載中です。"
+  "Payment confirmed. Your listing is live on the board.": "お支払いを確認しました。広告は求人サイトに掲載中です。",
+  "Save your résumé above before you share it.": "共有する前に、上で履歴書を保存してください。",
+  "Your listing appears on the board for the country you choose, and anyone with its link can open it.": "広告は選択した国の求人一覧に表示され、リンクを知っている人は誰でも開けます。",
+  "Applicants need a free account and a PDF résumé. You see each applicant’s name, email address and résumé.": "応募者には無料アカウントとPDFの履歴書が必要です。各応募者の氏名、メールアドレス、履歴書を確認できます。",
+  "We don’t email you when someone applies yet, so check My placements.": "応募があってもまだメールでお知らせしないため、「自分の掲載広告」をご確認ください。",
+  "People who live in the EU, the UK, Iceland, Liechtenstein, Norway or Vietnam can see your listing but can’t apply through iJobBoard yet.": "EU、英国、アイスランド、リヒテンシュタイン、ノルウェー、ベトナムに住む人は広告を見られますが、iJobBoard からはまだ応募できません。",
+  "Go to my placements and applicants": "「自分の掲載広告」と応募者へ移動",
+  "The payment for this placement was refunded or reversed, so it has ended. Applications you received stay here.": "この広告の支払いは返金または取り消しされたため、掲載は終了しました。受け取った応募はここに残ります。"
 }
