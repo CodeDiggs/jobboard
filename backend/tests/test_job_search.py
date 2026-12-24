@@ -123,6 +123,19 @@ class JobSearchTests(unittest.TestCase):
                 self.assertEqual(job_search.sync(), 0)
             self.assertEqual(job_search.sync(), 1)
 
+    def test_index_work_waits_for_imports(self):
+        import fcntl
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            database = Path(folder) / "jobboard.db"
+            self.assertFalse(job_search.import_running(database))
+            with database.with_suffix(".refresh.lock").open("a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                self.assertTrue(job_search.import_running(database))
+                fcntl.flock(lock, fcntl.LOCK_UN)
+            self.assertFalse(job_search.import_running(database))
+
     def test_what_people_type_is_not_stored(self):
         self.ids("private words here")
         with self.app.app_context():

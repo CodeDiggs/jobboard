@@ -302,6 +302,26 @@ def matching_ids(query):
         db.text("job_search MATCH :expression").bindparams(expression=expression))
 
 
+def import_running(database):
+    """True while a source import holds its lock. Read from /proc/locks so the import is never disturbed."""
+    inodes = set()
+    for suffix in (".refresh.lock", ".frequent-refresh.lock"):
+        try:
+            inodes.add(Path(database).with_suffix(suffix).stat().st_ino)
+        except OSError:
+            pass
+    try:
+        locks = Path("/proc/locks").read_text()
+    except OSError:
+        return False
+    for line in locks.splitlines():
+        parts = line.split()
+        device = next((part for part in parts if part.count(":") == 2), None)
+        if device and int(device.rsplit(":", 1)[1]) in inodes:
+            return True
+    return False
+
+
 def run_loop(app, pause=60):
     """Keep the index current. One web worker generation at a time does the work."""
     import fcntl
@@ -323,7 +343,9 @@ def run_loop(app, pause=60):
                     except BlockingIOError:
                         pass
                     else:
-                        sync(limit=5000)
+                        # Index work waits for imports to finish (Reliability, Dec 24: never during an import).
+                        if not import_running(db.engine.url.database):
+                            sync(limit=5000)
         except Exception:
             app.logger.exception("Could not update the job search index")
         time.sleep(pause)
