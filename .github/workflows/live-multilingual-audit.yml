@@ -4,6 +4,7 @@ name: Live multilingual applicant audit
 # see IJB-TR-0184. Restore the push/pull_request triggers when fixtures are replaced.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'jobboard-frontend/tests/live_multilingual_audit.py'
       - '.github/workflows/live-multilingual-audit.yml'
@@ -18,7 +19,7 @@ permissions:
   contents: read
 jobs:
   multilingual-syntax:
-    if: github.event_name == 'pull_request'
+    if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft) && (github.event_name == 'pull_request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -29,7 +30,7 @@ jobs:
       - run: python -m py_compile jobboard-frontend/tests/live_multilingual_audit.py backend/utils/industrial_translation.py
       - run: echo "Candidate regression tests run in translation-audit.yml; exact deployed verification runs on main."
   multilingual-live:
-    if: github.event_name == 'workflow_dispatch'
+    if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft) && (github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:

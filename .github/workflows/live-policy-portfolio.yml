@@ -1,6 +1,7 @@
 name: Live policy portfolio audit
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'jobboard-frontend/tests/live_policy_portfolio.py'
       - '.github/workflows/live-policy-portfolio.yml'
@@ -14,7 +15,7 @@ permissions:
   contents: read
 jobs:
   policy-portfolio:
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip render]')
+    if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft) && (github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip render]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

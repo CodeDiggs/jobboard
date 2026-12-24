@@ -1,6 +1,7 @@
 name: Live translation coverage diagnosis
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'jobboard-frontend/tests/live_coverage_diagnostic.py'
       - '.github/workflows/live-coverage-diagnostic.yml'
@@ -14,7 +15,7 @@ permissions:
   contents: read
 jobs:
   coverage-syntax:
-    if: github.event_name == 'pull_request'
+    if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft) && (github.event_name == 'pull_request') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -23,7 +24,7 @@ jobs:
           python-version: '3.12'
       - run: python -m py_compile jobboard-frontend/tests/live_coverage_diagnostic.py backend/utils/english_listing_translation.py
   coverage-diagnostic:
-    if: github.event_name != 'pull_request' && (github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip render]'))
+    if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft) && (github.event_name != 'pull_request' && (github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip render]'))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
