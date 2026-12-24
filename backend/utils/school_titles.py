@@ -84,5 +84,27 @@ def role_at_school_title(field, target):
     return role + ' – ' + school
 
 
+
+
+# A short capitals code after a reviewed role: "(HLTA)", "(OA)", or a US pay plan and
+# grade such as "NF-02" or "NA-06". The code is kept as written; nothing else may follow.
+ROLE_WITH_CODE = re.compile(
+    r'(?P<role>[^()\[\]]{2,80}?)\s*(?P<code>\((?:[A-Z0-9]{1,5}(?:[/&-][A-Z0-9]{1,5})?)\)|(?<=\s)[A-Z]{2}-\d{2}(?:/\d{2})?)')
+
+
+def role_with_code_title(field, target):
+    from utils.translation_text import occupation_title
+    if field.kind != 'title' or target == 'en':
+        return None
+    match = ROLE_WITH_CODE.fullmatch(' '.join(field.text.split()))
+    if not match:
+        return None
+    role = occupation_title(field._replace(text=match['role'].strip()), target)
+    if not role or role.casefold() == match['role'].strip().casefold():
+        return None
+    return role + ' ' + match['code']
+
+
 def school_title(field, target):
-    return teacher_school_title(field, target) or role_at_school_title(field, target)
+    return (teacher_school_title(field, target) or role_at_school_title(field, target)
+            or role_with_code_title(field, target))
