@@ -38,7 +38,7 @@
   {% endmacro %}
   {% if mode == 'directory' %}
   <h1>{{ labels.directory }}</h1>
-  <p>{{ labels.verified }}: {{ verified_count }} / {{ total }} · {{ labels.checking }}: {{ monitored_count }} / {{ total }}</p>
+  <p>{{ labels.readCount }}: {{ verified_count }} / {{ total }} · {{ labels.checking }}: {{ monitored_count }} / {{ total }}</p>
   <form method="get" action="{{ url_for('visa.directory') }}" class="visa-filter">
     <label>{{ labels.search }}<input type="search" name="q" value="{{ q }}" maxlength="100"></label>
     <button type="submit">{{ labels.search }}</button>
@@ -55,7 +55,8 @@
   <p><a href="/?country={{ code }}">{{ labels.jobs }}</a> · <a href="{{ url_for('visa.updates', country=code) }}">{{ labels.updates }}</a></p>
   {{ notice() }}
   {% if guide %}
-  <p>{{ labels.verified }}: <time>{{ claims | map(attribute='verified') | min }}</time></p>
+  {% set oldest_reading = claims | map(attribute='verified') | min %}
+  <p>{{ labels.readSince | replace('{date}', oldest_reading) }}</p>
   <p>{{ labels[status.status] }} · {{ labels.lastCheck }}: {{ status.last_success or labels.never }}</p>
   <p><a href="{{ guide.checker }}" rel="external noreferrer">{{ labels.checker }}</a>{% if guide.contact %} · <a href="{{ guide.contact }}" rel="external noreferrer">{{ labels.contact }}</a>{% endif %}</p>
   {% set english_claims = claims | selectattr('content_language', 'equalto', 'en') | list %}
@@ -63,12 +64,12 @@
   {% if translated_claims and not english_claims %}<p>{{ labels.translatedAll }}</p>
   {% elif english_claims and language != 'en' %}<p>{% if translated_claims %}{{ labels.partial | replace('{n}', translated_claims | length | string) | replace('{total}', claims | length | string) }}{% else %}{{ labels.fallback }}{% endif %}</p>{% endif %}
   {% for claim in claims %}
-  <article>
+  <article id="{{ claim.id }}">
     <h2>{{ labels['jobSearch' if claim.topic == 'search' else claim.topic] }}</h2>
     <p lang="{{ claim.content_language }}">{{ claim.display }}</p>
     {% if claim.translated %}<small>{{ labels.reviewedTranslation }}</small>
     <details><summary>{{ labels.showEnglish }}</summary><p lang="en">{{ claim.english }}</p></details>{% endif %}
-    <small>{{ labels.verified }}: {{ claim.verified }}</small>
+    <small>{{ labels.verified }}: <time>{{ claim.verified }}</time></small>
     {% for future in claim.upcoming %}
     <p><strong>{{ labels.effective }}: {{ future.effective }}</strong></p>
     <p lang="{{ future.content_language }}">{{ future.display }}</p>

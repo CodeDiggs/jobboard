@@ -106,7 +106,9 @@ def page(mode, *, code=None, q="", country=None):
     guide = GUIDES.get(code)
     claims = []
     if guide:
-        for claim in guide["claims"]:
+        # This is a job site: the work section comes first, then the rest in
+        # their editorial order.
+        for claim in sorted(guide["claims"], key=lambda c: c["topic"] != "work"):
             versions = state["overrides"].get(claim["id"], [])
             today = datetime.now(timezone.utc).date().isoformat()
             applicable = [v for v in versions if not v["effective"] or v["effective"] <= today]
