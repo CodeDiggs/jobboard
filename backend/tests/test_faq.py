@@ -151,10 +151,10 @@ class FAQTests(unittest.TestCase):
                 if lang in terms:
                     self.assertTrue(TERMS[lang]["title"].casefold().startswith(terms[lang].casefold()))
                 expected = {
-                    "/boards/visas": (VISA_UI[lang]["directory"], 12),
+                    "/boards/visas": (VISA_UI[lang]["directory"], 15),
                     "/boards/visas/updates": (VISA_UI[lang]["updates"], 2),
-                    "/?view=account": (label("My account"), 6),
-                    "/?view=employer": (label("For employers"), 3),
+                    "/?view=account": (label("My account"), 10),
+                    "/?view=employer": (label("For employers"), 7),
                     "/terms": (terms.get(lang, label("Usage terms")), 2),
                     "/privacy": (label("Privacy notice"), 1),
                 }
@@ -173,9 +173,9 @@ class FAQTests(unittest.TestCase):
                 self.assertEqual(doc.select_one('link[rel="canonical"]')["href"], "https://ijoboard.com/faq")
                 self.assertEqual([css["href"] for css in doc.select('link[rel="stylesheet"]')],
                                  ["/theme/palette.css", "/theme/publisher.css", "/theme/faq.css"])
-                expected = Counter({"/": 6, "/boards/visas": 12, "/boards/visas/updates": 2,
-                                    "/?view=account": 6, "/?view=employer": 3, "/terms": 2, "/privacy": 1,
-                                    "mailto:support@ijoboard.com": 6})
+                expected = Counter({"/": 9, "/boards/visas": 15, "/boards/visas/updates": 2,
+                                    "/?view=account": 10, "/?view=employer": 7, "/terms": 2, "/privacy": 1,
+                                    "mailto:support@ijoboard.com": 9})
                 for section in DATA["sections"]:
                     category = doc.find(id=section["id"])
                     topic = doc.select_one(f'.faq-topics a#topic-{section["id"]}')
