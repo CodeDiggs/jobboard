@@ -22,6 +22,7 @@ from utils.published_fields import EMPLOYER_PASSAGES, published_description, pub
 from utils.site_language import CATALOGS, LANGUAGES, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
 from utils.phrase_titles import swedish_driver_title
+from utils.conservatoire_titles import conservatoire_title
 from utils.school_titles import school_title
 from utils.title_qualifiers import qualified_role_title
 from utils.swedish_assignments import (CARE_UNITS, COUNTY_NAMES, assignment_heading, care_unit, clinical_social_work, location_label,
@@ -1084,6 +1085,7 @@ def fixed_translation(field, target):
                  or policy_portfolio_title(field, target)
                  or named_employer_title(field, target) or recruitment_wanted_title(field, target)
                  or property_management_title(field, target) or swedish_driver_title(field, target)
+                 or conservatoire_title(field, target, REVIEWED_TERMS['gender_m_f'])
                  or reviewed_occupation(field, target)
                  or school_title(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
