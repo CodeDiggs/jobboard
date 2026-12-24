@@ -73,7 +73,7 @@ CARE_TEAM = re.compile(r"vi söker en (?P<role>[\w -]+?) med erfarenhet av (?P<s
 DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
 # Used only to disambiguate exact glossary entries. Employers can write the rest of a
 # listing in any language, including within the same publisher's feed.
-TITLE_VOCABULARIES = {"drhfpnc": "fr", "leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "fr", "platsbanken": "sv", "werkennl": "nl", "taiwanjobs": "zh-Hant"}
+TITLE_VOCABULARIES = {"drhfpnc": "fr", "leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "fr", "platsbanken": "sv", "werkennl": "nl", "taiwanjobs": "zh-Hant", "nva": "lv", "helsinkicity": "fi"}
 
 SWEDISH_ASSIGNMENT_TITLE = re.compile(r'(?P<role>[^.!?\n]{1,100}?)\s+[-–—]\s+(?P<assignment>uppdrag i .{1,120})')
 TAIWAN_EVENT = re.compile(r'《(?P<date>[0-9]{1,2}/[0-9]{1,2})(?P<station>艋舺|信義|北投|西門|景美|南港|內湖)站小徵》\s*')

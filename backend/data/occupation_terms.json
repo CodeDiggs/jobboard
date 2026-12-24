@@ -589,6 +589,9 @@
       ],
       "en": [
         "Teaching assistants"
+      ],
+      "fi": [
+        "Koulunkäynninohjaaja"
       ]
     }
   },
@@ -1129,6 +1132,9 @@
       ],
       "fr": [
         "Spécialiste RH"
+      ],
+      "lv": [
+        "Personāla speciālists"
       ]
     }
   },
@@ -1401,6 +1407,9 @@
     "aliases": {
       "sv": [
         "Projektledare"
+      ],
+      "lv": [
+        "Projekta vadītājs"
       ]
     }
   },
@@ -1627,7 +1636,12 @@
     "vi": "Nhân viên chăm sóc",
     "ja": "介護職員",
     "zh-Hans": "照护服务员",
-    "zh-Hant": "照顧服務員"
+    "zh-Hant": "照顧服務員",
+    "aliases": {
+      "lv": [
+        "Aprūpētājs"
+      ]
+    }
   },
   "Domestic helper": {
     "cs": "Pomocník v domácnosti",
@@ -1800,6 +1814,9 @@
     "aliases": {
       "de": [
         "Bauingenieurin"
+      ],
+      "lv": [
+        "Būvinženieris"
       ]
     }
   },
@@ -2178,6 +2195,12 @@
     "aliases": {
       "de": [
         "Sozialarbeiterin"
+      ],
+      "lv": [
+        "Sociālais darbinieks"
+      ],
+      "fi": [
+        "Sosiaalityöntekijä"
       ]
     }
   },
@@ -2276,7 +2299,12 @@
     "vi": "Trợ lý giáo viên mầm non",
     "ja": "保育補助",
     "zh-Hans": "幼儿园助理",
-    "zh-Hant": "幼兒園助理"
+    "zh-Hant": "幼兒園助理",
+    "aliases": {
+      "fi": [
+        "Varhaiskasvatuksen avustaja"
+      ]
+    }
   },
   "Classroom teacher": {
     "cs": "Učitel",
@@ -3291,7 +3319,15 @@
     "vi": "Chuyên viên an toàn và vệ sinh lao động",
     "ja": "労働安全衛生専門職",
     "zh-Hans": "职业安全与健康专员",
-    "zh-Hant": "職業安全衛生專員"
+    "zh-Hant": "職業安全衛生專員",
+    "aliases": {
+      "lv": [
+        "Darba aizsardzības speciālists"
+      ],
+      "de": [
+        "Fachkraft für Arbeitssicherheit"
+      ]
+    }
   },
   "Plumber": {
     "cs": "Instalatér",
@@ -4293,6 +4329,9 @@
       ],
       "sv": [
         "Lärare inom småbarnspedagogik"
+      ],
+      "lv": [
+        "Pirmsskolas izglītības skolotājs"
       ]
     }
   },
@@ -4807,6 +4846,297 @@
     "aliases": {
       "sv": [
         "Säljare"
+      ]
+    }
+  },
+  "Legal officer": {
+    "cs": "Právník/právnička",
+    "de": "Jurist/in",
+    "es": "Jurista",
+    "fr": "Juriste",
+    "ms": "Pegawai undang-undang",
+    "vi": "Chuyên viên pháp lý",
+    "ja": "法務担当者",
+    "zh-Hans": "法务人员",
+    "zh-Hant": "法務人員",
+    "aliases": {
+      "lv": [
+        "Jurists"
+      ]
+    }
+  },
+  "Legal adviser": {
+    "cs": "Právní poradce/poradkyně",
+    "de": "Rechtsberater/in",
+    "es": "Asesor/a jurídico/a",
+    "fr": "Conseiller/conseillère juridique",
+    "ms": "Penasihat undang-undang",
+    "vi": "Chuyên viên tư vấn pháp lý",
+    "ja": "法律顧問",
+    "zh-Hans": "法律顾问",
+    "zh-Hant": "法律顧問",
+    "aliases": {
+      "lv": [
+        "Juriskonsults"
+      ]
+    }
+  },
+  "Yard and grounds cleaner": {
+    "cs": "Pracovník úklidu venkovních prostor",
+    "de": "Reinigungskraft für Außenanlagen",
+    "es": "Operario/a de limpieza de exteriores",
+    "fr": "Agent d’entretien des espaces extérieurs",
+    "ms": "Pekerja pembersihan kawasan luar",
+    "vi": "Nhân viên vệ sinh sân bãi",
+    "ja": "屋外清掃員",
+    "zh-Hans": "室外清洁工",
+    "zh-Hant": "戶外清潔工",
+    "aliases": {
+      "lv": [
+        "Sētnieks"
+      ]
+    }
+  },
+  "Senior records clerk": {
+    "cs": "Starší referent/ka spisové služby",
+    "de": "Leitende Fachkraft für Schriftgutverwaltung",
+    "es": "Administrativo/a sénior de gestión documental",
+    "fr": "Agent principal de gestion documentaire",
+    "ms": "Kerani rekod kanan",
+    "vi": "Nhân viên văn thư bậc cao",
+    "ja": "上級文書管理担当者",
+    "zh-Hans": "高级文书管理员",
+    "zh-Hant": "資深文書管理員",
+    "aliases": {
+      "lv": [
+        "Vecākais lietvedis"
+      ]
+    }
+  },
+  "Basic education teacher": {
+    "cs": "Učitel/ka základní školy",
+    "de": "Lehrkraft für die allgemeine Grundbildung (Klassen 1–9)",
+    "es": "Profesor/a de educación básica",
+    "fr": "Enseignant(e) de l’enseignement fondamental",
+    "ms": "Guru pendidikan asas",
+    "vi": "Giáo viên phổ thông (lớp 1–9)",
+    "ja": "基礎教育（小中学校）教員",
+    "zh-Hans": "基础教育教师（1–9年级）",
+    "zh-Hant": "基礎教育教師（1–9年級）",
+    "aliases": {
+      "lv": [
+        "Vispārējās pamatizglītības skolotājs"
+      ]
+    }
+  },
+  "Preschool music teacher": {
+    "cs": "Učitel/ka hudby v mateřské škole",
+    "de": "Musiklehrkraft im Vorschulbereich",
+    "es": "Maestro/a de música de educación infantil",
+    "fr": "Enseignant(e) de musique en maternelle",
+    "ms": "Guru muzik prasekolah",
+    "vi": "Giáo viên âm nhạc mầm non",
+    "ja": "幼児教育音楽教諭",
+    "zh-Hans": "学前音乐教师",
+    "zh-Hant": "學前音樂教師",
+    "aliases": {
+      "lv": [
+        "Pirmsskolas izglītības mūzikas skolotājs"
+      ]
+    }
+  },
+  "Vocational education teacher": {
+    "cs": "Učitel/ka odborných předmětů",
+    "de": "Berufsschullehrkraft",
+    "es": "Profesor/a de formación profesional",
+    "fr": "Enseignant(e) en formation professionnelle",
+    "ms": "Guru pendidikan vokasional",
+    "vi": "Giáo viên giáo dục nghề nghiệp",
+    "ja": "職業教育教員",
+    "zh-Hans": "职业教育教师",
+    "zh-Hant": "職業教育教師",
+    "aliases": {
+      "lv": [
+        "Profesionālās izglītības skolotājs"
+      ]
+    }
+  },
+  "Social pedagogue": {
+    "cs": "Sociální pedagog/pedagožka",
+    "de": "Sozialpädagoge/Sozialpädagogin",
+    "es": "Educador/a social",
+    "fr": "Éducateur/éducatrice social(e)",
+    "ms": "Pendidik sosial",
+    "vi": "Chuyên viên công tác xã hội học đường",
+    "ja": "社会教育士",
+    "zh-Hans": "社会教育工作者",
+    "zh-Hant": "社會教育工作者",
+    "aliases": {
+      "lv": [
+        "Sociālais pedagogs"
+      ]
+    }
+  },
+  "Laboratory assistant": {
+    "cs": "Laborant/ka",
+    "de": "Laborant/in",
+    "es": "Auxiliar de laboratorio",
+    "fr": "Laborantin(e)",
+    "ms": "Pembantu makmal",
+    "vi": "Nhân viên phòng thí nghiệm",
+    "ja": "検査・実験助手",
+    "zh-Hans": "实验室助理",
+    "zh-Hant": "實驗室助理",
+    "aliases": {
+      "lv": [
+        "Laborants"
+      ]
+    }
+  },
+  "Internal auditor": {
+    "cs": "Interní auditor/ka",
+    "de": "Interne/r Revisor/in",
+    "es": "Auditor/a interno/a",
+    "fr": "Auditeur/auditrice interne",
+    "ms": "Juruaudit dalaman",
+    "vi": "Kiểm toán viên nội bộ",
+    "ja": "内部監査人",
+    "zh-Hans": "内部审计师",
+    "zh-Hant": "內部稽核人員",
+    "aliases": {
+      "lv": [
+        "Iekšējais auditors"
+      ]
+    }
+  },
+  "Hospital orderly": {
+    "cs": "Sanitář/ka",
+    "de": "Stationshilfe im Krankenhaus",
+    "es": "Celador/a",
+    "fr": "Aide hospitalier/hospitalière",
+    "ms": "Atendan hospital",
+    "vi": "Nhân viên phục vụ bệnh viện",
+    "ja": "病院補助員",
+    "zh-Hans": "护工",
+    "zh-Hant": "病房服務員",
+    "aliases": {
+      "lv": [
+        "Sanitārs"
+      ]
+    }
+  },
+  "Warehouse supervisor": {
+    "cs": "Vedoucí skladu",
+    "de": "Lagerleiter/in",
+    "es": "Encargado/a de almacén",
+    "fr": "Responsable d’entrepôt",
+    "ms": "Penyelia gudang",
+    "vi": "Quản lý kho",
+    "ja": "倉庫責任者",
+    "zh-Hans": "仓库主管",
+    "zh-Hant": "倉庫主管",
+    "aliases": {
+      "lv": [
+        "Noliktavas pārzinis"
+      ]
+    }
+  },
+  "Spatial planner": {
+    "cs": "Územní plánovač/ka",
+    "de": "Raumplaner/in",
+    "es": "Planificador/a territorial",
+    "fr": "Chargé(e) d’aménagement du territoire",
+    "ms": "Perancang wilayah",
+    "vi": "Chuyên viên quy hoạch lãnh thổ",
+    "ja": "国土・地域計画担当者",
+    "zh-Hans": "国土空间规划师",
+    "zh-Hant": "國土空間規劃師",
+    "aliases": {
+      "lv": [
+        "Teritorijas plānotājs"
+      ]
+    }
+  },
+  "Project coordinator": {
+    "cs": "Koordinátor/ka projektu",
+    "de": "Projektkoordinator/in",
+    "es": "Coordinador/a de proyectos",
+    "fr": "Coordinateur/coordinatrice de projet",
+    "ms": "Penyelaras projek",
+    "vi": "Điều phối viên dự án",
+    "ja": "プロジェクトコーディネーター",
+    "zh-Hans": "项目协调员",
+    "zh-Hant": "專案協調員",
+    "aliases": {
+      "lv": [
+        "Projekta koordinators"
+      ],
+      "fi": [
+        "Projektikoordinaattori"
+      ]
+    }
+  },
+  "Logistics worker": {
+    "cs": "Pracovník/pracovnice logistiky",
+    "de": "Logistikmitarbeiter/in",
+    "es": "Operario/a de logística",
+    "fr": "Agent logistique",
+    "ms": "Pekerja logistik",
+    "vi": "Nhân viên kho vận",
+    "ja": "物流作業員",
+    "zh-Hans": "物流人员",
+    "zh-Hant": "物流人員",
+    "aliases": {
+      "lv": [
+        "Loģistikas darbinieks"
+      ]
+    }
+  },
+  "Risk management specialist": {
+    "cs": "Specialista/specialistka řízení rizik",
+    "de": "Fachkraft für Risikomanagement",
+    "es": "Especialista en gestión de riesgos",
+    "fr": "Spécialiste de la gestion des risques",
+    "ms": "Pakar pengurusan risiko",
+    "vi": "Chuyên viên quản lý rủi ro",
+    "ja": "リスク管理専門職",
+    "zh-Hans": "风险管理专员",
+    "zh-Hant": "風險管理專員",
+    "aliases": {
+      "lv": [
+        "Risku vadības speciālists"
+      ]
+    }
+  },
+  "Senior occupational safety specialist": {
+    "cs": "Starší specialista/specialistka bezpečnosti práce",
+    "de": "Leitende Fachkraft für Arbeitssicherheit",
+    "es": "Especialista sénior en prevención de riesgos laborales",
+    "fr": "Spécialiste principal(e) en santé et sécurité au travail",
+    "ms": "Pakar kanan keselamatan pekerjaan",
+    "vi": "Chuyên viên cao cấp về an toàn lao động",
+    "ja": "上級労働安全専門職",
+    "zh-Hans": "高级职业安全专员",
+    "zh-Hant": "資深職業安全專員",
+    "aliases": {
+      "lv": [
+        "Darba aizsardzības vecākais speciālists"
+      ]
+    }
+  },
+  "Outreach youth worker": {
+    "cs": "Terénní pracovník/pracovnice s mládeží",
+    "de": "Aufsuchende/r Jugendarbeiter/in",
+    "es": "Educador/a de calle para jóvenes",
+    "fr": "Éducateur/éducatrice de rue pour les jeunes",
+    "ms": "Pekerja belia jangkauan",
+    "vi": "Nhân viên công tác thanh thiếu niên lưu động",
+    "ja": "アウトリーチ青少年支援員",
+    "zh-Hans": "外展青少年工作者",
+    "zh-Hant": "外展青少年工作者",
+    "aliases": {
+      "fi": [
+        "Etsivä nuorisotyöntekijä"
       ]
     }
   }
