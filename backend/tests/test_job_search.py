@@ -1,5 +1,6 @@
 import time
 import unittest
+from unittest import mock
 
 from app import create_app
 from extensions import db
@@ -50,7 +51,33 @@ class JobSearchTests(unittest.TestCase):
             with self.subTest(attack=attack):
                 self.client.get("/api/jobs", query_string={"page": 1, "page_size": 5, "q": attack}).json
         self.assertEqual(self.ids("x" * 500), [])
-        self.assertEqual(len(self.ids("")), 4)  # No words means no search filter.
+        self.assertEqual(len(self.ids("")), 4)  # An empty box means no search filter.
+
+    def test_clumsy_and_hostile_input(self):
+        # Typed, but nothing searchable: no jobs, not every job.
+        for nothing in ("a", "*", '"', "🙂", "👩‍⚕️", "%", "<script>alert(1)</script>", "x" * 10000):
+            with self.subTest(query=nothing[:20]):
+                self.assertEqual(self.ids(nothing), [])
+        # Stray punctuation, capitals, invisible characters and extra words still find the job.
+        for messy in ('"nurse', "(nurse", "-nurse", "NURSE", "Nürse", "nu\u200brse", "\u202enurse",
+                      "nurse\x00", "nurse 🙂", "nurse " * 500, "registered nurse jobs", "nurse and community"):
+            with self.subTest(query=messy[:20]):
+                self.assertIn(2, self.ids(messy))
+        self.assertEqual(self.ids("NOT nurse"), [])  # "not" is just a word here, and no title has it.
+        self.assertEqual(self.ids("nurse", q2="x"), self.ids("nurse"))
+
+    def test_right_to_left_and_vietnamese_words(self):
+        with self.app.app_context():
+            db.session.add_all([
+                Job(id=5, title="مهندس برمجيات", country="United Kingdom", region="",
+                    origin=JobOrigin(source="dfevacancies", external_id="5")),
+                Job(id=6, title="Y tá chăm sóc", country="United Kingdom", region="",
+                    origin=JobOrigin(source="dfevacancies", external_id="6")),
+            ])
+            db.session.commit()
+            job_search.sync()
+        self.assertEqual(self.ids("مهندس"), [5])
+        self.assertEqual(self.ids("việc làm y tá"), [6])  # Syllables match side by side.
 
     def test_changes_reach_the_index(self):
         with self.app.app_context():
@@ -60,6 +87,21 @@ class JobSearchTests(unittest.TestCase):
             self.assertEqual(job_search.sync(), 1)
         self.assertEqual(self.ids("nurse"), [])
         self.assertEqual(self.ids("chef"), [2])
+
+    def test_new_wording_rewrites_only_changed_entries(self):
+        with self.app.app_context():
+            with mock.patch.object(job_search.translation_progress, "revision", return_value="next"):
+                self.assertEqual(job_search.sync(), 0)  # Same wording for every job: nothing rewritten.
+                cursor = db.session.execute(db.text("SELECT wording, cursor FROM job_search_meta")).one()
+        self.assertEqual(tuple(cursor), ("next", None))
+
+    def test_indexing_waits_when_memory_is_low(self):
+        with self.app.app_context():
+            db.session.get(Job, 2).title = "Senior Chef"
+            db.session.commit()
+            with mock.patch.object(job_search, "free_memory_mb", return_value=40):
+                self.assertEqual(job_search.sync(), 0)
+            self.assertEqual(job_search.sync(), 1)
 
     def test_what_people_type_is_not_stored(self):
         self.ids("private words here")
