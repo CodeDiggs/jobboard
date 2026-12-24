@@ -21,6 +21,8 @@ from utils.internship_translation import embassy_internship_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, LANGUAGES, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
+from utils.school_titles import school_title
+from utils.title_qualifiers import qualified_role_title
 from utils.swedish_assignments import (CARE_UNITS, COUNTY_NAMES, assignment_heading, care_unit, clinical_social_work, location_label,
                                       needs_relief_context, regional_assignment, relief_assignment, seasonal_assignment,
                                       swedish_countries, workplace_name)
@@ -90,6 +92,14 @@ CZECH_AUTOMOTIVE = re.compile(r'\b(?:autoelektrikář(?:ka)?|autotroni[kč]\w*|a
 
 
 PUBLISHER_TITLE_LANGUAGES = {'uradprace': 'cs', 'werkencw': 'nl', 'frdiplomatie': 'fr'}
+
+
+# German titles address every gender with a marker inside the word or with
+# both forms. Only a reviewed German occupation is reused: a star, colon,
+# underscore or slash before "in" gives the reviewed spelling, and a pair is
+# accepted only when both of its forms name the same reviewed occupation.
+GERMAN_GENDER_SUFFIX = re.compile(r'(?P<stem>[^\W\d_][\w-]*[^\W\d_])(?:[*:_]|/-?)in')
+GERMAN_GENDER_PAIR = re.compile(r'(?P<first>[^\W\d_][\w-]*[^\W\d_])\s*/\s*(?P<second>[^\W\d_][\w-]*[^\W\d_])')
 
 
 class ListingField(NamedTuple):
@@ -312,6 +322,17 @@ def reviewed_role(field, body, suffix, target):
     return renderings.pop() if len(renderings) == 1 else None
 
 
+def german_gendered_senses(role):
+    if match := GERMAN_GENDER_SUFFIX.fullmatch(role):
+        return occupation_terms().get(occupation_key(match['stem']), {}).get('de')
+    if match := GERMAN_GENDER_PAIR.fullmatch(role):
+        first, second = (occupation_terms().get(occupation_key(match[name]), {}).get('de')
+                         for name in ('first', 'second'))
+        if first and first == second and occupation_key(match['first']) != occupation_key(match['second']):
+            return first
+    return None
+
+
 def occupation_title(field, target):
     # A changed employer title is a different text and must never reuse this correction.
     correction = reviewed_titles().get(field.source, {}).get(field.text)
@@ -333,9 +354,12 @@ def occupation_title(field, target):
         value = ui_text(target, template, category=licence['category'])
     else:
         candidates = occupation_terms().get(occupation_key(role))
+        gendered = None if candidates or notice else german_gendered_senses(role)
+        if gendered:
+            candidates = {'de': gendered}
         if not candidates:
             return None
-        source = 'en' if notice else field.language
+        source = 'de' if gendered else 'en' if notice else field.language
         if not source:
             vocabulary = TITLE_VOCABULARIES.get(field.source)
             if vocabulary in candidates:
@@ -1047,13 +1071,14 @@ def fixed_translation(field, target):
                  or eeas_local_agent_title(field, target)
                  or policy_portfolio_title(field, target)
                  or named_employer_title(field, target) or recruitment_wanted_title(field, target)
-                 or property_management_title(field, target) or reviewed_occupation(field, target))
+                 or property_management_title(field, target) or reviewed_occupation(field, target)
+                 or school_title(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)
             role = reviewed_occupation(role_field, target)
             if role is not None:
                 value = plan.render(field.text, role, target)
-        return value
+        return value if value is not None else qualified_role_title(field, target)
     if field.kind == 'salary_text':
         return published_pay(field.text, target, field.source)
     if field.kind == 'description':

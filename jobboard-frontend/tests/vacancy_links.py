@@ -270,12 +270,14 @@ def direct(browser, origin, app):
         accept(page, link)
         modal = page.get_by_role("dialog")
         expect(modal.locator("h2")).to_have_text(active["title"])
-        expect(modal.get_by_role("button", name="Log in to apply")).to_be_visible()
+        expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
+        # A first-time applicant is offered signup first; existing accounts can still log in.
+        expect(modal.get_by_role("button", name="Already have an account? Log in")).to_be_visible()
         expect(modal.locator("a.primary-button")).to_have_count(0)
         modal.get_by_role("button", name="Copy job link").click()
         expect(modal.get_by_role("textbox")).to_have_value(link)
         page.reload()
-        expect(modal.get_by_role("button", name="Log in to apply")).to_be_visible()
+        expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
         unavailable(page, origin + "/?country=CA&job=" + private["id"])
         expect(page.locator("body")).not_to_contain_text(private["title"])
         assert api.post("/api/placements/" + order["id"] + "/close", headers=headers).status_code == 200
@@ -326,7 +328,7 @@ def refund(browser, origin, app):
                     accept(page, saved)
                     modal = page.get_by_role("dialog")
                     expect(modal.locator("h2")).to_have_text(order["title"])
-                    expect(modal.get_by_role("button", name="Log in to apply")).to_be_visible()
+                    expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
                 else:
                     unavailable(page, saved)
             expect(page).to_have_url(saved)

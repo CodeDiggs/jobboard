@@ -187,6 +187,9 @@ function MyPlacements({ identity, offers, version, editingId, onEdit, onRepeat, 
           {o.status === "active" && <button className="text-button" disabled={!!busy} onClick={() => void action(o, "close")}>{t("End placement")}</button>}</div>
         {o.status === "active" && o.starts_at && Date.now() / 1000 < o.starts_at + 86400 &&
           <p className="muted">{t("You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.")}</p>}
+        {/* "Reversed" covers a full refund and a payment dispute; the badge alone doesn't say what happened. */}
+        {o.status === "reversed" &&
+          <p className="muted">{t("The payment for this placement was refunded or reversed, so it has ended. Applications you received stay here.")}</p>}
         {liveEdit === o.id && <LiveListingEdit order={o} onDone={saved => {
           setLiveEdit(""); if (saved) { setMessage({ text: "Listing updated." }); orders.retry(); }
         }} />}
@@ -221,7 +224,10 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
     setSelected(id); setDraft(undefined); setMessage("");
   }
   return <div className="employer-desk">
-    <header className="page-heading"><h1>{t("For employers & advertisers")}</h1><p>{t("Post a job, feature an opening, or sponsor the board. Each placement is a one-time purchase in USD.")}</p></header>
+    <header className="page-heading"><h1>{t("For employers & advertisers")}</h1><p>{t("Post a job, feature an opening, or sponsor the board. Each placement is a one-time purchase in USD.")}</p>
+      {/* On a phone My placements sits below the plans and the listing form, about two screens down. */}
+      {user?.role === "employer" && catalog && !catalog.public_preview &&
+        <button className="text-button" onClick={() => document.getElementById("my-placements")?.scrollIntoView({ block: "start" })}>{t("Go to my placements and applicants")}</button>}</header>
     {offers.failed ? <button className="secondary-button" onClick={offers.retry}>{t("Retry pricing")}</button> : !offers.data && <p role="status">{t("Loading plans…")}</p>}
     {catalog && <>
       <div className="tier-grid" role="group" aria-label={t("Choose a placement")}>{catalog.plans.map(p =>
@@ -231,7 +237,11 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
       <details className="employer-howto"><summary>{t("How it works")}</summary><ul>
         <li>{t("Save your listing as a draft. You can edit it until you pay.")}</li>
         <li>{t("Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.")}</li>
+        <li>{t("Your listing appears on the board for the country you choose, and anyone with its link can open it.")}</li>
         <li>{t("Applications and résumés arrive in My placements. Your invoice or receipt is there too.")}</li>
+        <li>{t("Applicants need a free account and a PDF résumé. You see each applicant’s name, email address and résumé.")}</li>
+        <li>{t("We don’t email you when someone applies yet, so check My placements.")}</li>
+        <li>{t("People who live in the EU, the UK, Iceland, Liechtenstein, Norway or Vietnam can see your listing but can’t apply through iJobBoard yet.")}</li>
         <li>{t("You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.")}</li>
         <li>{t("You can end a placement early. After the first 24 hours, unused time is not refunded.")}</li>
       </ul></details>

@@ -82,7 +82,7 @@ class NavFeedTests(unittest.TestCase):
             batch["items"].append({"id": other, "url": "/api/v1/feedentry/" + other,
                                    "_feed_entry": {"uuid": other, "status": "ACTIVE", "municipal": "SVALBARD"}})
             rejected_at = NOW + nav_feed.POLL_INTERVAL
-            retry_at = rejected_at + nav_feed.POLL_INTERVAL
+            retry_at = rejected_at + nav_feed.AUTH_RETRY
             client.get.side_effect = [reply(batch), reply({}, 403)]
             with patch.object(nav_feed.time, "time", return_value=rejected_at), self.assertLogs(self.app.logger, "WARNING") as logs:
                 nav_feed.refresh(client, rejected_at)
@@ -98,6 +98,16 @@ class NavFeedTests(unittest.TestCase):
                 self.assertEqual(nav_feed.count(), 0)
             nav_feed.refresh(client, retry_at - 1)
             client.get.assert_not_called()
+            # A refused credential is asked again only after a day, unless the process has just started.
+            self.assertEqual(nav_feed.AUTH_RETRY, 24 * nav_feed.HOUR)
+            client.get.side_effect = [reply({}, 401)]
+            with patch.object(nav_feed.time, "time", return_value=retry_at - 1), self.assertLogs(self.app.logger, "WARNING"):
+                nav_feed.refresh(client, retry_at - 1, ignore_schedule=True)
+            self.assertEqual(client.get.call_count, 1)
+            db.session.remove()
+            self.assertEqual(db.session.get(NavFeedState, 1).next_poll, retry_at - 1 + nav_feed.AUTH_RETRY)
+            client.get.reset_mock()
+            retry_at = retry_at - 1 + nav_feed.AUTH_RETRY
 
             # The next eligible poll rechecks the saved offer and consumes the saved cursor.
             client.get.side_effect = [reply({}, 410), reply({}, 304)]

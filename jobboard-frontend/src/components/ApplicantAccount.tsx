@@ -103,6 +103,7 @@ export function DirectApplication({ id, company }: { id: string | number; compan
           if (event.target.checked) setError("");
         }} />
         <span>{t("Share my name, {email}, and a copy of my résumé with {company} for this job.", { email: user.email, company })}</span></label>
+      {!resumeVersion && <p className="muted">{t("Save your résumé above before you share it.")}</p>}
       {error && <p className="error-text" role="alert">{feedback(error)}</p>}
       <button className="primary-button" disabled={busy || !consented}>{t(busy ? "Submitting…" : "Submit application")}</button>
     </form>

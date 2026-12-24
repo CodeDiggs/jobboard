@@ -198,7 +198,7 @@ def check_card(page, jid, row, value, revision, width):
         expect(pay).to_have_text(row["salary_text"])
         dialog.get_by_role("button", name=tr("vi", "Show translation"), exact=True).click()
         expect(pay).to_have_text(value)
-        login = dialog.get_by_role("button", name=tr("vi", "Log in to apply"), exact=True)
+        login = dialog.get_by_role("button", name=tr("vi", "Create a free account to apply"), exact=True)
         publisher = dialog.get_by_role("link", name=tr("vi", "Apply on original site"))
         method = actual.get("application_method")
         emit("PAY APPLY OBSERVED", id=jid, method=method,
