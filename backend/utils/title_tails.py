@@ -26,6 +26,9 @@ CONDITION = re.compile(
     r'dobu\s+určitou|dobu\s+neurčitou)\b|兼職|正職|全職|時薪|月薪|約聘|臨時', re.I)
 # Reviewed senses that are wrong for many employers using the same word.
 AMBIGUOUS_ROLES = ('prüfer', 'administrator', 'ošetřovatel')
+# "Enseignant (e) de Piano": a spaced feminine ending belongs to the role,
+# and what follows it is the role's own specialty, not a separate tail.
+WORD_ENDING = re.compile(r'\((?:e|ne|le|se|ère|euse|rice|trice|ka|in|innen)\)', re.I)
 
 
 def tail_is_safe(tail):
@@ -54,6 +57,8 @@ def role_with_original_tail(field, target, lookup):
     for cut in cuts:
         role, tail = text[:cut].strip(), text[cut:].lstrip()
         if len(role) < 3 or not tail.strip(' -–—|,:/') or role.casefold().startswith(AMBIGUOUS_ROLES):
+            continue
+        if WORD_ENDING.match(tail):
             continue
         if not tail_is_safe(tail):
             continue

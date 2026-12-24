@@ -55,6 +55,10 @@ class TitleTailTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertNotIn('title', self.show(source, title, 'vi')['fields'])
 
+    def test_spaced_feminine_ending_is_part_of_the_role(self):
+        # A piano teacher is not a classroom teacher (live sample, Dec 24).
+        self.assertNotIn('title', self.show('choisirpublic', 'Enseignant (e) de Piano - h/f - Mairie de MONTESSON', 'en')['fields'])
+
     def test_no_split_inside_a_word(self):
         self.assertNotIn('title', self.show('werkennl', 'Stagiair(e) Media & Communicatie', 'en')['fields'])
 
