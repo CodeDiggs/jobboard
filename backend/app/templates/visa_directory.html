@@ -58,11 +58,15 @@
   <p>{{ labels.verified }}: <time>{{ claims | map(attribute='verified') | min }}</time></p>
   <p>{{ labels[status.status] }} · {{ labels.lastCheck }}: {{ status.last_success or labels.never }}</p>
   <p><a href="{{ guide.checker }}" rel="external noreferrer">{{ labels.checker }}</a>{% if guide.contact %} · <a href="{{ guide.contact }}" rel="external noreferrer">{{ labels.contact }}</a>{% endif %}</p>
-  {% if claims | selectattr('content_language', 'equalto', 'en') | list and language != 'en' %}<p>{{ labels.fallback }}</p>{% endif %}
+  {% set english_claims = claims | selectattr('content_language', 'equalto', 'en') | list %}
+  {% set translated_claims = claims | selectattr('translated') | list %}
+  {% if english_claims and language != 'en' %}<p>{% if translated_claims %}{{ labels.partial | replace('{n}', translated_claims | length | string) | replace('{total}', claims | length | string) }}{% else %}{{ labels.fallback }}{% endif %}</p>{% endif %}
   {% for claim in claims %}
   <article>
     <h2>{{ labels['jobSearch' if claim.topic == 'search' else claim.topic] }}</h2>
     <p lang="{{ claim.content_language }}">{{ claim.display }}</p>
+    {% if claim.translated %}<small>{{ labels.reviewedTranslation }}</small>
+    <details><summary>{{ labels.showEnglish }}</summary><p lang="en">{{ claim.english }}</p></details>{% endif %}
     <small>{{ labels.verified }}: {{ claim.verified }}</small>
     {% for future in claim.upcoming %}
     <p><strong>{{ labels.effective }}: {{ future.effective }}</strong></p>

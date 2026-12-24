@@ -2084,6 +2084,68 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertRegex(record["EVENT_TIME"], date)
         self.assertTrue({"VISA-20261223-%03d" % n for n in range(196, 204)} <= corrected)
 
+    def test_reviewed_translations_show_whole_sections_only(self):
+        # VISA-20261224-208: a section is shown in another site language only
+        # when a reviewed translation was made from exactly the English shown.
+        from bs4 import BeautifulSoup
+        from routes import visa_directory
+        claims = GUIDES["SE"]["claims"]
+        first, second, third = claims[0], claims[1], claims[2]
+        digest = visa_directory.english_digest
+        table = {"es": {
+            first["id"]: {"en_sha256": digest(first["text"]["en"]), "text": "Texto revisado uno", "reviewed": "2026-12-24"},
+            second["id"]: {"en_sha256": digest("older English"), "text": "Texto antiguo", "reviewed": "2026-12-24"},
+            third["id"]: {"en_sha256": digest(third["text"]["en"]), "text": "Borrador sin revisar"},
+        }}
+        labels = visa_directory.UI
+        with patch.object(visa_directory, "TRANSLATIONS", table), \
+                patch("requests.Session.request", side_effect=AssertionError("No authority requests")):
+            page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                    data={"lang": "es", "mode": "guide", "code": "SE"})
+            doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+            articles = doc.select("article")
+            self.assertEqual(len(articles), 7)
+            self.assertEqual(articles[0].find("p", lang="es").get_text(), "Texto revisado uno")
+            self.assertIn(labels["es"]["reviewedTranslation"], articles[0].get_text())
+            self.assertEqual(articles[0].select_one("details p[lang=en]").get_text(), first["text"]["en"])
+            self.assertEqual(articles[0].select_one("details summary").get_text(), labels["es"]["showEnglish"])
+            # Stale English and unreviewed drafts fall back to the whole English section.
+            for article, claim in zip(articles[1:], claims[1:]):
+                self.assertIsNone(article.find("p", lang="es"))
+                self.assertEqual(article.find("p", lang="en").get_text(), claim["text"]["en"])
+                self.assertIsNone(article.find("details"))
+            notice = labels["es"]["partial"].replace("{n}", "1").replace("{total}", "7")
+            self.assertIn(notice, doc.get_text())
+            self.assertNotIn(labels["es"]["fallback"], doc.get_text())
+            self.assertIn("fuentes oficiales", notice)
+            # Other languages and the Vietnamese guide text are unaffected.
+            for lang, content in (("fr", "en"), ("vi", "vi")):
+                page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                        data={"lang": lang, "mode": "guide", "code": "SE"})
+                doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                self.assertEqual(doc.select("article")[0].find("p", lang=content).get_text(), first["text"][content])
+                self.assertIsNone(doc.find("details"))
+                self.assertEqual(labels[lang]["fallback"] in doc.get_text(), lang == "fr")
+
+    def test_translation_file_matches_current_english(self):
+        from routes import visa_directory
+        ids = {c["id"]: c for g in GUIDES.values() for c in g["claims"]}
+        for lang, entries in visa_directory.TRANSLATIONS.items():
+            self.assertIn(lang, visa_directory.UI)
+            self.assertNotIn(lang, ("en", "vi"))
+            for claim_id, entry in entries.items():
+                with self.subTest(lang=lang, claim=claim_id):
+                    self.assertIn(claim_id, ids)
+                    self.assertEqual(entry["en_sha256"], visa_directory.english_digest(ids[claim_id]["text"]["en"]),
+                                     "English changed: re-translate and re-review this section")
+                    self.assertTrue(entry["text"].strip())
+                    self.assertRegex(entry.get("reviewed", ""), r"^\d{4}-\d{2}-\d{2}$")
+        for lang, labels in visa_directory.UI.items():
+            for key in ("partial", "reviewedTranslation", "showEnglish"):
+                self.assertTrue(labels[key].strip(), (lang, key))
+            self.assertIn("{n}", labels["partial"])
+            self.assertIn("{total}", labels["partial"])
+
     def test_guides_serve_applicants_of_every_nationality(self):
         # VISA-20261223-200: guides are for applicants of every nationality.
         # Vietnamese is a display language, not the reader's assumed passport:

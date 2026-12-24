@@ -1,0 +1,4 @@
+{
+  "note": "Reviewed whole-section translations of visa guide claims. Each entry is keyed by claim id and holds en_sha256, the SHA-256 of the exact English text it was made from. A section shows translated only when reviewed is set and the hash matches the English now shown; the official sources remain what counts.",
+  "languages": {}
+}

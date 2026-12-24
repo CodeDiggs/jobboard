@@ -1,6 +1,7 @@
 """Local, read-only visa pages and a public standards-based subscription."""
 import json
 import time
+from hashlib import sha256
 import unicodedata
 from datetime import datetime, timezone
 from xml.etree import ElementTree as ET
@@ -10,7 +11,7 @@ from flask import Blueprint, Response, abort, current_app, redirect, request, ur
 from utils.countries import COUNTRIES, find_country
 from utils.reader_pages import reader_content_policy
 from utils.site_language import CATALOGS, COOKIE, LANGUAGES, formatting_locale, reading_language, ui_text
-from utils.visa_monitor import GUIDES, origin_holds, origin_of, read_public_state
+from utils.visa_monitor import DATA, GUIDES, origin_holds, origin_of, read_public_state
 from utils.visa_release import release_edition
 
 visa = Blueprint("visa", __name__)
@@ -19,6 +20,21 @@ ORIGIN = "https://ijoboard.com"
 ATOM = "http://www.w3.org/2005/Atom"
 ET.register_namespace("", ATOM)
 VISA_EDITION = release_edition()
+# Reviewed whole-section translations beyond the English and Vietnamese guide
+# text. A section is shown translated only when an entry is marked reviewed and
+# was made from exactly the English now shown; otherwise it stays in English.
+TRANSLATIONS = json.loads((DATA / "visa_translations.json").read_text(encoding="utf-8"))["languages"]
+
+
+def english_digest(text):
+    return sha256(text.encode("utf-8")).hexdigest()
+
+
+def reviewed_translation(language, claim_id, english):
+    entry = TRANSLATIONS.get(language, {}).get(claim_id)
+    if entry and entry.get("reviewed") and entry.get("en_sha256") == english_digest(english):
+        return entry
+    return None
 
 
 def country_name(code, language):
@@ -97,8 +113,10 @@ def page(mode, *, code=None, q="", country=None):
             upcoming = [v for v in versions if v["effective"] and v["effective"] > today]
             current = applicable[-1] if applicable else {"text": claim["text"], "reviewed": guide["verified"]}
             values = current["text"]
-            claims.append(dict(claim, display=values.get(language, values["en"]),
-                               content_language=language if language in values else "en",
+            translation = None if language in values else reviewed_translation(language, claim["id"], values["en"])
+            claims.append(dict(claim, display=translation["text"] if translation else values.get(language, values["en"]),
+                               content_language=language if translation or language in values else "en",
+                               translated=bool(translation), english=values["en"],
                                verified=current["reviewed"],
                                upcoming=[dict(v, display=v["text"].get(language, v["text"]["en"]),
                                               content_language=language if language in v["text"] else "en")
