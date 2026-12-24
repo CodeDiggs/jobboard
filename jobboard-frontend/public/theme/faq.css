@@ -61,6 +61,6 @@ summary:focus-visible, button:focus-visible, select:focus-visible { outline: 3px
   header form { margin-inline-start: 0; }
   .faq-language { width: 100%; }
   .faq-language label { min-width: 0; }
-  .faq-topics a { width: 100%; }
+  /* Topic chips wrap side by side so every topic fits on the first phone screen. */
   .faq-answer { padding-left: .35rem; }
 }
