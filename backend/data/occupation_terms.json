@@ -121,7 +121,18 @@
     "vi": "Tài xế xe tải",
     "ja": "トラック運転手",
     "zh-Hans": "卡车司机",
-    "zh-Hant": "貨車司機"
+    "zh-Hant": "貨車司機",
+    "aliases": {
+      "cs": [
+        "Řidič kamionu",
+        "Řidič/ka kamionu",
+        "Řidič nákladního automobilu",
+        "Řidič/ka nákladního vozidla"
+      ],
+      "nl": [
+        "Vrachtwagenchauffeur"
+      ]
+    }
   },
   "Software engineer": {
     "cs": "Softwarový inženýr",
@@ -459,6 +470,10 @@
       ],
       "lv": [
         "Pārdevējs"
+      ],
+      "sv": [
+        "Butikssäljare",
+        "Butiksmedarbetare"
       ]
     }
   },
@@ -601,7 +616,22 @@
     "vi": "Nhân viên vận hành xe nâng",
     "ja": "フォークリフト運転者",
     "zh-Hans": "叉车操作员",
-    "zh-Hant": "堆高機操作人員"
+    "zh-Hant": "堆高機操作人員",
+    "aliases": {
+      "cs": [
+        "Řidič VZV",
+        "Řidič/ka VZV",
+        "Řidička VZV"
+      ],
+      "sv": [
+        "Truckförare",
+        "Skjutstativförare"
+      ],
+      "nl": [
+        "Heftruckchauffeur",
+        "Heftruckbestuurder"
+      ]
+    }
   },
   "Teaching assistant": {
     "cs": "Asistent pedagoga",
@@ -674,17 +704,35 @@
       "cs": [
         "Uklízeč/ka",
         "Uklízeč",
-        "Uklízečka"
+        "Uklízečka",
+        "Pracovník/pracovnice úklidu",
+        "Pracovnice úklidu",
+        "Pracovnice/k úklidu",
+        "Pracovník/ce úklidu",
+        "Pracovník/ pracovnice úklidu",
+        "Pracovníci úklidu",
+        "Úklidový pracovník",
+        "Úklidová pracovnice",
+        "Úklidový/á pracovník/ce",
+        "Uklízeči",
+        "Uklízeč / uklízečka"
       ],
       "sv": [
         "Lokalvårdare",
-        "Städare"
+        "Städare",
+        "Städpersonal",
+        "Hemstädare"
       ],
       "lv": [
         "Apkopējs"
       ],
       "fi": [
         "Siivooja"
+      ],
+      "nl": [
+        "Schoonmaker",
+        "Schoonmaakster",
+        "Schoonmaakmedewerker"
       ]
     }
   },
@@ -858,13 +906,21 @@
       "cs": [
         "Skladnice",
         "Skladník/skladnice",
-        "Skladník/ce"
+        "Skladník/ce",
+        "Skladový pracovník",
+        "Skladový pracovník/pracovnice",
+        "Pracovník skladu",
+        "Operátor skladu",
+        "Skladový operátor",
+        "Operátor skladů"
       ],
       "fr": [
         "Magasinière"
       ],
       "sv": [
-        "Lagerarbetare"
+        "Lagerarbetare",
+        "Lagermedarbetare",
+        "Lagerpersonal"
       ],
       "en": [
         "Warehouse operative"
@@ -874,6 +930,11 @@
       ],
       "lv": [
         "Noliktavas strādnieks"
+      ],
+      "nl": [
+        "Magazijnmedewerker",
+        "Medewerker magazijn",
+        "Logistiek medewerker"
       ]
     }
   },
@@ -1103,10 +1164,15 @@
         "Sicherheitsmitarbeiterin"
       ],
       "nl": [
-        "Beveiliger"
+        "Beveiliger",
+        "Rijksbeveiliger"
       ],
       "cs": [
-        "Bezpečnostní pracovník"
+        "Bezpečnostní pracovník",
+        "Pracovník/pracovnice ostrahy",
+        "Ostraha",
+        "Strážný",
+        "Ostraha prodejny"
       ],
       "lv": [
         "Apsargs"
@@ -1573,6 +1639,9 @@
       ],
       "lv": [
         "Medicīnas māsa"
+      ],
+      "nl": [
+        "Verpleegkundige"
       ]
     }
   },
@@ -1685,7 +1754,15 @@
     "vi": "Nhân viên chăm sóc tại nhà",
     "ja": "在宅介護スタッフ",
     "zh-Hans": "家庭照护服务员",
-    "zh-Hant": "家庭照顧服務員"
+    "zh-Hant": "家庭照顧服務員",
+    "aliases": {
+      "cs": [
+        "Pečovatel",
+        "Pečovatelka",
+        "Pečovatel/ka",
+        "Pečovatel/pečovatelka"
+      ]
+    }
   },
   "Care attendant": {
     "cs": "Pracovník v přímé obslužné péči",
@@ -1700,6 +1777,13 @@
     "aliases": {
       "lv": [
         "Aprūpētājs"
+      ],
+      "sv": [
+        "Vårdbiträde"
+      ],
+      "nl": [
+        "Zorgmedewerker",
+        "Verzorgende"
       ]
     }
   },
@@ -1865,7 +1949,14 @@
     "vi": "Nhân viên bảo trì",
     "ja": "保守作業員",
     "zh-Hans": "维修工",
-    "zh-Hant": "維修工"
+    "zh-Hant": "維修工",
+    "aliases": {
+      "cs": [
+        "Údržbář",
+        "Údržbářka",
+        "Údržbář/ka"
+      ]
+    }
   },
   "Civil engineer": {
     "cs": "Stavební inženýr",
@@ -2174,6 +2265,11 @@
     "aliases": {
       "fi": [
         "Sairaanhoitaja"
+      ],
+      "sv": [
+        "Sjuksköterska",
+        "Sjuksköterskor",
+        "Legitimerad sjuksköterska"
       ]
     }
   },
@@ -2288,7 +2384,12 @@
     "zh-Hant": "社會服務人員",
     "aliases": {
       "cs": [
-        "pracovník/pracovnice v sociálních službách"
+        "pracovník/pracovnice v sociálních službách",
+        "Pracovnice v sociálních službách",
+        "Pracovník/pracovnice v sociálních službách",
+        "Pracovník/ce v sociálních službách",
+        "Pracovník/ice v sociálních službách",
+        "Pracovníci v sociálních službách"
       ]
     }
   },
@@ -2320,7 +2421,12 @@
     "zh-Hant": "快遞司機",
     "aliases": {
       "sv": [
-        "Budbilschaufför"
+        "Budbilschaufför",
+        "B-chaufför",
+        "B-chaufförer"
+      ],
+      "nl": [
+        "Bezorger"
       ]
     }
   },
@@ -2359,6 +2465,22 @@
     "aliases": {
       "zh-Hant": [
         "製造業操作工"
+      ],
+      "cs": [
+        "Operátor/operátorka výroby",
+        "Operátor/ka výroby",
+        "Operátorka výroby",
+        "Operátor / operátorka výroby",
+        "Operátor ve výrobě",
+        "Operátor výrobní linky",
+        "Operátor/Operátorka výrobní linky"
+      ],
+      "sv": [
+        "Processoperatör",
+        "Produktionsoperatör"
+      ],
+      "nl": [
+        "Productieoperator"
       ]
     }
   },
@@ -2402,6 +2524,20 @@
     "aliases": {
       "lv": [
         "Virtuves darbinieks"
+      ],
+      "cs": [
+        "Pomocná síla v kuchyni",
+        "Pomocná síla do kuchyně",
+        "Pomocná pracovní síla v kuchyni",
+        "Pomocník/ice v kuchyni",
+        "Pomocnice v kuchyni"
+      ],
+      "sv": [
+        "Köksbiträde",
+        "Måltidsbiträde"
+      ],
+      "nl": [
+        "Keukenhulp"
       ]
     }
   },
@@ -2562,7 +2698,12 @@
     "vi": "Nhân viên chăm sóc cá nhân",
     "ja": "身体介護補助員",
     "zh-Hans": "个人护理助理",
-    "zh-Hant": "個人照護助理"
+    "zh-Hant": "個人照護助理",
+    "aliases": {
+      "sv": [
+        "Personlig assistent"
+      ]
+    }
   },
   "Nursing assistant": {
     "cs": "Ošetřovatel",
@@ -2738,7 +2879,16 @@
     "vi": "Nhân viên bốc xếp vật tư",
     "ja": "資材取扱作業員",
     "zh-Hans": "物料搬运员",
-    "zh-Hant": "物料搬運員"
+    "zh-Hant": "物料搬運員",
+    "aliases": {
+      "cs": [
+        "Manipulant",
+        "Manipulační dělník",
+        "Manipulační dělníci",
+        "Manipulační dělník ve výrobě",
+        "Manipulační dělníci ve výrobě"
+      ]
+    }
   },
   "Maintenance mechanic": {
     "cs": "Mechanik údržby",
@@ -4659,7 +4809,24 @@
     "vi": "Công nhân sản xuất",
     "ja": "製造作業員",
     "zh-Hans": "生产工人",
-    "zh-Hant": "生產作業員"
+    "zh-Hant": "生產作業員",
+    "aliases": {
+      "cs": [
+        "Dělník ve výrobě",
+        "Dělník/dělnice ve výrobě",
+        "Výrobní dělnice",
+        "Pracovník do výroby",
+        "Pomocný pracovník ve výrobě",
+        "Pomocný/á dělník/dělnice ve výrobě"
+      ],
+      "sv": [
+        "Produktionsmedarbetare",
+        "Produktionsarbetare"
+      ],
+      "nl": [
+        "Productiemedewerker"
+      ]
+    }
   },
   "Catering lead": {
     "cs": "Vedoucí stravovacího týmu",
@@ -5249,6 +5416,16 @@
     "aliases": {
       "lv": [
         "Palīgstrādnieks"
+      ],
+      "cs": [
+        "Dělník",
+        "Dělnice",
+        "Dělník / dělnice",
+        "Dělník/dělnice",
+        "Pomocný dělník",
+        "Pomocná síla",
+        "Pomocný pracovník",
+        "Pomocný pracovník / pomocná pracovnice"
       ]
     }
   },
@@ -5297,6 +5474,18 @@
     "aliases": {
       "lv": [
         "Galdnieks"
+      ],
+      "cs": [
+        "Tesař",
+        "Tesaři",
+        "Truhlář",
+        "Truhláři"
+      ],
+      "sv": [
+        "Snickare"
+      ],
+      "nl": [
+        "Timmerman"
       ]
     }
   },
@@ -5345,6 +5534,11 @@
     "aliases": {
       "lv": [
         "Šuvējs"
+      ],
+      "cs": [
+        "Švadlena",
+        "Šička",
+        "Švadlena / šička"
       ]
     }
   },
@@ -5378,6 +5572,431 @@
       "fi": [
         "Nuoriso-ohjaaja",
         "Nuorisotyöntekijä"
+      ]
+    }
+  },
+  "Farm worker": {
+    "cs": "Pomocný pracovník v zemědělství",
+    "de": "Landarbeiter/in",
+    "es": "Trabajador/a agrícola",
+    "fr": "Ouvrier agricole / ouvrière agricole",
+    "ms": "Pekerja ladang",
+    "vi": "Công nhân nông nghiệp",
+    "ja": "農作業員",
+    "zh-Hans": "农场工人",
+    "zh-Hant": "農場工人",
+    "aliases": {
+      "cs": [
+        "Pomocní pracovníci v zemědělství",
+        "Pomocná pracovnice v zemědělství"
+      ],
+      "sv": [
+        "Lantarbetare",
+        "Jordbruksarbetare"
+      ],
+      "nl": [
+        "Agrarisch medewerker",
+        "Landbouwmedewerker"
+      ],
+      "fr": [
+        "Ouvrier agricole",
+        "Ouvrière agricole"
+      ],
+      "de": [
+        "Landarbeiter",
+        "Landarbeiterin"
+      ]
+    }
+  },
+  "Farmer": {
+    "cs": "Zemědělec / zemědělkyně",
+    "de": "Landwirt/in",
+    "es": "Agricultor/a",
+    "fr": "Agriculteur / agricultrice",
+    "ms": "Petani",
+    "vi": "Nông dân",
+    "ja": "農業従事者",
+    "zh-Hans": "农民",
+    "zh-Hant": "農民",
+    "aliases": {
+      "cs": [
+        "Zemědělec",
+        "Zemědělkyně"
+      ],
+      "sv": [
+        "Lantbrukare"
+      ],
+      "nl": [
+        "Agrariër"
+      ],
+      "fr": [
+        "Agriculteur",
+        "Agricultrice"
+      ],
+      "de": [
+        "Landwirt",
+        "Landwirtin"
+      ]
+    }
+  },
+  "Livestock worker": {
+    "cs": "Ošetřovatel/ka hospodářských zvířat",
+    "de": "Tierwirt/in",
+    "es": "Trabajador/a ganadero/a",
+    "fr": "Ouvrier / ouvrière d’élevage",
+    "ms": "Pekerja ternakan",
+    "vi": "Công nhân chăn nuôi",
+    "ja": "畜産作業員",
+    "zh-Hans": "畜牧工人",
+    "zh-Hant": "畜牧工人",
+    "aliases": {
+      "cs": [
+        "Ošetřovatel hospodářských zvířat",
+        "Ošetřovatelka hospodářských zvířat",
+        "Ošetřovatel skotu",
+        "Ošetřovatelka skotu",
+        "Ošetřovatel/ka skotu",
+        "Ošetřovatel drůbeže",
+        "Ošetřovatelka drůbeže",
+        "Ošetřovatel / ošetřovatelka drůbeže",
+        "Krmič hospodářských zvířat",
+        "Stájník"
+      ],
+      "sv": [
+        "Djurskötare"
+      ],
+      "nl": [
+        "Veehouderijmedewerker"
+      ],
+      "fr": [
+        "Ouvrier d’élevage",
+        "Ouvrière d’élevage"
+      ]
+    }
+  },
+  "Milker": {
+    "cs": "Dojič/ka",
+    "de": "Melker/in",
+    "es": "Ordeñador/a",
+    "fr": "Trayeur / trayeuse",
+    "ms": "Pemerah susu",
+    "vi": "Công nhân vắt sữa",
+    "ja": "搾乳作業員",
+    "zh-Hans": "挤奶工",
+    "zh-Hant": "擠奶工",
+    "aliases": {
+      "cs": [
+        "Dojič",
+        "Dojička",
+        "Dojič/dojička",
+        "Dojič / dojička"
+      ],
+      "sv": [
+        "Mjölkare"
+      ],
+      "nl": [
+        "Melker"
+      ]
+    }
+  },
+  "Tractor driver": {
+    "cs": "Traktorista / traktoristka",
+    "de": "Traktorfahrer/in",
+    "es": "Tractorista",
+    "fr": "Conducteur / conductrice de tracteur",
+    "ms": "Pemandu traktor",
+    "vi": "Tài xế máy cày",
+    "ja": "トラクター運転手",
+    "zh-Hans": "拖拉机手",
+    "zh-Hant": "曳引機駕駛",
+    "aliases": {
+      "cs": [
+        "Traktorista",
+        "Traktoristka",
+        "Traktorista/traktoristka",
+        "Řidič traktoru",
+        "Řidič/ka traktoru"
+      ],
+      "sv": [
+        "Traktorförare"
+      ],
+      "nl": [
+        "Trekkerchauffeur"
+      ]
+    }
+  },
+  "Gardener": {
+    "cs": "Zahradník / zahradnice",
+    "de": "Gärtner/in",
+    "es": "Jardinero/a",
+    "fr": "Jardinier / jardinière",
+    "ms": "Tukang kebun",
+    "vi": "Thợ làm vườn",
+    "ja": "園芸作業員",
+    "zh-Hans": "园艺工",
+    "zh-Hant": "園藝工",
+    "aliases": {
+      "cs": [
+        "Zahradník",
+        "Zahradnice",
+        "Zahradníci"
+      ],
+      "sv": [
+        "Trädgårdsarbetare"
+      ],
+      "nl": [
+        "Hovenier",
+        "Tuinman"
+      ],
+      "fr": [
+        "Jardinier",
+        "Jardinière"
+      ],
+      "de": [
+        "Gärtner",
+        "Gärtnerin"
+      ]
+    }
+  },
+  "Baker": {
+    "cs": "Pekař/ka",
+    "de": "Bäcker/in",
+    "es": "Panadero/a",
+    "fr": "Boulanger / boulangère",
+    "ms": "Pembuat roti",
+    "vi": "Thợ làm bánh mì",
+    "ja": "パン職人",
+    "zh-Hans": "面包师",
+    "zh-Hant": "麵包師傅",
+    "aliases": {
+      "cs": [
+        "Pekař",
+        "Pekařka",
+        "Pekař / pekařka",
+        "Pekaři"
+      ],
+      "sv": [
+        "Bagare"
+      ],
+      "nl": [
+        "Bakker"
+      ],
+      "fr": [
+        "Boulanger",
+        "Boulangère"
+      ],
+      "de": [
+        "Bäcker",
+        "Bäckerin"
+      ]
+    }
+  },
+  "Butcher": {
+    "cs": "Řezník / řeznice",
+    "de": "Fleischer/in",
+    "es": "Carnicero/a",
+    "fr": "Boucher / bouchère",
+    "ms": "Tukang potong daging",
+    "vi": "Thợ pha lóc thịt",
+    "ja": "食肉加工職人",
+    "zh-Hans": "肉类分割工",
+    "zh-Hant": "肉品分切師傅",
+    "aliases": {
+      "cs": [
+        "Řezník",
+        "Řeznice"
+      ],
+      "sv": [
+        "Styckare"
+      ],
+      "nl": [
+        "Slager"
+      ],
+      "fr": [
+        "Boucher",
+        "Bouchère"
+      ]
+    }
+  },
+  "Fast food worker": {
+    "cs": "Pracovník rychlého občerstvení",
+    "de": "Mitarbeiter/in im Schnellrestaurant",
+    "es": "Empleado/a de comida rápida",
+    "fr": "Équipier / équipière en restauration rapide",
+    "ms": "Pekerja restoran makanan segera",
+    "vi": "Nhân viên cửa hàng thức ăn nhanh",
+    "ja": "ファストフード店スタッフ",
+    "zh-Hans": "快餐店员工",
+    "zh-Hant": "速食店員工",
+    "aliases": {
+      "cs": [
+        "Obsluha rychlého občerstvení",
+        "Obsluha v rychlém občerstvení",
+        "Pracovník obsluhy rychlého občerstvení"
+      ]
+    }
+  },
+  "Construction labourer": {
+    "cs": "Pomocný stavební dělník",
+    "de": "Bauhelfer/in",
+    "es": "Peón de la construcción",
+    "fr": "Manœuvre du bâtiment",
+    "ms": "Buruh binaan",
+    "vi": "Công nhân phụ xây dựng",
+    "ja": "建設作業員",
+    "zh-Hans": "建筑工人",
+    "zh-Hant": "營建工人",
+    "aliases": {
+      "cs": [
+        "Stavební dělník",
+        "Pomocní stavební dělníci",
+        "Stavební pomocník",
+        "Pomocný dělník na stavbě"
+      ],
+      "sv": [
+        "Byggnadsarbetare"
+      ],
+      "nl": [
+        "Bouwvakker"
+      ],
+      "fr": [
+        "Ouvrier du bâtiment"
+      ],
+      "de": [
+        "Bauhelfer",
+        "Bauhelferin"
+      ]
+    }
+  },
+  "Asphalt worker": {
+    "cs": "Asfaltér",
+    "de": "Asphaltbauer/in",
+    "es": "Operario/a de asfaltado",
+    "fr": "Ouvrier / ouvrière d’enrobés",
+    "ms": "Pekerja turapan asfalt",
+    "vi": "Công nhân trải nhựa đường",
+    "ja": "アスファルト舗装工",
+    "zh-Hans": "沥青摊铺工",
+    "zh-Hant": "瀝青鋪設工",
+    "aliases": {
+      "sv": [
+        "Beläggningsarbetare"
+      ],
+      "nl": [
+        "Asfaltwerker"
+      ]
+    }
+  },
+  "Spray painter": {
+    "cs": "Lakýrník / lakýrnice",
+    "de": "Lackierer/in",
+    "es": "Pintor/a industrial",
+    "fr": "Peintre industriel / peintre industrielle",
+    "ms": "Pengecat semburan",
+    "vi": "Thợ sơn công nghiệp",
+    "ja": "工業塗装工",
+    "zh-Hans": "喷漆工",
+    "zh-Hant": "噴漆工",
+    "aliases": {
+      "cs": [
+        "Lakýrník",
+        "Lakýrnice",
+        "Lakýrník/ce",
+        "Lakýrníci"
+      ],
+      "sv": [
+        "Lackerare",
+        "Billackerare"
+      ],
+      "nl": [
+        "Spuiter"
+      ],
+      "de": [
+        "Lackierer",
+        "Lackiererin"
+      ]
+    }
+  },
+  "Bus driver": {
+    "cs": "Řidič/ka autobusu",
+    "de": "Busfahrer/in",
+    "es": "Conductor/a de autobús",
+    "fr": "Conducteur / conductrice de bus",
+    "ms": "Pemandu bas",
+    "vi": "Tài xế xe buýt",
+    "ja": "バス運転手",
+    "zh-Hans": "公交车司机",
+    "zh-Hant": "公車司機",
+    "aliases": {
+      "cs": [
+        "Řidič autobusu",
+        "Řidiči autobusů"
+      ],
+      "sv": [
+        "Busschaufför",
+        "Busschaufförer",
+        "Bussförare"
+      ],
+      "nl": [
+        "Buschauffeur"
+      ],
+      "de": [
+        "Busfahrer",
+        "Busfahrerin"
+      ]
+    }
+  },
+  "Machine operator": {
+    "cs": "Obsluha strojů",
+    "de": "Maschinenbediener/in",
+    "es": "Operador/a de máquinas",
+    "fr": "Opérateur / opératrice sur machine",
+    "ms": "Operator mesin",
+    "vi": "Công nhân vận hành máy",
+    "ja": "機械オペレーター",
+    "zh-Hans": "机器操作工",
+    "zh-Hant": "機器操作員",
+    "aliases": {
+      "cs": [
+        "Obsluha strojů a zařízení",
+        "Obsluha strojního zařízení"
+      ],
+      "sv": [
+        "Maskinoperatör",
+        "Maskinoperatörer"
+      ],
+      "nl": [
+        "Machineoperator"
+      ],
+      "de": [
+        "Maschinenbediener",
+        "Maschinenbedienerin"
+      ]
+    }
+  },
+  "Assembly worker": {
+    "cs": "Montážní dělník / dělnice",
+    "de": "Montagearbeiter/in",
+    "es": "Montador/a",
+    "fr": "Opérateur / opératrice de montage",
+    "ms": "Pekerja pemasangan",
+    "vi": "Công nhân lắp ráp",
+    "ja": "組立作業員",
+    "zh-Hans": "装配工",
+    "zh-Hant": "裝配工",
+    "aliases": {
+      "cs": [
+        "Montážní dělník",
+        "Montážní dělnice",
+        "Montážní dělníci"
+      ],
+      "sv": [
+        "Montör",
+        "Montörer",
+        "Produktionsmontör"
+      ],
+      "nl": [
+        "Montagemedewerker"
       ]
     }
   }

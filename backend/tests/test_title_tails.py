@@ -51,7 +51,7 @@ class TitleTailTests(unittest.TestCase):
     def test_ambiguous_roles_are_not_split(self):
         for source, title in (('karrierenrw', 'Prüfer*in (w/m/d) für ortsveränderliche elektrische Betriebsmittel'),
                               ('karrierenrw', 'Administrator / Administratorin Cloudinfrastruktur & Applikationsbetrieb'),
-                              ('uradprace', 'Ošetřovatel / ošetřovatelka drůbeže')):
+                              ('uradprace', 'Ošetřovatel / ošetřovatelka - noční směny')):
             with self.subTest(title=title):
                 self.assertNotIn('title', self.show(source, title, 'vi')['fields'])
 
