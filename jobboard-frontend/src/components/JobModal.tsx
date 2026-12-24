@@ -15,6 +15,7 @@ import AuthDialog, { type AuthMode } from "./AuthDialog";
 import { privateRequest } from "../market";
 import Modal from "./Modal";
 import CopyJobLink from "./CopyJobLink";
+import { pageTitle } from "../site";
 
 function applicationUrl(value?: string | null) {
   if (!value) return undefined;
@@ -97,6 +98,8 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
   const url = applicationUrl(full?.apply_url);
   const source = full?.source;
   useEffect(() => { recordHanoiEvent("vacancy_view", source, url); }, [source, url]);
+  const pageName = shown ? (showOriginal ? undefined : translation?.fields?.title) ?? shown.title : null;
+  useEffect(() => { if (pageName) document.title = pageTitle(language, pageName); }, [pageName, language]);
   if (id == null) return null;
   if (!shown || !full) {
     const message = detail.failed ? t("Job details could not be loaded.") :

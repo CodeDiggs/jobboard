@@ -1,4 +1,5 @@
 import { useLocale } from "./i18n/locale";
+import { pageTitle } from "./site";
 import visaUI from "./i18n/visa_ui.json";
 import faqLabels from "./i18n/faq_labels.json";
 import { useEffect, useRef, useState } from "react";
@@ -74,7 +75,15 @@ export default function App() {
     window.addEventListener("popstate", readHistory);
     return () => window.removeEventListener("popstate", readHistory);
   }, []);
-  useEffect(() => { main.current?.scrollTo(0, 0); }, [route.country, route.region, route.page, route.collectionPage, route.view]);
+  useEffect(() => { main.current?.scrollTo(0, 0); window.scrollTo(0, 0); }, [route.country, route.region, route.page, route.collectionPage, route.view]);
+  const jobOpen = route.job !== null && !route.view;
+  const placeName = region?.name ?? label;
+  useEffect(() => {
+    if (jobOpen) return; // The job's own title names the page while it is open.
+    const page = route.view === "account" ? t("My account") : route.view === "employer" ? t("For employers")
+      : placeName ? t("Jobs in {place}", { place: placeName }) : null;
+    document.title = pageTitle(language, page);
+  }, [jobOpen, route.view, placeName, language, t]);
 
   function navigate(code: string | null, regionCode: string | null = null, page = 1, collectionPage = 1, nextFilters = filters) {
     const href = browseHref(code, regionCode, page, collectionPage, nextFilters);

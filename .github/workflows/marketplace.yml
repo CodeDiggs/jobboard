@@ -22,6 +22,10 @@ on:
       - 'jobboard-frontend/tests/apply_gate.py'
       - 'jobboard-frontend/src/components/ApplicantAccount.tsx'
       - 'jobboard-frontend/src/App.tsx'
+      - 'jobboard-frontend/src/index.css'
+      - 'jobboard-frontend/src/i18n/LocaleProvider.tsx'
+      - 'jobboard-frontend/src/site.ts'
+      - 'jobboard-frontend/src/components/Modal.tsx'
       - 'jobboard-frontend/src/components/BannerSlot.tsx'
       - 'jobboard-frontend/src/components/EmployerDesk.tsx'
       - 'jobboard-frontend/src/components/JobModal.tsx'
@@ -54,6 +58,7 @@ on:
       - 'jobboard-frontend/tests/marketplace_placements.py'
       - 'jobboard-frontend/tests/hanoi_campaign.py'
       - 'jobboard-frontend/tests/vacancy_links.py'
+      - 'jobboard-frontend/tests/job_board_a11y.py'
       - 'jobboard-frontend/tests/marketplace_storage.py'
       - '.github/workflows/marketplace.yml'
 permissions:
@@ -87,6 +92,8 @@ jobs:
       - run: python jobboard-frontend/tests/apply_gate.py
       - name: Share public vacancies and retire stale links
         run: python jobboard-frontend/tests/vacancy_links.py
+      - name: Job board page titles, focus return and narrow-screen page buttons
+        run: python jobboard-frontend/tests/job_board_a11y.py
       - name: Signed-out Hanoi vacancy and employer click attribution
         run: python jobboard-frontend/tests/hanoi_campaign.py
       - name: Rehearse private résumé access and restore on disposable PostgreSQL
