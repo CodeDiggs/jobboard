@@ -10,6 +10,7 @@ import fcntl
 import os
 import re
 import time
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from extensions import db
 from models import HeadcountOffer, HeadcountState
 from utils.feed_common import AGENT, PublisherRateLimit, public_url
 from utils.listing_version import mark_listings_changed
+from utils.memory_turns import TURNS
 from utils.source_policy import CATALOG
 
 API = "https://api.headcountlabs.com/v1/jobs"
@@ -31,7 +33,10 @@ CREDIT = ("Job data: Headcount Labs (https://headcountlabs.com), ODbL 1.0. Job d
           "Job locations: GeoNames (CC BY 4.0). Company details © OpenStreetMap contributors and Overture Maps.")
 HOUR = 3600
 POLL_INTERVAL = HOUR
-FULL_INTERVAL = 7 * 24 * HOUR
+FULL_INTERVAL = 14 * 24 * HOUR  # Hourly incremental pulls carry closures in between.
+FULL_RETRY = 24 * HOUR  # A full pull the budget can't cover waits a day; incrementals continue.
+WRITE_BATCH = 500  # Commit large pulls in batches so checkout and webhooks can write in between.
+WRITE_PAUSE = 0.1
 AUTH_RETRY = HOUR // 4
 CONFIRM_WINDOW = 36 * HOUR  # Hide anything not confirmed by a recent successful pull.
 MONTHLY_BUDGET = 60_000  # Free allowance is 100,000; overage stays off at the publisher.
@@ -108,6 +113,13 @@ def charge(state, records, now):
     state.records += records
 
 
+def covers_full_pull(state, now):
+    """Whether this month's remaining allowance covers a full pull with a margin."""
+    used = state.records if state.month == month_of(now) else 0
+    stored = db.session.scalar(db.select(db.func.count(HeadcountOffer.job_id))) or 0
+    return used + stored * 5 // 4 + 2 * PAGE_SIZE <= MONTHLY_BUDGET
+
+
 def within_budget(state, now):
     return state.month != month_of(now) or state.records + PAGE_SIZE <= MONTHLY_BUDGET
 
@@ -121,7 +133,14 @@ def get_page(session, params):
     if response.status_code == 402:
         raise HeadcountError("Headcount free allowance exhausted (HTTP 402)")
     if response.status_code != 200:
-        raise HeadcountError(f"Headcount returned HTTP {response.status_code}")
+        # The structured error names the rejected parameter; it never echoes the key.
+        detail = ""
+        try:
+            error = response.json().get("error") or {}
+            detail = " ".join(str(error.get(k, "")) for k in ("code", "message", "request_id") if error.get(k))[:300]
+        except (ValueError, AttributeError):
+            pass
+        raise HeadcountError(f"Headcount returned HTTP {response.status_code}" + (f": {detail}" if detail else ""))
     page = response.json()
     if not isinstance(page.get("data"), list) or "next_cursor" not in page:
         raise HeadcountError("Unexpected Headcount response")
@@ -132,10 +151,11 @@ def pull(session, state, now, since=None):
     """Yield every job for both source classes. Raises before a partial result is applied."""
     watermark = None
     for source_class in CLASSES:
-        params = {"country": MARKET, "source_class": source_class, "fields": FIELDS, "limit": PAGE_SIZE}
-        params["currentness"] = "current,uncertain,not_current" if since else "current"
+        query = {"country": MARKET, "source_class": source_class, "fields": FIELDS, "limit": PAGE_SIZE}
+        query["currentness"] = "current,uncertain,not_current" if since else "current"
         if since:
-            params["updated_since"] = since
+            query["updated_since"] = since
+        params = query
         seen = set()
         while True:
             if not within_budget(state, now):
@@ -151,7 +171,8 @@ def pull(session, state, now, since=None):
             if cursor in seen:
                 raise HeadcountError("Headcount repeated a cursor")
             seen.add(cursor)
-            params = {"cursor": cursor, "limit": PAGE_SIZE}
+            # Headcount ties a cursor to the same filters, fields and page size, so every page repeats them.
+            params = {**query, "cursor": cursor}
     state.watermark = watermark
 
 
@@ -164,6 +185,16 @@ def refresh(session, now):
     if state.next_poll > now:
         return
     full = state.next_full <= now or not state.watermark
+    if full and state.watermark and not covers_full_pull(state, now):
+        # Keep the month's allowance for incremental updates; try the full pull again tomorrow.
+        state.next_full = now + FULL_RETRY
+        db.session.commit()
+        full = False
+    with TURNS.large_import("headcount", current_app.logger) if full else nullcontext():
+        _apply(session, state, now, full)
+
+
+def _apply(session, state, now, full):
     try:
         jobs = list(pull(session, state, now, since=None if full else state.watermark))
     except HeadcountAuthorizationError as error:
@@ -192,11 +223,15 @@ def refresh(session, now):
                 fresh[job["job_id"]] = values
         stored = set(db.session.scalars(db.select(HeadcountOffer.job_id)))
         gone = stored - set(fresh)
+        # Write in batches. If the process stops partway, earlier offers keep their last confirmation
+        # and stay visible until CONFIRM_WINDOW, and closed ones are removed only after every write.
+        for number, (job_id, values) in enumerate(fresh.items(), 1):
+            db.session.merge(HeadcountOffer(job_id=job_id, confirmed=now, **values))
+            if number % WRITE_BATCH == 0:
+                db.session.commit()
+                time.sleep(WRITE_PAUSE)
         if gone:
             db.session.execute(db.delete(HeadcountOffer).where(HeadcountOffer.job_id.in_(gone)))
-            changed = True
-        for job_id, values in fresh.items():
-            db.session.merge(HeadcountOffer(job_id=job_id, confirmed=now, **values))
         changed |= bool(fresh) or bool(gone)
         state.next_full = now + FULL_INTERVAL
     else:
@@ -216,6 +251,10 @@ def refresh(session, now):
     state.last_success = now
     state.next_poll = now + POLL_INTERVAL
     db.session.commit()
+    if full:
+        offers = db.session.scalars(db.select(HeadcountOffer)).all()
+        current_app.logger.info("Headcount full pull: %d offers, %d distinct postings shown", len(offers),
+                                len(distinct_offers(offers)))
     if changed:
         mark_listings_changed()
 
@@ -224,6 +263,21 @@ def visible():
     if not enabled():
         return db.select(HeadcountOffer).where(db.false())
     return db.select(HeadcountOffer).where(HeadcountOffer.confirmed > int(time.time()) - CONFIRM_WINDOW)
+
+
+def distinct_offers(offers):
+    """Show each posting once. Headcount can list one posting under several job IDs, sometimes with another
+    job's title (an iOS card linking to an Android posting), so a link shared by different titles is withheld."""
+    titles = {}
+    for offer in offers:
+        titles.setdefault(offer.posting_url, set()).add(offer.title.casefold())
+    shown, seen = [], set()
+    for offer in offers:
+        if len(titles[offer.posting_url]) > 1 or offer.posting_url in seen:
+            continue
+        seen.add(offer.posting_url)
+        shown.append(offer)
+    return shown
 
 
 def count():

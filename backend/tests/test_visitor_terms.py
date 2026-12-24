@@ -25,18 +25,21 @@ class VisitorTermsTests(unittest.TestCase):
         return self.client.post("/agreement", json={**data, **changes})
 
     def test_direct_routes_api_assets_and_no_implicit_assent(self):
+        # Guests browse first and accept the Terms of Use at signup.
         for url in ("/boards/nav/SJ?lang=vi", "/boards/poland/solid-jobs?page=2"):
             response = self.client.get(url)
-            self.assertEqual(response.status_code, 303)
-            self.assertEqual(parse_qs(urlsplit(response.location).query)["next"], [url])
-            gate = self.client.get(response.location)
-            self.assertIn(b'role="dialog"', gate.data)
-            self.assertNotIn(b'<iframe', gate.data)
-            self.assertTrue(gate.cache_control.no_store)
-        for method, path in (("get", "/api/jobs?page=1"), ("post", "/api/register"), ("get", "/api/me/resume")):
+            self.assertNotIn("/agreement", response.headers.get("Location", ""))
+        self.assertEqual(self.client.get("/api/jobs?page=1").status_code, 200)
+        self.assertEqual(self.client.get("/api/me/resume").status_code, 401)
+        self.assertEqual(self.client.post("/api/register").status_code, 400)
+        for method, path in (("post", "/api/placements"), ("put", "/api/me/resume")):
             blocked = getattr(self.client, method)(path)
             self.assertEqual(blocked.status_code, 428)
             self.assertIn("terms-of-service", blocked.headers["Link"])
+        gate = self.client.get("/agreement")
+        self.assertIn(b'role="dialog"', gate.data)
+        self.assertNotIn(b'<iframe', gate.data)
+        self.assertTrue(gate.cache_control.no_store)
         health = self.client.get("/health")
         self.assertEqual(health.status_code, 200)
         self.assertNotEqual(self.client.post("/api/billing/webhook").status_code, 428)
@@ -97,23 +100,17 @@ class VisitorTermsTests(unittest.TestCase):
         decline = self.client.post("/agreement", data={**data, "decision": "decline", "agree": ""})
         self.assertEqual(decline.status_code, 303)
         self.assertIn(b"You declined", self.client.get(decline.location).data)
-        self.assertEqual(self.client.get("/api/jobs").status_code, 428)
+        self.assertEqual(self.client.get("/api/jobs").status_code, 200)
+        self.assertEqual(self.client.post("/api/placements").status_code, 428)
         for unsafe in ("//example.org", "/%2fexample.org", "/%5cexample.org", "/%252fexample.org", "/%0d/x",
                        "//[bad", "https://example.org", "/agreement", "/boards//example.org"):
             self.assertEqual(destination(unsafe), "/")
         for safe in ("/?country=NO", "/boards/nav/SJ?lang=vi", "/api/jobs?country=CA"):
             self.assertEqual(destination(safe), safe)
 
-    def test_stream_checks_same_receipt(self):
+    def test_guests_receive_listing_updates(self):
         server = LiveBoard(self.app)
         server.subscribe = AsyncMock()
         scope = {"type": "http", "path": "/api/listing-events", "method": "GET", "headers": []}
-        send = AsyncMock()
-        asyncio.run(server(scope, AsyncMock(), send))
-        self.assertEqual(send.await_args_list[0].args[0]["status"], 428)
-        server.subscribe.assert_not_awaited()
-        self.decision()
-        cookie = self.client.get_cookie(RECEIPT)
-        scope["headers"] = [(b"cookie", f"{RECEIPT}={cookie.value}".encode())]
-        asyncio.run(server(scope, AsyncMock(), send))
+        asyncio.run(server(scope, AsyncMock(), AsyncMock()))
         server.subscribe.assert_awaited_once()

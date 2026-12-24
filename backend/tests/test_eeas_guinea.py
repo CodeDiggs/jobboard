@@ -8,7 +8,7 @@ from zipfile import ZipFile
 from bs4 import BeautifulSoup
 from click import ClickException
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, ready_applicant
 from app import create_app
 from extensions import db
 from models import JobDeadline, SourceRefresh
@@ -31,7 +31,7 @@ NOTICE = (f'<html><head><link rel="canonical" href="{eeas.HOST}{PATH}"></head><b
           '<div class="field--name-field-text-teaser">Délai pour l’envoi des candidatures : 21/12/2099</div>'
           '<div class="field--name-field-text"><p>Stage au sein de la section politique à la Délégation de l’UE.</p>'
           '<p>Chaque stagiaire recevra une subvention mensuelle. Seuls les citoyens guinéens seront pris en compte.</p>'
-          '<p>Veuillez envoyer votre candidature à <a href="mailto:delegation-guinea-conakry-recruitment@eeas.europa.eu">notre bureau</a>.</p>'
+          '<p>Veuillez envoyer votre candidature à <a href="mailto:guinea-recruitment-example-only@eeas.europa.eu">notre bureau</a>.</p>'
           f'<a href="{FORM}">Formulaire de candidature pour stage subventionné</a></div>'
           '<div class="field--name-field-deadline"><time datetime="2099-12-21T12:00:00Z">21.12.2099</time></div>'
           '</article></body></html>')
@@ -42,6 +42,12 @@ def html(text):
 
 
 class GuineaTraineeshipTests(unittest.TestCase):
+    def setUp(self):
+        # The official mailbox is matched by digest; the fixture uses a made-up one.
+        mailbox = patch.object(eeas, "GUINEA_MAILBOX", eeas.mailbox_digest("guinea-recruitment-example-only@eeas.europa.eu"))
+        mailbox.start()
+        self.addCleanup(mailbox.stop)
+
     def test_scope_eligibility_and_local_deadline(self):
         def read(notice, now=CUTOFF - 1):
             return eeas.detail(html(notice), "GN", eeas.HOST + PATH, now)
@@ -55,7 +61,7 @@ class GuineaTraineeshipTests(unittest.TestCase):
                               ("<p>Stage", "<p>Lieu du stage : Dakar.</p><p>Stage"), ("<p>Stage", "<p>Offre retirée.</p><p>Stage"),
                               ("new_opportunity", "expired"), ("Trainee", "Local Agent"), ("21/12/2099", "20/12/2099"),
                               ("subvention mensuelle", "indemnité à confirmer"), ("citoyens guinéens", "employeurs guinéens"),
-                              ("mailto:delegation-guinea-", "mailto:delegation-guyana-"), (FORM, "https://example.org/form.docx")):
+                              ("mailto:guinea-recruitment-", "mailto:guyana-recruitment-"), (FORM, "https://example.org/form.docx")):
             with self.subTest(after=after):
                 self.assertIsNone(read(NOTICE.replace(before, after)))
 
@@ -100,7 +106,8 @@ class GuineaTraineeshipTests(unittest.TestCase):
                 patch.object(eeas, "current_traineeship_form", return_value=True) as form:
             refresh()
             opening, = jobs()
-            detail = client.get(f"/api/jobs/{opening['id']}").json
+            with ready_applicant():
+                detail = client.get(f"/api/jobs/{opening['id']}").json
             self.assertEqual(detail["apply_url"], eeas.HOST + PATH)
             form.assert_called_once_with(eeas.HOST + FORM)
             check_directory(1)

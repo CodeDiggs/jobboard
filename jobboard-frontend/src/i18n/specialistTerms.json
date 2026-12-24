@@ -89,6 +89,66 @@
       "term": "mô hình việc làm có hỗ trợ (SE)",
       "meaning": "(?:việc làm (?:có|được) hỗ trợ|hỗ trợ việc làm)[^.!?\\n]{0,60}\\bSE\\b",
       "employmentMethod": true
+    },
+    {
+      "source": "\\bpremises\\b",
+      "meaning": "(?:cơ sở|mặt bằng|tòa nhà|toà nhà|khuôn viên|trụ sở|địa điểm|nhà xưởng|cơ ngơi)"
+    },
+    {
+      "source": "^(?!.*\\b(?:plant|tree|garden|horticultur\\w*|seedlings?|forestry)\\b).*\\bnursery\\s+(?:officer|nurse|practitioner|assistant|worker|teacher|manager|staff|leader|supervisor)s?\\b",
+      "meaning": "(?:nhà trẻ|mầm non|trẻ em|trẻ nhỏ|giữ trẻ)"
+    },
+    {
+      "source": "^(?!.*\\b(?:art|artist|fine art|portrait)\\b).*\\b(?:house\\s+|decorat(?:ive|ing)\\s+)?painters?\\b",
+      "meaning": "(?:thợ sơn|sơn)"
+    },
+    {
+      "source": "\\b(?:electronics?|vehicle|diesel|automotive|auto|truck|aircraft|marine)\\s+mechanics?\\b",
+      "meaning": "(?:thợ|kỹ thuật viên|nhân viên)"
+    },
+    {
+      "source": "\\b(?:bar|food|room|care|flight|car park|parking|service|lounge|sales)\\s+(?:and\\s+\\w+\\s+)?attendants?\\b",
+      "meaning": "(?:nhân viên|phục vụ|tiếp viên)"
+    },
+    {
+      "source": "\\blocal agents?\\b",
+      "meaning": "nhân viên"
+    },
+    {
+      "source": "特助|特別助理|特别助理",
+      "meaning": "trợ lý"
+    },
+    {
+      "source": "計時人員|计时人员|時薪人員",
+      "meaning": "(?:theo giờ|tính giờ|bán thời gian)"
+    },
+    {
+      "source": "職務代理人|职务代理人",
+      "meaning": "(?:thay thế|làm thay|tạm thời|thế chỗ)"
+    },
+    {
+      "source": "\\b(?:support|customer service|customer support|call cent(?:er|re)|contact cent(?:er|re)|security|administrative support|service desk|administrative|contract|temporary)\\s+agents?\\b",
+      "meaning": "nhân viên"
+    },
+    {
+      "source": "\\b(?:recreation|housekeeping|college|nursing|teacher'?s?|classroom|home health|health|dental|library|office|laboratory|lab|personal care)\\s+aid(?:e)?s?\\b",
+      "meaning": "(?:nhân viên|trợ lý|phụ tá|trợ giảng)"
+    },
+    {
+      "source": "\\bpeople partner\\b",
+      "meaning": "nhân sự"
+    },
+    {
+      "source": "\\btilers?\\b",
+      "meaning": "(?:lát|ốp)"
+    },
+    {
+      "source": "^(?!.*\\b(?:navy|naval|ships?|maritime|marine|vessel)\\b).*\\bfleet\\s+(?:analyst|manager|coordinator|supervisor|administrator|technician|services?)\\b",
+      "meaning": "(?:đội xe|phương tiện|xe)"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*(?:dẫn đầu|(?:^|[\\s(])chì(?=$|[\\s),.])))"
     }
   ],
   "en": [
@@ -173,6 +233,10 @@
     {
       "source": "\\bgymnasielärare i svenska\\b",
       "meaning": "(?:docente|profesor(?:a)?).{0,50}sueco"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*\\bplomo\\b)"
     }
   ],
   "de": [
@@ -191,6 +255,10 @@
     {
       "source": "\\bgymnasielärare i svenska\\b",
       "meaning": "(?:lehrkraft|lehrer(?:in)?).{0,50}schwedisch"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*\\bblei(?!b))"
     }
   ],
   "cs": [
@@ -209,6 +277,10 @@
     {
       "source": "\\bgymnasielärare i svenska\\b",
       "meaning": "(?:učitel|učitelka).{0,50}švédštiny"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*\\bolov)"
     }
   ],
   "fr": [
@@ -227,6 +299,26 @@
     {
       "source": "\\bgymnasielärare i svenska\\b",
       "meaning": "(?:enseignant(?:e)?|professeur).{0,50}suédois"
+    },
+    {
+      "source": "koulunkäynninohjaaj",
+      "meaning": "(?:assistant|auxiliaire|accompagn|aide)"
+    },
+    {
+      "source": "manipulační\\s+dělní",
+      "meaning": "(?:manutention|manutentionnaire|magasinier)"
+    },
+    {
+      "source": "^(?!.*\\b(?:court|courts|law|legal|judicial|tribunal)\\b).*\\bclerks?\\b",
+      "meaning": "(?:commis|employ|agent|préposé|secrétaire|assistant|clerc|administrati)"
+    },
+    {
+      "source": "\\badvocates?\\b",
+      "meaning": "(?:défens|représentant|porte-parole|avoca|conseill|accompagn|médiat|intervenant|référent)"
+    },
+    {
+      "source": "\\blead\\b(?!\\s*[-–]?\\s*(?:poison\\w*|paint|pipes?|abatement|exposure|acid|free|based|hazard\\w*|smelt\\w*|mines?|ore|batter\\w*))",
+      "meaning": "^(?![\\s\\S]*\\bplomb\\b)"
     }
   ],
   "ms": [
@@ -281,6 +373,18 @@
     {
       "source": "\\bgymnasielärare i svenska\\b",
       "meaning": "瑞典语.{0,20}(?:教师|老师)"
+    },
+    {
+      "source": "koulunkäynninohjaaj",
+      "meaning": "(?:助理|助教|辅助|协助|陪读)"
+    },
+    {
+      "source": "manipulační\\s+dělní",
+      "meaning": "(?:搬运|装卸|物料)"
+    },
+    {
+      "source": "\\berzieher",
+      "meaning": "(?:教育工作者|教育者|保育员|幼教|教师|老师|辅导员)"
     }
   ],
   "zh-Hant": [

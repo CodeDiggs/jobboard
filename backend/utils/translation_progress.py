@@ -33,7 +33,7 @@ def revision():
         *[BACKEND / "utils" / name for name in (
             "employment_terms.py", "published_fields.py", "qualification_terms.py",
             "specialist_terms.py", "swedish_assignments.py", "swedish_schedules.py",
-            "taiwan_pay.py", "source_policy.py",
+            "taiwan_pay.py", "source_policy.py", "school_titles.py", "title_qualifiers.py",
         )],
         Path(__file__),
         *sorted((BACKEND / "data").glob("reviewed_*.json")),

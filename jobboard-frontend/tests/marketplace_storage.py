@@ -78,7 +78,8 @@ def account(origin, email, role):
         "decision": "accept", "agree": True, "lang": "en", "edition": terms["edition"],
         "challenge": terms["challenge"]})
     auth = request(session, "POST", origin, "/api/register", 201, json={
-        "email": email, "role": role, "password": secrets.token_urlsafe(24)}).json()
+        "email": email, "role": role, "password": secrets.token_urlsafe(24), "terms_edition": terms["edition"],
+        "agree_terms": True, "minimum_age": True, "residence_country": "US", "lang": "en"}).json()
     session.headers["Authorization"] = "Bearer " + auth["access_token"]
     return session, auth["user"]["id"]
 

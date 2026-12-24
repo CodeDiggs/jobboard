@@ -66,6 +66,19 @@ class ReleaseReadinessTests(unittest.TestCase):
         with self.assertRaises(ParseError):
             self.probe([FakeResponse(body=b"<broken"), FakeResponse(), FakeResponse()])
 
+    def test_unattempted_sources_require_a_valid_pause_or_explicit_manual_status(self):
+        from live_visa_directory import requires_manual_check
+        self.assertFalse(requires_manual_check({"id": "active"}))
+        self.assertFalse(requires_manual_check({"status": "manual"}))
+        self.assertTrue(requires_manual_check({"monitoring": "manual"}))
+        for reason, until in (("HTTP 403", None), ("HTTP 503", 2000000000)):
+            item = dict(origin_hold=dict(reason=reason, until=until), status="manual", monitoring_reason=reason)
+            self.assertTrue(requires_manual_check(item))
+            with self.assertRaises(AssertionError):
+                requires_manual_check(dict(item, status="ok"))
+            with self.assertRaises(AssertionError):
+                requires_manual_check(dict(item, origin_hold=dict(reason=reason, until=-1)))
+
     def test_cacheable_probe_is_not_accepted(self):
         with self.assertRaisesRegex(AssertionError, "Probe response can be cached"):
             self.probe([FakeResponse(cache_control="public, max-age=300"), FakeResponse()])

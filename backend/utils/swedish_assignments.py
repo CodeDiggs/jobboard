@@ -34,6 +34,7 @@ CARE_UNITS = {
     'ifo:s vuxenmottagning': 'Adult intake, individual and family social services (IFO)',
     'rehabkliniken': 'Rehabilitation clinic', 'rehabiliteringskliniken': 'Rehabilitation clinic',
     'barnavdelningen': 'Pediatric ward',
+    'vård- och omsorgsboende': 'Residential care home', 'vård- och omsorgsboendet': 'Residential care home',
 }
 RELIEF_PREFIX = re.compile(r"(?i:semestervikarie) (?P<role>[\w -]+?)(?: (?i:till) (?P<unit>[\w -]+))?")
 RELIEF_SUFFIX = re.compile(r"(?P<role>[\w -]+?) (?i:semestervikariat)(?: (?P<year>(?:19|20)\d{2}))?(?:, (?P<place>" + PLACE + r"))?")

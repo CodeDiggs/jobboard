@@ -2,6 +2,7 @@
 import json
 import os
 import re
+from urllib.parse import urlencode
 from pathlib import Path
 import sys
 import tempfile
@@ -50,7 +51,16 @@ def exercise_visitor_agreement(browser, origin, width):
     page.on("request", lambda req: requested.append(req.url))
     target = origin + "/?country=CZ"
     try:
+        # Guests browse first. The footer states the Terms, and signup is the click-through.
         page.goto(target)
+        expect(page.get_by_text("Using this site means you accept the Terms of Use.")).to_be_visible()
+        assert context.request.get(origin + "/api/jobs?country=CZ&page=1").ok
+        # The explicit acceptance page itself calls no API.
+        page.close()
+        requested.clear()
+        page = context.new_page()
+        page.on("request", lambda req: requested.append(req.url))
+        page.goto(origin + "/agreement?" + urlencode({"next": "/?country=CZ"}))
         dialog = page.get_by_role("dialog")
         expect(dialog.get_by_role("heading", level=1)).to_have_text("Terms of Use and Liability")
         expect(page.get_by_role("checkbox")).not_to_be_checked()
@@ -62,7 +72,7 @@ def exercise_visitor_agreement(browser, origin, width):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         dialog.locator('button[value="decline"]').click()
         expect(page.get_by_role("heading", name="You declined the agreement")).to_be_visible()
-        assert context.request.get(origin + "/api/jobs").status == 428
+        assert context.request.post(origin + "/api/placements").status == 428
         page.get_by_role("link", name="Review the agreement").click()
         page.locator("details.languages summary").click()
         page.get_by_role("link", name="Tiếng Việt").click()
@@ -1125,7 +1135,11 @@ def run():
         "RESUME_ENCRYPTION_KEY": Fernet.generate_key().decode(),
     }):
         app = create_web_app()
-        app.config.update(TRANSLATOR_KEY="fixture", LOCAL_TRANSLATION_ENABLED=False, PUBLIC_PREVIEW=True)
+        # This browser run exercises the machine-translation labels, so it opts in
+        # to model titles, descriptions, pay and visa text.
+        app.config.update(TRANSLATOR_KEY="fixture", LOCAL_TRANSLATION_ENABLED=False, PUBLIC_PREVIEW=True,
+                          MACHINE_TRANSLATED_TITLES=True, MACHINE_TRANSLATED_DESCRIPTIONS=True,
+                          MACHINE_TRANSLATED_PAY_AND_VISA=True)
         with app.app_context():
             db.session.add_all([
                 # These markets exercise search aliases in the populated-country directory.

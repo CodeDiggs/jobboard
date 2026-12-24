@@ -19,7 +19,8 @@ from bs4 import BeautifulSoup
 from flask import current_app, has_app_context
 
 from utils.countries import country_code
-from utils import translation_progress
+from utils import memory_turns, translation_progress
+from utils.offline_translation import CHILD_ADDRESS_LIMIT
 from utils.translation_constraints import constrained_text, source_domain
 from utils.employment_terms import qualified_title
 from utils.published_fields import VISA_SENTENCES, employer_passage, reviewed_description_parts
@@ -420,11 +421,17 @@ def translations_for(texts, target):
 BACKEND = Path(__file__).resolve().parents[1]
 
 
-def memory_available():
+def memory_available(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'))):
+    """True when the instance has room for a translation child at its own address-space limit.
+
+    The child may use up to CHILD_ADDRESS_LIMIT (measured peak 204-211 MiB on a Chinese page).
+    Starting it with only 160 MiB free let parent and child together exceed the 512 MiB
+    instance on December 23, 2026, and the whole service restarted (IJB-SRE-0207).
+    """
     # Account for reclaimable file cache on a small Linux web instance.
     for base, used, maximum, inactive in (
-        (Path('/sys/fs/cgroup'), 'memory.current', 'memory.max', 'inactive_file'),
-        (Path('/sys/fs/cgroup/memory'), 'memory.usage_in_bytes', 'memory.limit_in_bytes', 'total_inactive_file'),
+        (roots[0], 'memory.current', 'memory.max', 'inactive_file'),
+        (roots[1], 'memory.usage_in_bytes', 'memory.limit_in_bytes', 'total_inactive_file'),
     ):
         try:
             limit = (base / maximum).read_text().strip()
@@ -432,10 +439,69 @@ def memory_available():
                 return True
             usage = int((base / used).read_text())
             stats = dict(line.split() for line in (base / 'memory.stat').read_text().splitlines())
-            return int(limit) - usage + int(stats.get(inactive, 0)) >= 160 * 1024**2
+            return int(limit) - usage + int(stats.get(inactive, 0)) >= CHILD_ADDRESS_LIMIT
         except (OSError, ValueError):
             continue
-    return True
+    # Without a readable limit, production skips local translation rather than risk
+    # an out-of-memory restart. Development machines usually have no such limit.
+    return current_app.config.get('JOBBOARD_ENV') != 'production'
+
+
+def memory_report(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'))):
+    """One line on what this process can read about its memory limit (IJB-SRE-0210)."""
+    def read(path):
+        try:
+            return path.read_text().strip().split('\n')[0]
+        except OSError:
+            return 'unreadable'
+    v2, v1 = roots
+    if (v2 / 'memory.max').exists():
+        return ('cgroup v2: memory.max={} memory.current={} memory.stat={} memory.oom.group={}'
+                .format(read(v2 / 'memory.max'), read(v2 / 'memory.current'),
+                        'readable' if read(v2 / 'memory.stat') != 'unreadable' else 'unreadable',
+                        read(v2 / 'memory.oom.group')))
+    if (v1 / 'memory.limit_in_bytes').exists():
+        return ('cgroup v1: memory.limit_in_bytes={} memory.usage_in_bytes={} memory.stat={} memory.oom.group=n/a'
+                .format(read(v1 / 'memory.limit_in_bytes'), read(v1 / 'memory.usage_in_bytes'),
+                        'readable' if read(v1 / 'memory.stat') != 'unreadable' else 'unreadable'))
+    return 'no cgroup memory files found; local translation is off in production'
+
+
+MEMORY_SPLIT = {
+    # cgroup v2 memory.stat keys, then cgroup v1 (hierarchical totals).
+    'v2': ('memory.current', 'memory.max', {'anon': 'anon', 'file': 'file', 'active_file': 'active_file',
+                                            'inactive_file': 'inactive_file', 'shmem': 'shmem'}),
+    'v1': ('memory.usage_in_bytes', 'memory.limit_in_bytes', {'anon': 'total_rss', 'file': 'total_cache',
+                                                              'active_file': 'total_active_file',
+                                                              'inactive_file': 'total_inactive_file', 'shmem': 'total_shmem'}),
+}
+
+
+def memory_split(roots=(Path('/sys/fs/cgroup'), Path('/sys/fs/cgroup/memory'))):
+    """The instance's memory use split into process memory and file cache, in MiB (IJB-SRE-0218).
+
+    The hosting graph and memory.current include the kernel's cache of files read from
+    the attached disk, such as the SQLite database. The kernel hands that cache back
+    under pressure instead of ending the service, so it should be read apart from the
+    process memory (anon) that can. None when no cgroup memory files are readable.
+    """
+    for base, version in zip(roots, ('v2', 'v1')):
+        used, maximum, keys = MEMORY_SPLIT[version]
+        try:
+            stats = dict(line.split()[:2] for line in (base / 'memory.stat').read_text().splitlines())
+            split = {'used': int((base / used).read_text()) >> 20}
+            limit = (base / maximum).read_text().strip()
+            split['limit'] = None if limit == 'max' or int(limit) >= 1 << 60 else int(limit) >> 20
+            split.update({name: int(stats.get(key, 0)) >> 20 for name, key in keys.items()})
+            return split
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def memory_split_line(split):
+    return ('used {used} MiB of {limit} MiB: process memory {anon} MiB, file cache {file} MiB '
+            '(active {active_file}, inactive {inactive_file}), shared {shmem} MiB').format(**split)
 
 
 def local_cache_key(field):
@@ -529,7 +595,9 @@ def local_translations(fields, target, *, detail=False):
             if not ready or len(result) == len(keys):
                 return result
             pending = cache.choose_local_batch(keys, result, LOCAL_DETAIL_FIELDS if detail else LOCAL_BATCH_FIELDS)
-        if pending and memory_available():
+        with memory_turns.TURNS.translation_child() as allowed:
+            if not (pending and allowed and memory_available()):
+                return result
             with cache.lock:
                 # If the child stops before yielding any result, a batch
                 # smaller than the field cap must still change retry order.
@@ -627,6 +695,15 @@ def translate_listings(listings, target, *, summary=False, title_descriptions=No
     # The same batch can still supply a faithful translation of the complete title.
     work.update(dict.fromkeys(tail for _, tail in qualifiers.values()))
     pending = [field for field in work if field not in translated and field not in published_names]
+    if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_TITLES", True):
+        # A title without reviewed wording keeps its published text.
+        pending = [field for field in pending if field.kind not in ("title", "title_qualifier")]
+    if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_DESCRIPTIONS", True):
+        # Description lines without reviewed wording keep the published text.
+        pending = [field for field in pending if field.kind not in ("description", "qualification_subject")]
+    if has_app_context() and not current_app.config.get("MACHINE_TRANSLATED_PAY_AND_VISA", True):
+        # Pay and visa text without a reviewed rule keeps the published wording.
+        pending = [field for field in pending if field.kind not in ("salary_text", "visa_type")]
     cache_path = current_app.config.get("PUBLIC_TRANSLATION_CACHE_PATH") if pending and has_app_context() else None
     durable = {field: value for field, value in translation_progress.load(cache_path, pending, target).items()
                if plausible_output(field.text, value, target) and safe_fragment_output(field, value, target)}
@@ -640,6 +717,10 @@ def translate_listings(listings, target, *, summary=False, title_descriptions=No
     partial, original_ranges, title_ranges = published_names.copy(), {}, {}
     title_qualifier_languages = {}
     for field, (prefix, tail) in qualifiers.items():
+        if tail in translated and target == 'vi' and tail.text[:5].casefold() == 'till ':
+            # "Svetsare till laxfabrik" is a welder for a salmon plant. In
+            # Vietnamese a leading "đến" reads as travelling there (see #193).
+            translated[tail] = re.sub(r'^\s*đến\s+', 'làm việc tại ', translated[tail])
         if tail in translated:
             value = prefix.display(translated[tail])
             if facts_preserved(field.text, value):

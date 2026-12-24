@@ -16,6 +16,7 @@ from utils.listing_version import mark_listings_changed
 
 HANOI = "/?country=VN&job=172036"
 TITLE = "Senior Public Diplomacy Officer"
+IN_VIETNAM = {"CF-IPCountry": "VN"}
 REFERRAL = "&utm_source=dav_alumni&utm_medium=referral&utm_campaign=hanoi_jobs"
 GUINEA = ("https://www.eeas.europa.eu/delegations/guinea/stage-subventionne-pour-jeunes-diplomes-"
           "au-sein-de-la-delegation-de-lue-en-republique-de-guinee_en")
@@ -52,11 +53,8 @@ def isolate(context, origin):
 
 
 def accept(page, target):
+    # Guests browse without a separate agreement page. The Terms are accepted at signup.
     page.goto(target)
-    expect(page.get_by_role("checkbox")).not_to_be_checked()
-    expect(page.locator(".job-card, .job-facts")).to_have_count(0)
-    page.get_by_role("checkbox").check()
-    page.locator('button[value="accept"]').click()
     expect(page).to_have_url(target)
 
 
@@ -70,13 +68,14 @@ def unavailable(page, target):
 
 
 def publisher(browser, origin, app):
+    # A visitor in Vietnam, where job seeker signup is closed, applies on the publisher's site.
     with browser.new_context(locale="vi-VN", viewport={"width": 360, "height": 640},
-                             is_mobile=True, has_touch=True) as context:
+                             is_mobile=True, has_touch=True, extra_http_headers=IN_VIETNAM) as context:
         isolate(context, origin)
         page = context.new_page()
         signals = []
         page.on("response", lambda res: signals.append((urlsplit(res.url).path, res.status)) if EVENTS in res.url else None)
-        assert context.request.get(origin + "/api/jobs/172036").status == 428
+        assert context.request.get(origin + "/api/jobs/172036").status == 200
         with page.expect_response(lambda res: urlsplit(res.url).path == "/api/jobs/172036") as detail:
             accept(page, origin + HANOI)
         listing = detail.value.json()
@@ -148,8 +147,9 @@ def publisher(browser, origin, app):
 
     for suffix, placement in ((REFERRAL, "dav-alumni"), (REFERRAL + "&ijb_test=1", "test-dav-alumni"),
                               (REFERRAL.replace("dav_alumni", "other"), None)):
-        with browser.new_context(locale="en-US") as context:
+        with browser.new_context(locale="en-US", extra_http_headers=IN_VIETNAM) as context:
             isolate(context, origin)
+            context.add_cookies([{"name": "ijoboard.language", "value": "en", "url": origin}])
             page = context.new_page()
             signals = []
             page.on("response", lambda res: signals.append(urlsplit(res.url).path) if EVENTS in res.url else None)
@@ -171,7 +171,8 @@ def publisher(browser, origin, app):
             assert sorted(signals) == sorted(expected), signals
     print("Alumni referral, separate operator checks and unknown source exclusion passed.")
 
-    with browser.new_context(locale="fr-FR") as context:
+    # A visitor in France, where job seeker signup is closed, applies on the publisher's site.
+    with browser.new_context(locale="fr-FR", extra_http_headers={"CF-IPCountry": "FR"}) as context:
         isolate(context, origin)
         page = context.new_page()
         accept(page, origin + "/?country=GN&job=177238")
@@ -205,7 +206,8 @@ def stale_links(browser, origin, app):
         expect(modal.get_by_role("alert")).to_have_text("Job details could not be loaded.")
         page.unroute("**/api/jobs/172036?*")
         modal.get_by_role("button", name="Try again").click()
-        expect(modal.locator("a.primary-button")).to_have_attribute("href", APPLY)
+        # A guest outside the closed signup regions sees the account step before the employer link.
+        expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
         page.unroute("**/api/listing-version")
         with app.app_context():
             db.session.get(Job, 172036).origin.active = False
@@ -268,12 +270,14 @@ def direct(browser, origin, app):
         accept(page, link)
         modal = page.get_by_role("dialog")
         expect(modal.locator("h2")).to_have_text(active["title"])
-        expect(modal.get_by_role("button", name="Log in to apply")).to_be_visible()
+        expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
+        # A first-time applicant is offered signup first; existing accounts can still log in.
+        expect(modal.get_by_role("button", name="Already have an account? Log in")).to_be_visible()
         expect(modal.locator("a.primary-button")).to_have_count(0)
         modal.get_by_role("button", name="Copy job link").click()
         expect(modal.get_by_role("textbox")).to_have_value(link)
         page.reload()
-        expect(modal.get_by_role("button", name="Log in to apply")).to_be_visible()
+        expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
         unavailable(page, origin + "/?country=CA&job=" + private["id"])
         expect(page.locator("body")).not_to_contain_text(private["title"])
         assert api.post("/api/placements/" + order["id"] + "/close", headers=headers).status_code == 200
@@ -324,7 +328,7 @@ def refund(browser, origin, app):
                     accept(page, saved)
                     modal = page.get_by_role("dialog")
                     expect(modal.locator("h2")).to_have_text(order["title"])
-                    expect(modal.get_by_role("button", name="Log in to apply")).to_be_visible()
+                    expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
                 else:
                     unavailable(page, saved)
             expect(page).to_have_url(saved)

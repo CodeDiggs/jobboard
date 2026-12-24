@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, ready_applicant
 from app import create_app
 from extensions import db
 from models import JobDeadline, SourcePublication, SourceRefresh
@@ -240,7 +240,8 @@ class PublisherUpdatesTests(unittest.TestCase):
             publish_snapshot("werkenstages", rows, time.time_ns())
         client = agreed_client(app)
         first, = client.get("/api/jobs?country=MZ&page=1").json["jobs"]
-        detail = client.get(f"/api/jobs/{first['id']}").json
+        with ready_applicant():
+            detail = client.get(f"/api/jobs/{first['id']}").json
         self.assertEqual((detail["country"], detail["application_method"], detail["apply_url"]),
                          ("Mozambique", "publisher", url))
         self.assertIn("Dutch nationality", detail["description"])
@@ -273,7 +274,7 @@ class PublisherUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             queensland.parse_card(card("Education", "Wide Bay", "https://example.org/jobs/QLD-123"), "Education", 0)
 
-    def test_euskadi_guest_can_follow_the_original_application_without_signing_in(self):
+    def test_euskadi_applicant_follows_the_original_application_after_signing_in(self):
         app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:", "PUBLIC_PREVIEW": False})
         target = "https://www.visesa.euskadi.eus/empleo_publico/tecnicoa-del-area-juridica/webvis00-result/es/"
         item = {"id": "legal", "title": "Técnico/a del área jurídica", "country": "Spain",
@@ -282,7 +283,10 @@ class PublisherUpdatesTests(unittest.TestCase):
             publish_snapshot("euskadiope", [item], 1)
         client = agreed_client(app)
         jobs = client.get("/api/jobs?country=ES&page=1").get_json()["jobs"]
-        detail = client.get(f"/api/jobs/{jobs[0]['id']}").get_json()
+        guest = client.get(f"/api/jobs/{jobs[0]['id']}").get_json()
+        self.assertEqual((guest["application_method"], guest["apply_url"], guest["apply_gate"]), ("publisher", None, "account_resume"))
+        with ready_applicant():
+            detail = client.get(f"/api/jobs/{jobs[0]['id']}").get_json()
         self.assertEqual((detail["application_method"], detail["apply_url"]), ("publisher", target))
 
     def test_queensland_recovers_cards_after_a_broken_closing_list_tag(self):

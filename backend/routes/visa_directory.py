@@ -1,5 +1,6 @@
 """Local, read-only visa pages and a public standards-based subscription."""
 import json
+import time
 import unicodedata
 from datetime import datetime, timezone
 from xml.etree import ElementTree as ET
@@ -9,7 +10,7 @@ from flask import Blueprint, Response, abort, current_app, redirect, request, ur
 from utils.countries import COUNTRIES, find_country
 from utils.reader_pages import reader_content_policy
 from utils.site_language import CATALOGS, COOKIE, LANGUAGES, formatting_locale, reading_language, ui_text
-from utils.visa_monitor import GUIDES, read_public_state
+from utils.visa_monitor import GUIDES, origin_holds, origin_of, read_public_state
 from utils.visa_release import release_edition
 
 visa = Blueprint("visa", __name__)
@@ -43,16 +44,25 @@ def records(state, country=None):
                   key=lambda item: (item["published"], item["id"]), reverse=True)
 
 
-def guide_status(code, state):
+def guide_status(code, state, holds=None):
     guide = GUIDES.get(code)
     if not guide:
         return {"status": "pending", "last_success": None, "sources": []}
+    if holds is None:
+        holds = origin_holds(state, time.time())
     sources = [dict(source, **{k: v for k, v in state["sources"].get(source["id"], {}).items()
                              if k in ("last_success", "last_attempt", "status", "error")})
                for source in guide["sources"]]
     for source in sources:
         if source.get("monitoring") == "manual":
             source["status"] = "manual"
+        elif hold := holds.get(origin_of(source["url"])):
+            # Preserve the manifest and actual attempt dates. Even a previously
+            # successful sibling requires manual verification during a pause.
+            resume = ("Access needs review before checks can resume." if hold["until"] is None
+                      else "The monitor will wait for the retry interval to end.")
+            source.update(status="manual", origin_hold=hold,
+                          monitoring_reason=f"Automatic checks paused after {hold['reason']} on this site. {resume}")
     successes = [s.get("last_success") for s in sources]
     statuses = {s.get("status", "never") for s in sources}
     status = next((s for s in ("failed", "review", "manual", "never") if s in statuses), "checking")
@@ -68,13 +78,14 @@ def page(mode, *, code=None, q="", country=None):
     except (OSError, ValueError):
         current_app.logger.exception("Visa monitoring state unavailable")
         abort(503)
+    holds = origin_holds(state, time.time())
     destinations = []
     for item in COUNTRIES.values():
         name = country_name(item.code, language)
         if q and not any(search_key(q) in search_key(n) for n in (name, item.code, *item.aliases)):
             continue
         destinations.append({"code": item.code, "name": name, "verified": item.code in GUIDES,
-                             **guide_status(item.code, state)})
+                             **guide_status(item.code, state, holds)})
     destinations.sort(key=lambda item: item["name"].casefold())
     guide = GUIDES.get(code)
     claims = []
@@ -98,10 +109,10 @@ def page(mode, *, code=None, q="", country=None):
                          languages=LANGUAGES, choice=reader.choice, automatic=reader.automatic,
                          t=lambda key, **values: ui_text(language, key, **values),
                          destinations=destinations, code=code, q=q, country=country, guide=guide,
-                         claims=claims, status=guide_status(code, state) if code else None,
+                         claims=claims, status=guide_status(code, state, holds) if code else None,
                          updates=updates, country_name=lambda c: country_name(c, language),
                          verified_count=len(GUIDES), total=len(COUNTRIES),
-                         monitored_count=sum(guide_status(c, state)["status"] == "checking" for c in GUIDES),
+                         monitored_count=sum(guide_status(c, state, holds)["status"] == "checking" for c in GUIDES),
                          request=request), mimetype="text/html")
     response.headers["Content-Language"] = language
     response.headers["Referrer-Policy"] = "no-referrer"
@@ -150,9 +161,10 @@ def choose_language():
 @visa.get("/api/visa-directory")
 def coverage():
     state = read_public_state(current_app)
+    holds = origin_holds(state, time.time())
     return {"total": len(COUNTRIES), "verified": len(GUIDES),
             "destinations": [{"code": code, "name": c.name, "verified": code in GUIDES,
-                              **guide_status(code, state)} for code, c in sorted(COUNTRIES.items())],
+                              **guide_status(code, state, holds)} for code, c in sorted(COUNTRIES.items())],
             "published": len(state["updates"])}
 
 

@@ -292,7 +292,7 @@ def check_search_return(page, origin, language, receipt):
     title.click()
     dialog = page.get_by_role("dialog")
     expect(dialog.locator("h2")).to_have_text("CA-0001")
-    expect(dialog.get_by_role("button", name=ui_text(language, "Log in to apply"), exact=True)).to_be_visible()
+    expect(dialog.get_by_role("button", name=ui_text(language, "Create a free account to apply"), exact=True)).to_be_visible()
     dialog.get_by_role("button", name=ui_text(language, "Close"), exact=True).click()
     expect(page).to_have_url(results)
     open_document(page, page.locator(".workspace-header a[href='/faq']"), origin + "/faq", language)
@@ -310,13 +310,12 @@ def exercise_guest(context, origin, language, scheme):
     assert response.status == 200 and response.headers["content-language"] == language
     check_guide(page, language, scheme)
 
-    # A public guide, a language choice and reading terms cannot grant assent.
-    assert context.request.get(origin + "/api/jobs").status == 428
+    # Guests browse without an agreement wall. A public guide, a language choice
+    # and reading terms still record no assent.
+    assert context.request.get(origin + "/api/jobs").status == 200
     for path in ("/", "/boards/visas", "/boards/visas/updates", "/?view=account", "/?view=employer"):
         result = context.request.get(origin + path, max_redirects=0)
-        assert result.status == 303, (language, path, result.status)
-        target = urlsplit(result.headers["location"])
-        assert target.path == "/agreement" and parse_qs(target.query)["next"] == [path]
+        assert result.status == 200, (language, path, result.status)
     open_document(page, page.locator(".faq-notice a[href='/terms']"), origin + "/terms", language)
     expect(page.locator("html")).to_have_attribute("lang", language)
     expect(page.locator("h1")).to_have_text(TERMS[language]["title"])
@@ -325,15 +324,10 @@ def exercise_guest(context, origin, language, scheme):
     assert cookie(context, RECEIPT) is None
     assert not context.request.get(origin + "/agreement/status").json()["accepted"]
 
-    page.locator(".faq-actions a[href='/']").click()
-    expect(page.get_by_role("dialog")).to_be_visible()
-    expect(page.locator("html")).to_have_attribute("lang", language)
-    page.get_by_role("checkbox").check()
-    accept = page.get_by_role("button", name=TERMS[language]["accept"], exact=True)
-    open_document(page, accept, origin + "/", language)
+    open_document(page, page.locator(".faq-actions a[href='/']"), origin + "/", language)
     check_board(page, language, "International Job Board")
     receipt = cookie(context, RECEIPT)
-    assert receipt and context.request.get(origin + "/agreement/status").json()["accepted"]
+    assert receipt is None and not context.request.get(origin + "/agreement/status").json()["accepted"]
     page.locator(".workspace-header a[href='/faq']").click()
     check_faq(page, language)
 
@@ -373,8 +367,8 @@ def exercise_account(browser, origin, app):
     with browser.new_context(locale="en-US") as context:
         page = context.new_page()
         login(page, origin, "/", "faq-fixture@example.invalid", password)
+        # Signing in no longer depends on a visitor receipt; whatever the browser holds stays unchanged.
         receipt = cookie(context, RECEIPT)
-        assert receipt
         for language in LANGUAGES:
             page.locator("select.language-choice").select_option(language)
             link = page.locator(".workspace-header a[href='/faq']")
@@ -389,10 +383,31 @@ def exercise_account(browser, origin, app):
             assert cookie(context, RECEIPT) == receipt
 
 
+def exercise_zoom_reflow(browser, origin):
+    # 200% zoom on a 360px phone is a 180px CSS viewport. Nothing may need sideways scrolling (WCAG 1.4.10).
+    for language in LANGUAGES:
+        with browser.new_context(viewport={"width": 180, "height": 320}, device_scale_factor=2) as context:
+            page = context.new_page()
+            page.goto(origin + f"/faq?lang={language}")
+            page.evaluate("() => document.querySelectorAll('details').forEach(d => d.open = true)")
+            wide = page.evaluate("""() => { const w = document.documentElement.clientWidth;
+                return [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect();
+                    return r.width && (r.right > w + 1 || r.left < -1); }).map(e => e.tagName + ' ' + (e.innerText || '').slice(0, 30)); }""")
+            assert not wide, (language, wide)
+            # Content can spill out of a box that itself fits, so also name boxes whose content is wider than they are.
+            spill = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(e =>
+                e.clientWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === 'visible')
+                .map(e => e.tagName + '.' + e.className + ' ' + e.scrollWidth + '>' + e.clientWidth + ' ' + (e.innerText || '').slice(0, 30))""")
+            sizes = page.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+            assert sizes[0] <= sizes[1], (language, sizes, spill)
+    print(f"FAQ reflows at 200% zoom on a 360px phone: {len(LANGUAGES)} languages", flush=True)
+
+
 def exercise(browser, origin, app):
     assert set(SAMPLES) == set(LANGUAGES)
     seed_search(app)
     exercise_system_only(browser, origin)
+    exercise_zoom_reflow(browser, origin)
     for width, height, scheme in ((320, 740, "light"), (1280, 900, "dark")):
         for language in LANGUAGES:
             with browser.new_context(viewport={"width": width, "height": height},

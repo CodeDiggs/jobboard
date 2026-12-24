@@ -15,9 +15,15 @@ def post_worker_init(worker):
     from utils.live_board import LiveBoard
     app = worker.asgi
     worker.asgi = LiveBoard(app, worker_running=lambda: worker.alive)
+    if os.environ.get("JOBBOARD_ENV") == "production":
+        # Warning level: production has no logging setup and drops INFO.
+        from utils.listing_translation import memory_report
+        app.logger.warning("Translation memory check: %s", memory_report())
     if os.environ.get("JOBBOARD_ENV") == "production" and not app.config.get("PUBLIC_PREVIEW"):
         from utils.visa_monitor import run_loop as run_visa_monitor
         Thread(target=run_visa_monitor, args=(app,), daemon=True, name="visa-monitor").start()
+        from utils.database_backup import run_loop as run_backups
+        Thread(target=run_backups, args=(app,), daemon=True, name="database-backup").start()
     if os.environ.get("JOBBOARD_REFRESH_OPEN", "").lower() == "true":
         from extensions import db
         from routes.workinbelize_website import run_loop as run_belize

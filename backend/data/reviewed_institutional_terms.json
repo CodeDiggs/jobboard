@@ -35,6 +35,30 @@
       "ja": "政治・報道・広報課",
       "zh-Hans": "政治、新闻与信息科",
       "zh-Hant": "政治、新聞與資訊組"
+    },
+    "political": {
+      "en": "Political Section",
+      "cs": "Politické oddělení",
+      "de": "Politische Abteilung",
+      "es": "Sección Política",
+      "fr": "Section politique",
+      "ms": "Bahagian Politik",
+      "vi": "Ban Chính trị",
+      "ja": "政治課",
+      "zh-Hans": "政治科",
+      "zh-Hant": "政治組"
+    },
+    "finance and contracts and audit": {
+      "en": "Finance, Contracts and Audit Section",
+      "cs": "Oddělení financí, smluv a auditu",
+      "de": "Abteilung Finanzen, Verträge und Audit",
+      "es": "Sección de Finanzas, Contratos y Auditoría",
+      "fr": "Section des finances, des contrats et de l’audit",
+      "ms": "Bahagian Kewangan, Kontrak dan Audit",
+      "vi": "Ban Tài chính, Hợp đồng và Kiểm toán",
+      "ja": "財務・契約・監査課",
+      "zh-Hans": "财务、合同与审计科",
+      "zh-Hant": "財務、合約與審計組"
     }
   },
   "secretary": {
@@ -112,5 +136,55 @@
       "zh-Hans": "可再生能源",
       "zh-Hant": "再生能源"
     }
+  },
+  "roles": {
+    "political officer": {
+      "en": "Political Officer",
+      "cs": "Referent pro politické záležitosti",
+      "de": "Referent für politische Angelegenheiten",
+      "es": "Oficial de asuntos políticos",
+      "fr": "Chargé des affaires politiques",
+      "ms": "Pegawai hal ehwal politik",
+      "vi": "Chuyên viên chính trị",
+      "ja": "政治担当官",
+      "zh-Hans": "政治事务专员",
+      "zh-Hant": "政治事務專員"
+    },
+    "budget and accounts officer": {
+      "en": "Budget and Accounts Officer",
+      "cs": "Referent pro rozpočet a účetnictví",
+      "de": "Referent für Haushalt und Rechnungswesen",
+      "es": "Oficial de presupuesto y contabilidad",
+      "fr": "Chargé du budget et de la comptabilité",
+      "ms": "Pegawai belanjawan dan akaun",
+      "vi": "Chuyên viên ngân sách và kế toán",
+      "ja": "予算・会計担当官",
+      "zh-Hans": "预算与会计专员",
+      "zh-Hant": "預算與會計專員"
+    }
+  },
+  "local_agent": {
+    "en": null,
+    "cs": "{role} – místní zaměstnanec, skupina {grade}",
+    "de": "{role} – Ortskraft, Funktionsgruppe {grade}",
+    "es": "{role} – Agente local, grupo {grade}",
+    "fr": "{role} – Agent local, groupe {grade}",
+    "ms": "{role} – Kakitangan tempatan, kumpulan {grade}",
+    "vi": "{role} – Nhân viên địa phương, nhóm {grade}",
+    "ja": "{role}（現地職員・グループ{grade}）",
+    "zh-Hans": "{role}（当地雇员，第{grade}组）",
+    "zh-Hant": "{role}（當地雇員，第{grade}組）"
+  },
+  "position_number": {
+    "en": "Job position number {number}",
+    "cs": "Číslo pozice {number}",
+    "de": "Stellennummer {number}",
+    "es": "Puesto n.º {number}",
+    "fr": "Poste n° {number}",
+    "ms": "Nombor jawatan {number}",
+    "vi": "Mã vị trí {number}",
+    "ja": "職位番号{number}",
+    "zh-Hans": "职位编号 {number}",
+    "zh-Hant": "職位編號 {number}"
   }
 }

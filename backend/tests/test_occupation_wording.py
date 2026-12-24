@@ -344,6 +344,147 @@ class OccupationWordingTests(unittest.TestCase):
         self.assertEqual(''.join(parts), mixed)
         self.assertIn('Allmänt, bl.a. om tjänsten.', parts)
 
+    def test_eeas_country_placements_on_cards_and_details(self):
+        # Source titles captured before expiry. The shorter heading does not
+        # say anything about funding, the applicant's degree or two vacancies.
+        guinean = "Stage subventionné pour jeunes diplômés au sein de la Délégation de l’UE en République de Guinée"
+        cabo = "Trainee at the Political, Press and Information section of the EU Delegation to Cabo Verde"
+        terms = {
+            "en": ("Funded traineeship for young graduates", "Republic of Guinea", "Trainee at", "Cabo Verde", "Press"),
+            "cs": ("Financovaná stáž", "Guinejské republice", "Stážista", "Kapverdách", "tisk"),
+            "de": ("Gefördertes Praktikum", "Republik Guinea", "Praktikant", "Cabo Verde", "Presse"),
+            "es": ("prácticas con financiación", "República de Guinea", "Persona en prácticas", "Cabo Verde", "Prensa"),
+            "fr": ("Stage subventionné", "République de Guinée", "Stagiaire", "Cap-Vert", "presse"),
+            "ms": ("latihan amali yang dibiayai", "Republik Guinea", "Pelatih", "Cabo Verde", "Akhbar"),
+            "vi": ("thực tập có tài trợ", "tại Cộng hòa Guinea", "Thực tập sinh", "tại Cabo Verde", "Báo chí"),
+            "ja": ("助成金付き", "ギニア共和国", "研修生", "カーボベルデ", "報道"),
+            "zh-Hans": ("提供资助", "几内亚共和国", "实习生", "佛得角", "新闻"),
+            "zh-Hant": ("提供補助", "幾內亞共和國", "實習生", "維德角", "新聞"),
+        }
+        expected_vi = {
+            "eeasgn": "Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp – "
+                      "Phái đoàn Liên minh châu Âu tại Cộng hòa Guinea",
+            "eeascv": "Thực tập sinh – Ban Chính trị, Báo chí và Thông tin, Phái đoàn Liên minh châu Âu tại Cabo Verde",
+        }
+        self.assertEqual(set(terms), set(LANGUAGES))
+        with patch.object(listing_translation, "translations_for", return_value={}) as remote, \
+                patch.object(listing_translation, "local_translations", return_value={}) as local:
+            for source, title, original in (("eeasgn", guinean, "fr"), ("eeascv", cabo, "en")):
+                for lang, markers in terms.items():
+                    for summary in (True, False):
+                        with self.subTest(source=source, lang=lang, summary=summary):
+                            row = dict(source=source, title=title, apply_url="https://example.org/" + source,
+                                       application_method="publisher")
+                            before = row.copy()
+                            listing_translation.translate_listings([row], lang, summary=summary)
+                            self.assertEqual({k: row[k] for k in before}, before)
+                            outcome = row["translation"]
+                            self.assertTrue(outcome["reviewed"] and outcome["complete"])
+                            self.assertFalse(outcome["missing"])
+                            self.assertEqual("title" in outcome["fields"], lang != original)
+                            result = outcome["fields"].get("title", title)
+                            self.assertTrue(facts_preserved(title, result))
+                            for term in (markers[:2] if source == "eeasgn" else markers[2:]):
+                                self.assertIn(term, result)
+                            if source == "eeascv":
+                                self.assertNotIn(markers[0], result)
+                            if lang == "vi":
+                                self.assertEqual(result, expected_vi[source])
+            self.assertFalse(any(c.args[0] for c in remote.call_args_list + local.call_args_list))
+
+    def test_eeas_country_title_variants_and_independent_department(self):
+        french = "Stage subventionné pour jeunes diplômés au sein de la Délégation de l'Union européenne en Norvège"
+        english = "Trainee at the Trade & Agriculture Section of the European Union Delegation in Cuba"
+        for source, title, extracted in (
+                ("eeasno", normalize("NFD", french), "tại Na Uy"),
+                ("eeascu", english.replace(" ", "\u00a0"), "Ban Thương mại và Nông nghiệp, Phái đoàn Liên minh châu Âu tại Cuba")):
+            field = listing_field({"source": source, "title": title}, "title")
+            self.assertIn(extracted, fixed_translation(field, "vi"))
+            for lang in LANGUAGES:
+                self.assertIsNotNone(fixed_translation(field, lang), lang)
+        self.assertEqual(fixed_translation(listing_field({"source": "eeasno", "title": french}, "title"), "fr"), french)
+
+    def test_eeas_unverified_place_travel_and_qualifiers_are_not_rewritten(self):
+        french = "Stage subventionné pour jeunes diplômés au sein de la Délégation de l’UE en République de Guinée"
+        english = "Trainee at the Political, Press and Information section of the EU Delegation to Cabo Verde"
+        controls = (
+            ("eeascv", "Travel to Cabo Verde for a meeting at the EU Delegation"),
+            ("eeasgn", "La délégation se rend en République de Guinée"),
+            ("eeascv", english.replace("Trainee", "Travel")),
+            ("eeascv", english.replace("Cabo Verde", "Unknown host")),
+            ("eeascv", english.replace("Cabo Verde", "Cuba")),
+            ("eeascv", english.replace("Political, Press and Information", "Unknown")),
+            ("eeascv", english.replace("section", "section (acting)")),
+            ("eeascv", english + " and Senegal"),
+            ("eeascv", english + " – unpaid option"),
+            ("eeasgn", french + " (six mois)"),
+            ("eeasgn", french.replace("subventionné", "non subventionné")),
+            ("eeasgn", french.replace("Guinée", "Guinée équatoriale")),
+            ("eeasgn", french.replace("en République", "vers la République")),
+            ("eeasno", french), ("eeaswto", english), ("local", english), ("local", french),
+        )
+        for source, title in controls:
+            field = listing_field({"source": source, "title": title}, "title")
+            for lang in LANGUAGES:
+                with self.subTest(source=source, title=title, lang=lang):
+                    self.assertIsNone(fixed_translation(field, lang))
+
+    def test_eeas_title_does_not_mark_untranslated_conditions_complete(self):
+        # Synthetic source details exercise partial translation without
+        # creating a second vacancy or claiming to have translated the body.
+        examples = (
+            ("eeasgn", "Stage subventionné pour jeunes diplômés au sein de la Délégation de l’UE en République de Guinée",
+             "Nationalité guinéenne requise, allocation mensuelle."),
+            ("eeascv", "Trainee at the Political, Press and Information section of the EU Delegation to Cabo Verde",
+             "One funded placement, possible starts 2027-04-01 or 2027-10-01."),
+        )
+        with patch.object(listing_translation, "translations_for", return_value={}), \
+                patch.object(listing_translation, "local_translations", return_value={}):
+            for source, title, body in examples:
+                row = dict(source=source, title=title, description=body, apply_url="https://example.org/" + source)
+                before = row.copy()
+                listings = listing_translation.translate_listings([row], "vi")
+                self.assertEqual(len(listings), 1)
+                self.assertEqual({k: row[k] for k in before}, before)
+                status = row["translation"]
+                self.assertFalse(status["complete"])
+                self.assertEqual(status["missing"], ["description"])
+                self.assertEqual(set(status["fields"]), {"title"})
+
+    def test_eeas_grant_summary_requires_explicit_citizenship_and_monthly_support(self):
+        body = "Stage réservé aux citoyens guinéens. Une subvention mensuelle est prévue."
+        markers = {
+            "en": ("only to Guinean citizens", "monthly grant"),
+            "cs": ("pouze občanům Guineje", "měsíčním příspěvkem"),
+            "de": ("Nur Personen mit guineischer Staatsangehörigkeit", "monatlicher Zuschuss"),
+            "es": ("reservadas a personas con nacionalidad guineana", "ayuda mensual"),
+            "fr": ("réservé aux citoyens guinéens", "subvention mensuelle"),
+            "ms": ("hanya terbuka kepada warganegara Guinea", "elaun bulanan"),
+            "vi": ("chỉ dành cho công dân Guinea", "trợ cấp hằng tháng"),
+            "ja": ("ギニア国籍の方に限られます", "毎月、助成金"),
+            "zh-Hans": ("仅限几内亚公民", "每月提供补助"),
+            "zh-Hant": ("僅限幾內亞公民", "每月提供補助"),
+        }
+        field = listing_field({"source": "eeasgn", "description": body}, "description")
+        self.assertEqual(set(markers), set(LANGUAGES))
+        for lang, checks in markers.items():
+            rendered = fixed_translation(field, lang)
+            for part in checks:
+                self.assertIn(part, rendered)
+            self.assertTrue(facts_preserved(body, rendered))
+            self.assertEqual(fixed_translation(field._replace(text=normalize("NFD", body)), lang),
+                             normalize("NFD", body) if lang == "fr" else rendered)
+        self.assertEqual(fixed_translation(field, "fr"), body)
+        self.assertIn("công dân Cuba", fixed_translation(
+            field._replace(source="eeascu", text=body.replace("guinéens", "cubains")), "vi"))
+        for other in ("local", "eeascv", "eeaswto"):
+            self.assertIsNone(fixed_translation(field._replace(source=other), "vi"))
+        for text in (body.replace("guinéens", "cubains"), body.replace("citoyens", "résidents"),
+                     body.replace("mensuelle", "annuelle"), body.replace("subvention", "rémunération"),
+                     body.replace("est prévue", "n’est pas prévue"), body + " Sous conditions.",
+                     body.replace("mensuelle", "mensuelle de 500 EUR"), body.split(".")[0] + "."):
+            self.assertIsNone(fixed_translation(field._replace(text=text), "vi"), text)
+
     def test_eeas_funded_placements_name_the_host_mission_in_vietnamese(self):
         original = "Funded traineeship for young graduates at the EU Delegation to "
         heading = "Chương trình thực tập có tài trợ dành cho người mới tốt nghiệp – Phái đoàn Liên minh châu Âu tại "
@@ -428,6 +569,81 @@ class OccupationWordingTests(unittest.TestCase):
             self.assertIsNone(institutional_section_title(field, 'vi'), original)
         self.assertIsNone(institutional_section_title(
             listing_field({'source': 'eeasus', 'description': examples[1][1]}, 'description'), 'vi'))
+
+    def test_eeas_political_section_and_local_agent_grades(self):
+        # Live EEAS titles on December 23, 2026: Washington 211648 showed
+        # "Nhân viên chính trị trong bộ phận chính trị" and Moldova 197136
+        # rendered Local Agent as "đại lý" (a sales agent or dealer).
+        examples = (
+            ('eeasus', 'Political Officer in the Political Section', 'Chuyên viên chính trị tại Ban Chính trị'),
+            ('eeascu', 'Secretary in the Political Section', 'Thư ký tại Ban Chính trị'),
+            ('eeasmd', 'SECRETARY - LOCAL AGENT GROUP III', 'Thư ký – Nhân viên địa phương, nhóm III'),
+            ('eeasus', 'Political Officer – Local Agent Group I', 'Chuyên viên chính trị – Nhân viên địa phương, nhóm I'),
+        )
+        with Flask(__name__).app_context():
+            for source, original, expected in examples:
+                field = listing_field({'source': source, 'title': original}, 'title')
+                self.assertEqual(fixed_translation(field, 'vi'), expected, original)
+                self.assertEqual(fixed_translation(field, 'en'), original)
+                for lang in LANGUAGES:
+                    rendered = fixed_translation(field, lang)
+                    self.assertIsNotNone(rendered, (lang, original))
+                    self.assertTrue(facts_preserved(original, rendered), (lang, rendered))
+                    if lang != 'en':
+                        self.assertNotIn('LOCAL AGENT', rendered.upper())
+                        self.assertNotIn('Political', rendered)
+                    if 'GROUP' in original.upper():
+                        self.assertIn(original.split()[-1].upper(), rendered)
+                row = {'source': source, 'title': original}
+                listing_translation.translate_listings([row], 'vi')
+                self.assertEqual(row['title'], original)
+                self.assertEqual(row['translation']['fields']['title'], expected)
+                self.assertTrue(row['translation']['complete'] and row['translation']['reviewed'])
+                self.assertNotIn('đại lý', expected)
+            for source, original in (
+                    ('local', 'Political Officer'),
+                    ('local', 'SECRETARY - LOCAL AGENT GROUP III'),
+                    ('eeasus', 'Political Officer'),
+                    ('eeasus', 'Political Officer in the Unreviewed Section'),
+                    ('eeasmd', 'SECRETARY - LOCAL AGENT GROUP VII'),
+                    ('eeasmd', 'SECRETARY - LOCAL AGENT GROUP III (temporary)'),
+                    ('eeasmd', 'UNKNOWN ROLE - LOCAL AGENT GROUP III'),
+                    ('eeasmd', 'SECRETARY OR DRIVER - LOCAL AGENT GROUP III'),
+                    ('eeasmd', 'Travel agent - Local Agent Group II'),
+                    # The long Jordan form is reviewed only with a reviewed role and unit.
+                    ('eeasjo', 'BUDGET AND ACCOUNTS OFFICER LOCAL AGENT GROUP I JOB POSITION NUMBER 231201'
+                               '– PROCUREMENT SECTION'),
+                    ('eeasjo', 'CHAUFFEUR MECHANIC LOCAL AGENT GROUP I JOB POSITION NUMBER 231201'
+                               '– FINANCE AND CONTRACTS AND AUDIT SECTION'),
+            ):
+                field = listing_field({'source': source, 'title': original}, 'title')
+                with self.subTest(source=source, original=original):
+                    self.assertIsNone(fixed_translation(field, 'vi'))
+
+    def test_reviewed_short_swedish_care_titles(self):
+        with Flask(__name__).app_context():
+            for title, expected in (
+                    ('Specialistundersköterska till Boken', 'Phụ tá điều dưỡng chuyên khoa · till Boken'),
+                    ('Undersköterskor till vård- och omsorgsboende', 'Phụ tá điều dưỡng · Viện dưỡng lão')):
+                row = {'source': 'platsbanken', 'title': title}
+                with patch.object(listing_translation, 'translations_for', return_value={}), \
+                        patch.object(listing_translation, 'local_translations', return_value={}):
+                    listing_translation.translate_listings([row], 'vi')
+                self.assertEqual(row['translation']['fields']['title'], expected)
+                self.assertEqual(row['title'], title)
+
+    def test_swedish_till_destination_is_not_travel_in_vietnamese(self):
+        # Live: "Svetsare till laxfabrik i norra Norge" → "Thợ hàn · đến nhà máy cá hồi …".
+        row = {'source': 'platsbanken', 'title': 'Svetsare till laxfabrik i norra Norge'}
+        tail = 'đến nhà máy cá hồi ở miền bắc Na Uy'
+        with Flask(__name__).app_context(), \
+                patch.object(listing_translation, 'translations_for', return_value={}), \
+                patch.object(listing_translation, 'local_translations',
+                             side_effect=lambda fields, target, **_: {f: tail for f in fields if f.kind == 'title_qualifier'}):
+            listing_translation.translate_listings([row], 'vi')
+        rendered = row['translation']['fields']['title']
+        self.assertNotIn('đến', rendered)
+        self.assertIn('làm việc tại nhà máy cá hồi', rendered)
 
     def test_policy_portfolios_preserve_role_and_each_explicit_area(self):
         from utils.translation_text import policy_portfolio_title

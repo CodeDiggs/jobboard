@@ -20,6 +20,8 @@ from utils.mission_editions import EDITION_SOURCES, read_edition
 from utils.approved_apis import fetch_hkcivil, fetch_reliefweb
 from utils.french_diplomatic_jobs import fetch_diplomatic_jobs
 from utils.jinji_feed import fetch_jinji
+from utils.isle_of_man import fetch_isle_of_man
+from utils.irish_hse import fetch_irish_hse
 from utils.jersey import fetch_jersey
 from utils.edmonton import fetch_edmonton
 from utils.helsinki import fetch_helsinki
@@ -303,7 +305,7 @@ def source_rows(source, publish_progress=None):
         return fetch_island(CATALOG[source]["markets"][0])
     feeds = {"eeascivilposts": fetch_civil_posts, "werkenstages": fetch_embassy_internships, "irishhea": fetch_irish_hea, "qldeducation": fetch_queensland, "rcnbq": fetch_rcn,
              "platsbanken": fetch_platsbanken_jobs, "usajobs": fetch_usajobs, "jinji": fetch_jinji,
-             "jerseyjobs": fetch_jersey, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
+             "jerseyjobs": fetch_jersey, "iompublicservice": fetch_isle_of_man, "irishhse": fetch_irish_hse, "euskadiope": fetch_euskadi, "nycjobs": fetch_nyc, "nva": fetch_latvia, "uradprace": fetch_czechia,
              "drhfpnc": fetch_new_caledonia, "taiwanjobs": fetch_taiwan, "choisirpublic": fetch_france, "frdiplomatie": fetch_diplomatic_jobs, "edmonton": fetch_edmonton,
              "helsinkicity": fetch_helsinki, "icmr": fetch_icmr, "dfevacancies": fetch_teaching_vacancies,
              "eucareers": fetch_eu_careers, "spainexterior": fetch_spain_exterior, "carieremd": fetch_cariere, "karrierenrw": fetch_karriere_nrw}

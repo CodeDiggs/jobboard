@@ -110,7 +110,7 @@ def create_session(sessions, client, order, base):
     attempt = order.attempt
     meta = {"placement": order.id, "attempt": str(attempt)}
     line = {"currency": "usd", "unit_amount": order.amount,
-            "product_data": {"name": "CodeDiggs Job Board · " + PLANS[order.plan][0]}}
+            "product_data": {"name": "iJobBoard · " + PLANS[order.plan][0]}}
     common = {"mode": "payment", "client_reference_id": order.id, "metadata": meta,
               "success_url": base + "&checkout=return", "cancel_url": base + "&checkout=cancel"}
     options = {"idempotency_key": f"placement-{order.id}-{attempt}"}
@@ -334,10 +334,37 @@ def lock_payment(intent):
     return db.session.get(PlacementPayment, intent, populate_existing=True)
 
 
+def unmatched_reason(session):
+    """Why a paid confirmation matches no pending order, or None for a repeat of one already applied."""
+    key = session.get("client_reference_id")
+    order = db.session.get(Placement, key) if isinstance(key, str) and key else None
+    if order is None:
+        return "no order for the reference"
+    if order.session_id == session.get("id") and order.status != "pending":
+        return None  # A retried notification for a confirmation already applied.
+    if session_order(session) is None:
+        return "attempt, mode or session does not match"
+    if order.status != "pending":
+        return "order is " + order.status
+    if session.get("currency") != "usd" or session.get("amount_total") != order.amount:
+        return "amount or currency differs"
+    return "session status or payment reference missing"
+
+
+def warn_unmatched(session, reason):
+    # Identifiers only: no names, emails or card details reach the log.
+    if reason:
+        current_app.logger.warning("Paid checkout %s matched no order (%s). Reference %s, %s mode. Reconcile it in Stripe.",
+                                   session.get("id"), reason, session.get("client_reference_id"),
+                                   "live" if session.get("livemode") else "test")
+
+
 def fulfill(session):
     order = priced_pending_order(session, status="complete")
     intent = session.get("payment_intent")
     if not order or not isinstance(intent, str) or not intent or session.get("payment_status") != "paid":
+        if session.get("payment_status") == "paid":
+            warn_unmatched(session, unmatched_reason(session))
         return False
     payment = lock_payment(intent)
     now = int(time.time())
@@ -353,6 +380,7 @@ def fulfill(session):
         # Another transaction changed the attempt while we awaited the payment lock.
         # Do not commit an unlinked payment marker from this confirmation.
         db.session.rollback()
+        warn_unmatched(session, "attempt changed during confirmation")
         return False
     if status == "active":
         mark_listings_changed()

@@ -1,0 +1,14 @@
+{
+  "_note": "A specialty or unit after a reviewed role, in brackets or after a dash. Each entry is reviewed wording per language; \"keep\": true keeps the published spelling in every language (a statute or programme name).",
+  "title 32": {"keep": true},
+  "office automation": {"cs": "kancelářské aplikace", "de": "Büroautomation", "es": "ofimática", "fr": "bureautique", "ms": "automasi pejabat", "vi": "tin học văn phòng", "ja": "OA事務", "zh-Hans": "办公自动化", "zh-Hant": "辦公室自動化"},
+  "lifeguard": {"cs": "plavčík", "de": "Rettungsschwimmer", "es": "socorrista", "fr": "surveillant de baignade", "ms": "penyelamat lemas", "vi": "cứu hộ bơi lội", "ja": "ライフガード", "zh-Hans": "救生员", "zh-Hant": "救生員"},
+  "non teaching": {"cs": "nepedagogická pozice", "de": "ohne Lehrtätigkeit", "es": "no docente", "fr": "non enseignant", "ms": "bukan mengajar", "vi": "không giảng dạy", "ja": "教員以外", "zh-Hans": "非教学岗位", "zh-Hant": "非教學職位"},
+  "primary care": {"cs": "primární péče", "de": "Primärversorgung", "es": "atención primaria", "fr": "soins primaires", "ms": "penjagaan primer", "vi": "chăm sóc ban đầu", "ja": "プライマリケア", "zh-Hans": "初级保健", "zh-Hant": "基層醫療"},
+  "home based primary care": {"cs": "primární péče v domácnosti", "de": "häusliche Primärversorgung", "es": "atención primaria domiciliaria", "fr": "soins primaires à domicile", "ms": "penjagaan primer di rumah", "vi": "chăm sóc ban đầu tại nhà", "ja": "在宅プライマリケア", "zh-Hans": "居家初级保健", "zh-Hant": "居家基層醫療"},
+  "outpatient": {"cs": "ambulantní péče", "de": "ambulante Versorgung", "es": "consultas externas", "fr": "soins ambulatoires", "ms": "pesakit luar", "vi": "ngoại trú", "ja": "外来", "zh-Hans": "门诊", "zh-Hant": "門診"},
+  "dietetic": {"cs": "dietologie", "de": "Diätetik", "es": "dietética", "fr": "diététique", "ms": "dietetik", "vi": "dinh dưỡng", "ja": "栄養", "zh-Hans": "营养", "zh-Hant": "營養"},
+  "physical medicine & rehabilitation": {"cs": "rehabilitační a fyzikální medicína", "de": "Physikalische und Rehabilitative Medizin", "es": "medicina física y rehabilitación", "fr": "médecine physique et de réadaptation", "ms": "perubatan fizikal dan pemulihan", "vi": "y học vật lý và phục hồi chức năng", "ja": "リハビリテーション科", "zh-Hans": "物理医学与康复", "zh-Hant": "物理醫學與復健"},
+  "eyfs": {"cs": "předškolní stupeň (EYFS)", "de": "frühkindliche Stufe (EYFS)", "es": "educación infantil (EYFS)", "fr": "petite enfance (EYFS)", "ms": "peringkat awal kanak-kanak (EYFS)", "vi": "bậc mầm non (EYFS)", "ja": "幼児教育段階（EYFS）", "zh-Hans": "早期基础阶段（EYFS）", "zh-Hant": "早期基礎階段（EYFS）"},
+  "inclusion": {"cs": "inkluze", "de": "Inklusion", "es": "inclusión", "fr": "inclusion", "ms": "pendidikan inklusif", "vi": "giáo dục hòa nhập", "ja": "インクルージョン", "zh-Hans": "融合教育", "zh-Hant": "融合教育"}
+}

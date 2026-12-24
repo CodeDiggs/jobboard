@@ -15,7 +15,8 @@
       "guide": "Applicant guidance",
       "change": "Change language",
       "fallback": "",
-      "notice": "This guide is informational. It does not guarantee employment, sponsorship or immigration approval. The existing Terms of Use apply when using the job board."
+      "notice": "This guide is informational. It does not guarantee employment, sponsorship or immigration approval. The existing Terms of Use apply when using the job board.",
+      "privacy": "Privacy notice"
     },
     "vi": {
       "title": "Câu hỏi thường gặp",
@@ -32,7 +33,8 @@
       "guide": "Hướng dẫn ứng viên",
       "change": "Đổi ngôn ngữ",
       "fallback": "",
-      "notice": "Hướng dẫn này chỉ cung cấp thông tin, không bảo đảm có việc làm, được bảo lãnh visa hay được cơ quan di trú chấp thuận. Điều khoản sử dụng hiện hành áp dụng khi bạn dùng trang tuyển dụng."
+      "notice": "Hướng dẫn này chỉ cung cấp thông tin, không bảo đảm có việc làm, được bảo lãnh visa hay được cơ quan di trú chấp thuận. Điều khoản sử dụng hiện hành áp dụng khi bạn dùng trang tuyển dụng.",
+      "privacy": "Thông báo quyền riêng tư"
     },
     "es": {
       "title": "Preguntas frecuentes",
@@ -49,7 +51,8 @@
       "guide": "Guía para candidatos",
       "change": "Cambiar idioma",
       "fallback": "",
-      "notice": "Esta guía es informativa. No garantiza empleo, patrocinio ni aprobación de trámites migratorios. Las condiciones de uso vigentes se aplican al utilizar el portal de empleo."
+      "notice": "Esta guía es informativa. No garantiza empleo, patrocinio ni aprobación de trámites migratorios. Las condiciones de uso vigentes se aplican al utilizar el portal de empleo.",
+      "privacy": "Aviso de privacidad"
     },
     "fr": {
       "title": "Questions fréquentes",
@@ -66,7 +69,8 @@
       "guide": "Guide des candidats",
       "change": "Changer de langue",
       "fallback": "",
-      "notice": "Ce guide est informatif. Il ne garantit ni emploi, ni parrainage, ni acceptation d’une démarche d’immigration. Les conditions d’utilisation en vigueur s’appliquent à l’utilisation du site d’emploi."
+      "notice": "Ce guide est informatif. Il ne garantit ni emploi, ni parrainage, ni acceptation d’une démarche d’immigration. Les conditions d’utilisation en vigueur s’appliquent à l’utilisation du site d’emploi.",
+      "privacy": "Avis de confidentialité"
     },
     "de": {
       "title": "Häufig gestellte Fragen",
@@ -83,7 +87,8 @@
       "guide": "Leitfaden für Bewerber",
       "change": "Sprache ändern",
       "fallback": "",
-      "notice": "Dieser Leitfaden dient der Information. Er garantiert weder Beschäftigung noch Visumunterstützung oder eine Einwanderungsgenehmigung. Bei Nutzung der Jobbörse gelten die aktuellen Nutzungsbedingungen."
+      "notice": "Dieser Leitfaden dient der Information. Er garantiert weder Beschäftigung noch Visumunterstützung oder eine Einwanderungsgenehmigung. Bei Nutzung der Jobbörse gelten die aktuellen Nutzungsbedingungen.",
+      "privacy": "Datenschutzhinweis"
     },
     "cs": {
       "title": "Časté dotazy",
@@ -100,7 +105,8 @@
       "guide": "Příručka pro uchazeče",
       "change": "Změnit jazyk",
       "fallback": "",
-      "notice": "Tato příručka má informativní účel. Nezaručuje zaměstnání, podporu při získání víza ani imigrační schválení. Při užívání pracovního portálu platí aktuální podmínky užívání."
+      "notice": "Tato příručka má informativní účel. Nezaručuje zaměstnání, podporu při získání víza ani imigrační schválení. Při užívání pracovního portálu platí aktuální podmínky užívání.",
+      "privacy": "Zásady ochrany osobních údajů"
     },
     "ms": {
       "title": "Soalan lazim",
@@ -117,7 +123,8 @@
       "guide": "Panduan pemohon",
       "change": "Tukar bahasa",
       "fallback": "",
-      "notice": "Panduan ini untuk maklumat sahaja. Ia tidak menjamin pekerjaan, penajaan atau kelulusan imigresen. Terma Penggunaan semasa terpakai apabila menggunakan portal pekerjaan."
+      "notice": "Panduan ini untuk maklumat sahaja. Ia tidak menjamin pekerjaan, penajaan atau kelulusan imigresen. Terma Penggunaan semasa terpakai apabila menggunakan portal pekerjaan.",
+      "privacy": "Notis privasi"
     },
     "ja": {
       "title": "よくある質問",
@@ -134,7 +141,8 @@
       "guide": "求職者向けガイド",
       "change": "言語を変更",
       "fallback": "",
-      "notice": "このガイドは情報提供を目的としています。就職、ビザ取得支援、入国・在留手続きの承認を保証するものではありません。求人サイトの利用には現行の利用規約が適用されます。"
+      "notice": "このガイドは情報提供を目的としています。就職、ビザ取得支援、入国・在留手続きの承認を保証するものではありません。求人サイトの利用には現行の利用規約が適用されます。",
+      "privacy": "プライバシー通知"
     },
     "zh-Hans": {
       "title": "常见问题",
@@ -151,7 +159,8 @@
       "guide": "求职者指南",
       "change": "更改语言",
       "fallback": "",
-      "notice": "本指南仅供参考，不保证就业、签证担保或移民审批通过。使用招聘网站时适用现行使用条款。"
+      "notice": "本指南仅供参考，不保证就业、签证担保或移民审批通过。使用招聘网站时适用现行使用条款。",
+      "privacy": "隐私声明"
     },
     "zh-Hant": {
       "title": "常見問題",
@@ -168,7 +177,8 @@
       "guide": "求職者指南",
       "change": "變更語言",
       "fallback": "",
-      "notice": "本指南僅供參考，不保證就業、簽證擔保或移民核准。使用求職網站時適用現行使用條款。"
+      "notice": "本指南僅供參考，不保證就業、簽證擔保或移民核准。使用求職網站時適用現行使用條款。",
+      "privacy": "隱私權聲明"
     }
   },
   "fallbacks": {},
@@ -230,9 +240,9 @@
             "zh-Hant": "職缺資訊來自哪裡？"
           },
           "a": {
-            "en": "The board displays employer postings, credited publisher feeds, embedded job boards, and links to other sources. Some opportunities are searchable here; others must be explored on the original website. Check the source and its terms.",
-            "vi": "Trang hiển thị tin do doanh nghiệp đăng, dữ liệu có ghi nguồn từ các đơn vị cung cấp tin, trang tuyển dụng được nhúng và đường dẫn đến nguồn khác. Có tin tìm được ngay trên trang, có tin cần xem ở trang gốc. Hãy kiểm tra nguồn và điều khoản sử dụng.",
-            "es": "El portal muestra anuncios de empleadores, datos de fuentes identificadas, bolsas de empleo integradas y enlaces a otras fuentes. Algunas ofertas se pueden buscar aquí; otras deben consultarse en el sitio original. Comprueba la fuente y sus condiciones.",
+            "en": "Some jobs are posted here by employers. Others come from other job sites we name, from job boards shown on our pages, or are links to the original website. Check the source and its terms.",
+            "vi": "Một số tin do nhà tuyển dụng đăng tại đây. Số khác được lấy từ các trang tuyển dụng khác (có ghi rõ nguồn), từ các bảng tin tuyển dụng hiển thị ngay trên trang này, hoặc là đường dẫn đến trang gốc. Hãy kiểm tra nguồn và điều khoản của nguồn đó.",
+            "es": "El portal muestra anuncios de empleadores, datos de fuentes identificadas, bolsas de empleo integradas y enlaces a otras fuentes. Algunas ofertas se pueden buscar aquí; otras deben consultarse en el sitio original. Comprueba el sitio de origen y sus condiciones.",
             "fr": "Le site présente des annonces d’employeurs, des flux de données dont les sources sont créditées, des sites d’emploi intégrés et des liens vers d’autres sources. Certaines offres sont consultables ici ; d’autres doivent être recherchées sur le site d’origine. Vérifiez la source et ses conditions.",
             "de": "Die Jobbörse zeigt Anzeigen von Arbeitgebern, Datenfeeds mit Quellenangabe, eingebettete Jobbörsen und Links zu weiteren Quellen. Einige Angebote sind hier durchsuchbar, andere auf der ursprünglichen Website. Prüfen Sie die Quelle und deren Nutzungsbedingungen.",
             "cs": "Portál zobrazuje inzeráty zaměstnavatelů, datové kanály s uvedenými zdroji, vložené pracovní portály a odkazy na další zdroje. Některé nabídky lze vyhledat zde, jiné na původním webu. Ověřte zdroj a jeho podmínky.",
@@ -285,15 +295,42 @@
           },
           "a": {
             "en": "Connected sources are refreshed on different schedules. Publishers, employers and service availability affect how quickly changes appear. Check the original posting, date and closing deadline before applying; an opening can close between updates.",
-            "vi": "Mỗi nguồn liên kết có lịch cập nhật riêng. Nhà tuyển dụng, đơn vị cung cấp tin và tình trạng dịch vụ ảnh hưởng đến tốc độ cập nhật. Hãy kiểm tra tin gốc, ngày đăng và hạn nộp trước khi ứng tuyển vì tin có thể hết hạn hoặc ngừng nhận hồ sơ giữa hai lần cập nhật.",
+            "vi": "Mỗi nguồn liên kết có lịch cập nhật riêng. Nhà tuyển dụng, đơn vị đăng tin và tình trạng dịch vụ ảnh hưởng đến tốc độ cập nhật. Hãy kiểm tra tin gốc, ngày đăng và hạn nộp trước khi ứng tuyển vì tin có thể hết hạn hoặc ngừng nhận hồ sơ giữa hai lần cập nhật.",
             "es": "Cada fuente conectada tiene su propio calendario de actualización. Los proveedores, los empleadores y la disponibilidad del servicio influyen en la rapidez con que aparecen los cambios. Antes de presentar una candidatura, revisa el anuncio original, la fecha y el plazo de cierre: una vacante puede cerrarse entre actualizaciones.",
-            "fr": "Les sources connectées sont actualisées à des rythmes différents. Les éditeurs, les employeurs et la disponibilité du service influencent la rapidité des mises à jour. Vérifiez l’annonce d’origine, sa date et sa date limite avant de postuler : un poste peut être pourvu ou fermé entre deux mises à jour.",
+            "fr": "Les sources connectées sont actualisées à des rythmes différents. Les sites d’origine, les employeurs et la disponibilité du service influencent la rapidité des mises à jour. Vérifiez l’annonce d’origine, sa date et sa date limite avant de postuler : un poste peut être pourvu ou fermé entre deux mises à jour.",
             "de": "Angebundene Quellen werden in unterschiedlichen Abständen aktualisiert. Anbieter, Arbeitgeber und die Verfügbarkeit des Dienstes beeinflussen, wie schnell Änderungen erscheinen. Prüfen Sie vor der Bewerbung die Originalanzeige, das Datum und die Bewerbungsfrist; eine Stelle kann zwischen zwei Aktualisierungen geschlossen werden.",
-            "cs": "Připojené zdroje se obnovují v různých intervalech. Rychlost zobrazení změn závisí na poskytovatelích, zaměstnavatelích a dostupnosti služby. Před podáním žádosti ověřte původní inzerát, datum a lhůtu; nabídka může být uzavřena mezi aktualizacemi.",
+            "cs": "Připojené zdroje se obnovují v různých intervalech. Rychlost zobrazení změn závisí na zadavatelích inzerátů, zaměstnavatelích a dostupnosti služby. Před podáním žádosti ověřte původní inzerát, datum a lhůtu; nabídka může být uzavřena mezi aktualizacemi.",
             "ms": "Sumber yang disambungkan dikemas kini mengikut jadual berbeza. Penyedia maklumat pekerjaan, majikan dan ketersediaan perkhidmatan mempengaruhi kelajuan perubahan dipaparkan. Semak iklan asal, tarikh dan tarikh tutup sebelum memohon; jawatan mungkin ditutup antara kemas kini.",
-            "ja": "連携先ごとに更新間隔が異なります。情報提供元、雇用主、サービスの稼働状況によって変更が反映されるまでの時間も異なります。応募前に元の求人情報、掲載日、応募締切を確認してください。更新の間に募集が終了する場合があります。",
+            "ja": "連携先ごとに更新間隔が異なります。掲載元、雇用主、サービスの稼働状況によって変更が反映されるまでの時間も異なります。応募前に元の求人情報、掲載日、応募締切を確認してください。更新の間に募集が終了する場合があります。",
             "zh-Hans": "各信息源的更新周期不同。信息提供方、雇主及服务可用性都会影响变更显示的速度。申请前请检查原始招聘公告、日期和截止时间；职位可能在两次更新之间停止招聘。",
             "zh-Hant": "各資訊來源的更新週期不同。資訊提供者、雇主及服務可用性都會影響變更顯示的速度。申請前請查看原始徵才公告、日期及截止期限；職缺可能在兩次更新之間停止招募。"
+          }
+        },
+        {
+          "id": "translation",
+          "q": {
+            "en": "Why are some listings translated or still in another language?",
+            "vi": "Vì sao một số tin được dịch còn một số vẫn bằng ngôn ngữ khác?",
+            "es": "¿Por qué algunas ofertas aparecen traducidas y otras en otro idioma?",
+            "fr": "Pourquoi certaines offres sont-elles traduites et d’autres restent-elles dans une autre langue ?",
+            "de": "Warum sind manche Anzeigen übersetzt und andere noch in einer anderen Sprache?",
+            "cs": "Proč jsou některé inzeráty přeložené a jiné zůstávají v jiném jazyce?",
+            "ms": "Mengapa sesetengah iklan diterjemahkan dan ada yang masih dalam bahasa lain?",
+            "ja": "一部の求人が翻訳され、ほかの求人が別の言語のままなのはなぜですか？",
+            "zh-Hans": "为什么有些招聘信息已翻译，有些仍是其他语言？",
+            "zh-Hant": "為什麼有些職缺資訊已翻譯，有些仍是其他語言？"
+          },
+          "a": {
+            "en": "Many listings are written in the employer’s language. A job title, description or pay line appears in your language only where we have checked wording for it. Everything else stays in the original language, so many listings are partly or fully untranslated. A label says when a listing shows Reviewed wording or is Partially translated. A listing with no checked wording is often labeled Translation unavailable · original text. Choose Show original to read the publisher’s wording. The original notice is what counts, so check requirements, pay and deadlines there.",
+            "vi": "Nhiều tin được viết bằng ngôn ngữ của nhà tuyển dụng. Chức danh, mô tả công việc hay dòng lương chỉ hiển thị bằng ngôn ngữ của bạn khi đã có bản dịch được chúng tôi rà soát. Phần còn lại giữ nguyên ngôn ngữ gốc, nên nhiều tin chỉ được dịch một phần hoặc chưa được dịch. Nhãn sẽ cho biết tin có Bản dịch đã được rà soát hay Đã dịch một phần. Tin chưa có bản dịch được rà soát thường có nhãn Chưa có bản dịch · Hiển thị bản gốc. Chọn Xem bản gốc để đọc nguyên văn của đơn vị đăng tin. Tin gốc mới là căn cứ chính, vì vậy hãy kiểm tra yêu cầu, mức lương và hạn nộp ở đó.",
+            "es": "Muchas ofertas están redactadas en el idioma del empleador. El título, la descripción o el salario aparecen en tu idioma solo cuando tenemos una redacción revisada. Todo lo demás se queda en el idioma original, así que muchas ofertas solo están traducidas en parte o no lo están en absoluto. Una etiqueta indica cuándo una oferta muestra Redacción revisada o tiene Traducción parcial. Una oferta sin redacción revisada suele llevar la etiqueta Traducción no disponible · Texto original. Elige Ver original para leer el texto tal como se publicó originalmente. Lo que cuenta es el anuncio original: comprueba allí los requisitos, el salario y los plazos.",
+            "fr": "Beaucoup d’offres sont rédigées dans la langue de l’employeur. L’intitulé, la description ou la rémunération ne s’affichent dans votre langue que si nous disposons d’une traduction relue. Le reste demeure dans la langue d’origine : beaucoup d’offres sont donc traduites en partie ou pas du tout. Une mention indique si une offre affiche une Traduction relue ou une Traduction partielle. Une offre sans traduction relue porte souvent la mention Traduction indisponible · Texte original. Choisissez Voir l’original pour lire le texte tel qu’il a été publié à l’origine. C’est l’annonce originale qui fait foi : vérifiez-y les exigences, la rémunération et les délais.",
+            "de": "Viele Anzeigen sind in der Sprache des Arbeitgebers verfasst. Stellentitel, Beschreibung oder Vergütungsangabe erscheinen nur dann in Ihrer Sprache, wenn wir dafür eine geprüfte Formulierung haben. Alles andere bleibt in der Originalsprache, daher sind viele Anzeigen nur teilweise oder gar nicht übersetzt. Ein Hinweis zeigt an, ob eine Anzeige eine „Geprüfte Formulierung“ enthält oder „Teilweise übersetzt“ ist. Eine Anzeige ohne geprüfte Formulierung trägt oft den Hinweis „Übersetzung nicht verfügbar · Originaltext“. Mit „Original anzeigen“ lesen Sie den Wortlaut des Anbieters. Maßgeblich ist die Originalanzeige: Prüfen Sie dort Anforderungen, Vergütung und Fristen.",
+            "cs": "Mnoho inzerátů je napsáno v jazyce zaměstnavatele. Název pozice, popis nebo údaj o mzdě se ve vašem jazyce zobrazí jen tehdy, když pro ně máme ověřené znění. Vše ostatní zůstává v původním jazyce, takže mnoho inzerátů je přeloženo jen částečně, nebo vůbec ne. Štítek ukazuje, zda inzerát obsahuje Ověřené znění, nebo je Částečně přeloženo. Inzerát bez ověřeného znění má často označení Překlad není dostupný · původní text. Volbou Zobrazit originál si přečtete znění zadavatele inzerátu. Rozhodující je původní inzerát, proto si v něm ověřte požadavky, mzdu a termíny.",
+            "ms": "Banyak iklan ditulis dalam bahasa majikan. Nama jawatan, penerangan atau maklumat gaji hanya dipaparkan dalam bahasa anda jika kami mempunyai terjemahan yang telah disemak. Selebihnya kekal dalam bahasa asal, jadi banyak iklan hanya diterjemahkan sebahagian atau tidak langsung. Label menunjukkan sama ada iklan memaparkan Terjemahan yang telah disemak atau Diterjemahkan sebahagian. Iklan tanpa terjemahan yang telah disemak selalunya berlabel Terjemahan tidak tersedia · Teks asal. Pilih Lihat teks asal untuk membaca kata-kata penyedia maklumat pekerjaan. Iklan asal ialah rujukan utama, jadi semak keperluan, gaji dan tarikh tutup di sana.",
+            "ja": "多くの求人は雇用主の言語で書かれています。求人のタイトル、説明、給与は、確認済みの訳文がある場合にのみ選択した言語で表示されます。それ以外は原文のままのため、一部しか翻訳されていない求人や、まったく翻訳されていない求人も多くあります。「確認済みの訳文」か「一部のみ翻訳」かはラベルで示します。確認済みの訳文がない求人には、多くの場合「翻訳を利用できないため原文を表示しています」と表示されます。掲載元の文面を読むには「原文を表示」を選んでください。基準となるのは元の求人情報です。応募条件、給与、締切はそちらで確認してください。",
+            "zh-Hans": "许多招聘信息是用雇主所在地的语言撰写的。职位名称、职位描述或薪资信息，只有在我们有已核对的译文时才会以您的语言显示。其余内容保留原文，因此许多招聘信息只翻译了一部分或完全没有翻译。标签会说明该信息显示的是“已核对的译文”还是“部分内容已翻译”。没有已核对译文的招聘信息，通常会标注“翻译暂不可用，已显示原文”。选择“查看原文”即可阅读信息提供方的原始措辞。以原始招聘公告为准，请在原文中核对要求、薪资和截止日期。",
+            "zh-Hant": "許多職缺資訊是以雇主所在地的語言撰寫。職稱、職缺說明或薪資資訊，只有在我們有已核對的譯文時才會以您的語言顯示。其餘內容保留原文，因此許多職缺資訊只翻譯了一部分或完全沒有翻譯。標籤會說明該資訊顯示的是「已核對的譯文」還是「部分內容已翻譯」。沒有已核對譯文的職缺資訊，通常會標註「翻譯暫不可用，已顯示原文」。選擇「檢視原文」即可閱讀資訊提供者的原始措辭。以原始職缺公告為準，請在原文中核對要求、薪資和截止日期。"
           }
         },
         {
@@ -409,16 +446,16 @@
             "zh-Hant": "如何申請職缺？"
           },
           "a": {
-            "en": "Open the listing and follow the application option shown. If it directs you to a publisher or employer, follow that site's instructions. Where direct applications are available, use a job-seeker account, review your résumé and explicitly agree to share the requested information.",
-            "vi": "Mở tin và làm theo cách ứng tuyển được hiển thị. Nếu trang dẫn đến đơn vị cung cấp tin hoặc nhà tuyển dụng, hãy làm theo hướng dẫn ở trang đó. Nếu có thể ứng tuyển trực tiếp qua iJobBoard, hãy dùng tài khoản người tìm việc, kiểm tra lại CV và xác nhận rõ ràng rằng bạn đồng ý chia sẻ thông tin được yêu cầu.",
-            "es": "Abre la oferta y sigue la opción de candidatura que se muestra. Si te lleva a la fuente original o al empleador, sigue sus instrucciones. Cuando se admitan candidaturas directas, usa una cuenta de candidato, revisa tu currículum y acepta expresamente compartir la información solicitada.",
-            "fr": "Ouvrez l’annonce et suivez l’option de candidature indiquée. Si elle vous dirige vers l’éditeur ou l’employeur, suivez les instructions de ce site. Lorsqu’une candidature directe est possible, utilisez un compte candidat, vérifiez votre CV et consentez explicitement au partage des informations demandées.",
-            "de": "Öffnen Sie die Anzeige und folgen Sie der angezeigten Bewerbungsmöglichkeit. Führt sie zu einem Anbieter oder Arbeitgeber, beachten Sie dessen Anweisungen. Ist eine Direktbewerbung möglich, verwenden Sie ein Bewerberkonto, prüfen Sie Ihren Lebenslauf und stimmen Sie der Weitergabe der angeforderten Informationen ausdrücklich zu.",
-            "cs": "Otevřete inzerát a postupujte podle zobrazené možnosti podání žádosti. Pokud vede na web poskytovatele nebo zaměstnavatele, řiďte se jeho pokyny. Je-li možné podat žádost přímo zde, použijte účet uchazeče, zkontrolujte životopis a výslovně souhlaste se sdílením požadovaných údajů.",
-            "ms": "Buka iklan dan ikut pilihan permohonan yang dipaparkan. Jika diarahkan ke laman penyedia maklumat pekerjaan atau majikan, ikut arahannya. Jika permohonan terus tersedia, gunakan akaun pencari kerja, semak resume dan berikan persetujuan nyata untuk berkongsi maklumat yang diminta.",
-            "ja": "求人情報を開き、表示された応募方法に従ってください。情報提供元や雇用主のサイトに移動する場合は、そのサイトの案内に従います。直接応募が可能な場合は、求職者アカウントを使い、履歴書を確認し、必要な情報の共有に明示的に同意してください。",
-            "zh-Hans": "打开招聘信息，按照显示的申请方式操作。如果链接跳转至信息提供方或雇主网站，请遵循该网站的说明。支持直接申请时，请使用求职者账户，检查简历，并明确同意共享所需信息。",
-            "zh-Hant": "開啟職缺資訊，依照顯示的申請方式操作。若連結導向資訊提供者或雇主網站，請依照該網站的說明。支援直接申請時，請使用求職者帳戶，檢查履歷，並明確同意分享所需資訊。"
+            "en": "Open the job and choose how to apply. For most jobs, you need a free account with a résumé saved. Choose Apply on employer’s site, then finish on that site. Some jobs also offer Apply with my résumé: check your résumé, then agree to send it. If you can’t create an account where you live, the job links straight to the publisher’s site.",
+            "vi": "Mở tin và chọn cách ứng tuyển. Với hầu hết các tin, bạn cần một tài khoản miễn phí đã lưu CV. Chọn Ứng tuyển trên trang của nhà tuyển dụng, rồi hoàn tất trên trang đó. Một số tin còn có nút Ứng tuyển bằng CV của tôi: kiểm tra CV, rồi đồng ý gửi đi. Nếu nơi bạn sống chưa hỗ trợ tạo tài khoản, tin sẽ dẫn thẳng đến trang của đơn vị đăng tin.",
+            "es": "Abre la oferta y elige la opción de candidatura. En la mayoría de las ofertas, inicia sesión con un currículum guardado para usar Postularse en el sitio del empleador y sigue las instrucciones de ese sitio. Para una candidatura directa, revisa tu currículum y acepta compartir la información solicitada. Donde aún no hay cuentas, las ofertas enlazan directamente con el sitio de origen.",
+            "fr": "Ouvrez l’annonce et choisissez l’option de candidature. Pour la plupart des annonces, connectez-vous avec un CV enregistré pour utiliser Postuler sur le site de l’employeur, puis suivez les instructions de ce site. Pour une candidature directe, vérifiez votre CV et acceptez de partager les informations demandées. Là où les comptes ne sont pas encore ouverts, les annonces renvoient directement vers le site d’origine.",
+            "de": "Öffnen Sie die Anzeige und wählen Sie die Bewerbungsmöglichkeit. Bei den meisten Anzeigen melden Sie sich mit hinterlegtem Lebenslauf an, um „Auf der Website des Arbeitgebers bewerben“ zu nutzen, und folgen dann den Anweisungen dieser Website. Für eine Direktbewerbung prüfen Sie Ihren Lebenslauf und stimmen der Weitergabe der angeforderten Informationen zu. Wo noch keine Konten verfügbar sind, führen Anzeigen direkt zur Website des Anbieters.",
+            "cs": "Otevřete inzerát a zvolte způsob podání žádosti. U většiny inzerátů se přihlaste s nahraným životopisem, abyste mohli použít Podat žádost na webu zaměstnavatele, a postupujte podle pokynů tohoto webu. U přímé žádosti zkontrolujte životopis a souhlaste se sdílením požadovaných údajů. Tam, kde účty zatím nejsou k dispozici, vedou inzeráty přímo na web zadavatele inzerátu.",
+            "ms": "Buka iklan dan pilih cara permohonan. Bagi kebanyakan iklan, log masuk dengan resume yang telah disimpan untuk menggunakan Mohon di laman majikan, kemudian ikut arahan laman tersebut. Untuk permohonan terus, semak resume dan bersetuju untuk berkongsi maklumat yang diminta. Di tempat akaun belum tersedia, iklan terus memaut ke laman penyedia maklumat pekerjaan.",
+            "ja": "求人情報を開き、応募方法を選んでください。ほとんどの求人では、履歴書を登録してログインすると「雇用主のサイトで応募」を使えます。その後は雇用主のサイトの案内に従ってください。直接応募では、履歴書を確認し、必要な情報の共有に同意してください。アカウントをまだ利用できない国では、求人は掲載元のサイトに直接リンクします。",
+            "zh-Hans": "打开招聘信息并选择申请方式。对于大多数职位，请登录已上传简历的账户，使用“在雇主网站上申请”，然后按该网站的说明操作。直接申请时，请检查简历并同意共享所需信息。在暂不提供账户的地区，招聘信息会直接链接到信息提供方网站。",
+            "zh-Hant": "開啟職缺資訊並選擇申請方式。對於大多數職缺，請登入已上傳履歷的帳戶，使用「在雇主網站上申請」，然後依該網站的說明操作。直接申請時，請檢查履歷並同意分享所需資訊。在暫不提供帳戶的地區，職缺資訊會直接連結到資訊提供者網站。"
           }
         },
         {
@@ -436,23 +473,23 @@
             "zh-Hant": "我需要註冊帳戶嗎？"
           },
           "a": {
-            "en": "You can read this guide without registering an account. Browsing jobs requires accepting the board's current Terms of Use, but not registration. Some application routes may ask you to sign in here or on an external site. A job-seeker account is required for the board's own direct application and résumé features when available.",
-            "vi": "Bạn có thể đọc hướng dẫn này mà không cần đăng ký tài khoản. Để xem việc làm, bạn cần đồng ý với Điều khoản sử dụng hiện hành nhưng không cần đăng ký. Một số cách ứng tuyển có thể yêu cầu đăng nhập tại đây hoặc ở trang khác. Cần tài khoản người tìm việc để dùng chức năng ứng tuyển trực tiếp và quản lý CV của iJobBoard khi các chức năng này có hỗ trợ.",
-            "es": "Puedes leer esta guía sin crear una cuenta. Para consultar las ofertas debes aceptar las condiciones de uso vigentes, pero no necesitas registrarte. Algunas vías de candidatura pueden exigir iniciar sesión aquí o en otro sitio. Cuando estén disponibles, las funciones propias de candidatura directa y gestión del currículum requieren una cuenta de candidato.",
-            "fr": "Vous pouvez lire ce guide sans créer de compte. La consultation des offres nécessite d’accepter les conditions d’utilisation en vigueur, mais pas de s’inscrire. Certaines voies de candidature peuvent exiger une connexion ici ou sur un site externe. Les fonctions propres au site de candidature directe et de gestion du CV nécessitent un compte candidat lorsqu’elles sont disponibles.",
-            "de": "Diesen Leitfaden können Sie ohne Registrierung lesen. Für die Stellensuche müssen Sie die aktuellen Nutzungsbedingungen akzeptieren, aber kein Konto anlegen. Manche Bewerbungswege verlangen eine Anmeldung hier oder auf einer externen Website. Die eigenen Lebenslauf- und Direktbewerbungsfunktionen der Jobbörse erfordern, sofern verfügbar, ein Bewerberkonto.",
-            "cs": "Tuto příručku lze číst bez registrace. Pro prohlížení nabídek je nutné přijmout aktuální podmínky užívání portálu, nikoli založit účet. Některé způsoby podání žádosti mohou vyžadovat přihlášení zde nebo na externím webu. Vlastní funkce přímého podávání žádostí a správy životopisu vyžadují účet uchazeče, pokud jsou dostupné.",
-            "ms": "Anda boleh membaca panduan ini tanpa mendaftar akaun. Untuk menyemak imbas pekerjaan, anda perlu menerima Terma Penggunaan semasa portal tetapi tidak perlu mendaftar. Sesetengah saluran permohonan mungkin memerlukan anda log masuk di sini atau di laman luar. Akaun pencari kerja diperlukan untuk fungsi permohonan terus dan resume portal sendiri apabila tersedia.",
-            "ja": "このガイドはアカウントを登録せずに読めます。求人を閲覧するには現行の利用規約への同意が必要ですが、登録は不要です。応募方法によっては、このサイトや外部サイトへのログインが必要になる場合があります。当サイトの直接応募や履歴書管理の機能を利用するには、提供されている場合、求職者アカウントが必要です。",
-            "zh-Hans": "无需注册账户即可阅读本指南。浏览职位需要接受网站现行使用条款，但不要求注册。某些申请方式可能要求登录本站或外部网站。在相应功能可用时，本站的直接申请和简历管理功能需要求职者账户。",
-            "zh-Hant": "無須註冊帳戶即可閱讀本指南。瀏覽職缺須接受網站現行使用條款，但不要求註冊。部分申請方式可能要求登入本站或外部網站。在相關功能可用時，本站的直接申請及履歷管理功能需要求職者帳戶。"
+            "en": "You can browse jobs and the Visa Directory, and read this guide, without registering. To apply through iJobBoard, create a free job-seeker account with a résumé on file. You accept the Terms of Use when you sign up. Job-seeker accounts are not yet available to people who live in, or connect from, the European Union, Iceland, Liechtenstein, Norway, the United Kingdom or Vietnam. They can still apply on each publisher’s site. If you signed up earlier, we ask once for the country where you live before you apply.",
+            "vi": "Bạn có thể xem việc làm, Danh mục thị thực và đọc hướng dẫn này mà không cần đăng ký. Để ứng tuyển qua iJobBoard, hãy tạo tài khoản người tìm việc miễn phí và lưu sẵn CV. Bạn đồng ý với Điều khoản sử dụng khi đăng ký. Tài khoản người tìm việc hiện chưa mở cho người đang sống tại hoặc truy cập từ Liên minh châu Âu, Iceland, Liechtenstein, Na Uy, Vương quốc Anh hoặc Việt Nam. Họ vẫn có thể ứng tuyển trên trang của từng đơn vị đăng tin. Nếu bạn đã đăng ký từ trước, chúng tôi sẽ hỏi bạn đang sống ở quốc gia nào trước khi bạn ứng tuyển (chỉ hỏi một lần).",
+            "es": "Puedes consultar ofertas y el Directorio de visados, y leer esta guía, sin registrarte. Para postularte a través de iJobBoard, crea una cuenta de candidato gratuita con un currículum guardado. Aceptas las condiciones de uso al registrarte. Las cuentas de candidato aún no están disponibles para quienes viven en la Unión Europea, Islandia, Liechtenstein, Noruega, el Reino Unido o Vietnam, o se conectan desde allí. Esas personas pueden seguir postulándose en el sitio de origen de cada oferta. Si te registraste antes, te preguntaremos una sola vez el país donde vives antes de postularte.",
+            "fr": "Vous pouvez consulter les offres et le Répertoire des visas, et lire ce guide, sans vous inscrire. Pour postuler via iJobBoard, créez un compte candidat gratuit avec un CV enregistré. Vous acceptez les conditions d’utilisation lors de l’inscription. Les comptes candidat ne sont pas encore ouverts aux personnes qui résident dans l’Union européenne, en Islande, au Liechtenstein, en Norvège, au Royaume-Uni ou au Vietnam, ou qui s’y connectent. Elles peuvent toujours postuler sur le site d’origine de chaque annonce. Si vous vous êtes inscrit auparavant, nous vous demanderons une seule fois le pays où vous vivez avant votre candidature.",
+            "de": "Stellen und das Visumverzeichnis sowie diesen Leitfaden können Sie ohne Registrierung nutzen. Um sich über iJobBoard zu bewerben, legen Sie ein kostenloses Bewerberkonto mit hinterlegtem Lebenslauf an. Die Nutzungsbedingungen akzeptieren Sie bei der Registrierung. Bewerberkonten sind noch nicht verfügbar für Menschen, die in der Europäischen Union, in Island, Liechtenstein, Norwegen, im Vereinigten Königreich oder in Vietnam wohnen oder sich von dort aus verbinden. Sie können sich weiterhin auf der Website des jeweiligen Anbieters bewerben. Wenn Sie sich früher registriert haben, fragen wir Sie vor der Bewerbung einmal nach dem Land, in dem Sie leben.",
+            "cs": "Nabídky a Přehled víz i tuto příručku můžete procházet bez registrace. Chcete-li podat žádost přes iJobBoard, založte si bezplatný účet uchazeče s nahraným životopisem. Podmínky užívání přijímáte při registraci. Účty uchazečů zatím nejsou k dispozici lidem, kteří žijí v Evropské unii, na Islandu, v Lichtenštejnsku, Norsku, Spojeném království nebo ve Vietnamu, nebo se odtud připojují. Mohou se dál ucházet o práci na webu zadavatele inzerátu. Pokud jste se zaregistrovali dříve, před podáním žádosti se vás jednou zeptáme na zemi, kde žijete.",
+            "ms": "Anda boleh menyemak imbas pekerjaan dan Direktori visa, serta membaca panduan ini tanpa mendaftar. Untuk memohon melalui iJobBoard, buat akaun pencari kerja percuma yang mempunyai resume. Anda menerima Terma Penggunaan semasa mendaftar. Akaun pencari kerja belum tersedia bagi penduduk Kesatuan Eropah, Iceland, Liechtenstein, Norway, United Kingdom atau Vietnam, atau sesiapa yang menyambung dari sana. Mereka masih boleh memohon di laman setiap penyedia maklumat pekerjaan. Jika anda telah mendaftar lebih awal, kami akan bertanya sekali tentang negara tempat anda tinggal sebelum anda memohon.",
+            "ja": "求人やビザ一覧の閲覧、このガイドの閲覧に登録は不要です。iJobBoardを通じて応募するには、履歴書を登録した無料の求職者アカウントを作成してください。利用規約には登録時に同意します。欧州連合、アイスランド、リヒテンシュタイン、ノルウェー、英国、ベトナムにお住まいの方、またはこれらの地域から接続している方は、求職者アカウントをまだご利用いただけません。その場合も、各掲載元のサイトで応募できます。以前に登録した方には、応募の前に一度だけお住まいの国をお尋ねします。",
+            "zh-Hans": "无需注册即可浏览职位和签证目录，并阅读本指南。如需通过 iJobBoard 申请，请创建免费的求职者账户并上传简历。您将在注册时接受使用条款。居住在欧盟、冰岛、列支敦士登、挪威、英国或越南，或从这些地区访问的用户，暂时无法注册求职者账户，但仍可在各信息提供方的网站上申请。如果您之前已注册，申请前我们会询问一次您居住的国家/地区。",
+            "zh-Hant": "無須註冊即可瀏覽職缺和簽證目錄，並閱讀本指南。如需透過 iJobBoard 申請，請建立免費的求職者帳戶並上傳履歷。您將在註冊時接受使用條款。居住在歐盟、冰島、列支敦斯登、挪威、英國或越南，或從這些地區連線的使用者，暫時無法註冊求職者帳戶，但仍可在各資訊提供者的網站上申請。如果您先前已註冊，申請前我們會詢問一次您居住的國家/地區。"
           }
         },
         {
           "id": "routes",
           "q": {
-            "en": "What is the difference between external and direct applications?",
-            "vi": "Ứng tuyển ở trang ngoài khác gì ứng tuyển trực tiếp qua iJobBoard?",
+            "en": "What’s the difference between applying on the employer’s site and applying with my résumé?",
+            "vi": "Ứng tuyển trên trang của nhà tuyển dụng khác gì với ứng tuyển bằng CV của tôi?",
             "es": "¿Qué diferencia hay entre las candidaturas externas y directas?",
             "fr": "Quelle est la différence entre candidatures externes et directes ?",
             "de": "Was unterscheidet externe Bewerbungen von Direktbewerbungen?",
@@ -463,16 +500,16 @@
             "zh-Hant": "外部申請與直接申請有何不同？"
           },
           "a": {
-            "en": "External applications are handled by the publisher or employer under its own processes and privacy terms. They are not tracked as direct applications here. A supported direct application submits your agreed information and a résumé copy through iJobBoard to that listing's employer. Some direct routes may be unavailable or paused.",
-            "vi": "Đơn vị cung cấp tin hoặc nhà tuyển dụng xử lý đơn ứng tuyển ở trang ngoài theo quy trình và chính sách bảo mật riêng. Những đơn đó không được theo dõi như đơn ứng tuyển trực tiếp trên iJobBoard. Nếu có chức năng ứng tuyển trực tiếp, iJobBoard chuyển thông tin bạn đồng ý chia sẻ và một bản sao CV đến nhà tuyển dụng của tin đó. Một số cách ứng tuyển trực tiếp có thể chưa mở hoặc đang tạm ngưng.",
-            "es": "Las candidaturas externas las gestiona la fuente o el empleador según sus propios procedimientos y condiciones de privacidad. No se registran aquí como candidaturas directas. Cuando está disponible la candidatura directa a través de iJobBoard, esta permite enviar al empleador de esa oferta los datos autorizados y una copia del currículum. Algunas vías directas pueden no estar disponibles o estar suspendidas.",
-            "fr": "Les candidatures externes sont traitées par l’éditeur ou l’employeur selon ses procédures et règles de confidentialité. Elles ne sont pas suivies ici comme des candidatures directes. Lorsque la candidature directe via iJobBoard est disponible, elle transmet les informations que vous avez accepté de partager et une copie du CV à l’employeur de l’annonce. Certaines voies directes peuvent être indisponibles ou suspendues.",
-            "de": "Externe Bewerbungen bearbeiten der Anbieter oder Arbeitgeber nach eigenen Verfahren und Datenschutzregeln. Sie werden hier nicht als Direktbewerbungen erfasst. Eine unterstützte Direktbewerbung übermittelt die von Ihnen freigegebenen Daten und eine Lebenslaufkopie über iJobBoard an den Arbeitgeber der Anzeige. Manche direkten Wege können nicht verfügbar oder vorübergehend ausgesetzt sein.",
-            "cs": "Externí žádosti zpracovává poskytovatel nebo zaměstnavatel podle svých postupů a pravidel ochrany soukromí. Zde nejsou evidovány jako přímé žádosti. Podporovaná přímá žádost předá prostřednictvím iJobBoard schválené údaje a kopii životopisu zaměstnavateli daného inzerátu. Některé přímé způsoby mohou být nedostupné či pozastavené.",
-            "ms": "Permohonan luar dikendalikan oleh penyedia maklumat pekerjaan atau majikan mengikut proses dan terma privasi mereka. Ia tidak dijejak sebagai permohonan terus di sini. Permohonan terus yang disokong menghantar maklumat yang anda setujui untuk dikongsi dan salinan resume melalui iJobBoard kepada majikan bagi iklan itu. Sesetengah saluran terus mungkin tidak tersedia atau digantung sementara.",
-            "ja": "外部応募は情報提供元や雇用主が独自の手続きと個人情報保護方針に基づいて扱います。当サイトの直接応募としては記録されません。対応する直接応募では、共有に同意した情報と履歴書のコピーがiJobBoardを通じてその求人の雇用主に送られます。直接応募が利用できない、または一時停止されている場合もあります。",
-            "zh-Hans": "外部申请由信息提供方或雇主按照其流程和隐私条款处理，不会在本站记录为直接申请。受支持的直接申请会通过 iJobBoard 将您同意共享的信息及简历副本提交给该职位的雇主。某些直接申请渠道可能不可用或暂时关闭。",
-            "zh-Hant": "外部申請由資訊提供者或雇主依照其流程及隱私條款處理，不會在本站記錄為直接申請。受支援的直接申請會透過 iJobBoard 將您同意分享的資訊及履歷副本送交該職缺的雇主。部分直接申請管道可能無法使用或暫停。"
+            "en": "Apply on employer’s site saves the job to My applications. You then finish applying on that site, under its own rules and privacy terms, and nothing is sent or tracked from here. Apply with my résumé sends your name, email and a copy of your résumé to the employer, with your consent. Not every job has it yet.",
+            "vi": "Ứng tuyển trên trang của nhà tuyển dụng lưu việc làm vào Đơn ứng tuyển của tôi. Sau đó bạn hoàn tất hồ sơ trên trang đó theo quy định và chính sách bảo mật của họ; iJobBoard không gửi hay theo dõi gì từ đây. Ứng tuyển bằng CV của tôi gửi tên, email và bản sao CV của bạn đến nhà tuyển dụng khi bạn đồng ý. Chưa phải tin nào cũng có nút này.",
+            "es": "Las candidaturas externas las gestiona el sitio que publica la oferta o el empleador según su propio procedimiento y condiciones de privacidad. Postularse en el sitio del empleador guarda la oferta en Mis candidaturas, pero aquí no se envía ni se registra nada. Una candidatura directa envía a través de iJobBoard los datos autorizados y una copia del currículum al empleador. Las candidaturas directas aún no están disponibles en todas partes.",
+            "fr": "Les candidatures externes sont traitées par le site qui publie l’annonce ou par l’employeur selon sa procédure et ses règles de confidentialité. Postuler sur le site de l’employeur enregistre l’offre dans Mes candidatures, mais rien n’est envoyé ni suivi ici. Une candidature directe transmet via iJobBoard les informations que vous avez accepté de partager et une copie du CV à l’employeur. La candidature directe n’est pas encore disponible partout.",
+            "de": "Externe Bewerbungen bearbeiten der Anbieter oder Arbeitgeber nach eigenen Verfahren und Datenschutzregeln. „Auf der Website des Arbeitgebers bewerben“ speichert die Stelle unter „Meine Bewerbungen“, übermittelt oder erfasst hier aber nichts. Eine Direktbewerbung übermittelt die freigegebenen Daten und eine Lebenslaufkopie über iJobBoard an den Arbeitgeber. Direktbewerbungen sind noch nicht überall verfügbar.",
+            "cs": "Externí žádosti zpracovává zadavatel inzerátu nebo zaměstnavatel podle svých postupů a pravidel ochrany soukromí. Podat žádost na webu zaměstnavatele uloží nabídku do části Moje žádosti, ale nic se zde neodesílá ani neeviduje. Přímá žádost předá prostřednictvím iJobBoard schválené údaje a kopii životopisu zaměstnavateli. Přímé žádosti zatím nejsou dostupné všude.",
+            "ms": "Permohonan luar dikendalikan oleh penyedia maklumat pekerjaan atau majikan mengikut proses dan terma privasi mereka. Mohon di laman majikan menyimpan kerja itu dalam Permohonan saya, tetapi tiada apa-apa dihantar atau dijejak di sini. Permohonan terus menghantar maklumat yang anda setujui dan salinan resume melalui iJobBoard kepada majikan. Permohonan terus belum tersedia di semua tempat.",
+            "ja": "外部応募は掲載元や雇用主が独自の手続きと個人情報保護方針に基づいて扱います。「雇用主のサイトで応募」は求人を「自分の応募履歴」に保存しますが、当サイトから何かが送信・記録されることはありません。直接応募では、同意した情報と履歴書のコピーがiJobBoardを通じて雇用主に送られます。直接応募はまだすべての地域では利用できません。",
+            "zh-Hans": "外部申请由信息提供方或雇主按照其流程和隐私条款处理。“在雇主网站上申请”会把职位保存到“我的申请”，但本站不会提交或记录任何内容。直接申请会通过 iJobBoard 将您同意共享的信息及简历副本提交给雇主。直接申请尚未在所有地区开放。",
+            "zh-Hant": "外部申請由資訊提供者或雇主依照其流程及隱私條款處理。「在雇主網站上申請」會把職缺儲存到「我的申請」，但本站不會送出或記錄任何內容。直接申請會透過 iJobBoard 將您同意分享的資訊及履歷副本送交雇主。直接申請尚未在所有地區開放。"
           }
         },
         {
@@ -490,8 +527,8 @@
             "zh-Hant": "如何準備及管理履歷？"
           },
           "a": {
-            "en": "Prepare a clear, accurate résumé suited to the role and the employer's requested language. Highlight relevant skills, experience and qualifications. A job-seeker account supports managing a PDF résumé where account services are enabled; review the file before sharing it. Do not include unnecessary sensitive information.",
-            "vi": "Chuẩn bị CV rõ ràng, trung thực, phù hợp với công việc và ngôn ngữ nhà tuyển dụng yêu cầu. Nêu bật kỹ năng, kinh nghiệm và bằng cấp liên quan. Tài khoản người tìm việc hỗ trợ quản lý CV dạng PDF khi dịch vụ tài khoản hoạt động. Xem lại tập tin trước khi chia sẻ, đừng đưa thông tin nhạy cảm không cần thiết.",
+            "en": "Write a clear, accurate résumé in the language the employer asks for, showing the skills, experience and qualifications the job needs. Where accounts are open, you can keep a PDF résumé in your account. Check it before sharing, and leave out sensitive details you don’t need.",
+            "vi": "Viết CV rõ ràng, trung thực bằng ngôn ngữ nhà tuyển dụng yêu cầu, nêu kỹ năng, kinh nghiệm và bằng cấp mà công việc cần. Nếu nơi bạn ở đã mở tài khoản, bạn có thể lưu CV dạng PDF trong tài khoản. Xem lại trước khi chia sẻ và bỏ thông tin nhạy cảm không cần thiết.",
             "es": "Prepara un currículum claro y veraz, adaptado al puesto y al idioma solicitado por el empleador. Destaca tus competencias, experiencia y formación pertinentes. Cuando los servicios de cuenta estén habilitados, puedes gestionar un currículum en PDF con una cuenta de candidato. Revisa el archivo antes de compartirlo y omite los datos sensibles innecesarios.",
             "fr": "Préparez un CV clair et exact, adapté au poste et à la langue demandée par l’employeur. Mettez en avant les compétences, expériences et qualifications pertinentes. Quand les services de compte sont activés, un compte candidat permet de gérer un CV au format PDF. Vérifiez le document avant de le partager et évitez les informations sensibles inutiles.",
             "de": "Erstellen Sie einen übersichtlichen, wahrheitsgemäßen Lebenslauf passend zur Stelle und zur gewünschten Sprache. Stellen Sie relevante Fähigkeiten, Erfahrungen und Qualifikationen heraus. Bei aktiven Kontodiensten können Sie über ein Bewerberkonto einen PDF-Lebenslauf verwalten. Prüfen Sie die Datei vor der Weitergabe und vermeiden Sie unnötige sensible Angaben.",
@@ -544,16 +581,16 @@
             "zh-Hant": "送出申請後會發生什麼事？"
           },
           "a": {
-            "en": "The employer manages its selection process and decides whether to contact you. For a direct application submitted here, use My account to review or withdraw it. For an external application, use the employer's or publisher's process. Submission is not an interview or offer.",
-            "vi": "Nhà tuyển dụng quản lý quy trình tuyển chọn và quyết định có liên hệ với bạn hay không. Với đơn ứng tuyển trực tiếp tại đây, vào Tài khoản của tôi để xem hoặc rút đơn. Với đơn ứng tuyển ở trang ngoài, hãy theo quy trình của nhà tuyển dụng hoặc đơn vị cung cấp tin. Nộp đơn không có nghĩa là được phỏng vấn hay nhận việc.",
-            "es": "El empleador gestiona la selección y decide si contacta contigo. Si presentaste una candidatura directa aquí, puedes consultarla o retirarla en Mi cuenta. Si la presentaste fuera del portal, sigue el procedimiento de la fuente o del empleador. Enviar una candidatura no equivale a obtener una entrevista ni una oferta.",
-            "fr": "L’employeur organise sa sélection et décide s’il vous contacte. Pour une candidature directe envoyée ici, utilisez Mon compte pour la consulter ou la retirer. Pour une candidature externe, suivez la procédure de l’employeur ou de l’éditeur. Une candidature envoyée n’est ni un entretien ni une offre d’emploi.",
-            "de": "Der Arbeitgeber organisiert das Auswahlverfahren und entscheidet, ob er Sie kontaktiert. Eine hier eingereichte Direktbewerbung können Sie unter Mein Konto einsehen oder zurückziehen. Bei externen Bewerbungen gilt das Verfahren des Arbeitgebers oder Anbieters. Das Absenden ist weder ein Vorstellungsgespräch noch ein Stellenangebot.",
-            "cs": "Výběrové řízení řídí zaměstnavatel a rozhoduje, zda vás kontaktuje. Přímou žádost podanou zde můžete zobrazit nebo vzít zpět v části Můj účet. U externích žádostí postupujte podle pravidel zaměstnavatele či poskytovatele. Odeslání žádosti neznamená pozvání na pohovor ani pracovní nabídku.",
-            "ms": "Majikan mengurus proses pemilihan dan menentukan sama ada mahu menghubungi anda. Untuk permohonan terus yang dihantar di sini, gunakan Akaun saya untuk menyemak atau menarik balik permohonan. Untuk permohonan luar, ikut proses majikan atau penyedia maklumat pekerjaan. Penghantaran permohonan bukan temu duga atau tawaran kerja.",
-            "ja": "選考は雇用主が行い、応募者に連絡するかどうかを決めます。当サイトから直接応募した場合は、マイアカウントで内容の確認や応募の取り下げができます。外部応募の場合は、雇用主や情報提供元の手続きに従ってください。応募の送信は面接や内定を意味しません。",
-            "zh-Hans": "雇主负责筛选并决定是否联系您。通过本站直接提交的申请，可在“我的账户”中查看或撤回。通过外部网站申请时，请遵循雇主或信息提供方的流程。提交申请不等于获得面试或录用通知。",
-            "zh-Hant": "雇主負責篩選並決定是否與您聯絡。透過本站直接送出的申請，可在「我的帳戶」中查看或撤回。透過外部網站申請時，請依照雇主或資訊提供者的流程。送出申請不等於獲得面試或錄用通知。"
+            "en": "The employer manages its selection process and decides whether to contact you. For a direct application submitted here, use My account to review or withdraw it. Jobs you open with Apply on employer’s site are saved to My applications; finish applying on that site. Submission is not an interview or offer.",
+            "vi": "Nhà tuyển dụng quản lý quy trình tuyển chọn và quyết định có liên hệ với bạn hay không. Với đơn ứng tuyển trực tiếp tại đây, vào Tài khoản của tôi để xem hoặc rút đơn. Việc làm bạn mở bằng nút Ứng tuyển trên trang của nhà tuyển dụng được lưu vào Đơn ứng tuyển của tôi; hãy hoàn tất hồ sơ trên trang đó. Nộp đơn không có nghĩa là được phỏng vấn hay nhận việc.",
+            "es": "El empleador gestiona la selección y decide si contacta contigo. Si presentaste una candidatura directa aquí, puedes consultarla o retirarla en Mi cuenta. Las ofertas que abres con Postularse en el sitio del empleador se guardan en Mis candidaturas; completa la candidatura en ese sitio. Enviar una candidatura no equivale a obtener una entrevista ni una oferta.",
+            "fr": "L’employeur organise sa sélection et décide s’il vous contacte. Pour une candidature directe envoyée ici, utilisez Mon compte pour la consulter ou la retirer. Les offres ouvertes avec Postuler sur le site de l’employeur sont enregistrées dans Mes candidatures ; terminez votre candidature sur ce site. Une candidature envoyée n’est ni un entretien ni une offre d’emploi.",
+            "de": "Der Arbeitgeber organisiert das Auswahlverfahren und entscheidet, ob er Sie kontaktiert. Eine hier eingereichte Direktbewerbung können Sie unter Mein Konto einsehen oder zurückziehen. Stellen, die Sie über „Auf der Website des Arbeitgebers bewerben“ öffnen, werden unter „Meine Bewerbungen“ gespeichert; schließen Sie die Bewerbung auf dieser Website ab. Das Absenden ist weder ein Vorstellungsgespräch noch ein Stellenangebot.",
+            "cs": "Výběrové řízení řídí zaměstnavatel a rozhoduje, zda vás kontaktuje. Přímou žádost podanou zde můžete zobrazit nebo vzít zpět v části Můj účet. Nabídky otevřené přes Podat žádost na webu zaměstnavatele se uloží do části Moje žádosti; žádost dokončete na tomto webu. Odeslání žádosti neznamená pozvání na pohovor ani pracovní nabídku.",
+            "ms": "Majikan mengurus proses pemilihan dan menentukan sama ada mahu menghubungi anda. Untuk permohonan terus yang dihantar di sini, gunakan Akaun saya untuk menyemak atau menarik balik permohonan. Kerja yang anda buka dengan Mohon di laman majikan disimpan dalam Permohonan saya; lengkapkan permohonan di laman tersebut. Penghantaran permohonan bukan temu duga atau tawaran kerja.",
+            "ja": "選考は雇用主が行い、応募者に連絡するかどうかを決めます。当サイトから直接応募した場合は、マイアカウントで内容の確認や応募の取り下げができます。「雇用主のサイトで応募」で開いた求人は「自分の応募履歴」に保存されます。応募は雇用主のサイトで完了してください。応募の送信は面接や内定を意味しません。",
+            "zh-Hans": "雇主负责筛选并决定是否联系您。通过本站直接提交的申请，可在“我的账户”中查看或撤回。通过“在雇主网站上申请”打开的职位会保存到“我的申请”，请在雇主网站上完成申请。提交申请不等于获得面试或录用通知。",
+            "zh-Hant": "雇主負責篩選並決定是否與您聯絡。透過本站直接送出的申請，可在「我的帳戶」中查看或撤回。透過「在雇主網站上申請」開啟的職缺會儲存到「我的申請」，請在雇主網站上完成申請。送出申請不等於獲得面試或錄用通知。"
           }
         },
         {
@@ -573,7 +610,7 @@
           "a": {
             "en": "Check the original notice, its deadline, and the employer's official careers page. If the source has removed or closed the posting, do not assume that an older copy is still valid. If the status is unclear, independently verify the employer before contacting them.",
             "vi": "Kiểm tra tin gốc, hạn nộp và trang tuyển dụng chính thức của nhà tuyển dụng. Nếu nguồn đã gỡ hoặc đóng tin thì đừng cho rằng bản tin cũ vẫn còn hiệu lực. Nếu chưa rõ tin còn tuyển không, hãy tự xác minh thông tin nhà tuyển dụng rồi liên hệ họ.",
-            "es": "Consulta el anuncio original, el plazo de cierre y la página oficial de empleo de la empresa. Si la fuente ha retirado o cerrado el anuncio, no des por válida una copia antigua. Si no está claro si el puesto sigue disponible, verifica al empleador por tu cuenta antes de contactar con él.",
+            "es": "Consulta el anuncio original, el plazo de cierre y la página oficial de empleo de la empresa. Si el sitio de origen ha retirado o cerrado el anuncio, no des por válida una copia antigua. Si no está claro si el puesto sigue disponible, verifica al empleador por tu cuenta antes de contactar con él.",
             "fr": "Consultez l’annonce d’origine, sa date limite et le site officiel de recrutement de l’employeur. Si la source a retiré ou fermé l’annonce, ne supposez pas qu’une ancienne copie reste valable. En cas de doute, vérifiez l’identité de l’employeur de manière indépendante avant de le contacter.",
             "de": "Prüfen Sie die Originalanzeige, die Bewerbungsfrist und die offizielle Karriereseite des Arbeitgebers. Wurde die Anzeige entfernt oder geschlossen, gehen Sie nicht davon aus, dass eine ältere Kopie noch gilt. Prüfen Sie bei Unklarheiten die Identität des Arbeitgebers selbstständig, bevor Sie ihn kontaktieren.",
             "cs": "Zkontrolujte původní inzerát, lhůtu a oficiální kariérní web zaměstnavatele. Pokud zdroj inzerát odstranil nebo uzavřel, nepředpokládejte platnost starší kopie. Není-li stav jasný, nezávisle ověřte zaměstnavatele, než se na něj obrátíte.",
@@ -608,6 +645,33 @@
             "ja": "はい。各雇用主の応募要件や手続きに従って、異なる求人を検討し、応募できます。それぞれの求人に合わせて応募書類を作り、応募履歴を管理し、同じ求人への重複応募を避けましょう。",
             "zh-Hans": "可以。您可探索不同职位，并按照各雇主的要求和申请规则提交申请。针对各职位调整申请资料，保留记录，并避免重复申请同一职位。",
             "zh-Hant": "可以。您可探索不同職缺，並依照各雇主的要求及申請規則送出申請。針對各職缺調整申請資料，保留紀錄，並避免重複申請同一職缺。"
+          }
+        },
+        {
+          "id": "share",
+          "q": {
+            "en": "Can I share a job with someone?",
+            "vi": "Tôi có thể chia sẻ tin tuyển dụng với người khác không?",
+            "es": "¿Puedo compartir una oferta con otra persona?",
+            "fr": "Puis-je partager une offre avec quelqu’un ?",
+            "de": "Kann ich eine Stelle mit jemandem teilen?",
+            "cs": "Mohu nabídku poslat někomu dalšímu?",
+            "ms": "Bolehkah saya berkongsi sesuatu jawatan dengan orang lain?",
+            "ja": "求人をほかの人に共有できますか？",
+            "zh-Hans": "我可以把职位分享给别人吗？",
+            "zh-Hant": "我可以把職缺分享給別人嗎？"
+          },
+          "a": {
+            "en": "Yes. Open the job, choose Copy job link and send it. The link opens that job, without your search filters. If the job has closed, the link says it is no longer available. Sharing a link does not apply for anyone or recommend them to the employer.",
+            "vi": "Có. Mở tin, chọn Sao chép liên kết tuyển dụng rồi gửi đi. Liên kết sẽ mở đúng việc làm đó, không kèm bộ lọc tìm kiếm của bạn. Nếu việc làm đã đóng, liên kết sẽ báo tin không còn khả dụng. Chia sẻ liên kết không có nghĩa là ứng tuyển thay hay giới thiệu người đó với nhà tuyển dụng.",
+            "es": "Sí. Abre la oferta, elige Copiar enlace de la oferta y envíalo. El enlace abre esa oferta, sin tus filtros de búsqueda. Si la oferta se ha cerrado, el enlace indica que ya no está disponible. Compartir un enlace no presenta una candidatura en nombre de nadie ni lo recomienda al empleador.",
+            "fr": "Oui. Ouvrez l’offre, choisissez Copier le lien de l’offre et envoyez-le. Le lien ouvre cette offre, sans vos filtres de recherche. Si l’offre est close, le lien indique qu’elle n’est plus disponible. Partager un lien ne dépose aucune candidature pour autrui et ne recommande personne à l’employeur.",
+            "de": "Ja. Öffnen Sie die Stelle, wählen Sie „Link zur Stelle kopieren“ und senden Sie ihn. Der Link öffnet genau diese Stelle, ohne Ihre Suchfilter. Ist die Stelle geschlossen, zeigt der Link an, dass sie nicht mehr verfügbar ist. Das Teilen eines Links ist weder eine Bewerbung für jemanden noch eine Empfehlung an den Arbeitgeber.",
+            "cs": "Ano. Otevřete nabídku, zvolte Kopírovat odkaz na nabídku a odkaz pošlete. Otevře tuto nabídku, bez vašich vyhledávacích filtrů. Pokud byla nabídka uzavřena, odkaz oznámí, že už není k dispozici. Sdílení odkazu neznamená podání žádosti za někoho ani doporučení zaměstnavateli.",
+            "ms": "Boleh. Buka jawatan itu, pilih Salin pautan jawatan dan hantarkannya. Pautan itu membuka jawatan yang sama, tanpa penapis carian anda. Jika jawatan telah ditutup, pautan akan menyatakan bahawa ia tidak lagi tersedia. Berkongsi pautan tidak bermaksud memohon bagi pihak sesiapa atau mengesyorkan mereka kepada majikan.",
+            "ja": "はい。求人を開いて「求人リンクをコピー」を選び、送ってください。リンクを開くと、検索条件を含まずにその求人が表示されます。求人が締め切られた場合は、掲載終了と表示されます。リンクを共有しても、相手の代わりに応募したり雇用主に推薦したりすることにはなりません。",
+            "zh-Hans": "可以。打开职位，选择“复制职位链接”并发送。链接会打开该职位，不包含您的搜索筛选条件。如果职位已关闭，链接会显示该信息已不可用。分享链接并不代表替他人申请或向雇主推荐。",
+            "zh-Hant": "可以。開啟職缺，選擇「複製職缺連結」並傳送。連結會開啟該職缺，不包含您的搜尋篩選條件。如果職缺已關閉，連結會顯示該資訊已無法使用。分享連結並不代表替他人申請或向雇主推薦。"
           }
         },
         {
@@ -652,9 +716,9 @@
             "zh-Hant": "如何檢舉可疑或不正確的職缺資訊？"
           },
           "a": {
-            "en": "Use the support email linked on this page. Include the listing URL or title, source and a brief description of the problem. Do not attach passports, passwords, bank details or unnecessary applicant documents. If you suspect financial fraud or identity theft, contact the appropriate authorities or your financial provider.",
-            "vi": "Dùng email hỗ trợ có trên trang này. Gửi đường dẫn hoặc tiêu đề tin, nguồn và mô tả ngắn về vấn đề. Không đính kèm hộ chiếu, mật khẩu, thông tin ngân hàng hay giấy tờ cá nhân không cần thiết. Nếu nghi ngờ bị lừa đảo tài chính hoặc đánh cắp danh tính, hãy liên hệ cơ quan có thẩm quyền hoặc đơn vị tài chính của bạn.",
-            "es": "Utiliza el correo de soporte enlazado en esta página. Incluye la URL o el título de la oferta, la fuente y una breve descripción del problema. No adjuntes pasaportes, contraseñas, datos bancarios ni documentos innecesarios de candidatos. Si sospechas de fraude financiero o robo de identidad, contacta con las autoridades competentes o tu entidad financiera.",
+            "en": "Email support using the link below. Include the job’s link or title, where it came from, and what is wrong. Don’t attach passports, passwords, bank details or other documents we don’t need. If you think it is fraud or identity theft, also contact the police or your bank.",
+            "vi": "Gửi email cho bộ phận hỗ trợ qua đường dẫn bên dưới. Ghi đường dẫn hoặc tiêu đề tin, nguồn của tin và mô tả vấn đề. Đừng đính kèm hộ chiếu, mật khẩu, thông tin ngân hàng hay giấy tờ không cần thiết. Nếu nghĩ đó là lừa đảo hoặc đánh cắp danh tính, hãy báo thêm cho công an, cảnh sát hoặc ngân hàng của bạn.",
+            "es": "Utiliza el correo de soporte enlazado en esta página. Incluye la URL o el título de la oferta, el sitio de origen y una breve descripción del problema. No adjuntes pasaportes, contraseñas, datos bancarios ni documentos innecesarios de candidatos. Si sospechas de fraude financiero o robo de identidad, contacta con las autoridades competentes o tu entidad financiera.",
             "fr": "Utilisez l’adresse électronique d’assistance indiquée sur cette page. Précisez l’URL ou le titre de l’annonce, la source et une brève description du problème. Ne joignez ni passeport, ni mot de passe, ni données bancaires, ni document de candidat inutile. Si vous soupçonnez une fraude financière ou une usurpation d’identité, contactez les autorités compétentes ou votre établissement financier.",
             "de": "Nutzen Sie die auf dieser Seite verlinkte Support-E-Mail-Adresse. Geben Sie die URL oder den Titel der Anzeige, die Quelle und eine kurze Problembeschreibung an. Hängen Sie keine Pässe, Passwörter, Bankdaten oder unnötigen Bewerbungsunterlagen an. Bei Verdacht auf Finanzbetrug oder Identitätsdiebstahl wenden Sie sich an die zuständigen Behörden oder Ihren Finanzdienstleister.",
             "cs": "Použijte e-mail podpory uvedený na této stránce. Připojte URL nebo název inzerátu, zdroj a stručný popis problému. Nepřikládejte pasy, hesla, bankovní údaje ani nepotřebné doklady uchazečů. Při podezření na finanční podvod nebo zneužití identity kontaktujte příslušné úřady či svou finanční instituci.",
@@ -885,8 +949,8 @@
             "zh-Hant": "在哪裡可以了解移民要求？"
           },
           "a": {
-            "en": "Use the Visa Directory to find destination guides, available official sources and guidance updates. Coverage and verification vary by destination. The directory is an informational research resource, not a guarantee of approval or a substitute for professional immigration advice. Confirm your eligibility with the relevant authority before paying fees, resigning or arranging travel.",
-            "vi": "Dùng Danh mục Visa để tìm hướng dẫn theo nơi đến, các nguồn chính thức hiện có và thông tin cập nhật. Phạm vi hướng dẫn và mức độ xác minh tùy nơi. Đây là nguồn thông tin để tìm hiểu, không bảo đảm được cấp phép và không thay thế tư vấn di trú chuyên nghiệp. Xác nhận mình đủ điều kiện với cơ quan có thẩm quyền trước khi đóng phí, nghỉ việc hoặc đặt chuyến đi.",
+            "en": "Open the Visa Directory and choose your destination. Where there is a guide, it links to official sources and shows recent changes. Some places have more detail than others. The directory helps you research. It does not approve visas and is not legal advice. Check with the official authority before you pay fees, quit your job or book travel.",
+            "vi": "Mở Danh mục thị thực và chọn nơi bạn muốn đến. Nếu nơi đó có hướng dẫn, bạn sẽ thấy liên kết đến các nguồn chính thức và những thay đổi gần đây. Có nơi được hướng dẫn chi tiết hơn nơi khác. Danh mục giúp bạn tìm hiểu, nhưng không cấp thị thực và không phải tư vấn pháp lý. Hãy hỏi cơ quan chính thức trước khi đóng phí, nghỉ việc hoặc đặt chuyến đi.",
             "es": "Consulta el Directorio de visados para encontrar guías por destino, fuentes oficiales disponibles y actualizaciones. La cobertura y la verificación varían según el destino. El directorio es un recurso informativo, no una garantía de aprobación ni un sustituto del asesoramiento profesional en inmigración. Confirma tu elegibilidad con la autoridad competente antes de pagar tasas, renunciar a tu empleo o organizar el viaje.",
             "fr": "Utilisez le Répertoire des visas pour trouver des guides par destination, les sources officielles disponibles et les mises à jour. La couverture et le niveau de vérification varient selon la destination. Ce répertoire est une ressource informative, non une garantie d’acceptation ni un substitut à des conseils professionnels en immigration. Confirmez votre admissibilité auprès de l’autorité compétente avant de payer des frais, de démissionner ou d’organiser un voyage.",
             "de": "Nutzen Sie das Visumverzeichnis für Länderleitfäden, verfügbare amtliche Quellen und Aktualisierungen. Umfang und Prüfstatus unterscheiden sich je nach Ziel. Das Verzeichnis dient der Information und Recherche, nicht als Genehmigungsgarantie oder Ersatz für professionelle Einwanderungsberatung. Klären Sie Ihre Voraussetzungen bei der zuständigen Behörde, bevor Sie Gebühren zahlen, kündigen oder Reisen buchen.",
@@ -895,6 +959,33 @@
             "ja": "ビザ一覧から、渡航先別のガイド、利用可能な公式情報源、制度の更新を確認できます。掲載範囲と確認状況は渡航先ごとに異なります。情報収集のための資料であり、承認の保証や専門家による入国・在留相談の代わりではありません。費用の支払い、退職、渡航の手配をする前に、関係当局に自分が条件を満たすか確認してください。",
             "zh-Hans": "使用签证目录查找目的地指南、可用的官方信息源及政策更新。信息覆盖范围和核实程度因目的地而异。目录是信息查询资源，并不保证审批通过，也不能替代专业移民咨询。在支付费用、辞职或安排出行之前，请向相关主管机关确认您是否符合条件。",
             "zh-Hant": "使用簽證目錄查找目的地指南、可用的官方資訊來源及政策更新。資訊涵蓋範圍及確認程度因目的地而異。目錄是資訊查詢資源，並不保證核准，也不能取代專業移民諮詢。在支付費用、辭職或安排行程之前，請向相關主管機關確認您是否符合條件。"
+          }
+        },
+        {
+          "id": "visa-contact",
+          "q": {
+            "en": "Who do I contact about my visa?",
+            "vi": "Tôi nên liên hệ ai về thị thực của mình?",
+            "es": "¿A quién contacto sobre mi visado?",
+            "fr": "Qui contacter au sujet de mon visa ?",
+            "de": "An wen wende ich mich wegen meines Visums?",
+            "cs": "Na koho se obrátit ohledně víza?",
+            "ms": "Siapa yang perlu saya hubungi tentang visa saya?",
+            "ja": "ビザについてはどこに問い合わせればよいですか？",
+            "zh-Hans": "签证问题应该联系谁？",
+            "zh-Hant": "簽證問題應該聯絡誰？"
+          },
+          "a": {
+            "en": "Contact the immigration authority of the country where you plan to work, or its embassy or consulate. It decides eligibility and handles applications. In the Visa directory, open your destination. If it has a guide, the guide links to Check your eligibility and lists Official sources, and some guides also have a Contact the authority link. iJobBoard cannot advise on your individual case or submit applications for you. For questions about this website, contact support using the link below.",
+            "vi": "Hãy liên hệ cơ quan xuất nhập cảnh của quốc gia nơi bạn định làm việc, hoặc đại sứ quán hay lãnh sự quán của nước đó. Cơ quan này xét bạn có đủ điều kiện hay không và xử lý hồ sơ. Trong Danh mục thị thực, hãy mở quốc gia bạn muốn đến. Nếu có hướng dẫn, hướng dẫn đó có liên kết Kiểm tra điều kiện của quý vị và liệt kê Nguồn chính thức; một số hướng dẫn còn có liên kết Liên hệ cơ quan có thẩm quyền. iJobBoard không tư vấn cho trường hợp riêng của bạn và không nộp hồ sơ thay bạn. Với câu hỏi về trang web này, hãy liên hệ bộ phận hỗ trợ qua liên kết bên dưới.",
+            "es": "Contacta con la autoridad de inmigración del país donde quieres trabajar, o con su embajada o consulado. Esa autoridad decide sobre los requisitos y tramita las solicitudes. En el Directorio de visados, abre tu destino. Si tiene guía, esta enlaza a Comprobar requisitos y enumera sus Fuentes oficiales, y algunas guías incluyen además el enlace Contactar con la autoridad. iJobBoard no puede asesorarte sobre tu caso concreto ni presentar solicitudes por ti. Para preguntas sobre este sitio web, contacta con el servicio de asistencia mediante el enlace de abajo.",
+            "fr": "Contactez l’autorité d’immigration du pays où vous souhaitez travailler, ou son ambassade ou son consulat. C’est elle qui statue sur l’admissibilité et traite les demandes. Dans le Répertoire des visas, ouvrez votre destination. Si elle a un guide, celui-ci renvoie vers Vérifier les conditions et indique ses Sources officielles ; certains guides proposent aussi le lien Contacter l’autorité. iJobBoard ne peut pas vous conseiller sur votre situation personnelle ni déposer de demande à votre place. Pour toute question sur ce site, contactez l’assistance via le lien ci-dessous.",
+            "de": "Wenden Sie sich an die Einwanderungsbehörde des Landes, in dem Sie arbeiten möchten, oder an dessen Botschaft oder Konsulat. Diese Stellen entscheiden über Voraussetzungen und bearbeiten Anträge. Öffnen Sie im Visumverzeichnis Ihr Zielland. Gibt es dafür einen Leitfaden, verlinkt er auf „Voraussetzungen prüfen“ und führt „Offizielle Quellen“ auf; einige Leitfäden enthalten außerdem den Link „Behörde kontaktieren“. iJobBoard kann Sie nicht zu Ihrem Einzelfall beraten und keine Anträge für Sie stellen. Bei Fragen zu dieser Website wenden Sie sich über den Link unten an den Support.",
+            "cs": "Obraťte se na imigrační úřad země, kde chcete pracovat, nebo na její velvyslanectví či konzulát. Tento úřad rozhoduje o splnění podmínek a vyřizuje žádosti. V Přehledu víz otevřete svou cílovou zemi. Pokud pro ni existuje průvodce, obsahuje odkaz Ověřit podmínky a uvádí Oficiální zdroje, v některých průvodcích je navíc odkaz Kontaktovat úřad. iJobBoard vám nemůže radit ve vašem konkrétním případě ani za vás podávat žádosti. S dotazy k tomuto webu se obraťte na podporu pomocí odkazu níže.",
+            "ms": "Hubungi pihak berkuasa imigresen negara tempat anda merancang untuk bekerja, atau kedutaan atau konsulatnya. Pihak tersebut menentukan kelayakan dan memproses permohonan. Dalam Direktori visa, buka negara destinasi anda. Jika ada panduan, panduan itu memaut ke Semak kelayakan anda dan menyenaraikan Sumber rasmi, dan sesetengah panduan turut mempunyai pautan Hubungi pihak berkuasa. iJobBoard tidak boleh menasihati kes anda atau menghantar permohonan bagi pihak anda. Untuk soalan tentang laman web ini, hubungi sokongan melalui pautan di bawah.",
+            "ja": "働きたい国の入国管理当局、またはその国の大使館・領事館に問い合わせてください。申請資格の判断や申請の審査は当局が行います。ビザ一覧で渡航先を開いてください。ガイドがある場合は、「申請要件を確認する」へのリンクと「公式情報源」が記載されており、一部のガイドには「管轄当局に問い合わせる」のリンクもあります。iJobBoardは個別のケースについて助言したり、申請を代行したりすることはできません。このサイトに関するご質問は、下のリンクからサポートにお問い合わせください。",
+            "zh-Hans": "请联系您计划工作的国家的移民主管机关，或该国的大使馆、领事馆。申请资格由主管机关判定，申请也由其受理。在签证目录中打开您的目的地。如果有指南，指南会提供“核查申请资格”链接并列出“官方来源”，部分指南还提供“联系主管机关”链接。iJobBoard 无法就您的个人情况提供建议，也不能代您提交申请。如有关于本网站的问题，请通过下方链接联系客服。",
+            "zh-Hant": "請聯絡您計畫工作的國家的移民主管機關，或該國的大使館、領事館。申請資格由主管機關判定，申請也由其受理。在簽證目錄中開啟您的目的地。如果有指南，指南會提供「核查申請資格」連結並列出「官方來源」，部分指南還提供「聯絡主管機關」連結。iJobBoard 無法就您的個人情況提供建議，也不能代您提交申請。如有關於本網站的問題，請透過下方連結聯絡客服。"
           }
         },
         {
@@ -913,7 +1004,7 @@
           },
           "a": {
             "en": "Rules, fees, eligibility and effective dates can change. Check the Visa Directory's updates and the linked official authority, particularly before applying, accepting an offer or traveling. A previous guide or application is not proof that a rule still applies.",
-            "vi": "Quy định, lệ phí, điều kiện và ngày có hiệu lực có thể thay đổi. Xem mục cập nhật trong Danh mục Visa và nguồn cơ quan chính thức được liên kết, nhất là trước khi nộp đơn, nhận việc hay đi nước ngoài. Hướng dẫn hoặc hồ sơ trước đây không chứng minh quy định vẫn còn áp dụng.",
+            "vi": "Quy định, lệ phí, điều kiện và ngày có hiệu lực có thể thay đổi. Xem mục cập nhật trong Danh mục thị thực và nguồn cơ quan chính thức được liên kết, nhất là trước khi nộp đơn, nhận việc hay đi nước ngoài. Hướng dẫn hoặc hồ sơ trước đây không chứng minh quy định vẫn còn áp dụng.",
             "es": "Las normas, tasas, requisitos y fechas de entrada en vigor pueden cambiar. Consulta las actualizaciones del Directorio de visados y la autoridad oficial enlazada, sobre todo antes de presentar una solicitud, aceptar una oferta o viajar. Una guía o solicitud anterior no demuestra que una norma siga vigente.",
             "fr": "Les règles, les frais, les critères d’admissibilité et les dates d’entrée en vigueur peuvent changer. Consultez les mises à jour du Répertoire des visas et l’autorité officielle indiquée, notamment avant de déposer une demande, d’accepter une offre ou de voyager. Un ancien guide ou une demande antérieure ne prouve pas qu’une règle s’applique encore.",
             "de": "Regeln, Gebühren, Voraussetzungen und Geltungsdaten können sich ändern. Prüfen Sie die Visumänderungen im Verzeichnis und die verlinkte amtliche Quelle, besonders vor Antragstellung, Annahme eines Angebots oder Reise. Ein älterer Leitfaden oder Antrag beweist nicht, dass eine Regel weiterhin gilt.",
@@ -1010,8 +1101,8 @@
             "zh-Hant": "如何比較不同國家的薪資？"
           },
           "a": {
-            "en": "Check the currency, whether the advertised amount is hourly, daily, weekly, monthly or annual, whether it is gross or take-home pay, working hours and benefits. Budget for local taxes, social insurance, exchange costs and everyday expenses. A larger advertised salary does not necessarily mean a better financial situation.",
-            "vi": "Kiểm tra đơn vị tiền tệ, mức lương được tính theo giờ, ngày, tuần, tháng hay năm, là lương trước khấu trừ hay lương thực nhận, giờ làm và quyền lợi. Tính thuế địa phương, bảo hiểm xã hội, chi phí đổi tiền và sinh hoạt. Lương đăng cao hơn chưa chắc tình hình tài chính tốt hơn.",
+            "en": "Check the currency and whether pay is per hour, day, week, month or year. Check whether it is before or after tax, and look at the hours and benefits. Then allow for local tax, social insurance, exchange costs and living costs. Higher pay on paper doesn’t always leave you with more money.",
+            "vi": "Kiểm tra đơn vị tiền tệ và lương tính theo giờ, ngày, tuần, tháng hay năm. Xem đó là lương trước hay sau thuế, cùng giờ làm và quyền lợi. Sau đó tính thêm thuế địa phương, bảo hiểm xã hội, phí đổi tiền và chi phí sinh hoạt. Lương ghi cao hơn chưa chắc bạn còn lại nhiều tiền hơn.",
             "es": "Comprueba la moneda, la unidad temporal del salario anunciado (por hora, día, semana, mes o año), si se trata de salario bruto o neto, la jornada laboral y las prestaciones. Presupuesta los impuestos locales, la seguridad social, los costes de cambio de divisas y los gastos diarios. Un salario anunciado más alto no significa necesariamente una mejor situación económica.",
             "fr": "Vérifiez la devise, la base de rémunération (à l’heure, à la journée, à la semaine, au mois ou à l’année), si le salaire est brut ou net, les horaires et les avantages. Prévoyez les impôts locaux, les cotisations sociales, les frais de change et les dépenses courantes. Un salaire annoncé plus élevé ne signifie pas forcément une meilleure situation financière.",
             "de": "Prüfen Sie die Währung, den Bezugszeitraum des angegebenen Lohns (pro Stunde, Tag, Woche, Monat oder Jahr), ob Brutto- oder Nettolohn angegeben ist, die Arbeitszeit und Zusatzleistungen. Berücksichtigen Sie lokale Steuern, Sozialversicherung, Wechselkosten und tägliche Ausgaben. Ein höheres ausgeschriebenes Gehalt bedeutet nicht zwangsläufig eine bessere finanzielle Situation.",
@@ -1175,6 +1266,33 @@
           }
         },
         {
+          "id": "impersonation",
+          "q": {
+            "en": "Will iJobBoard ever ask me for money or my password?",
+            "vi": "iJobBoard có bao giờ yêu cầu tôi trả tiền hoặc cung cấp mật khẩu không?",
+            "es": "¿iJobBoard me pedirá alguna vez dinero o mi contraseña?",
+            "fr": "iJobBoard me demandera-t-il un jour de l’argent ou mon mot de passe ?",
+            "de": "Fragt iJobBoard jemals nach Geld oder meinem Passwort?",
+            "cs": "Požádá mě iJobBoard někdy o peníze nebo heslo?",
+            "ms": "Adakah iJobBoard akan meminta wang atau kata laluan saya?",
+            "ja": "iJobBoardがお金やパスワードを求めることはありますか？",
+            "zh-Hans": "iJobBoard 会向我要钱或索取密码吗？",
+            "zh-Hant": "iJobBoard 會向我要錢或索取密碼嗎？"
+          },
+          "a": {
+            "en": "No. iJobBoard does not charge applicants and does not sell jobs, interviews or visas. It will not ask for your password, bank details or identity documents by message. If someone using the iJobBoard name asks for any of these, do not reply or pay, and report it to support using the link below.",
+            "vi": "Không. iJobBoard không thu phí người ứng tuyển và không bán việc làm, suất phỏng vấn hay thị thực. iJobBoard sẽ không nhắn tin yêu cầu mật khẩu, thông tin ngân hàng hay giấy tờ tùy thân của bạn. Nếu có ai dùng tên iJobBoard để yêu cầu những thứ này, đừng trả lời hay chuyển tiền, và hãy báo cho bộ phận hỗ trợ qua liên kết bên dưới.",
+            "es": "No. iJobBoard no cobra a los candidatos ni vende empleos, entrevistas ni visados. No te pedirá por mensaje tu contraseña, tus datos bancarios ni documentos de identidad. Si alguien que usa el nombre de iJobBoard te pide algo de esto, no respondas ni pagues, y avisa al servicio de asistencia con el enlace de abajo.",
+            "fr": "Non. iJobBoard ne fait pas payer les candidats et ne vend ni emplois, ni entretiens, ni visas. Il ne vous demandera jamais par message votre mot de passe, vos coordonnées bancaires ou vos pièces d’identité. Si quelqu’un utilisant le nom d’iJobBoard vous demande l’un de ces éléments, ne répondez pas et ne payez pas, et signalez-le à l’assistance via le lien ci-dessous.",
+            "de": "Nein. iJobBoard verlangt von Bewerbern keine Gebühren und verkauft weder Stellen noch Vorstellungsgespräche oder Visa. Per Nachricht wird iJobBoard nie nach Ihrem Passwort, Ihren Bankdaten oder Ausweisdokumenten fragen. Wenn jemand unter dem Namen iJobBoard danach fragt, antworten und zahlen Sie nicht und melden Sie es über den Link unten an den Support.",
+            "cs": "Ne. iJobBoard uchazečům nic neúčtuje a neprodává pracovní místa, pohovory ani víza. Nikdy vás zprávou nepožádá o heslo, bankovní údaje ani doklady totožnosti. Pokud vás o něco z toho žádá někdo pod jménem iJobBoard, neodpovídejte, neplaťte a nahlaste to podpoře pomocí odkazu níže.",
+            "ms": "Tidak. iJobBoard tidak mengenakan bayaran kepada pemohon dan tidak menjual pekerjaan, temu duga atau visa. iJobBoard tidak akan meminta kata laluan, butiran bank atau dokumen pengenalan anda melalui mesej. Jika seseorang menggunakan nama iJobBoard untuk meminta perkara ini, jangan balas atau bayar, dan laporkan kepada sokongan melalui pautan di bawah.",
+            "ja": "いいえ。iJobBoardは応募者に料金を請求せず、仕事、面接、ビザを販売することもありません。メッセージでパスワード、銀行情報、身分証明書を求めることもありません。iJobBoardの名前を使う人からこれらを求められた場合は、返信や支払いをせず、下のリンクからサポートに報告してください。",
+            "zh-Hans": "不会。iJobBoard 不向求职者收费，也不出售工作、面试机会或签证。iJobBoard 不会通过消息索取您的密码、银行信息或身份证件。如果有人以 iJobBoard 的名义索取这些信息，请不要回复或付款，并通过下方链接向客服举报。",
+            "zh-Hant": "不會。iJobBoard 不向求職者收費，也不出售工作、面試機會或簽證。iJobBoard 不會透過訊息索取您的密碼、銀行資訊或身分證件。如果有人以 iJobBoard 的名義索取這些資訊，請不要回覆或付款，並透過下方連結向客服檢舉。"
+          }
+        },
+        {
           "id": "documents-safety",
           "q": {
             "en": "How do I protect my passport, identity and finances?",
@@ -1243,8 +1361,8 @@
             "zh-Hant": "懷疑遇到徵才詐騙時應該怎麼辦？"
           },
           "a": {
-            "en": "Stop the interaction, independently verify the offer, and report the listing through support. If you shared payment information or lost money, contact your financial provider promptly. For fraud or identity theft, follow the guidance of the appropriate authorities. Keep relevant evidence without sending extra private documents to the board.",
-            "vi": "Ngừng trao đổi, tự xác minh lời mời và báo tin qua bộ phận hỗ trợ. Nếu đã chia sẻ thông tin thanh toán hoặc mất tiền, liên hệ đơn vị tài chính sớm. Nếu bị lừa đảo hoặc đánh cắp danh tính, làm theo hướng dẫn của cơ quan có thẩm quyền. Giữ bằng chứng liên quan nhưng không gửi thêm giấy tờ riêng tư cho trang tuyển dụng.",
+            "en": "Stop replying. Check the offer yourself, using contact details you found on your own. Report the listing to support using the link below. If you gave payment details or lost money, contact your bank or card provider right away. For fraud or identity theft, contact the police or another official authority. Keep the messages as evidence, but don’t send us extra private documents.",
+            "vi": "Ngừng trả lời. Tự kiểm tra lời mời bằng thông tin liên hệ bạn tự tìm được. Báo tin cho bộ phận hỗ trợ qua đường dẫn bên dưới. Nếu đã đưa thông tin thanh toán hoặc bị mất tiền, hãy báo ngay cho ngân hàng hoặc đơn vị phát hành thẻ. Nếu bị lừa đảo hoặc đánh cắp danh tính, hãy báo công an, cảnh sát hoặc cơ quan có thẩm quyền khác. Giữ lại tin nhắn làm bằng chứng, nhưng đừng gửi thêm giấy tờ riêng tư cho chúng tôi.",
             "es": "Interrumpe el contacto, verifica la oferta de forma independiente y denuncia el anuncio a soporte. Si has compartido información de pago o perdido dinero, contacta cuanto antes con tu entidad financiera. En caso de fraude o robo de identidad, sigue las indicaciones de las autoridades competentes. Conserva las pruebas pertinentes sin enviar documentos privados adicionales al portal.",
             "fr": "Cessez les échanges, vérifiez l’offre de manière indépendante et signalez l’annonce à l’assistance. Si vous avez partagé des informations de paiement ou perdu de l’argent, contactez rapidement votre établissement financier. En cas de fraude ou d’usurpation d’identité, suivez les indications des autorités compétentes. Conservez les preuves utiles sans envoyer de documents privés supplémentaires au site.",
             "de": "Beenden Sie den Kontakt, prüfen Sie das Angebot unabhängig und melden Sie die Anzeige beim Support. Haben Sie Zahlungsdaten weitergegeben oder Geld verloren, kontaktieren Sie umgehend Ihren Finanzdienstleister. Bei Betrug oder Identitätsdiebstahl folgen Sie den Hinweisen zuständiger Behörden. Sichern Sie relevante Belege, ohne zusätzliche private Unterlagen an die Jobbörse zu senden.",
@@ -1314,16 +1432,43 @@
             "zh-Hant": "我的履歷是公開的嗎？"
           },
           "a": {
-            "en": "A résumé stored in your job-seeker account is private, not a public profile for employers to browse. A supported direct application requires your explicit consent to share your name, email and a résumé copy with the employer for that listing. External sites have their own privacy practices.",
-            "vi": "CV lưu trong tài khoản người tìm việc là tài liệu riêng tư, không phải hồ sơ công khai để nhà tuyển dụng tự do xem. Nếu chức năng ứng tuyển trực tiếp được hỗ trợ, bạn phải xác nhận rõ ràng rằng mình đồng ý chia sẻ tên, địa chỉ email và một bản sao CV với nhà tuyển dụng của tin đó. Các trang bên ngoài có chính sách bảo mật riêng.",
-            "es": "El currículum guardado en tu cuenta de candidato es privado; no es un perfil público que los empleadores puedan consultar libremente. Para presentar una candidatura directa a través de iJobBoard, se requiere tu consentimiento expreso para compartir tu nombre, correo y una copia del currículum con el empleador de esa oferta. Los sitios externos tienen sus propias prácticas de privacidad.",
-            "fr": "Le CV enregistré dans votre compte candidat est privé ; ce n’est pas un profil public consultable librement par les employeurs. Pour postuler directement via iJobBoard, votre consentement explicite est nécessaire pour le partage de votre nom, de votre adresse électronique et d’une copie du CV avec l’employeur de l’annonce. Les sites externes ont leurs propres pratiques de confidentialité.",
-            "de": "Ein im Bewerberkonto gespeicherter Lebenslauf ist privat und kein öffentliches Profil, das Arbeitgeber frei durchsuchen können. Eine unterstützte Direktbewerbung erfordert Ihre ausdrückliche Zustimmung zur Weitergabe von Name, E-Mail-Adresse und einer Lebenslaufkopie an den Arbeitgeber der Anzeige. Externe Seiten haben eigene Datenschutzregeln.",
-            "cs": "Životopis uložený v účtu uchazeče je soukromý, nikoli veřejný profil k prohlížení zaměstnavateli. Podporovaná přímá žádost vyžaduje výslovný souhlas se sdílením jména, e-mailu a kopie životopisu se zaměstnavatelem daného inzerátu. Externí weby mají vlastní pravidla ochrany soukromí.",
-            "ms": "Resume yang disimpan dalam akaun pencari kerja adalah peribadi, bukan profil awam yang boleh dilayari oleh majikan. Permohonan terus yang disokong memerlukan persetujuan nyata anda untuk berkongsi nama, e-mel dan salinan resume dengan majikan bagi iklan tersebut. Laman luar mempunyai amalan privasi sendiri.",
-            "ja": "求職者アカウントに保存した履歴書は非公開であり、雇用主が自由に閲覧できる公開プロフィールではありません。対応する直接応募では、氏名、メールアドレス、履歴書のコピーをその求人の雇用主に共有することへの明示的な同意が必要です。外部サイトには独自の個人情報保護方針があります。",
-            "zh-Hans": "保存在求职者账户中的简历是私密的，并非雇主可随意浏览的公开资料。使用受支持的直接申请时，您需明确同意向该职位的雇主共享姓名、电子邮箱及简历副本。外部网站有自己的隐私处理方式。",
-            "zh-Hant": "儲存在求職者帳戶中的履歷是私密的，並非雇主可隨意瀏覽的公開資料。使用受支援的直接申請時，您須明確同意向該職缺的雇主分享姓名、電子郵件及履歷副本。外部網站有自己的隱私處理方式。"
+            "en": "Your résumé is private, and employers can’t browse it. It is shared only when you apply with your résumé and agree to send your name, email and a copy of it to that employer. With Apply on employer’s site, your résumé stays here, and the employer gets only what you submit on their site, under their own privacy terms.",
+            "vi": "CV của bạn là riêng tư, nhà tuyển dụng không thể tự xem. CV chỉ được chia sẻ khi bạn ứng tuyển bằng CV và đồng ý gửi tên, email và bản sao CV cho nhà tuyển dụng đó. Khi bấm Ứng tuyển trên trang của nhà tuyển dụng, CV vẫn chỉ lưu trên iJobBoard; nhà tuyển dụng chỉ nhận những gì bạn gửi trên trang của họ, theo chính sách bảo mật của họ.",
+            "es": "El currículum guardado en tu cuenta de candidato es privado; no es un perfil público que los empleadores puedan consultar libremente. Para presentar una candidatura directa a través de iJobBoard, se requiere tu consentimiento expreso para compartir tu nombre, correo y una copia del currículum con el empleador de esa oferta. Cuando usas Postularse en el sitio del empleador, tu currículum permanece en iJobBoard. El empleador solo recibe lo que envíes en su sitio. Los sitios externos tienen sus propias prácticas de privacidad.",
+            "fr": "Le CV enregistré dans votre compte candidat est privé ; ce n’est pas un profil public consultable librement par les employeurs. Pour postuler directement via iJobBoard, votre consentement explicite est nécessaire pour le partage de votre nom, de votre adresse électronique et d’une copie du CV avec l’employeur de l’annonce. Lorsque vous utilisez Postuler sur le site de l’employeur, votre CV reste sur iJobBoard. L’employeur ne reçoit que ce que vous envoyez sur son site. Les sites externes ont leurs propres pratiques de confidentialité.",
+            "de": "Ein im Bewerberkonto gespeicherter Lebenslauf ist privat und kein öffentliches Profil, das Arbeitgeber frei durchsuchen können. Eine unterstützte Direktbewerbung erfordert Ihre ausdrückliche Zustimmung zur Weitergabe von Name, E-Mail-Adresse und einer Lebenslaufkopie an den Arbeitgeber der Anzeige. Wenn Sie „Auf der Website des Arbeitgebers bewerben“ nutzen, bleibt Ihr Lebenslauf auf iJobBoard. Der Arbeitgeber erhält nur, was Sie auf seiner Website einreichen. Externe Seiten haben eigene Datenschutzregeln.",
+            "cs": "Životopis uložený v účtu uchazeče je soukromý, nikoli veřejný profil k prohlížení zaměstnavateli. Podporovaná přímá žádost vyžaduje výslovný souhlas se sdílením jména, e-mailu a kopie životopisu se zaměstnavatelem daného inzerátu. Když použijete Podat žádost na webu zaměstnavatele, váš životopis zůstává na iJobBoard. Zaměstnavatel obdrží jen to, co odešlete na jeho webu. Externí weby mají vlastní pravidla ochrany soukromí.",
+            "ms": "Resume yang disimpan dalam akaun pencari kerja adalah peribadi, bukan profil awam yang boleh dilayari oleh majikan. Permohonan terus yang disokong memerlukan persetujuan nyata anda untuk berkongsi nama, e-mel dan salinan resume dengan majikan bagi iklan tersebut. Apabila anda menggunakan Mohon di laman majikan, resume anda kekal di iJobBoard. Majikan hanya menerima apa yang anda hantar di laman mereka. Laman luar mempunyai amalan privasi sendiri.",
+            "ja": "求職者アカウントに保存した履歴書は非公開であり、雇用主が自由に閲覧できる公開プロフィールではありません。対応する直接応募では、氏名、メールアドレス、履歴書のコピーをその求人の雇用主に共有することへの明示的な同意が必要です。「雇用主のサイトで応募」を使う場合、履歴書はiJobBoardに保管されます。雇用主に届くのは、雇用主のサイトで送信した内容のみです。外部サイトには独自の個人情報保護方針があります。",
+            "zh-Hans": "保存在求职者账户中的简历是私密的，并非雇主可随意浏览的公开资料。使用受支持的直接申请时，您需明确同意向该职位的雇主共享姓名、电子邮箱及简历副本。使用“在雇主网站上申请”时，您的简历保留在 iJobBoard 上。雇主只会收到您在其网站上提交的内容。外部网站有自己的隐私处理方式。",
+            "zh-Hant": "儲存在求職者帳戶中的履歷是私密的，並非雇主可隨意瀏覽的公開資料。使用受支援的直接申請時，您須明確同意向該職缺的雇主分享姓名、電子郵件及履歷副本。使用「在雇主網站上申請」時，您的履歷保留在 iJobBoard 上。雇主只會收到您在其網站上提交的內容。外部網站有自己的隱私處理方式。"
+          }
+        },
+        {
+          "id": "password",
+          "q": {
+            "en": "What if I forget my password?",
+            "vi": "Nếu tôi quên mật khẩu thì sao?",
+            "es": "¿Qué hago si olvido mi contraseña?",
+            "fr": "Que faire si j’oublie mon mot de passe ?",
+            "de": "Was kann ich tun, wenn ich mein Passwort vergesse?",
+            "cs": "Co když zapomenu heslo?",
+            "ms": "Bagaimana jika saya terlupa kata laluan?",
+            "ja": "パスワードを忘れた場合はどうすればよいですか？",
+            "zh-Hans": "忘记密码怎么办？",
+            "zh-Hant": "忘記密碼怎麼辦？"
+          },
+          "a": {
+            "en": "Sign in, open My account and choose Generate recovery code, then save the one-time code somewhere private. If you forget your password, choose Use a recovery code on the login form and set a new password. Each code works once, and generating a new one replaces the old one. There is no reset by email, so keep your code safe.",
+            "vi": "Đăng nhập, mở Tài khoản của tôi và chọn Tạo mã khôi phục, rồi lưu mã dùng một lần này ở nơi riêng tư. Nếu quên mật khẩu, hãy chọn Dùng mã khôi phục trong khung đăng nhập và đặt mật khẩu mới. Mỗi mã chỉ dùng được một lần, và tạo mã mới sẽ thay thế mã cũ. Không có cách đặt lại mật khẩu qua email, vì vậy hãy giữ kỹ mã của bạn.",
+            "es": "Inicia sesión, abre Mi cuenta y elige Generar código de recuperación; luego guarda ese código de un solo uso en un lugar privado. Si olvidas tu contraseña, elige Usar un código de recuperación en el formulario de inicio de sesión y define una nueva. Cada código sirve una sola vez, y al generar uno nuevo se sustituye el anterior. No hay restablecimiento por correo electrónico, así que guarda bien tu código.",
+            "fr": "Connectez-vous, ouvrez Mon compte et choisissez Générer un code de récupération, puis conservez ce code à usage unique en lieu sûr. Si vous oubliez votre mot de passe, choisissez Utiliser un code de récupération dans le formulaire de connexion et définissez un nouveau mot de passe. Chaque code ne sert qu’une fois, et en générer un nouveau remplace l’ancien. Il n’y a pas de réinitialisation par e-mail : gardez donc votre code en sécurité.",
+            "de": "Melden Sie sich an, öffnen Sie „Mein Konto“ und wählen Sie „Wiederherstellungscode erzeugen“. Bewahren Sie den Einmalcode sicher auf. Wenn Sie Ihr Passwort vergessen, wählen Sie im Anmeldeformular „Wiederherstellungscode verwenden“ und legen ein neues Passwort fest. Jeder Code funktioniert nur einmal, und ein neuer Code ersetzt den alten. Eine Zurücksetzung per E-Mail gibt es nicht. Verlieren Sie den Code deshalb nicht.",
+            "cs": "Přihlaste se, otevřete Můj účet a zvolte Vygenerovat kód pro obnovení. Tento jednorázový kód si uložte na bezpečné místo. Pokud heslo zapomenete, zvolte v přihlašovacím formuláři Použít kód pro obnovení a nastavte nové heslo. Každý kód platí jen jednou a vygenerováním nového se starý zruší. Obnovení hesla e-mailem není k dispozici, proto kód dobře uschovejte.",
+            "ms": "Log masuk, buka Akaun saya dan pilih Jana kod pemulihan, kemudian simpan kod sekali guna itu di tempat yang selamat. Jika anda terlupa kata laluan, pilih Gunakan kod pemulihan pada borang log masuk dan tetapkan kata laluan baharu. Setiap kod hanya boleh digunakan sekali, dan menjana kod baharu akan menggantikan kod lama. Tiada tetapan semula melalui e-mel, jadi simpan kod anda dengan baik.",
+            "ja": "ログインして「マイアカウント」を開き、「復旧コードを発行」を選んで、1回限り使えるコードを安全な場所に保存してください。パスワードを忘れた場合は、ログイン画面で「復旧コードを使用」を選び、新しいパスワードを設定します。各コードは1回しか使えず、新しいコードを発行すると古いコードは無効になります。メールによるリセットはないため、コードは大切に保管してください。",
+            "zh-Hans": "登录后打开“我的账户”，选择“生成恢复码”，并将这个一次性恢复码保存在安全的地方。如果忘记密码，请在登录表单中选择“使用恢复码”并设置新密码。每个恢复码只能使用一次，生成新的恢复码会替换旧的。目前不提供通过电子邮件重置密码，请妥善保管恢复码。",
+            "zh-Hant": "登入後開啟「我的帳戶」，選擇「產生復原碼」，並將這組一次性復原碼保存在安全的地方。如果忘記密碼，請在登入表單中選擇「使用復原碼」並設定新密碼。每組復原碼只能使用一次，產生新的復原碼會取代舊的。目前不提供透過電子郵件重設密碼，請妥善保管復原碼。"
           }
         },
         {
@@ -1351,6 +1496,60 @@
             "ja": "プロフィールのPDFを変更・削除しても、提出済みのコピーは変わりません。直接応募を取り下げると、当サイトを通じた雇用主のアクセスが終了し、その応募に提出されたコピーが削除されます。雇用主がすでにダウンロードしたコピーは当サイトでは管理できません。",
             "zh-Hans": "更改或删除个人资料中的 PDF 不会修改已提交的副本。撤回直接申请会终止雇主通过本站访问该申请的权限，并删除该申请中已提交的副本。雇主已经下载的副本不受本站控制。",
             "zh-Hant": "更改或刪除個人資料中的 PDF 不會修改已送出的副本。撤回直接申請會終止雇主透過本站存取該申請的權限，並刪除該申請中已送出的副本。雇主已經下載的副本不受本站控制。"
+          }
+        },
+        {
+          "id": "delete",
+          "q": {
+            "en": "How do I delete my résumé or my account?",
+            "vi": "Làm sao để xóa CV hoặc tài khoản của tôi?",
+            "es": "¿Cómo elimino mi currículum o mi cuenta?",
+            "fr": "Comment supprimer mon CV ou mon compte ?",
+            "de": "Wie lösche ich meinen Lebenslauf oder mein Konto?",
+            "cs": "Jak smažu svůj životopis nebo účet?",
+            "ms": "Bagaimana saya memadam resume atau akaun saya?",
+            "ja": "履歴書やアカウントを削除するには？",
+            "zh-Hans": "如何删除我的简历或账户？",
+            "zh-Hant": "如何刪除我的履歷或帳戶？"
+          },
+          "a": {
+            "en": "In My account, you can download, replace or delete your résumé and withdraw applications at any time. Copies already sent with a direct application stay with it until you withdraw it or 12 months after the listing ends. To delete your whole account or get a copy of your other data, email support@ijoboard.com. The Privacy notice explains what we keep and for how long.",
+            "vi": "Trong Tài khoản của tôi, bạn có thể tải xuống, thay thế hoặc xóa CV và rút đơn ứng tuyển bất cứ lúc nào. Bản sao đã gửi kèm đơn ứng tuyển trực tiếp vẫn được giữ cùng đơn đó cho đến khi bạn rút đơn hoặc 12 tháng sau khi tin tuyển dụng kết thúc. Để xóa toàn bộ tài khoản hoặc nhận bản sao các dữ liệu khác, hãy gửi email tới support@ijoboard.com. Thông báo quyền riêng tư giải thích chúng tôi lưu gì và trong bao lâu.",
+            "es": "En Mi cuenta puedes descargar, sustituir o eliminar tu currículum y retirar candidaturas en cualquier momento. Las copias ya enviadas con una candidatura directa se conservan con ella hasta que la retires o hasta 12 meses después de que termine el anuncio. Para eliminar toda tu cuenta u obtener una copia de tus demás datos, escribe a support@ijoboard.com. El Aviso de privacidad explica qué datos guardamos y durante cuánto tiempo.",
+            "fr": "Dans Mon compte, vous pouvez télécharger, remplacer ou supprimer votre CV et retirer vos candidatures à tout moment. Les copies déjà envoyées avec une candidature directe restent jointes à celle-ci jusqu’à ce que vous la retiriez ou 12 mois après la fin de l’annonce. Pour supprimer tout votre compte ou obtenir une copie de vos autres données, écrivez à support@ijoboard.com. L’Avis de confidentialité explique ce que nous conservons et pendant combien de temps.",
+            "de": "Unter „Mein Konto“ können Sie Ihren Lebenslauf jederzeit herunterladen, ersetzen oder löschen und Bewerbungen zurückziehen. Kopien, die mit einer Direktbewerbung gesendet wurden, bleiben bei dieser Bewerbung, bis Sie sie zurückziehen oder bis 12 Monate nach Ende der Anzeige. Um Ihr gesamtes Konto zu löschen oder eine Kopie Ihrer übrigen Daten zu erhalten, schreiben Sie an support@ijoboard.com. Der Datenschutzhinweis erklärt, was wir wie lange speichern.",
+            "cs": "V části Můj účet můžete životopis kdykoli stáhnout, nahradit nebo smazat a vzít žádosti zpět. Kopie odeslané s přímou žádostí zůstávají u této žádosti, dokud ji nevezmete zpět, nebo 12 měsíců po skončení inzerátu. Chcete-li smazat celý účet nebo získat kopii ostatních údajů, napište na support@ijoboard.com. Zásady ochrany osobních údajů vysvětlují, co a jak dlouho uchováváme.",
+            "ms": "Dalam Akaun saya, anda boleh memuat turun, menggantikan atau memadam resume dan menarik balik permohonan pada bila-bila masa. Salinan yang telah dihantar bersama permohonan terus kekal bersama permohonan itu sehingga anda menariknya balik atau 12 bulan selepas iklan tamat. Untuk memadam seluruh akaun atau mendapatkan salinan data anda yang lain, e-mel support@ijoboard.com. Notis privasi menerangkan data yang kami simpan dan tempohnya.",
+            "ja": "「マイアカウント」では、履歴書のダウンロード、差し替え、削除や、応募の取り下げがいつでもできます。直接応募で送信した履歴書のコピーは、応募を取り下げるか、掲載終了から12か月が経過するまで、その応募とともに保管されます。アカウント全体の削除やその他のデータのコピーを希望する場合は、support@ijoboard.com までメールしてください。保管するデータと期間はプライバシー通知で説明しています。",
+            "zh-Hans": "在“我的账户”中，您可以随时下载、替换或删除简历，并撤回申请。随直接申请发送的简历副本会随该申请保留，直到您撤回申请或职位结束满 12 个月。如需删除整个账户或获取其他数据的副本，请发送电子邮件至 support@ijoboard.com。隐私声明说明了我们保存哪些数据以及保存多久。",
+            "zh-Hant": "在「我的帳戶」中，您可以隨時下載、替換或刪除履歷，並撤回申請。隨直接申請送出的履歷副本會隨該申請保留，直到您撤回申請或職缺結束滿 12 個月。如需刪除整個帳戶或取得其他資料的副本，請寄電子郵件至 support@ijoboard.com。隱私權聲明說明了我們保存哪些資料以及保存多久。"
+          }
+        },
+        {
+          "id": "account-type",
+          "q": {
+            "en": "Can I use one account to apply for jobs and to post them?",
+            "vi": "Tôi có thể dùng một tài khoản vừa để ứng tuyển vừa để đăng tin tuyển dụng không?",
+            "es": "¿Puedo usar una sola cuenta para postularme y para publicar ofertas?",
+            "fr": "Puis-je utiliser un seul compte pour postuler et pour publier des offres ?",
+            "de": "Kann ich mit einem Konto sowohl Bewerbungen senden als auch Stellen ausschreiben?",
+            "cs": "Mohu jedním účtem podávat žádosti i zveřejňovat nabídky?",
+            "ms": "Bolehkah saya menggunakan satu akaun untuk memohon kerja dan menyiarkan iklan?",
+            "ja": "1つのアカウントで応募と求人掲載の両方ができますか？",
+            "zh-Hans": "我能用同一个账户既申请职位又发布职位吗？",
+            "zh-Hant": "我能用同一個帳戶既申請職缺又刊登職缺嗎？"
+          },
+          "a": {
+            "en": "No. You choose Job seeker or Employer or advertiser when you sign up, and the account keeps that type. To do both, create a second account with a different email address.",
+            "vi": "Không. Bạn chọn Người tìm việc hoặc Nhà tuyển dụng hoặc nhà quảng cáo khi đăng ký, và tài khoản giữ nguyên loại đó. Nếu muốn làm cả hai, hãy tạo tài khoản thứ hai bằng một địa chỉ email khác.",
+            "es": "No. Al registrarte eliges Candidato o Empleador o anunciante, y la cuenta conserva ese tipo. Para hacer ambas cosas, crea una segunda cuenta con otra dirección de correo electrónico.",
+            "fr": "Non. Vous choisissez Candidat ou Employeur ou annonceur lors de l’inscription, et le compte conserve ce type. Pour faire les deux, créez un second compte avec une autre adresse e-mail.",
+            "de": "Nein. Bei der Registrierung wählen Sie „Arbeitsuchende“ oder „Arbeitgeber oder Werbetreibende“, und das Konto behält diesen Typ. Für beides legen Sie ein zweites Konto mit einer anderen E-Mail-Adresse an.",
+            "cs": "Ne. Při registraci zvolíte Uchazeč o práci nebo Zaměstnavatel nebo inzerent a účet si tento typ ponechá. Chcete-li obojí, založte si druhý účet s jinou e-mailovou adresou.",
+            "ms": "Tidak. Anda memilih Pencari kerja atau Majikan atau pengiklan semasa mendaftar, dan akaun itu kekal dengan jenis tersebut. Untuk melakukan kedua-duanya, buat akaun kedua dengan alamat e-mel yang berbeza.",
+            "ja": "いいえ。登録時に「求職者」か「雇用主または広告主」を選び、アカウントの種類はそのまま変わりません。両方を行うには、別のメールアドレスで2つ目のアカウントを作成してください。",
+            "zh-Hans": "不能。注册时您需选择“求职者”或“雇主或广告主”，账户会一直保持该类型。如需两者兼用，请用另一个电子邮件地址创建第二个账户。",
+            "zh-Hant": "不能。註冊時您需選擇「求職者」或「僱主或廣告主」，帳戶會一直保持該類型。如需兩者兼用，請用另一個電子郵件地址建立第二個帳戶。"
           }
         },
         {
@@ -1405,6 +1604,158 @@
             "ja": "アカウントの質問、個人情報に関する請求、訂正、削除依頼、詐欺の疑いについては下記のサポートリンクをご利用ください。当サイトの責任と利用者の権利について現行の利用規約をご確認ください。メールでパスワードや機密書類を送らないでください。",
             "zh-Hans": "如有账户问题、隐私请求、信息更正、删除请求或疑似诈骗，请通过下方链接联系支持团队。阅读现行使用条款，了解网站责任和您的权利。请勿通过电子邮件发送密码或敏感文件。",
             "zh-Hant": "如有帳戶問題、隱私請求、資訊更正、移除請求或疑似詐騙，請透過下方連結聯絡客服團隊。閱讀現行使用條款，了解網站責任及您的權利。請勿透過電子郵件傳送密碼或敏感文件。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "employers",
+      "title": {
+        "en": "For employers",
+        "vi": "Dành cho nhà tuyển dụng",
+        "es": "Para empleadores",
+        "fr": "Pour les employeurs",
+        "de": "Für Arbeitgeber",
+        "cs": "Pro zaměstnavatele",
+        "ms": "Untuk majikan",
+        "ja": "雇用主の方へ",
+        "zh-Hans": "雇主专区",
+        "zh-Hant": "雇主專區"
+      },
+      "items": [
+        {
+          "id": "post-job",
+          "q": {
+            "en": "How do I post a job?",
+            "vi": "Làm thế nào để đăng tin tuyển dụng?",
+            "es": "¿Cómo publico una oferta de empleo?",
+            "fr": "Comment publier une offre d’emploi ?",
+            "de": "Wie veröffentliche ich eine Stelle?",
+            "cs": "Jak zveřejním pracovní nabídku?",
+            "ms": "Bagaimanakah saya mengiklankan jawatan?",
+            "ja": "求人を掲載するには？",
+            "zh-Hans": "如何发布职位？",
+            "zh-Hant": "如何刊登職缺？"
+          },
+          "a": {
+            "en": "Create an account and choose Employer or advertiser. In the employer dashboard, fill in the listing and choose Save draft. You can change it with Edit draft until you choose Pay, which shows the amount due. Payment is handled by Stripe.",
+            "vi": "Tạo tài khoản và chọn Nhà tuyển dụng hoặc nhà quảng cáo. Trong trang quản lý của nhà tuyển dụng, điền thông tin tin tuyển dụng rồi chọn Lưu bản nháp. Bạn có thể sửa bằng Sửa bản nháp cho đến khi chọn nút Thanh toán (kèm số tiền cần trả). Việc thanh toán do Stripe xử lý.",
+            "es": "Crea una cuenta y elige Empleador o anunciante. En el panel del empleador, completa la oferta y elige Guardar borrador. Puedes cambiarla con Editar borrador hasta que elijas Pagar, que muestra el importe. El pago lo gestiona Stripe.",
+            "fr": "Créez un compte et choisissez Employeur ou annonceur. Dans l’espace employeur, remplissez l’annonce et choisissez Enregistrer le brouillon. Vous pouvez la modifier avec Modifier le brouillon jusqu’à ce que vous choisissiez Payer, qui affiche le montant. Le paiement est traité par Stripe.",
+            "de": "Legen Sie ein Konto an und wählen Sie „Arbeitgeber oder Werbetreibende“. Füllen Sie im Arbeitgeberbereich die Anzeige aus und wählen Sie „Entwurf speichern“. Mit „Entwurf bearbeiten“ können Sie sie ändern, bis Sie die Schaltfläche „… bezahlen“ wählen, die den fälligen Betrag nennt. Die Zahlung wird über Stripe abgewickelt.",
+            "cs": "Založte si účet a zvolte Zaměstnavatel nebo inzerent. V přehledu zaměstnavatele vyplňte inzerát a zvolte Uložit koncept. Pomocí Upravit koncept ho můžete měnit, dokud nezvolíte tlačítko Zaplatit s uvedenou částkou. Platbu zpracovává Stripe.",
+            "ms": "Buat akaun dan pilih Majikan atau pengiklan. Dalam papan pemuka majikan, isi iklan dan pilih Simpan draf. Anda boleh mengubahnya dengan Sunting draf sehingga anda memilih Bayar, yang menunjukkan jumlahnya. Pembayaran dikendalikan oleh Stripe.",
+            "ja": "アカウントを作成し、「雇用主または広告主」を選びます。雇用主用の画面で求人内容を入力し、「下書きを保存」を選んでください。「（金額）を支払う」を選ぶまでは、「下書きを編集」で内容を変更できます。決済はStripeが処理します。",
+            "zh-Hans": "创建账户并选择“雇主或广告主”。在雇主管理页面填写职位信息，然后选择“保存草稿”。在选择“支付”（按钮会显示金额）之前，可随时通过“编辑草稿”修改。付款由 Stripe 处理。",
+            "zh-Hant": "建立帳戶並選擇「僱主或廣告主」。在雇主管理頁面填寫職缺資訊，然後選擇「儲存草稿」。在選擇「支付」（按鈕會顯示金額）之前，可隨時透過「編輯草稿」修改。付款由 Stripe 處理。"
+          }
+        },
+        {
+          "id": "listing-live",
+          "q": {
+            "en": "When does my listing appear?",
+            "vi": "Khi nào tin tuyển dụng của tôi được hiển thị?",
+            "es": "¿Cuándo aparece mi oferta?",
+            "fr": "Quand mon annonce apparaît-elle ?",
+            "de": "Wann erscheint meine Anzeige?",
+            "cs": "Kdy se můj inzerát zobrazí?",
+            "ms": "Bilakah iklan saya dipaparkan?",
+            "ja": "求人はいつ表示されますか？",
+            "zh-Hans": "我的职位什么时候上线？",
+            "zh-Hant": "我的職缺什麼時候上線？"
+          },
+          "a": {
+            "en": "Your listing is published once payment is confirmed and stays up for its full term. Some payment methods take longer to confirm. If a payment fails or checkout expires, the draft unlocks so you can try again.",
+            "vi": "Tin của bạn được đăng khi khoản thanh toán được xác nhận và hiển thị suốt thời hạn đã chọn. Một số phương thức thanh toán cần thêm thời gian xác nhận. Nếu thanh toán không thành công hoặc phiên thanh toán hết hạn, bản nháp sẽ được mở khóa để bạn thử lại.",
+            "es": "Tu oferta se publica cuando se confirma el pago y se mantiene durante todo su plazo. Algunos métodos de pago tardan más en confirmarse. Si el pago falla o el proceso de pago caduca, el borrador se desbloquea para que lo intentes de nuevo.",
+            "fr": "Votre annonce est publiée dès que le paiement est confirmé et reste en ligne pendant toute sa durée. Certains moyens de paiement demandent plus de temps. Si le paiement échoue ou si la session de paiement expire, le brouillon est déverrouillé pour une nouvelle tentative.",
+            "de": "Ihre Anzeige wird veröffentlicht, sobald die Zahlung bestätigt ist, und bleibt die gesamte Laufzeit online. Manche Zahlungsarten brauchen länger. Schlägt die Zahlung fehl oder läuft der Bezahlvorgang ab, wird der Entwurf für einen neuen Versuch freigegeben.",
+            "cs": "Inzerát se zveřejní po potvrzení platby a zůstane zobrazen po celou dobu. Některé platební metody se potvrzují déle. Pokud platba selže nebo platební relace vyprší, koncept se odemkne a můžete to zkusit znovu.",
+            "ms": "Iklan anda diterbitkan sebaik sahaja pembayaran disahkan dan kekal sepanjang tempohnya. Sesetengah kaedah pembayaran mengambil masa lebih lama. Jika pembayaran gagal atau sesi pembayaran tamat tempoh, draf dibuka semula supaya anda boleh mencuba lagi.",
+            "ja": "求人は支払いの確認後に掲載され、期間中ずっと表示されます。支払い方法によっては確認に時間がかかります。支払いが失敗した場合や決済の有効期限が切れた場合は、下書きのロックが解除され、もう一度手続きできます。",
+            "zh-Hans": "付款确认后，您的职位即会发布，并在整个期限内保持展示。部分付款方式确认较慢。如果付款失败或结算会话过期，草稿会解锁，您可以重新尝试。",
+            "zh-Hant": "付款確認後，您的職缺即會刊登，並在整個期限內持續顯示。部分付款方式確認較慢。如果付款失敗或結算工作階段逾期，草稿會解鎖，您可以重新嘗試。"
+          }
+        },
+        {
+          "id": "listing-cost",
+          "q": {
+            "en": "What does it cost to advertise?",
+            "vi": "Chi phí đăng tin là bao nhiêu?",
+            "es": "¿Cuánto cuesta anunciarse?",
+            "fr": "Combien coûte une annonce ?",
+            "de": "Was kostet eine Anzeige?",
+            "cs": "Kolik stojí inzerce?",
+            "ms": "Berapakah kos untuk mengiklan?",
+            "ja": "掲載料金はいくらですか？",
+            "zh-Hans": "发布广告需要多少费用？",
+            "zh-Hant": "刊登廣告需要多少費用？"
+          },
+          "a": {
+            "en": "Each purchase is a one-time payment in US dollars for a fixed term: 30 days for a job listing or 7 days for a sponsor banner. Prices are shown in the employer dashboard before you pay, and nothing renews automatically. Invoices and billing history are in the dashboard. Applicants never pay.",
+            "vi": "Mỗi lần mua là một khoản thanh toán một lần bằng đô la Mỹ cho thời hạn cố định: 30 ngày cho tin tuyển dụng hoặc 7 ngày cho biểu ngữ tài trợ. Giá được hiển thị trong trang quản lý của nhà tuyển dụng trước khi thanh toán, và không tự động gia hạn. Hóa đơn và lịch sử thanh toán nằm trong trang quản lý. Người ứng tuyển không bao giờ phải trả phí.",
+            "es": "Cada compra es un pago único en dólares estadounidenses por un plazo fijo: 30 días para una oferta de empleo o 7 días para un banner patrocinado. Los precios se muestran en el panel del empleador antes de pagar y nada se renueva automáticamente. Las facturas y el historial de facturación están en el panel. Los candidatos nunca pagan.",
+            "fr": "Chaque achat est un paiement unique en dollars américains pour une durée fixe : 30 jours pour une offre d’emploi ou 7 jours pour une bannière sponsorisée. Les prix s’affichent dans l’espace employeur avant le paiement et rien n’est renouvelé automatiquement. Les factures et l’historique de facturation se trouvent dans l’espace employeur. Les candidats ne paient jamais.",
+            "de": "Jeder Kauf ist eine einmalige Zahlung in US-Dollar für eine feste Laufzeit: 30 Tage für eine Stellenanzeige oder 7 Tage für ein Sponsorenbanner. Die Preise sehen Sie vor der Zahlung im Arbeitgeberbereich, und nichts verlängert sich automatisch. Rechnungen und Abrechnungsverlauf finden Sie im Arbeitgeberbereich. Bewerbende zahlen nie.",
+            "cs": "Každý nákup je jednorázová platba v amerických dolarech na pevně danou dobu: 30 dní za pracovní inzerát nebo 7 dní za sponzorský banner. Ceny se zobrazí v přehledu zaměstnavatele před platbou a nic se automaticky neobnovuje. Faktury a historie plateb jsou v přehledu. Uchazeči nikdy neplatí.",
+            "ms": "Setiap pembelian ialah bayaran sekali dalam dolar AS untuk tempoh tetap: 30 hari untuk iklan jawatan atau 7 hari untuk sepanduk penaja. Harga dipaparkan dalam papan pemuka majikan sebelum anda membayar, dan tiada apa-apa diperbaharui secara automatik. Invois dan sejarah pengebilan ada dalam papan pemuka. Pemohon tidak pernah membayar.",
+            "ja": "購入はすべて米ドルでの1回払いで、期間は固定です。求人掲載は30日間、スポンサーバナーは7日間です。料金は支払い前に雇用主用の画面に表示され、自動更新はありません。請求書と請求履歴は管理画面で確認できます。応募者が料金を払うことはありません。",
+            "zh-Hans": "每次购买均为以美元一次性付款，期限固定：职位广告 30 天，赞助横幅 7 天。付款前，雇主管理页面会显示价格，且不会自动续费。发票和账单记录可在管理页面查看。求职者无需付费。",
+            "zh-Hant": "每次購買皆為以美元一次付清，期限固定：職缺廣告 30 天，贊助橫幅 7 天。付款前，雇主管理頁面會顯示價格，且不會自動續約。發票和帳單記錄可在管理頁面查看。求職者無須付費。"
+          }
+        },
+        {
+          "id": "listing-change",
+          "q": {
+            "en": "Can I change or end a listing?",
+            "vi": "Tôi có thể sửa hoặc kết thúc tin tuyển dụng không?",
+            "es": "¿Puedo cambiar o finalizar una oferta?",
+            "fr": "Puis-je modifier ou retirer une annonce ?",
+            "de": "Kann ich eine Anzeige ändern oder beenden?",
+            "cs": "Mohu inzerát změnit nebo ukončit?",
+            "ms": "Bolehkah saya mengubah atau menamatkan iklan?",
+            "ja": "掲載内容の変更や掲載の終了はできますか？",
+            "zh-Hans": "我可以修改或结束职位广告吗？",
+            "zh-Hant": "我可以修改或結束職缺廣告嗎？"
+          },
+          "a": {
+            "en": "Before you pay, you can edit your draft freely. While a paid listing runs, Edit listing lets you change the description, place and pay, but not the title, company or country. End placement in My placements ends a listing at any time, and Post again starts a new draft from an ended one. For a refund, email support@ijoboard.com within 24 hours of purchase; the listing then ends. After 24 hours, unused time is not refunded.",
+            "vi": "Trước khi thanh toán, bạn có thể sửa bản nháp tùy ý. Khi tin trả phí đang hiển thị, nút Sửa tin tuyển dụng cho phép bạn sửa mô tả, địa điểm và mức lương, nhưng không sửa được chức danh, công ty hay quốc gia. Bạn có thể kết thúc tin bất cứ lúc nào bằng nút Kết thúc đăng tin trong Tin đăng của tôi; nút Đăng lại sẽ tạo bản nháp mới từ tin đã kết thúc. Để được hoàn tiền, hãy gửi email tới support@ijoboard.com trong vòng 24 giờ sau khi mua; tin đó sẽ kết thúc khi được hoàn tiền. Sau 24 giờ, thời gian chưa dùng không được hoàn tiền.",
+            "es": "Puedes editar un borrador hasta que pases al pago. Mientras una oferta pagada está activa, elige Editar anuncio para corregir su descripción, lugar y salario. El título, la empresa y el país se mantienen como se compraron. Puedes finalizar una oferta en cualquier momento con Finalizar la publicación en Mis anuncios. Cuando una oferta termina, Publicar de nuevo abre un borrador nuevo con sus datos. Puedes pedir un reembolso en las 24 horas siguientes a la compra escribiendo a support@ijoboard.com. Una publicación reembolsada finaliza. Pasadas las primeras 24 horas, el tiempo no usado no se reembolsa.",
+            "fr": "Vous pouvez modifier un brouillon jusqu’au passage au paiement. Pendant la diffusion d’une annonce payée, choisissez Modifier l’annonce pour corriger sa description, son lieu et sa rémunération. Le titre, l’entreprise et le pays restent ceux de l’achat. Vous pouvez retirer une annonce à tout moment avec Mettre fin à la diffusion dans Mes annonces. Quand une annonce prend fin, Publier à nouveau ouvre un nouveau brouillon prérempli. Vous pouvez demander un remboursement dans les 24 heures suivant l’achat en écrivant à support@ijoboard.com. Une diffusion remboursée prend fin. Après les 24 premières heures, le temps non utilisé n’est pas remboursé.",
+            "de": "Einen Entwurf können Sie bearbeiten, bis Sie zur Zahlung gehen. Solange eine bezahlte Stellenanzeige läuft, korrigieren Sie mit „Anzeige bearbeiten“ Beschreibung, Ort und Vergütung. Titel, Unternehmen und Land bleiben wie gekauft. Mit „Anzeigenschaltung beenden“ unter „Meine Anzeigen“ beenden Sie eine Anzeige jederzeit. Nach dem Ende öffnet „Erneut schalten“ einen neuen, vorausgefüllten Entwurf. Innerhalb von 24 Stunden nach dem Kauf können Sie per E-Mail an support@ijoboard.com eine Erstattung anfragen. Eine erstattete Platzierung endet. Nach den ersten 24 Stunden wird nicht genutzte Zeit nicht erstattet.",
+            "cs": "Koncept můžete upravovat, dokud nepřejdete k platbě. Během zobrazení placeného inzerátu můžete volbou Upravit inzerát opravit popis, místo a mzdu. Název, firma a země zůstávají podle nákupu. Inzerát můžete kdykoli ukončit volbou Ukončit inzerci v části Moje inzerce. Po skončení inzerátu otevře Zveřejnit znovu nový předvyplněný koncept. Do 24 hodin od nákupu můžete požádat o vrácení peněz e-mailem na support@ijoboard.com. Inzerce, za kterou byly vráceny peníze, končí. Po prvních 24 hodinách se nevyužitá doba nevrací.",
+            "ms": "Anda boleh menyunting draf sehingga anda meneruskan ke pembayaran. Semasa iklan jawatan berbayar sedang berjalan, pilih Sunting iklan untuk membetulkan penerangan, lokasi dan gajinya. Tajuk, syarikat dan negara kekal seperti yang dibeli. Anda boleh menamatkan iklan pada bila-bila masa dengan Tamatkan iklan dalam Iklan saya. Apabila iklan tamat, Siarkan semula membuka draf baharu yang diisi daripadanya. Anda boleh meminta bayaran balik dalam masa 24 jam selepas pembelian dengan menghantar e-mel ke support@ijoboard.com. Iklan yang dibayar balik akan tamat. Selepas 24 jam pertama, masa yang tidak digunakan tidak dikembalikan.",
+            "ja": "下書きは決済に進むまで編集できます。有料の求人掲載中は「掲載内容を編集」で、仕事内容、勤務地、給与を修正できます。職種名、会社名、国は購入時のままです。掲載は「自分の掲載広告」の「掲載を終了」でいつでも終了できます。掲載が終わったら、「もう一度掲載」で同じ内容を入力済みの新しい下書きを作成できます。購入から24時間以内であれば、support@ijoboard.com へのメールで返金を依頼できます。返金された掲載は終了します。最初の24時間を過ぎると、未使用の期間は返金されません。",
+            "zh-Hans": "在前往结算之前可以编辑草稿。付费职位投放期间，可选择“编辑职位”修改职位描述、地点和薪资。职位名称、公司和国家保持购买时的内容。您可以随时在“我的广告”中选择“结束投放”。广告结束后，“再次发布”会根据原广告新建一份已填好的草稿。购买后 24 小时内，您可以发送邮件至 support@ijoboard.com 申请退款。已退款的推广会结束。超过最初 24 小时后，未使用的时间不予退款。",
+            "zh-Hant": "在前往結算之前可以編輯草稿。付費職缺刊登期間，可選擇「編輯職缺」修改職缺描述、地點和薪資。職缺名稱、公司和國家維持購買時的內容。您可以隨時在「我的廣告」中選擇「結束投放」。廣告結束後，「再次刊登」會依原廣告建立一份已填好的新草稿。購買後 24 小時內，您可以寄信至 support@ijoboard.com 申請退款。已退款的刊登會結束。超過最初 24 小時後，未使用的時間不予退款。"
+          }
+        },
+        {
+          "id": "listing-applications",
+          "q": {
+            "en": "How do I receive applications?",
+            "vi": "Tôi nhận đơn ứng tuyển bằng cách nào?",
+            "es": "¿Cómo recibo las candidaturas?",
+            "fr": "Comment recevoir les candidatures ?",
+            "de": "Wie erhalte ich Bewerbungen?",
+            "cs": "Jak dostávám žádosti?",
+            "ms": "Bagaimanakah saya menerima permohonan?",
+            "ja": "応募はどのように受け取りますか？",
+            "zh-Hans": "我如何接收申请？",
+            "zh-Hant": "我如何接收申請？"
+          },
+          "a": {
+            "en": "Paid job listings include applicant management, and My placements shows how many applicants each listing has. Direct applicants agree to share their name, email and a résumé copy with you. The board does not email you about new applications, so check your dashboard. Applications stay available for 12 months after the listing ends, unless the applicant withdraws.",
+            "vi": "Tin tuyển dụng trả phí có chức năng quản lý ứng viên, và Tin đăng của tôi cho biết mỗi tin có bao nhiêu ứng viên. Người ứng tuyển trực tiếp đồng ý chia sẻ tên, email và một bản sao CV với bạn. Trang không gửi email báo đơn mới, vì vậy hãy kiểm tra trang quản lý. Hồ sơ được giữ 12 tháng sau khi tin kết thúc, trừ khi người ứng tuyển rút đơn.",
+            "es": "Las ofertas pagadas incluyen la gestión de candidatos, y Mis anuncios muestra cuántos candidatos tiene cada una. Quien presenta una candidatura directa acepta compartir contigo su nombre, correo y una copia de su currículum. El portal no te avisa por correo de las nuevas candidaturas, así que revisa tu panel. Las candidaturas se conservan 12 meses después de que termine la oferta, salvo que el candidato la retire.",
+            "fr": "Les annonces payantes incluent la gestion des candidats, et Mes annonces indique le nombre de candidats de chacune. Les candidats directs acceptent de partager avec vous leur nom, leur adresse électronique et une copie de leur CV. Le site ne vous envoie pas d’e-mail pour les nouvelles candidatures : consultez votre espace. Les candidatures restent disponibles 12 mois après la fin de l’annonce, sauf retrait par le candidat.",
+            "de": "Bezahlte Stellenanzeigen enthalten eine Bewerberverwaltung, und „Meine Anzeigen“ zeigt die Zahl der Bewerbungen je Anzeige. Direktbewerbende stimmen zu, Ihnen Name, E-Mail-Adresse und eine Lebenslaufkopie zu übermitteln. Die Jobbörse benachrichtigt Sie nicht per E-Mail über neue Bewerbungen; sehen Sie daher in Ihrem Arbeitgeberbereich nach. Bewerbungen bleiben 12 Monate nach Ende der Anzeige verfügbar, sofern sie nicht zurückgezogen werden.",
+            "cs": "Placené pracovní inzeráty zahrnují správu uchazečů a Moje inzerce ukazuje počet uchazečů u každého inzerátu. Přímí uchazeči souhlasí se sdílením jména, e-mailu a kopie životopisu s vámi. Portál vás o nových žádostech neinformuje e-mailem, proto sledujte svůj přehled. Žádosti zůstávají k dispozici 12 měsíců po skončení inzerátu, pokud je uchazeč nevezme zpět.",
+            "ms": "Iklan jawatan berbayar termasuk pengurusan pemohon, dan Iklan saya menunjukkan bilangan pemohon bagi setiap iklan. Pemohon terus bersetuju untuk berkongsi nama, e-mel dan salinan resume dengan anda. Portal tidak menghantar e-mel tentang permohonan baharu, jadi semak papan pemuka anda. Permohonan kekal tersedia selama 12 bulan selepas iklan tamat, kecuali pemohon menarik baliknya.",
+            "ja": "有料の求人掲載には応募者管理が含まれ、「自分の掲載広告」で各求人の応募者数を確認できます。直接応募した応募者は、氏名、メールアドレス、履歴書のコピーをあなたと共有することに同意しています。新しい応募のメール通知はないため、管理画面を確認してください。応募は、取り下げられない限り、掲載終了後12か月間閲覧できます。",
+            "zh-Hans": "付费职位广告包含申请人管理功能，“我的广告”会显示每个职位的申请人数。直接申请的求职者同意向您共享姓名、电子邮箱及简历副本。本站不会通过邮件通知新申请，请留意管理页面。除非申请人撤回，申请会在广告结束后保留 12 个月。",
+            "zh-Hant": "付費職缺廣告包含申請人管理功能，「我的廣告」會顯示每個職缺的申請人數。直接申請的求職者同意向您分享姓名、電子郵件及履歷副本。本站不會以電子郵件通知新申請，請留意管理頁面。除非申請人撤回，申請會在廣告結束後保留 12 個月。"
           }
         }
       ]

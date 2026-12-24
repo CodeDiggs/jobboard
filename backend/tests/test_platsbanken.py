@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from requests.exceptions import ChunkedEncodingError
 
-from agreed_client import agreed_client
+from agreed_client import agreed_client, ready_applicant
 from app import create_app
 from extensions import db
 from utils.import_jobs import publish_snapshot
@@ -53,7 +53,9 @@ class PlatsbankenTests(unittest.TestCase):
         self.assertNotIn("description", job)
         self.assertNotIn("apply_url", job)
         self.assertEqual((job["company"], job["salary"], job["salary_text"]), ("Exempel AB", None, "Lön enligt avtal"))
-        detail = self.client.get(f"/api/jobs/{job['id']}").json
+        self.assertIsNone(self.client.get(f"/api/jobs/{job['id']}").json["apply_url"])
+        with ready_applicant():
+            detail = self.client.get(f"/api/jobs/{job['id']}").json
         self.assertEqual((detail["source"], detail["description"], detail["application_method"], detail["apply_url"]),
                          ("platsbanken", "En svensk beskrivning.", "publisher", AD_URL + "1"))
         self.assertEqual(normalize_ad(ad(9, workplace_address={"country_code": "199"}))["region"], "")
@@ -86,7 +88,9 @@ class PlatsbankenTests(unittest.TestCase):
         primary, = self.client.get("/api/jobs?country=AX").json
         other, = self.client.get("/api/jobs?country=CY").json
         self.assertEqual(primary["id"], other["id"])
-        self.assertEqual(primary["apply_url"], AD_URL + "91")
+        self.assertEqual((primary["apply_url"], primary["apply_gate"]), (None, "account_resume"))
+        with ready_applicant():
+            self.assertEqual(self.client.get(f"/api/jobs/{primary['id']}").json["apply_url"], AD_URL + "91")
         self.assertEqual(len(primary["locations"]), 2)
         self.assertEqual(len(self.client.get("/api/jobs?country=SE").json), 1)
         self.assertEqual(self.client.get("/api/jobs?country=FI").json, [])

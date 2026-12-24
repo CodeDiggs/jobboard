@@ -57,8 +57,9 @@ def probe(client):
         return total == directory[code]
 
     readiness()
-    fetch("/", expected=303)
-    fetch("/api/jobs?page=1", expected=428)
+    # Open browsing (#309): guests read pages and listings without the entry agreement.
+    fetch("/")
+    fetch("/api/jobs?page=1")
     terms = fetch("/terms?format=json&lang=en").json()
     fetch("/agreement", "POST", json={"decision": "accept", "agree": True, "lang": "en",
                                       "edition": terms["edition"], "challenge": terms["challenge"]})
