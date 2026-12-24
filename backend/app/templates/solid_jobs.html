@@ -28,7 +28,7 @@
     <p class="company">{{ job.company }}</p>
     <h2><a href="{{ job.link }}" rel="external noopener noreferrer">{{ title or job.title }}</a></h2>
     <p class="location">{{ job.location }}</p>
-    {% if title %}<small>{{ t("Reviewed wording") if job.translation.reviewed else t("Machine translation") }}</small><details><summary>{{ t("Show original") }}</summary>{{ job.title }}</details>
+    {% if title %}<small>{{ t("Translated and checked by AI") if job.translation.reviewed else t("Machine translation") }}</small><details><summary>{{ t("Show original") }}</summary>{{ job.title }}</details>
     {% elif not job.translation.complete %}<small>{{ t("Translation unavailable · original text") }}</small>{% endif %}
   </article>
   {% endfor %}

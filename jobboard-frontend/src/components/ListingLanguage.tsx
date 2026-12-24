@@ -19,7 +19,7 @@ export default function ListingLanguage({ translation, original, onToggle }: {
         label += " · " + t("Contains original wording ({fields})", { fields });
       }
     }
-    else label = translation.reviewed ? t("Reviewed wording") : t("Machine translation");
+    else label = translation.reviewed ? t("Translated and checked by AI") : t("Machine translation");
   }
   return <div className="listing-language">
     <small>{label}</small>
