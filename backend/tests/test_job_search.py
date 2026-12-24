@@ -35,7 +35,7 @@ class JobSearchTests(unittest.TestCase):
 
     def test_finds_original_reviewed_and_employer_words(self):
         self.assertEqual(sorted(self.ids("nurse")), [1, 2])  # 1 through reviewed wording
-        self.assertEqual(self.ids("sestra"), [1])
+        self.assertEqual(sorted(self.ids("sestra")), [1, 2])  # The UK nurse too, via its occupation.
         self.assertEqual(self.ids("homolce"), [1])
         self.assertEqual(self.ids("nurs"), [2, 1])  # The start of a word is enough.
         self.assertEqual(self.ids("照顧"), [4])
@@ -87,6 +87,26 @@ class JobSearchTests(unittest.TestCase):
             self.assertEqual(job_search.sync(), 1)
         self.assertEqual(self.ids("nurse"), [])
         self.assertEqual(self.ids("chef"), [2])
+
+    def test_occupation_inside_a_longer_title(self):
+        with self.app.app_context():
+            db.session.add_all([
+                Job(id=7, title="Kuchař do restaurace v Brně", country="Czechia", region="",
+                    origin=JobOrigin(source="uradprace", external_id="7")),
+                Job(id=8, title="Koordination Kuchař", country="Czechia", region="",
+                    origin=JobOrigin(source="uradprace", external_id="8")),
+                Job(id=9, title="Senior Software Engineer", country="United Kingdom", region="",
+                    origin=JobOrigin(source="dfevacancies", external_id="9")),
+            ])
+            db.session.commit()
+            job_search.sync()
+            self.assertEqual(job_search.occupations("Headteacher’s PA"), "")
+        self.assertEqual(self.ids("cocinero"), [7])  # Found by the occupation, not after a leading word.
+        self.assertEqual(self.ids("厨师"), [7])
+        # Search only: the listing keeps its original title and gets no reviewed label.
+        job = self.client.get("/api/jobs/7", query_string={"lang": "es"}).json
+        self.assertEqual(job["title"], "Kuchař do restaurace v Brně")
+        self.assertFalse(((job.get("translation") or {}).get("fields") or {}).get("title"))
 
     def test_new_wording_rewrites_only_changed_entries(self):
         with self.app.app_context():

@@ -7,6 +7,7 @@ after an import, so a request never waits for indexing.
 """
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 from extensions import db
@@ -35,7 +36,7 @@ _WORD = re.compile(r"\w+")
 _VIETNAMESE = re.compile("[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.I)
 
 SCHEMA = (
-    "CREATE VIRTUAL TABLE IF NOT EXISTS job_search USING fts5(title, company, reviewed, pairs, "
+    "CREATE VIRTUAL TABLE IF NOT EXISTS job_search USING fts5(title, company, reviewed, pairs, occupations, "
     "tokenize = 'unicode61 remove_diacritics 2')",
     "CREATE TABLE IF NOT EXISTS job_search_dirty (job_id INTEGER PRIMARY KEY)",
     "CREATE TABLE IF NOT EXISTS job_search_meta (id INTEGER PRIMARY KEY CHECK (id = 1), wording TEXT NOT NULL, cursor INTEGER)",
@@ -65,6 +66,11 @@ def install():
     if not available():
         return
     with db.engine.begin() as connection:
+        columns = [row[1] for row in connection.exec_driver_sql("PRAGMA table_info(job_search)")]
+        if columns and "occupations" not in columns:
+            # An index from before the occupations column: rebuild it from scratch.
+            for table in ("job_search", "job_search_dirty", "job_search_meta"):
+                connection.exec_driver_sql(f"DROP TABLE IF EXISTS {table}")
         fresh = not connection.exec_driver_sql(
             "SELECT 1 FROM sqlite_master WHERE name = 'job_search_dirty'").first()
         for statement in SCHEMA:
@@ -81,8 +87,62 @@ def pairs(text):
     return " ".join(out)
 
 
+# Occupation names that change meaning with a modifier ("Software Architect", "Database administrator"),
+# and roles that mean different jobs in our data (Translation, Dec 24: 1 wrong in 100 hand checks with these out).
+_GENERIC_HEADS = frozenset("architect administrator analyst engineer specialist officer manager assistant "
+                           "intern stagiair referent".split())
+_AMBIGUOUS = ("osetrovatel", "prufer")
+_LEADING = re.compile(r"(?:\bkoordin\w*|\bcoordinat\w*|leitung|\bvedouc\w*|\bchef|\bhead of)\W*$")
+
+
+@lru_cache(maxsize=2)
+def _occupation_spellings(wording):
+    """Folded spelling -> the occupation's names in every language, for unambiguous reviewed occupations."""
+    from utils.translation_text import occupation_terms
+    out = {}
+    for spelling, senses in occupation_terms().items():
+        meanings = {tuple(sorted(terms.items())) for found in senses.values() for terms in found}
+        if len(meanings) != 1:
+            continue
+        terms = dict(next(iter(meanings)))
+        folded = " ".join(_WORD.findall(fold(spelling))) if not _CJK.search(spelling) else fold(spelling)
+        english = fold(terms.get("en", "")).split()
+        if len(folded) < 2 or (english and english[-1] in _GENERIC_HEADS) or folded.startswith(_AMBIGUOUS):
+            continue
+        out[folded] = " ".join(sorted(set(terms.values())))
+    return out
+
+
+def occupations(title):
+    """Every language's name of the longest unambiguous reviewed occupation inside a longer title.
+
+    Search only: it makes "nurse" find "Zdravotní sestra – noční směny". Nothing here is shown to readers,
+    and these jobs keep their original title and label.
+    """
+    spellings = _occupation_spellings(translation_progress.revision())
+    text = fold(title or "")
+    words = [(m.group(), m.start(), m.end()) for m in _WORD.finditer(text)]
+    best = None
+    for i in range(len(words)):
+        for n in range(min(6, len(words) - i), 0, -1):
+            phrase = " ".join(w for w, _, _ in words[i:i + n])
+            if phrase not in spellings or (best and len(phrase) <= len(best[0])):
+                continue
+            after = words[i + n][0] if i + n < len(words) else ""
+            if after == "s" or _LEADING.search(text[:words[i][1]]):
+                continue  # "Headteacher’s PA", "Koordination Hausmeister"
+            best = (phrase, spellings[phrase])
+    for run in _CJK.findall(text):
+        for size in range(len(run), 1, -1):
+            for start in range(len(run) - size + 1):
+                piece = run[start:start + size]
+                if piece in spellings and (not best or len(piece) > len(best[0])):
+                    best = (piece, spellings[piece])
+    return best[1] if best else ""
+
+
 def documents(rows, cache=None):
-    """(id, title, company, reviewed, pairs) per job summary, with reviewed titles in all languages.
+    """(id, title, company, reviewed, pairs, occupations) per job summary, with reviewed titles in all languages.
 
     Many jobs share a title, so one cache entry per (title, source, country) serves all of them.
     """
@@ -101,11 +161,14 @@ def documents(rows, cache=None):
                 found[k].add(title)
     if len(cache) > CACHE_LIMIT:
         cache.clear()
-    cache.update((k, " ".join(sorted(v))) for k, v in found.items())
+    for k, v in found.items():
+        reviewed = " ".join(sorted(v))
+        # A title with whole-title reviewed wording needs no occupation terms.
+        cache[k] = (reviewed, "" if reviewed else occupations(k[0]))
     for row in rows:
-        words = cache[key(row)]
+        words, inside = cache[key(row)]
         yield (row["id"], row["title"], row.get("company") or "", words,
-               pairs(" ".join((row["title"], row.get("company") or "", words))))
+               pairs(" ".join((row["title"], row.get("company") or "", words, inside))), inside)
 
 
 def free_memory_mb(roots=(Path("/sys/fs/cgroup"), Path("/sys/fs/cgroup/memory"))):
@@ -136,14 +199,15 @@ def _write(rows, cache, compare=False):
     docs = list(documents(rows, cache))
     if compare and docs:
         marks = ",".join(str(int(doc[0])) for doc in docs)
-        stored = dict(db.session.execute(db.text(f"SELECT rowid, reviewed FROM job_search WHERE rowid IN ({marks})")).all())
-        docs = [doc for doc in docs if stored.get(doc[0]) != doc[3]]
+        stored = {row[0]: tuple(row[1:]) for row in db.session.execute(
+            db.text(f"SELECT rowid, reviewed, occupations FROM job_search WHERE rowid IN ({marks})")).all()}
+        docs = [doc for doc in docs if stored.get(doc[0]) != (doc[3], doc[5])]
     if docs:
         marks = ",".join(str(int(doc[0])) for doc in docs)
         db.session.execute(db.text(f"DELETE FROM job_search WHERE rowid IN ({marks})"))
-        db.session.execute(db.text("INSERT INTO job_search (rowid, title, company, reviewed, pairs) "
-                                   "VALUES (:id, :title, :company, :reviewed, :pairs)"),
-                           [dict(zip(("id", "title", "company", "reviewed", "pairs"), doc)) for doc in docs])
+        db.session.execute(db.text("INSERT INTO job_search (rowid, title, company, reviewed, pairs, occupations) "
+                                   "VALUES (:id, :title, :company, :reviewed, :pairs, :occupations)"),
+                           [dict(zip(("id", "title", "company", "reviewed", "pairs", "occupations"), doc)) for doc in docs])
     return len(docs)
 
 
