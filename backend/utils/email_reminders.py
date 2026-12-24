@@ -61,7 +61,7 @@ def run_once(now=None, dry_run=False):
         if _sent("ending", order.id):
             continue
         owner = db.session.get(User, order.owner_id)
-        if not owner or not owner.email:
+        if not owner or not owner.email or mailer.opted_out(owner.email, "listing ending reminder"):
             continue
         if dry_run:
             counts["ending_sent"] += 1

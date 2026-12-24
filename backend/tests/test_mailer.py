@@ -136,6 +136,21 @@ class ScheduledEmailTests(Fixture, unittest.TestCase):
         self.assertIn("12 months after the listing ends", message["textbody"])
         self.assertNotIn("Fixture Applicant", str(message))
 
+    def test_an_opted_out_employer_gets_no_alert_or_reminder_and_can_opt_back_in(self):
+        self.app.config.update(ZEPTOMAIL_TOKEN="fixture-token")
+        job, version = self.live_listing()
+        ends = self.placement()
+        cli = self.app.test_cli_runner()
+        self.assertEqual(cli.invoke(args=["mail-opt-out", " Purchaser@Example.invalid "]).output.strip(), "opted_out")
+        with patch("utils.mailer._post") as post:
+            self.assertEqual(self.apply(job, version).status_code, 201)
+            self.assertEqual(self.run_reminders(ends - 2 * 86400), dict(ending_sent=0, resume_notices_sent=0, resumes_deleted=0, failed=0))
+        post.assert_not_called()
+        self.assertEqual(cli.invoke(args=["mail-opt-out", "purchaser@example.invalid", "--undo"]).output.strip(), "opted_in")
+        with patch("utils.mailer._post") as post:
+            self.assertEqual(self.run_reminders(ends - 86400)["ending_sent"], 1)
+        post.assert_called_once()
+
     def test_failed_reminder_is_tried_again_next_run(self):
         self.app.config.update(ZEPTOMAIL_TOKEN="fixture-token")
         self.live_listing()

@@ -475,6 +475,8 @@ Two scheduled emails use the same service, checked hourly by a background thread
 
 Each reminder is recorded in the `email_reminder` table only after ZeptoMail accepts it, so a failed send is retried on the next pass and never sent twice once it succeeds.
 
+**Stopping emails.** The application alert and the ending reminder both say "reply to stop". When an employer replies asking to stop, support runs `flask mail-opt-out <their email>` (add `--undo` if they ask to start again). The address goes into the `email_opt_out` table, and alerts and ending reminders to it are skipped from then on; nothing else changes, and applications still appear under My placements. The résumé deletion notice is always sent, because the privacy notice promises that email before any deletion. Honor a request within 10 business days, as the sales emails promise.
+
 Nothing is sent until `ZEPTOMAIL_TOKEN` is set. To turn alerts on, the account owner:
 
 1. Signs in to ZeptoMail with the Zoho account that runs support@ijoboard.com, adds the domain ijoboard.com and waits for the account review.

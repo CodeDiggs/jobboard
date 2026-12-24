@@ -346,6 +346,13 @@ class AccountActivity(db.Model):
     last_sign_in = db.Column(db.BigInteger, nullable=False, index=True)
 
 
+class EmailOptOut(db.Model):
+    """An address that asked, by replying, to stop a kind of email. Recorded by support with `flask mail-opt-out`."""
+    email = db.Column(db.String(120), primary_key=True)
+    kind = db.Column(db.String(16), primary_key=True)  # "alerts" (applications and listing reminders) or "all"
+    recorded_at = db.Column(db.BigInteger, nullable=False)
+
+
 class EmailReminder(db.Model):
     """A scheduled email that went out, so it is sent only once.
 

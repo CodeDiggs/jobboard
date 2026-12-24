@@ -8,8 +8,10 @@ never delays or breaks the action that triggered it. Failures are logged without
 import datetime
 import threading
 
+import click
 import requests
 from flask import current_app
+from flask.cli import with_appcontext
 
 TIMEOUT_SECONDS = 10
 
@@ -38,10 +40,21 @@ def _message(app, to, subject, text):
             "subject": subject, "textbody": text}
 
 
+def opted_out(to, kind):
+    """True when the address asked to stop this kind of email. Résumé deletion notices are always sent,
+    because the privacy notice promises that email before a deletion."""
+    if kind == "résumé deletion notice":
+        return False
+    from extensions import db
+    from models import EmailOptOut
+    return db.session.scalar(db.select(db.func.count()).select_from(EmailOptOut).where(
+        db.func.lower(EmailOptOut.email) == to.strip().lower(), EmailOptOut.kind.in_(("alerts", "all")))) > 0
+
+
 def send(to, subject, text, kind, wait=False):
     """Queue one plain-text email. Returns False without sending when no token is configured."""
     app = current_app._get_current_object()
-    if not configured(app):
+    if not configured(app) or opted_out(to, kind):
         return False
     worker = threading.Thread(target=_deliver, args=(app, _message(app, to, subject, text), kind), daemon=True)
     worker.start()
@@ -56,7 +69,7 @@ def send_now(to, subject, text, kind):
     For scheduled reminders, which record a send only once it went out, so a failure is retried next run.
     """
     app = current_app._get_current_object()
-    if not configured(app):
+    if not configured(app) or opted_out(to, kind):
         return False
     try:
         _post(app.config["ZEPTOMAIL_API_URL"], app.config["ZEPTOMAIL_TOKEN"], _message(app, to, subject, text))
@@ -109,3 +122,23 @@ def resume_deletion_notice(seeker_email, deletes_on):
             f"{ADDRESS}\nYou get this email once, because you saved a résumé on iJobBoard.\n")
     return send_now(seeker_email, "Your iJobBoard résumé will be deleted on " + _date(deletes_on), text,
                     "résumé deletion notice")
+
+
+@click.command("mail-opt-out")
+@click.argument("email")
+@click.option("--undo", is_flag=True, help="Start sending this address alerts again.")
+@with_appcontext
+def mail_opt_out(email, undo):
+    """Stop application alerts and listing reminders to EMAIL, as asked by reply. Prints no other addresses."""
+    import time
+    from extensions import db
+    from models import EmailOptOut
+    address = email.strip().lower()
+    row = db.session.get(EmailOptOut, (address, "alerts"))
+    if undo:
+        if row:
+            db.session.delete(row)
+    elif not row:
+        db.session.add(EmailOptOut(email=address, kind="alerts", recorded_at=int(time.time())))
+    db.session.commit()
+    click.echo("opted_in" if undo else "opted_out")
