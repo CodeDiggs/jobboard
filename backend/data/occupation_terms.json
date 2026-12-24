@@ -1855,7 +1855,8 @@
     "aliases": {
       "en": [
         "Deputy Head Teacher",
-        "Vice principal"
+        "Vice principal",
+        "Assistant principal"
       ]
     }
   },
@@ -3502,9 +3503,6 @@
       "en": [
         "Lecturer in mathematics",
         "Maths lecturer"
-      ],
-      "es": [
-        "Profesor de matemáticas"
       ]
     }
   },
