@@ -161,9 +161,21 @@ class ScheduledEmailTests(Fixture, unittest.TestCase):
             self.assertEqual(self.run_reminders(ends - 3600)["ending_sent"], 1)
         post.assert_called_once()
 
-    def test_resume_is_deleted_only_after_the_notice_and_30_days(self):
+    def test_the_mail_token_alone_sends_no_resume_notice_and_deletes_nothing(self):
         from utils.resume_retention import MONTH
         self.app.config.update(ZEPTOMAIL_TOKEN="fixture-token")
+        self.live_listing()
+        user = self.inactive_seeker(1_800_000_000)
+        with patch("utils.mailer._post") as post:
+            for now in (1_800_000_000 + 24 * MONTH - 30 * 86400, 1_800_000_000 + 30 * MONTH):
+                counts = self.run_reminders(now)
+                self.assertEqual((counts["resume_notices_sent"], counts["resumes_deleted"]), (0, 0))
+        self.assertFalse([c for c in post.call_args_list if "résumé" in c.args[2]["subject"].lower()])
+        self.assertTrue(self.has_resume(user))
+
+    def test_resume_is_deleted_only_after_the_notice_and_30_days(self):
+        from utils.resume_retention import MONTH
+        self.app.config.update(ZEPTOMAIL_TOKEN="fixture-token", RESUME_DELETION=True)
         self.live_listing()
         last = 1_800_000_000
         user = self.inactive_seeker(last)
@@ -185,7 +197,7 @@ class ScheduledEmailTests(Fixture, unittest.TestCase):
 
     def test_a_sign_in_after_the_notice_keeps_the_resume(self):
         from utils.resume_retention import MONTH
-        self.app.config.update(ZEPTOMAIL_TOKEN="fixture-token")
+        self.app.config.update(ZEPTOMAIL_TOKEN="fixture-token", RESUME_DELETION=True)
         self.live_listing()
         last = 1_800_000_000
         user = self.inactive_seeker(last)
@@ -198,7 +210,7 @@ class ScheduledEmailTests(Fixture, unittest.TestCase):
 
     def test_a_late_notice_still_gives_30_days(self):
         from utils.resume_retention import MONTH
-        self.app.config.update(ZEPTOMAIL_TOKEN="fixture-token")
+        self.app.config.update(ZEPTOMAIL_TOKEN="fixture-token", RESUME_DELETION=True)
         self.live_listing()
         last = 1_800_000_000
         user = self.inactive_seeker(last)

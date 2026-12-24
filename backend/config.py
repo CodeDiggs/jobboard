@@ -31,6 +31,9 @@ class Config:
     ZEPTOMAIL_API_URL = os.environ.get("ZEPTOMAIL_API_URL", "https://api.zeptomail.com/v1.1/email")
     MAIL_FROM = os.environ.get("MAIL_FROM", "notifications@ijoboard.com")
     MAIL_REPLY_TO = os.environ.get("MAIL_REPLY_TO", "support@ijoboard.com")
+    # The 24-month résumé notice and deletion run only when this is "true", separately from the mail token,
+    # so employer emails can be switched on without starting deletions.
+    RESUME_DELETION = os.environ.get("JOBBOARD_RESUME_DELETION", "").strip().lower() == "true"
     JOBBOARD_ENV = os.environ.get("JOBBOARD_ENV", "development")
     JAPAN_PUBLISHER_APPLICATIONS_ONLY = os.environ.get("JOBBOARD_JAPAN_PUBLISHER_APPLICATIONS_ONLY", "").lower() == "true"
     PLACEMENT_PRICES = {key: int(os.environ.get(f"JOBBOARD_{key.upper()}_CENTS", default))

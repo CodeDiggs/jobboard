@@ -13,6 +13,7 @@ A reminder is recorded only once the mail service accepted it, so a failed send 
 import time
 
 import click
+from flask import current_app
 from flask.cli import with_appcontext
 
 from extensions import db
@@ -73,6 +74,8 @@ def run_once(now=None, dry_run=False):
             counts["ending_sent"] += 1
         else:
             counts["failed"] += 1
+    if not current_app.config.get("RESUME_DELETION"):
+        return counts
     for user, last_sign_in in resume_due(now):
         ref = f"{user.id}:{last_sign_in}"
         notice = db.session.get(EmailReminder, ("resume", ref))
