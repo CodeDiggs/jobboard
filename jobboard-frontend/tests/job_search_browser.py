@@ -42,6 +42,8 @@ def exercise(browser, origin, app):
     page.get_by_role("button", name="Search", exact=True).click()
     page.wait_for_function("() => document.querySelectorAll('.job-title').length === 1")
     assert page.locator(".job-title").inner_text() == "Cook"
+    # On a phone the result is brought into view after a search inside a country.
+    page.wait_for_function("() => { const r = document.querySelector('.job-title').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }")
     page.get_by_label("Search jobs by title or employer").fill("zzzz")
     page.get_by_role("button", name="Search", exact=True).click()
     page.wait_for_selector("text=No jobs match “zzzz”")

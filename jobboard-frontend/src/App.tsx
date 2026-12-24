@@ -88,6 +88,14 @@ export default function App() {
       : placeName ? t("Jobs in {place}", { place: placeName }) : null;
     document.title = pageTitle(language, page);
   }, [jobOpen, route.view, placeName, language, t]);
+  // Inside a country the search box sits above the filters, so on a phone the results start below
+  // the first screen. After a search there, bring the first result (or the no-match notice) into view.
+  const searched = useRef(false);
+  useEffect(() => {
+    if (!searched.current || !listings.data) return;
+    searched.current = false;
+    document.querySelector(".job-grid, .notice h2")?.scrollIntoView({ block: "start" });
+  }, [listings.data]);
 
   function navigate(code: string | null, regionCode: string | null = null, page = 1, collectionPage = 1, nextFilters = filters) {
     const href = browseHref(code, regionCode, page, collectionPage, nextFilters);
@@ -220,7 +228,7 @@ export default function App() {
             <p><a className="secondary-button" href={`/boards/visas/${country.code}`}>{visaUI[language].guide}</a></p>
             {listings.data && (!hasCollection || collection.data) && (displayedTotal > 0 || !country.available_collection || region || hasBenefits) && <p aria-live="polite">{(showAjiraPlex || partnerBoard) && "iJobBoard · "}{listingCount(displayedTotal)}</p>}
           </header>
-          <JobSearch key={country.code + "/" + filters.q} value={filters.q} onSearch={q => changeFilters({ ...filters, q })} />
+          <JobSearch key={country.code + "/" + filters.q} value={filters.q} onSearch={q => { searched.current = Boolean(q); changeFilters({ ...filters, q }); }} />
           <BrowseFilters filters={filters} change={changeFilters} clear={clearFilters} />
           {!region && country.boards.length > 0 &&
             <details className="board-directory" key={country.code} open={!country.has_domestic_source || country.count === 0}>
