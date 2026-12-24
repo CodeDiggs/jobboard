@@ -1967,6 +1967,21 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(vi, pe[topic]["text"]["vi"])
         self.assertTrue(GUIDES["PE"]["contact"].startswith("https://www.gob.pe/institucion/seccion-consular-republica-de-vietnam/"))
 
+    def test_uruguay_guide_requires_a_prior_authorised_visa(self):
+        # VISA-20261223-198: DNM table marks Vietnam "Necesita Visa (5)" (prior
+        # authorisation); work visa then temporary residence within 30 days.
+        uy = {c["topic"]: c for c in GUIDES["UY"]["claims"]}
+        self.assertEqual(set(uy), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        for topic, en, vi in (("visit", "prior authorisation", "cho phép trước"),
+                              ("visit", "20 working days", "20 ngày làm việc"),
+                              ("work", "30 days", "30 ngày"),
+                              ("search", "national minimum wage", "lương tối thiểu quốc gia"),
+                              ("fees", "3 consular pesos", "3 peso lãnh sự")):
+            self.assertIn(en, uy[topic]["text"]["en"])
+            self.assertIn(vi, uy[topic]["text"]["vi"])
+        self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES["UY"]["sources"]))
+        self.assertEqual(self.client.get("/boards/visas/UY").data.count(b"<article"), 7)
+
     def test_dutch_job_loss_and_nz_recruitment_cost_boundaries(self):
         nl = {c["id"]: c for c in GUIDES["NL"]["claims"]}
         search = nl["nl-search"]

@@ -9161,5 +9161,171 @@
         "locators": {}
       }
     ]
+  },
+  "UY": {
+    "verified": "2026-12-23",
+    "checker": "https://www.gub.uy/ministerio-relaciones-exteriores/comunicacion/publicaciones/visas-para-ingresar-uruguay",
+    "contact": "https://www.gub.uy/ministerio-relaciones-exteriores/tramites-y-servicios/servicios/directorio-embajadas-uruguayas-mundo",
+    "attribution": {
+      "name": "Government of Uruguay (gub.uy): Ministry of Foreign Affairs and Ministry of the Interior, Dirección Nacional de Migración — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced.",
+      "url": "https://www.gub.uy/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "uy-visa-regime",
+        "url": "https://www.gub.uy/ministerio-interior/comunicacion/publicaciones/regimen-visas-admision",
+        "heading": "Ministry of the Interior (Dirección Nacional de Migración) — admission visa regime by country (19 August 2025)",
+        "anchor": "República Socialista de Vietnam",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-visa-types",
+        "url": "https://www.gub.uy/ministerio-relaciones-exteriores/comunicacion/publicaciones/visas-para-ingresar-uruguay",
+        "heading": "Ministry of Foreign Affairs — visas to enter Uruguay and the Decree 356/2018 categories",
+        "anchor": "20 días hábiles",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-visa-procedure",
+        "url": "https://www.gub.uy/tramites/inicio-solicitud-visas",
+        "heading": "Ministry of Foreign Affairs, Consular Affairs — starting a visa application (requirements, cost, validity)",
+        "anchor": "pesos consulares",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-residence",
+        "url": "https://www.gub.uy/tramites/residencia-legal-temporaria",
+        "heading": "Dirección Nacional de Migración — legal residence, temporary residence for workers and students (updated 20 October 2026)",
+        "anchor": "Temporaria",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-work-visa-example",
+        "url": "https://www.gub.uy/ministerio-relaciones-exteriores/embajada-republica-oriental-del-uruguay-cuba/tramites-consulares/visa-trabajo",
+        "heading": "Consulate of Uruguay in Havana — work visa (example of the consular work-visa procedure)",
+        "anchor": "30 días a efectos de gestionar su residencia",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-missions",
+        "url": "https://www.gub.uy/ministerio-relaciones-exteriores/tramites-y-servicios/servicios/directorio-embajadas-uruguayas-mundo",
+        "heading": "Ministry of Foreign Affairs — directory of Uruguayan embassies",
+        "anchor": "Directorio de embajadas",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "uy-missions-book",
+        "url": "https://www.gub.uy/ministerio-relaciones-exteriores/book/5848/download",
+        "heading": "Ministry of Foreign Affairs — embassies and consulates of Uruguay (PDF, lists the Embassy in Vietnam)",
+        "anchor": "Embajada en Vietnam",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "uy-visit",
+        "topic": "visit",
+        "text": {
+          "en": "Vietnamese citizens need a visa to visit Uruguay. The National Migration Directorate's table marks Vietnam as needing a visa with prior authorisation, whatever the length of stay. Apply at the Uruguayan consulate that covers where you live. The Foreign Ministry lists an Uruguayan embassy in Vietnam. The consul interviews you and sends the application to the National Migration Directorate, which usually takes at least 20 working days to authorise it. You need the form, a passport valid for 6 months after arrival, a photo, a travel booking, and an invitation letter or hotel booking with proof of funds. Once approved, the visa must be issued within 60 days, and you then have 60 days to enter.",
+          "vi": "Công dân Việt Nam cần thị thực để đến Uruguay. Bảng của Tổng cục Di trú Quốc gia ghi Việt Nam phải xin thị thực và cần được cho phép trước, bất kể thời gian lưu trú. Bạn nộp hồ sơ tại cơ quan lãnh sự Uruguay phụ trách nơi bạn cư trú. Bộ Ngoại giao Uruguay có liệt kê đại sứ quán Uruguay tại Việt Nam. Lãnh sự phỏng vấn bạn và gửi hồ sơ cho Tổng cục Di trú Quốc gia, nơi thường mất ít nhất 20 ngày làm việc để cho phép. Bạn cần tờ khai, hộ chiếu còn hạn 6 tháng sau ngày đến, ảnh, đặt chỗ chuyến đi, và thư mời hoặc đặt phòng khách sạn kèm chứng minh tài chính. Sau khi được chấp thuận, thị thực phải được cấp trong vòng 60 ngày, và sau đó bạn có 60 ngày để nhập cảnh."
+        },
+        "sources": [
+          "uy-visa-regime",
+          "uy-visa-types",
+          "uy-visa-procedure",
+          "uy-missions-book"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-business",
+        "topic": "business",
+        "text": {
+          "en": "Uruguay has a separate business visa for company activities, investment or trade with Uruguayan firms or public bodies, and a visa for conferences and seminars of public interest, which needs an invitation from the organisers. Neither is a work visa. Ask the consulate which one fits your trip.",
+          "vi": "Uruguay có thị thực công tác riêng cho hoạt động doanh nghiệp, đầu tư hoặc giao thương với công ty hay cơ quan nhà nước của Uruguay, và thị thực dự hội nghị, hội thảo có lợi ích công cộng, cần thư mời của ban tổ chức. Cả hai đều không phải thị thực lao động. Hãy hỏi cơ quan lãnh sự loại nào phù hợp với chuyến đi của bạn."
+        },
+        "sources": [
+          "uy-visa-types",
+          "uy-visa-procedure"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-search",
+        "topic": "search",
+        "text": {
+          "en": "Uruguay has no job-seeker visa, and a tourist visa is for leisure, not work. To come for a job, you need a work visa, which the consulate issues on the basis of a job offer from a company registered in Uruguay. After entering, you apply for temporary residence. For workers, the employer's letter must state the job, the length of the contract and a monthly pay of at least the national minimum wage.",
+          "vi": "Uruguay không có thị thực tìm việc, và thị thực du lịch chỉ dùng để tham quan, không dùng để làm việc. Muốn sang làm việc, bạn cần thị thực lao động, do cơ quan lãnh sự cấp dựa trên lời mời làm việc của một công ty đăng ký tại Uruguay. Sau khi nhập cảnh, bạn xin thẻ cư trú tạm thời. Với người lao động, thư của công ty phải ghi rõ công việc, thời hạn hợp đồng và mức lương hằng tháng ít nhất bằng lương tối thiểu quốc gia."
+        },
+        "sources": [
+          "uy-visa-types",
+          "uy-residence",
+          "uy-work-visa-example"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Uruguay's official pages give Vietnamese citizens no visa-free transit. The visa is needed whatever the length of stay, so if your route stops in Uruguay, ask your airline and the consulate whether you need a visa before you fly.",
+          "vi": "Các trang chính thức của Uruguay không nêu trường hợp miễn thị thực quá cảnh cho công dân Việt Nam. Thị thực là bắt buộc bất kể thời gian lưu trú, nên nếu hành trình có điểm dừng tại Uruguay, hãy hỏi hãng bay và cơ quan lãnh sự xem bạn có cần thị thực không trước khi bay."
+        },
+        "sources": [
+          "uy-visa-regime",
+          "uy-visa-types"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-study",
+        "topic": "study",
+        "text": {
+          "en": "For studies, scholarships or internships at an authorised institution, apply for a study visa at the consulate, then for temporary residence in Uruguay. You need an official certificate from the school (a private institute also needs a notarial certificate) and proof of enough money to live on, which may come from a family member. Student residence is granted for up to one year at a time, renewable for the length of the course.",
+          "vi": "Với việc học, học bổng hoặc thực tập tại cơ sở được cấp phép, bạn xin thị thực du học tại cơ quan lãnh sự, sau đó xin thẻ cư trú tạm thời tại Uruguay. Bạn cần giấy xác nhận chính thức của trường (trường tư cần thêm giấy chứng nhận công chứng) và chứng minh đủ tiền sinh sống, có thể do người thân hỗ trợ. Thẻ cư trú sinh viên được cấp tối đa một năm mỗi lần và được gia hạn trong suốt khóa học."
+        },
+        "sources": [
+          "uy-visa-types",
+          "uy-residence"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-work",
+        "topic": "work",
+        "text": {
+          "en": "Apply for a work visa at the consulate with a job offer from a company registered in Uruguay, with its tax (DGI) and social security (BPS) registration numbers. The Havana consulate's procedure shows how this works: the visa is valid for 60 days to enter, and you then have 30 days to start the temporary residence application with the National Migration Directorate. Temporary residence for work lasts from 6 months to 2 years and can be renewed. You need a criminal record certificate covering the last 5 years, a Uruguayan vaccination certificate and a valid health card. If the activity lasts less than 180 days, you can ask for a provisional identity sheet instead.",
+          "vi": "Bạn xin thị thực lao động tại cơ quan lãnh sự với lời mời làm việc của một công ty đăng ký tại Uruguay, kèm mã số thuế (DGI) và mã số bảo hiểm xã hội (BPS) của công ty. Thủ tục của lãnh sự quán tại La Habana cho thấy cách làm: thị thực có giá trị 60 ngày để nhập cảnh, sau đó bạn có 30 ngày để nộp hồ sơ cư trú tạm thời tại Tổng cục Di trú Quốc gia. Cư trú tạm thời để làm việc có thời hạn từ 6 tháng đến 2 năm và được gia hạn. Bạn cần phiếu lý lịch tư pháp cho 5 năm gần nhất, giấy chứng nhận tiêm chủng cấp tại Uruguay và thẻ sức khỏe còn hạn. Nếu công việc kéo dài dưới 180 ngày, bạn có thể xin giấy tờ tùy thân tạm thời thay thế."
+        },
+        "sources": [
+          "uy-work-visa-example",
+          "uy-residence"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "uy-fees",
+        "topic": "fees",
+        "text": {
+          "en": "The Foreign Ministry's procedure page lists the visa fee as 3 consular pesos (USD 42 when the page was last updated in October 2020), charged only if the visa is granted. Consular fees change every 1 January, and some consulates collect the fee when you apply and do not refund it, so confirm the current amount with the consulate. If you miss your residence appointment in Uruguay, the fee you paid is not refunded.",
+          "vi": "Trang thủ tục của Bộ Ngoại giao ghi phí thị thực là 3 peso lãnh sự (42 USD khi trang được cập nhật lần cuối vào tháng 10/2020), chỉ thu khi thị thực được cấp. Phí lãnh sự thay đổi vào ngày 01/01 hằng năm, và một số cơ quan lãnh sự thu phí ngay khi nộp hồ sơ và không hoàn lại, nên hãy hỏi cơ quan lãnh sự mức phí hiện hành. Nếu bạn lỡ buổi hẹn làm thủ tục cư trú tại Uruguay, khoản phí đã nộp sẽ không được hoàn lại."
+        },
+        "sources": [
+          "uy-visa-procedure",
+          "uy-work-visa-example",
+          "uy-residence"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }
