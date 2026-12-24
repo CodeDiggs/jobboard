@@ -107,6 +107,11 @@ class HeadcountTests(unittest.TestCase):
         self.assertIn("Job data: Headcount Labs (https://headcountlabs.com), ODbL 1.0", page)
         self.assertNotIn("Must never be stored", page)
         self.assertNotIn("Bangkok", page)
+        # The heading and title follow the reader's language like the other publisher boards.
+        english = client.get("/boards/headcount/VN?lang=en").get_data(as_text=True)
+        self.assertIn("<h1>Jobs in Vietnam</h1>", english)
+        self.assertIn("<title>Jobs in Vietnam · Headcount Labs</title>", english)
+        self.assertNotIn("Jobs in Vietnam", client.get("/boards/headcount/VN?lang=vi").get_data(as_text=True))
         # No public export: the collection is not in the job API, and the page sends noindex.
         for url in ("/api/jobs?country=Vietnam", "/api/jobs?country=Vietnam&page=1"):
             self.assertNotIn("hc_1", client.get(url).get_data(as_text=True))

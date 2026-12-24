@@ -24,10 +24,13 @@ EMPLOYERS = {
 # Agencies and bodies whose own website terms allow reuse with credit (reviewed December 23, 2026).
 # The catalogue names them by full title with the acronym in parentheses.
 # EDA, EBA and F4E authorise reproduction with the source acknowledged, ECDC licenses its material
-# under CC BY 4.0 and EUSPA allows reproduction credited "© EUSPA". Not added: CEPOL (commercial use
+# under CC BY 4.0 and EUSPA allows reproduction credited "© EUSPA". The EDPB authorises reuse for
+# commercial and non-commercial purposes with the source acknowledged (reviewed December 24, 2026). Not added: CEPOL (commercial use
 # needs permission), ACER (translations need its approval), the European Parliament (non-official-language
-# translations need a set disclaimer) and EFSA (links must not appear beside advertising).
-AGENCY_ACRONYMS = {"EMSA", "EUDA", "Eurofound", "ENISA", "CJEU", "EDA", "EBA", "F4E", "ECDC", "EUSPA"}
+# translations need a set disclaimer), EFSA (links must not appear beside advertising), ESMA and EIOPA
+# (translations need a set disclaimer), the ECB (modified information must be marked), Eurojust (private
+# use only), the ETF and AMLA (commercial use needs permission) and the Translation Centre (no reuse terms shown).
+AGENCY_ACRONYMS = {"EMSA", "EUDA", "Eurofound", "ENISA", "CJEU", "EDA", "EBA", "F4E", "ECDC", "EUSPA", "EDPB"}
 
 
 def reviewed(company):
