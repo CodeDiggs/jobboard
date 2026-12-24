@@ -4708,5 +4708,106 @@
         "Brusiči nástrojů a kovů"
       ]
     }
+  },
+  "Program analyst": {
+    "cs": "Analytik/analytička programů",
+    "de": "Programmanalyst/in",
+    "es": "Analista de programas",
+    "fr": "Analyste de programmes",
+    "ms": "Penganalisis program",
+    "vi": "Chuyên viên phân tích chương trình",
+    "ja": "プログラムアナリスト（事業分析）",
+    "zh-Hans": "项目分析员",
+    "zh-Hant": "計畫分析員"
+  },
+  "Logistics management specialist": {
+    "cs": "Specialista/specialistka řízení logistiky",
+    "de": "Fachkraft für Logistikmanagement",
+    "es": "Especialista en gestión logística",
+    "fr": "Spécialiste en gestion logistique",
+    "ms": "Pakar pengurusan logistik",
+    "vi": "Chuyên viên quản lý hậu cần",
+    "ja": "ロジスティクス管理専門職",
+    "zh-Hans": "物流管理专员",
+    "zh-Hant": "物流管理專員"
+  },
+  "Aircraft mechanic": {
+    "cs": "Mechanik/mechanička letadel",
+    "de": "Fluggerätmechaniker/in",
+    "es": "Mecánico/a de aeronaves",
+    "fr": "Mécanicien(ne) aéronautique",
+    "ms": "Mekanik pesawat",
+    "vi": "Thợ bảo dưỡng và sửa chữa máy bay",
+    "ja": "航空機整備士",
+    "zh-Hans": "飞机维修技工",
+    "zh-Hant": "飛機維修技工"
+  },
+  "Catering assistant": {
+    "cs": "Pomocná síla ve stravování",
+    "de": "Küchen- und Cateringhilfe",
+    "es": "Ayudante de cocina y comedor",
+    "fr": "Aide de restauration",
+    "ms": "Pembantu katering",
+    "vi": "Nhân viên phụ việc bếp ăn",
+    "ja": "給食・調理補助員",
+    "zh-Hans": "餐饮助理",
+    "zh-Hant": "餐飲助理"
+  },
+  "Training and curriculum specialist": {
+    "cs": "Specialista/specialistka pro výcvik a učební osnovy",
+    "de": "Fachkraft für Ausbildung und Lehrpläne",
+    "es": "Especialista en formación y planes de estudio",
+    "fr": "Spécialiste de la formation et des programmes",
+    "ms": "Pakar latihan dan kurikulum",
+    "vi": "Chuyên viên đào tạo và chương trình giảng dạy",
+    "ja": "研修・カリキュラム専門職",
+    "zh-Hans": "培训与课程专员",
+    "zh-Hant": "訓練與課程專員"
+  },
+  "Purchasing assistant": {
+    "cs": "Asistent/ka nákupu",
+    "de": "Einkaufsassistenz",
+    "es": "Asistente de compras",
+    "fr": "Assistant(e) achats",
+    "ms": "Pembantu pembelian",
+    "vi": "Trợ lý thu mua",
+    "ja": "購買アシスタント",
+    "zh-Hans": "采购助理",
+    "zh-Hant": "採購助理"
+  },
+  "Room attendant": {
+    "cs": "Pokojská / pokojský",
+    "de": "Zimmerreinigungskraft",
+    "es": "Camarero/a de pisos",
+    "fr": "Valet/femme de chambre",
+    "ms": "Atendan bilik",
+    "vi": "Nhân viên buồng phòng",
+    "ja": "客室清掃スタッフ",
+    "zh-Hans": "客房服务员",
+    "zh-Hant": "房務員",
+    "aliases": {
+      "cs": [
+        "Pokojská"
+      ],
+      "zh-Hant": [
+        "客房服務員"
+      ]
+    }
+  },
+  "Salesperson": {
+    "cs": "Prodejce/prodejkyně",
+    "de": "Verkäufer/in",
+    "es": "Vendedor/a",
+    "fr": "Vendeur/vendeuse",
+    "ms": "Jurujual",
+    "vi": "Nhân viên bán hàng",
+    "ja": "販売員",
+    "zh-Hans": "销售人员",
+    "zh-Hant": "銷售人員",
+    "aliases": {
+      "sv": [
+        "Säljare"
+      ]
+    }
   }
 }

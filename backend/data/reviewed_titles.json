@@ -97,37 +97,90 @@
     "Senior Data Engineer": {
       "language": "en",
       "translations": {
-        "vi": "Kỹ sư dữ liệu cao cấp"
+        "vi": "Kỹ sư dữ liệu cao cấp",
+        "cs": "Senior datový inženýr / datová inženýrka",
+        "de": "Senior-Dateningenieur/in",
+        "es": "Ingeniero/a de datos sénior",
+        "fr": "Ingénieur(e) données senior",
+        "ms": "Jurutera data kanan",
+        "ja": "シニアデータエンジニア",
+        "zh-Hans": "高级数据工程师",
+        "zh-Hant": "資深資料工程師"
       }
     },
     "Restaurangbiträde": {
       "language": "sv",
       "translations": {
-        "vi": "Nhân viên phụ việc nhà hàng"
+        "vi": "Nhân viên phụ việc nhà hàng",
+        "en": "Restaurant assistant",
+        "cs": "Pomocná síla v restauraci",
+        "de": "Restauranthilfe",
+        "es": "Ayudante de restaurante",
+        "fr": "Employé(e) polyvalent(e) de restauration",
+        "ms": "Pembantu restoran",
+        "ja": "飲食店スタッフ",
+        "zh-Hans": "餐厅帮工",
+        "zh-Hant": "餐廳助理"
       }
     },
     "Servicetekniker": {
       "language": "sv",
       "translations": {
-        "vi": "Kỹ thuật viên bảo trì và sửa chữa"
+        "vi": "Kỹ thuật viên bảo trì và sửa chữa",
+        "en": "Service technician",
+        "cs": "Servisní technik/technička",
+        "de": "Servicetechniker/in",
+        "es": "Técnico/a de servicio",
+        "fr": "Technicien(ne) de maintenance",
+        "ms": "Juruteknik servis",
+        "ja": "サービス技術者",
+        "zh-Hans": "维修服务技术员",
+        "zh-Hant": "維修服務技術員"
       }
     },
     "Sjuksköterska": {
       "language": "sv",
       "translations": {
-        "vi": "Điều dưỡng viên"
+        "vi": "Điều dưỡng viên",
+        "en": "Registered nurse",
+        "cs": "Všeobecná sestra / všeobecný ošetřovatel",
+        "de": "Pflegefachkraft",
+        "es": "Enfermero/a",
+        "fr": "Infirmier/infirmière",
+        "ms": "Jururawat berdaftar",
+        "ja": "看護師",
+        "zh-Hans": "注册护士",
+        "zh-Hant": "註冊護理師"
       }
     },
     "Säljare": {
       "language": "sv",
       "translations": {
-        "vi": "Nhân viên bán hàng"
+        "vi": "Nhân viên bán hàng",
+        "en": "Salesperson",
+        "cs": "Prodejce/prodejkyně",
+        "de": "Verkäufer/in",
+        "es": "Vendedor/a",
+        "fr": "Vendeur/vendeuse",
+        "ms": "Jurujual",
+        "ja": "販売員",
+        "zh-Hans": "销售人员",
+        "zh-Hant": "銷售人員"
       }
     },
     "Pizzabagare": {
       "language": "sv",
       "translations": {
-        "vi": "Thợ làm bánh pizza"
+        "vi": "Thợ làm bánh pizza",
+        "en": "Pizza maker",
+        "cs": "Pizzař/ka",
+        "de": "Pizzabäcker/in",
+        "es": "Pizzero/a",
+        "fr": "Pizzaïolo",
+        "ms": "Pembuat piza",
+        "ja": "ピザ職人",
+        "zh-Hans": "披萨师傅",
+        "zh-Hant": "披薩師傅"
       }
     },
     "Veteraner till hantverksuppdrag - snickare, målare och elektriker!": {
@@ -207,13 +260,29 @@
     "Ausbildung als Straßenwärter*in (m/w/d)": {
       "language": "de",
       "translations": {
-        "vi": "Học nghề bảo trì đường bộ (m/w/d)"
+        "vi": "Học nghề bảo trì đường bộ (m/w/d)",
+        "en": "Apprenticeship as road maintenance worker (m/w/d)",
+        "cs": "Učňovský obor údržbář/ka silnic (m/w/d)",
+        "es": "Formación profesional como operario/a de mantenimiento de carreteras (m/w/d)",
+        "fr": "Apprentissage d'agent(e) d'entretien des routes (m/w/d)",
+        "ms": "Perantisan pekerja penyelenggaraan jalan raya (m/w/d)",
+        "ja": "道路保守作業員の職業訓練（m/w/d）",
+        "zh-Hans": "道路养护工职业培训（m/w/d）",
+        "zh-Hant": "道路養護工職業訓練（m/w/d）"
       }
     },
     "Bauingenieur*in im Brückenbau (m/w/d)": {
       "language": "de",
       "translations": {
-        "vi": "Kỹ sư xây dựng cầu (m/w/d)"
+        "vi": "Kỹ sư xây dựng cầu (m/w/d)",
+        "en": "Civil engineer in bridge construction (m/w/d)",
+        "cs": "Stavební inženýr/ka pro stavbu mostů (m/w/d)",
+        "es": "Ingeniero/a civil de construcción de puentes (m/w/d)",
+        "fr": "Ingénieur(e) génie civil en construction de ponts (m/w/d)",
+        "ms": "Jurutera awam pembinaan jambatan (m/w/d)",
+        "ja": "橋梁建設の土木技術者（m/w/d）",
+        "zh-Hans": "桥梁建设土木工程师（m/w/d）",
+        "zh-Hant": "橋梁建設土木工程師（m/w/d）"
       }
     },
     "Schulverwaltungsassistenz (m/w/d)": {
@@ -667,7 +736,15 @@
     "Medical Support Assistant (Advanced)": {
       "language": "en",
       "translations": {
-        "vi": "Trợ lý hành chính y tế (bậc nâng cao)"
+        "vi": "Trợ lý hành chính y tế (bậc nâng cao)",
+        "cs": "Administrativní asistent/ka ve zdravotnictví (pokročilá úroveň)",
+        "de": "Medizinische Verwaltungsassistenz (fortgeschrittene Stufe)",
+        "es": "Asistente administrativo/a sanitario/a (nivel avanzado)",
+        "fr": "Assistant(e) administratif/ve médical(e) (niveau avancé)",
+        "ms": "Pembantu pentadbiran perubatan (tahap lanjutan)",
+        "ja": "医療事務アシスタント（上級）",
+        "zh-Hans": "医疗行政助理（高级）",
+        "zh-Hant": "醫療行政助理（高級）"
       }
     },
     "Social Insurance Specialist (Claims Specialist)": {
@@ -709,31 +786,71 @@
     "Sales Store Checker": {
       "language": "en",
       "translations": {
-        "vi": "Nhân viên thu ngân cửa hàng"
+        "vi": "Nhân viên thu ngân cửa hàng",
+        "cs": "Pokladní v prodejně",
+        "de": "Kassierer/in im Verkaufsladen",
+        "es": "Cajero/a de tienda",
+        "fr": "Caissier/caissière de magasin",
+        "ms": "Juruwang kedai",
+        "ja": "店舗レジ係",
+        "zh-Hans": "商店收银员",
+        "zh-Hant": "商店收銀員"
       }
     },
     "AIRCRAFT MECHANIC": {
       "language": "en",
       "translations": {
-        "vi": "Thợ bảo dưỡng và sửa chữa máy bay"
+        "vi": "Thợ bảo dưỡng và sửa chữa máy bay",
+        "cs": "Mechanik/mechanička letadel",
+        "de": "Fluggerätmechaniker/in",
+        "es": "Mecánico/a de aeronaves",
+        "fr": "Mécanicien(ne) aéronautique",
+        "ms": "Mekanik pesawat",
+        "ja": "航空機整備士",
+        "zh-Hans": "飞机维修技工",
+        "zh-Hant": "飛機維修技工"
       }
     },
     "Dietitian (Clinical)": {
       "language": "en",
       "translations": {
-        "vi": "Chuyên viên dinh dưỡng lâm sàng"
+        "vi": "Chuyên viên dinh dưỡng lâm sàng",
+        "cs": "Klinický nutriční terapeut / klinická nutriční terapeutka",
+        "de": "Klinische/r Diätassistent/in",
+        "es": "Dietista clínico/a",
+        "fr": "Diététicien(ne) clinique",
+        "ms": "Pakar diet klinikal",
+        "ja": "臨床栄養士",
+        "zh-Hans": "临床营养师",
+        "zh-Hant": "臨床營養師"
       }
     },
     "Program Analyst": {
       "language": "en",
       "translations": {
-        "vi": "Chuyên viên phân tích chương trình"
+        "vi": "Chuyên viên phân tích chương trình",
+        "cs": "Analytik/analytička programů",
+        "de": "Programmanalyst/in",
+        "es": "Analista de programas",
+        "fr": "Analyste de programmes",
+        "ms": "Penganalisis program",
+        "ja": "プログラムアナリスト（事業分析）",
+        "zh-Hans": "项目分析员",
+        "zh-Hant": "計畫分析員"
       }
     },
     "Logistics Management Specialist": {
       "language": "en",
       "translations": {
-        "vi": "Chuyên viên quản lý hậu cần"
+        "vi": "Chuyên viên quản lý hậu cần",
+        "cs": "Specialista/specialistka řízení logistiky",
+        "de": "Fachkraft für Logistikmanagement",
+        "es": "Especialista en gestión logística",
+        "fr": "Spécialiste en gestion logistique",
+        "ms": "Pakar pengurusan logistik",
+        "ja": "ロジスティクス管理専門職",
+        "zh-Hans": "物流管理专员",
+        "zh-Hant": "物流管理專員"
       }
     }
   },
@@ -1075,7 +1192,15 @@
     "Stavební dělníci": {
       "language": "cs",
       "translations": {
-        "vi": "Công nhân xây dựng"
+        "vi": "Công nhân xây dựng",
+        "en": "Construction workers",
+        "de": "Bauarbeiter/innen",
+        "es": "Peones de construcción",
+        "fr": "Ouvriers/ouvrières du bâtiment",
+        "ms": "Pekerja binaan",
+        "ja": "建設作業員",
+        "zh-Hans": "建筑工人",
+        "zh-Hant": "建築工人"
       }
     },
     "Skladník/skladnice": {
@@ -1105,13 +1230,29 @@
     "Pomocní montážní dělníci": {
       "language": "cs",
       "translations": {
-        "vi": "Công nhân phụ lắp ráp"
+        "vi": "Công nhân phụ lắp ráp",
+        "en": "Assembly helpers",
+        "de": "Montagehelfer/innen",
+        "es": "Ayudantes de montaje",
+        "fr": "Aides-monteurs/monteuses",
+        "ms": "Pembantu pemasangan",
+        "ja": "組立補助作業員",
+        "zh-Hans": "装配辅助工",
+        "zh-Hant": "裝配輔助工"
       }
     },
     "Operátor/ka výroby": {
       "language": "cs",
       "translations": {
-        "vi": "Công nhân vận hành sản xuất"
+        "vi": "Công nhân vận hành sản xuất",
+        "en": "Production operator",
+        "de": "Produktionsmitarbeiter/in",
+        "es": "Operario/a de producción",
+        "fr": "Opérateur/opératrice de production",
+        "ms": "Operator pengeluaran",
+        "ja": "製造オペレーター",
+        "zh-Hans": "生产操作员",
+        "zh-Hant": "生產作業員"
       }
     },
     "Ostatní pomocní pracovníci ve výrobě": {
@@ -1123,7 +1264,15 @@
     "Skladníci": {
       "language": "cs",
       "translations": {
-        "vi": "Nhân viên kho"
+        "vi": "Nhân viên kho",
+        "en": "Warehouse workers",
+        "de": "Lagerarbeiter/innen",
+        "es": "Mozos/as de almacén",
+        "fr": "Magasiniers/magasinières",
+        "ms": "Pekerja gudang",
+        "ja": "倉庫作業員",
+        "zh-Hans": "仓库工人",
+        "zh-Hant": "倉庫工人"
       }
     },
     "Montážní dělníci výrobků z kombinovaných materiálů": {
@@ -1135,7 +1284,15 @@
     "Obsluha strojů na balení, plnění a etiketování": {
       "language": "cs",
       "translations": {
-        "vi": "Công nhân vận hành máy đóng gói, chiết rót và dán nhãn"
+        "vi": "Công nhân vận hành máy đóng gói, chiết rót và dán nhãn",
+        "en": "Packing, filling and labelling machine operators",
+        "de": "Bediener/innen von Verpackungs-, Abfüll- und Etikettiermaschinen",
+        "es": "Operadores/as de máquinas de embalaje, llenado y etiquetado",
+        "fr": "Conducteurs/conductrices de machines d'emballage, de remplissage et d'étiquetage",
+        "ms": "Operator mesin pembungkusan, pengisian dan pelabelan",
+        "ja": "包装・充填・ラベル貼り機械オペレーター",
+        "zh-Hans": "包装、灌装和贴标机操作员",
+        "zh-Hant": "包裝、充填及貼標機操作員"
       }
     }
   },
@@ -1189,31 +1346,71 @@
     "美髮設計師": {
       "language": "zh-Hant",
       "translations": {
-        "vi": "Thợ tạo mẫu tóc"
+        "vi": "Thợ tạo mẫu tóc",
+        "en": "Hair stylist",
+        "cs": "Kadeřník/kadeřnice",
+        "de": "Friseur/in",
+        "es": "Peluquero/a estilista",
+        "fr": "Coiffeur/coiffeuse styliste",
+        "ms": "Pendandan rambut",
+        "ja": "ヘアスタイリスト",
+        "zh-Hans": "美发设计师"
       }
     },
     "房務員": {
       "language": "zh-Hant",
       "translations": {
-        "vi": "Nhân viên buồng phòng"
+        "vi": "Nhân viên buồng phòng",
+        "en": "Room attendant",
+        "cs": "Pokojská / pokojský",
+        "de": "Zimmerreinigungskraft",
+        "es": "Camarero/a de pisos",
+        "fr": "Valet/femme de chambre",
+        "ms": "Atendan bilik",
+        "ja": "客室清掃スタッフ",
+        "zh-Hans": "客房服务员"
       }
     },
     "美髮培訓生": {
       "language": "zh-Hant",
       "translations": {
-        "vi": "Học viên nghề tóc"
+        "vi": "Học viên nghề tóc",
+        "en": "Hairdressing trainee",
+        "cs": "Kadeřník/kadeřnice v zaučení",
+        "de": "Friseur-Nachwuchskraft in Ausbildung",
+        "es": "Aprendiz de peluquería",
+        "fr": "Coiffeur/coiffeuse en formation",
+        "ms": "Pelatih dandanan rambut",
+        "ja": "美容師研修生",
+        "zh-Hans": "美发培训生"
       }
     },
     "業務助理": {
       "language": "zh-Hant",
       "translations": {
-        "vi": "Trợ lý kinh doanh"
+        "vi": "Trợ lý kinh doanh",
+        "en": "Sales assistant (office)",
+        "cs": "Asistent/ka obchodního oddělení",
+        "de": "Vertriebsassistenz",
+        "es": "Asistente comercial",
+        "fr": "Assistant(e) commercial(e)",
+        "ms": "Pembantu jualan (pejabat)",
+        "ja": "営業アシスタント",
+        "zh-Hans": "业务助理"
       }
     },
     "居家照顧服務員": {
       "language": "zh-Hant",
       "translations": {
-        "vi": "Nhân viên chăm sóc tại nhà"
+        "vi": "Nhân viên chăm sóc tại nhà",
+        "en": "Home care worker",
+        "cs": "Pečovatel/ka v domácí péči",
+        "de": "Pflegekraft in der häuslichen Betreuung",
+        "es": "Auxiliar de ayuda a domicilio",
+        "fr": "Aide à domicile",
+        "ms": "Pekerja penjagaan di rumah",
+        "ja": "訪問介護員",
+        "zh-Hans": "居家照护服务员"
       }
     },
     "會計人員": {
@@ -1231,7 +1428,15 @@
     "採購助理": {
       "language": "zh-Hant",
       "translations": {
-        "vi": "Trợ lý thu mua"
+        "vi": "Trợ lý thu mua",
+        "en": "Purchasing assistant",
+        "cs": "Asistent/ka nákupu",
+        "de": "Einkaufsassistenz",
+        "es": "Asistente de compras",
+        "fr": "Assistant(e) achats",
+        "ms": "Pembantu pembelian",
+        "ja": "購買アシスタント",
+        "zh-Hans": "采购助理"
       }
     },
     "托育人員": {
@@ -1689,13 +1894,29 @@
     "Teacher": {
       "language": "en",
       "translations": {
-        "vi": "Giáo viên"
+        "vi": "Giáo viên",
+        "cs": "Učitel/ka",
+        "de": "Lehrkraft",
+        "es": "Profesor/a",
+        "fr": "Enseignant(e)",
+        "ms": "Guru",
+        "ja": "教員",
+        "zh-Hans": "教师",
+        "zh-Hant": "教師"
       }
     },
     "Catering Assistant": {
       "language": "en",
       "translations": {
-        "vi": "Nhân viên phụ việc bếp ăn trường học"
+        "vi": "Nhân viên phụ việc bếp ăn trường học",
+        "cs": "Pomocná síla ve školní jídelně",
+        "de": "Küchenhilfe in der Schulverpflegung",
+        "es": "Ayudante de comedor escolar",
+        "fr": "Aide de cuisine en restauration scolaire",
+        "ms": "Pembantu katering sekolah",
+        "ja": "学校給食補助員",
+        "zh-Hans": "学校餐饮助理",
+        "zh-Hant": "學校餐飲助理"
       }
     },
     "Teacher of Maths": {
@@ -1725,19 +1946,43 @@
     "Midday Supervisory Assistant": {
       "language": "en",
       "translations": {
-        "vi": "Nhân viên hỗ trợ giám sát học sinh trong giờ nghỉ trưa"
+        "vi": "Nhân viên hỗ trợ giám sát học sinh trong giờ nghỉ trưa",
+        "cs": "Dozor nad žáky o polední přestávce",
+        "de": "Aufsichtskraft in der Mittagspause",
+        "es": "Monitor/a de comedor y recreo del mediodía",
+        "fr": "Surveillant(e) de la pause méridienne",
+        "ms": "Pembantu pengawasan murid waktu rehat tengah hari",
+        "ja": "昼休み見守り補助員",
+        "zh-Hans": "午休时段学生看护助理",
+        "zh-Hant": "午休時段學生看護助理"
       }
     },
     "HLTA": {
       "language": "en",
       "translations": {
-        "vi": "Trợ giảng bậc cao (HLTA)"
+        "vi": "Trợ giảng bậc cao (HLTA)",
+        "cs": "Asistent/ka pedagoga vyšší úrovně (HLTA)",
+        "de": "Lehrassistenz der höheren Stufe (HLTA)",
+        "es": "Asistente docente de nivel superior (HLTA)",
+        "fr": "Assistant(e) d'enseignement de niveau supérieur (HLTA)",
+        "ms": "Pembantu pengajar tahap tinggi (HLTA)",
+        "ja": "上級ティーチングアシスタント（HLTA）",
+        "zh-Hans": "高级助教（HLTA）",
+        "zh-Hant": "高級助教（HLTA）"
       }
     },
     "Exam Invigilators": {
       "language": "en",
       "translations": {
-        "vi": "Giám thị phòng thi"
+        "vi": "Giám thị phòng thi",
+        "cs": "Dozor při zkouškách",
+        "de": "Prüfungsaufsicht",
+        "es": "Vigilantes de exámenes",
+        "fr": "Surveillant(e)s d’examen",
+        "ms": "Pengawas peperiksaan",
+        "ja": "試験監督者",
+        "zh-Hans": "监考员",
+        "zh-Hant": "監試人員"
       }
     },
     "Teaching Assistant Level 2 - KS2": {
