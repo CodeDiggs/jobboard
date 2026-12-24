@@ -27,6 +27,9 @@ PLACES = {"SVALBARD", "JAN MAYEN"}
 OSLO = ZoneInfo("Europe/Oslo")
 HOUR = 3600
 POLL_INTERVAL = HOUR // 4
+# A refused credential stays refused until someone replaces it, which restarts the service.
+# So after a 401 or 403 the feed is asked again only once a day, and once when the process starts.
+AUTH_RETRY = 24 * HOUR
 
 
 class NavFeedError(ValueError):
@@ -137,20 +140,20 @@ def update_offer(session, uid, now):
     return True
 
 
-def refresh(session, now):
+def refresh(session, now, ignore_schedule=False):
     state = db.session.get(NavFeedState, 1)
     if state is None:
         state = NavFeedState(id=1, page=INDEX, next_poll=0, next_review=0)
         db.session.add(state)
         db.session.commit()
-    if state.next_poll > now:
+    if state.next_poll > now and not ignore_schedule:
         return
     try:
         consume(session, state, now)
     except NavAuthorizationError as error:
         # Discard the incomplete page or review before recording the shared retry time.
         db.session.rollback()
-        retry_at = int(time.time()) + POLL_INTERVAL
+        retry_at = int(time.time()) + AUTH_RETRY
         state.next_poll = retry_at
         db.session.commit()
         current_app.logger.warning("NAV refresh deferred (%s). Next request at or after %s",
@@ -238,12 +241,15 @@ def run_loop(app):
             return
         session.headers.update({"Authorization": bearer,
                                 "Accept": "application/json", "User-Agent": AGENT})
+        # The first pass after start-up ignores a stored retry time, so a replaced credential is tried at once.
+        starting = True
         while True:
             delay = 30
             with app.app_context():
                 try:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                    refresh(session, int(time.time()))
+                    first, starting = starting, False
+                    refresh(session, int(time.time()), ignore_schedule=first)
                 except BlockingIOError:
                     pass
                 except PublisherRateLimit as error:
