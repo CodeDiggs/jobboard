@@ -636,5 +636,11 @@
   "US citizens and nationals only": "Solo para ciudadanos y nacionales estadounidenses",
   "Only certain groups, such as US federal employees and veterans": "Solo para ciertos grupos, como empleados federales y veteranos de EE. UU.",
   "EU citizens only": "Solo para ciudadanos de la UE",
-  "Dutch nationals only": "Solo para personas de nacionalidad neerlandesa"
+  "Dutch nationals only": "Solo para personas de nacionalidad neerlandesa",
+  "Search jobs by title or employer": "Busque empleos por puesto o empleador",
+  "Search": "Buscar",
+  "Jobs matching “{query}”": "Empleos que coinciden con «{query}»",
+  "No jobs match “{query}”": "Ningún empleo coincide con «{query}»",
+  "Try another word, or browse by country.": "Pruebe con otra palabra o explore por país.",
+  "Clear search": "Borrar búsqueda"
 }

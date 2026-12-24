@@ -12,6 +12,7 @@ from jwt.exceptions import PyJWTError
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
+from utils import job_search
 from models import ApplicantResume, User, GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
 from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
 from utils import forem, getonboard, himalayas, nav_feed, solid_jobs
@@ -116,6 +117,12 @@ def listing_response(source=None):
         query = query.where(Job.id.in_(db.union_all(primary, additional)))
     if source:
         query = query.where(JobOrigin.source == source)
+    searched = job_search.matching_ids(request.args.get("q"))
+    if searched is not None:
+        query = query.where(Job.id.in_(searched))
+        if not country:
+            # Publisher: some sources' permission covers their own country's page only.
+            query = query.where(db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(job_search.SINGLE_COUNTRY)))
     featured = Job.placement.has(Placement.plan.in_(("featured", "spotlight")))
     ordering = [db.case((featured, 1), else_=0).desc()]
     if country in COUNTRY_DEPARTMENTS:
@@ -149,14 +156,14 @@ def listing_response(source=None):
             descriptions = dict(db.session.execute(db.select(Job.id, Job.description).where(Job.id.in_(context_ids))).all())
         translate_listings(result["jobs"], language, summary=True, title_descriptions=descriptions)
         market = country_code(country)
-        if market and not facts and not region and source is None:
+        if market and not facts and not region and source is None and searched is None:
             remote = himalayas.visible_offers(market).with_only_columns(db.func.count(HimalayasOffer.guid))
             number = db.session.scalar(remote)
             if number:
                 check = db.session.get(HimalayasCheck, market)
                 result["remote_collection"] = {"total": number, "checked": check.last_success,
                                                "url": url_for("himalayas_website.vacancies", market=market)}
-        if market == "SJ" and not facts and not region and source is None:
+        if market == "SJ" and not facts and not region and source is None and searched is None:
             number = nav_feed.count()
             if number:
                 result["website_collection"] = {"name": "NAV Arbeidsplassen", "total": number,

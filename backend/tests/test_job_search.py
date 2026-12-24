@@ -1,0 +1,68 @@
+import time
+import unittest
+
+from app import create_app
+from extensions import db
+from models import Job, JobOrigin, SourceRefresh
+from utils import job_search
+
+
+class JobSearchTests(unittest.TestCase):
+    def setUp(self):
+        self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
+        self.client = self.app.test_client()
+        with self.app.app_context():
+            for source in ("uradprace", "dfevacancies", "carieremd", "taiwanjobs"):
+                db.session.add(SourceRefresh(source=source, started_ns=time.time_ns()))
+            db.session.add_all([
+                Job(id=1, title="Zdravotní sestra", country="Czechia", region="Praha",
+                    origin=JobOrigin(source="uradprace", external_id="1", company="Nemocnice Na Homolce")),
+                Job(id=2, title="Registered Nurse - Community", country="United Kingdom", region="Leeds",
+                    origin=JobOrigin(source="dfevacancies", external_id="2")),
+                Job(id=3, title="Asistent medical", country="Moldova", region="Chișinău",
+                    origin=JobOrigin(source="carieremd", external_id="3")),
+                Job(id=4, title="家庭照顧服務員", country="Taiwan", region="",
+                    origin=JobOrigin(source="taiwanjobs", external_id="4")),
+            ])
+            db.session.commit()
+            job_search.sync()
+
+    def ids(self, query, **params):
+        page = self.client.get("/api/jobs", query_string={"page": 1, "page_size": 20, "q": query, **params})
+        self.assertEqual(page.status_code, 200)
+        return [job["id"] for job in page.json["jobs"]]
+
+    def test_finds_original_reviewed_and_employer_words(self):
+        self.assertEqual(sorted(self.ids("nurse")), [1, 2])  # 1 through reviewed wording
+        self.assertEqual(self.ids("sestra"), [1])
+        self.assertEqual(self.ids("homolce"), [1])
+        self.assertEqual(self.ids("nurs"), [2, 1])  # The start of a word is enough.
+        self.assertEqual(self.ids("照顧"), [4])
+        self.assertEqual(self.ids("home care"), [4])
+
+    def test_country_filter_and_single_country_sources(self):
+        self.assertEqual(self.ids("nurse", country="CZ"), [1])
+        self.assertEqual(self.ids("asistent"), [])  # carieremd stays off cross-country results
+        self.assertEqual(self.ids("asistent", country="MD"), [3])
+
+    def test_query_syntax_is_not_interpreted(self):
+        for attack in ('nurse" OR "x', "NEAR(nurse sestra)", "nurse*", "-nurse", "title:nurse", "'; DROP TABLE job;--"):
+            with self.subTest(attack=attack):
+                self.client.get("/api/jobs", query_string={"page": 1, "page_size": 5, "q": attack}).json
+        self.assertEqual(self.ids("x" * 500), [])
+        self.assertEqual(len(self.ids("")), 4)  # No words means no search filter.
+
+    def test_changes_reach_the_index(self):
+        with self.app.app_context():
+            db.session.get(Job, 2).title = "Senior Chef"
+            db.session.delete(db.session.get(Job, 1))
+            db.session.commit()
+            self.assertEqual(job_search.sync(), 1)
+        self.assertEqual(self.ids("nurse"), [])
+        self.assertEqual(self.ids("chef"), [2])
+
+    def test_what_people_type_is_not_stored(self):
+        self.ids("private words here")
+        with self.app.app_context():
+            dump = "\n".join(db.session.connection().connection.iterdump())
+        self.assertNotIn("private words", dump)

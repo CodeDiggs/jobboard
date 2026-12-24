@@ -636,5 +636,11 @@
   "US citizens and nationals only": "Untuk warganegara dan warga AS sahaja",
   "Only certain groups, such as US federal employees and veterans": "Untuk kumpulan tertentu sahaja, seperti pekerja persekutuan dan veteran AS",
   "EU citizens only": "Untuk warganegara EU sahaja",
-  "Dutch nationals only": "Untuk warganegara Belanda sahaja"
+  "Dutch nationals only": "Untuk warganegara Belanda sahaja",
+  "Search jobs by title or employer": "Cari jawatan mengikut nama jawatan atau majikan",
+  "Search": "Cari",
+  "Jobs matching “{query}”": "Jawatan yang sepadan dengan “{query}”",
+  "No jobs match “{query}”": "Tiada jawatan yang sepadan dengan “{query}”",
+  "Try another word, or browse by country.": "Cuba perkataan lain, atau semak imbas mengikut negara.",
+  "Clear search": "Kosongkan carian"
 }
