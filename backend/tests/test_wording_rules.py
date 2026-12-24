@@ -53,6 +53,20 @@ class WordingRuleTests(unittest.TestCase):
             if language == "ms" and re.search(r"tempoh tetap", wording, re.I):
                 self.fail(f"{key}: {wording}")
 
+    def test_opposite_labels_cannot_be_read_as_each_other(self):
+        # "Tetap" (permanent) inside "Bertempoh tetap" (fixed-term) let a reader take one for the other.
+        pairs = (("Term", "Permanent"), ("Fixed-term", "Permanent"), ("Fixed-term contract", "Permanent"),
+                 ("Temporary", "Permanent"), ("Full-time", "Part-time"), ("Day shift", "Night shift"),
+                 ("Closes {date}", "closed"), ("Closes {date}", "expired"))
+        for language in LANGUAGES:
+            messages = json.loads((FRONTEND / f"{language}.json").read_text(encoding="utf-8"))
+            for first, second in pairs:
+                a = messages[first].replace("{date}", "").strip(" :").casefold()
+                b = messages[second].replace("{date}", "").strip(" :").casefold()
+                self.assertNotEqual(a, b, f"{language}: {first} / {second}")
+                self.assertFalse(re.search(rf"(?<!\w){re.escape(b)}(?!\w)", a) or re.search(rf"(?<!\w){re.escape(a)}(?!\w)", b),
+                                 f"{language}: {first} '{messages[first]}' / {second} '{messages[second]}'")
+
     def test_spanish_temporary_post_is_not_a_permanent_civil_servant(self):
         for key, language, wording in catalog_pairs():
             if language == "es" and re.search(r"fixed-term|temporary", key, re.I):
