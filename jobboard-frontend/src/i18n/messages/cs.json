@@ -626,7 +626,7 @@
   "Privacy notice": "Zásady ochrany osobních údajů",
   "Payment confirmed. Your listing is live on the board.": "Platba byla potvrzena. Váš inzerát je nyní zveřejněn na pracovním portálu.",
   "Terms of Use": "Podmínky užívání",
-  "Job listings in {countries} can be saved as drafts but can’t be bought yet, while our launch review there is open. Sponsor banners are not affected.": "Inzeráty pracovních míst v těchto zemích ({countries}) lze uložit jako koncept, ale zatím je nelze zakoupit, dokud tam probíhá naše kontrola před spuštěním. Sponzorských bannerů se to netýká.",
+  "Job listings in {countries} can be saved as drafts but can’t be bought yet, while our launch review there is open. Sponsor banners are not affected.": "Inzeráty pracovních míst (země: {countries}) lze uložit jako koncept, ale zatím je nelze zakoupit, dokud tam probíhá naše kontrola před spuštěním. Sponzorských bannerů se to netýká.",
   "(in English)": "(v angličtině)",
   "Standard listings appear with the newest jobs in their location and move down as newer jobs arrive. Featured and Spotlight listings stay above them for their whole run.": "Standardní inzeráty se zobrazují mezi nejnovějšími nabídkami v dané lokalitě a s přibývajícími novějšími nabídkami se posouvají níž. Inzeráty „Zvýrazněná nabídka“ a „Prémiová propagace“ zůstávají nad nimi po celou dobu zveřejnění."
 }
