@@ -89,6 +89,7 @@ MA 081 Finance Officer Bangui ASAP YES -
         finance = f"/api/jobs/{first['Finance Officer']['id']}"
         nurse = f"/api/jobs/{first['Nurse']['id']}"
         self.assertIn("EU citizens", client.get(finance).json["description"])
+        self.assertEqual(client.get(finance).json["support_facts"], ["eu-citizens"])
         self.assertEqual(client.get(finance).json["apply_gate"], "account_resume")
         with ready_applicant():
             self.assertEqual(client.get(finance).json["apply_url"], URL)

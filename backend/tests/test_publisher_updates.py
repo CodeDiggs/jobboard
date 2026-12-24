@@ -245,6 +245,7 @@ class PublisherUpdatesTests(unittest.TestCase):
         self.assertEqual((detail["country"], detail["application_method"], detail["apply_url"]),
                          ("Mozambique", "publisher", url))
         self.assertIn("Dutch nationality", detail["description"])
+        self.assertEqual(detail["support_facts"], ["dutch-nationals"])
         with patch.object(werken_nederland, "inventory", return_value={url: "today"}), \
                 patch.object(werken_nederland, "download", return_value=(True, job.copy())), \
                 patch.object(werken_nederland, "page", return_value=BeautifulSoup("<h1>Closed</h1>", "html.parser")):
