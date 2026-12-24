@@ -624,5 +624,9 @@
   "Your country of residence is already recorded. Email support@ijoboard.com to change it.": "Votre pays de résidence est déjà enregistré. Écrivez à support@ijoboard.com pour le modifier.",
   "How we use your data:": "Comment nous utilisons vos données :",
   "Privacy notice": "Avis de confidentialité",
-  "Payment confirmed. Your listing is live on the board.": "Paiement confirmé. Votre annonce est en ligne sur le site d’emploi."
+  "Payment confirmed. Your listing is live on the board.": "Paiement confirmé. Votre annonce est en ligne sur le site d’emploi.",
+  "Terms of Use": "Conditions d’utilisation",
+  "Job listings in {countries} can be saved as drafts but can’t be bought yet, while our launch review there is open. Sponsor banners are not affected.": "Les offres d’emploi pour {countries} peuvent être enregistrées comme brouillons, mais pas encore achetées tant que notre examen de lancement y est en cours. Les bannières de sponsor ne sont pas concernées.",
+  "(in English)": "(en anglais)",
+  "Standard listings appear with the newest jobs in their location and move down as newer jobs arrive. Featured and Spotlight listings stay above them for their whole run.": "Les annonces standard apparaissent parmi les offres les plus récentes de leur lieu et descendent à mesure que de nouvelles offres arrivent. Les annonces « À la une » et « Mise en avant premium » restent au-dessus pendant toute leur durée."
 }

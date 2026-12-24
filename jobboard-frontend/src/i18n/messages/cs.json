@@ -585,7 +585,7 @@
   "Apply on employer’s site": "Podat žádost na webu zaměstnavatele",
   "Saved to My applications. Finish your application on the employer’s site.": "Uloženo do Mých žádostí. Žádost dokončete na webu zaměstnavatele.",
   "Your résumé stays on iJobBoard. The employer receives only what you submit on their site.": "Váš životopis zůstává na iJobBoard. Zaměstnavatel obdrží jen to, co odešlete na jeho webu.",
-  "I accept the Terms of Use.": "Souhlasím s podmínkami používání.",
+  "I accept the Terms of Use.": "Souhlasím s podmínkami užívání.",
   "Read the terms": "Přečíst podmínky",
   "I am 16 or older": "Je mi 16 let nebo více",
   "Opened on employer sites": "Otevřeno na webech zaměstnavatelů",
@@ -624,5 +624,9 @@
   "Your country of residence is already recorded. Email support@ijoboard.com to change it.": "Země vašeho pobytu je již uložena. Chcete-li ji změnit, napište na support@ijoboard.com.",
   "How we use your data:": "Jak používáme vaše údaje:",
   "Privacy notice": "Zásady ochrany osobních údajů",
-  "Payment confirmed. Your listing is live on the board.": "Platba byla potvrzena. Váš inzerát je nyní zveřejněn na pracovním portálu."
+  "Payment confirmed. Your listing is live on the board.": "Platba byla potvrzena. Váš inzerát je nyní zveřejněn na pracovním portálu.",
+  "Terms of Use": "Podmínky užívání",
+  "Job listings in {countries} can be saved as drafts but can’t be bought yet, while our launch review there is open. Sponsor banners are not affected.": "Inzeráty pracovních míst v těchto zemích ({countries}) lze uložit jako koncept, ale zatím je nelze zakoupit, dokud tam probíhá naše kontrola před spuštěním. Sponzorských bannerů se to netýká.",
+  "(in English)": "(v angličtině)",
+  "Standard listings appear with the newest jobs in their location and move down as newer jobs arrive. Featured and Spotlight listings stay above them for their whole run.": "Standardní inzeráty se zobrazují mezi nejnovějšími nabídkami v dané lokalitě a s přibývajícími novějšími nabídkami se posouvají níž. Inzeráty „Zvýrazněná nabídka“ a „Prémiová propagace“ zůstávají nad nimi po celou dobu zveřejnění."
 }

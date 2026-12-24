@@ -624,5 +624,9 @@
   "Your country of residence is already recorded. Email support@ijoboard.com to change it.": "您的居住国家/地区已记录。如需更改，请发送电子邮件至 support@ijoboard.com。",
   "How we use your data:": "我们如何使用您的数据：",
   "Privacy notice": "隐私声明",
-  "Payment confirmed. Your listing is live on the board.": "付款已确认。您的广告已在招聘网站上发布。"
+  "Payment confirmed. Your listing is live on the board.": "付款已确认。您的广告已在招聘网站上发布。",
+  "Terms of Use": "使用条款",
+  "Job listings in {countries} can be saved as drafts but can’t be bought yet, while our launch review there is open. Sponsor banners are not affected.": "{countries}的职位信息可以保存为草稿，但在我们当地的上线审核结束前暂不能购买。赞助横幅不受影响。",
+  "(in English)": "（英文）",
+  "Standard listings appear with the newest jobs in their location and move down as newer jobs arrive. Featured and Spotlight listings stay above them for their whole run.": "标准职位与所在地区的最新职位一同显示，随着更新的职位加入而逐渐下移。精选和重点推广职位在整个展示期内始终排在其上方。"
 }

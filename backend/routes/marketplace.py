@@ -18,7 +18,7 @@ from utils import mailer
 from utils import resumes
 from utils.countries import find_country
 from utils.listing_version import mark_listings_changed
-from utils.application_policy import applying_refusal, apply_gated, checkout_hold, publisher_only, residence_closed
+from utils.application_policy import applying_refusal, apply_gated, checkout_hold, checkout_held_countries, publisher_only, residence_closed
 from utils.countries import COUNTRIES
 
 market = Blueprint("market", __name__)
@@ -78,7 +78,8 @@ def plans():
     return {"plans": [billing.public_plan(k) for k in billing.PLANS], "checkout_ready": ready,
             "public_preview": current_app.config.get("PUBLIC_PREVIEW", False),
             "checkout_mode": billing.stripe_mode() if ready else None,
-            "billing_portal_ready": bool(ready and current_app.config["STRIPE_BILLING_PORTAL_CONFIGURATION"])}
+            "billing_portal_ready": bool(ready and current_app.config["STRIPE_BILLING_PORTAL_CONFIGURATION"]),
+            "checkout_held_countries": checkout_held_countries()}
 
 
 @market.get("/banners")
