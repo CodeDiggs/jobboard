@@ -436,6 +436,33 @@
             "zh-Hans": "不会。招聘雇主决定面试和录用人员，政府主管机关决定移民和工作许可事项。找到职位、提交申请或获得录用通知，都不保证能够就业或获得移民审批。",
             "zh-Hant": "不會。徵才雇主決定面試及錄用人選，政府主管機關決定移民及工作許可事項。找到職缺、送出申請或獲得錄用通知，都不保證能夠就業或獲得移民核准。"
           }
+        },
+        {
+          "id": "services",
+          "q": {
+            "en": "Does iJobBoard offer relocation, translation or recruiting help?",
+            "vi": "iJobBoard có hỗ trợ chuyển nơi ở, dịch giấy tờ hay tuyển dụng không?",
+            "es": "¿iJobBoard ofrece ayuda con la reubicación, traducciones o reclutamiento?",
+            "fr": "iJobBoard propose-t-il une aide à la relocalisation, à la traduction ou au recrutement ?",
+            "de": "Bietet iJobBoard Hilfe bei Umzug, Übersetzung oder Personalvermittlung an?",
+            "cs": "Nabízí iJobBoard pomoc se stěhováním, překlady nebo náborem?",
+            "ms": "Adakah iJobBoard menawarkan bantuan perpindahan, terjemahan atau pengambilan pekerja?",
+            "ja": "iJobBoardは移住、翻訳、人材紹介の支援をしていますか？",
+            "zh-Hans": "iJobBoard 提供搬迁、翻译或招聘方面的帮助吗？",
+            "zh-Hant": "iJobBoard 提供搬遷、翻譯或招募方面的協助嗎？"
+          },
+          "a": {
+            "en": "No. iJobBoard lists jobs and links to official visa information. We don’t recruit, relocate people, translate documents or act for applicants. Anyone offering these services in our name is not from iJobBoard.",
+            "vi": "Không. iJobBoard đăng tin việc làm và dẫn đến thông tin thị thực chính thức. Chúng tôi không tuyển dụng, không hỗ trợ chuyển nơi ở, không dịch giấy tờ và không đại diện cho người ứng tuyển. Bất kỳ ai nhân danh chúng tôi để chào các dịch vụ này đều không liên quan đến iJobBoard.",
+            "es": "No. iJobBoard publica ofertas y enlaza a información oficial sobre visados. No reclutamos, no reubicamos a personas, no traducimos documentos ni actuamos en nombre de los candidatos. Quien ofrezca estos servicios en nuestro nombre no es de iJobBoard.",
+            "fr": "Non. iJobBoard publie des offres et renvoie vers des informations officielles sur les visas. Nous ne recrutons pas, n’organisons pas de déménagements, ne traduisons pas de documents et n’agissons pas pour le compte des candidats. Toute personne qui propose ces services en notre nom n’est pas d’iJobBoard.",
+            "de": "Nein. iJobBoard listet Stellen auf und verlinkt auf amtliche Visainformationen. Wir vermitteln kein Personal, organisieren keine Umzüge, übersetzen keine Dokumente und handeln nicht im Namen von Bewerbern. Wer solche Dienste in unserem Namen anbietet, gehört nicht zu iJobBoard.",
+            "cs": "Ne. iJobBoard zveřejňuje nabídky práce a odkazuje na oficiální informace o vízech. Nezprostředkováváme práci, nestěhujeme lidi, nepřekládáme doklady a nejednáme za uchazeče. Kdo tyto služby nabízí naším jménem, nepatří k iJobBoard.",
+            "ms": "Tidak. iJobBoard menyenaraikan jawatan dan memaut ke maklumat visa rasmi. Kami tidak merekrut, tidak menguruskan perpindahan, tidak menterjemah dokumen dan tidak bertindak bagi pihak pemohon. Sesiapa yang menawarkan perkhidmatan ini atas nama kami bukan daripada iJobBoard.",
+            "ja": "いいえ。iJobBoardは求人を掲載し、公式のビザ情報へリンクしています。人材紹介、移住の手配、書類の翻訳、応募者の代理は行いません。当サイトの名前でこれらのサービスを持ちかける人は、iJobBoardとは関係ありません。",
+            "zh-Hans": "不提供。iJobBoard 只展示职位并链接到官方签证信息。我们不做招聘中介，不安排搬迁，不翻译文件，也不代表申请人办理事务。以我们名义提供这些服务的人均与 iJobBoard 无关。",
+            "zh-Hant": "不提供。iJobBoard 只展示職缺並連到官方簽證資訊。我們不做招募仲介，不安排搬遷，不翻譯文件，也不代表申請人辦理事務。以我們名義提供這些服務的人均與 iJobBoard 無關。"
+          }
         }
       ]
     },
@@ -533,6 +560,33 @@
             "ja": "求人やビザ一覧の閲覧、このガイドの閲覧に登録は不要です。iJobBoardを通じて応募するには、履歴書を登録した無料の求職者アカウントを作成してください。利用規約には登録時に同意します。欧州連合、アイスランド、リヒテンシュタイン、ノルウェー、英国、ベトナムにお住まいの方、またはこれらの地域から接続している方は、求職者アカウントをまだご利用いただけません。その場合も、各掲載元のサイトで応募できます。以前に登録した方には、応募の前に一度だけお住まいの国をお尋ねします。",
             "zh-Hans": "无需注册即可浏览职位和签证目录，并阅读本指南。如需通过 iJobBoard 申请，请创建免费的求职者账户并上传简历。您将在注册时接受使用条款。居住在欧盟、冰岛、列支敦士登、挪威、英国或越南，或从这些地区访问的用户，暂时无法注册求职者账户，但仍可在各信息提供方的网站上申请。如果您之前已注册，申请前我们会询问一次您居住的国家/地区。",
             "zh-Hant": "無須註冊即可瀏覽職缺和簽證目錄，並閱讀本指南。如需透過 iJobBoard 申請，請建立免費的求職者帳戶並上傳履歷。您將在註冊時接受使用條款。居住在歐盟、冰島、列支敦斯登、挪威、英國或越南，或從這些地區連線的使用者，暫時無法註冊求職者帳戶，但仍可在各資訊提供者的網站上申請。如果您先前已註冊，申請前我們會詢問一次您居住的國家/地區。"
+          }
+        },
+        {
+          "id": "opening",
+          "q": {
+            "en": "When will job-seeker accounts open where I live?",
+            "vi": "Khi nào tài khoản người tìm việc sẽ mở ở nơi tôi sống?",
+            "es": "¿Cuándo estarán disponibles las cuentas de candidato donde vivo?",
+            "fr": "Quand les comptes candidats ouvriront-ils là où je vis ?",
+            "de": "Wann werden Bewerberkonten dort verfügbar, wo ich lebe?",
+            "cs": "Kdy budou účty uchazečů dostupné tam, kde žiju?",
+            "ms": "Bilakah akaun pencari kerja akan dibuka di tempat saya tinggal?",
+            "ja": "住んでいる国・地域で求職者アカウントが使えるようになるのはいつですか？",
+            "zh-Hans": "我所在的地方什么时候开放求职者账户？",
+            "zh-Hant": "我所在的地方什麼時候開放求職者帳戶？"
+          },
+          "a": {
+            "en": "We don’t have a date yet for the European Union, Iceland, Liechtenstein, Norway, the United Kingdom or Vietnam. Until then, you can browse every job and apply on each publisher’s site.",
+            "vi": "Chúng tôi chưa có ngày mở cho Liên minh châu Âu, Iceland, Liechtenstein, Na Uy, Vương quốc Anh và Việt Nam. Trong thời gian này, bạn vẫn có thể xem mọi tin và ứng tuyển trên trang của từng đơn vị đăng tin.",
+            "es": "Aún no tenemos fecha para la Unión Europea, Islandia, Liechtenstein, Noruega, el Reino Unido ni Vietnam. Mientras tanto, puedes ver todas las ofertas y postularte en el sitio de origen de cada una.",
+            "fr": "Nous n’avons pas encore de date pour l’Union européenne, l’Islande, le Liechtenstein, la Norvège, le Royaume-Uni et le Vietnam. D’ici là, vous pouvez consulter toutes les offres et postuler sur le site d’origine de chacune.",
+            "de": "Für die Europäische Union, Island, Liechtenstein, Norwegen, das Vereinigte Königreich und Vietnam gibt es noch keinen Termin. Bis dahin können Sie alle Stellen ansehen und sich auf der Website des jeweiligen Anbieters bewerben.",
+            "cs": "Pro Evropskou unii, Island, Lichtenštejnsko, Norsko, Spojené království a Vietnam zatím termín nemáme. Do té doby si můžete prohlížet všechny nabídky a podávat žádosti na webu jednotlivých zadavatelů inzerátů.",
+            "ms": "Kami belum mempunyai tarikh untuk Kesatuan Eropah, Iceland, Liechtenstein, Norway, United Kingdom atau Vietnam. Sementara itu, anda boleh melihat semua jawatan dan memohon di laman setiap penyedia maklumat pekerjaan.",
+            "ja": "欧州連合、アイスランド、リヒテンシュタイン、ノルウェー、英国、ベトナムについては、まだ時期は決まっていません。それまでの間も、すべての求人を閲覧でき、各掲載元のサイトで応募できます。",
+            "zh-Hans": "欧盟、冰岛、列支敦士登、挪威、英国和越南目前还没有确定开放日期。在此之前，您仍可浏览所有职位，并在各信息提供方的网站上申请。",
+            "zh-Hant": "歐盟、冰島、列支敦斯登、挪威、英國和越南目前還沒有確定開放日期。在此之前，您仍可瀏覽所有職缺，並在各資訊提供者的網站上申請。"
           }
         },
         {
@@ -1904,6 +1958,33 @@
           }
         },
         {
+          "id": "lost-both",
+          "q": {
+            "en": "What if I lose both my password and my recovery code?",
+            "vi": "Nếu tôi mất cả mật khẩu lẫn mã khôi phục thì sao?",
+            "es": "¿Y si pierdo la contraseña y también el código de recuperación?",
+            "fr": "Et si je perds à la fois mon mot de passe et mon code de récupération ?",
+            "de": "Was passiert, wenn ich Passwort und Wiederherstellungscode verliere?",
+            "cs": "Co když ztratím heslo i kód pro obnovení?",
+            "ms": "Bagaimana jika saya kehilangan kata laluan dan kod pemulihan?",
+            "ja": "パスワードと復旧コードの両方をなくした場合はどうなりますか？",
+            "zh-Hans": "如果密码和恢复码都丢了怎么办？",
+            "zh-Hant": "如果密碼和復原碼都遺失了怎麼辦？"
+          },
+          "a": {
+            "en": "We can’t restore access without your recovery code, and we won’t ask for identity documents. You can create a new account with a different email address. To have the old account deleted, email support@ijoboard.com.",
+            "vi": "Chúng tôi không thể khôi phục quyền truy cập nếu không có mã khôi phục, và chúng tôi sẽ không yêu cầu giấy tờ tùy thân. Bạn có thể tạo tài khoản mới bằng một email khác. Để xóa tài khoản cũ, hãy gửi email đến support@ijoboard.com.",
+            "es": "No podemos recuperar el acceso sin tu código de recuperación, y no te pediremos documentos de identidad. Puedes crear una cuenta nueva con otro correo. Para eliminar la cuenta anterior, escribe a support@ijoboard.com.",
+            "fr": "Nous ne pouvons pas rétablir l’accès sans votre code de récupération, et nous ne vous demanderons pas de pièce d’identité. Vous pouvez créer un nouveau compte avec une autre adresse e-mail. Pour faire supprimer l’ancien compte, écrivez à support@ijoboard.com.",
+            "de": "Ohne Ihren Wiederherstellungscode können wir den Zugang nicht wiederherstellen, und wir fragen nicht nach Ausweisdokumenten. Sie können ein neues Konto mit einer anderen E-Mail-Adresse anlegen. Um das alte Konto löschen zu lassen, schreiben Sie an support@ijoboard.com.",
+            "cs": "Bez kódu pro obnovení přístup obnovit nemůžeme a doklady totožnosti po vás chtít nebudeme. Můžete si založit nový účet s jinou e-mailovou adresou. O smazání starého účtu požádejte na support@ijoboard.com.",
+            "ms": "Kami tidak dapat memulihkan akses tanpa kod pemulihan anda, dan kami tidak akan meminta dokumen pengenalan. Anda boleh membuat akaun baharu dengan alamat e-mel lain. Untuk memadam akaun lama, e-mel support@ijoboard.com.",
+            "ja": "復旧コードがないとアクセスを回復できません。また、本人確認書類を求めることもありません。別のメールアドレスで新しいアカウントを作成できます。古いアカウントの削除は support@ijoboard.com にメールでご依頼ください。",
+            "zh-Hans": "没有恢复码，我们无法恢复访问，也不会要求您提供身份证件。您可以用另一个电子邮件地址注册新账户。如需删除旧账户，请发送邮件至 support@ijoboard.com。",
+            "zh-Hant": "沒有復原碼，我們無法恢復存取，也不會要求您提供身分證件。您可以用另一個電子郵件地址註冊新帳戶。如需刪除舊帳戶，請寄信至 support@ijoboard.com。"
+          }
+        },
+        {
           "id": "withdraw",
           "q": {
             "en": "What happens if I change my résumé or withdraw an application?",
@@ -2230,6 +2311,33 @@
               "價格",
               "費用"
             ]
+          }
+        },
+        {
+          "id": "invoice",
+          "q": {
+            "en": "Can I get a VAT invoice or pay in another currency?",
+            "vi": "Tôi có thể nhận hóa đơn VAT hoặc thanh toán bằng loại tiền khác không?",
+            "es": "¿Puedo obtener una factura con IVA o pagar en otra moneda?",
+            "fr": "Puis-je obtenir une facture avec TVA ou payer dans une autre devise ?",
+            "de": "Kann ich eine Rechnung mit Umsatzsteuer erhalten oder in einer anderen Währung zahlen?",
+            "cs": "Mohu dostat fakturu s DPH nebo platit v jiné měně?",
+            "ms": "Bolehkah saya mendapatkan invois VAT atau membayar dalam mata wang lain?",
+            "ja": "VAT（付加価値税）の請求書は発行できますか？他の通貨で支払えますか？",
+            "zh-Hans": "可以开具含增值税（VAT）的发票或用其他货币付款吗？",
+            "zh-Hant": "可以開立含加值稅（VAT）的發票或用其他貨幣付款嗎？"
+          },
+          "a": {
+            "en": "Prices are in US dollars. Your Stripe receipt and invoice are in the employer dashboard. We can’t add a VAT number to invoices yet.",
+            "vi": "Giá được tính bằng đô la Mỹ. Biên nhận và hóa đơn Stripe của bạn có trong bảng điều khiển nhà tuyển dụng. Hiện chúng tôi chưa thể thêm mã số VAT vào hóa đơn.",
+            "es": "Los precios están en dólares estadounidenses. Tu recibo y tu factura de Stripe están en el panel de empleador. Todavía no podemos añadir un número de IVA a las facturas.",
+            "fr": "Les prix sont en dollars américains. Votre reçu et votre facture Stripe se trouvent dans l’espace employeur. Nous ne pouvons pas encore ajouter de numéro de TVA aux factures.",
+            "de": "Die Preise sind in US-Dollar. Ihre Stripe-Quittung und -Rechnung finden Sie im Arbeitgeberbereich. Eine Umsatzsteuer-ID können wir auf Rechnungen noch nicht angeben.",
+            "cs": "Ceny jsou v amerických dolarech. Potvrzení a fakturu ze Stripe najdete v sekci zaměstnavatele. DIČ zatím na faktury doplnit nemůžeme.",
+            "ms": "Harga dalam dolar AS. Resit dan invois Stripe anda ada dalam papan pemuka majikan. Kami belum boleh menambah nombor VAT pada invois.",
+            "ja": "料金は米ドルです。Stripeの領収書と請求書は雇用主のダッシュボードで確認できます。請求書にVAT番号を追加することはまだできません。",
+            "zh-Hans": "价格以美元计。您的 Stripe 收据和发票在雇主管理页面中。目前我们还无法在发票上添加增值税号。",
+            "zh-Hant": "價格以美元計。您的 Stripe 收據和發票在雇主管理頁面中。目前我們還無法在發票上加入加值稅號。"
           }
         },
         {
