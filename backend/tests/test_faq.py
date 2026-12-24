@@ -79,7 +79,7 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(set(DATA["ui"]), set(LANGUAGES))
         self.assertEqual(DATA["fallbacks"], {})
         self.assertEqual(len(DATA["sections"]), 7)
-        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 58)
+        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 59)
         for ui in DATA["ui"].values():
             self.assertEqual(set(ui), set(DATA["ui"]["en"]))
             self.assertTrue(all(text.strip() for key, text in ui.items() if key != "fallback"))
