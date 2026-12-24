@@ -1384,7 +1384,9 @@ class VisaDirectoryTests(unittest.TestCase):
                                             data={"mode": "guide", "code": code, "lang": lang})
                 doc = BeautifulSoup(response.data, "html.parser", from_encoding="utf-8")
                 article = doc.find("a", href=src["url"]).find_parent("article")
-                self.assertEqual(article.find("p")["lang"], "vi" if lang == "vi" else "en")
+                shown = "vi" if lang == "vi" else (lang if claim_id in TRANSLATIONS.get(lang, {}) else "en")
+                self.assertEqual(article.find("p")["lang"], shown)
+                # A translated section keeps the English one click away.
                 for phrase in expected:
                     self.assertIn(phrase, article.get_text())
         self.assertEqual(self.client.get("/api/visa-directory").get_json()["published"], 0)

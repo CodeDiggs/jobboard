@@ -1,5 +1,5 @@
 {
-  "note": "Reviewed whole-section translations of visa guide claims. Each entry is keyed by claim id and holds en_sha256, the SHA-256 of the exact English text it was made from. A section shows translated only when reviewed is set and the hash matches the English now shown; the official sources remain what counts.",
+  "note": "Whole-section translations, AI-translated and AI cross-checked (not reviewed by a person), of visa guide claims. Each entry is keyed by claim id and holds en_sha256, the SHA-256 of the exact English text it was made from. A section shows translated only when reviewed is set and the hash matches the English now shown; the official sources remain what counts.",
   "languages": {
     "es": {
       "se-visit": {
@@ -39,7 +39,7 @@
       },
       "se-work": {
         "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
-        "text": "Los trabajadores de fuera de la UE/EEE suelen necesitar autorización para el empleo antes de empezar, salvo que estén exentos. La vía ordinaria para empleados exige un contrato firmado, condiciones del sector o de convenio colectivo y seguros a cargo del empleador. Normalmente el empleador anuncia el puesto durante al menos diez días en Suecia, la UE/EEE y Suiza antes de firmar e iniciar la solicitud. Un permiso puede durar hasta dos años, limitado por el contrato y el pasaporte. La norma salarial general cambió el 1 de junio de 2026; el período transitorio para renovar permisos anteriores terminó el 1 de diciembre de 2026. Para las solicitudes presentadas a partir del 16 de junio de 2026 sujetas al nuevo requisito, el mínimo normal es el 90 % del salario mediano (34 470 SEK al mes); los grupos exentos que cumplan los requisitos suelen necesitar el 75 % (28 725 SEK). El salario habitual del sector puede ser mayor. Los recolectores de bayas silvestres y los asistentes personales quedan excluidos de la vía ordinaria. Compruebe el salario vigente, la ocupación, las excepciones aplicables y las normas según la fecha. Una oferta de empleo por sí sola no equivale a un patrocinio. Los familiares cercanos de una persona con permiso como empleado o trabajador por cuenta propia reciben un permiso de trabajo mientras dure su permiso de residencia; esto se aplica a los adultos y a los menores que cumplan al menos 16 años durante el año en curso. Desde el 1 de octubre de 2026 se aplican nuevas normas a los familiares.",
+        "text": "Los trabajadores de fuera de la UE/EEE suelen necesitar autorización para el empleo antes de empezar, salvo que estén exentos. La vía ordinaria para empleados exige un contrato firmado, condiciones del sector o de convenio colectivo y seguros a cargo del empleador. Normalmente el empleador anuncia el puesto durante al menos diez días en Suecia, la UE/EEE y Suiza antes de firmar e iniciar la solicitud. Un permiso puede durar hasta dos años, limitado por el contrato y el pasaporte. La norma salarial general cambió el 1 de junio de 2026; el período transitorio para renovar permisos anteriores terminó el 1 de diciembre de 2026. Para las solicitudes presentadas a partir del 16 de junio de 2026 sujetas al nuevo requisito, el mínimo normal es el 90 % del salario mediano (34 470 SEK al mes); los grupos exentos que cumplan los requisitos suelen necesitar el 75 % (28 725 SEK). El salario habitual del sector puede ser mayor. Los recolectores de bayas silvestres y los asistentes personales de personas con discapacidad quedan excluidos de la vía ordinaria. Compruebe el salario vigente, la ocupación, las excepciones aplicables y las normas según la fecha. Una oferta de empleo por sí sola no equivale a un patrocinio. Los familiares cercanos de una persona con permiso como empleado o trabajador por cuenta propia reciben un permiso de trabajo mientras dure su permiso de residencia; esto se aplica a los adultos y a los menores que cumplan al menos 16 años durante el año en curso. Desde el 1 de octubre de 2026 se aplican nuevas normas a los familiares.",
         "reviewed": "2026-12-24",
         "drafted_by": "Visa thread (AI)",
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
@@ -237,7 +237,7 @@
       },
       "se-work": {
         "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
-        "text": "Les travailleurs non ressortissants de l'UE/EEE ont en général besoin d'une autorisation pour l'emploi avant de commencer, sauf dispense. La voie ordinaire pour les salariés exige un contrat signé, des conditions conformes à la branche ou à la convention collective et des assurances souscrites par l'employeur. L'employeur publie normalement l'offre pendant au moins dix jours en Suède, dans l'UE/EEE et en Suisse avant de signer et de lancer la demande. Un permis peut durer jusqu'à deux ans, dans la limite du contrat et du passeport. La règle générale de salaire a changé le 1er juin 2026 ; la période transitoire pour le renouvellement des anciens permis a pris fin le 1er décembre 2026. Pour les demandes déposées à partir du 16 juin 2026 soumises à la nouvelle exigence, le plancher normal est de 90 % du salaire médian (34 470 SEK par mois) ; les groupes dispensés remplissant les conditions doivent en général atteindre 75 % (28 725 SEK). Le salaire d'usage peut être plus élevé. Les cueilleurs de baies sauvages et les assistants personnels sont exclus de la voie ordinaire. Vérifiez le salaire en vigueur, le métier, les exceptions applicables et les règles selon la date. Une offre d'emploi seule ne vaut pas parrainage. Les proches d'une personne titulaire d'un permis de salarié ou de travailleur indépendant obtiennent un permis de travail pour toute la durée de leur titre de séjour ; cela vaut pour les adultes et pour les enfants qui atteignent au moins l'âge de 16 ans au cours de l'année civile. De nouvelles règles s'appliquent aux membres de la famille depuis le 1er octobre 2026.",
+        "text": "Les travailleurs non ressortissants de l'UE/EEE ont en général besoin d'une autorisation pour l'emploi avant de commencer, sauf dispense. La voie ordinaire pour les salariés exige un contrat signé, des conditions conformes à la branche ou à la convention collective et des assurances souscrites par l'employeur. L'employeur publie normalement l'offre pendant au moins dix jours en Suède, dans l'UE/EEE et en Suisse avant de signer et de lancer la demande. Un permis peut durer jusqu'à deux ans, dans la limite du contrat et du passeport. La règle générale de salaire a changé le 1er juin 2026 ; la période transitoire pour le renouvellement des anciens permis a pris fin le 1er décembre 2026. Pour les demandes déposées à partir du 16 juin 2026 soumises à la nouvelle exigence, le plancher normal est de 90 % du salaire médian (34 470 SEK par mois) ; les groupes dispensés remplissant les conditions doivent en général atteindre 75 % (28 725 SEK). Le salaire d'usage peut être plus élevé. Les cueilleurs de baies sauvages et les assistants personnels de personnes handicapées sont exclus de la voie ordinaire. Vérifiez le salaire en vigueur, le métier, les exceptions applicables et les règles selon la date. Une offre d'emploi seule ne vaut pas parrainage. Les proches d'une personne titulaire d'un permis de salarié ou de travailleur indépendant obtiennent un permis de travail pour toute la durée de leur titre de séjour ; cela vaut pour les adultes et pour les enfants qui atteignent au moins l'âge de 16 ans au cours de l'année civile. De nouvelles règles s'appliquent aux membres de la famille depuis le 1er octobre 2026.",
         "reviewed": "2026-12-24",
         "drafted_by": "Visa thread (AI)",
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
@@ -392,6 +392,1194 @@
       "us-fees": {
         "en_sha256": "0c79e09d6bbed1fd9316e9061802882622738735f536d6dafa39e8de3c8fa793",
         "text": "Le département d'État indique des frais standard non remboursables de traitement des demandes de visa de 185 USD pour les visas B, C-1 et F/M, et de 205 USD pour de nombreuses catégories de visas de travailleur temporaire fondées sur une pétition. Il s'agit de frais de traitement consulaire, et non du coût total. Des frais d'ESTA, de SEVIS, de pétition, de réciprocité, de caution ou d'autres frais propres à chaque catégorie peuvent s'appliquer. Consultez le barème officiel en vigueur et les instructions du consulat avant de payer ; ne payez jamais pour une approbation garantie.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      }
+    },
+    "zh-Hans": {
+      "se-visit": {
+        "en_sha256": "bbddf91da59f9b3b902a1f54dc60988ad53ca109e9e4ed8635c0c32e4b71d1e6",
+        "text": "瑞典属于申根区。国籍、护照、居留权和出行目的决定入境要求。短期访问通常计入申根区共同适用的“任意连续180天内最多停留90天”限制，但须以签证和边境检查的决定为准。瑞典移民局（Migrationsverket）规定访客通常须具备每天700瑞典克朗的资金，符合条件时可减少或以担保代替。签证申请人通常须购买保额30,000欧元的旅行医疗保险。访问超过90天一般需要访客居留许可。请查阅官方国籍名单并联系主管的驻外使领馆。访客签证或许可并不赋予一般工作权利。自2026年4月10日起，欧盟出入境系统（Entry/Exit System，EES）在申根外部边境采集大多数非欧盟短期旅客的指纹和面部图像，无论是否持有签证。面向免签旅客的ETIAS旅行授权尚未启用，欧盟将提前数月公布启用日期。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-business": {
+        "en_sha256": "361bd4a2bab9a6d0e28d29637b7a0c9dbcf0b0d1112d0e455aa6cdd791f58d4a",
+        "text": "短期商务访问可包括会议和研讨会，须提供实际出行目的的证明和适当的邀请函。对于跨国集团内部符合条件的培训，或与商业交易相关的任务，有特定的工作许可豁免，这些类别在任意12个月内最长可达三个月。这些有限的例外并不等于可在当地受雇的全面许可。开始工作前，请确认适用的具体豁免条件和入境要求。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-search": {
+        "en_sha256": "ee6f995a8306005f6a6812722ea3cc655b4a952f91dd8491154361eb8517325c",
+        "text": "身在瑞典境外的高学历申请人可申请居留许可，用于在瑞典寻找工作或考察创业机会。申请条件包括：具备符合要求的、相当于第二阶段（second-cycle，即硕士）或更高层次的学位；资金通常相当于每月13,000瑞典克朗外加回程路费；以及全面医疗保险。该许可最长九个月。在瑞典毕业且符合条件的人，可在现有许可到期前申请：学士或硕士学业结束后最长一年，博士学业结束后一年至18个月。有一项范围很窄的境内申请例外，适用于专门入境与紧缺职业雇主见面、且该雇主急需其技能的人。仅以游客身份入境并找到工作的人不适用。开始工作前，请取得相应的许可。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-transit": {
+        "en_sha256": "0b0480cbbead3af9e2da1f3ea30b96671393c0b14effb9c84734668705d7d904",
+        "text": "部分国籍的旅客即使只在机场隔离区内转机，也需要机场过境签证。《欧盟签证法典》（EU Visa Code）规定了具体豁免，各成员国也可能另有要求。机场过境签证不允许进入申根区。如需在入境检查后提取行李、离开过境区或转机前往另一个申根机场，可能需要入境许可。请向瑞典驻外使领馆和航空公司确认您的行程、护照以及居留或签证文件。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-study": {
+        "en_sha256": "4ba1662981bb44bed6e196e10e50a46b04a3659b85275a146aab033482d26c77",
+        "text": "非欧盟/欧洲经济区（EU/EEA）申请人如需在瑞典接受较长期的高等教育，一般须在出行前获得居留许可，并须获得全日制在校课程的正式录取、按规定缴纳学费，且具备资金和保险。生活费要求为每月价格基数（prisbasbelopp）的18%：2026年提交的申请为10,656瑞典克朗，自2027年1月1日起提交的申请为10,728瑞典克朗；如有免费食宿，可相应减少。2026年6月11日起作出决定的第一阶段或第二阶段学习许可，通常将学期内的工作时间限制为每周15小时；6月至8月期间以及符合条件的、与院校或课程相关的工作除外。如您已完成至少相当于两个学期的高等教育课程、持有学位或结业证书，并且没有申请博士以下层次的其他学习许可，则在有效许可剩余期间，该限制也可能取消。仅完成未结束课程的两个学期并不足够。较早的许可在获准延期之前保留原有条件。学业进度和地址申报规定也已改变。请核实课程要求及您实际获批许可的条件。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-work": {
+        "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
+        "text": "非欧盟/欧洲经济区（EU/EEA）劳动者一般须在开始工作前获得该项工作的许可，豁免情况除外。标准雇员途径要求签订书面合同、符合行业或集体协议的条件，并由雇主提供保险。雇主通常须在签约并启动申请之前，在瑞典、欧盟/欧洲经济区和瑞士范围内公开招聘该职位至少十天。许可最长两年，并受合同期限和护照有效期限制。一般工资规定于2026年6月1日改变；较早许可续期的过渡期已于2026年12月1日结束。对于2026年6月16日起提交并适用新要求的申请，通常最低工资为工资中位数的90%（每月34,470瑞典克朗）；符合条件的豁免群体一般须达到75%（每月28,725瑞典克朗）。行业惯常工资可能更高。森林浆果采摘工和残障人士个人助理不适用普通途径。请核实当前的工资标准、职业、适用例外以及按日期适用的规定。仅有招聘信息不等于雇主担保。持雇员或自雇许可者的近亲属，可在其居留许可有效期内获得工作许可；这适用于成年人，以及在当年年满16岁或以上的子女。家庭成员新规自2026年10月1日起适用。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-fees": {
+        "en_sha256": "3623bb3face8bba4c67325579851ef9eaf000a2ef66a5cb4d00bbb20194a5628",
+        "text": "瑞典移民局列明：成人标准申根签证申请费为90欧元；成人访客居留许可或高等教育学习许可为1,500瑞典克朗；普通雇员许可或境外高学历求职者许可为2,200瑞典克朗。可能适用按国籍或项目的豁免、减免费用及其他许可收费。请查阅主管驻外使领馆的过境签证收费标准、服务费和现行申请费。申请被拒一般不予退款。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-visit": {
+        "en_sha256": "04c5b5879cee171127343a0cc5833b03fa3090133605d96dfe996f53fa9f9555",
+        "text": "捷克共和国属于申根区。列入欧盟签证名单的国家的公民短期停留需要申根签证；免签国家的公民则不需要。通常限制为在整个申根区任意180天内最多停留90天，而不是每个国家各90天。根据捷克法律，外国人只有持雇员卡、欧盟蓝卡或工作许可才能工作，适用豁免的除外，因此旅游停留不等于获准工作。自2026年4月10日起，欧盟出入境系统（Entry/Exit System，EES）在申根外部边境采集大多数非欧盟短期旅客的指纹和面部图像，无论是否持有签证。面向免签旅客的ETIAS旅行授权尚未启用，欧盟将提前数月公布启用日期。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-business": {
+        "en_sha256": "2f72a16ef35fd99ff86978f628670a2ba2f61baeb2414005f8278de05098d069",
+        "text": "某些短期工作如连续不超过7天，或在一个日历年内累计不超过30天，则无需许可。这适用于表演艺术家、教师、大学学术人员、参加科学会议的科研人员、26岁以下的中小学生和大学生、运动员，以及根据商业合同交付货物或提供服务、安装货物或从事保修和维修工作的人员。为捷克雇主从事的其他有偿工作需要雇员卡或工作许可。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-search": {
+        "en_sha256": "5b3aa67f8509ed70a1a25a6720f6db9a61deff75460a6827d59db385ed75e0d7",
+        "text": "捷克法律没有一般性的求职签证。曾持有大学学习长期居留许可的毕业生，可在毕业后申请用于求职或创业的长期居留许可，有效期9个月。捷克中学、高等专科学校（vyšší odborná škola）或大学的毕业生无需工作许可或雇员卡。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-transit": {
+        "en_sha256": "8f300f2e64555af8b34c4c746b3d07b89dc79020b42db840af6286d44f4e3007",
+        "text": "只有列入欧盟共同名单的国籍需要机场过境签证，但申根国家可以增加其他国籍。如果您离开国际过境区，例如提取行李或转机前往另一个申根机场，就必须符合适用于您国籍的申根入境规定，这可能意味着需要申根签证。出行前请向航空公司和捷克驻外使馆确认。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-study": {
+        "en_sha256": "025aaaaa81dfd7b358ca8e8fa061529aa79ded5bcd8035a28c9317f273cbfb6f",
+        "text": "就读经认证的大学课程，属于长期签证或居留许可所称的学习目的。全日制大学生，以及中学、音乐学院和高等专科学校的日间学生，可在无工作许可或雇员卡的情况下工作，包括在学校假期期间。毕业后同样无需许可。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-work": {
+        "en_sha256": "49c357d452ecbea044c2a292b4b33421dc5b3dfe16896db28ba442cce7ca94b7",
+        "text": "通常的途径是雇员卡（zaměstnanecká karta）：申请人须在捷克驻外使馆申请，所应聘的职位须列入向雇员卡持有人开放的中央职位空缺登记册。劳动合同须约定每周至少15小时，且工资不低于月最低工资。雇员卡的有效期与合同期限相同，最长2年。多数情况下，须满6个月后才能更换雇主，并须至少提前30天通知内政部。政府对每个使馆受理的雇员卡申请设有名额上限，请查询您拟申请的使馆的名额。例如，驻河内使馆的名额为每年200份申请，全部保留给“关键及科研人员计划”（Klíčový a vědecký personál / Key and Scientific Personnel）。欧盟国家和瑞士公民一般无需工作许可；上述途径适用于其他国籍人士。为与持有永久居留许可或有效长期居留许可（例如雇员卡）的外国人家庭团聚而持有长期居留许可的家庭成员，本人无需工作许可或雇员卡（《就业法》第98条(l)项）。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-fees": {
+        "en_sha256": "5642c3c8a3597c991f1e01f3f482a49a7c79ac15ce7332fc43f8ccce61624b60",
+        "text": "在捷克驻外使馆，长期签证申请费为2,500捷克克朗，商务目的为5,000捷克克朗；雇员卡申请费为5,000捷克克朗。预约长期签证或居留申请需支付1,000捷克克朗。在捷克境内提交的居留许可申请费为2,500捷克克朗。根据《欧盟签证法典》（EU Visa Code），成人申根签证通常收费90欧元。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-visit": {
+        "en_sha256": "50f9c37b7e88658566aedc1ccdd61dd82552ce205e14ab80eb231ce6589f05a5",
+        "text": "比利时属于申根区。列入欧盟签证名单的国家的公民，在任意180天内短期停留最多90天（在整个申根区合并计算）需要申根签证（C类）；免签国家的公民无需签证即可停留同样期限。只有当比利时是您的主要目的地时，才应向比利时申请。请填写在线表格，然后在比利时驻您所在国使领馆指定的受理地点预约并亲自递交申请，通常是由VFS运营的签证中心。部分申请人还会被要求到使馆或领事馆面谈。短期停留不允许从事有偿工作。自2026年4月10日起，欧盟出入境系统（Entry/Exit System，EES）在申根外部边境采集大多数非欧盟短期旅客的指纹和面部图像，无论是否持有签证。面向免签旅客的ETIAS旅行授权尚未启用，欧盟将提前数月公布启用日期。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-business": {
+        "en_sha256": "16c6d4cde2f15cc69f91b78c625c1d73ac23a6ddc423a179c8da2fe05541e69c",
+        "text": "如果您的国籍需要申根签证，参加会议、展会和大会应申请商务签证。您需要：比利时公司出具的邀请函，写明目的、日期以及由谁承担差旅和住宿费用；您本国雇主出具的信函及其业务证明；以及您与该比利时公司以往业务往来的证明。您还需要至少3个月的银行对账单，以及保额至少30,000欧元的旅行保险。请在出行前至少3周、最多6个月提交申请。有偿工作通常需要大区签发的工作授权（arbeidsvergunning / autorisation de travail）。只有部分不超过90天的短期派遣可获豁免，因此接待公司应事先核实。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-search": {
+        "en_sha256": "72532efe6b26b6705231a31aa1de1091be8d2245f98478705db3cece59b041b1",
+        "text": "使馆的签证类别清单中没有求职签证，短期签证也不允许工作。您可以持申根签证参加面试或会议，但雇主须在您开始工作前取得工作授权。从比利时高等教育机构毕业后，您可以申请延长停留最多12个月，用于求职或创业，以争取获得雇员或自雇人士居留许可。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-transit": {
+        "en_sha256": "b1efcf65de93b1b5349d6d6e771e6ac91db870e344b24c6c36a1629220671cbb",
+        "text": "比利时适用欧盟机场过境签证规定。只有列入欧盟共同名单的国籍需要机场过境签证，但申根国家可以增加其他国籍，因此出行前请向使馆或航空公司确认。机场过境签证只允许您停留在国际过境区。如果您离开该区域，例如更换机场或提取行李，就必须符合适用于您国籍的申根入境规定，这可能意味着需要申根签证。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-study": {
+        "en_sha256": "1f9a340b52500ef4d8e7b1227d60bfb59e5d36c5e0c8258d3fcc79d68102adf1",
+        "text": "学习超过90天需要长期签证（D类）。如就读经认可的大学或高等院校（haute école / hogeschool），您需要提供注册或录取证明、您的学历证书以及资金证明：奖学金、冻结账户，或担保人签署的担保书（附件32）。您还需要：前3个月保额至少30,000欧元的医疗保险；由使馆认可的医生出具的体检证明；年满18岁者还需提供开具不超过6个月、经翻译和认证的无犯罪记录证明。护照有效期须在计划停留结束后至少还有12个月。学生在学期内每周最多可工作20小时，学校假期期间不受每周时数限制，前提是工作不影响学业。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-work": {
+        "en_sha256": "af1055ee996ef6b148375f150b36a49e55dfee37c07a12071dcb40e964904a14",
+        "text": "如工作超过90天，雇主须向您主要工作所在的大区（Region）申请单一许可（permis unique / gecombineerde vergunning），该许可同时涵盖工作和居留。自2026年5月4日起，这类申请通过联邦单一窗口门户提交。部分不超过90天的短期派遣，以及居留身份已允许工作的人员，可获豁免。须在工作和居留许可获批后，凭决定书副本（附件46或47）申请长期签证。护照有效期须在停留结束后至少还有12个月。抵达后8天内，须到居住地的市政厅登记。欧盟蓝卡持有人、公司内部调派人员、研究人员和自雇人士适用其他途径。通过家庭团聚获准居留的人员，属于凭居留证件即可工作、无需大区工作授权的人群（2018年9月2日皇家法令，arrêté royal / koninklijk besluit）；该证件由市政厅签发。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-fees": {
+        "en_sha256": "a05e35d7176502d51f1352b3eaa1cd1edd224016c2b960db97e83407a4e6aa4c",
+        "text": "申根签证的通用费用为90欧元，6至12岁儿童为45欧元，驻外使领馆可按当地货币收取；例如，比利时驻河内大使馆列明自2026年10月1日起适用上述金额。6岁以下儿童免费。在该使馆，长期签证费用为250欧元，持有比利时或国际组织奖学金者免费。许多长期签证申请还须向比利时外国人事务局（Office des étrangers / Dienst Vreemdelingenzaken）另行缴纳一笔费用，并在申请中附上缴费证明。签证被拒时，这两项费用均不予退还。缴费前请核实现行金额。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-visit": {
+        "en_sha256": "81d3a54aa18c874cc03c7e54b2eb2d49ebaeb51d9d1e01c47e13066ececd4b55",
+        "text": "访客通常需要B-2或B-1/B-2许可，或适用的签证豁免。符合条件的免签计划（Visa Waiver Program）护照持有人，经ESTA批准后可访问最多90天；出行记录和双重国籍可能影响资格。加拿大和百慕大公民另有豁免规定。以B类身份入境时，可停留期限以入境记录（I-94）上的日期为准，而不是签证到期日。根据自2026年1月1日起生效的第10998号总统公告，针对特定国籍和证件的限制可能导致无法获发签证或无法入境，仅有有限例外。预订行程前，请查阅官方限制公告并咨询领事馆。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-business": {
+        "en_sha256": "369ca01f7ff4c891f21324d090e1ce8af4559bc99b0d28d5ebc5555c71165336",
+        "text": "B-1身份以及免签计划下符合条件的商务旅行，允许从事商务咨询、谈判和专业会议等活动，但不允许在美国从事一般生产性就业。某些专业活动可能适用一项范围很窄的例外；请核实计划活动是否符合官方B-1指南以及您的入境身份。商务签证不赋予在当地工作的授权。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-search": {
+        "en_sha256": "8cf54cd47cb65133d08b7565c727cbf328973496c9121c6991535f98f7e8bab0",
+        "text": "USCIS关于B-1/B-2身份的指南指出，寻找工作和参加面试属于允许的活动。这并不授权您开始工作，也不保证首次入境或身份变更获批。请如实申报出行目的。开始一般就业之前，所需的申请（petition）和身份变更必须已获批准并生效，否则申请人须离境，再以适当的允许工作的身份类别入境。免签计划访客一般不能延长停留或变更身份；不要以为B类身份的程序也适用于他们。请核实针对特定国籍的限制，并就您的情况咨询领事馆。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-transit": {
+        "en_sha256": "9a213ab2e7921482a3cde3b841ac4908f8aa2731c9f9618848a982e439712552",
+        "text": "经美国转机的国际旅客，即使只是过境，一般也需要适当的入境许可。C类签证适用于符合条件的连续转往他国的行程，不适用于旅游或工作。在某些情况下，有效的B类签证、符合条件的ESTA/免签入境或国籍豁免可能已经足够。加拿大和百慕大公民一般享有过境签证豁免。实际入境条件和后续行程决定停留安排；出行前请向航空公司和领事馆确认。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-study": {
+        "en_sha256": "5e942e66fac3fa5969ae67dbf7cac60532b7d172ee6acbcbe0efcb66ebfa371f",
+        "text": "全日制学术学习通常需要F类身份；职业学习一般使用M类身份。经批准的学校在完成所需的SEVIS登记后签发I-20表。入境情况和持续身份决定允许的停留。符合条件的F-1学生可在学校授权和适用限制范围内在校内工作，上课期间通常每周最多20小时；校外工作需要CPT或OPT等专项授权。M-1学生的工作限制更严格。不要依靠访客签证攻读学位或从事不受限制的工作。申请前请核实任何国籍限制。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-work": {
+        "en_sha256": "93496497168b9655f7bd1c20291a1f0661b9eaf762706a0e27ce5f4c952e23c4",
+        "text": "尚无美国工作权的申请人，需要取得允许就业的身份类别或其他适用授权。许多由雇主担保的临时途径（例如H类或L类）要求雇主先取得所需的劳工证明（labor certification）或劳工条件申请（LCA）批准，并向美国公民及移民服务局（USCIS）提交申请（petition），劳动者之后才能申请签证。具体要求因类别、国籍、雇主和职位而异；某些类别另有限制或收费。获批的身份类别和入境记录决定停留期限和允许从事的工作。不要仅因雇主已提交申请或已发布招聘信息就开始工作。请查阅领事馆和USCIS针对具体类别的说明。家庭成员不会自动享有劳动者的工作权。L-2配偶依其身份即获准就业，注明L-2S的I-94可作为有效证明。H-4身份本身不允许工作；H-1B劳动者的H-4配偶，只有在该H-1B劳动者已有获批的移民申请（I-140表）或已获AC21条款下的H-1B停留延期时，才可申请就业授权文件（EAD）。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-fees": {
+        "en_sha256": "0c79e09d6bbed1fd9316e9061802882622738735f536d6dafa39e8de3c8fa793",
+        "text": "美国国务院列明的标准签证申请处理费（不予退还）为：B类、C-1类和F/M类签证185美元；许多基于申请（petition）的临时工作签证类别205美元。这些是领事处理费，不是总费用。还可能产生ESTA、SEVIS、申请（petition）、互惠费、保证金或其他特定类别的费用。缴费前请查阅现行官方收费表和领事馆说明；切勿为“保证获批”付费。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      }
+    },
+    "zh-Hant": {
+      "se-visit": {
+        "en_sha256": "bbddf91da59f9b3b902a1f54dc60988ad53ca109e9e4ed8635c0c32e4b71d1e6",
+        "text": "瑞典屬於申根區。國籍、護照、居留權和旅行目的決定入境要求。短期訪問通常計入申根區共同適用的「任意連續180天內最多停留90天」限制，但須以簽證和邊境檢查的決定為準。瑞典移民局（Migrationsverket）規定訪客通常須具備每天700瑞典克朗的資金，符合條件時可減少或以擔保代替。簽證申請人通常須購買保額30,000歐元的旅行醫療保險。訪問超過90天一般需要訪客居留許可。請查閱官方國籍名單並聯絡主管的駐外使領館。訪客簽證或許可並不賦予一般工作權利。自2026年4月10日起，歐盟出入境系統（Entry/Exit System，EES）在申根外部邊境採集大多數非歐盟短期旅客的指紋和臉部影像，無論是否持有簽證。面向免簽旅客的ETIAS旅行授權尚未啟用，歐盟將提前數月公布啟用日期。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-business": {
+        "en_sha256": "361bd4a2bab9a6d0e28d29637b7a0c9dbcf0b0d1112d0e455aa6cdd791f58d4a",
+        "text": "短期商務訪問可包括會議和研討會，須提供實際旅行目的的證明和適當的邀請函。對於跨國集團內部符合條件的訓練，或與商業交易相關的任務，有特定的工作許可豁免，這些類別在任意12個月內最長可達三個月。這些有限的例外並不等於可在當地受僱的全面許可。開始工作前，請確認適用的具體豁免條件和入境要求。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-search": {
+        "en_sha256": "ee6f995a8306005f6a6812722ea3cc655b4a952f91dd8491154361eb8517325c",
+        "text": "身在瑞典境外的高學歷申請人可申請居留許可，用於在瑞典尋找工作或考察創業機會。申請條件包括：具備符合要求的、相當於第二階段（second-cycle，即碩士）或更高層次的學位；資金通常相當於每月13,000瑞典克朗外加回程旅費；以及全面醫療保險。該許可最長九個月。在瑞典畢業且符合條件的人，可在現有許可到期前申請：學士或碩士學業結束後最長一年，博士學業結束後一年至18個月。有一項範圍很窄的境內申請例外，適用於專門入境與人力短缺職業雇主見面、且該雇主急需其技能的人。僅以遊客身分入境並找到工作的人不適用。開始工作前，請取得相應的許可。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-transit": {
+        "en_sha256": "0b0480cbbead3af9e2da1f3ea30b96671393c0b14effb9c84734668705d7d904",
+        "text": "部分國籍的旅客即使只在機場隔離區內轉機，也需要機場過境簽證。《歐盟簽證法典》（EU Visa Code）規定了具體豁免，各成員國也可能另有要求。機場過境簽證不允許進入申根區。如需在入境檢查後提取行李、離開過境區或轉機前往另一個申根機場，可能需要入境許可。請向瑞典駐外使領館和航空公司確認您的行程、護照以及居留或簽證證件。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-study": {
+        "en_sha256": "4ba1662981bb44bed6e196e10e50a46b04a3659b85275a146aab033482d26c77",
+        "text": "非歐盟/歐洲經濟區（EU/EEA）申請人如需在瑞典接受較長期的高等教育，一般須在出發前獲得居留許可，並須獲得全日制在校課程的正式錄取、按規定繳納學費，且具備資金和保險。生活費要求為每月價格基數（prisbasbelopp）的18%：2026年提交的申請為10,656瑞典克朗，自2027年1月1日起提交的申請為10,728瑞典克朗；如有免費食宿，可相應減少。2026年6月11日起作出決定的第一階段或第二階段學習許可，通常將學期內的工作時間限制為每週15小時；6月至8月期間以及符合條件的、與院校或課程相關的工作除外。如您已完成至少相當於兩個學期的高等教育課程、持有學位或結業證書，並且沒有申請博士以下層次的其他學習許可，則在有效許可剩餘期間，該限制也可能取消。僅完成未結束課程的兩個學期並不足夠。較早的許可在獲准延期之前保留原有條件。學業進度和地址申報規定也已改變。請確認課程要求及您實際獲准許可的條件。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-work": {
+        "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
+        "text": "非歐盟/歐洲經濟區（EU/EEA）勞工一般須在開始工作前獲得該項工作的許可，豁免情況除外。標準雇員途徑要求簽訂書面契約、符合行業或集體協議的條件，並由雇主提供保險。雇主通常須在簽約並啟動申請之前，在瑞典、歐盟/歐洲經濟區和瑞士範圍內公開招聘該職位至少十天。許可最長兩年，並受契約期限和護照有效期限制。一般薪資規定於2026年6月1日改變；較早許可續期的過渡期已於2026年12月1日結束。對於2026年6月16日起提交並適用新要求的申請，通常最低薪資為薪資中位數的90%（每月34,470瑞典克朗）；符合條件的豁免群體一般須達到75%（每月28,725瑞典克朗）。行業慣常薪資可能更高。森林漿果採摘工和殘障人士個人助理不適用普通途徑。請確認當前的薪資標準、職業、適用例外以及按日期適用的規定。僅有招聘資訊不等於雇主擔保。持雇員或自僱許可者的近親屬，可在其居留許可有效期內獲得工作許可；這適用於成年人，以及在當年年滿16歲或以上的子女。家庭成員新規自2026年10月1日起適用。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-fees": {
+        "en_sha256": "3623bb3face8bba4c67325579851ef9eaf000a2ef66a5cb4d00bbb20194a5628",
+        "text": "瑞典移民局列明：成人標準申根簽證申請費為90歐元；成人訪客居留許可或高等教育學習許可為1,500瑞典克朗；普通雇員許可或境外高學歷求職者許可為2,200瑞典克朗。可能適用按國籍或計畫的豁免、減免費用及其他許可收費。請查閱主管駐外使領館的過境簽證收費標準、服務費和現行申請費。申請被拒一般不予退款。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-visit": {
+        "en_sha256": "04c5b5879cee171127343a0cc5833b03fa3090133605d96dfe996f53fa9f9555",
+        "text": "捷克共和國屬於申根區。列入歐盟簽證名單的國家的公民短期停留需要申根簽證；免簽國家的公民則不需要。通常限制為在整個申根區任意180天內最多停留90天，而不是每個國家各90天。根據捷克法律，外國人只有持雇員卡、歐盟藍卡或工作許可才能工作，適用豁免的除外，因此旅遊停留不等於獲准工作。自2026年4月10日起，歐盟出入境系統（Entry/Exit System，EES）在申根外部邊境採集大多數非歐盟短期旅客的指紋和臉部影像，無論是否持有簽證。面向免簽旅客的ETIAS旅行授權尚未啟用，歐盟將提前數月公布啟用日期。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-business": {
+        "en_sha256": "2f72a16ef35fd99ff86978f628670a2ba2f61baeb2414005f8278de05098d069",
+        "text": "某些短期工作如連續不超過7天，或在一個曆年內累計不超過30天，則無需許可。這適用於表演藝術家、教師、大學學術人員、參加科學會議的研究人員、26歲以下的中小學生和大學生、運動員，以及根據商業契約交付貨物或提供服務、安裝貨物或從事保固和維修工作的人員。為捷克雇主從事的其他有償工作需要雇員卡或工作許可。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-search": {
+        "en_sha256": "5b3aa67f8509ed70a1a25a6720f6db9a61deff75460a6827d59db385ed75e0d7",
+        "text": "捷克法律沒有一般性的求職簽證。曾持有大學學習長期居留許可的畢業生，可在畢業後申請用於求職或創業的長期居留許可，有效期9個月。捷克中學、高等專科學校（vyšší odborná škola）或大學的畢業生無需工作許可或雇員卡。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-transit": {
+        "en_sha256": "8f300f2e64555af8b34c4c746b3d07b89dc79020b42db840af6286d44f4e3007",
+        "text": "只有列入歐盟共同名單的國籍需要機場過境簽證，但申根國家可以增加其他國籍。如果您離開國際過境區，例如提取行李或轉機前往另一個申根機場，就必須符合適用於您國籍的申根入境規定，這可能意味著需要申根簽證。出發前請向航空公司和捷克駐外使館確認。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-study": {
+        "en_sha256": "025aaaaa81dfd7b358ca8e8fa061529aa79ded5bcd8035a28c9317f273cbfb6f",
+        "text": "就讀經認證的大學課程，屬於長期簽證或居留許可所稱的學習目的。全日制大學生，以及中學、音樂學院和高等專科學校的日間部學生，可在無工作許可或雇員卡的情況下工作，包括在學校假期期間。畢業後同樣無需許可。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-work": {
+        "en_sha256": "49c357d452ecbea044c2a292b4b33421dc5b3dfe16896db28ba442cce7ca94b7",
+        "text": "通常的途徑是雇員卡（zaměstnanecká karta）：申請人須在捷克駐外使館申請，所應徵的職位須列入向雇員卡持有人開放的中央職位空缺登記冊。勞動契約須約定每週至少15小時，且薪資不低於月最低工資。雇員卡的有效期與契約期限相同，最長2年。多數情況下，須滿6個月後才能更換雇主，並須至少提前30天通知內政部。政府對每個使館受理的雇員卡申請設有名額上限，請查詢您擬申請的使館的名額。例如，駐河內使館的名額為每年200份申請，全部保留給「關鍵及研究人員計畫」（Klíčový a vědecký personál / Key and Scientific Personnel）。歐盟國家和瑞士公民一般無需工作許可；上述途徑適用於其他國籍人士。為與持有永久居留許可或有效長期居留許可（例如雇員卡）的外國人家庭團聚而持有長期居留許可的家庭成員，本人無需工作許可或雇員卡（《就業法》第98條(l)項）。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-fees": {
+        "en_sha256": "5642c3c8a3597c991f1e01f3f482a49a7c79ac15ce7332fc43f8ccce61624b60",
+        "text": "在捷克駐外使館，長期簽證申請費為2,500捷克克朗，商務目的為5,000捷克克朗；雇員卡申請費為5,000捷克克朗。預約長期簽證或居留申請需支付1,000捷克克朗。在捷克境內提交的居留許可申請費為2,500捷克克朗。根據《歐盟簽證法典》（EU Visa Code），成人申根簽證通常收費90歐元。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-visit": {
+        "en_sha256": "50f9c37b7e88658566aedc1ccdd61dd82552ce205e14ab80eb231ce6589f05a5",
+        "text": "比利時屬於申根區。列入歐盟簽證名單的國家的公民，在任意180天內短期停留最多90天（在整個申根區合併計算）需要申根簽證（C類）；免簽國家的公民無需簽證即可停留同樣期限。只有當比利時是您的主要目的地時，才應向比利時申請。請填寫線上表格，然後在比利時駐您所在國使領館指定的受理地點預約並親自遞交申請，通常是由VFS營運的簽證中心。部分申請人還會被要求到使館或領事館面談。短期停留不允許從事有償工作。自2026年4月10日起，歐盟出入境系統（Entry/Exit System，EES）在申根外部邊境採集大多數非歐盟短期旅客的指紋和臉部影像，無論是否持有簽證。面向免簽旅客的ETIAS旅行授權尚未啟用，歐盟將提前數月公布啟用日期。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-business": {
+        "en_sha256": "16c6d4cde2f15cc69f91b78c625c1d73ac23a6ddc423a179c8da2fe05541e69c",
+        "text": "如果您的國籍需要申根簽證，參加會議、展會和大會應申請商務簽證。您需要：比利時公司出具的邀請函，寫明目的、日期以及由誰承擔差旅和住宿費用；您本國雇主出具的信函及其業務證明；以及您與該比利時公司以往業務往來的證明。您還需要至少3個月的銀行對帳單，以及保額至少30,000歐元的旅行保險。請在出發前至少3週、最多6個月提交申請。有償工作通常需要大區簽發的工作授權（arbeidsvergunning / autorisation de travail）。只有部分不超過90天的短期派遣可獲豁免，因此接待公司應事先確認。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-search": {
+        "en_sha256": "72532efe6b26b6705231a31aa1de1091be8d2245f98478705db3cece59b041b1",
+        "text": "使館的簽證類別清單中沒有求職簽證，短期簽證也不允許工作。您可以持申根簽證參加面試或會議，但雇主須在您開始工作前取得工作授權。從比利時高等教育機構畢業後，您可以申請延長停留最多12個月，用於求職或創業，以爭取獲得雇員或自僱人士居留許可。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-transit": {
+        "en_sha256": "b1efcf65de93b1b5349d6d6e771e6ac91db870e344b24c6c36a1629220671cbb",
+        "text": "比利時適用歐盟機場過境簽證規定。只有列入歐盟共同名單的國籍需要機場過境簽證，但申根國家可以增加其他國籍，因此出發前請向使館或航空公司確認。機場過境簽證只允許您停留在國際過境區。如果您離開該區域，例如更換機場或提取行李，就必須符合適用於您國籍的申根入境規定，這可能意味著需要申根簽證。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-study": {
+        "en_sha256": "1f9a340b52500ef4d8e7b1227d60bfb59e5d36c5e0c8258d3fcc79d68102adf1",
+        "text": "學習超過90天需要長期簽證（D類）。如就讀經認可的大學或高等院校（haute école / hogeschool），您需要提供註冊或錄取證明、您的學歷證書以及資金證明：獎學金、凍結帳戶，或擔保人簽署的擔保書（附件32）。您還需要：前3個月保額至少30,000歐元的醫療保險；由使館認可的醫生出具的健康檢查證明；年滿18歲者還需提供開具不超過6個月、經翻譯和驗證的無犯罪紀錄證明。護照有效期須在計畫停留結束後至少還有12個月。學生在學期內每週最多可工作20小時，學校假期期間不受每週時數限制，前提是工作不影響學業。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-work": {
+        "en_sha256": "af1055ee996ef6b148375f150b36a49e55dfee37c07a12071dcb40e964904a14",
+        "text": "如工作超過90天，雇主須向您主要工作所在的大區（Region）申請單一許可（permis unique / gecombineerde vergunning），該許可同時涵蓋工作和居留。自2026年5月4日起，這類申請透過聯邦單一窗口入口網站提交。部分不超過90天的短期派遣，以及居留身分已允許工作的人員，可獲豁免。須在工作和居留許可獲准後，憑決定書副本（附件46或47）申請長期簽證。護照有效期須在停留結束後至少還有12個月。抵達後8天內，須到居住地的市政廳登記。歐盟藍卡持有人、企業內部調動人員、研究人員和自僱人士適用其他途徑。透過家庭團聚獲准居留的人員，屬於憑居留證件即可工作、無需大區工作授權的人群（2018年9月2日皇家法令，arrêté royal / koninklijk besluit）；該證件由市政廳簽發。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-fees": {
+        "en_sha256": "a05e35d7176502d51f1352b3eaa1cd1edd224016c2b960db97e83407a4e6aa4c",
+        "text": "申根簽證的通用費用為90歐元，6至12歲兒童為45歐元，駐外使領館可按當地貨幣收取；例如，比利時駐河內大使館列明自2026年10月1日起適用上述金額。6歲以下兒童免費。在該使館，長期簽證費用為250歐元，持有比利時或國際組織獎學金者免費。許多長期簽證申請還須向比利時外國人事務局（Office des étrangers / Dienst Vreemdelingenzaken）另行繳納一筆費用，並在申請中附上繳費證明。簽證被拒時，這兩項費用均不予退還。繳費前請確認現行金額。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-visit": {
+        "en_sha256": "81d3a54aa18c874cc03c7e54b2eb2d49ebaeb51d9d1e01c47e13066ececd4b55",
+        "text": "訪客通常需要B-2或B-1/B-2許可，或適用的簽證豁免。符合條件的免簽計畫（Visa Waiver Program）護照持有人，經ESTA批准後可訪問最多90天；旅行紀錄和雙重國籍可能影響資格。加拿大和百慕大公民另有豁免規定。以B類身分入境時，可停留期限以入境紀錄（I-94）上的日期為準，而不是簽證到期日。根據自2026年1月1日起生效的第10998號總統公告，針對特定國籍和證件的限制可能導致無法獲發簽證或無法入境，僅有有限例外。預訂行程前，請查閱官方限制公告並諮詢領事館。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-business": {
+        "en_sha256": "369ca01f7ff4c891f21324d090e1ce8af4559bc99b0d28d5ebc5555c71165336",
+        "text": "B-1身分以及免簽計畫下符合條件的商務旅行，允許從事商務諮詢、談判和專業會議等活動，但不允許在美國從事一般生產性就業。某些專業活動可能適用一項範圍很窄的例外；請確認計畫活動是否符合官方B-1指南以及您的入境身分。商務簽證不賦予在當地工作的授權。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-search": {
+        "en_sha256": "8cf54cd47cb65133d08b7565c727cbf328973496c9121c6991535f98f7e8bab0",
+        "text": "USCIS關於B-1/B-2身分的指南指出，尋找工作和參加面試屬於允許的活動。這並不授權您開始工作，也不保證首次入境或身分變更獲准。請如實申報旅行目的。開始一般就業之前，所需的申請（petition）和身分變更必須已獲核准並生效，否則申請人須離境，再以適當的允許工作的身分類別入境。免簽計畫訪客一般不能延長停留或變更身分；不要以為B類身分的程序也適用於他們。請確認針對特定國籍的限制，並就您的情況諮詢領事館。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-transit": {
+        "en_sha256": "9a213ab2e7921482a3cde3b841ac4908f8aa2731c9f9618848a982e439712552",
+        "text": "經美國轉機的國際旅客，即使只是過境，一般也需要適當的入境許可。C類簽證適用於符合條件的連續轉往他國的行程，不適用於旅遊或工作。在某些情況下，有效的B類簽證、符合條件的ESTA/免簽入境或國籍豁免可能已經足夠。加拿大和百慕大公民一般享有過境簽證豁免。實際入境條件和後續行程決定停留安排；出發前請向航空公司和領事館確認。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-study": {
+        "en_sha256": "5e942e66fac3fa5969ae67dbf7cac60532b7d172ee6acbcbe0efcb66ebfa371f",
+        "text": "全日制學術學習通常需要F類身分；職業學習一般使用M類身分。經批准的學校在完成所需的SEVIS登記後簽發I-20表。入境情況和持續身分決定允許的停留。符合條件的F-1學生可在學校授權和適用限制範圍內在校內工作，上課期間通常每週最多20小時；校外工作需要CPT或OPT等專項授權。M-1學生的工作限制更嚴格。不要依靠訪客簽證攻讀學位或從事不受限制的工作。申請前請確認任何國籍限制。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-work": {
+        "en_sha256": "93496497168b9655f7bd1c20291a1f0661b9eaf762706a0e27ce5f4c952e23c4",
+        "text": "尚無美國工作權的申請人，需要取得允許就業的身分類別或其他適用授權。許多由雇主擔保的臨時途徑（例如H類或L類）要求雇主先取得所需的勞工證明（labor certification）或勞工條件申請（LCA）批准，並向美國公民及移民服務局（USCIS）提交申請（petition），勞工之後才能申請簽證。具體要求因類別、國籍、雇主和職位而異；某些類別另有限制或收費。獲准的身分類別和入境紀錄決定停留期限和允許從事的工作。不要僅因雇主已提交申請或已刊登招聘資訊就開始工作。請查閱領事館和USCIS針對具體類別的說明。家庭成員不會自動享有勞工的工作權。L-2配偶依其身分即獲准就業，註明L-2S的I-94可作為有效證明。H-4身分本身不允許工作；H-1B勞工的H-4配偶，只有在該H-1B勞工已有獲准的移民申請（I-140表）或已獲AC21條款下的H-1B停留延期時，才可申請就業授權文件（EAD）。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-fees": {
+        "en_sha256": "0c79e09d6bbed1fd9316e9061802882622738735f536d6dafa39e8de3c8fa793",
+        "text": "美國國務院列明的標準簽證申請處理費（不予退還）為：B類、C-1類和F/M類簽證185美元；許多基於申請（petition）的臨時工作簽證類別205美元。這些是領事處理費，不是總費用。還可能產生ESTA、SEVIS、申請（petition）、互惠費、保證金或其他特定類別的費用。繳費前請查閱現行官方收費表和領事館說明；切勿為「保證獲准」付費。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      }
+    },
+    "ja": {
+      "se-visit": {
+        "en_sha256": "bbddf91da59f9b3b902a1f54dc60988ad53ca109e9e4ed8635c0c32e4b71d1e6",
+        "text": "スウェーデンはシェンゲン圏に属しています。入国要件は、国籍、旅券、居住権、渡航目的によって決まります。短期訪問は通常、シェンゲン圏共通の「任意の180日間で90日まで」の上限に算入されますが、ビザおよび国境での判断に従います。スウェーデン移民庁（Migrationsverket）は、訪問者の通常の資金額として1日あたり700スウェーデン・クローナを示しており、条件を満たす場合は減額や保証で代えることができます。ビザ申請者は通常、補償額30,000ユーロの旅行医療保険が必要です。90日を超える訪問には、一般に訪問者用の居住許可が必要です。公式の国籍一覧と管轄の在外公館を確認してください。訪問のための許可は、一般的な就労の権利を与えるものではありません。2026年4月10日以降、EUの出入国システム（Entry/Exit System、EES）は、ビザの有無にかかわらず、シェンゲン圏の外部国境で、EU域外からの短期滞在者の大半について指紋と顔画像を登録しています。ビザ免除の旅行者向けのETIAS渡航認証はまだ始まっておらず、EUは開始日を数か月前に発表します。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-business": {
+        "en_sha256": "361bd4a2bab9a6d0e28d29637b7a0c9dbcf0b0d1112d0e455aa6cdd791f58d4a",
+        "text": "短期の商用訪問には、会議や学会への参加などが含まれ、実際の目的を示す資料と適切な招へい状が必要です。国際的な企業グループ内の要件を満たす研修や、商取引に関連する業務については、特定の就労許可免除があり、これらの区分では12か月間に最長3か月までです。こうした限定的な例外は、現地で雇用されることを包括的に認めるものではありません。業務を始める前に、該当する免除と入国要件を正確に確認してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-search": {
+        "en_sha256": "ee6f995a8306005f6a6812722ea3cc655b4a952f91dd8491154361eb8517325c",
+        "text": "スウェーデン国外にいる高度な資格を持つ申請者は、求職または起業の検討のための居住許可を申請できます。要件は、要件を満たす修士相当（第2サイクル、second-cycle）以上の学位、通常月13,000スウェーデン・クローナ相当の資金と帰国の旅費、そして包括的な医療保険で、許可期間は最長9か月です。スウェーデンで学位を取得し要件を満たす人は、現在の許可の期限が切れる前に申請できます。学士・修士課程修了後は最長1年、博士課程修了後は1年から18か月です。国内からの申請が例外的に認められるのは、人手不足職種の雇用主と会う目的で入国し、その雇用主がその人の技能を緊急に必要としている場合に限られます。観光客が単に仕事を見つけた場合は対象外です。就労する前に、該当する許可を取得してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-transit": {
+        "en_sha256": "0b0480cbbead3af9e2da1f3ea30b96671393c0b14effb9c84734668705d7d904",
+        "text": "一部の国籍の人は、空港の制限区域内での乗り継ぎであっても空港トランジットビザが必要です。EU査証コード（EU Visa Code）には特定の免除があり、加盟国が追加の要件を課すこともあります。空港トランジットビザでシェンゲン圏に入国することはできません。入国審査後に手荷物を受け取る場合、トランジットエリアを出る場合、または別のシェンゲン圏の空港へ乗り継ぐ場合は、入国許可が必要になることがあります。旅程、旅券、居住許可またはビザの書類について、スウェーデンの在外公館と航空会社に確認してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-study": {
+        "en_sha256": "4ba1662981bb44bed6e196e10e50a46b04a3659b85275a146aab033482d26c77",
+        "text": "EU/EEA域外の申請者が長期の高等教育を受けるには、一般に渡航前に居住許可を得ていること、全日制で通学する課程への最終的な入学許可、該当する授業料の支払い、資金および保険が必要です。生活費の要件は毎月、物価基礎額（prisbasbelopp）の18%で、2026年に行う申請では10,656スウェーデン・クローナ、2027年1月1日以降に行う申請では10,728スウェーデン・クローナです。無料の食事や住居がある場合は減額されます。2026年6月11日以降に決定された学士・修士レベル（第1・第2サイクル）の学修許可では、通常、学期中の就労は週15時間までに制限されます。ただし、6月〜8月と、要件を満たす教育機関や課程に関連する業務は例外です。少なくとも2学期分に相当する高等教育課程を修了し、学位または修了証明書を持ち、博士課程未満の学修のための別の許可を申請していない場合、有効な許可の残りの期間について、この上限が外れることもあります。未修了の課程で2学期を終えただけでは足りません。それ以前の許可は、延長が認められるまで従来の条件が維持されます。学修の進捗と住所の届出に関する規定も変わりました。課程の内容と、実際に交付された許可の条件を確認してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-work": {
+        "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
+        "text": "EU/EEA域外の労働者は、免除される場合を除き、一般に就労を始める前にその雇用についての許可が必要です。通常の被雇用者ルートでは、署名済みの雇用契約、業界または労働協約に沿った労働条件、雇用主による保険が求められます。雇用主は通常、契約に署名して申請手続きを始める前に、スウェーデン、EU/EEA、スイスでその職を少なくとも10日間公募します。許可は最長2年で、契約期間と旅券の有効期間の範囲内に限られます。一般的な給与要件は2026年6月1日に変わり、従来の許可の更新に関する経過措置は2026年12月1日に終了しました。2026年6月16日以降の申請で新しい要件の対象となるものは、通常、給与の中央値の90%（月34,470スウェーデン・クローナ）が下限で、要件を満たす免除対象のグループは一般に75%（月28,725スウェーデン・クローナ）です。業界の慣行上の給与はこれより高い場合があります。森林でのベリー摘み労働者と障害者のパーソナルアシスタントは通常のルートの対象外です。最新の給与、職種、該当する例外、日付ごとの規定を確認してください。求人があるだけでは、スポンサーシップ（雇用主による支援）にはなりません。被雇用者または自営業者としての許可を持つ人の近親者には、その居住許可の期間中、就労の許可が与えられます。これは成人と、当年中に16歳以上になる子どもに適用されます。家族に関する新しい規定は2026年10月1日から適用されます。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-fees": {
+        "en_sha256": "3623bb3face8bba4c67325579851ef9eaf000a2ef66a5cb4d00bbb20194a5628",
+        "text": "スウェーデン移民庁は、成人の通常のシェンゲンビザ申請を90ユーロ、成人の訪問者用居住許可または高等教育のための学修許可を1,500スウェーデン・クローナ、通常の被雇用者許可または国外からの高度人材の求職許可を2,200スウェーデン・クローナとしています。国籍や制度による免除、減額された手数料、その他の許可の料金が適用される場合があります。管轄の在外公館のトランジットに関する料金表、サービス料、現在の申請手数料を確認してください。不許可となった場合、一般に返金されません。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-visit": {
+        "en_sha256": "04c5b5879cee171127343a0cc5833b03fa3090133605d96dfe996f53fa9f9555",
+        "text": "チェコ共和国はシェンゲン圏に属しています。EUのビザ対象国リストに載っている国の国民は、短期滞在にシェンゲンビザが必要で、ビザ免除国の国民は不要です。通常の上限は、シェンゲン圏全体で任意の180日間に90日までで、国ごとに90日ではありません。チェコの法律では、免除に当たる場合を除き、外国人が働けるのは従業員カード、EUブルーカード、または就労許可を持つ場合に限られるため、観光目的の滞在は就労の許可にはなりません。2026年4月10日以降、EUの出入国システム（Entry/Exit System、EES）は、ビザの有無にかかわらず、シェンゲン圏の外部国境で、EU域外からの短期滞在者の大半について指紋と顔画像を登録しています。ビザ免除の旅行者向けのETIAS渡航認証はまだ始まっておらず、EUは開始日を数か月前に発表します。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-business": {
+        "en_sha256": "2f72a16ef35fd99ff86978f628670a2ba2f61baeb2414005f8278de05098d069",
+        "text": "一部の短期の仕事は、連続7日以内、または暦年で合計30日以内であれば許可が不要です。対象は、舞台芸術家、教員、大学教員、学術会議に参加する研究者、26歳未満の生徒・学生、スポーツ選手、そして商取引契約に基づいて商品の納入やサービスの提供、商品の設置、保証・修理作業を行う人です。チェコの雇用主のためのその他の有給の仕事には、従業員カードまたは就労許可が必要です。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-search": {
+        "en_sha256": "5b3aa67f8509ed70a1a25a6720f6db9a61deff75460a6827d59db385ed75e0d7",
+        "text": "チェコの法律には一般的な求職ビザはありません。大学での学修のための長期滞在許可を持っていた卒業生は、修了後に、求職または起業のための長期滞在許可を申請でき、9か月間発給されます。チェコの中等学校、上級専門学校（vyšší odborná škola）、大学の卒業生は、就労許可や従業員カードが不要です。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-transit": {
+        "en_sha256": "8f300f2e64555af8b34c4c746b3d07b89dc79020b42db840af6286d44f4e3007",
+        "text": "空港トランジットビザが必要なのは、EU共通リストに載っている国籍だけですが、シェンゲン加盟国は対象国籍を追加できます。手荷物の受け取りや別のシェンゲン圏の空港への乗り継ぎなどで国際トランジットエリアを出る場合は、ご自身の国籍に適用されるシェンゲン圏の入国要件を満たす必要があり、シェンゲンビザが必要になることがあります。渡航前に航空会社とチェコ大使館に確認してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-study": {
+        "en_sha256": "025aaaaa81dfd7b358ca8e8fa061529aa79ded5bcd8035a28c9317f273cbfb6f",
+        "text": "認定された大学課程での学修は、長期ビザまたは長期滞在許可における学修目的に当たります。全日制の大学生と、中等学校・音楽院・上級専門学校（vyšší odborná škola）の昼間部の学生は、学校の休暇中も含め、就労許可や従業員カードなしで働くことができます。卒業後も許可は不要です。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-work": {
+        "en_sha256": "49c357d452ecbea044c2a292b4b33421dc5b3dfe16896db28ba442cce7ca94b7",
+        "text": "通常のルートは従業員カード（zaměstnanecká karta）です。チェコの在外大使館で申請し、従業員カード保持者に開かれた求人として中央求人登録簿に掲載されている職に就く必要があります。雇用契約は週15時間以上で、月額最低賃金以上の給与でなければなりません。カードの有効期間は契約期間と同じで、最長2年です。ほとんどの場合、雇用主を変更できるのは6か月経過後で、少なくとも30日前に内務省へ届け出る必要があります。政府は大使館ごとに従業員カード申請の受付枠を設けているため、申請予定の大使館の枠を確認してください。例えば、ハノイの大使館の枠は年200件で、すべて「主要・科学人材プログラム」（Klíčový a vědecký personál / Key and Scientific Personnel）に割り当てられています。EU加盟国とスイスの国民は一般に就労許可が不要で、上記のルートはそれ以外の国籍の人向けです。永住許可、または従業員カードなどの有効な長期滞在許可を持つ外国人の家族で、家族再統合のための長期滞在許可を持つ人は、自身の就労許可や従業員カードは不要です（雇用法第98条(l)）。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-fees": {
+        "en_sha256": "5642c3c8a3597c991f1e01f3f482a49a7c79ac15ce7332fc43f8ccce61624b60",
+        "text": "チェコの在外大使館では、長期ビザの申請は2,500コルナ、商用目的の場合は5,000コルナ、従業員カードの申請は5,000コルナです。長期ビザまたは長期滞在許可の申請予約には1,000コルナかかります。チェコ国内で行う滞在許可申請は2,500コルナです。EU査証コード（EU Visa Code）に基づく成人の通常のシェンゲンビザ手数料は90ユーロです。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-visit": {
+        "en_sha256": "50f9c37b7e88658566aedc1ccdd61dd82552ce205e14ab80eb231ce6589f05a5",
+        "text": "ベルギーはシェンゲン圏に属しています。EUのビザ対象国リストに載っている国の国民は、シェンゲン圏全体で数えて任意の180日間に90日までの短期滞在に、シェンゲンビザ（Cタイプ）が必要です。ビザ免除国の国民は、ビザなしで同じ期間滞在できます。ベルギーが主な目的地である場合に限り、ベルギーに申請してください。オンラインの申請書に記入してから予約し、あなたの国を担当するベルギーの在外公館が申請を受け付ける場所（多くはVFSが運営するビザセンター）で本人が申請します。大使館や領事館での面接に呼ばれる申請者もいます。短期滞在では有給の仕事はできません。2026年4月10日以降、EUの出入国システム（Entry/Exit System、EES）は、ビザの有無にかかわらず、シェンゲン圏の外部国境で、EU域外からの短期滞在者の大半について指紋と顔画像を登録しています。ビザ免除の旅行者向けのETIAS渡航認証はまだ始まっておらず、EUは開始日を数か月前に発表します。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-business": {
+        "en_sha256": "16c6d4cde2f15cc69f91b78c625c1d73ac23a6ddc423a179c8da2fe05541e69c",
+        "text": "あなたの国籍でシェンゲンビザが必要な場合、会議、見本市、大会のためには商用ビザを申請してください。目的、日程、渡航費と宿泊費の負担者を記載したベルギー企業からの招へい状、母国の勤務先からの書簡とその事業の証明、そのベルギー企業とのこれまでの取引の証明が必要です。また、3か月以上の銀行取引明細書と、補償額30,000ユーロ以上の旅行保険も必要です。渡航の3週間前までに、ただし6か月前より早くならないように申請してください。有給の仕事には、通常、地域圏の就労許可（arbeidsvergunning / autorisation de travail）が必要です。免除されるのは90日以内の一部の短期派遣だけなので、受け入れ企業が事前に確認してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-search": {
+        "en_sha256": "72532efe6b26b6705231a31aa1de1091be8d2245f98478705db3cece59b041b1",
+        "text": "大使館のビザ一覧に求職ビザはなく、短期ビザでは働けません。シェンゲンビザで面接や会議に出席することはできますが、雇用主は、あなたが働き始める前に就労許可を取得しなければなりません。ベルギーの高等教育機関を卒業した後は、被雇用者または自営業者としての居住許可を目指して、求職や起業のために最長12か月の滞在延長を申請できます。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-transit": {
+        "en_sha256": "b1efcf65de93b1b5349d6d6e771e6ac91db870e344b24c6c36a1629220671cbb",
+        "text": "ベルギーはEUの空港トランジットビザの規則を適用しています。空港トランジットビザが必要なのはEU共通リストに載っている国籍だけですが、シェンゲン加盟国は対象国籍を追加できるため、渡航前に大使館または航空会社に確認してください。空港トランジットビザで滞在できるのは国際トランジットエリア内だけです。空港の移動や手荷物の受け取りなどでそこを出る場合は、ご自身の国籍に適用されるシェンゲン圏の入国要件を満たす必要があり、シェンゲンビザが必要になることがあります。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-study": {
+        "en_sha256": "1f9a340b52500ef4d8e7b1227d60bfb59e5d36c5e0c8258d3fcc79d68102adf1",
+        "text": "90日を超える学修には長期ビザ（Dタイプ）が必要です。認可された大学や高等教育機関（haute école / hogeschool）の場合、在籍または入学許可の証明、卒業証書、資金の証明（奨学金、封鎖口座、または保証人が署名した保証書（附属書32））が必要です。さらに、最初の3か月について補償額30,000ユーロ以上の健康保険、大使館が認める医師の健康診断書、18歳以上の場合は発行から6か月以内で翻訳・認証済みの無犯罪証明書も必要です。旅券は予定滞在終了後12か月以上有効でなければなりません。学生は、学業に支障がない限り、学期中は週20時間まで、学校の休暇中は週の上限なしで働くことができます。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-work": {
+        "en_sha256": "af1055ee996ef6b148375f150b36a49e55dfee37c07a12071dcb40e964904a14",
+        "text": "90日を超えて働く場合、雇用主が、あなたが主に働く地域圏（Region）に、就労と居住の両方を対象とする単一許可（permis unique / gecombineerde vergunning）を申請します。2026年5月4日以降、これらの申請は連邦のワンストップ・ポータルを通じて行われます。90日以内の一部の短期派遣と、すでに滞在資格で就労が認められている人は免除されます。長期ビザは、就労許可と居住許可が出た後に、決定書の写し（附属書46または47）を添えて申請してください。旅券は滞在終了後12か月以上有効でなければなりません。到着後8日以内に、居住地の市町村役場で登録してください。EUブルーカード保持者、企業内転勤者、研究者、自営業者は別のルートになります。家族再統合で受け入れられた人は、地域圏の就労許可なしに滞在許可証で働ける人に含まれます（2018年9月2日の勅令、arrêté royal / koninklijk besluit）。その滞在許可証は市町村役場で受け取ります。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-fees": {
+        "en_sha256": "a05e35d7176502d51f1352b3eaa1cd1edd224016c2b960db97e83407a4e6aa4c",
+        "text": "シェンゲンビザの共通手数料は90ユーロ、6歳から12歳の子どもは45ユーロで、在外公館は現地通貨で徴収することがあります。例えば、ハノイのベルギー大使館は2026年10月1日からこれらの金額を示しています。6歳未満の子どもは無料です。同大使館では長期ビザは250ユーロで、ベルギーまたは国際機関の奨学金を受けている人は無料です。多くの長期ビザ申請では、ベルギーの外国人局（Office des étrangers / Dienst Vreemdelingenzaken）に別途納付する負担金も必要で、納付証明を申請書類に含めます。ビザが不許可となっても、どちらの料金も返金されません。支払う前に最新の金額を確認してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-visit": {
+        "en_sha256": "81d3a54aa18c874cc03c7e54b2eb2d49ebaeb51d9d1e01c47e13066ececd4b55",
+        "text": "訪問者には通常、B-2またはB-1/B-2の許可、あるいは該当するビザ免除が必要です。ビザ免除プログラム（Visa Waiver Program）の対象となる旅券の所持者は、ESTAの承認を得て最長90日間訪問できますが、渡航歴や二重国籍が資格に影響することがあります。カナダとバミューダの市民には別の免除があります。Bの滞在資格で入国した場合、滞在期限を決めるのはビザの有効期限ではなく、入国記録（I-94）の日付です。2026年1月1日に発効した大統領布告第10998号による国籍や書類ごとの制限により、限られた例外を除き、ビザの発給や入国ができない場合があります。予約する前に、公式の制限に関する告知と領事館を確認してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-business": {
+        "en_sha256": "369ca01f7ff4c891f21324d090e1ce8af4559bc99b0d28d5ebc5555c71165336",
+        "text": "B-1の滞在資格と、ビザ免除プログラムでの要件を満たす商用渡航では、商談、交渉、専門的な会議などの活動は認められますが、米国内での通常の生産的な雇用は認められません。特定の専門的活動には狭い例外が適用されることがあります。予定している活動が公式のB-1ガイダンスとご自身の入国資格に合っているか確認してください。商用ビザは現地での就労許可を与えるものではありません。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-search": {
+        "en_sha256": "8cf54cd47cb65133d08b7565c727cbf328973496c9121c6991535f98f7e8bab0",
+        "text": "B-1/B-2の滞在資格に関するUSCISのガイダンスでは、仕事を探すことと面接を受けることは認められる活動とされています。ただし、これは働き始めることを認めるものではなく、最初の入国や滞在資格の変更を保証するものでもありません。渡航目的は正確に申告してください。通常の雇用を始める前に、必要な請願と滞在資格の変更が承認され、効力を生じている必要があります。そうでない場合は、いったん出国し、就労が認められる適切な区分で改めて入国しなければなりません。ビザ免除プログラムでの訪問者は、一般に滞在延長や滞在資格の変更ができません。Bの滞在資格の手続きが適用されると考えないでください。国籍ごとの制限を確認し、ご自身の事情について領事館に相談してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-transit": {
+        "en_sha256": "9a213ab2e7921482a3cde3b841ac4908f8aa2731c9f9618848a982e439712552",
+        "text": "米国を経由して乗り継ぐ国際旅行者は、通過のみであっても、一般に適切な入国許可が必要です。Cビザは、要件を満たす継続的な第三国への移動のためのもので、観光や就労には使えません。場合によっては、有効なBビザ、要件を満たすESTA／ビザ免除プログラムでの入国、または国籍による免除で足りることがあります。カナダとバミューダの市民には、一般にトランジットビザの免除があります。実際の入国条件とその後の旅程によって滞在が決まります。渡航前に航空会社と領事館に確認してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-study": {
+        "en_sha256": "5e942e66fac3fa5969ae67dbf7cac60532b7d172ee6acbcbe0efcb66ebfa371f",
+        "text": "全日制の学術的な学修には通常Fの滞在資格が必要で、職業教育には一般にMの滞在資格が使われます。認可された学校は、必要なSEVIS登録の後にフォームI-20を発行します。入国時の条件と滞在資格の継続によって、認められる滞在が決まります。要件を満たすF-1学生は、学校の許可と該当する制限の範囲内で、通常は授業期間中に週20時間までキャンパス内で働くことができます。キャンパス外での就労には、CPTやOPTなどの個別の許可が必要です。M-1の就労はさらに制限されています。学位取得のための学修や制限のない就労に、訪問者ビザを使わないでください。申請前に、国籍による制限がないか確認してください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-work": {
+        "en_sha256": "93496497168b9655f7bd1c20291a1f0661b9eaf762706a0e27ce5f4c952e23c4",
+        "text": "米国で既に就労の権利を持たない申請者は、就労が認められる滞在資格区分またはその他の該当する許可が必要です。雇用主がスポンサーとなる多くの一時的なルート（例えばHやL）では、労働者がビザを申請する前に、雇用主が必要な労働認定（labor certification）または労働条件申請（LCA）の承認を得て、米国市民権・移民業務局（USCIS）に請願（petition）を提出する必要があります。要件は区分、国籍、雇用主、職務によって異なり、区分によっては追加の制限や料金があります。承認された区分と入国記録によって、滞在期間と認められる就労が決まります。請願が提出された、または求人が掲載されたというだけで働き始めないでください。具体的な区分について、領事館とUSCISの案内を確認してください。家族は、労働者の就労の権利を自動的に共有するわけではありません。L-2の配偶者は滞在資格に付随して就労が認められ、L-2Sと記載されたI-94は有効な証明になります。H-4の滞在資格だけでは就労できません。H-1B労働者のH-4配偶者が就労許可証（EAD）を申請できるのは、そのH-1B労働者に承認済みの移民請願（フォームI-140）がある場合、またはAC21に基づくH-1B滞在延長がある場合に限られます。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-fees": {
+        "en_sha256": "0c79e09d6bbed1fd9316e9061802882622738735f536d6dafa39e8de3c8fa793",
+        "text": "国務省が示す返金不可の標準的なビザ申請手数料は、B、C-1、F/Mビザが185米ドル、多くの請願に基づく一時就労ビザの区分が205米ドルです。これは領事手続きの手数料であり、総費用ではありません。ESTA、SEVIS、請願、相互主義に基づく料金、保証金、その他区分ごとの料金がかかる場合があります。支払う前に最新の公式手数料表と領事館の案内を確認してください。承認を保証するとうたうサービスにお金を払わないでください。",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      }
+    },
+    "ms": {
+      "se-visit": {
+        "en_sha256": "bbddf91da59f9b3b902a1f54dc60988ad53ca109e9e4ed8635c0c32e4b71d1e6",
+        "text": "Sweden berada dalam kawasan Schengen. Kewarganegaraan, pasport, hak pemastautin dan tujuan perjalanan menentukan syarat kemasukan. Lawatan singkat biasanya dikira dalam had bersama 90 hari dalam mana-mana tempoh 180 hari, tertakluk kepada keputusan visa dan sempadan. Agensi Migrasi (Migrationsverket) menetapkan SEK 700 sehari sebagai jumlah dana biasa bagi pelawat, dengan pengurangan atau jaminan yang layak. Pemohon visa biasanya memerlukan insurans perubatan perjalanan dengan perlindungan EUR 30,000. Lawatan lebih daripada 90 hari umumnya memerlukan permit pemastautin pelawat. Semak senarai kewarganegaraan rasmi dan perwakilan diplomatik yang berkenaan. Kelulusan sebagai pelawat tidak memberi hak bekerja secara umum. Sejak 10 April 2026, Sistem Masuk/Keluar EU (Entry/Exit System, EES) telah merekodkan cap jari dan imej muka kebanyakan pelancong bukan EU yang tinggal untuk tempoh singkat di sempadan luar Schengen, sama ada dengan atau tanpa visa. Kebenaran perjalanan ETIAS bagi pelancong yang dikecualikan visa belum bermula, dan EU akan mengumumkan tarikh mulanya beberapa bulan lebih awal.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-business": {
+        "en_sha256": "361bd4a2bab9a6d0e28d29637b7a0c9dbcf0b0d1112d0e455aa6cdd791f58d4a",
+        "text": "Lawatan perniagaan singkat boleh merangkumi mesyuarat dan persidangan, dengan bukti tujuan sebenar dan surat jemputan yang sesuai. Terdapat pengecualian permit kerja khusus bagi latihan dalaman yang layak dalam kumpulan syarikat antarabangsa atau tugas yang berkaitan dengan urus niaga perniagaan, sehingga tiga bulan dalam tempoh dua belas bulan bagi kategori tersebut. Pengecualian terhad ini bukan kebenaran menyeluruh untuk bekerja dengan majikan tempatan. Sahkan pengecualian yang tepat dan syarat kemasukan sebelum memulakan kerja.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-search": {
+        "en_sha256": "ee6f995a8306005f6a6812722ea3cc655b4a952f91dd8491154361eb8517325c",
+        "text": "Pemohon berkelayakan tinggi yang berada di luar Sweden boleh memohon permit pemastautin untuk mencari pekerjaan atau meneroka peluang perniagaan. Syaratnya ialah ijazah peringkat sarjana (kitaran kedua, second-cycle) atau lebih tinggi yang layak, dana yang biasanya bersamaan SEK 13,000 sebulan serta tambang pulang, dan insurans kesihatan yang menyeluruh; permit ini paling lama sembilan bulan. Graduan yang layak di Sweden boleh memohon sebelum permit semasa mereka tamat: sehingga satu tahun selepas pengajian sarjana muda/sarjana, atau satu tahun hingga 18 bulan selepas pengajian kedoktoran. Satu pengecualian sempit untuk memohon dari dalam negara meliputi orang yang masuk khusus untuk berjumpa majikan dalam pekerjaan yang kekurangan tenaga kerja dan sangat memerlukan kemahiran mereka. Ia tidak meliputi pelancong yang sekadar mendapat kerja. Dapatkan kebenaran yang berkenaan sebelum bekerja.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-transit": {
+        "en_sha256": "0b0480cbbead3af9e2da1f3ea30b96671393c0b14effb9c84734668705d7d904",
+        "text": "Sesetengah kewarganegaraan memerlukan visa transit lapangan terbang walaupun hanya bersambung di kawasan transit (airside). Kod Visa EU (EU Visa Code) mempunyai pengecualian khusus dan negara anggota boleh mengenakan syarat tambahan. Visa transit lapangan terbang tidak membenarkan kemasukan ke Schengen. Mengambil bagasi selepas imigresen, keluar dari zon transit atau bersambung ke lapangan terbang Schengen lain mungkin memerlukan kebenaran masuk. Sahkan jadual perjalanan, pasport dan dokumen pemastautin atau visa anda dengan perwakilan Sweden dan syarikat penerbangan.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-study": {
+        "en_sha256": "4ba1662981bb44bed6e196e10e50a46b04a3659b85275a146aab033482d26c77",
+        "text": "Untuk pengajian tinggi jangka panjang, pemohon bukan EU/EEA umumnya memerlukan permit pemastautin yang diluluskan sebelum perjalanan, tawaran kemasukan muktamad ke pengajian sepenuh masa di kampus, bayaran yuran pengajian yang berkenaan, dana dan insurans. Syarat sara hidup ialah 18% daripada amaun asas harga (prisbasbelopp) setiap bulan: SEK 10,656 bagi permohonan yang dibuat pada 2026 dan SEK 10,728 bagi permohonan yang dibuat mulai 1 Januari 2027, dengan pengurangan jika makanan atau tempat tinggal disediakan percuma. Permit pengajian peringkat sarjana muda atau sarjana (kitaran pertama atau kedua) yang diputuskan mulai 11 Jun 2026 biasanya mengehadkan kerja kepada 15 jam seminggu semasa semester, dengan pengecualian pada Jun hingga Ogos dan bagi kerja yang layak berkaitan institusi atau kursus. Bagi baki tempoh permit yang sah, had ini juga boleh ditarik balik jika anda telah menamatkan program pengajian tinggi yang bersamaan sekurang-kurangnya dua semester, memiliki ijazah atau sijil tamat pengajian dan tidak memohon permit lain untuk belajar di bawah peringkat kedoktoran. Menamatkan dua semester bagi program yang belum selesai tidak mencukupi. Permit yang lebih awal mengekalkan syarat terdahulu sehingga lanjutan diluluskan. Peraturan kemajuan pengajian dan pelaporan alamat juga telah berubah. Semak program dan syarat sebenar permit anda.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-work": {
+        "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
+        "text": "Pekerja bukan EU/EEA umumnya memerlukan kebenaran untuk pekerjaan itu sebelum mula bekerja, kecuali jika dikecualikan. Laluan pekerja biasa memerlukan kontrak yang ditandatangani, terma mengikut industri atau perjanjian kolektif dan insurans yang disediakan oleh majikan. Majikan biasanya mengiklankan jawatan itu sekurang-kurangnya sepuluh hari di seluruh Sweden, EU/EEA dan Switzerland sebelum menandatangani kontrak dan memulakan permohonan. Permit boleh sah sehingga dua tahun, terhad oleh kontrak dan pasport. Peraturan gaji umum berubah pada 1 Jun 2026; tempoh peralihan bagi pembaharuan permit lama berakhir pada 1 Disember 2026. Bagi permohonan mulai 16 Jun 2026 yang tertakluk kepada syarat baharu, had minimum biasa ialah 90% daripada gaji median (SEK 34,470 sebulan); kumpulan dikecualikan yang layak umumnya memerlukan 75% (SEK 28,725). Gaji lazim mungkin lebih tinggi. Pemetik beri hutan dan pembantu peribadi bagi orang kurang upaya dikecualikan daripada laluan biasa. Semak gaji semasa, pekerjaan, pengecualian yang berkenaan dan peraturan mengikut tarikh. Iklan jawatan kosong sahaja bukan tajaan. Saudara terdekat kepada pemegang permit sebagai pekerja atau orang yang bekerja sendiri diberi permit untuk bekerja selama permit pemastautin mereka sah; ini terpakai kepada orang dewasa dan kepada anak yang mencapai umur 16 tahun atau lebih pada tahun semasa. Peraturan baharu bagi ahli keluarga terpakai mulai 1 Oktober 2026.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-fees": {
+        "en_sha256": "3623bb3face8bba4c67325579851ef9eaf000a2ef66a5cb4d00bbb20194a5628",
+        "text": "Agensi Migrasi menyenaraikan EUR 90 bagi permohonan Schengen biasa untuk orang dewasa, SEK 1,500 bagi permit pemastautin pelawat atau permit pengajian tinggi untuk orang dewasa, dan SEK 2,200 bagi permit pekerja biasa atau permit pencari kerja berkelayakan tinggi dari luar negara. Pengecualian mengikut kewarganegaraan dan program, yuran yang dikurangkan dan caj permit lain mungkin terpakai. Semak tarif transit, caj perkhidmatan dan yuran permohonan semasa perwakilan yang berkenaan. Yuran bagi permohonan yang ditolak umumnya tidak dikembalikan.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-visit": {
+        "en_sha256": "04c5b5879cee171127343a0cc5833b03fa3090133605d96dfe996f53fa9f9555",
+        "text": "Republik Czech berada dalam kawasan Schengen. Warganegara negara dalam senarai visa EU memerlukan visa Schengen untuk tinggal sementara; warganegara negara yang dikecualikan visa tidak memerlukannya. Had biasa ialah 90 hari dalam mana-mana tempoh 180 hari di seluruh kawasan Schengen, bukan 90 hari bagi setiap negara. Undang-undang Czech membenarkan warga asing bekerja hanya dengan kad pekerja, Kad Biru EU atau permit kerja, kecuali jika pengecualian terpakai, jadi lawatan pelancong bukan kebenaran untuk bekerja. Sejak 10 April 2026, Sistem Masuk/Keluar EU (Entry/Exit System, EES) telah merekodkan cap jari dan imej muka kebanyakan pelancong bukan EU yang tinggal untuk tempoh singkat di sempadan luar Schengen, sama ada dengan atau tanpa visa. Kebenaran perjalanan ETIAS bagi pelancong yang dikecualikan visa belum bermula, dan EU akan mengumumkan tarikh mulanya beberapa bulan lebih awal.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-business": {
+        "en_sha256": "2f72a16ef35fd99ff86978f628670a2ba2f61baeb2414005f8278de05098d069",
+        "text": "Sesetengah kerja singkat tidak memerlukan permit jika tempohnya tidak lebih daripada 7 hari berturut-turut atau 30 hari keseluruhannya dalam satu tahun kalendar. Ini meliputi artis persembahan, guru, ahli akademik universiti, saintis yang menghadiri mesyuarat saintifik, murid dan pelajar yang berumur kurang daripada 26 tahun, atlet, dan orang yang menghantar barangan atau memberikan perkhidmatan, memasang barangan, atau melakukan kerja waranti dan pembaikan di bawah kontrak komersial. Kerja berbayar lain untuk majikan Czech memerlukan kad pekerja atau permit kerja.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-search": {
+        "en_sha256": "5b3aa67f8509ed70a1a25a6720f6db9a61deff75460a6827d59db385ed75e0d7",
+        "text": "Undang-undang Czech tidak mempunyai visa pencari kerja umum. Graduan yang pernah memegang permit pemastautin jangka panjang untuk pengajian universiti boleh memohon, selepas tamat pengajian, permit pemastautin jangka panjang untuk mencari kerja atau memulakan perniagaan, yang dikeluarkan selama 9 bulan. Graduan sekolah menengah, kolej (vyšší odborná škola) atau universiti Czech tidak memerlukan permit kerja atau kad pekerja.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-transit": {
+        "en_sha256": "8f300f2e64555af8b34c4c746b3d07b89dc79020b42db840af6286d44f4e3007",
+        "text": "Hanya kewarganegaraan dalam senarai bersama EU memerlukan visa transit lapangan terbang, tetapi negara Schengen boleh menambah kewarganegaraan lain. Jika anda keluar dari kawasan transit antarabangsa, contohnya untuk mengambil bagasi atau terbang ke lapangan terbang Schengen lain, anda mesti memenuhi peraturan kemasukan Schengen bagi kewarganegaraan anda, yang mungkin bermakna visa Schengen. Semak dengan syarikat penerbangan dan kedutaan Czech sebelum terbang.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-study": {
+        "en_sha256": "025aaaaa81dfd7b358ca8e8fa061529aa79ded5bcd8035a28c9317f273cbfb6f",
+        "text": "Pengajian dalam program universiti yang diakreditasi dikira sebagai tujuan pengajian bagi visa jangka panjang atau permit pemastautin. Pelajar universiti sepenuh masa, dan pelajar sepenuh masa (kelas siang) di sekolah menengah, konservatori dan kolej, boleh bekerja tanpa permit kerja atau kad pekerja, termasuk semasa cuti sekolah. Selepas tamat pengajian, anda juga tidak memerlukan permit.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-work": {
+        "en_sha256": "49c357d452ecbea044c2a292b4b33421dc5b3dfe16896db28ba442cce7ca94b7",
+        "text": "Laluan biasa ialah kad pekerja (zaměstnanecká karta), yang dipohon di kedutaan Czech untuk jawatan yang disenaraikan dalam daftar pusat kekosongan jawatan yang dibuka kepada pemegang kad pekerja. Kontrak mesti membayar sekurang-kurangnya gaji minimum bulanan untuk sekurang-kurangnya 15 jam seminggu. Kad ini sah selama tempoh kontrak, sehingga 2 tahun. Dalam kebanyakan kes, anda hanya boleh menukar majikan selepas 6 bulan, dan anda mesti memaklumkan Kementerian Dalam Negeri sekurang-kurangnya 30 hari lebih awal. Kerajaan mengehadkan bilangan permohonan kad pekerja di setiap kedutaan, jadi semak had di tempat anda akan memohon. Sebagai contoh, di kedutaan di Hanoi, hadnya ialah 200 setahun, semuanya dikhaskan untuk program Kakitangan Utama dan Saintifik (Klíčový a vědecký personál / Key and Scientific Personnel). Warganegara negara EU dan Switzerland umumnya tidak memerlukan permit kerja; laluan di atas adalah untuk warganegara lain. Ahli keluarga yang memegang permit pemastautin jangka panjang untuk penyatuan semula keluarga dengan warga asing yang memegang permit pemastautin tetap atau permit pemastautin jangka panjang yang sah, seperti kad pekerja, tidak memerlukan permit kerja atau kad pekerja sendiri (seksyen 98(l) Akta Pekerjaan).",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-fees": {
+        "en_sha256": "5642c3c8a3597c991f1e01f3f482a49a7c79ac15ce7332fc43f8ccce61624b60",
+        "text": "Di kedutaan Czech, permohonan visa jangka panjang berharga 2,500 Kč, atau 5,000 Kč untuk perniagaan, dan permohonan kad pekerja berharga 5,000 Kč. Tempahan janji temu untuk permohonan visa jangka panjang atau pemastautin berharga 1,000 Kč. Permohonan permit pemastautin yang dibuat di Republik Czech berharga 2,500 Kč. Yuran visa Schengen biasa bagi orang dewasa di bawah Kod Visa EU (EU Visa Code) ialah EUR 90.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-visit": {
+        "en_sha256": "50f9c37b7e88658566aedc1ccdd61dd82552ce205e14ab80eb231ce6589f05a5",
+        "text": "Belgium berada dalam kawasan Schengen. Warganegara negara dalam senarai visa EU memerlukan visa Schengen (jenis C) untuk tinggal sementara sehingga 90 hari dalam mana-mana tempoh 180 hari, dikira di seluruh kawasan Schengen; warganegara negara yang dikecualikan visa boleh tinggal untuk tempoh yang sama tanpa visa. Mohon kepada Belgium hanya jika ia destinasi utama anda. Isi borang dalam talian, kemudian buat temu janji dan mohon sendiri di tempat perwakilan Belgium bagi negara anda menerima permohonan, selalunya pusat visa yang dikendalikan oleh VFS. Sesetengah pemohon juga dipanggil untuk temu duga di kedutaan atau konsulat. Tinggal sementara tidak membenarkan kerja berbayar. Sejak 10 April 2026, Sistem Masuk/Keluar EU (Entry/Exit System, EES) telah merekodkan cap jari dan imej muka kebanyakan pelancong bukan EU yang tinggal untuk tempoh singkat di sempadan luar Schengen, sama ada dengan atau tanpa visa. Kebenaran perjalanan ETIAS bagi pelancong yang dikecualikan visa belum bermula, dan EU akan mengumumkan tarikh mulanya beberapa bulan lebih awal.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-business": {
+        "en_sha256": "16c6d4cde2f15cc69f91b78c625c1d73ac23a6ddc423a179c8da2fe05541e69c",
+        "text": "Jika kewarganegaraan anda memerlukan visa Schengen, mohon visa perniagaan untuk mesyuarat, pameran dan kongres. Anda memerlukan surat jemputan daripada syarikat Belgium yang menyatakan tujuan, tarikh dan siapa yang membayar perjalanan dan penginapan, surat daripada majikan anda di negara asal bersama bukti perniagaannya, dan bukti urusan terdahulu dengan syarikat Belgium itu. Anda juga memerlukan penyata bank sekurang-kurangnya 3 bulan dan insurans perjalanan sekurang-kurangnya EUR 30,000. Mohon sekurang-kurangnya 3 minggu, dan tidak lebih daripada 6 bulan, sebelum anda bertolak. Kerja berbayar biasanya memerlukan kebenaran kerja daripada Wilayah (arbeidsvergunning / autorisation de travail). Hanya sesetengah tugasan singkat sehingga 90 hari dikecualikan, jadi syarikat tuan rumah patut menyemak terlebih dahulu.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-search": {
+        "en_sha256": "72532efe6b26b6705231a31aa1de1091be8d2245f98478705db3cece59b041b1",
+        "text": "Senarai visa kedutaan tidak mempunyai visa pencari kerja, dan visa tinggal sementara tidak membenarkan kerja. Anda boleh menghadiri temu duga atau mesyuarat dengan visa Schengen, tetapi majikan mesti mendapatkan kebenaran kerja sebelum anda mula bekerja. Selepas tamat pengajian di institusi pengajian tinggi Belgium, anda boleh meminta lanjutan tempoh tinggal sehingga 12 bulan untuk mencari kerja atau menubuhkan perniagaan, dengan matlamat mendapatkan permit pemastautin sebagai pekerja atau orang yang bekerja sendiri.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-transit": {
+        "en_sha256": "b1efcf65de93b1b5349d6d6e771e6ac91db870e344b24c6c36a1629220671cbb",
+        "text": "Belgium menggunakan peraturan visa transit lapangan terbang EU. Hanya kewarganegaraan dalam senarai bersama EU memerlukan visa transit lapangan terbang, tetapi negara Schengen boleh menambah kewarganegaraan lain, jadi semak dengan kedutaan atau syarikat penerbangan anda sebelum terbang. Visa transit lapangan terbang hanya membenarkan anda berada di kawasan transit antarabangsa. Jika anda keluar darinya, contohnya untuk menukar lapangan terbang atau mengambil bagasi, anda mesti memenuhi peraturan kemasukan Schengen bagi kewarganegaraan anda, yang mungkin bermakna visa Schengen.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-study": {
+        "en_sha256": "1f9a340b52500ef4d8e7b1227d60bfb59e5d36c5e0c8258d3fcc79d68102adf1",
+        "text": "Pengajian lebih daripada 90 hari memerlukan visa jangka panjang (jenis D). Bagi universiti atau kolej universiti (haute école / hogeschool) yang diiktiraf, anda memerlukan bukti pendaftaran atau tawaran kemasukan, diploma anda, dan bukti dana: biasiswa, akaun yang dibekukan, atau aku janji yang ditandatangani oleh penjamin (lampiran 32). Anda juga memerlukan insurans kesihatan sekurang-kurangnya EUR 30,000 untuk 3 bulan pertama, laporan pemeriksaan perubatan daripada doktor yang diiktiraf oleh kedutaan, dan, mulai umur 18 tahun, sijil rekod jenayah yang berusia kurang daripada 6 bulan, diterjemah dan disahkan. Pasport anda mesti sah sekurang-kurangnya 12 bulan selepas tempoh tinggal yang dirancang. Pelajar boleh bekerja sehingga 20 jam seminggu semasa penggal, dan tanpa had mingguan semasa cuti sekolah, selagi kerja tidak mengganggu pengajian.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-work": {
+        "en_sha256": "af1055ee996ef6b148375f150b36a49e55dfee37c07a12071dcb40e964904a14",
+        "text": "Untuk kerja lebih daripada 90 hari, majikan memohon kepada Wilayah (Region) tempat anda akan bekerja terutamanya untuk permit tunggal (permis unique / gecombineerde vergunning), yang meliputi kedua-dua kerja dan pemastautin. Sejak 4 Mei 2026, permohonan ini dibuat melalui portal sehenti persekutuan. Sesetengah tugasan singkat sehingga 90 hari, dan orang yang status pemastautinnya sudah membenarkan kerja, dikecualikan. Mohon visa jangka panjang hanya selepas permit kerja dan pemastautin diluluskan, bersama salinan keputusan (lampiran 46 atau 47). Pasport anda mesti sah sekurang-kurangnya 12 bulan selepas tempoh tinggal anda. Dalam tempoh 8 hari selepas tiba, daftar di pejabat perbandaran (commune / gemeente) tempat anda tinggal. Pemegang Kad Biru EU, pekerja pindahan dalaman syarikat, penyelidik dan orang yang bekerja sendiri mengikuti laluan lain. Orang yang diterima masuk melalui penyatuan semula keluarga termasuk dalam golongan yang dokumen pemastautinnya membenarkan mereka bekerja tanpa kebenaran kerja Wilayah (Dekri Diraja 2 September 2018, arrêté royal / koninklijk besluit); mereka mendapatkan dokumen itu dari pejabat perbandaran (commune / gemeente).",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-fees": {
+        "en_sha256": "a05e35d7176502d51f1352b3eaa1cd1edd224016c2b960db97e83407a4e6aa4c",
+        "text": "Yuran visa Schengen biasa ialah EUR 90, atau EUR 45 bagi kanak-kanak berumur 6 hingga 12 tahun, dan perwakilan boleh mengenakannya dalam mata wang tempatan; Kedutaan Belgium di Hanoi, sebagai contoh, menyenaraikan amaun ini mulai 1 Oktober 2026. Kanak-kanak di bawah 6 tahun tidak membayar apa-apa. Di kedutaan itu, visa jangka panjang berharga EUR 250, dan pemegang biasiswa daripada organisasi Belgium atau antarabangsa tidak membayar apa-apa. Banyak permohonan jangka panjang juga memerlukan bayaran berasingan yang dibayar kepada Pejabat Hal Ehwal Warga Asing (Office des étrangers / Dienst Vreemdelingenzaken) di Belgium, dengan bukti bayaran disertakan dalam permohonan. Kedua-dua yuran tidak dikembalikan jika visa ditolak. Semak amaun semasa sebelum membayar.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-visit": {
+        "en_sha256": "81d3a54aa18c874cc03c7e54b2eb2d49ebaeb51d9d1e01c47e13066ececd4b55",
+        "text": "Pelawat biasanya memerlukan kebenaran B-2 atau B-1/B-2, atau pengecualian visa yang berkenaan. Pemegang pasport Program Pengecualian Visa (Visa Waiver Program) yang layak boleh melawat sehingga 90 hari dengan ESTA yang diluluskan; sejarah perjalanan dan dwikewarganegaraan boleh menjejaskan kelayakan. Warganegara Kanada dan Bermuda mempunyai pengecualian berasingan. Bagi kemasukan dengan status B, tarikh pada rekod kemasukan (I-94) menentukan tempoh tinggal, bukan tarikh tamat visa. Sekatan mengikut kewarganegaraan dan dokumen di bawah Proklamasi Presiden 10998, berkuat kuasa 1 Januari 2026, boleh menghalang pengeluaran visa atau kemasukan, dengan pengecualian yang terhad. Semak notis sekatan rasmi dan konsulat sebelum membuat tempahan.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-business": {
+        "en_sha256": "369ca01f7ff4c891f21324d090e1ce8af4559bc99b0d28d5ebc5555c71165336",
+        "text": "Status B-1 dan perjalanan perniagaan yang layak di bawah Program Pengecualian Visa membenarkan aktiviti seperti konsultasi perniagaan, rundingan dan mesyuarat profesional, tetapi bukan pekerjaan produktif biasa di Amerika Syarikat. Satu pengecualian sempit mungkin terpakai bagi aktiviti pakar tertentu; sahkan bahawa aktiviti yang dirancang sesuai dengan panduan rasmi B-1 dan status kemasukan anda. Visa perniagaan tidak memberikan kebenaran bekerja di dalam negara.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-search": {
+        "en_sha256": "8cf54cd47cb65133d08b7565c727cbf328973496c9121c6991535f98f7e8bab0",
+        "text": "Panduan USCIS tentang status B-1/B-2 menyatakan bahawa mencari kerja dan menghadiri temu duga ialah aktiviti yang dibenarkan. Ini tidak membenarkan anda mula bekerja dan tidak menjamin kemasukan pertama atau pertukaran status. Nyatakan tujuan perjalanan dengan tepat. Sebelum pekerjaan biasa bermula, petisyen dan pertukaran status yang diperlukan mesti diluluskan dan berkuat kuasa, atau pemohon mesti keluar dan masuk semula dalam klasifikasi yang membenarkan kerja. Pelawat Program Pengecualian Visa umumnya tidak boleh melanjutkan atau menukar status; jangan anggap prosedur status B terpakai kepada mereka. Semak sekatan mengikut kewarganegaraan dan tanya konsulat tentang kes anda.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-transit": {
+        "en_sha256": "9a213ab2e7921482a3cde3b841ac4908f8aa2731c9f9618848a982e439712552",
+        "text": "Pengembara antarabangsa yang transit melalui Amerika Syarikat umumnya memerlukan kebenaran masuk yang sesuai walaupun untuk transit. Visa C meliputi perjalanan terus ke destinasi seterusnya yang layak, bukan lawatan pelancong atau kerja. Visa B yang sah, kemasukan ESTA/Pengecualian Visa yang layak atau pengecualian kewarganegaraan mungkin mencukupi dalam sesetengah kes. Warganegara Kanada dan Bermuda umumnya mempunyai pengecualian visa transit. Syarat kemasukan sebenar dan jadual perjalanan seterusnya menentukan tempoh tinggal; semak dengan syarikat penerbangan dan konsulat sebelum terbang.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-study": {
+        "en_sha256": "5e942e66fac3fa5969ae67dbf7cac60532b7d172ee6acbcbe0efcb66ebfa371f",
+        "text": "Pengajian akademik sepenuh masa biasanya memerlukan status F; pengajian vokasional umumnya menggunakan status M. Sekolah yang diluluskan mengeluarkan Borang I-20 selepas pendaftaran SEVIS yang diperlukan. Kemasukan dan status berterusan menentukan tempoh tinggal yang dibenarkan. Pelajar F-1 yang layak boleh bekerja di kampus di bawah kebenaran sekolah dan had yang berkenaan, biasanya sehingga 20 jam seminggu semasa kelas; pekerjaan di luar kampus memerlukan kebenaran khusus seperti CPT atau OPT. Kerja bagi M-1 lebih terhad. Jangan bergantung pada visa pelawat untuk pengajian ijazah atau pekerjaan tanpa had. Sahkan apa-apa sekatan kewarganegaraan sebelum memohon.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-work": {
+        "en_sha256": "93496497168b9655f7bd1c20291a1f0661b9eaf762706a0e27ce5f4c952e23c4",
+        "text": "Pemohon yang belum mempunyai hak bekerja di A.S. memerlukan klasifikasi yang membenarkan pekerjaan atau kebenaran lain yang berkenaan. Banyak laluan sementara yang ditaja majikan (contohnya H atau L) memerlukan majikan mendapatkan apa-apa pensijilan buruh (labor certification) atau kelulusan syarat buruh (LCA) yang diperlukan dan memfailkan petisyen dengan USCIS sebelum pekerja memohon visa. Syarat berbeza mengikut kategori, kewarganegaraan, majikan dan pekerjaan; kategori tertentu mempunyai sekatan atau caj tambahan. Klasifikasi yang diluluskan dan rekod kemasukan menentukan tempoh dan kerja yang dibenarkan. Jangan mula bekerja hanya kerana petisyen telah difailkan atau jawatan kosong telah diiklankan. Semak arahan konsulat dan USCIS bagi kategori tertentu. Ahli keluarga tidak berkongsi hak bekerja pekerja secara automatik. Pasangan L-2 dibenarkan bekerja berdasarkan status mereka, dan I-94 yang menunjukkan L-2S ialah bukti yang diterima. Status H-4 sahaja tidak membenarkan kerja; pasangan H-4 kepada pekerja H-1B boleh memohon dokumen kebenaran pekerjaan (EAD) hanya jika pekerja H-1B itu mempunyai petisyen imigran yang diluluskan (Borang I-140) atau lanjutan tempoh tinggal H-1B di bawah AC21.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-fees": {
+        "en_sha256": "0c79e09d6bbed1fd9316e9061802882622738735f536d6dafa39e8de3c8fa793",
+        "text": "Jabatan Negara menyenaraikan caj pemprosesan permohonan visa standard yang tidak dikembalikan sebanyak USD 185 bagi visa B, C-1 dan F/M dan USD 205 bagi banyak kelas visa pekerja sementara berasaskan petisyen. Ini ialah yuran pemprosesan konsular, bukan jumlah kos keseluruhan. Caj ESTA, SEVIS, petisyen, timbal balik, bon atau caj khusus kategori lain mungkin terpakai. Semak jadual yuran rasmi semasa dan arahan konsulat sebelum membayar; jangan sekali-kali membayar sesiapa yang menjanjikan kelulusan.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      }
+    },
+    "de": {
+      "se-visit": {
+        "en_sha256": "bbddf91da59f9b3b902a1f54dc60988ad53ca109e9e4ed8635c0c32e4b71d1e6",
+        "text": "Schweden gehört zum Schengen-Raum. Staatsangehörigkeit, Reisepass, Aufenthaltsrechte und Reisezweck bestimmen die Einreisevoraussetzungen. Kurze Besuche zählen in der Regel zu den gemeinsamen 90 Tagen innerhalb eines beliebigen Zeitraums von 180 Tagen, vorbehaltlich der Visum- und Grenzentscheidung. Die Migrationsbehörde (Migrationsverket) nennt 700 SEK pro Tag als üblichen Betrag an Mitteln für Besucher, mit möglichen Ermäßigungen oder Garantien. Visumantragsteller benötigen in der Regel eine Reisekrankenversicherung mit einer Deckung von 30.000 EUR. Besuche von mehr als 90 Tagen erfordern im Allgemeinen eine Aufenthaltserlaubnis für Besucher. Prüfen Sie die amtliche Liste der Staatsangehörigkeiten und die zuständige Auslandsvertretung. Eine Besuchserlaubnis gibt kein allgemeines Recht zu arbeiten. Seit dem 10. April 2026 erfasst das Einreise-/Ausreisesystem der EU (Entry/Exit System, EES) an den Schengen-Außengrenzen Fingerabdrücke und ein Gesichtsbild der meisten Kurzzeitreisenden aus Nicht-EU-Staaten, mit oder ohne Visum. Die ETIAS-Reisegenehmigung für visumfreie Reisende ist noch nicht in Betrieb; die EU wird ihren Starttermin Monate im Voraus bekannt geben.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-business": {
+        "en_sha256": "361bd4a2bab9a6d0e28d29637b7a0c9dbcf0b0d1112d0e455aa6cdd791f58d4a",
+        "text": "Kurze Geschäftsreisen können Besprechungen und Konferenzen umfassen, mit Nachweisen über den tatsächlichen Zweck und einer passenden Einladung. Für bestimmte interne Schulungen in einem internationalen Konzern oder für Aufgaben im Zusammenhang mit einem Geschäftsabschluss gibt es besondere Befreiungen von der Arbeitserlaubnis, für diese Fallgruppen bis zu drei Monate innerhalb von zwölf Monaten. Diese begrenzten Ausnahmen sind keine pauschale Erlaubnis für eine Beschäftigung vor Ort. Prüfen Sie die genaue Befreiung und die Einreisevoraussetzungen, bevor Sie eine Arbeit aufnehmen.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-search": {
+        "en_sha256": "ee6f995a8306005f6a6812722ea3cc655b4a952f91dd8491154361eb8517325c",
+        "text": "Hochqualifizierte Antragsteller außerhalb Schwedens können eine Aufenthaltserlaubnis zur Arbeitssuche oder zur Prüfung einer Unternehmensgründung beantragen. Voraussetzung sind ein anerkannter Abschluss auf Master-Niveau (zweiter Studienzyklus, second-cycle) oder höher, Mittel in der Regel in Höhe von 13.000 SEK pro Monat zuzüglich der Kosten für die Rückreise und eine umfassende Krankenversicherung; die Erlaubnis gilt höchstens neun Monate. Berechtigte Absolventen in Schweden können vor Ablauf ihrer aktuellen Erlaubnis einen Antrag stellen: bis zu einem Jahr nach einem Bachelor- oder Masterstudium oder ein Jahr bis 18 Monate nach einer Promotion. Eine eng begrenzte Ausnahme für Anträge im Inland gilt für Personen, die gezielt eingereist sind, um einen Arbeitgeber in einem Mangelberuf zu treffen, der dringend ihre Fähigkeiten braucht. Sie gilt nicht für Touristen, die lediglich eine Stelle gefunden haben. Holen Sie die erforderliche Genehmigung ein, bevor Sie arbeiten.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-transit": {
+        "en_sha256": "0b0480cbbead3af9e2da1f3ea30b96671393c0b14effb9c84734668705d7d904",
+        "text": "Für manche Staatsangehörigkeiten ist ein Flughafentransitvisum auch bei einer Umsteigeverbindung im Transitbereich erforderlich. Der EU-Visakodex (EU Visa Code) enthält bestimmte Befreiungen, und Mitgliedstaaten können zusätzliche Anforderungen festlegen. Ein Flughafentransitvisum berechtigt nicht zur Einreise in den Schengen-Raum. Wer nach der Passkontrolle Gepäck abholt, den Transitbereich verlässt oder zu einem anderen Schengen-Flughafen weiterfliegt, benötigt möglicherweise eine Einreiseerlaubnis. Klären Sie Reiseroute, Pass sowie Aufenthalts- oder Visumdokumente mit der schwedischen Auslandsvertretung und der Fluggesellschaft.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-study": {
+        "en_sha256": "4ba1662981bb44bed6e196e10e50a46b04a3659b85275a146aab033482d26c77",
+        "text": "Für ein längeres Hochschulstudium benötigen Antragsteller aus Nicht-EU/EWR-Staaten im Allgemeinen eine vor der Reise erteilte Aufenthaltserlaubnis, eine endgültige Zulassung zu einem Vollzeit-Präsenzstudium, die Zahlung anfallender Studiengebühren, ausreichende Mittel und eine Versicherung. Der Unterhaltsbedarf beträgt monatlich 18 % des Preisbasisbetrags (prisbasbelopp): 10.656 SEK für Anträge im Jahr 2026 und 10.728 SEK für Anträge ab dem 1. Januar 2027, mit Abzügen bei kostenloser Verpflegung oder Unterkunft. Aufenthaltserlaubnisse für ein Studium auf Bachelor- oder Master-Niveau (erster oder zweiter Studienzyklus), über die ab dem 11. Juni 2026 entschieden wurde, begrenzen die Arbeit in der Regel auf 15 Stunden pro Woche während des Semesters, mit Ausnahmen von Juni bis August und für berechtigte Tätigkeiten mit Bezug zur Hochschule oder zum Studiengang. Für die restliche Laufzeit einer gültigen Erlaubnis kann die Grenze auch entfallen, wenn Sie einen Hochschulstudiengang im Umfang von mindestens zwei Semestern abgeschlossen haben, einen Abschluss oder ein Abschlusszeugnis besitzen und keine weitere Erlaubnis für ein Studium unterhalb der Promotionsebene beantragen. Zwei absolvierte Semester eines nicht abgeschlossenen Studiengangs reichen nicht aus. Frühere Erlaubnisse behalten die bisherigen Bedingungen, bis eine Verlängerung erteilt wird. Auch die Regeln zu Studienfortschritt und Adressmeldung haben sich geändert. Prüfen Sie den Studiengang und die tatsächlichen Bedingungen Ihrer Erlaubnis.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-work": {
+        "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
+        "text": "Arbeitskräfte aus Nicht-EU/EWR-Staaten benötigen im Allgemeinen vor Arbeitsbeginn eine Erlaubnis für die Beschäftigung, sofern sie nicht befreit sind. Der übliche Weg für Arbeitnehmer erfordert einen unterzeichneten Vertrag, branchenübliche oder tarifvertragliche Bedingungen und eine Versicherung durch den Arbeitgeber. Arbeitgeber schreiben die Stelle in der Regel mindestens zehn Tage in Schweden, der EU/dem EWR und der Schweiz aus, bevor sie unterzeichnen und den Antrag einleiten. Eine Erlaubnis kann bis zu zwei Jahre gelten, begrenzt durch Vertrag und Reisepass. Die allgemeine Gehaltsregel hat sich am 1. Juni 2026 geändert; der Übergang für die Verlängerung älterer Erlaubnisse endete am 1. Dezember 2026. Für Anträge ab dem 16. Juni 2026, die unter die neue Anforderung fallen, liegt die übliche Untergrenze bei 90 % des Medianlohns (34.470 SEK monatlich); berechtigte ausgenommene Gruppen benötigen im Allgemeinen 75 % (28.725 SEK). Das branchenübliche Gehalt kann höher sein. Waldbeerenpflücker sowie persönliche Assistentinnen und Assistenten für Menschen mit Behinderung sind vom regulären Weg ausgeschlossen. Prüfen Sie das aktuelle Gehalt, den Beruf, geltende Ausnahmen und datumsabhängige Regeln. Eine Stellenanzeige allein ist keine Unterstützung durch einen Arbeitgeber (Sponsoring). Nahe Angehörige einer Person mit einer Erlaubnis als Arbeitnehmer oder Selbstständiger erhalten eine Arbeitserlaubnis für die Dauer ihrer Aufenthaltserlaubnis; dies gilt für Erwachsene und für Kinder, die im laufenden Jahr mindestens 16 Jahre alt werden. Neue Regeln für Familienangehörige gelten ab dem 1. Oktober 2026.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-fees": {
+        "en_sha256": "3623bb3face8bba4c67325579851ef9eaf000a2ef66a5cb4d00bbb20194a5628",
+        "text": "Die Migrationsbehörde nennt 90 EUR für einen regulären Schengen-Antrag von Erwachsenen, 1.500 SEK für eine Aufenthaltserlaubnis für Besucher oder für ein Hochschulstudium von Erwachsenen und 2.200 SEK für die reguläre Arbeitserlaubnis oder die Erlaubnis zur Arbeitssuche für Hochqualifizierte aus dem Ausland. Befreiungen nach Staatsangehörigkeit oder Programm, ermäßigte Gebühren und andere Gebühren für Erlaubnisse können gelten. Prüfen Sie den Transittarif und die Servicegebühren der zuständigen Auslandsvertretung sowie die aktuelle Antragsgebühr. Bei Ablehnung wird die Gebühr in der Regel nicht erstattet.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-visit": {
+        "en_sha256": "04c5b5879cee171127343a0cc5833b03fa3090133605d96dfe996f53fa9f9555",
+        "text": "Die Tschechische Republik gehört zum Schengen-Raum. Staatsangehörige von Ländern auf der EU-Visumliste benötigen für einen Kurzaufenthalt ein Schengen-Visum; Staatsangehörige visumfreier Länder nicht. Die übliche Grenze sind 90 Tage innerhalb eines beliebigen Zeitraums von 180 Tagen im gesamten Schengen-Raum, nicht 90 Tage pro Land. Nach tschechischem Recht darf ein Ausländer nur mit einer Arbeitnehmerkarte, einer Blauen Karte EU oder einer Arbeitserlaubnis arbeiten, sofern keine Befreiung gilt; ein touristischer Aufenthalt ist daher keine Erlaubnis zu arbeiten. Seit dem 10. April 2026 erfasst das Einreise-/Ausreisesystem der EU (Entry/Exit System, EES) an den Schengen-Außengrenzen Fingerabdrücke und ein Gesichtsbild der meisten Kurzzeitreisenden aus Nicht-EU-Staaten, mit oder ohne Visum. Die ETIAS-Reisegenehmigung für visumfreie Reisende ist noch nicht in Betrieb; die EU wird ihren Starttermin Monate im Voraus bekannt geben.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-business": {
+        "en_sha256": "2f72a16ef35fd99ff86978f628670a2ba2f61baeb2414005f8278de05098d069",
+        "text": "Manche kurze Tätigkeiten benötigen keine Erlaubnis, wenn sie nicht länger als 7 aufeinanderfolgende Tage oder insgesamt 30 Tage im Kalenderjahr dauern. Das gilt für darstellende Künstler, Lehrkräfte, Hochschulwissenschaftler, Wissenschaftler, die an einer wissenschaftlichen Tagung teilnehmen, Schüler und Studierende unter 26 Jahren, Sportler sowie Personen, die im Rahmen eines Geschäftsvertrags Waren liefern oder Dienstleistungen erbringen, Waren montieren oder Garantie- und Reparaturarbeiten ausführen. Andere bezahlte Arbeit für einen tschechischen Arbeitgeber erfordert eine Arbeitnehmerkarte oder eine Arbeitserlaubnis.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-search": {
+        "en_sha256": "5b3aa67f8509ed70a1a25a6720f6db9a61deff75460a6827d59db385ed75e0d7",
+        "text": "Das tschechische Recht kennt kein allgemeines Visum zur Arbeitssuche. Ein Absolvent, der eine langfristige Aufenthaltserlaubnis für ein Hochschulstudium hatte, kann nach dem Abschluss eine langfristige Aufenthaltserlaubnis zur Arbeitssuche oder Unternehmensgründung beantragen, die für 9 Monate erteilt wird. Absolventen einer tschechischen Sekundarschule, höheren Fachschule (vyšší odborná škola) oder Hochschule benötigen keine Arbeitserlaubnis oder Arbeitnehmerkarte.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-transit": {
+        "en_sha256": "8f300f2e64555af8b34c4c746b3d07b89dc79020b42db840af6286d44f4e3007",
+        "text": "Nur Staatsangehörige, die auf der gemeinsamen EU-Liste stehen, benötigen ein Flughafentransitvisum, doch ein Schengen-Staat kann weitere Staatsangehörigkeiten hinzufügen. Wenn Sie den internationalen Transitbereich verlassen, zum Beispiel um Gepäck abzuholen oder zu einem anderen Schengen-Flughafen weiterzufliegen, müssen Sie die Schengen-Einreiseregeln für Ihre Staatsangehörigkeit erfüllen, was ein Schengen-Visum bedeuten kann. Klären Sie dies vor dem Flug mit Ihrer Fluggesellschaft und der tschechischen Botschaft.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-study": {
+        "en_sha256": "025aaaaa81dfd7b358ca8e8fa061529aa79ded5bcd8035a28c9317f273cbfb6f",
+        "text": "Ein Studium in einem akkreditierten Hochschulstudiengang gilt als Studienzweck für ein langfristiges Visum oder eine Aufenthaltserlaubnis. Vollzeitstudierende an Hochschulen sowie Schülerinnen und Schüler und Studierende in der Tagesform (Vollzeit) an Sekundarschulen, Konservatorien und höheren Fachschulen dürfen ohne Arbeitserlaubnis oder Arbeitnehmerkarte arbeiten, auch in den Schulferien. Nach dem Abschluss benötigen Sie ebenfalls keine Erlaubnis.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-work": {
+        "en_sha256": "49c357d452ecbea044c2a292b4b33421dc5b3dfe16896db28ba442cce7ca94b7",
+        "text": "Der übliche Weg ist die Arbeitnehmerkarte (zaměstnanecká karta), die bei der tschechischen Botschaft für eine Stelle beantragt wird, die im zentralen Register der für Inhaber von Arbeitnehmerkarten offenen Stellen aufgeführt ist. Der Vertrag muss für mindestens 15 Wochenstunden mindestens den monatlichen Mindestlohn zahlen. Die Karte gilt so lange wie der Vertrag, höchstens 2 Jahre. In den meisten Fällen dürfen Sie den Arbeitgeber erst nach 6 Monaten wechseln und müssen dies dem Innenministerium mindestens 30 Tage vorher mitteilen. Die Regierung begrenzt die Zahl der Anträge auf Arbeitnehmerkarten bei jeder Botschaft; prüfen Sie daher das Kontingent dort, wo Sie den Antrag stellen würden. Bei der Botschaft in Hanoi zum Beispiel beträgt das Kontingent 200 pro Jahr, die alle für das Programm für Schlüssel- und wissenschaftliches Personal (Klíčový a vědecký personál / Key and Scientific Personnel) reserviert sind. Bürger von EU-Staaten und der Schweiz benötigen im Allgemeinen keine Arbeitserlaubnis; der obige Weg gilt für andere Staatsangehörige. Ein Familienangehöriger mit einer langfristigen Aufenthaltserlaubnis zur Familienzusammenführung mit einem Ausländer, der eine Erlaubnis zum Daueraufenthalt oder eine gültige langfristige Aufenthaltserlaubnis wie eine Arbeitnehmerkarte besitzt, benötigt keine eigene Arbeitserlaubnis oder Arbeitnehmerkarte (§ 98 Buchst. l des Beschäftigungsgesetzes, zákon o zaměstnanosti).",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-fees": {
+        "en_sha256": "5642c3c8a3597c991f1e01f3f482a49a7c79ac15ce7332fc43f8ccce61624b60",
+        "text": "Bei einer tschechischen Botschaft kostet der Antrag auf ein langfristiges Visum 2.500 Kč, für geschäftliche Zwecke 5.000 Kč, und der Antrag auf eine Arbeitnehmerkarte 5.000 Kč. Die Terminbuchung für einen Antrag auf ein langfristiges Visum oder einen Aufenthaltstitel kostet 1.000 Kč. Ein in der Tschechischen Republik gestellter Antrag auf eine Aufenthaltserlaubnis kostet 2.500 Kč. Die übliche Schengen-Visumgebühr für Erwachsene nach dem EU-Visakodex (EU Visa Code) beträgt 90 EUR.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-visit": {
+        "en_sha256": "50f9c37b7e88658566aedc1ccdd61dd82552ce205e14ab80eb231ce6589f05a5",
+        "text": "Belgien gehört zum Schengen-Raum. Staatsangehörige von Ländern auf der EU-Visumliste benötigen für einen Kurzaufenthalt von bis zu 90 Tagen innerhalb eines beliebigen Zeitraums von 180 Tagen, gerechnet über den gesamten Schengen-Raum, ein Schengen-Visum (Typ C); Staatsangehörige visumfreier Länder können für denselben Zeitraum ohne Visum bleiben. Beantragen Sie das Visum nur dann bei Belgien, wenn es Ihr Hauptreiseziel ist. Füllen Sie das Online-Formular aus, buchen Sie dann einen Termin und stellen Sie den Antrag persönlich dort, wo die belgische Vertretung für Ihr Land Anträge annimmt, oft in einem von VFS betriebenen Visumzentrum. Manche Antragsteller werden zusätzlich zu einem Gespräch in die Botschaft oder das Konsulat geladen. Ein Kurzaufenthalt erlaubt keine bezahlte Arbeit. Seit dem 10. April 2026 erfasst das Einreise-/Ausreisesystem der EU (Entry/Exit System, EES) an den Schengen-Außengrenzen Fingerabdrücke und ein Gesichtsbild der meisten Kurzzeitreisenden aus Nicht-EU-Staaten, mit oder ohne Visum. Die ETIAS-Reisegenehmigung für visumfreie Reisende ist noch nicht in Betrieb; die EU wird ihren Starttermin Monate im Voraus bekannt geben.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-business": {
+        "en_sha256": "16c6d4cde2f15cc69f91b78c625c1d73ac23a6ddc423a179c8da2fe05541e69c",
+        "text": "Wenn Sie aufgrund Ihrer Staatsangehörigkeit ein Schengen-Visum benötigen, beantragen Sie für Besprechungen, Messen und Kongresse ein Geschäftsvisum. Sie benötigen eine Einladung des belgischen Unternehmens mit Angaben zu Zweck, Daten und dazu, wer Reise und Unterkunft bezahlt, ein Schreiben Ihres Arbeitgebers im Heimatland mit einem Nachweis über dessen Geschäftstätigkeit sowie Nachweise über frühere Geschäftsbeziehungen mit dem belgischen Unternehmen. Außerdem benötigen Sie Kontoauszüge über mindestens 3 Monate und eine Reiseversicherung über mindestens 30.000 EUR. Stellen Sie den Antrag mindestens 3 Wochen und höchstens 6 Monate vor der Reise. Bezahlte Arbeit erfordert in der Regel eine Arbeitserlaubnis der Region (arbeidsvergunning / autorisation de travail). Nur bestimmte kurze Einsätze von bis zu 90 Tagen sind befreit; das aufnehmende Unternehmen sollte dies daher vorher prüfen.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-search": {
+        "en_sha256": "72532efe6b26b6705231a31aa1de1091be8d2245f98478705db3cece59b041b1",
+        "text": "Die Visaliste der Botschaft enthält kein Visum zur Arbeitssuche, und ein Visum für einen Kurzaufenthalt erlaubt keine Arbeit. Sie können mit einem Schengen-Visum an Vorstellungsgesprächen oder Besprechungen teilnehmen, aber der Arbeitgeber muss die Arbeitserlaubnis einholen, bevor Sie anfangen. Nach dem Abschluss an einer belgischen Hochschule können Sie eine Verlängerung Ihres Aufenthalts um bis zu 12 Monate beantragen, um Arbeit zu suchen oder ein Unternehmen zu gründen, mit dem Ziel einer Aufenthaltserlaubnis als Arbeitnehmer oder Selbstständiger.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-transit": {
+        "en_sha256": "b1efcf65de93b1b5349d6d6e771e6ac91db870e344b24c6c36a1629220671cbb",
+        "text": "Belgien wendet die EU-Regeln für Flughafentransitvisa an. Nur Staatsangehörige, die auf der gemeinsamen EU-Liste stehen, benötigen ein Flughafentransitvisum, doch ein Schengen-Staat kann weitere Staatsangehörigkeiten hinzufügen; klären Sie dies daher vor dem Flug mit der Botschaft oder Ihrer Fluggesellschaft. Ein Flughafentransitvisum erlaubt nur den Aufenthalt im internationalen Transitbereich. Wenn Sie ihn verlassen, zum Beispiel um den Flughafen zu wechseln oder Gepäck abzuholen, müssen Sie die Schengen-Einreiseregeln für Ihre Staatsangehörigkeit erfüllen, was ein Schengen-Visum bedeuten kann.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-study": {
+        "en_sha256": "1f9a340b52500ef4d8e7b1227d60bfb59e5d36c5e0c8258d3fcc79d68102adf1",
+        "text": "Für ein Studium von mehr als 90 Tagen ist ein Visum für einen langfristigen Aufenthalt (Typ D) erforderlich. Für eine anerkannte Universität oder Hochschule (haute école / hogeschool) benötigen Sie einen Nachweis über Einschreibung oder Zulassung, Ihr Abschlusszeugnis und einen Nachweis über Mittel: ein Stipendium, ein Sperrkonto oder die unterzeichnete Verpflichtungserklärung eines Bürgen (Anlage 32). Außerdem benötigen Sie eine Krankenversicherung über mindestens 30.000 EUR für die ersten 3 Monate, ein ärztliches Gesundheitszeugnis von einem von der Botschaft anerkannten Arzt und ab 18 Jahren ein höchstens 6 Monate altes, übersetztes und legalisiertes Führungszeugnis. Ihr Reisepass muss nach dem geplanten Aufenthalt noch mindestens 12 Monate gültig sein. Studierende dürfen während des Semesters bis zu 20 Stunden pro Woche und in den Ferien ohne wöchentliche Grenze arbeiten, solange die Arbeit das Studium nicht beeinträchtigt.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-work": {
+        "en_sha256": "af1055ee996ef6b148375f150b36a49e55dfee37c07a12071dcb40e964904a14",
+        "text": "Für Arbeit von mehr als 90 Tagen beantragt der Arbeitgeber bei der Region, in der Sie hauptsächlich arbeiten werden, eine kombinierte Erlaubnis (permis unique / gecombineerde vergunning), die Arbeit und Aufenthalt abdeckt. Seit dem 4. Mai 2026 werden diese Anträge über das föderale Single-Window-Portal gestellt. Bestimmte kurze Einsätze von bis zu 90 Tagen sowie Personen, deren Aufenthaltsstatus bereits Arbeit erlaubt, sind befreit. Beantragen Sie das Visum für einen langfristigen Aufenthalt erst, nachdem die Arbeits- und Aufenthaltserlaubnis erteilt wurde, mit einer Kopie der Entscheidung (Anlage 46 oder 47). Ihr Reisepass muss nach Ihrem Aufenthalt noch mindestens 12 Monate gültig sein. Melden Sie sich innerhalb von 8 Tagen nach der Ankunft bei der Gemeindeverwaltung Ihres Wohnorts an. Inhaber einer Blauen Karte EU, unternehmensintern transferierte Arbeitnehmer, Forscher und Selbstständige folgen anderen Wegen. Personen, die im Rahmen der Familienzusammenführung zugelassen wurden, gehören zu denjenigen, deren Aufenthaltsdokument sie ohne regionale Arbeitserlaubnis arbeiten lässt (Königlicher Erlass vom 2. September 2018, arrêté royal / koninklijk besluit); sie erhalten dieses Dokument von ihrer Gemeindeverwaltung.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-fees": {
+        "en_sha256": "a05e35d7176502d51f1352b3eaa1cd1edd224016c2b960db97e83407a4e6aa4c",
+        "text": "Die gemeinsame Schengen-Visumgebühr beträgt 90 EUR oder 45 EUR für Kinder von 6 bis 12 Jahren, und Auslandsvertretungen können sie in Landeswährung erheben; die Botschaft Belgiens in Hanoi zum Beispiel nennt diese Beträge ab dem 1. Oktober 2026. Kinder unter 6 Jahren zahlen nichts. Bei dieser Botschaft kostet ein Visum für einen langfristigen Aufenthalt 250 EUR, und Inhaber eines Stipendiums einer belgischen oder internationalen Organisation zahlen nichts. Viele Anträge für einen langfristigen Aufenthalt erfordern außerdem eine gesonderte Gebühr an das Ausländeramt (Office des étrangers / Dienst Vreemdelingenzaken) in Belgien, wobei der Zahlungsnachweis dem Antrag beigefügt wird. Keine der beiden Gebühren wird bei Ablehnung des Visums erstattet. Prüfen Sie vor der Zahlung die aktuellen Beträge.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-visit": {
+        "en_sha256": "81d3a54aa18c874cc03c7e54b2eb2d49ebaeb51d9d1e01c47e13066ececd4b55",
+        "text": "Besucher benötigen in der Regel eine B-2- oder B-1/B-2-Erlaubnis oder eine einschlägige Visumbefreiung. Berechtigte Passinhaber des Visa Waiver Program können mit genehmigtem ESTA bis zu 90 Tage zu Besuch kommen; frühere Reisen und doppelte Staatsangehörigkeit können die Berechtigung beeinflussen. Für Staatsbürger Kanadas und Bermudas gelten gesonderte Befreiungen. Bei einer Einreise im B-Status bestimmt das Datum auf dem Einreisenachweis (I-94) die Aufenthaltsdauer, nicht das Ablaufdatum des Visums. Beschränkungen nach Staatsangehörigkeit und Dokument gemäß der Präsidialproklamation 10998, in Kraft seit dem 1. Januar 2026, können die Visumerteilung oder die Einreise verhindern, mit begrenzten Ausnahmen. Prüfen Sie vor der Buchung den amtlichen Hinweis zu den Beschränkungen und fragen Sie beim Konsulat nach.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-business": {
+        "en_sha256": "369ca01f7ff4c891f21324d090e1ce8af4559bc99b0d28d5ebc5555c71165336",
+        "text": "Der B-1-Status und berechtigte Geschäftsreisen im Rahmen des Visa Waiver Program erlauben Tätigkeiten wie geschäftliche Beratungen, Verhandlungen und Fachbesprechungen, aber keine gewöhnliche produktive Beschäftigung in den Vereinigten Staaten. Für bestimmte Fachtätigkeiten kann eine eng begrenzte Ausnahme gelten; prüfen Sie, ob die geplante Tätigkeit den amtlichen B-1-Hinweisen und Ihrem Einreisestatus entspricht. Ein Geschäftsvisum verleiht keine Arbeitserlaubnis vor Ort.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-search": {
+        "en_sha256": "8cf54cd47cb65133d08b7565c727cbf328973496c9121c6991535f98f7e8bab0",
+        "text": "Laut den Hinweisen von USCIS zum B-1/B-2-Status sind Arbeitssuche und die Teilnahme an Vorstellungsgesprächen zulässige Tätigkeiten. Das erlaubt nicht, eine Stelle anzutreten, und garantiert weder die erste Einreise noch einen Statuswechsel. Geben Sie den Reisezweck wahrheitsgemäß an. Bevor eine gewöhnliche Beschäftigung beginnt, müssen die erforderliche Petition und der Statuswechsel genehmigt und wirksam sein, oder der Antragsteller muss ausreisen und in der passenden Kategorie mit Arbeitserlaubnis wieder einreisen. Besucher im Rahmen des Visa Waiver Program können ihren Status in der Regel weder verlängern noch wechseln; gehen Sie nicht davon aus, dass das Verfahren für den B-Status für sie gilt. Prüfen Sie Beschränkungen nach Staatsangehörigkeit und fragen Sie beim Konsulat zu Ihrem Fall nach.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-transit": {
+        "en_sha256": "9a213ab2e7921482a3cde3b841ac4908f8aa2731c9f9618848a982e439712552",
+        "text": "Internationale Reisende, die über die Vereinigten Staaten umsteigen, benötigen in der Regel auch für den Transit eine geeignete Einreiseerlaubnis. Ein C-Visum gilt für berechtigte, ununterbrochene Weiterreisen, nicht für touristische Besuche oder Arbeit. Ein gültiges B-Visum, eine berechtigte Einreise mit ESTA/Visa Waiver oder eine Befreiung aufgrund der Staatsangehörigkeit kann in manchen Fällen ausreichen. Staatsbürger Kanadas und Bermudas sind in der Regel vom Transitvisum befreit. Die tatsächlichen Einreisebedingungen und die Weiterreise bestimmen den Aufenthalt; klären Sie dies vor dem Flug mit der Fluggesellschaft und dem Konsulat.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-study": {
+        "en_sha256": "5e942e66fac3fa5969ae67dbf7cac60532b7d172ee6acbcbe0efcb66ebfa371f",
+        "text": "Ein akademisches Vollzeitstudium erfordert in der Regel den F-Status; eine Berufsausbildung nutzt im Allgemeinen den M-Status. Eine zugelassene Schule stellt das Formular I-20 nach der erforderlichen SEVIS-Registrierung aus. Einreise und fortbestehender Status bestimmen den erlaubten Aufenthalt. Berechtigte F-1-Studierende dürfen mit Genehmigung der Schule und im Rahmen der geltenden Grenzen auf dem Campus arbeiten, während der Vorlesungszeit in der Regel bis zu 20 Stunden pro Woche; Arbeit außerhalb des Campus erfordert eine besondere Genehmigung wie CPT oder OPT. Für M-1 ist Arbeit stärker eingeschränkt. Verlassen Sie sich für ein Studium mit Abschluss oder eine unbeschränkte Beschäftigung nicht auf ein Besuchervisum. Prüfen Sie vor dem Antrag mögliche Beschränkungen nach Staatsangehörigkeit.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-work": {
+        "en_sha256": "93496497168b9655f7bd1c20291a1f0661b9eaf762706a0e27ce5f4c952e23c4",
+        "text": "Antragsteller ohne bestehendes Recht, in den USA zu arbeiten, benötigen eine Aufenthaltskategorie, die Beschäftigung erlaubt, oder eine andere einschlägige Genehmigung. Viele befristete, vom Arbeitgeber gesponserte Wege (zum Beispiel H oder L) setzen voraus, dass der Arbeitgeber eine erforderliche Arbeitsmarktzertifizierung (labor certification) oder Genehmigung der Arbeitsbedingungen (LCA) einholt und bei USCIS eine Petition einreicht, bevor die Arbeitskraft das Visum beantragt. Die Anforderungen unterscheiden sich nach Kategorie, Staatsangehörigkeit, Arbeitgeber und Stelle; für bestimmte Kategorien gelten zusätzliche Beschränkungen oder Gebühren. Die genehmigte Kategorie und der Einreisenachweis bestimmen Dauer und erlaubte Tätigkeit. Beginnen Sie nicht zu arbeiten, nur weil eine Petition eingereicht oder eine Stelle ausgeschrieben wurde. Prüfen Sie die Hinweise des Konsulats und von USCIS für die jeweilige Kategorie. Familienangehörige teilen das Arbeitsrecht der Arbeitskraft nicht automatisch. L-2-Ehepartner dürfen aufgrund ihres Status arbeiten, und ein I-94 mit dem Vermerk L-2S ist ein anerkannter Nachweis. Der H-4-Status allein erlaubt keine Arbeit; ein H-4-Ehepartner einer H-1B-Arbeitskraft kann ein Dokument zur Arbeitserlaubnis (EAD) nur beantragen, wenn die H-1B-Arbeitskraft eine genehmigte Einwanderungspetition (Formular I-140) oder eine Verlängerung des H-1B-Aufenthalts nach AC21 hat.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-fees": {
+        "en_sha256": "0c79e09d6bbed1fd9316e9061802882622738735f536d6dafa39e8de3c8fa793",
+        "text": "Das US-Außenministerium nennt nicht erstattungsfähige Standardgebühren für die Bearbeitung von Visumanträgen von 185 USD für B-, C-1- und F/M-Visa und 205 USD für viele petitionsbasierte Visaklassen für befristet Beschäftigte. Dies sind konsularische Bearbeitungsgebühren, nicht die Gesamtkosten. Gebühren für ESTA, SEVIS, Petition, Gegenseitigkeit, Kaution oder andere kategoriebezogene Gebühren können anfallen. Prüfen Sie vor der Zahlung die aktuelle amtliche Gebührentabelle und die Hinweise des Konsulats; zahlen Sie niemandem, der Ihnen eine Genehmigung garantiert.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      }
+    },
+    "cs": {
+      "se-visit": {
+        "en_sha256": "bbddf91da59f9b3b902a1f54dc60988ad53ca109e9e4ed8635c0c32e4b71d1e6",
+        "text": "Švédsko je součástí schengenského prostoru. Podmínky vstupu určuje státní příslušnost, cestovní pas, pobytová oprávnění a účel cesty. Krátké návštěvy se obvykle započítávají do společného limitu 90 dnů v jakémkoli období 180 dnů, s výhradou rozhodnutí o vízu a na hranici. Švédský migrační úřad (Migrationsverket) uvádí jako běžnou výši prostředků pro návštěvníky 700 SEK na den, se snížením nebo zárukou, pokud jsou splněny podmínky. Žadatelé o vízum obvykle potřebují cestovní zdravotní pojištění s krytím 30 000 EUR. Návštěvy delší než 90 dnů obecně vyžadují povolení k pobytu pro návštěvníky. Ověřte si oficiální seznam státních příslušností a příslušný zastupitelský úřad. Povolení k návštěvě nedává obecné právo pracovat. Od 10. dubna 2026 registruje Systém vstupu/výstupu EU (Entry/Exit System, EES) na vnější schengenské hranici otisky prstů a snímek obličeje většiny krátkodobě pobývajících cestujících ze zemí mimo EU, s vízem i bez něj. Cestovní povolení ETIAS pro cestující bez vízové povinnosti zatím nebylo spuštěno a EU datum spuštění oznámí s několikaměsíčním předstihem.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-business": {
+        "en_sha256": "361bd4a2bab9a6d0e28d29637b7a0c9dbcf0b0d1112d0e455aa6cdd791f58d4a",
+        "text": "Krátké obchodní cesty mohou zahrnovat jednání a konference, s doklady o skutečném účelu a vhodným pozváním. Existují zvláštní výjimky z pracovního povolení pro interní školení v mezinárodní skupině, které splňuje podmínky, nebo pro úkoly spojené s obchodní transakcí, u těchto kategorií až na tři měsíce v období dvanácti měsíců. Tyto omezené výjimky nejsou plošným povolením k místnímu zaměstnání. Před zahájením práce si ověřte přesnou výjimku a podmínky vstupu.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-search": {
+        "en_sha256": "ee6f995a8306005f6a6812722ea3cc655b4a952f91dd8491154361eb8517325c",
+        "text": "Vysoce kvalifikovaní žadatelé mimo Švédsko mohou požádat o povolení k pobytu za účelem hledání zaměstnání nebo prozkoumání možnosti podnikání. Podmínkou je uznávaný titul na magisterské úrovni (druhý stupeň, second-cycle) nebo vyšší, prostředky obvykle odpovídající 13 000 SEK měsíčně plus zpáteční cesta a komplexní zdravotní pojištění; povolení trvá nejvýše devět měsíců. Absolventi ve Švédsku, kteří splňují podmínky, mohou požádat před skončením platnosti stávajícího povolení: až na jeden rok po bakalářském/magisterském studiu, nebo na jeden rok až 18 měsíců po doktorském studiu. Úzká výjimka pro podání žádosti ve Švédsku se týká lidí, kteří přicestovali právě proto, aby se setkali se zaměstnavatelem v nedostatkové profesi, jenž jejich dovednosti naléhavě potřebuje. Nevztahuje se na turisty, kteří si pouze našli práci. Před zahájením práce si opatřete příslušné povolení.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-transit": {
+        "en_sha256": "0b0480cbbead3af9e2da1f3ea30b96671393c0b14effb9c84734668705d7d904",
+        "text": "Některé státní příslušnosti potřebují letištní průjezdní vízum i při přestupu v tranzitním prostoru letiště. Vízový kodex EU (EU Visa Code) obsahuje konkrétní výjimky a členské státy mohou stanovit další požadavky. Letištní průjezdní vízum neopravňuje ke vstupu do schengenského prostoru. Vyzvednutí zavazadel po pasové kontrole, opuštění tranzitního prostoru nebo přestup na jiné schengenské letiště může vyžadovat povolení ke vstupu. Ověřte si itinerář, pas a pobytové nebo vízové doklady u švédského zastupitelského úřadu a dopravce.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-study": {
+        "en_sha256": "4ba1662981bb44bed6e196e10e50a46b04a3659b85275a146aab033482d26c77",
+        "text": "Pro delší vysokoškolské studium potřebují žadatelé ze zemí mimo EU/EHP obecně povolení k pobytu udělené před cestou, konečné přijetí k prezenčnímu studiu v plném rozsahu, zaplacení případného školného, prostředky a pojištění. Požadavek na prostředky činí měsíčně 18 % základní cenové částky (prisbasbelopp): 10 656 SEK u žádostí podaných v roce 2026 a 10 728 SEK u žádostí podaných od 1. ledna 2027, se snížením při bezplatném stravování nebo ubytování. Povolení ke studiu na bakalářské nebo magisterské úrovni (první nebo druhý stupeň), o nichž bylo rozhodnuto od 11. června 2026, obvykle omezují práci během semestru na 15 hodin týdně, s výjimkami v červnu až srpnu a u práce související se školou nebo kurzem, která splňuje podmínky. Po zbytek platnosti povolení může být limit zrušen také tehdy, pokud jste dokončili vysokoškolský program v rozsahu alespoň dvou semestrů, máte titul nebo osvědčení o absolvování a nežádáte o další povolení ke studiu pod doktorskou úrovní. Absolvování dvou semestrů nedokončeného programu nestačí. Dřívější povolení si zachovávají předchozí podmínky, dokud není uděleno prodloužení. Změnila se i pravidla o studijním pokroku a hlášení adresy. Ověřte si podmínky programu a svého skutečného povolení.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-work": {
+        "en_sha256": "3469e3eb2955741a03217d2c13a234f6593cad9c94b5226071215cc4f4099210",
+        "text": "Pracovníci ze zemí mimo EU/EHP obecně potřebují povolení k danému zaměstnání před nástupem, pokud nejsou osvobozeni. Běžná cesta pro zaměstnance vyžaduje podepsanou smlouvu, podmínky odpovídající odvětví nebo kolektivní smlouvě a pojištění sjednané zaměstnavatelem. Zaměstnavatelé obvykle inzerují pozici alespoň deset dní ve Švédsku, EU/EHP a Švýcarsku, než smlouvu podepíší a podají žádost. Povolení lze udělit až na dva roky, nejdéle však na dobu trvání smlouvy a platnosti pasu. Obecné pravidlo o mzdě se změnilo 1. června 2026; přechodné období pro prodloužení starších povolení skončilo 1. prosince 2026. U žádostí od 16. června 2026, na něž se nový požadavek vztahuje, je běžná spodní hranice 90 % mediánové mzdy (34 470 SEK měsíčně); osvobozené skupiny, které splňují podmínky, obecně potřebují 75 % (28 725 SEK). Obvyklá mzda může být vyšší. Sběrači lesních plodů a osobní asistenti osob se zdravotním postižením jsou z běžné cesty vyloučeni. Ověřte si aktuální mzdu, profesi, platné výjimky a pravidla podle data. Samotný inzerát není sponzorstvím (podporou žádosti ze strany zaměstnavatele). Blízcí příbuzní osoby s povolením jako zaměstnanec nebo osoba samostatně výdělečně činná dostanou povolení pracovat po dobu platnosti svého povolení k pobytu; to platí pro dospělé a pro děti, které v daném roce dovrší alespoň 16 let. Nová pravidla pro rodinné příslušníky platí od 1. října 2026.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "se-fees": {
+        "en_sha256": "3623bb3face8bba4c67325579851ef9eaf000a2ef66a5cb4d00bbb20194a5628",
+        "text": "Migrační úřad uvádí 90 EUR za běžnou schengenskou žádost dospělého, 1 500 SEK za povolení k pobytu pro návštěvníka nebo k vysokoškolskému studiu pro dospělého a 2 200 SEK za běžné povolení pro zaměstnance nebo povolení pro vysoce kvalifikované uchazeče o práci ze zahraničí. Mohou platit výjimky podle státní příslušnosti a programu, snížené poplatky a další poplatky za povolení. Ověřte si tranzitní sazebník a servisní poplatky příslušného zastupitelského úřadu a aktuální správní poplatek. Při zamítnutí se poplatek obecně nevrací.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-visit": {
+        "en_sha256": "04c5b5879cee171127343a0cc5833b03fa3090133605d96dfe996f53fa9f9555",
+        "text": "Česká republika je součástí schengenského prostoru. Státní příslušníci zemí uvedených na vízovém seznamu EU potřebují ke krátkodobému pobytu schengenské vízum; státní příslušníci zemí bez vízové povinnosti ne. Obvyklý limit je 90 dnů v jakémkoli období 180 dnů v celém schengenském prostoru, nikoli 90 dnů v každé zemi. Podle českého práva může cizinec pracovat jen se zaměstnaneckou kartou, modrou kartou EU nebo povolením k zaměstnání, pokud se neuplatní výjimka, takže turistický pobyt není povolením k práci. Od 10. dubna 2026 registruje Systém vstupu/výstupu EU (Entry/Exit System, EES) na vnější schengenské hranici otisky prstů a snímek obličeje většiny krátkodobě pobývajících cestujících ze zemí mimo EU, s vízem i bez něj. Cestovní povolení ETIAS pro cestující bez vízové povinnosti zatím nebylo spuštěno a EU datum spuštění oznámí s několikaměsíčním předstihem.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-business": {
+        "en_sha256": "2f72a16ef35fd99ff86978f628670a2ba2f61baeb2414005f8278de05098d069",
+        "text": "Některé krátkodobé práce nevyžadují povolení, pokud netrvá déle než 7 po sobě jdoucích dnů nebo celkem 30 dnů v kalendářním roce. Týká se to výkonných umělců, pedagogů, akademických pracovníků vysokých škol, vědců účastnících se vědeckého setkání, žáků a studentů mladších 26 let, sportovců a osob, které na základě obchodní smlouvy dodávají zboží nebo poskytují služby, instalují zboží nebo provádějí záruční a opravárenské práce. Jiná placená práce pro českého zaměstnavatele vyžaduje zaměstnaneckou kartu nebo povolení k zaměstnání.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-search": {
+        "en_sha256": "5b3aa67f8509ed70a1a25a6720f6db9a61deff75460a6827d59db385ed75e0d7",
+        "text": "České právo nezná obecné vízum pro hledání práce. Absolvent, který měl povolení k dlouhodobému pobytu za účelem vysokoškolského studia, může po jeho skončení požádat o povolení k dlouhodobému pobytu za účelem hledání zaměstnání nebo zahájení podnikání, které se vydává na 9 měsíců. Absolventi české střední školy, vyšší odborné školy nebo vysoké školy nepotřebují povolení k zaměstnání ani zaměstnaneckou kartu.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-transit": {
+        "en_sha256": "8f300f2e64555af8b34c4c746b3d07b89dc79020b42db840af6286d44f4e3007",
+        "text": "Letištní průjezdní vízum potřebují jen státní příslušnosti uvedené na společném seznamu EU, schengenský stát však může přidat další. Pokud opustíte mezinárodní tranzitní prostor, například kvůli vyzvednutí zavazadel nebo letu na jiné schengenské letiště, musíte splnit schengenská pravidla vstupu pro svou státní příslušnost, což může znamenat schengenské vízum. Před odletem si to ověřte u letecké společnosti a českého zastupitelského úřadu.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-study": {
+        "en_sha256": "025aaaaa81dfd7b358ca8e8fa061529aa79ded5bcd8035a28c9317f273cbfb6f",
+        "text": "Studium v akreditovaném vysokoškolském studijním programu se považuje za účel studia pro dlouhodobé vízum nebo povolení k pobytu. Studenti vysokých škol v prezenční formě a studenti denní formy středních škol, konzervatoří a vyšších odborných škol mohou pracovat bez povolení k zaměstnání nebo zaměstnanecké karty, a to i o školních prázdninách. Po absolvování povolení také nepotřebujete.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-work": {
+        "en_sha256": "49c357d452ecbea044c2a292b4b33421dc5b3dfe16896db28ba442cce7ca94b7",
+        "text": "Obvyklou cestou je zaměstnanecká karta, o kterou se žádá na českém zastupitelském úřadu pro pracovní místo vedené v centrální evidenci volných pracovních míst obsaditelných držiteli zaměstnanecké karty. Smlouva musí zaručovat alespoň měsíční minimální mzdu při alespoň 15 hodinách týdně. Karta platí po dobu trvání smlouvy, nejvýše 2 roky. Ve většině případů můžete změnit zaměstnavatele až po 6 měsících a musíte to oznámit Ministerstvu vnitra alespoň 30 dní předem. Vláda stanoví kvóty pro žádosti o zaměstnanecké karty na jednotlivých zastupitelských úřadech, proto si ověřte kvótu tam, kde byste žádali. Například na velvyslanectví v Hanoji je kvóta 200 ročně, celá vyhrazená pro program „Klíčový a vědecký personál“. Občané zemí EU a Švýcarska obecně pracovní povolení nepotřebují; uvedená cesta je pro ostatní státní příslušníky. Rodinný příslušník s povolením k dlouhodobému pobytu za účelem společného soužití rodiny s cizincem, který má povolení k trvalému pobytu nebo platné povolení k dlouhodobému pobytu, například zaměstnaneckou kartu, nepotřebuje vlastní povolení k zaměstnání ani zaměstnaneckou kartu (§ 98 písm. l) zákona o zaměstnanosti).",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "cz-fees": {
+        "en_sha256": "5642c3c8a3597c991f1e01f3f482a49a7c79ac15ce7332fc43f8ccce61624b60",
+        "text": "Na českém zastupitelském úřadu stojí žádost o dlouhodobé vízum 2 500 Kč, nebo 5 000 Kč za účelem podnikání, a žádost o zaměstnaneckou kartu 5 000 Kč. Rezervace termínu pro žádost o dlouhodobé vízum nebo pobyt stojí 1 000 Kč. Žádost o povolení k pobytu podaná v České republice stojí 2 500 Kč. Obvyklý poplatek za schengenské vízum pro dospělé podle vízového kodexu EU (EU Visa Code) je 90 EUR.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-visit": {
+        "en_sha256": "50f9c37b7e88658566aedc1ccdd61dd82552ce205e14ab80eb231ce6589f05a5",
+        "text": "Belgie je součástí schengenského prostoru. Státní příslušníci zemí uvedených na vízovém seznamu EU potřebují schengenské vízum (typ C) ke krátkodobému pobytu až 90 dnů v jakémkoli období 180 dnů, počítáno v celém schengenském prostoru; státní příslušníci zemí bez vízové povinnosti mohou zůstat stejně dlouho bez víza. Žádejte u Belgie, jen pokud je vaším hlavním cílem. Vyplňte online formulář, poté si rezervujte termín a podejte žádost osobně tam, kde belgický zastupitelský úřad pro vaši zemi žádosti přijímá, často ve vízovém centru provozovaném společností VFS. Někteří žadatelé jsou také pozváni k pohovoru na velvyslanectví nebo konzulát. Krátkodobý pobyt neumožňuje placenou práci. Od 10. dubna 2026 registruje Systém vstupu/výstupu EU (Entry/Exit System, EES) na vnější schengenské hranici otisky prstů a snímek obličeje většiny krátkodobě pobývajících cestujících ze zemí mimo EU, s vízem i bez něj. Cestovní povolení ETIAS pro cestující bez vízové povinnosti zatím nebylo spuštěno a EU datum spuštění oznámí s několikaměsíčním předstihem.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-business": {
+        "en_sha256": "16c6d4cde2f15cc69f91b78c625c1d73ac23a6ddc423a179c8da2fe05541e69c",
+        "text": "Pokud vaše státní příslušnost vyžaduje schengenské vízum, požádejte o obchodní vízum pro jednání, veletrhy a kongresy. Potřebujete pozvání od belgické společnosti s uvedením účelu, termínů a toho, kdo hradí cestu a ubytování, dopis od vašeho zaměstnavatele v domovské zemi s dokladem o jeho podnikání a doklad o dřívějších obchodních stycích s belgickou společností. Potřebujete také výpisy z účtu alespoň za 3 měsíce a cestovní pojištění alespoň na 30 000 EUR. Žádejte alespoň 3 týdny a nejvýše 6 měsíců před cestou. Placená práce obvykle vyžaduje pracovní povolení od regionu (arbeidsvergunning / autorisation de travail). Osvobozena jsou jen některá krátká vyslání do 90 dnů, proto by si to hostitelská společnost měla předem ověřit.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-search": {
+        "en_sha256": "72532efe6b26b6705231a31aa1de1091be8d2245f98478705db3cece59b041b1",
+        "text": "Seznam víz velvyslanectví neobsahuje vízum pro hledání práce a krátkodobé vízum neumožňuje pracovat. Se schengenským vízem se můžete účastnit pohovorů nebo jednání, ale zaměstnavatel musí získat pracovní povolení dříve, než nastoupíte. Po absolvování belgické vysoké školy můžete požádat o prodloužení pobytu až o 12 měsíců za účelem hledání práce nebo založení podniku, s cílem získat povolení k pobytu jako zaměstnanec nebo osoba samostatně výdělečně činná.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-transit": {
+        "en_sha256": "b1efcf65de93b1b5349d6d6e771e6ac91db870e344b24c6c36a1629220671cbb",
+        "text": "Belgie uplatňuje pravidla EU pro letištní průjezdní víza. Letištní průjezdní vízum potřebují jen státní příslušnosti uvedené na společném seznamu EU, schengenský stát však může přidat další, proto si to před odletem ověřte na velvyslanectví nebo u letecké společnosti. Letištní průjezdní vízum vám umožňuje zůstat jen v mezinárodním tranzitním prostoru. Pokud jej opustíte, například kvůli změně letiště nebo vyzvednutí zavazadel, musíte splnit schengenská pravidla vstupu pro svou státní příslušnost, což může znamenat schengenské vízum.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-study": {
+        "en_sha256": "1f9a340b52500ef4d8e7b1227d60bfb59e5d36c5e0c8258d3fcc79d68102adf1",
+        "text": "Studium delší než 90 dnů vyžaduje dlouhodobé vízum (typ D). Pro uznanou univerzitu nebo vysokou školu (haute école / hogeschool) potřebujete doklad o zápisu nebo přijetí, svůj diplom a doklad o prostředcích: stipendium, blokovaný účet nebo podepsaný závazek ručitele (příloha 32). Potřebujete také zdravotní pojištění alespoň na 30 000 EUR na první 3 měsíce, lékařské osvědčení o zdravotním stavu od lékaře uznaného velvyslanectvím a od 18 let výpis z rejstříku trestů ne starší 6 měsíců, přeložený a legalizovaný. Pas musí být platný ještě alespoň 12 měsíců po plánovaném pobytu. Studenti mohou během semestru pracovat až 20 hodin týdně a o školních prázdninách bez týdenního limitu, pokud práce nenarušuje studium.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-work": {
+        "en_sha256": "af1055ee996ef6b148375f150b36a49e55dfee37c07a12071dcb40e964904a14",
+        "text": "U práce delší než 90 dnů žádá zaměstnavatel u regionu (Région / Gewest), kde budete převážně pracovat, o jednotné povolení (permis unique / gecombineerde vergunning), které pokrývá práci i pobyt. Od 4. května 2026 se tyto žádosti podávají přes federální portál jednotného kontaktního místa. Některá krátká vyslání do 90 dnů a osoby, jejichž pobytový status již práci umožňuje, jsou osvobozeny. O dlouhodobé vízum žádejte až po udělení pracovního a pobytového povolení, s kopií rozhodnutí (příloha 46 nebo 47). Pas musí být platný ještě alespoň 12 měsíců po skončení pobytu. Do 8 dnů od příjezdu se zaregistrujte na obecním úřadě (commune / gemeente) v místě bydliště. Držitelé modré karty EU, vnitropodnikově převedení zaměstnanci, výzkumní pracovníci a osoby samostatně výdělečně činné postupují jinými cestami. Osoby přijaté v rámci sloučení rodiny patří k těm, jejichž pobytový doklad jim umožňuje pracovat bez regionálního pracovního povolení (královský výnos ze 2. září 2018, arrêté royal / koninklijk besluit); tento doklad dostanou na svém obecním úřadě (commune / gemeente).",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "be-fees": {
+        "en_sha256": "a05e35d7176502d51f1352b3eaa1cd1edd224016c2b960db97e83407a4e6aa4c",
+        "text": "Společný poplatek za schengenské vízum je 90 EUR, nebo 45 EUR pro děti ve věku 6 až 12 let, a zastupitelské úřady jej mohou vybírat v místní měně; například velvyslanectví Belgie v Hanoji uvádí tyto částky od 1. října 2026. Děti mladší 6 let neplatí nic. Na tomto velvyslanectví stojí dlouhodobé vízum 250 EUR a držitelé stipendia od belgické nebo mezinárodní organizace neplatí nic. Mnoho žádostí o dlouhodobý pobyt vyžaduje také samostatný poplatek placený Úřadu pro cizince (Office des étrangers / Dienst Vreemdelingenzaken) v Belgii, přičemž doklad o zaplacení se přikládá k žádosti. Ani jeden z poplatků se při zamítnutí víza nevrací. Před zaplacením si ověřte aktuální částky.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-visit": {
+        "en_sha256": "81d3a54aa18c874cc03c7e54b2eb2d49ebaeb51d9d1e01c47e13066ececd4b55",
+        "text": "Návštěvníci obvykle potřebují povolení B-2 nebo B-1/B-2, nebo příslušnou výjimku z vízové povinnosti. Oprávnění držitelé pasů zemí programu bezvízového styku (Visa Waiver Program) mohou se schválenou ESTA přicestovat až na 90 dnů; cestovní historie a dvojí státní občanství mohou oprávnění ovlivnit. Pro občany Kanady a Bermud platí samostatné výjimky. Při vstupu ve statusu B určuje dobu pobytu datum v záznamu o vstupu (I-94), nikoli platnost víza. Omezení podle státní příslušnosti a dokladu podle prezidentské proklamace 10998, účinné od 1. ledna 2026, mohou zabránit vydání víza nebo vstupu, s omezenými výjimkami. Před rezervací si ověřte oficiální oznámení o omezeních a informujte se na konzulátu.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-business": {
+        "en_sha256": "369ca01f7ff4c891f21324d090e1ce8af4559bc99b0d28d5ebc5555c71165336",
+        "text": "Status B-1 a obchodní cesty v rámci programu bezvízového styku, které splňují podmínky, umožňují činnosti jako obchodní konzultace, vyjednávání a odborná jednání, nikoli však běžné produktivní zaměstnání ve Spojených státech. Pro některé specializované činnosti může platit úzká výjimka; ověřte si, že plánovaná činnost odpovídá oficiálním pokynům k B-1 a vašemu vstupnímu statusu. Obchodní vízum nedává povolení pracovat na místě.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-search": {
+        "en_sha256": "8cf54cd47cb65133d08b7565c727cbf328973496c9121c6991535f98f7e8bab0",
+        "text": "Pokyny USCIS ke statusu B-1/B-2 uvádějí, že hledání práce a účast na pohovorech jsou povolené činnosti. To neopravňuje k nástupu do práce a nezaručuje první vstup ani změnu statusu. Účel cesty uveďte pravdivě. Před zahájením běžného zaměstnání musí být potřebná petice a změna statusu schváleny a účinné, nebo musí žadatel vycestovat a vstoupit znovu v odpovídající kategorii s povolením pracovat. Návštěvníci v programu bezvízového styku obecně nemohou prodloužit ani změnit status; nepředpokládejte, že se na ně vztahuje postup pro status B. Ověřte si omezení podle státní příslušnosti a na svůj případ se zeptejte konzulátu.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-transit": {
+        "en_sha256": "9a213ab2e7921482a3cde3b841ac4908f8aa2731c9f9618848a982e439712552",
+        "text": "Mezinárodní cestující, kteří přestupují ve Spojených státech, obecně potřebují vhodné povolení ke vstupu i pro tranzit. Vízum C pokrývá nepřerušenou cestu dál, která splňuje podmínky, nikoli turistickou návštěvu nebo práci. V některých případech může stačit platné vízum B, vstup přes ESTA/Visa Waiver, který splňuje podmínky, nebo výjimka podle státní příslušnosti. Občané Kanady a Bermud mají obecně výjimku z tranzitního víza. Pobyt určují skutečné podmínky vstupu a navazující itinerář; před odletem si to ověřte u letecké společnosti a konzulátu.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-study": {
+        "en_sha256": "5e942e66fac3fa5969ae67dbf7cac60532b7d172ee6acbcbe0efcb66ebfa371f",
+        "text": "Akademické studium v plném rozsahu obvykle vyžaduje status F; odborné studium obecně používá status M. Schválená škola vydá formulář I-20 po povinné registraci v SEVIS. Povolený pobyt určuje vstup a trvání statusu. Studenti F-1, kteří splňují podmínky, mohou pracovat v kampusu s povolením školy a v rámci příslušných limitů, během výuky obvykle až 20 hodin týdně; práce mimo kampus vyžaduje zvláštní povolení, například CPT nebo OPT. Práce ve statusu M-1 je omezenější. Nespoléhejte na návštěvnické vízum pro studium k získání titulu nebo neomezené zaměstnání. Před podáním žádosti si ověřte případná omezení podle státní příslušnosti.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-work": {
+        "en_sha256": "93496497168b9655f7bd1c20291a1f0661b9eaf762706a0e27ce5f4c952e23c4",
+        "text": "Žadatelé bez stávajícího práva pracovat v USA potřebují pobytovou kategorii, která zaměstnání umožňuje, nebo jiné příslušné povolení. Mnoho dočasných cest se sponzorstvím zaměstnavatele (například H nebo L) vyžaduje, aby zaměstnavatel získal potřebnou certifikaci práce (labor certification) nebo schválení pracovních podmínek (LCA) a podal u USCIS petici (petition) dříve, než pracovník požádá o vízum. Požadavky se liší podle kategorie, státní příslušnosti, zaměstnavatele a pracovního místa; některé kategorie mají další omezení nebo poplatky. Schválená kategorie a záznam o vstupu určují dobu pobytu a povolenou práci. Nezačínejte pracovat jen proto, že byla podána petice nebo zveřejněn inzerát. Ověřte si pokyny konzulátu a USCIS pro konkrétní kategorii. Rodinní příslušníci automaticky nesdílejí právo pracovníka pracovat. Manželé a manželky ve statusu L-2 smějí pracovat na základě svého statusu a I-94 s označením L-2S je uznávaným dokladem. Status H-4 sám o sobě práci neumožňuje; manžel nebo manželka pracovníka H-1B ve statusu H-4 může požádat o doklad o povolení k zaměstnání (EAD), jen pokud má pracovník H-1B schválenou imigrační petici (formulář I-140) nebo prodloužení pobytu H-1B podle AC21.",
+        "reviewed": "2026-12-24",
+        "drafted_by": "Visa thread (AI)",
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+      },
+      "us-fees": {
+        "en_sha256": "0c79e09d6bbed1fd9316e9061802882622738735f536d6dafa39e8de3c8fa793",
+        "text": "Ministerstvo zahraničí USA uvádí standardní nevratné poplatky za zpracování žádosti o vízum ve výši 185 USD pro víza B, C-1 a F/M a 205 USD pro mnoho tříd víz pro dočasné pracovníky založených na petici. Jde o konzulární poplatky za zpracování, nikoli o celkové náklady. Mohou se uplatnit poplatky za ESTA, SEVIS, petici, reciproční poplatky, kauce nebo jiné poplatky podle kategorie. Před zaplacením si ověřte aktuální oficiální sazebník a pokyny konzulátu; nikdy neplaťte nikomu, kdo vám slibuje schválení.",
         "reviewed": "2026-12-24",
         "drafted_by": "Visa thread (AI)",
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
