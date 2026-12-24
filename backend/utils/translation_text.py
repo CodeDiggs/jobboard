@@ -117,6 +117,8 @@ class ListingField(NamedTuple):
 
 # Gender markers are fixed publisher labels, not words to translate. A model
 # turns them into unrelated words, such as "(f/m/j)" for German "(w/m/d)".
+FRENCH_GENDER = re.compile(r'\s+(?:H/F|F/H)\s*$', re.I)
+FRENCH_GRADE_CODE = re.compile(r'\s+\d[A-Z]/\d{2}\s*$')
 INNER_GENDER_TAG = re.compile(r'\s*\(\s*[mfwžhdx](?:\s*[/+]\s*[mfwžhdx]){1,2}\s*\)(?=\s)', re.I)
 
 
@@ -132,6 +134,15 @@ def title_parts(field, target):
     if not suffix and field.language in ('cs', '') and (czech := CZECH_GENDER.search(role)) and target in REVIEWED_TERMS['gender_m_f']:
         role = role[:czech.start()]
         suffix = ' (' + REVIEWED_TERMS['gender_m_f'][target] + ')'
+    # French public-service titles end with an unbracketed "H/F" or "F/H"
+    # (homme/femme), which reads as the reviewed label too.
+    if not suffix and 'fr' in (field.language, TITLE_VOCABULARIES.get(field.source)) and (french := FRENCH_GENDER.search(role)) and target in REVIEWED_TERMS['gender_m_f']:
+        role = role[:french.start()]
+        suffix = ' (' + REVIEWED_TERMS['gender_m_f'][target] + ')'
+    # Military hospital posts end with a pay grade code such as "5B/14",
+    # which stays as published.
+    if not suffix and 'fr' in (field.language, TITLE_VOCABULARIES.get(field.source)) and (grade := FRENCH_GRADE_CODE.search(role)):
+        role, suffix = role[:grade.start()], ' · ' + grade[0].strip()
     # This Dutch publisher appends the workplace to the occupation in its headlines.
     island = re.search(r'\s+cura[cç]ao$', role, re.I) if field.language == 'nl' else None
     if island:

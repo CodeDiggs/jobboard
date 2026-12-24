@@ -866,7 +866,10 @@
         "Undersköterskor"
       ],
       "fr": [
-        "Aide-soignante"
+        "Aide-soignante",
+        "Aide soignant",
+        "Aide soignante",
+        "Aide-soignant(e)"
       ]
     }
   },
@@ -5997,6 +6000,75 @@
       ],
       "nl": [
         "Montagemedewerker"
+      ]
+    }
+  },
+  "Radiologist": {
+    "cs": "Radiolog/radioložka",
+    "de": "Facharzt/Fachärztin für Radiologie",
+    "es": "Médico/a radiólogo/a",
+    "fr": "Médecin radiologue",
+    "ms": "Pakar radiologi",
+    "vi": "Bác sĩ chẩn đoán hình ảnh",
+    "ja": "放射線科医",
+    "zh-Hans": "放射科医生",
+    "zh-Hant": "放射科醫師",
+    "aliases": {
+      "fr": [
+        "Medecin radiologue",
+        "Radiologue"
+      ]
+    }
+  },
+  "Occupational physician": {
+    "cs": "Lékař/lékařka pracovního lékařství",
+    "de": "Arbeitsmediziner/in",
+    "es": "Médico/a del trabajo",
+    "fr": "Médecin du travail",
+    "ms": "Doktor perubatan pekerjaan",
+    "vi": "Bác sĩ y học lao động",
+    "ja": "産業医",
+    "zh-Hans": "职业医学医生",
+    "zh-Hant": "職業醫學科醫師",
+    "aliases": {
+      "fr": [
+        "Médecin de prévention",
+        "Medecin de prevention",
+        "Médecin spécialiste de médecine de prévention",
+        "Medecin specialiste de medecine de prevention"
+      ]
+    }
+  },
+  "Video operator": {
+    "cs": "Operátor/ka videotechniky",
+    "de": "Videotechniker/in",
+    "es": "Operador/a de vídeo",
+    "fr": "Opérateur vidéo",
+    "ms": "Operator video",
+    "vi": "Nhân viên vận hành thiết bị video",
+    "ja": "映像オペレーター",
+    "zh-Hans": "视频操作员",
+    "zh-Hant": "影像操作員",
+    "aliases": {
+      "fr": [
+        "Opératrice vidéo",
+        "Opérateur/opératrice vidéo"
+      ]
+    }
+  },
+  "Secretary-bookkeeper": {
+    "cs": "Sekretář/ka a účetní",
+    "de": "Sekretär/in mit Buchhaltungsaufgaben",
+    "es": "Secretario/a contable",
+    "fr": "Secrétaire comptable",
+    "ms": "Setiausaha merangkap kerani akaun",
+    "vi": "Thư ký kiêm kế toán",
+    "ja": "秘書兼経理事務",
+    "zh-Hans": "文秘兼会计",
+    "zh-Hant": "文書兼會計",
+    "aliases": {
+      "fr": [
+        "Secrétaire-comptable"
       ]
     }
   }
