@@ -45,6 +45,11 @@ export interface Job {
   /** Applying through iJobBoard needs a job seeker account with a résumé on file. */
   apply_gate?: "account_resume";
   residence_required?: boolean;
+  /** The opening of the description without contact details, shown on cards. */
+  excerpt?: string;
+  /** Signed out, the full job needs an account; where job seeker signup is closed, the original posting is linked. */
+  details_gate?: "account" | "signup_closed";
+  original_url?: string | null;
 }
 
 export type Country = { name: string; code: string; count: number; aliases: string[];

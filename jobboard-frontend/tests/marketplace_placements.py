@@ -140,7 +140,9 @@ def exercise(browser, origin, app, *, via_webhook=False):
         slot.get_by_role("button", name="View the job").click()
         dialog = page.get_by_role("dialog")
         expect(dialog.get_by_role("heading", name="Spotlight opening")).to_be_visible()
-        expect(dialog.get_by_role("button", name="Create a free account to apply")).to_be_visible()
+        # Signed out, an employer's listing shows its opening lines and asks the visitor to sign in.
+        expect(dialog.get_by_text("Log in or create a free account to read the full job")).to_be_visible()
+        expect(dialog.get_by_role("button", name="Create a free account", exact=True)).to_be_visible()
         dialog.get_by_role("button", name="Close", exact=True).click()
 
         page.goto(origin + "/?country=JP")

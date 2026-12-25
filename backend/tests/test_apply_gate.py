@@ -148,7 +148,9 @@ class ApplyGateTests(unittest.TestCase):
                 self.client, email=country + "@example.invalid", password="long-fixture-password", transfer_consent=True))
             self.assertEqual((refused.status_code, refused.json["code"]), (403, "region_unavailable"))
             detail = self.client.get(f"/api/jobs/{self.gated}", headers=here).json
-            self.assertEqual((detail["apply_url"], detail["application_method"]), (APPLY, "publisher"))
+            # Signed out, with no way to sign up: an excerpt, a note and the publisher's original posting.
+            self.assertEqual((detail["apply_url"], detail["application_method"], detail["details_gate"], detail["original_url"]),
+                             (None, "publisher", "signup_closed", APPLY))
             self.assertNotIn("apply_gate", detail)
         self.assertTrue(self.client.get("/terms?format=json", headers={"CF-IPCountry": "US"}).json["applicant_signup"])
         # Employers can still sign up there.
