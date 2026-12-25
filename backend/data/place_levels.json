@@ -1,0 +1,20 @@
+{
+  "_comment": "Names of the place levels below country, in order, for the 'Narrow by …' lists. Level 1 is the stored region. Countries not listed use [\"region\"]. Each name needs 'Narrow by {name}' in every catalog. Where a country's own word differs from the shared one in some language (Germany's Bundesland, Taiwan's 縣市), the country gets its own name.",
+  "US": ["state", "county", "town"],
+  "CA": ["province or territory", "city"],
+  "AU": ["state or territory", "town"],
+  "DE": ["federal state", "district (Kreis)", "town"],
+  "GB": ["nation or region", "local authority", "town"],
+  "IE": ["county"],
+  "FR": ["department", "municipality"],
+  "SE": ["county (län)", "municipality"],
+  "CZ": ["region (kraj)", "district"],
+  "LV": ["municipality", "town"],
+  "MD": ["locality"],
+  "NL": ["city"],
+  "JP": ["prefecture", "municipality"],
+  "TW": ["city or county", "district or township"],
+  "FI": ["municipality"],
+  "LU": ["municipality"],
+  "BE": ["region"]
+}

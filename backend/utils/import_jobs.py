@@ -12,7 +12,7 @@ from flask.cli import with_appcontext
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from extensions import db
-from models import Job, JobOrigin, JobPlace, JobDeadline, JobSupportFact, SourceRefresh, SourcePublication
+from models import Job, JobArea, JobOrigin, JobPlace, JobDeadline, JobSupportFact, SourceRefresh, SourcePublication
 from utils.source_policy import CATALOG, grant_digest, grants, require_permission
 from utils.listing_version import mark_listings_changed
 from utils.feed_common import country_code
@@ -105,14 +105,40 @@ def permitted_rows(source, rows):
     markets, fields = approval["markets"], set(approval["fields"])
     for row in rows:
         places = [(row["country"], row["region"]), *row.get("locations", [])]
-        allowed = [(c, r) for c, r in places if "*" in markets or country_code(c) in markets]
+        keep = ["*" in markets or country_code(c) in markets for c, r in places]
+        allowed = [place for place, kept in zip(places, keep) if kept]
         if allowed:
             permitted = {k: v for k, v in row.items() if k in fields}
+            if "areas" in permitted:
+                permitted["areas"] = [area for area, kept in zip(row["areas"], keep) if kept]
             yield {**permitted, "country": allowed[0][0], "region": allowed[0][1], "locations": allowed[1:]}
 
 
 def secondary_places(country, region, locations):
     return {tuple(p) for p in locations} - {(country, region)}
+
+
+def stated_areas(country, region, locations, areas):
+    """(country, level1, level2, level3) for each workplace whose row states a level below its region.
+
+    areas lines up with [main place, *locations]; each entry is None, [level2] or [level2, level3], where
+    level2 may be None when only the town is known (a town in several counties is never given one)."""
+    result = set()
+    for (place_country, place_region), area in zip([(country, region), *map(tuple, locations)], areas or ()):
+        level2 = (area[0] if area else None) or ""
+        level3 = (area[1] if area and len(area) > 1 else None) or ""
+        if place_region and (level2 or level3):
+            result.add((place_country, place_region, level2, level3))
+    return result
+
+
+def replace_areas(job, locations, areas):
+    wanted = stated_areas(job.country, job.region, locations, areas)
+    present = {(a.country, a.level1, a.level2, a.level3): a for a in job.areas}
+    for key in present.keys() - wanted:
+        job.areas.remove(present[key])
+    for country, level1, level2, level3 in sorted(wanted - present.keys()):
+        job.areas.append(JobArea(country=country, level1=level1, level2=level2, level3=level3))
 
 
 def replace_places(job, locations):
@@ -181,6 +207,10 @@ def snapshot_changes(source, current):
     for job_id, kind in db.session.execute(
             db.select(JobSupportFact.job_id, JobSupportFact.kind).where(JobSupportFact.job_id.in_(candidates))):
         facts[job_id].add(kind)
+    areas = defaultdict(set)
+    for job_id, *area in db.session.execute(db.select(JobArea.job_id, JobArea.country, JobArea.level1, JobArea.level2,
+                                                      JobArea.level3).where(JobArea.job_id.in_(candidates))):
+        areas[job_id].add(tuple(area))
 
     changes = current.copy()
     for job_id, key in candidates.items():
@@ -191,8 +221,12 @@ def snapshot_changes(source, current):
         if (not isinstance(locations, (list, tuple)) or not isinstance(support, (list, tuple))
                 or not all(isinstance(place, (list, tuple)) for place in locations)):
             continue
+        stated = row.get("areas", ())
+        if not isinstance(stated, (list, tuple)):
+            continue
         secondary = secondary_places(row["country"], row["region"], locations)
-        if secondary == places[job_id] and set(support) == facts[job_id]:
+        if (secondary == places[job_id] and set(support) == facts[job_id]
+                and stated_areas(row["country"], row["region"], locations, stated) == areas[job_id]):
             del changes[key]
     return changes
 
@@ -200,6 +234,7 @@ def snapshot_changes(source, current):
 def write_batch(source, current):
     query = db.select(JobOrigin).options(
         db.joinedload(JobOrigin.job).selectinload(Job.places),
+        db.joinedload(JobOrigin.job).selectinload(Job.areas),
         db.joinedload(JobOrigin.job).joinedload(Job.deadline),
         db.joinedload(JobOrigin.job).selectinload(Job.support_facts),
     ).where(
@@ -217,7 +252,9 @@ def write_batch(source, current):
         for field in JOB_FIELDS:
             setattr(origin.job, field, row.get(field))
         job = origin.job
-        replace_places(job, row.get("locations", ()))
+        locations = list(row.get("locations", ()))
+        replace_places(job, locations)
+        replace_areas(job, locations, row.get("areas", ()))
         facts = set(row.get("support_facts", ()))
         present = {fact.kind: fact for fact in job.support_facts}
         for kind in present.keys() - facts:

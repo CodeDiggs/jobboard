@@ -44,7 +44,7 @@ def exercise(browser, origin, app):
     assert texts() == ["United Kingdom 2", "Czechia 1"], texts()
     assert places.first.get_attribute("aria-label") == "United Kingdom, 2 listings", places.first.get_attribute("aria-label")
     places.filter(has_text="United Kingdom").click()
-    page.wait_for_selector("text=Narrow by region")
+    page.wait_for_selector("text=Narrow by nation or region")  # the UK: Scotland, Wales and Northern Ireland are nations
     assert page.locator("h1").inner_text() == "Jobs in United Kingdom"
     assert "country=GB" in page.url and "q=nurse" in page.url, page.url
     assert sorted(texts()) == ["Leeds 1", "London 1"], texts()

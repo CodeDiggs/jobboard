@@ -44,7 +44,7 @@ class JobSearchTests(unittest.TestCase):
     def places(self, query, **params):
         result = self.client.get("/api/jobs/places", query_string={"q": query, **params})
         self.assertEqual(result.status_code, 200)
-        return result.json
+        return result.json["places"]
 
     def test_narrow_a_search_by_place_in_either_order(self):
         with self.app.app_context():
