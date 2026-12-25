@@ -830,12 +830,12 @@ class VisaDirectoryTests(unittest.TestCase):
                    "business": ("Article 43",), "search": ("NT$47,971", "1,500", "NT$100,000", "not for working"),
                    "transit": ("international transit area",), "study": ("20 a week", "Article 50", "Article 43"),
                    "work": ("Article 46", "three years", "12 years", "more than six months"),
-                   "fees": ("NT$1,600", "NT$3,200", "NT$2,200", "not refunded")},
+                   "fees": ("NT$1,600", "NT$3,200", "NT$2,200", "not refunded", "US passport holders", "NT$6,290 (US$185)", "NT$10,710 (US$315)", "7 December 2026")},
             "vi": {"visit": ("3 tháng", "14 ngày", "Nhật Bản hoặc Hàn Quốc", "lao động phổ thông", "không cho phép đi làm"),
                    "business": ("Điều 43",), "search": ("47.971", "1.500", "100.000"),
                    "transit": ("khu vực quá cảnh quốc tế",), "study": ("20 giờ", "Điều 50"),
                    "work": ("Điều 46", "ba năm", "12 năm", "trên sáu tháng"),
-                   "fees": ("1.600", "3.200", "2.200")},
+                   "fees": ("1.600", "3.200", "2.200", "hộ chiếu Mỹ", "6.290", "10.710")},
         }.items():
             for topic, tokens in phrases.items():
                 for token in tokens:
