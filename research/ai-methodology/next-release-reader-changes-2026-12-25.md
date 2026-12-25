@@ -1,8 +1,8 @@
 # The next three releases: what visitors and employers will notice
 
-Updated Dec 25 at 11:47Z by the methodology thread. It replaces the 07:53Z version and is grouped by Reliability's proposed split (site-reliability/release-plan-2026-12-26.md). There is no card yet.
+Updated Dec 25 at 16:19Z by the methodology thread: release A is final and tested together. B and C are as of 11:47Z. This replaces the 07:53Z version and is grouped by Reliability's proposed split (site-reliability/release-plan-2026-12-26.md). There is no card yet.
 
-I made no live requests and did no full trial merge this time, because several owners are still changing these drafts. The 07:53Z merge of the older heads passed: 698 backend tests, build, lint and 11 browser checks. The new heads below have only been tested by their owners. Reliability notes that #395 and #390 have not yet been tested together.
+I made no live requests. Release A was merged and tested in full (below). B and C weren't merged this time, and their heads may have moved since 11:46Z.
 
 Evidence labels: D means I read or ran it myself, R means the PR owner says so, I means my inference, X means not checked.
 
@@ -10,72 +10,105 @@ Evidence labels: D means I read or ran it myself, R means the PR owner says so, 
 
 | Release | PRs |
 |---|---|
-| A | #386 925d0b8; #390 0d41ca7 (was d5ff231); #395 4386460 (new); #392 372567e; #391 a2e3520; Visa's Spain fee PR (not opened yet) |
+| A | Final heads: see release A below (tested 16:19Z) |
 | B | #393 5797ac5 (new); possibly #374 b26a3aa and #380 6f7eeca |
 | C | #394 0c93d0c (new; its description still names d43d4ed); #396 03aa93a (new); #389 09579fc with FAQ's AI-label patch; malloc_trim fix (not a PR yet) |
 
 ---
 
-## Release A (proposed Dec 26)
+## Release A (proposed Dec 26): final list, tested together at 16:19Z
+
+### Heads tested (main 68fc909), in Reliability's merge order
+
+| Order | PR | Head | What it is |
+|---|---|---|---|
+| 1 | #391 | a2e3520 | French territories |
+| 2 | #397 | 27ed6f4 | Spain fee warning |
+| 3 | #386 | 925d0b8 | Accessibility |
+| 4 | #390 | f1dbb12 | Search, with narrowing by country and region |
+| 5 | #392 | c298da3 | faq-next, with the search wording; it merges #390 |
+| 6 | #395 | 76a84e4 | Signed-out excerpts, with the FAQ's login wording; it merges #392 |
+
+### Results (D: I ran them)
+
+| Version | Merge | Backend | Build and lint | Browser checks | Guest-excerpt check |
+|---|---|---|---|---|---|
+| **Full A** | All six, in order, with **no conflicts**. Reliability will hit none in this order. | 670 OK (3 skipped) | Clean | All 11 CI checks pass | Passes (details below) |
+| **Without #395** (#391, #397, #386, #390, #392 c298da3) | Clean | 659 OK | Clean | All 11 pass | Correctly says "none on cards (release before #395)" |
+| **Without #390** (#391, #397, #386, #392 at its old head 372567e) | Clean | 646 OK | Clean | All 10 that exist pass (the search check comes with #390) | Not run |
+
+- **Without #395:** the FAQ there mentions no login prompt. "Do I need an account?" still says you can browse without registering, which stays true.
+- **Without #390:** the FAQ still says "You can't search by job title or keyword yet", which stays true.
+
+**Reliability's guest-excerpt check** (site-reliability/release-A-check-guest-excerpts.patch, applied to scripts/check_release_recovery.py). I ran its guest_excerpts step against the combined build through the Flask test client, with #395's own test fixtures and the jobs set to Sweden.
+- Signed out: cards carry an excerpt and no description or apply link, and a job's details show the "account" gate.
+- Connecting from Vietnam: the "signup_closed" gate, with the publisher link.
+- It made no live requests. On the live site it will read Sweden page 1 and the last card's details.
+
+**Limits:**
+- marketplace_storage (which needs Postgres) wasn't run. It fails without Postgres on main too.
+- No live data was used.
+
+### Important: #395 can't ship without #390
+
+#395 at 76a84e4 contains #392 c298da3, which contains #390 f1dbb12 and #386 (D: git merge-base). So the choices John has, all tested:
+1. **All six.**
+2. **Without #395:** the first five.
+3. **Without #390:** #391, #397, #386 and #392 at 372567e. This also leaves out #395, unless Marketplace rebuilds #395 on main without #392.
+
+There's no tested "with #395 but without #390" version.
 
 ### What visitors notice
 
-1. **Accessibility (#386).** Browser tabs name the page. Closing a job returns you to it. On phones the whole page scrolls and the page buttons wrap. (R, unchanged since 07:53Z.)
+1. **Accessibility (#386).**
+   - Browser tabs name the page.
+   - Closing a job returns you to it.
+   - On phones the page scrolls fully and the page buttons wrap.
 2. **Search by job title or employer (#390).**
-   - There's a box on the home page and on every country page.
-   - Results now list "Narrow by country" (home) or "Narrow by region" (country page), with how many jobs match in each place. Picking a place keeps your words, so place and words work in either order. On Japan's page the regions are prefectures. (R; John's request at 09:25Z.)
-   - **Region lists are thin for Czechia, Latvia and US bases in Japan until release B**, because those sources carry no region today (R). Czechia is the biggest board, so its "Narrow by region" will show few places on Dec 26.
-3. **Signed-out visitors see only the start of a job (#395).** See the next section.
-4. **FAQ (#392).** 59 questions, a new answer on job order, "Who can apply" labels and answer links (R, D for the text). **Two FAQ answers must change in the same release:**
-   - "You can't search by job title or keyword yet" becomes false with #390. FAQ is preparing that fix.
-   - "Do I need an account?" says "You can browse jobs … without registering". The closed-country answer says "you can browse every job". After #395, signed-out visitors browse cards but can't read most jobs in full (D: read in #392's faq.json). #395's own description asks the FAQ thread for this change.
-5. **French overseas jobs (#391).** Jobs that give a postal code or territory name land in the right territory (R). How many live jobs move hasn't been measured (X).
-6. **Spain visa guide.** It shows the fee warning that is missing live (R, from Reliability's plan; the PR isn't open yet).
+   - A search box on the home page and on every country page.
+   - Results list "Narrow by country" (home) or "Narrow by region" (country page), with match counts. Picking a place keeps your words, so place and words work in either order. Japan's regions are prefectures.
+   - Region lists are thin for Czechia, Latvia and US bases in Japan until release B (#393).
+3. **Signed-out visitors see the start of a job (#395).**
+   - Cards show the first lines of the description, fading out, and clicking anywhere on a card opens it.
+   - Signed out, most jobs and all employer listings show only that start, plus "Create a free account" and "Already have an account? Log in". Any free account shows everything.
+   - Where job seeker signup is closed (EU, Iceland, Liechtenstein, Norway, UK, Vietnam), visitors see the start of the job, a note, and "See this job on the publisher's site". Employer listings there show the note alone.
+4. **FAQ (#392, plus #395's wording).**
+   - 59 questions, including the new job-order answer.
+   - "How do I search…" now describes the search box (all 10 languages).
+   - With #395: "Do I need an account?", "When will accounts open…" and "Can I share a job…" describe the login prompt and quote the buttons exactly.
+5. **French overseas jobs (#391).** Jobs that give a postal code or territory name land in the right territory. How many jobs move hasn't been measured (X).
+6. **Spain visa guide (#397).** It warns that some nationalities pay a higher Spanish fee (R).
 
 ### What employers notice
 
-- **Their listings are gated for signed-out readers too (#395).** A Featured, Spotlight or Standard listing shows signed-out visitors only the excerpt and a sign-in prompt.
-- **In countries where job seeker signup is closed** (EU, Iceland, Liechtenstein, Norway, UK, Vietnam), an employer listing shows the excerpt and the note "Job seeker accounts are not available in your country yet", with no way to apply. Today those visitors already see "unavailable" for employer listings, so applying is no worse. What they lose is the full text (D: code and tests). The price page still says nothing about this (I).
+- Signed-out visitors see only the start of an employer's listing and a sign-in prompt.
+- In closed-signup countries, visitors see the note with no way to apply. That's as today ("unavailable"), minus the full text.
 
-### #395 in detail: what signed-out visitors lose compared with today
+### What signed-out visitors lose with #395 (unchanged from 11:47Z, now on the final head)
 
-Today (D, from apply-flow memory and main), anyone can read every job in full without an account. Only the apply link needs an account with a résumé, and in closed countries the apply link goes straight to the publisher.
+- **Full text** of the 55 account-gated sources and of every employer listing. The server enforces this. Cariere.gov.md, Work in Belize, Get on Board and SOLID stay open.
+- **Shared links** open on the start of the job and a sign-in prompt.
+- **Search engines:** no change, because the site has no server-rendered job pages.
+- **Closed-signup countries:** visitors lose the full text and requirements on our site, and keep the publisher link.
 
-With #395 (D: read utils/job_preview.py, models.py, JobModal.tsx and the tests):
+### Both earlier #395 faults are fixed (D, excerpt function run on the final head)
 
-1. **Full job text.** For the 55 account-gated sources and every employer listing, the API sends signed-out visitors only the first 280 characters, with emails, links and phone numbers removed.
-   - This is enforced on the server, so the page source or the API can't be used to get around it.
-   - Any signed-in account, job seeker or employer, sees everything.
-   - Cariere.gov.md stays open. Work in Belize, Get on Board and SOLID are website collections and unaffected, which matches their replies (D).
-2. **People arriving from a shared link** (`?job=` links from #251, or a copied link). They land on the excerpt and a sign-in prompt instead of the full job. The copy-link button stays visible (D).
-   - Someone in a closed country who receives a link gets the excerpt, the note and "See this job on the publisher's site". They can't create an account to read it on our site.
-3. **People arriving from search engines.** No change: the site has no server-rendered job pages or job data for search engines, today or after #395 (D: no og: or JobPosting markup in the app; #395's description says the same). So no indexed full text is lost, and none is gained.
-4. **People in closed-signup countries.**
-   - Today they read the full job and get the publisher link.
-   - After #395 they get the excerpt, a note and the same publisher link. They lose the full text and the requirements, and there's no account they could open to get it back.
-   - Detection is by the visitor's connection country (CF-IPCountry). Travellers and VPN users are judged by where they connect from (R, apply-flow). Whether Render passes that header through is still unconfirmed in memory (X).
-5. **Pay inside descriptions can be cut wrongly.** I ran the excerpt function on sample text (D):
-   - Czech ranges with space separators lose their numbers: "Mzda 37 000 - 45 000 Kč měsíčně." becomes "Mzda Kč měsíčně."
-   - "Salary 150.000.000 VND per year" becomes "Salary VND per year". Any 9 to 15 digits without a comma are read as a phone number.
-   - "Reference 2026/123456789" loses its number.
-   - Comma amounts, euro amounts, dates and "15.000.000 - 20.000.000 VND" survive.
-   - This affects only the excerpt shown on cards and to signed-out visitors, not the full text. But Czechia is the largest board, so many Czech cards may show "Mzda Kč" with the number missing (I). The pay chip, if a job has one, is separate (I).
-6. **Card excerpts appear in the source language.** No translation code touches the new `excerpt` field (D: grep), so a Vietnamese reader sees the first lines of a Czech or Swedish description as published (I). Today cards show no description at all, so this is new text in the original language on every card. Whether the signed-out job window applies reviewed phrases to the excerpt wasn't checked (X).
-7. **The license condition holds.** The credit, source link and terms link stay public (D).
+- Pay that was being cut now stays:
+  - "Mzda 37 000 - 45 000 Kč měsíčně."
+  - "Salary 150.000.000 VND per year"
+  - "Salary 1 200 000 - 1 500 000 VND"
+  - "Gehalt 3.500 - 4.200 EUR"
+- References stay, such as "Reference 2026/123456789".
+- Phone numbers go:
+  - "Kontakt 0912 345 678" becomes "Kontakt";
+  - "Plat 42 000 Kč, telefon 777 888 999" becomes "Plat 42 000 Kč";
+  - "+420 602 123 456 je kontakt. Mzda 30 000 Kč." becomes "Je kontakt. Mzda 30 000 Kč."
+- A number with no currency that is shaped like a phone number is removed on purpose, so "Budget 150.000.000." becomes "Budget." This is a deliberate choice: John asked that contact details never show.
+- Excerpts now carry a language and use reviewed wording where it exists (R, from Marketplace). I didn't check how they read in other languages (X).
 
-What signed-out visitors gain: cards now show the start of each job, and clicking anywhere on a card opens it (D).
+### A method fault of mine, found and corrected this pass
 
-### Must ship together in A
-
-- #390 needs #386 (stacked), and needs FAQ's fix to the "can't search yet" line.
-- #395 needs FAQ's change to the "Do I need an account?" and closed-country answers.
-- #392 (faq-next) carries both of those answers, so the FAQ fixes go on #392, or the FAQ contradicts the site from day one.
-- #391 goes before #393 (register line).
-
-### Could wait
-
-- #391: small, with an unmeasured effect.
-- #395 is a change of policy, not a fix. If John holds it, A still works, and faq-next's account answers stay true.
+My browser-check loop printed "exit=0" for every check, because `$(...)` inside the echo reset the exit code. I checked each log's last line instead. Every check named above printed its own "Passed" line. I also re-read the pass 44 logs, and all 11 printed "Passed", so pass 44's result stands. The loop is now fixed.
 
 ---
 
