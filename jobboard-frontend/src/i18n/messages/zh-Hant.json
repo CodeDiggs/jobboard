@@ -636,5 +636,15 @@
   "US citizens and nationals only": "僅限美國公民及國民",
   "Only certain groups, such as US federal employees and veterans": "僅限特定對象，如美國聯邦雇員及退伍軍人",
   "EU citizens only": "僅限歐盟公民",
-  "Dutch nationals only": "僅限荷蘭國籍人士"
+  "Dutch nationals only": "僅限荷蘭國籍人士",
+  "Search jobs by title or employer": "依職稱或雇主搜尋職缺",
+  "Search": "搜尋",
+  "Jobs matching “{query}”": "與「{query}」相符的職缺",
+  "No jobs match “{query}”": "沒有與「{query}」相符的職缺",
+  "Try another word, or browse by country.": "請換個詞試試，或依國家瀏覽。",
+  "Clear search": "清除搜尋",
+  "Narrow by country": "按國家篩選",
+  "Narrow by region": "按地區篩選",
+  "Show all {count}": "顯示全部 {count} 個",
+  "Show fewer": "收起"
 }

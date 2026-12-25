@@ -636,5 +636,15 @@
   "US citizens and nationals only": "Chỉ dành cho người có quốc tịch Hoa Kỳ",
   "Only certain groups, such as US federal employees and veterans": "Chỉ dành cho một số nhóm, như nhân viên liên bang và cựu chiến binh Hoa Kỳ",
   "EU citizens only": "Chỉ dành cho công dân EU",
-  "Dutch nationals only": "Chỉ dành cho người có quốc tịch Hà Lan"
+  "Dutch nationals only": "Chỉ dành cho người có quốc tịch Hà Lan",
+  "Search jobs by title or employer": "Tìm việc theo tên công việc hoặc nhà tuyển dụng",
+  "Search": "Tìm",
+  "Jobs matching “{query}”": "Việc làm khớp với “{query}”",
+  "No jobs match “{query}”": "Không có việc làm nào khớp với “{query}”",
+  "Try another word, or browse by country.": "Hãy thử từ khác, hoặc xem theo quốc gia.",
+  "Clear search": "Xóa tìm kiếm",
+  "Narrow by country": "Lọc theo quốc gia",
+  "Narrow by region": "Lọc theo khu vực",
+  "Show all {count}": "Hiện tất cả {count}",
+  "Show fewer": "Thu gọn"
 }

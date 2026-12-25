@@ -636,5 +636,15 @@
   "US citizens and nationals only": "Pouze pro občany a státní příslušníky USA",
   "Only certain groups, such as US federal employees and veterans": "Jen pro určité skupiny, např. federální zaměstnance a veterány USA",
   "EU citizens only": "Pouze pro občany EU",
-  "Dutch nationals only": "Pouze pro státní příslušníky Nizozemska"
+  "Dutch nationals only": "Pouze pro státní příslušníky Nizozemska",
+  "Search jobs by title or employer": "Hledat nabídky podle názvu pozice nebo zaměstnavatele",
+  "Search": "Hledat",
+  "Jobs matching “{query}”": "Nabídky odpovídající „{query}“",
+  "No jobs match “{query}”": "Žádná nabídka neodpovídá „{query}“",
+  "Try another word, or browse by country.": "Zkuste jiné slovo nebo procházejte podle země.",
+  "Clear search": "Zrušit hledání",
+  "Narrow by country": "Zúžit podle země",
+  "Narrow by region": "Zúžit podle regionu",
+  "Show all {count}": "Zobrazit vše ({count})",
+  "Show fewer": "Zobrazit méně"
 }

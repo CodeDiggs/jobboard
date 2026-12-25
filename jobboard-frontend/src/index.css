@@ -107,7 +107,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 .board-directory summary { width: fit-content; padding: 10px 0; font-weight: 600; cursor: pointer; }
 .external-boards { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .external-boards a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
-.pagination { display: flex; align-items: center; justify-content: space-between; margin-top: 25px; gap: 12px; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 25px; gap: 12px; }
 .workspace-footer { grid-area: footer; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 24px; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 .workspace-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .workspace-footer a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
@@ -133,6 +133,9 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 }
 @media (max-width: 760px) {
   .workspace-shell { grid-template: "header" auto "main" minmax(0, 1fr) "footer" auto / minmax(0, 1fr); }
+  /* On phones the whole page scrolls, so the header and footer don't take a third of the screen. */
+  .workspace-shell { height: auto; min-height: 100dvh; }
+  .workspace-main { overflow: visible; }
   .workspace-header { padding: 10px 16px; gap: 8px; }
   .brand { gap: 9px; }
   .wordmark { font-size: 1.22rem; }
@@ -294,3 +297,13 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
   .job-facts dd { font-size: .94rem; }
   .job-actions > *, .job-actions .secondary-button { width: 100%; }
 }
+.job-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0 0 18px; max-width: 640px; }
+.job-search label { font-weight: 600; }
+.job-search > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.job-search input { flex: 1 1 10rem; min-width: 0; max-width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong, var(--line)); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; }
+.job-search button { min-height: 44px; }
+.search-places { margin: 0 0 18px; }
+.search-places h2 { font-size: 1rem; margin: 0 0 8px; }
+.search-places ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 8px; padding: 0; }
+.search-places button.secondary-button { min-height: 44px; }
+.search-place-count { font-variant-numeric: tabular-nums; color: var(--muted); }
