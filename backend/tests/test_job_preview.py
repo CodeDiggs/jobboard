@@ -9,8 +9,8 @@ import unittest
 
 import test_apply_gate
 from extensions import db
-from models import Job, JobDeadline, JobOrigin, Placement, User
-from utils.job_preview import EXCERPT_CHARS, excerpt
+from models import Job, JobDeadline, JobOrigin, Placement, SourceRefresh, User
+from utils.job_preview import EXCERPT_CHARS, excerpt, excerpt_language
 
 CONTACT = ("Warehouse work in Stockholm with forklift training. Questions: jobb@lager.example or call "
            "+46 8 123 456 78, www.lager.example/jobb. Salary SEK 28,000 - 32,000 a month for 2027-2028. ") + "More text. " * 60
@@ -29,6 +29,38 @@ class ExcerptTests(unittest.TestCase):
     def test_obfuscated_addresses_and_bare_numbers(self):
         self.assertEqual(excerpt("Email hr [at] osce [dot] org or phone 0912 345 678. Ref 2026/123."), "Email or. Ref 2026/123.")
         self.assertEqual(excerpt(""), "")
+
+    def test_pay_dates_and_references_stay_in_the_largest_markets(self):
+        # Methodology, Dec 25: Czech pay ranges and Vietnamese amounts were being removed as phone numbers.
+        cases = {
+            "Mzda 37 000 - 45 000 Kč měsíčně, nástup 1. 2. 2027.": "Mzda 37 000 - 45 000 Kč měsíčně, nástup 1. 2. 2027.",
+            "Mzda od 32 000 Kč. Kontakt: 603 123 456, p. Novák.": "Mzda od 32 000 Kč. Kontakt: p. Novák.",
+            "Informace: tel. 950 123 456 nebo +420 950 123 457.": "Informace",
+            "Č.j. MPSV-2026/12345, pracovní doba 7:00 - 15:30, 37,5 hod týdně.":
+                "Č.j. MPSV-2026/12345, pracovní doba 7:00 - 15:30, 37,5 hod týdně.",
+            "Volejte 775 123 456. Mzdové rozpětí 25000 - 30000 Kč.": "Mzdové rozpětí 25000 - 30000 Kč.",
+            "Doba určitá do 31. 12. 2027. Volná místa: 2.": "Doba určitá do 31. 12. 2027. Volná místa: 2.",
+            "Lương 150.000.000 VND/năm. SĐT: 0912 345 678. Hotline 0912.345.678.": "Lương 150.000.000 VND/năm.",
+            "Mức lương 8 - 12 triệu. Liên hệ 0987654321.": "Mức lương 8 - 12 triệu. Liên hệ.",
+            "月給 250,000円. TEL 03-1234-5678. 2027年4月入社.": "月給 250,000円. 2027年4月入社.",
+            "Salary $45,000 - $55,000 a year. Call (555) 123-4567 or 555-123-4567.": "Salary $45,000 - $55,000 a year.",
+            "Lön 28 000 kr per månad. Ring 08-123 456 78. Tillträde 2027-01-15.":
+                "Lön 28 000 kr per månad. Tillträde 2027-01-15.",
+            "£30,000 per annum. Phone 020 7946 0958. Closing 15/01/2027.": "£30,000 per annum. Closing 15/01/2027.",
+            "Tel. 030 12345678. Gehalt 4.200 € brutto. Bewerbung bis 31.01.2027.":
+                "Gehalt 4.200 € brutto. Bewerbung bis 31.01.2027.",
+            "Wynagrodzenie 6 500 - 8 000 zł brutto. Tel. 600 700 800.": "Wynagrodzenie 6 500 - 8 000 zł brutto.",
+            "Contact 6123 4567 (Singapore office). Pay SGD 4,500.": "Contact (Singapore office). Pay SGD 4,500.",
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(excerpt(text), expected)
+
+    def test_ambiguous_numbers_go(self):
+        # Without a currency, a number shaped like a phone number is removed (John: contact details don't show).
+        for text in ("Volejte 603.123.456 dnes.", "Staff 123 456 789 here.", "Budget 150.000.000."):
+            with self.subTest(text=text):
+                self.assertNotRegex(excerpt(text), r"\d")
 
 
 class SignedOutDetailTests(unittest.TestCase):
@@ -107,3 +139,36 @@ class SignedOutDetailTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExcerptLanguageTests(unittest.TestCase):
+    """Excerpts are not machine-translated: they carry their language, or reviewed wording where it exists."""
+    register = test_apply_gate.ApplyGateTests.register
+    seeker = test_apply_gate.ApplyGateTests.seeker
+    BODY = "Stage réservé aux citoyens guinéens. Une subvention mensuelle est prévue."
+
+    def setUp(self):
+        test_apply_gate.ApplyGateTests.setUp(self)
+        with self.app.app_context():
+            job = Job(title="Stage en Guinée", country="Guinea", region="Conakry", description=self.BODY,
+                      apply_url="https://eeas.example/gn", origin=JobOrigin(source="eeasgn", external_id="gn", active=True),
+                      deadline=JobDeadline(expires_at=int(time.time()) + 86400))
+            db.session.add_all([job, SourceRefresh(source="eeasgn", started_ns=time.time_ns())])
+            db.session.commit()
+            self.stage = job.id
+
+    def test_original_excerpts_carry_their_language(self):
+        self.assertEqual(excerpt_language("Mzda 37 000 Kč měsíčně, práce na směny ve skladu v Praze.", "uradprace"), "cs")
+        self.assertIsNone(excerpt_language(""))
+        card = next(j for j in self.client.get("/api/jobs?page=1&country=GN").json["jobs"] if j["id"] == self.stage)
+        self.assertEqual(card["excerpt_language"], "fr")
+        guest = self.client.get(f"/api/jobs/{self.stage}").json
+        self.assertEqual((guest["details_gate"], guest["excerpt_language"]), ("account", "fr"))
+
+    def test_reviewed_wording_is_used_for_excerpts(self):
+        card = next(j for j in self.client.get("/api/jobs?page=1&country=GN&lang=en").json["jobs"] if j["id"] == self.stage)
+        self.assertIn("only to Guinean citizens", card["translation"]["fields"]["excerpt"])
+        guest = self.client.get(f"/api/jobs/{self.stage}?lang=en").json
+        self.assertEqual(guest["description"], excerpt(self.BODY))
+        self.assertIn("only to Guinean citizens", guest["translation"]["fields"]["description"])
+        self.assertNotIn("original_description_ranges", guest["translation"])

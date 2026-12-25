@@ -76,11 +76,13 @@ function GatedApplication({ job, url, onResume, onAuth }: {
 }
 
 /** Signed out: the excerpt fades out, then a sign-in prompt, or where signup is closed a note and the original posting. */
-function DetailsGate({ job, onAuth }: { job: Job; onAuth: (mode: AuthMode) => void }) {
-  const { t } = useLocale();
+function DetailsGate({ job, text, onAuth }: { job: Job; text?: string; onAuth: (mode: AuthMode) => void }) {
+  const { t, language } = useLocale();
   const original = applicationUrl(job.original_url);
+  // Reviewed (or on-device) wording is in the reading language; the original excerpt carries its own.
+  const translated = !!text && text !== job.description;
   return <div className="job-preview">
-    {job.description && <p className="job-excerpt">{job.description}</p>}
+    {(text ?? job.description) && <p className="job-excerpt" lang={translated ? language : job.excerpt_language ?? undefined}>{text ?? job.description}</p>}
     <div className="job-preview-gate">
       {job.details_gate === "signup_closed" ? <>
         <p className="muted">{t(original ? "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site."
@@ -157,7 +159,7 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
     </dl>
     {full.locations && <details className="job-places"><summary>{t("All locations ({count})", { count: full.locations.length })}</summary>
       <ul>{full.locations.map(p => <li key={p.country + "/" + p.region}>{jobLocation({ ...shown, ...p }, language)}</li>)}</ul></details>}
-    {full.details_gate && !user ? <DetailsGate job={full} onAuth={setSigningIn} /> : <>
+    {full.details_gate && !user ? <DetailsGate job={full} text={fields.description} onAuth={setSigningIn} /> : <>
     {full.description && <p className="description">{fields.description ?? full.description}</p>}
     {(shortNotice || (publisherOnly && gated && !full.description)) && <p className="muted">{t("See the publisher’s notice for the job description.")}</p>}
     {gated ? <GatedApplication job={full} url={url} onAuth={setSigningIn} onResume={() => setResumeRevision(value => value + 1)} /> : <>

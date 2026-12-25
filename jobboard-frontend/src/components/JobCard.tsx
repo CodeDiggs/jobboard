@@ -25,7 +25,7 @@ export default function JobCard({ job, onOpen, original, toggleOriginal }: { job
     <h3><button className="job-title" onClick={open}>{fields.title ?? job.title}</button></h3>
     <p className="location">{jobLocation(job, language)}</p>
     {pay && <p className="pay">{pay}</p>}
-    {job.excerpt && <p className="job-excerpt">{job.excerpt}</p>}
+    {job.excerpt && <p className="job-excerpt" lang={fields.excerpt ? language : job.excerpt_language ?? undefined}>{fields.excerpt ?? job.excerpt}</p>}
     {!!job.support_facts?.length && <ul className="support-facts">{job.support_facts.map(fact => <li key={fact} className={isEligibilityFact(fact) ? "eligibility-fact" : undefined}>{t(supportLabels[fact])}</li>)}</ul>}
     {job.credit && <p className="source-credit"><a href={job.source_url} target="_blank" rel="noopener noreferrer">{job.credit}{job.source_date && " · " + job.source_date}</a>
       {job.terms_url && <> · <a href={job.terms_url} target="_blank" rel="noopener noreferrer">{t("Usage terms")}</a></>}</p>}

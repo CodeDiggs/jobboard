@@ -5,7 +5,8 @@ export type Translation = {
   language: string;
   /** Changes whenever reviewed wording or the translation safety policy changes. */
   revision?: string | null;
-  fields: Partial<Record<ListingText, string>>;
+  /** "excerpt": reviewed wording of a card excerpt, which on-device translation does not touch. */
+  fields: Partial<Record<ListingText | "excerpt", string>>;
   missing?: ListingText[];
   complete: boolean;
   reviewed?: boolean;
@@ -47,6 +48,8 @@ export interface Job {
   residence_required?: boolean;
   /** The opening of the description without contact details, shown on cards. */
   excerpt?: string;
+  /** Language of the original excerpt, when known, for the lang attribute. */
+  excerpt_language?: string | null;
   /** Signed out, the full job needs an account; where job seeker signup is closed, the original posting is linked. */
   details_gate?: "account" | "signup_closed";
   original_url?: string | null;
