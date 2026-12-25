@@ -237,11 +237,11 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
       <details className="employer-howto"><summary>{t("How it works")}</summary><ul>
         <li>{t("Save your listing as a draft. You can edit it until you pay.")}</li>
         <li>{t("Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.")}</li>
-        <li>{t("Your listing appears on the board for the country you choose, and anyone with its link can open it.")}</li>
+        <li>{t("Your listing appears on the board for the country you choose. Anyone can see its title, location, pay and opening lines, and a free account shows the full listing.")}</li>
         <li>{t("Applications and résumés arrive in My placements. Your invoice or receipt is there too.")}</li>
         <li>{t("Applicants need a free account and a PDF résumé. You see each applicant’s name, email address and résumé.")}</li>
         <li>{t("We don’t email you when someone applies yet, so check My placements.")}</li>
-        <li>{t("People who live in the EU, the UK, Iceland, Liechtenstein, Norway or Vietnam can see your listing but can’t apply through iJobBoard yet.")}</li>
+        <li>{t("People who live in the EU, the UK, Iceland, Liechtenstein, Norway or Vietnam see your listing’s opening lines but can’t apply through iJobBoard yet.")}</li>
         <li>{t("You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.")}</li>
         <li>{t("You can end a placement early. After the first 24 hours, unused time is not refunded.")}</li>
       </ul></details>
