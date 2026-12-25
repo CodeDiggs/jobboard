@@ -206,7 +206,7 @@ class OpenFeedTests(unittest.TestCase):
         records = [{"usajobsControlNumber": n, "positionOpeningStatus": "Accepting applications", "positionTitle": "Teacher",
                     "positionOpenDate": "2020-01-01", "positionCloseDate": "2099-02-01"} for n in ("1", "2")]
         page = {"data": records[:1], "paging": {"metadata": {"totalCount": 2}, "next": "?continuationtoken=example"}}
-        with patch("utils.usajobs_feed.fetch_response") as net:
+        with patch("utils.usajobs_feed.fetch_response") as net, patch("utils.usajobs_feed.place_counties", return_value={}):
             net.return_value.__enter__.return_value.json.side_effect = [page, {"data": records[1:]}]
             self.assertEqual([r["id"] for r in fetch_usajobs()], ["1", "2"])
             net.return_value.__enter__.return_value.json.side_effect = [page, {"data": []}]

@@ -12,6 +12,7 @@ import ijson
 from utils.french_territorial_notices import TERRITORIES, verify_territorial_links
 from utils.feed_common import date_iso, end_of_day, fetch_response, pay_range, public_url
 from utils.taiwan_pay import regular_monthly_minimum
+from utils.us_places import BOROUGH_COUNTIES, borough
 
 NYC_URL = "https://data.cityofnewyork.us/resource/kpav-sd4t.json"
 LV_URL = "https://data.gov.lv/dati/api/3/action/datastore_search"
@@ -35,7 +36,7 @@ def fetch_nyc():
     seen = set()
     day = today("America/New_York")
     for offset in range(0, total, 1000):
-        params = {**where, "$select": ":id as row_id,job_id,business_title,agency,salary_range_from,salary_range_to,salary_frequency,post_until",
+        params = {**where, "$select": ":id as row_id,job_id,business_title,agency,work_location,salary_range_from,salary_range_to,salary_frequency,post_until",
                   "$order": ":id", "$limit": 1000, "$offset": offset}
         with fetch_response(NYC_URL, params=params) as response:
             rows = response.json()
@@ -46,8 +47,10 @@ def fetch_nyc():
             close = datetime.strptime(row["post_until"], "%d-%b-%Y").date() if row.get("post_until") else None
             if close and close < day:
                 continue
+            named = borough(row.get("work_location") or "")
             yield {"id": str(row["job_id"]), "title": row["business_title"], "company": row.get("agency"),
                    "country": "USA", "region": "New York",
+                   "areas": [[BOROUGH_COUNTIES[named], named] if named else [None, "New York City"]],
                    "description": f"Search Jobs NYC for job ID {row['job_id']}.",
                    "salary_text": pay_range(row.get("salary_range_from"), row.get("salary_range_to"), "USD", row.get("salary_frequency")),
                    "expires_at": end_of_day(close, "America/New_York") if close else None}
