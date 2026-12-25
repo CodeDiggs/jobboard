@@ -657,5 +657,6 @@
   "Narrow by local authority": "按地方政府轄區篩選",
   "Narrow by city": "按城市篩選",
   "Narrow by town": "按城鎮篩選",
-  "{count} more here don’t name a more exact place.": "此處另有 {count} 個職缺未寫明更具體的地點。"
+  "{count} more here don’t name a more exact place.": "此處另有 {count} 個職缺未寫明更具體的地點。",
+  "Narrow by locality": "按地點篩選"
 }

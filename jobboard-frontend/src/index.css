@@ -308,3 +308,4 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 .search-places button.secondary-button { min-height: 44px; }
 .search-place-count { font-variant-numeric: tabular-nums; color: var(--muted); }
 .breadcrumb-step { display: contents; }
+.search-places-note { margin: -8px 0 18px; }

@@ -657,5 +657,6 @@
   "Narrow by local authority": "Zúžit podle místní správy",
   "Narrow by city": "Zúžit podle města",
   "Narrow by town": "Zúžit podle města či obce",
-  "{count} more here don’t name a more exact place.": "Dalších {count} zde neuvádí přesnější místo."
+  "{count} more here don’t name a more exact place.": "Dalších {count} zde neuvádí přesnější místo.",
+  "Narrow by locality": "Zúžit podle lokality"
 }

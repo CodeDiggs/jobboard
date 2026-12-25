@@ -25,6 +25,8 @@ class PlaceLevelTests(unittest.TestCase):
             dict(nurse, id="5", region="Texas", locations=[("USA", "California")], areas=[["Travis County"], ["Alameda County"]]),
             # No areas at all, as every source sends today.
             dict(nurse, id="6", region="California"),
+            # A city in several counties: the town is kept, the county is not guessed.
+            dict(nurse, id="7", region="California", title="Clerk", areas=[[None, "Los Angeles"]]),
         ]
         with self.app.app_context():
             publish_snapshot("usajobs", self.rows, 1)
@@ -45,7 +47,8 @@ class PlaceLevelTests(unittest.TestCase):
                          {("USA", "Texas", "Travis County", "")})
         self.assertEqual(stated_areas("USA", "", [], [["Somewhere County"]]), set())  # never below an unknown region
         with self.app.app_context():
-            self.assertEqual(db.session.query(JobArea).count(), 5)
+            self.assertEqual(db.session.query(JobArea).count(), 6)
+        self.assertEqual(stated_areas("USA", "New York", [], [[None, "New York"]]), {("USA", "New York", "", "New York")})
 
     def test_drill_down_without_search(self):
         # Browsing: the places that have jobs, without counts; the country's own regions are the side menu.
@@ -54,11 +57,14 @@ class PlaceLevelTests(unittest.TestCase):
         self.assertEqual(california["level"], "county")
         self.assertEqual([(p["name"], p["count"]) for p in california["places"]],
                          [("Alameda County", None), ("Los Angeles County", None)])
+        # Towns with no stated county sit beside the counties.
+        self.assertEqual((california["loose_level"], [p["name"] for p in california["loose"]]), ("town", ["Los Angeles"]))
+        self.assertEqual(self.ids(country="US", region="California", area3="Los Angeles"), [7])
         county = self.places(country="US", region="California", area2="Los Angeles County")
         self.assertEqual(county["level"], "town")
         self.assertEqual([p["name"] for p in county["places"]], ["Long Beach", "Pasadena"])
         self.assertEqual(self.places(country="US", region="California", area2="Los Angeles County", area3="Pasadena")["places"], [])
-        self.assertEqual(len(self.ids(country="US", region="California")), 6)  # Nothing is hidden by a missing county.
+        self.assertEqual(len(self.ids(country="US", region="California")), 7)  # Nothing is hidden by a missing county.
         self.assertEqual(len(self.ids(country="US", region="California", area2="Alameda County")), 2)
         self.assertEqual(len(self.ids(country="US", region="California", area2="Los Angeles County", area3="Pasadena")), 1)
 
@@ -67,6 +73,8 @@ class PlaceLevelTests(unittest.TestCase):
         self.assertEqual([(p["name"], p["count"]) for p in california["places"]],
                          [("Los Angeles County", 2), ("Alameda County", 1)])
         self.assertEqual(california["unstated"], 2)  # Jobs 4 and 6 stay on the California page.
+        clerk = self.places(q="clerk", country="US", region="California")
+        self.assertEqual((clerk["places"], clerk["loose"], clerk["unstated"]), ([], [{"code": "Los Angeles", "name": "Los Angeles", "count": 1}], 0))
         county = self.places(q="nurse", country="US", region="California", area2="Los Angeles County")
         self.assertEqual([(p["name"], p["count"]) for p in county["places"]], [("Long Beach", 1), ("Pasadena", 1)])
         self.assertEqual(county["unstated"], 0)
@@ -83,7 +91,7 @@ class PlaceLevelTests(unittest.TestCase):
         self.assertEqual(len(self.ids(country="US", region="California", area2="Alameda County", q="cook")), 1)
 
     def test_countries_without_deeper_levels(self):
-        self.assertEqual(self.places(country="IE", region="Mayo"), {"level": None, "places": [], "unstated": 0})
+        self.assertEqual(self.places(country="IE", region="Mayo"), {"level": None, "places": [], "unstated": 0, "loose_level": None, "loose": []})
         self.assertEqual(self.places(region="California")["places"], [])  # a region needs its country
 
 

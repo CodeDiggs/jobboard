@@ -657,5 +657,6 @@
   "Narrow by local authority": "Affiner par autorité locale",
   "Narrow by city": "Affiner par ville",
   "Narrow by town": "Affiner par localité",
-  "{count} more here don’t name a more exact place.": "{count} autres ici n’indiquent pas de lieu plus précis."
+  "{count} more here don’t name a more exact place.": "{count} autres ici n’indiquent pas de lieu plus précis.",
+  "Narrow by locality": "Affiner par localité"
 }

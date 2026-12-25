@@ -63,14 +63,14 @@ export default function App() {
   const query = new URLSearchParams({ country: country?.code ?? "", lang: language, page: String(route.page), page_size: "25" });
   benefitParams.forEach((value, key) => query.set(key, value));
   if (route.region) query.set("region", route.region);
-  route.areas.forEach((area, i) => query.set(`area${i + 2}`, area));
+  route.areas.forEach((area, i) => { if (area) query.set(`area${i + 2}`, area); });
   if (searching) query.set("q", filters.q);
   const searchEverywhere = searching && !route.country && !route.view;
   const listings = useResource(getJobPage, country || searchEverywhere ? query.toString() : null, revision);
   // The next place level down with how many jobs match: countries from a home search, then the levels the
   // country uses (US: state, county, town), with or without search words.
   const placesQuery = new URLSearchParams({ q: filters.q, country: country?.code ?? "", region: route.region ?? "" });
-  route.areas.forEach((area, i) => placesQuery.set(`area${i + 2}`, area));
+  route.areas.forEach((area, i) => { if (area) placesQuery.set(`area${i + 2}`, area); });
   benefitParams.forEach((value, key) => placesQuery.set(key, value));
   const narrowing = searchEverywhere || Boolean(country);
   const searchPlaces = useResource(getSearchPlaces, narrowing ? placesQuery.toString() : null, revision);
@@ -188,7 +188,7 @@ export default function App() {
               <span aria-hidden="true">/</span><span>{t(route.view === "employer" ? "For employers" : "My account")}</span></> : country ? <><button onClick={() => navigate(null)}>{t("Countries")}</button><span aria-hidden="true">/</span>
               {region ? <><button onClick={() => chooseRegion(null)}>{label}</button><span aria-hidden="true">/</span>
                 {route.areas.length ? <button onClick={() => navigate(country.code, region.code)}>{region.name}</button> : <span>{region.name}</span>}
-                {route.areas.map((area, i) => <span key={area} className="breadcrumb-step"><span aria-hidden="true">/</span>
+                {route.areas.map((area, i) => area && <span key={area} className="breadcrumb-step"><span aria-hidden="true">/</span>
                   {i < route.areas.length - 1 ? <button onClick={() => navigate(country.code, region.code, 1, 1, filters, route.areas.slice(0, i + 1))}>{area}</button> : <span>{area}</span>}</span>)}
               </> : <span>{label}</span>}
             </> : <span>{t("Countries")}</span>}
@@ -249,6 +249,7 @@ export default function App() {
           <JobSearch key={country.code + "/" + filters.q} value={filters.q} onSearch={q => { searched.current = Boolean(q); changeFilters({ ...filters, q }); }} />
           {searchPlaces.data && <SearchPlaces data={searchPlaces.data}
             onChoose={code => route.region ? navigate(country.code, route.region, 1, 1, filters, [...route.areas, code]) : navigate(country.code, code)}
+            onChooseLoose={town => route.region && navigate(country.code, route.region, 1, 1, filters, ["", town])}
             name={place => groups.data?.flatMap(group => group.regions).find(r => r.code === place.code)?.name ?? place.name ?? place.code} />}
           <BrowseFilters filters={filters} change={changeFilters} clear={clearFilters} />
           {!region && country.boards.length > 0 &&

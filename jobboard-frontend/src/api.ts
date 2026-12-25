@@ -127,7 +127,8 @@ export const getJobPage = (query: string, signal: AbortSignal) =>
 export type SearchPlace = { code: string; name?: string; count: number | null };
 // level names the list ("country", "state", "county", …). Counts come only with search words (null when
 // browsing); unstated counts the matches here that name no deeper place.
-export type PlaceLevel = { level: string | null; places: SearchPlace[]; unstated: number };
+export type PlaceLevel = { level: string | null; places: SearchPlace[]; unstated: number;
+  loose_level?: string | null; loose?: SearchPlace[] }; // towns whose source names no county
 export const getSearchPlaces = (query: string, signal: AbortSignal) =>
   apiRequest<PlaceLevel>("/api/jobs/places?" + query, { signal, cache: "no-store" });
 

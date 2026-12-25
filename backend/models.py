@@ -215,8 +215,9 @@ class JobPlace(db.Model):
 class JobArea(db.Model):
     """Places below a workplace's region, only as the source states them or as an official code list maps
     them exactly (for example a US town lying in one county). level1 is that workplace's region;
-    level2 and level3 are the next levels the country uses ("" when not stated). A job without rows
-    here is still found under its country and region."""
+    level2 and level3 are the next levels the country uses ("" when not stated: a town in several
+    counties keeps its town with no county). A job without rows here is still found under its country
+    and region."""
     job_id = db.Column(db.ForeignKey("job.id"), primary_key=True)
     country = db.Column(db.String(120), primary_key=True)
     level1 = db.Column(db.String(120), primary_key=True)

@@ -121,11 +121,14 @@ def secondary_places(country, region, locations):
 def stated_areas(country, region, locations, areas):
     """(country, level1, level2, level3) for each workplace whose row states a level below its region.
 
-    areas lines up with [main place, *locations]; each entry is None or [level2] or [level2, level3]."""
+    areas lines up with [main place, *locations]; each entry is None, [level2] or [level2, level3], where
+    level2 may be None when only the town is known (a town in several counties is never given one)."""
     result = set()
     for (place_country, place_region), area in zip([(country, region), *map(tuple, locations)], areas or ()):
-        if place_region and area and area[0]:
-            result.add((place_country, place_region, area[0], area[1] if len(area) > 1 and area[1] else ""))
+        level2 = (area[0] if area else None) or ""
+        level3 = (area[1] if area and len(area) > 1 else None) or ""
+        if place_region and (level2 or level3):
+            result.add((place_country, place_region, level2, level3))
     return result
 
 

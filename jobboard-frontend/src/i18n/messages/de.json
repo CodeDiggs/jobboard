@@ -657,5 +657,6 @@
   "Narrow by local authority": "Nach Verwaltungsbezirk eingrenzen",
   "Narrow by city": "Nach Stadt eingrenzen",
   "Narrow by town": "Nach Ort eingrenzen",
-  "{count} more here don’t name a more exact place.": "{count} weitere hier nennen keinen genaueren Ort."
+  "{count} more here don’t name a more exact place.": "{count} weitere hier nennen keinen genaueren Ort.",
+  "Narrow by locality": "Nach Ort (Lokalität) eingrenzen"
 }

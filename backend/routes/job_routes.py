@@ -116,10 +116,12 @@ def listing_response(source=None):
         additional = db.select(JobPlace.job_id).where(place_match(JobPlace))
         query = query.where(Job.id.in_(db.union_all(primary, additional)))
     area2, area3 = request.args.get("area2", "").strip(), request.args.get("area3", "").strip()
-    if area2 and country and terms:
+    if (area2 or area3) and country and terms:
         # Places below the region: only jobs whose source stated them (job_area), at any workplace.
-        stated = [JobArea.country.in_(country_names), db.or_(*(JobArea.level1.icontains(t, autoescape=True) for t in terms)),
-                  JobArea.level2 == area2]
+        # A town without area2 is that town anywhere in the region, also where no county was stated.
+        stated = [JobArea.country.in_(country_names), db.or_(*(JobArea.level1.icontains(t, autoescape=True) for t in terms))]
+        if area2:
+            stated.append(JobArea.level2 == area2)
         if area3:
             stated.append(JobArea.level3 == area3)
         query = query.where(Job.id.in_(db.select(JobArea.job_id).where(*stated)))
@@ -422,8 +424,8 @@ def get_search_places():
     region = request.args.get("region", "").strip()
     area2 = request.args.get("area2", "").strip()
     levels = PLACE_LEVELS.get(country_code(country) or "", ["region"]) if country else []
-    depth = 0 if not region else 3 if area2 and request.args.get("area3", "").strip() else 2 if area2 else 1
-    empty = {"level": levels[depth] if depth < len(levels) else None, "places": [], "unstated": 0}
+    depth = 0 if not region else 3 if request.args.get("area3", "").strip() else 2 if area2 else 1
+    empty = {"level": levels[depth] if depth < len(levels) else None, "places": [], "unstated": 0, "loose_level": None, "loose": []}
     # Without search words a country's own region list is the side menu; counting a whole country is too costly.
     if (searched is None and depth == 0) or (country and depth >= len(levels)) or (region and not country):
         return jsonify(empty)
@@ -443,7 +445,7 @@ def get_search_places():
             if code:
                 counts[code] = counts.get(code, 0) + count
         places = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
-        return jsonify({"level": "country", "places": [{"code": code, "count": count} for code, count in places], "unstated": 0})
+        return jsonify({**empty, "level": "country", "places": [{"code": code, "count": count} for code, count in places]})
     names = matching_country_names(country)
     if not names:
         return jsonify(empty)
@@ -473,27 +475,40 @@ def get_search_places():
     def region_match(model):
         return db.and_(model.country.in_(names), db.or_(*(model.region.icontains(t, autoescape=True) for t in terms)))
     level, scope = (JobArea.level2, in_level1) if depth == 1 else (JobArea.level3, db.and_(in_level1, JobArea.level2 == area2))
+    # Towns whose source names no county (a city in several counties, or no exact match in the official list)
+    # are listed beside the counties, so the town is still reachable without guessing a county.
+    loose_level = levels[2] if depth == 1 and len(levels) > 2 else None
+    loose_scope = db.and_(in_level1, JobArea.level2 == "")
+
+    def named_places(level, scope):
+        if searched is None:
+            # Browsing without search words: places with at least one visible job, without counts. Counting
+            # every job of a large region checks each one's visibility, which is too slow; this walks the place
+            # index once and stops at the first visible job per place, as the region menu does.
+            names_here = db.select(level.label("place")).where(scope, level != "").distinct().subquery()
+            eligible = matching.join(JobArea, JobArea.job_id == Job.id).where(scope, level == names_here.c.place)
+            return [{"code": name, "name": name, "count": None}
+                    for name in sorted(db.session.scalars(db.select(names_here.c.place).where(eligible.exists())))]
+        stated = matching.join(JobArea, JobArea.job_id == Job.id).where(scope, level != "").with_only_columns(
+            JobArea.job_id.label("job"), level.label("place")).distinct().subquery()
+        rows = db.session.execute(db.select(stated.c.place, db.func.count()).group_by(stated.c.place)).all()
+        return [{"code": name, "name": name, "count": count} for name, count in sorted(rows, key=lambda item: (-item[1], item[0]))]
+
+    result = {**empty, "places": named_places(level, scope), "loose_level": loose_level,
+              "loose": named_places(JobArea.level3, loose_scope) if loose_level else []}
     if searched is None:
-        # Browsing without search words: list the places that have at least one visible job, without counts.
-        # Counting every job of a large region checks each one's visibility, which is too slow; this walks
-        # the place index once and stops at the first visible job per place, as the region menu does.
-        names_here = db.select(level.label("place")).where(scope, level != "").distinct().subquery()
-        eligible = matching.join(JobArea, JobArea.job_id == Job.id).where(scope, level == names_here.c.place)
-        found = sorted(db.session.scalars(db.select(names_here.c.place).where(eligible.exists())))
-        return jsonify({**empty, "places": [{"code": name, "name": name, "count": None} for name in found]})
+        return jsonify(result)
     if depth == 1:
         here = matching.where(Job.id.in_(db.union_all(db.select(Job.id).where(region_match(Job)),
                                                       db.select(JobPlace.job_id).where(region_match(JobPlace)))))
     else:
         here = matching.where(Job.id.in_(db.select(JobArea.job_id).where(scope)))
     total = db.session.scalar(here.with_only_columns(db.func.count(db.distinct(Job.id))))
-    stated = matching.join(JobArea, JobArea.job_id == Job.id).where(scope, level != "").with_only_columns(
-        JobArea.job_id.label("job"), level.label("place")).distinct().subquery()
-    rows = db.session.execute(db.select(stated.c.place, db.func.count()).group_by(stated.c.place)).all()
-    named = db.session.scalar(db.select(db.func.count(db.distinct(stated.c.job))))
-    places = sorted(rows, key=lambda item: (-item[1], item[0]))
-    return jsonify({**empty, "places": [{"code": name, "name": name, "count": count} for name, count in places],
-                    "unstated": max(0, total - named)})
+    # Jobs naming anything below this level (every job_area row names a county, a town or both).
+    deeper = in_level1 if depth == 1 else db.and_(scope, JobArea.level3 != "")
+    named = db.session.scalar(matching.join(JobArea, JobArea.job_id == Job.id).where(deeper).with_only_columns(
+        db.func.count(db.distinct(JobArea.job_id))))
+    return jsonify({**result, "unstated": max(0, total - named)})
 
 
 @job_bp.get("/listing-version")

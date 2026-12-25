@@ -657,5 +657,6 @@
   "Narrow by local authority": "Tapis mengikut pihak berkuasa tempatan",
   "Narrow by city": "Tapis mengikut bandar raya",
   "Narrow by town": "Tapis mengikut bandar",
-  "{count} more here don’t name a more exact place.": "{count} lagi di sini tidak menyatakan tempat yang lebih tepat."
+  "{count} more here don’t name a more exact place.": "{count} lagi di sini tidak menyatakan tempat yang lebih tepat.",
+  "Narrow by locality": "Tapis mengikut lokaliti"
 }

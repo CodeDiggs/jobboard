@@ -47,6 +47,12 @@ export function filterCountries(countries: Country[], input: string, language = 
   return sorted.filter(c => allNames(c).some(name => searchKey(name).includes(query)));
 }
 
+function readAreas(params: URLSearchParams) {
+  if (!params.get("region")) return [];
+  const county = params.get("area2") ?? "", town = params.get("area3") ?? "";
+  return town ? [county, town] : county ? [county] : [];
+}
+
 export function readBrowseLocation() {
   const params = new URLSearchParams(window.location.search);
   const page = Number(params.get("page"));
@@ -54,8 +60,9 @@ export function readBrowseLocation() {
   const jobs = params.getAll("job");
   const job = jobs.length > 1 ? "" : jobs[0] ?? null;
   return { job, filters: readFilters(params), collectionPage: Number.isSafeInteger(collectionPage) && collectionPage > 0 ? collectionPage : 1, view: params.get("view"), country: params.get("country"), region: params.get("region"),
-    // Places below the region, as far as the country has levels (US: county, then town).
-    areas: params.get("region") ? [params.get("area2"), params.get("area3")].filter((area, i, all): area is string => Boolean(area) && (i === 0 || Boolean(all[0]))) : [],
+    // Places below the region, as far as the country has levels (US: county, then town). A town can come
+    // without a county ("" first) when its source names none.
+    areas: readAreas(params),
     page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
 }
 
@@ -72,7 +79,7 @@ export function browseHref(country: string | null, region: string | null = null,
     url.searchParams.set("country", country);
     if (region) {
       url.searchParams.set("region", region);
-      areas.slice(0, 2).forEach((area, i) => url.searchParams.set(`area${i + 2}`, area));
+      areas.slice(0, 2).forEach((area, i) => { if (area) url.searchParams.set(`area${i + 2}`, area); });
     }
     if (collectionPage > 1) url.searchParams.set("collection_page", String(collectionPage));
     if (page > 1) url.searchParams.set("page", String(page));

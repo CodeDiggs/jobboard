@@ -657,5 +657,6 @@
   "Narrow by local authority": "地方自治体で絞り込む",
   "Narrow by city": "市で絞り込む",
   "Narrow by town": "市町村で絞り込む",
-  "{count} more here don’t name a more exact place.": "ほかの{count}件は、より詳しい場所が示されていません。"
+  "{count} more here don’t name a more exact place.": "ほかの{count}件は、より詳しい場所が示されていません。",
+  "Narrow by locality": "地域（ローカリティ）で絞り込む"
 }

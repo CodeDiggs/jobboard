@@ -10,8 +10,8 @@ from utils import job_search
 def seed(app):
     with app.app_context():
         db.session.add(SourceRefresh(source="usajobs", started_ns=time.time_ns()))
-        def job(id, title, region, county=None, town=""):
-            areas = [JobArea(country="USA", level1=region, level2=county, level3=town)] if county else []
+        def job(id, title, region, county="", town=""):
+            areas = [JobArea(country="USA", level1=region, level2=county, level3=town)] if county or town else []
             return Job(id=id, title=title, country="USA", region=region, apply_url=f"https://example.org/{id}", areas=areas,
                        origin=JobOrigin(source="usajobs", external_id=str(id)))
         db.session.add_all([
@@ -20,13 +20,15 @@ def seed(app):
             job(3, "Cook", "California", "Alameda County", "Oakland"),
             job(4, "Ward Nurse", "California"),  # The source names no county: it stays under California.
             job(5, "Nurse Practitioner", "Texas", "Travis County", "Austin"),
+            job(6, "Clerk", "California", town="Los Angeles"),  # A city in several counties: town, no county.
         ])
         db.session.commit()
         job_search.sync()
 
 
-def chips(page):
-    return [" ".join(text.split()) for text in page.locator(".search-places button.secondary-button").all_inner_texts()]
+def chips(page, section=None):
+    lists = page.locator(".search-places", has_text=section) if section else page.locator(".search-places").first
+    return [" ".join(text.split()) for text in lists.locator("button.secondary-button").all_inner_texts()]
 
 
 def heading(page, text):
@@ -44,6 +46,17 @@ def exercise(browser, origin, app):
     heading(page, "Jobs in California")
     page.wait_for_selector("text=Narrow by county")
     assert chips(page) == ["Alameda County", "Los Angeles County"], chips(page)  # Browsing: no counts.
+    # A town whose source names no county is still reachable, beside the counties.
+    assert chips(page, "Narrow by town") == ["Los Angeles"], chips(page, "Narrow by town")
+    page.locator(".search-places", has_text="Narrow by town").get_by_role("button", name="Los Angeles").click()
+    heading(page, "Jobs in Los Angeles")
+    page.wait_for_function("() => document.querySelectorAll('.job-title').length === 1")
+    assert page.locator(".job-title").inner_text() == "Clerk"
+    assert " ".join(page.locator(".breadcrumb").inner_text().split()) == "Countries / United States / California / Los Angeles"
+    assert "area3=Los+Angeles" in page.url and "area2" not in page.url, page.url
+    page.locator(".breadcrumb button", has_text="California").click()
+    heading(page, "Jobs in California")
+    page.wait_for_selector("text=Narrow by county")
     page.locator(".search-places button", has_text="Los Angeles County").click()
     heading(page, "Jobs in Los Angeles County")
     page.wait_for_selector("text=Narrow by town")

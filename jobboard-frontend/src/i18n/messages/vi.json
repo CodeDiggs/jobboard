@@ -657,5 +657,6 @@
   "Narrow by local authority": "Lọc theo chính quyền địa phương",
   "Narrow by city": "Lọc theo thành phố",
   "Narrow by town": "Lọc theo thị trấn",
-  "{count} more here don’t name a more exact place.": "Còn {count} việc ở đây không ghi nơi cụ thể hơn."
+  "{count} more here don’t name a more exact place.": "Còn {count} việc ở đây không ghi nơi cụ thể hơn.",
+  "Narrow by locality": "Lọc theo địa danh"
 }
