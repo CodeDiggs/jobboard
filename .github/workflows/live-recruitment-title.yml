@@ -1,15 +1,8 @@
 name: Live recruitment title audit
+# On demand only: its fixed live listing changed (title, apply link or city), so the check
+# fails on every run without a site fault (IJB-SRE-0230). Restore the pull_request/push
+# triggers after replacing the fixture with an open listing.
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'jobboard-frontend/tests/live_recruitment_title.py'
-      - '.github/workflows/live-recruitment-title.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'jobboard-frontend/tests/live_recruitment_title.py'
-      - '.github/workflows/live-recruitment-title.yml'
   workflow_dispatch:
 permissions:
   contents: read
