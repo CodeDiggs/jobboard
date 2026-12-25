@@ -270,7 +270,7 @@
     "de": "Küchenhilfen",
     "es": "Auxiliares de cocina",
     "fr": "Aides de cuisine",
-    "ms": "Pembantu dapur",
+    "ms": "Para pembantu dapur",
     "vi": "Nhân viên phụ việc nhà bếp",
     "ja": "厨房補助スタッフ",
     "zh-Hans": "厨房帮工",
@@ -1003,6 +1003,9 @@
       ],
       "de": [
         "Medizinische Technologin für Radiologie"
+      ],
+      "en": [
+        "Diagnostic radiologic technologist"
       ]
     }
   },
@@ -1797,7 +1800,8 @@
     "zh-Hant": "副校長",
     "aliases": {
       "en": [
-        "Deputy Head Teacher"
+        "Deputy Head Teacher",
+        "Vice principal"
       ]
     }
   },
@@ -1964,17 +1968,6 @@
     "zh-Hans": "行政主任",
     "zh-Hant": "行政主任"
   },
-  "Diagnostic radiologic technologist": {
-    "cs": "Radiologický asistent",
-    "de": "Radiologietechnologe",
-    "es": "Técnico en radiodiagnóstico",
-    "fr": "Manipulateur en radiologie",
-    "ms": "Juruteknologi radiologi diagnostik",
-    "vi": "Kỹ thuật viên chẩn đoán hình ảnh",
-    "ja": "診療放射線技師",
-    "zh-Hans": "放射诊断技师",
-    "zh-Hant": "放射診斷技術師"
-  },
   "Office manager": {
     "cs": "Vedoucí kanceláře",
     "de": "Büroleitung",
@@ -2015,7 +2008,7 @@
     "fr": "Assistant financier",
     "ms": "Pembantu kewangan",
     "vi": "Trợ lý tài chính",
-    "ja": "経理アシスタント",
+    "ja": "財務アシスタント",
     "zh-Hans": "财务助理",
     "zh-Hant": "財務助理"
   },
@@ -2256,24 +2249,13 @@
   "Kitchen assistant": {
     "cs": "Pomocník v kuchyni",
     "de": "Küchenhilfe",
-    "es": "Ayudante de cocina",
+    "es": "Auxiliar de cocina",
     "fr": "Aide de cuisine",
     "ms": "Pembantu dapur",
-    "vi": "Phụ bếp",
+    "vi": "Nhân viên phụ bếp",
     "ja": "調理補助",
     "zh-Hans": "厨房助理",
     "zh-Hant": "廚房助理"
-  },
-  "Vice principal": {
-    "cs": "Zástupce ředitele",
-    "de": "Stellvertretende Schulleitung",
-    "es": "Vicedirector de centro escolar",
-    "fr": "Directeur adjoint d’établissement",
-    "ms": "Timbalan pengetua",
-    "vi": "Phó hiệu trưởng",
-    "ja": "副校長",
-    "zh-Hans": "副校长",
-    "zh-Hant": "副校長"
   },
   "Assistant headteacher": {
     "cs": "Člen vedení školy (asistent ředitele)",
@@ -2427,7 +2409,7 @@
     "cs": "Osobní asistent",
     "de": "Persönliche Assistenz",
     "es": "Asistente de cuidado personal",
-    "fr": "Auxiliaire de vie",
+    "fr": "Assistant de vie",
     "ms": "Pembantu penjagaan peribadi",
     "vi": "Nhân viên chăm sóc cá nhân",
     "ja": "身体介護補助員",
@@ -2437,9 +2419,9 @@
   "Nursing assistant": {
     "cs": "Ošetřovatel",
     "de": "Pflegehilfskraft",
-    "es": "Auxiliar de enfermería",
-    "fr": "Aide-soignant",
-    "ms": "Pembantu jururawat",
+    "es": "Asistente de enfermería",
+    "fr": "Aide en soins infirmiers",
+    "ms": "Pembantu kejururawatan",
     "vi": "Hộ lý",
     "ja": "看護助手",
     "zh-Hans": "护理助理",
@@ -2475,7 +2457,7 @@
     "ms": "Pengurus program",
     "vi": "Quản lý chương trình",
     "ja": "プログラムマネージャー",
-    "zh-Hans": "项目经理",
+    "zh-Hans": "项目群经理",
     "zh-Hant": "計畫經理"
   },
   "Health technician": {
@@ -2495,10 +2477,10 @@
     "es": "Nutricionista",
     "fr": "Nutritionniste",
     "ms": "Pakar pemakanan",
-    "vi": "Chuyên viên dinh dưỡng",
+    "vi": "Chuyên gia dinh dưỡng",
     "ja": "栄養士",
-    "zh-Hans": "营养师",
-    "zh-Hant": "營養師"
+    "zh-Hans": "营养咨询师",
+    "zh-Hant": "營養諮詢師"
   },
   "Mechanical engineer": {
     "cs": "Strojní inženýr",
@@ -2601,7 +2583,7 @@
   },
   "Materials handler": {
     "cs": "Manipulant materiálu",
-    "de": "Lagerarbeiter",
+    "de": "Materialtransportarbeiter/in",
     "es": "Manipulador de materiales",
     "fr": "Manutentionnaire",
     "ms": "Pengendali bahan",
@@ -2801,7 +2783,7 @@
     "cs": "Asistent v družině před a po vyučování",
     "de": "Betreuungskraft für Früh- und Nachmittagsbetreuung",
     "es": "Monitor de atención antes y después del horario escolar",
-    "fr": "Animateur périscolaire",
+    "fr": "Animateur d’accueil périscolaire du matin et du soir",
     "ms": "Pembantu jagaan sebelum dan selepas sekolah",
     "vi": "Nhân viên trông trẻ trước và sau giờ học",
     "ja": "放課後・始業前の預かり補助員",
@@ -2988,7 +2970,7 @@
     "de": "Hilfskraft für Freizeitangebote",
     "es": "Ayudante de actividades recreativas",
     "fr": "Aide d’animation de loisirs",
-    "ms": "Pembantu rekreasi",
+    "ms": "Pembantu aktiviti rekreasi",
     "vi": "Nhân viên hỗ trợ hoạt động giải trí",
     "ja": "レクリエーション補助係",
     "zh-Hans": "娱乐活动辅助员",
@@ -3286,26 +3268,26 @@
     "zh-Hant": "藥師"
   },
   "Janitor": {
-    "cs": "Uklízeč",
-    "de": "Reinigungskraft",
-    "es": "Personal de limpieza",
-    "fr": "Agent d’entretien",
+    "cs": "Pracovník úklidu a údržby budov",
+    "de": "Hausmeister/in",
+    "es": "Conserje",
+    "fr": "Agent d’entretien des bâtiments",
     "ms": "Tukang cuci bangunan",
-    "vi": "Nhân viên vệ sinh",
-    "ja": "清掃員",
+    "vi": "Nhân viên tạp vụ",
+    "ja": "用務員",
     "zh-Hans": "保洁员",
     "zh-Hant": "清潔員"
   },
   "Custodial worker": {
-    "cs": "Pracovník úklidu",
-    "de": "Reinigungskraft",
+    "cs": "Pracovník úklidu a drobné údržby",
+    "de": "Reinigungs- und Hausmeisterkraft",
     "es": "Trabajador de limpieza",
     "fr": "Agent d’entretien",
-    "ms": "Pekerja pembersihan",
-    "vi": "Nhân viên vệ sinh",
+    "ms": "Pekerja pembersihan dan penyelenggaraan",
+    "vi": "Nhân viên vệ sinh và bảo trì",
     "ja": "清掃作業員",
     "zh-Hans": "保洁人员",
-    "zh-Hant": "清潔人員"
+    "zh-Hant": "清潔工友"
   },
   "Chemist": {
     "cs": "Chemik",
@@ -3330,7 +3312,7 @@
     "zh-Hant": "稽核人員"
   },
   "Accounting technician": {
-    "cs": "Účetní",
+    "cs": "Účetní asistent/ka",
     "de": "Buchhaltungsfachkraft",
     "es": "Técnico contable",
     "fr": "Technicien comptable",
@@ -3420,7 +3402,7 @@
   "Lecturer in maths": {
     "cs": "Vyučující matematiky",
     "de": "Dozent für Mathematik",
-    "es": "Profesor de matemáticas",
+    "es": "Docente de matemáticas",
     "fr": "Formateur en mathématiques",
     "ms": "Pensyarah matematik",
     "vi": "Giảng viên toán",
@@ -3705,7 +3687,7 @@
     "fr": "Secrétaire d’établissement scolaire",
     "ms": "Setiausaha sekolah",
     "vi": "Thư ký trường học",
-    "ja": "学校事務職員",
+    "ja": "学校秘書",
     "zh-Hans": "学校秘书",
     "zh-Hant": "學校秘書",
     "aliases": {
@@ -4014,14 +3996,13 @@
     "es": "Camarero",
     "fr": "Serveur",
     "ms": "Pelayan",
-    "vi": "Nhân viên phục vụ bàn",
+    "vi": "Nhân viên phục vụ nhà hàng",
     "ja": "ホールスタッフ",
     "zh-Hans": "服务员",
     "zh-Hant": "服務員",
     "aliases": {
       "cs": [
         "Číšník - servírka",
-        "Číšník/servírka",
         "Číšník, servírka"
       ],
       "de": [

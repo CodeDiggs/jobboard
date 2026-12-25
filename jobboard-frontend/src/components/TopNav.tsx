@@ -14,9 +14,9 @@ export default function TopNav({ onHome, onEmployers, onAccount, online, streami
   const status = t(online === false ? "Service offline" : streaming ? "Live updates" : online ? "Service online" : "Connecting");
   return <header className="workspace-header">
     <div className="brand">
-      <a className="wordmark" href="https://codediggs.com/">CodeDiggs</a>
+      <a className="wordmark" href="/">iJobBoard</a>
       <span className="brand-divider" aria-hidden="true" />
-      <button className="product-name" onClick={onHome}>{t("Job Board")}</button>
+      <button className="product-name" onClick={onHome}>{t("International Job Board")}</button>
     </div>
     <div className="header-actions">
       <span className="connection" title={status}><i data-online={online} />{status}</span>

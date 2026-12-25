@@ -12,7 +12,16 @@ export const visaOptions = {
   sponsored: "Visa sponsorship offered", "employee-card": "Employee Card (Czechia)", "blue-card": "EU Blue Card (Czechia)",
 } as const;
 export const housingOptions = { offered: "Housing offered" } as const;
-export const supportLabels = { ...visaOptions, "housing-offered": housingOptions.offered };
+export const benefitLabels = { ...visaOptions, "housing-offered": housingOptions.offered };
+// Publisher limits on who may apply. USAJOBS "the public" means US citizens and nationals.
+export const eligibilityLabels = {
+  "us-citizens": "US citizens and nationals only",
+  "us-federal-groups": "Only certain groups, such as US federal employees and veterans",
+  // Both checked by the collectors against the publisher's own conditions.
+  "eu-citizens": "EU citizens only", "dutch-nationals": "Dutch nationals only",
+} as const;
+export const supportLabels = { ...benefitLabels, ...eligibilityLabels };
+export const isEligibilityFact = (fact: string): fact is keyof typeof eligibilityLabels => Object.hasOwn(eligibilityLabels, fact);
 export type SupportFact = keyof typeof supportLabels;
 export type BrowseFilters = { continent: string; hemisphere: string; visa: string; housing: string };
 export const emptyFilters: BrowseFilters = { continent: "", hemisphere: "", visa: "", housing: "" };

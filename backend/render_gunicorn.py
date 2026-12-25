@@ -24,6 +24,9 @@ def post_worker_init(worker):
         Thread(target=run_visa_monitor, args=(app,), daemon=True, name="visa-monitor").start()
         from utils.database_backup import run_loop as run_backups
         Thread(target=run_backups, args=(app,), daemon=True, name="database-backup").start()
+        if app.config.get("ZEPTOMAIL_TOKEN"):
+            from utils.email_reminders import run_loop as run_reminders
+            Thread(target=run_reminders, args=(app,), daemon=True, name="scheduled-emails").start()
     if os.environ.get("JOBBOARD_REFRESH_OPEN", "").lower() == "true":
         from extensions import db
         from routes.workinbelize_website import run_loop as run_belize

@@ -1,4 +1,5 @@
 """Website-only Vietnam collection from Headcount Labs, shown with the required ODbL credit."""
+from babel import Locale
 from flask import Blueprint, abort, current_app, request
 
 from extensions import db
@@ -17,10 +18,11 @@ PAGE = """<!doctype html>
   <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="/theme/palette.css">
   <link rel="stylesheet" href="/theme/publisher.css">
-  <title>Headcount Labs · Vietnam</title>
+  <title>{{ t("Jobs in {place}", place=country) }} · Headcount Labs</title>
 </head>
 <body data-theme="{{ theme }}">
 <main>
+  <h1>{{ t("Jobs in {place}", place=country) }}</h1>
   <p class="credit">{{ credit }} <a href="{{ license }}" target="_blank" rel="noopener">ODbL 1.0</a></p>
   {% for job in jobs %}
   <article>
@@ -45,8 +47,9 @@ def vacancies():
         HeadcountOffer.posted.desc().nulls_last(), HeadcountOffer.title, HeadcountOffer.job_id)).all())[:200]
     return current_app.jinja_env.from_string(PAGE).render(
         jobs=rows, language=language, credit=headcount.CREDIT, license=LICENSE,
+        country=Locale.parse(language, sep="-").territories["VN"],
         theme="dark" if request.args.get("theme") == "dark" else "light",
-        t=lambda key: ui_text(language, key),
+        t=lambda key, **values: ui_text(language, key, **values),
     ), {
         "Cache-Control": "no-store", "Vary": LANGUAGE_VARY,
         "Content-Security-Policy": "frame-ancestors 'self'", "X-Robots-Tag": "noindex, noarchive",

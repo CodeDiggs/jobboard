@@ -1,6 +1,10 @@
 name: Live multilingual applicant audit
+# On demand only until replacement open fixtures exist. Closed: New Caledonia
+# 177376/177377 (publisher 65775/67097) and EEAS Washington 162672/162671;
+# see IJB-TR-0184. Restore the push/pull_request triggers when fixtures are replaced.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'jobboard-frontend/tests/live_multilingual_audit.py'
       - '.github/workflows/live-multilingual-audit.yml'
@@ -10,17 +14,12 @@ on:
       - 'backend/data/reviewed_industrial_prose.json'
       - 'backend/data/reviewed_institutional_terms.json'
       - 'backend/data/reviewed_machining_experience.json'
-  push:
-    branches: [main]
-    paths:
-      - 'jobboard-frontend/tests/live_multilingual_audit.py'
-      - '.github/workflows/live-multilingual-audit.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   multilingual-syntax:
-    if: github.event_name == 'pull_request'
+    if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft) && (github.event_name == 'pull_request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -31,7 +30,7 @@ jobs:
       - run: python -m py_compile jobboard-frontend/tests/live_multilingual_audit.py backend/utils/industrial_translation.py
       - run: echo "Candidate regression tests run in translation-audit.yml; exact deployed verification runs on main."
   multilingual-live:
-    if: github.event_name != 'pull_request'
+    if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft) && (github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:

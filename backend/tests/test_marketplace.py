@@ -1588,6 +1588,8 @@ class MarketplaceTests(unittest.TestCase):
             provider.assert_not_called()
         self.assertIsNone(self.draft("sponsor", "JP")["checkout_hold"])
         self.assertIsNone(self.draft("standard", "US")["checkout_hold"])
+        # The price page names the held countries before anyone signs up.
+        self.assertEqual(self.client.get("/api/plans").json["checkout_held_countries"], ["JP"])
         # Existing direct listings also respect the change if the review setting is enabled later.
         self.app.config["JAPAN_PUBLISHER_APPLICATIONS_ONLY"] = False
         self.event("checkout.session.completed", self.checkout(order))

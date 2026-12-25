@@ -1,10 +1,19 @@
 <!doctype html>
+{% macro item_links(item) %}
+          {% if item.id in ("search", "apply", "available") %}<p><a href="/">{{ ui.browse }}</a></p>{% endif %}
+          {% if item.id in ("account", "resume", "after", "private", "withdraw") %}<p><a href="/?view=account">{{ ui.account }}</a></p>{% endif %}
+          {% if item.id in ("can-work", "permit", "offer", "sponsorship", "apply-before", "status", "family", "directory", "visa-contact", "changes") %}<p><a href="/boards/visas">{{ ui.visa }}</a>{% if item.id == "changes" %} · <a href="/boards/visas/updates">{{ ui.updates }}</a>{% endif %}</p>{% endif %}
+          {% if item.id in ("employer-services", "post-job") %}<p><a href="/?view=employer">{{ ui.employers }}</a></p>{% endif %}
+          {% if item.id == "delete" %}<p><a href="/privacy">{{ ui.privacy }}</a></p>{% endif %}
+          {% if item.id in ("report", "impersonation", "scam-response", "visa-contact", "help") %}<p><a href="mailto:support@ijoboard.com">{{ ui.support }}</a></p>{% endif %}
+{% endmacro %}
+{% if query is not none %}{% set results_heading = (ui.results if results else ui.no_results).replace("{query}", query) %}{% endif %}
 <html lang="{{ language }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>{{ title }} · iJobBoard</title>
+  <title>{% if results_heading %}{{ results_heading }} · {% endif %}{{ title }} · iJobBoard</title>
   <meta name="description" content="{{ ui.intro }}">
   <link rel="canonical" href="https://ijoboard.com/faq">
   <link rel="stylesheet" href="/theme/palette.css">
@@ -28,6 +37,32 @@
   <h1>{{ title }}</h1>
   {% if fallback %}<p class="faq-fallback" role="status">{{ fallback }}</p>{% endif %}
   <div lang="{{ content_language }}">
+    {# POST keeps what people type out of URLs, browser history and request logs. Nothing is stored. #}
+    <form class="faq-search" role="search" method="post" action="{{ url_for('faq.search') }}">
+      <label for="faq-q">{{ ui.search }}</label>
+      <div><input id="faq-q" name="q" type="search" maxlength="{{ max_query }}" value="{{ query or '' }}" autocomplete="off">
+      {% if lang_param %}<input type="hidden" name="lang" value="{{ lang_param }}">{% endif %}
+      <button type="submit">{{ ui.search_button }}</button></div>
+    </form>
+    {% if query is not none %}
+    <section class="faq-results" aria-labelledby="faq-results-title">
+      {% if results %}
+      <h2 id="faq-results-title">{{ results_heading }}</h2>
+      {% for section, item in results %}
+      <details class="faq-result" open>
+        <summary>{{ item.q[content_language] }}</summary>
+        <div class="faq-answer"><p>{{ item.a[content_language] }}</p>
+          {{ item_links(item) }}
+        </div>
+      </details>
+      {% endfor %}
+      {% else %}
+      <h2 id="faq-results-title">{{ results_heading }}</h2>
+      <p><a href="mailto:support@ijoboard.com">{{ ui.support }}</a></p>
+      {% endif %}
+      <p><a href="{{ url_for('faq.directory', lang=lang_param) if lang_param else url_for('faq.directory') }}">{{ ui["clear"] }}</a></p>
+    </section>
+    {% endif %}
     <nav class="faq-topics" aria-label="{{ ui.contents }}">
       {% for section in sections %}
       <a id="topic-{{ section.id }}" href="#{{ section.id }}-start">{{ section.title[content_language] }}</a>
@@ -51,12 +86,7 @@
       <details class="faq-question" id="{{ item.id }}">
         <summary>{{ item.q[content_language] }}</summary>
         <div class="faq-answer"><p>{{ item.a[content_language] }}</p>
-          {% if item.id in ("search", "apply", "available") %}<p><a href="/">{{ ui.browse }}</a></p>{% endif %}
-          {% if item.id in ("account", "resume", "after", "private", "withdraw") %}<p><a href="/?view=account">{{ ui.account }}</a></p>{% endif %}
-          {% if item.id in ("can-work", "permit", "offer", "sponsorship", "apply-before", "status", "family", "directory", "visa-contact", "changes") %}<p><a href="/boards/visas">{{ ui.visa }}</a>{% if item.id == "changes" %} · <a href="/boards/visas/updates">{{ ui.updates }}</a>{% endif %}</p>{% endif %}
-          {% if item.id in ("employer-services", "post-job") %}<p><a href="/?view=employer">{{ ui.employers }}</a></p>{% endif %}
-          {% if item.id == "delete" %}<p><a href="/privacy">{{ ui.privacy }}</a></p>{% endif %}
-          {% if item.id in ("report", "impersonation", "scam-response", "visa-contact", "help") %}<p><a href="mailto:support@ijoboard.com">{{ ui.support }}</a></p>{% endif %}
+          {{ item_links(item) }}
         </div>
       </details>
       {% endfor %}

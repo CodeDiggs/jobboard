@@ -4,7 +4,7 @@ from flask import Blueprint, current_app, make_response
 privacy = Blueprint("privacy", __name__)
 
 # The date the text below was last changed. Update it with any change to app/templates/privacy.html.
-UPDATED = "December 23, 2026"
+UPDATED = "December 24, 2026"
 
 
 @privacy.get("/privacy")

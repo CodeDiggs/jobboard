@@ -103,7 +103,7 @@ export default function AuthDialog({ mode: initialMode, onClose, role = "seeker"
       {registering && residenceClosed && <p className="muted" role="status">{t("Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site.")}</p>}
       {registering && <label className="consent"><input name="agree_terms" type="checkbox" value="yes" required />
         <span>{t("I accept the Terms of Use.")} <a href={"/terms?" + new URLSearchParams({ lang: language })} target="_blank" rel="noopener noreferrer">{t("Read the terms")}</a></span></label>}
-      {registering && <p className="muted">{t("How we use your data:")} <a href="/privacy" target="_blank" rel="noopener noreferrer">{t("Privacy notice")}</a></p>}
+      {registering && <p className="muted">{t("How we use your data:")} <a href="/privacy" target="_blank" rel="noopener noreferrer" hrefLang="en">{t("Privacy notice")}</a>{language !== "en" && <> {t("(in English)")}</>}</p>}
       {registering && <label className="consent"><input name="minimum_age" type="checkbox" value="yes" required />
         <span>{t(seeker ? "I am 16 or older" : "I am 16 or older and have authority to post for the business or organization I represent")}</span></label>}
       {registering && transferConsent && <label className="consent"><input name="transfer_consent" type="checkbox" value="yes" required />
