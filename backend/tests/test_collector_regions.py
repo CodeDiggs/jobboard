@@ -1,6 +1,8 @@
 import io
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from datetime import date
 from unittest.mock import MagicMock, patch
 
@@ -55,10 +57,18 @@ class CzechRegionTests(unittest.TestCase):
         self.assertEqual({job["region"] for job in jobs.values()}, {""})
         self.assertEqual({len(job["locations"]) for job in jobs.values()}, {0})
 
-    def test_a_missing_codelist_keeps_every_job_without_regions(self):
-        for districts in (None, {"polozky": "broken"}, []):
-            jobs = czech_feed([czech_row(1, "ano", "Okres/3201")], districts)
-            self.assertEqual((jobs["1"]["region"], jobs["1"]["title"]), ("", "Mechanik"))
+    def test_a_missing_codelist_with_no_earlier_copy_fails_the_refresh_instead_of_blanking_regions(self):
+        for districts in (None, {"polozky": "broken"}, [], {"polozky": [{"id": "Okres/0000", "kraj": "Kraj/999"}]}):
+            with self.assertRaisesRegex(ValueError, "previous Czech listings"):
+                czech_feed([czech_row(1, "ano", "Okres/3201")], districts)
+
+    def test_a_failed_codelist_fetch_reuses_the_last_good_copy(self):
+        with TemporaryDirectory() as folder, patch("utils.public_datasets.czech_district_cache",
+                                                   return_value=Path(folder) / "mpsv-okresy.json"):
+            self.assertEqual(czech_feed([czech_row(1, "ano", "Okres/3201")])["1"]["region"], "Středočeský kraj")
+            for districts in (None, {"polozky": "broken"}):
+                jobs = czech_feed([czech_row(1, "ano", "Okres/3201"), czech_row(2, "anosp", "Okres/3201")], districts)
+                self.assertEqual((jobs["1"]["region"], jobs["2"]["region"]), ("Středočeský kraj", ""))
 
 
 class LatvianMunicipalityTests(unittest.TestCase):

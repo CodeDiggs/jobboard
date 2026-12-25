@@ -1,13 +1,17 @@
 """Vacancy inventories published through the providers' open-data portals."""
 import csv
 import io
+import json
+import logging
 import re
 from datetime import datetime, timezone
+from pathlib import Path
 from tempfile import TemporaryFile
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 import ijson
+from flask import current_app, has_app_context
 
 from utils.french_territorial_notices import TERRITORIES, verify_territorial_links
 from utils.feed_common import date_iso, end_of_day, fetch_response, pay_range, public_url
@@ -121,18 +125,48 @@ def fetch_latvia():
         raise ValueError("Incomplete NVA inventory")
 
 
-def czech_district_regions():
-    """Map MPSV district IDs to their region. A missing codelist only leaves regions empty."""
-    try:
-        with fetch_response(CZ_DISTRICTS_URL) as response:
-            data = response.json()
-    except Exception:
-        return {}
+def czech_district_items(data):
     items = data.get("polozky") if isinstance(data, dict) else None
     if not isinstance(items, list):
-        return {}
-    return {item["id"]: CZ_REGIONS[item["kraj"]] for item in items
-            if isinstance(item, dict) and isinstance(item.get("id"), str) and item.get("kraj") in CZ_REGIONS}
+        return None
+    found = [item for item in items
+             if isinstance(item, dict) and isinstance(item.get("id"), str) and item.get("kraj") in CZ_REGIONS]
+    return found or None
+
+
+def czech_district_cache():
+    return Path(current_app.instance_path) / "mpsv-okresy.json" if has_app_context() else None
+
+
+def czech_district_regions():
+    """Map MPSV district IDs to their region.
+
+    The last good codelist is kept in the instance folder and used when MPSV can't be reached, so one bad
+    day never blanks every Czech region. With no good copy at all the refresh fails and the previous
+    listings stay as they are."""
+    path = czech_district_cache()
+    items = None
+    try:
+        with fetch_response(CZ_DISTRICTS_URL) as response:
+            items = czech_district_items(response.json())
+    except Exception as error:
+        logging.getLogger(__name__).warning("MPSV district codelist unavailable: %s", error)
+    if items and path:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            staged = path.with_suffix(".tmp")
+            staged.write_text(json.dumps({"polozky": items}, ensure_ascii=False), encoding="utf-8")
+            staged.replace(path)
+        except OSError as error:
+            logging.getLogger(__name__).warning("Could not keep the MPSV district codelist: %s", error)
+    if not items and path and path.is_file():
+        try:
+            items = czech_district_items(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            items = None
+    if not items:
+        raise ValueError("MPSV district codelist unavailable and no earlier copy; keeping the previous Czech listings")
+    return {item["id"]: CZ_REGIONS[item["kraj"]] for item in items}
 
 
 def czech_regions(row, districts):
