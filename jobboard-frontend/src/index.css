@@ -302,3 +302,8 @@ h1, h2, h3 { color: var(--ink); line-height: 1.22; }
 .job-search > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .job-search input { flex: 1 1 10rem; min-width: 0; max-width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line-strong, var(--line)); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; }
 .job-search button { min-height: 44px; }
+.search-places { margin: 0 0 18px; }
+.search-places h2 { font-size: 1rem; margin: 0 0 8px; }
+.search-places ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 8px; padding: 0; }
+.search-places button.secondary-button { min-height: 44px; }
+.search-place-count { font-variant-numeric: tabular-nums; color: var(--muted); }

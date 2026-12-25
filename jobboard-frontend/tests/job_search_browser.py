@@ -1,4 +1,4 @@
-"""Search by job title from the home page and inside a country, on a phone."""
+"""Search by job title from the home page and inside a country, on a phone, and narrow by place in either order."""
 import time
 
 from marketplace_consent import run_browser_case
@@ -18,6 +18,8 @@ def seed(app):
                 apply_url="https://example.org/2", origin=JobOrigin(source="dfevacancies", external_id="2")),
             Job(id=3, title="Kuchař/kuchařka", country="Czechia", region="Brno", apply_url="https://example.org/3",
                 origin=JobOrigin(source="uradprace", external_id="3")),
+            Job(id=4, title="Staff Nurse", country="United Kingdom", region="London",
+                apply_url="https://example.org/4", origin=JobOrigin(source="dfevacancies", external_id="4")),
         ])
         db.session.commit()
         job_search.sync()
@@ -32,9 +34,36 @@ def exercise(browser, origin, app):
     page.get_by_role("button", name="Search", exact=True).click()
     page.wait_for_selector(".job-title")
     assert page.locator("h1").inner_text() == "Jobs matching “nurse”"
-    assert sorted(page.locator(".job-title").all_inner_texts()) == ["Nurse", "Registered Nurse - Community"], \
+    assert sorted(page.locator(".job-title").all_inner_texts()) == ["Nurse", "Registered Nurse - Community", "Staff Nurse"], \
         page.locator(".job-title").all_inner_texts()
     assert "q=nurse" in page.url
+    # Search first, then narrow by country and region: the words stay, the counts say where the matches are.
+    places = page.locator(".search-places button")
+    places.first.wait_for()
+    texts = lambda: [" ".join(text.split()) for text in places.all_inner_texts()]
+    assert texts() == ["United Kingdom 2", "Czechia 1"], texts()
+    assert places.first.get_attribute("aria-label") == "United Kingdom, 2 listings", places.first.get_attribute("aria-label")
+    places.filter(has_text="United Kingdom").click()
+    page.wait_for_selector("text=Narrow by region")
+    assert page.locator("h1").inner_text() == "Jobs in United Kingdom"
+    assert "country=GB" in page.url and "q=nurse" in page.url, page.url
+    assert sorted(texts()) == ["Leeds 1", "London 1"], texts()
+    places.filter(has_text="London").click()
+    page.wait_for_function("() => document.querySelector('h1')?.innerText === 'Jobs in London'")
+    page.wait_for_function("() => document.querySelectorAll('.job-title').length === 1")
+    assert page.locator(".job-title").inner_text() == "Staff Nurse"
+    assert page.get_by_label("Search jobs by title or employer").input_value() == "nurse"
+    assert page.locator(".search-places").count() == 0  # Already at the narrowest place.
+    # Place first, then search: the region stays.
+    page.goto(origin + "/?country=GB&region=Leeds&lang=en")
+    page.wait_for_function("() => document.querySelector('h1')?.innerText === 'Jobs in Leeds'")
+    page.get_by_label("Search jobs by title or employer").fill("nurse")
+    page.get_by_role("button", name="Search", exact=True).click()
+    page.wait_for_function("() => document.querySelectorAll('.job-title').length === 1")
+    assert page.locator(".job-title").inner_text() == "Registered Nurse - Community"
+    assert "region=Leeds" in page.url and "q=nurse" in page.url, page.url
+    page.goto(origin + "/?q=nurse&lang=en")
+    page.wait_for_selector(".job-title")
     page.get_by_role("button", name="Clear search").click()
     page.wait_for_selector(".directory-hero")
     page.goto(origin + "/?country=CZ&lang=en")
@@ -52,4 +81,4 @@ def exercise(browser, origin, app):
 
 if __name__ == "__main__":
     run_browser_case(exercise)
-    print("Passed job search from home and inside a country, with reviewed wording and no-match help.")
+    print("Passed job search from home and inside a country, narrowing by country and region in either order, with reviewed wording and no-match help.")

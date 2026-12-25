@@ -642,5 +642,9 @@
   "Jobs matching “{query}”": "Jawatan yang sepadan dengan “{query}”",
   "No jobs match “{query}”": "Tiada jawatan yang sepadan dengan “{query}”",
   "Try another word, or browse by country.": "Cuba perkataan lain, atau semak imbas mengikut negara.",
-  "Clear search": "Kosongkan carian"
+  "Clear search": "Kosongkan carian",
+  "Narrow by country": "Tapis mengikut negara",
+  "Narrow by region": "Tapis mengikut wilayah",
+  "Show all {count}": "Tunjukkan kesemua {count}",
+  "Show fewer": "Tunjukkan kurang"
 }

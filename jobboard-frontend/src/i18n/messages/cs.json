@@ -642,5 +642,9 @@
   "Jobs matching “{query}”": "Nabídky odpovídající „{query}“",
   "No jobs match “{query}”": "Žádná nabídka neodpovídá „{query}“",
   "Try another word, or browse by country.": "Zkuste jiné slovo nebo procházejte podle země.",
-  "Clear search": "Zrušit hledání"
+  "Clear search": "Zrušit hledání",
+  "Narrow by country": "Zúžit podle země",
+  "Narrow by region": "Zúžit podle regionu",
+  "Show all {count}": "Zobrazit všech {count}",
+  "Show fewer": "Zobrazit méně"
 }

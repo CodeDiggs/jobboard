@@ -642,5 +642,9 @@
   "Jobs matching “{query}”": "與「{query}」相符的職缺",
   "No jobs match “{query}”": "沒有與「{query}」相符的職缺",
   "Try another word, or browse by country.": "請換個詞試試，或依國家瀏覽。",
-  "Clear search": "清除搜尋"
+  "Clear search": "清除搜尋",
+  "Narrow by country": "按國家篩選",
+  "Narrow by region": "按地區篩選",
+  "Show all {count}": "顯示全部 {count} 個",
+  "Show fewer": "收起"
 }

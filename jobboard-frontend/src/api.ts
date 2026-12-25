@@ -123,6 +123,11 @@ type JobPage = { jobs: Job[]; total: number; page: number; pages: number;
 export const getJobPage = (query: string, signal: AbortSignal) =>
   apiRequest<JobPage>("/api/jobs?" + query, { signal, cache: "no-store" });
 
+// Where the jobs matching a search are: countries (code only) or, inside a country, its regions.
+export type SearchPlace = { code: string; name?: string; count: number };
+export const getSearchPlaces = (query: string, signal: AbortSignal) =>
+  apiRequest<SearchPlace[]>("/api/jobs/places?" + query, { signal, cache: "no-store" });
+
 export type BelgianPage = JobPage & { edition: string; credit: string; license: string; source_url: string };
 export const getBelgianPage = (query: string, signal: AbortSignal) =>
   apiRequest<BelgianPage>("/api/collections/leforem?" + query, { signal, cache: "no-store" });

@@ -642,5 +642,9 @@
   "Jobs matching “{query}”": "Việc làm khớp với “{query}”",
   "No jobs match “{query}”": "Không có việc làm nào khớp với “{query}”",
   "Try another word, or browse by country.": "Hãy thử từ khác, hoặc xem theo quốc gia.",
-  "Clear search": "Xóa tìm kiếm"
+  "Clear search": "Xóa tìm kiếm",
+  "Narrow by country": "Lọc theo quốc gia",
+  "Narrow by region": "Lọc theo khu vực",
+  "Show all {count}": "Hiện tất cả {count}",
+  "Show fewer": "Thu gọn"
 }

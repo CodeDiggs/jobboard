@@ -642,5 +642,9 @@
   "Jobs matching “{query}”": "Empleos que coinciden con «{query}»",
   "No jobs match “{query}”": "Ningún empleo coincide con «{query}»",
   "Try another word, or browse by country.": "Pruebe con otra palabra o explore por país.",
-  "Clear search": "Borrar búsqueda"
+  "Clear search": "Borrar búsqueda",
+  "Narrow by country": "Filtrar por país",
+  "Narrow by region": "Filtrar por región",
+  "Show all {count}": "Mostrar los {count}",
+  "Show fewer": "Mostrar menos"
 }

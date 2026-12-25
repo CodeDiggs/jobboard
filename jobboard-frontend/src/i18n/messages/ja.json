@@ -642,5 +642,9 @@
   "Jobs matching “{query}”": "「{query}」に一致する求人",
   "No jobs match “{query}”": "「{query}」に一致する求人はありません",
   "Try another word, or browse by country.": "別の語句で試すか、国から探してください。",
-  "Clear search": "検索をクリア"
+  "Clear search": "検索をクリア",
+  "Narrow by country": "国で絞り込む",
+  "Narrow by region": "地域で絞り込む",
+  "Show all {count}": "{count}件すべて表示",
+  "Show fewer": "表示を減らす"
 }

@@ -3,12 +3,13 @@ import { pageTitle } from "./site";
 import visaUI from "./i18n/visa_ui.json";
 import faqLabels from "./i18n/faq_labels.json";
 import { useEffect, useRef, useState } from "react";
-import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, type Job, type Region } from "./api";
+import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, getSearchPlaces, type Job, type Region } from "./api";
 import { useAuth } from "./context/auth";
 import AuthDialog, { type AuthMode } from "./components/AuthDialog";
 import AccountAccess from "./components/AccountAccess";
 import ThemeToggle from "./components/ThemeToggle";
 import JobSearch from "./components/JobSearch";
+import SearchPlaces from "./components/SearchPlaces";
 import ApplicantAccount from "./components/ApplicantAccount";
 import EmployerDesk from "./components/EmployerDesk";
 import BelgianListings from "./components/BelgianListings";
@@ -65,6 +66,11 @@ export default function App() {
   if (searching) query.set("q", filters.q);
   const searchEverywhere = searching && !route.country && !route.view;
   const listings = useResource(getJobPage, country || searchEverywhere ? query.toString() : null, revision);
+  // While searching, where the matches are: countries from home, a country's regions inside it.
+  const placesQuery = new URLSearchParams({ q: filters.q, country: country?.code ?? "" });
+  benefitParams.forEach((value, key) => placesQuery.set(key, value));
+  const narrowing = searching && !route.region && (searchEverywhere || Boolean(country));
+  const searchPlaces = useResource(getSearchPlaces, narrowing ? placesQuery.toString() : null, revision);
 
   const collectionQuery = new URLSearchParams({ page: String(route.collectionPage), lang: language, region: route.region ?? "" }).toString();
   const belgian = useResource(getBelgianPage, country?.code === "BE" && !hasBenefits ? collectionQuery : null, revision);
@@ -195,6 +201,10 @@ export default function App() {
           <header className="page-heading"><h1>{t("Jobs matching “{query}”", { query: filters.q })}</h1>
             {listings.data && <p aria-live="polite">{listingCount(total)}</p>}</header>
           <JobSearch key={filters.q} value={filters.q} onSearch={q => changeFilters({ ...filters, q })} />
+          {searchPlaces.data && <SearchPlaces places={searchPlaces.data} kind="country" onChoose={code => navigate(code)} name={place => {
+            const known = directory.data?.find(item => item.code === place.code);
+            return known ? countryName(known.name, known.code, language) : place.code;
+          }} />}
           {listings.failed ? <Retry message={t("Job listings could not be loaded.")} onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">{t("Loading listings…")}</p> :
             jobs.length ? <JobList actions={actions} jobs={jobs} /> :
@@ -229,6 +239,8 @@ export default function App() {
             {listings.data && (!hasCollection || collection.data) && (displayedTotal > 0 || !country.available_collection || region || hasBenefits) && <p aria-live="polite">{(showAjiraPlex || partnerBoard) && "iJobBoard · "}{listingCount(displayedTotal)}</p>}
           </header>
           <JobSearch key={country.code + "/" + filters.q} value={filters.q} onSearch={q => { searched.current = Boolean(q); changeFilters({ ...filters, q }); }} />
+          {searchPlaces.data && <SearchPlaces places={searchPlaces.data} kind="region" onChoose={code => navigate(country.code, code)}
+            name={place => groups.data?.flatMap(group => group.regions).find(r => r.code === place.code)?.name ?? place.name ?? place.code} />}
           <BrowseFilters filters={filters} change={changeFilters} clear={clearFilters} />
           {!region && country.boards.length > 0 &&
             <details className="board-directory" key={country.code} open={!country.has_domestic_source || country.count === 0}>
