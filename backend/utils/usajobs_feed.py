@@ -7,6 +7,16 @@ from utils.countries import COUNTRIES
 from utils.feed_common import date_iso, end_of_day, fetch_response, location_country, pay_range
 
 URL = "https://data.usajobs.gov/api/historicjoa"
+# USAJOBS calls U.S. citizens and nationals "the public". Every other hiring path is a group of
+# current or former federal staff, veterans or their families, so applicants from anywhere else
+# cannot apply. Listings say so in plain words.
+PUBLIC_PATH = "the public"
+
+
+def eligibility(paths):
+    if not paths:
+        return []
+    return ["us-citizens"] if any(p.casefold() == PUBLIC_PATH for p in paths) else ["us-federal-groups"]
 
 
 # OPM models these duty stations as U.S. states. The directory has a
@@ -57,7 +67,7 @@ def normalize(record, today):
         "country": places[0][0], "region": places[0][1], "locations": places[1:],
         "salary_text": pay_range(record.get("minimumSalary"), record.get("maximumSalary"), "USD", record.get("salaryType")),
         "description": "\n".join(about), "apply_url": "https://www.usajobs.gov/job/" + ad_id,
-        "expires_at": end_of_day(end, "America/New_York"),
+        "expires_at": end_of_day(end, "America/New_York"), "support_facts": eligibility(paths),
     }
 
 

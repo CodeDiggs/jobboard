@@ -104,6 +104,7 @@ def call_jobs(url, mission, now):
         start = "as soon as possible" if availability == "ASAP" else availability
         yield {"id": f"{node}-{reference.replace(' ', '')}", "title": role, "company": mission,
                "country": country, "region": city, "expires_at": int(deadline.timestamp()), "apply_url": url,
+               "support_facts": ["eu-citizens"],
                "description": f"Post {reference}. The advertised start is {start}. EU citizens can apply directly for "
                               "contracted employment through EEAS Goalkeeper. See the original call for requirements."}
 

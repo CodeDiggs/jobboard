@@ -631,5 +631,10 @@
   "We don’t email you when someone applies yet, so check My placements.": "応募があってもまだメールでお知らせしないため、「自分の掲載広告」をご確認ください。",
   "People who live in the EU, the UK, Iceland, Liechtenstein, Norway or Vietnam can see your listing but can’t apply through iJobBoard yet.": "EU、英国、アイスランド、リヒテンシュタイン、ノルウェー、ベトナムに住む人は広告を見られますが、iJobBoard からはまだ応募できません。",
   "Go to my placements and applicants": "「自分の掲載広告」と応募者へ移動",
-  "The payment for this placement was refunded or reversed, so it has ended. Applications you received stay here.": "この広告の支払いは返金または取り消しされたため、掲載は終了しました。受け取った応募はここに残ります。"
+  "The payment for this placement was refunded or reversed, so it has ended. Applications you received stay here.": "この広告の支払いは返金または取り消しされたため、掲載は終了しました。受け取った応募はここに残ります。",
+  "Who can apply": "応募資格",
+  "US citizens and nationals only": "米国市民・米国国民のみ応募可",
+  "Only certain groups, such as US federal employees and veterans": "米国連邦職員や退役軍人など特定の対象者のみ",
+  "EU citizens only": "EU市民のみ応募可",
+  "Dutch nationals only": "オランダ国籍の方のみ応募可"
 }
