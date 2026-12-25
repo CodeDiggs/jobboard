@@ -203,6 +203,20 @@ class FAQTests(unittest.TestCase):
                     expected.update([topic["href"], back["href"]])
                 self.assertEqual(Counter(a["href"] for a in doc.select("a")), expected)
 
+    def test_access_answers_quote_the_login_prompt(self):
+        # Ships with signed-out previews (#395): browsing stays open, reading the full job needs a free account.
+        items = {item["id"]: item for section in DATA["sections"] for item in section["items"]}
+        quoted = {"account": ("Create a free account", "Already have an account? Log in", "See this job on the publisher’s site"),
+                  "opening": ("See this job on the publisher’s site",)}
+        for language in LANGUAGES:
+            catalog = messages(language)
+            for answer, keys in quoted.items():
+                for key in keys:
+                    with self.subTest(language=language, answer=answer, label=key):
+                        self.assertIn(key if language == "en" else catalog[key], items[answer]["a"][language])
+        self.assertNotIn("browse every job", items["opening"]["a"]["en"])
+        self.assertIn("without registering", items["account"]["a"]["en"])  # Cards stay open to everyone.
+
     def test_language_preview_keeps_saved_choice_and_agreement(self):
         for saved in LANGUAGES:
             with self.subTest(saved=saved):
