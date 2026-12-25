@@ -6,10 +6,14 @@ const SHOWN = 12;
 
 // What each country calls its place levels, as the catalogs spell them ("Narrow by county").
 const headings = {
-  country: "Narrow by country", region: "Narrow by region", state: "Narrow by state", province: "Narrow by province",
-  prefecture: "Narrow by prefecture", locality: "Narrow by locality", county: "Narrow by county", district: "Narrow by district",
-  department: "Narrow by department", municipality: "Narrow by municipality", "local authority": "Narrow by local authority",
-  city: "Narrow by city", town: "Narrow by town",
+  country: "Narrow by country", region: "Narrow by region", state: "Narrow by state", prefecture: "Narrow by prefecture",
+  locality: "Narrow by locality", county: "Narrow by county", district: "Narrow by district", department: "Narrow by department",
+  municipality: "Narrow by municipality", "local authority": "Narrow by local authority", city: "Narrow by city", town: "Narrow by town",
+  // A country's own word where the shared one reads wrong in some language (place_levels.json).
+  "province or territory": "Narrow by province or territory", "state or territory": "Narrow by state or territory",
+  "federal state": "Narrow by federal state", "district (Kreis)": "Narrow by district (Kreis)", "county (län)": "Narrow by county (län)",
+  "region (kraj)": "Narrow by region (kraj)", "nation or region": "Narrow by nation or region",
+  "city or county": "Narrow by city or county", "district or township": "Narrow by district or township",
 } as const;
 
 // The next place level down with how many jobs match, so a visitor can narrow by place before or after
@@ -27,7 +31,7 @@ export default function SearchPlaces({ data, name, onChoose, onChooseLoose }: {
     {enough && <PlaceList heading={heading(level)} places={places} name={name} onChoose={onChoose} />}
     {looseLevel && loose.length > 0 && onChooseLoose &&
       <PlaceList heading={heading(looseLevel)} places={loose} name={place => place.name ?? place.code} onChoose={onChooseLoose} />}
-    {unstated > 0 && <p className="muted search-places-note">{t("{count} more here don’t name a more exact place.", { count: number.format(unstated) })}</p>}
+    {unstated > 0 && <p className="muted search-places-note">{t("Some jobs here ({count}) don’t name a more exact place.", { count: number.format(unstated) })}</p>}
   </>;
 }
 

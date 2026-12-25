@@ -648,7 +648,6 @@
   "Show all {count}": "Tunjukkan kesemua {count}",
   "Show fewer": "Tunjukkan kurang",
   "Narrow by state": "Tapis mengikut negeri",
-  "Narrow by province": "Tapis mengikut provinsi",
   "Narrow by prefecture": "Tapis mengikut prefektur",
   "Narrow by county": "Tapis mengikut kaunti",
   "Narrow by district": "Tapis mengikut daerah",
@@ -657,6 +656,15 @@
   "Narrow by local authority": "Tapis mengikut pihak berkuasa tempatan",
   "Narrow by city": "Tapis mengikut bandar raya",
   "Narrow by town": "Tapis mengikut bandar",
-  "{count} more here don’t name a more exact place.": "{count} lagi di sini tidak menyatakan tempat yang lebih tepat.",
-  "Narrow by locality": "Tapis mengikut lokaliti"
+  "Narrow by locality": "Tapis mengikut lokaliti",
+  "Narrow by province or territory": "Tapis mengikut provins atau wilayah",
+  "Narrow by state or territory": "Tapis mengikut negeri atau wilayah",
+  "Narrow by federal state": "Tapis mengikut negeri",
+  "Narrow by district (Kreis)": "Tapis mengikut daerah (Kreis)",
+  "Narrow by county (län)": "Tapis mengikut kaunti (län)",
+  "Narrow by region (kraj)": "Tapis mengikut wilayah (kraj)",
+  "Narrow by nation or region": "Tapis mengikut negara atau wilayah",
+  "Narrow by city or county": "Tapis mengikut bandar raya atau daerah",
+  "Narrow by district or township": "Tapis mengikut daerah atau pekan",
+  "Some jobs here ({count}) don’t name a more exact place.": "Sesetengah jawatan di sini ({count}) tidak menyatakan tempat yang lebih tepat."
 }

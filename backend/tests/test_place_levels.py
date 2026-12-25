@@ -1,5 +1,7 @@
 """Narrow by every place level a country uses (US: state, county, town), before or after searching."""
+import json
 import unittest
+from pathlib import Path
 
 from app import create_app
 from extensions import db
@@ -7,6 +9,7 @@ from models import JobArea
 from tests.agreed_client import agreed_client
 from utils import job_search
 from utils.import_jobs import publish_snapshot, stated_areas
+from utils.locations import PLACE_LEVELS
 
 
 class PlaceLevelTests(unittest.TestCase):
@@ -93,6 +96,26 @@ class PlaceLevelTests(unittest.TestCase):
     def test_countries_without_deeper_levels(self):
         self.assertEqual(self.places(country="IE", region="Mayo"), {"level": None, "places": [], "unstated": 0, "loose_level": None, "loose": []})
         self.assertEqual(self.places(region="California")["places"], [])  # a region needs its country
+
+    def test_every_level_name_reads_in_every_language(self):
+        """Each level a country uses has its heading in every catalog and in the page's heading list, and a
+        country with its own word for a level gets it (Translation: Bundesland, 縣市, län, kraj)."""
+        root = Path(__file__).resolve().parents[2] / "jobboard-frontend" / "src"
+        page = (root / "components" / "SearchPlaces.tsx").read_text(encoding="utf-8")
+        catalogs = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in (root / "i18n" / "messages").glob("*.json")}
+        self.assertEqual(len(catalogs), 9)
+        for code, levels in PLACE_LEVELS.items():
+            for level in ["region", *levels]:
+                heading = f"Narrow by {level}"
+                self.assertIn(f'"{heading}"', page, code)
+                for language, catalog in catalogs.items():
+                    self.assertTrue(catalog.get(heading), (code, language, heading))
+        self.assertEqual(self.places(country="DE", region="Bayern", q="nurse")["level"], "district (Kreis)")
+        self.assertEqual(catalogs["de"]["Narrow by federal state"], "Nach Bundesland eingrenzen")
+        self.assertEqual(catalogs["zh-Hant"]["Narrow by city or county"], "按縣市篩選")
+        self.assertEqual(catalogs["cs"]["Narrow by county (län)"], "Zúžit podle kraje")
+        self.assertEqual(catalogs["cs"]["Narrow by region (kraj)"], "Zúžit podle kraje")
+        self.assertEqual(PLACE_LEVELS["TW"], ["city or county", "district or township"])
 
 
 if __name__ == "__main__":

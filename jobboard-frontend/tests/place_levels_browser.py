@@ -85,7 +85,7 @@ def exercise(browser, origin, app):
     page.locator(".search-places button", has_text="California").click()
     page.wait_for_selector("text=Narrow by county")
     assert chips(page) == ["Los Angeles County 2"] and "q=nurse" in page.url, (chips(page), page.url)
-    assert page.locator("text=1 more here don’t name a more exact place.").count() == 1
+    assert page.locator("text=Some jobs here (1) don’t name a more exact place.").count() == 1
     page.locator(".search-places button", has_text="Los Angeles County").click()
     heading(page, "Jobs in Los Angeles County")
     page.wait_for_function("() => document.querySelectorAll('.job-title').length === 2")

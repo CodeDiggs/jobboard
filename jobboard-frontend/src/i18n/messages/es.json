@@ -648,7 +648,6 @@
   "Show all {count}": "Mostrar los {count}",
   "Show fewer": "Mostrar menos",
   "Narrow by state": "Filtrar por estado",
-  "Narrow by province": "Filtrar por provincia",
   "Narrow by prefecture": "Filtrar por prefectura",
   "Narrow by county": "Filtrar por condado",
   "Narrow by district": "Filtrar por distrito",
@@ -657,6 +656,15 @@
   "Narrow by local authority": "Filtrar por autoridad local",
   "Narrow by city": "Filtrar por ciudad",
   "Narrow by town": "Filtrar por localidad",
-  "{count} more here don’t name a more exact place.": "Otros {count} de aquí no indican un lugar más preciso.",
-  "Narrow by locality": "Filtrar por localidad"
+  "Narrow by locality": "Filtrar por localidad",
+  "Narrow by province or territory": "Filtrar por provincia o territorio",
+  "Narrow by state or territory": "Filtrar por estado o territorio",
+  "Narrow by federal state": "Filtrar por estado federado",
+  "Narrow by district (Kreis)": "Filtrar por distrito (Kreis)",
+  "Narrow by county (län)": "Filtrar por provincia (län)",
+  "Narrow by region (kraj)": "Filtrar por región (kraj)",
+  "Narrow by nation or region": "Filtrar por nación o región",
+  "Narrow by city or county": "Filtrar por ciudad o condado",
+  "Narrow by district or township": "Filtrar por distrito o municipio",
+  "Some jobs here ({count}) don’t name a more exact place.": "Algunos empleos de aquí ({count}) no indican un lugar más exacto."
 }
