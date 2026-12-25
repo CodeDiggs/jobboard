@@ -44,6 +44,8 @@ class ExcerptTests(unittest.TestCase):
             "Mức lương 8 - 12 triệu. Liên hệ 0987654321.": "Mức lương 8 - 12 triệu. Liên hệ.",
             "月給 250,000円. TEL 03-1234-5678. 2027年4月入社.": "月給 250,000円. 2027年4月入社.",
             "Salary $45,000 - $55,000 a year. Call (555) 123-4567 or 555-123-4567.": "Salary $45,000 - $55,000 a year.",
+            "Lön 28 000 kr per månad. Ring 08-123 456 78 för frågor. Mer.": "Lön 28 000 kr per månad. För frågor. Mer.",
+            "0912345678 liên hệ ngay.": "Liên hệ ngay.",
             "Lön 28 000 kr per månad. Ring 08-123 456 78. Tillträde 2027-01-15.":
                 "Lön 28 000 kr per månad. Tillträde 2027-01-15.",
             "£30,000 per annum. Phone 020 7946 0958. Closing 15/01/2027.": "£30,000 per annum. Closing 15/01/2027.",

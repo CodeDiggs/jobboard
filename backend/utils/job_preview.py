@@ -61,7 +61,9 @@ def excerpt(text, limit=EXCERPT_CHARS):
     clean = _URL.sub(" ", clean)
     clean = _NUMBER.sub(lambda m: _numbers(m, clean), clean)
     # "Tel. 950 123 456 or +420 ..." leaves no dangling "Tel." or "SĐT:" behind.
-    clean = _LABEL_BEFORE_GAP.sub(GAP, clean).replace(GAP, " ")
+    clean = _LABEL_BEFORE_GAP.sub(GAP, clean)
+    # A sentence that began with the removed number starts again with a capital: "Ring 08-… för frågor." -> "För frågor."
+    clean = _SENTENCE_GAP.sub(lambda m: m.group(1) + m.group(2).upper(), clean).replace(GAP, " ")
     clean = _SPACE.sub(" ", clean).strip()
     clean = re.sub(r"\s+([.,;:!?])", r"\1", clean)
     clean = re.sub(r"([.,;:])(?:\s*[.,;:])+", r"\1", clean)
@@ -78,6 +80,9 @@ GAP = "\x00"
 _LABEL_BEFORE_GAP = re.compile(r"(?:\b(?:tel|tél|tlf|telefon|telefón|telefono|teléfono|telephone|phone|ph|fax|mob|mobil|mobile|cell|"
                                r"whatsapp|viber|zalo|hotline|call|ring|volejte|đt|sđt|điện thoại)\b|電話|电话|携帯|TEL)"
                                r"[\s.:/\-–]*(?:" + GAP + r"[\s,]*(?:or|nebo|hoặc|oder|ou|o|eller|lub|または)?[\s:]*)+", re.I)
+
+
+_SENTENCE_GAP = re.compile(r"((?:^|[.!?])\s*)(?:" + GAP + r"[\s,;:]*)+(\w)")
 
 
 def _numbers(match, text):
