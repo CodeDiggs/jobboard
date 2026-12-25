@@ -1985,6 +1985,24 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES["UY"]["sources"]))
         self.assertEqual(self.client.get("/boards/visas/UY").data.count(b"<article"), 7)
 
+    def test_isle_of_man_guide_uses_uk_visa_list_and_island_permits(self):
+        # VISA-20261223-201: the Isle of Man follows the UK visa-national list,
+        # runs its own Worker Migrant route and keeps a separate work permit
+        # system for anyone who is not an Isle of Man worker.
+        im = {c["topic"]: c for c in GUIDES["IM"]["claims"]}
+        self.assertEqual(set(im), {"visit", "business", "search", "transit", "study", "work", "fees"})
+        for topic, en, vi in (("visit", "Common Travel Area", "Common Travel Area"),
+                              ("visit", "Schengen visa does not", "thị thực Schengen thì không"),
+                              ("work", "3 years and 1 month", "3 năm 1 tháng"),
+                              ("work", "Immigration Employment Document", "Immigration Employment Document"),
+                              ("study", "20 hours a week", "20 giờ mỗi tuần"),
+                              ("fees", "£60", "60 bảng")):
+            self.assertIn(en, im[topic]["text"]["en"])
+            self.assertIn(vi, im[topic]["text"]["vi"])
+        self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES["IM"]["sources"]))
+        self.assertEqual(GUIDES["IM"]["contact"], "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/contact-us/")
+        self.assertEqual(self.client.get("/boards/visas/IM").data.count(b"<article"), 7)
+
     def test_guides_serve_applicants_of_every_nationality(self):
         # VISA-20261223-200: guides are for applicants of every nationality.
         # Vietnamese is a display language, not the reader's assumed passport:

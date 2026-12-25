@@ -9327,5 +9327,166 @@
         "locators": {}
       }
     ]
+  },
+  "IM": {
+    "verified": "2026-12-23",
+    "checker": "https://www.gov.uk/check-uk-visa",
+    "contact": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/contact-us/",
+    "attribution": {
+      "name": "Isle of Man Government (gov.im): Isle of Man Immigration Service and Department for Enterprise — original factual summaries and official links",
+      "license": "Only links and original summaries are used; no official text, images or logos are reproduced.",
+      "url": "https://www.gov.im/"
+    },
+    "additional_attributions": [],
+    "sources": [
+      {
+        "id": "im-visit",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/visit/",
+        "heading": "Isle of Man Immigration Service — visiting the Isle of Man (Standard Visitor rules, permitted activities, length of stay)",
+        "anchor": "You can usually stay in the Isle of Man for up to 6 months.",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "im-travel",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/travel-information/",
+        "heading": "Isle of Man Immigration Service — travel information, Common Travel Area, entry from Ireland and ETA (from 23 April 2026)",
+        "anchor": "From 23 April 2026, some passengers travelling to the Isle of Man from the Republic of Ireland",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "im-worker-migrant",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/work/workers/worker-migrant-visa/",
+        "heading": "Isle of Man Immigration Service — Worker Migrant visa (Confirmation of Employment, grant period, extensions)",
+        "anchor": "3 years and 1 month",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "im-study",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/study/",
+        "heading": "Isle of Man Immigration Service — Student and Child Student routes (work limits, visa brakes from 8 April 2026)",
+        "anchor": "From 8 April 2026, applications for entry clearance to the Student Route will be refused",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "im-fees",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/visa-application-forms-and-fees/",
+        "heading": "Isle of Man Immigration Service — visa application forms and in-country fees",
+        "anchor": "Application for Leave to Remain as a Student",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "im-work-permit-faq",
+        "url": "https://www.gov.im/categories/working-in-the-isle-of-man/work-permits/faqs/",
+        "heading": "Isle of Man Department for Enterprise — work permit FAQs (who needs a permit, Immigration Employment Document)",
+        "anchor": "work permit",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      },
+      {
+        "id": "im-work-permit-fees",
+        "url": "https://www.gov.im/categories/working-in-the-isle-of-man/work-permits/work-permit-fees/",
+        "heading": "Isle of Man Department for Enterprise — work permit fees",
+        "anchor": "must be accompanied by a fee of £60",
+        "monitoring": "manual",
+        "monitoring_reason": "Manual check only. Automated access has not been verified."
+      }
+    ],
+    "claims": [
+      {
+        "id": "im-visit",
+        "topic": "visit",
+        "text": {
+          "en": "The Isle of Man is part of the Common Travel Area with the UK, Ireland and the Channel Islands, and it follows the UK's list of nationalities that need a visa. Check your passport on GOV.UK before you travel. A valid visa from the UK, Jersey or Guernsey also lets you visit the Isle of Man, but a Schengen visa does not. As a Standard Visitor you can usually stay up to 6 months for tourism, family visits, short study and some business activities. You must leave at the end of your visit, be able to support yourself, and not do paid or unpaid work for an Isle of Man company. If you arrive from Ireland, an Electronic Travel Authorisation (ETA) may be needed from 23 April 2026, unless you are exempt.",
+          "vi": "Đảo Man thuộc Khu vực Đi lại Chung (Common Travel Area) cùng với Vương quốc Anh, Ireland và Quần đảo Channel, và áp dụng danh sách các quốc tịch phải có thị thực của Vương quốc Anh. Hãy kiểm tra hộ chiếu của bạn trên GOV.UK trước khi đi. Thị thực còn hạn của Vương quốc Anh, Jersey hoặc Guernsey cũng cho phép bạn đến Đảo Man, nhưng thị thực Schengen thì không. Với tư cách khách thăm viếng (Standard Visitor), bạn thường được ở tối đa 6 tháng để du lịch, thăm thân, học ngắn hạn và một số hoạt động công tác. Bạn phải rời đi khi hết chuyến thăm, tự lo được chi phí và không được làm việc, có lương hay không lương, cho công ty ở Đảo Man. Nếu đến từ Ireland, từ ngày 23/4/2026 bạn có thể phải có Giấy phép đi lại điện tử (ETA), trừ khi được miễn."
+        },
+        "sources": [
+          "im-visit",
+          "im-travel"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "im-business",
+        "topic": "business",
+        "text": {
+          "en": "Visitors may attend interviews, meetings and conferences, negotiate and sign contracts, attend trade fairs without selling, and carry out site visits. Employees of an overseas company may also train or share knowledge with colleagues on the Island, or install and repair equipment under a contract with an Isle of Man company. Paid work for an Isle of Man organisation needs a Worker Migrant visa, except for a Permitted Paid Engagement as an expert in your profession.",
+          "vi": "Khách thăm viếng được dự phỏng vấn, họp và hội nghị, đàm phán và ký hợp đồng, tham dự hội chợ thương mại nhưng không bán hàng, và đi khảo sát thực địa. Nhân viên của công ty nước ngoài cũng có thể đào tạo hoặc chia sẻ kiến thức với đồng nghiệp trên đảo, hoặc lắp đặt và sửa chữa thiết bị theo hợp đồng với công ty ở Đảo Man. Làm việc có lương cho tổ chức ở Đảo Man cần thị thực Worker Migrant, trừ trường hợp được mời làm chuyên gia có thù lao (Permitted Paid Engagement)."
+        },
+        "sources": [
+          "im-visit"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "im-search",
+        "topic": "search",
+        "text": {
+          "en": "There is no job-seeker visa. You may attend interviews as a visitor, but you cannot start work. To work, an Isle of Man employer must first get a Confirmation of Employment (CoE) for you, showing it has met the labour market test, and you then apply for a Worker Migrant visa. A visitor cannot extend or switch to another visa on the Island.",
+          "vi": "Đảo Man không có thị thực tìm việc. Bạn có thể đi phỏng vấn với tư cách khách thăm viếng, nhưng không được bắt đầu làm việc. Muốn làm việc, công ty ở Đảo Man phải xin Giấy xác nhận tuyển dụng (Confirmation of Employment, CoE) cho bạn trước, chứng minh đã thực hiện kiểm tra thị trường lao động, sau đó bạn mới xin thị thực Worker Migrant. Khách thăm viếng không được gia hạn hoặc chuyển sang loại thị thực khác khi đang ở trên đảo."
+        },
+        "sources": [
+          "im-visit",
+          "im-worker-migrant"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "im-transit",
+        "topic": "transit",
+        "text": {
+          "en": "Passing through the Isle of Man to another country is a permitted visitor activity, so the visitor rules apply. Arriving from Great Britain or Northern Ireland is a domestic journey with no separate immigration control, so you need permission to be in the UK first. If you arrive from Ireland, you may need a visa or an ETA depending on your nationality.",
+          "vi": "Đi qua Đảo Man để sang nước khác là hoạt động được phép đối với khách thăm viếng, nên áp dụng quy định dành cho khách thăm viếng. Đến từ Anh hoặc Bắc Ireland là chuyến đi nội địa, không có kiểm soát nhập cảnh riêng, nên trước đó bạn phải được phép vào Vương quốc Anh. Nếu đến từ Ireland, bạn có thể cần thị thực hoặc ETA tùy theo quốc tịch."
+        },
+        "sources": [
+          "im-visit",
+          "im-travel"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "im-study",
+        "topic": "study",
+        "text": {
+          "en": "Students aged 16 or over need a Confirmation of Acceptance for Studies (CAS) from a licensed Isle of Man education provider, the required English level and enough money for the course and living costs. Degree-level students may work up to 20 hours a week in term time, and students below degree level up to 10 hours, with full-time work in vacations. Students cannot take a permanent full-time job. From 8 April 2026, first student applications from nationals of Afghanistan, Cameroon, Myanmar and Sudan are refused, following the UK. Students on this route cannot apply to settle.",
+          "vi": "Sinh viên từ 16 tuổi cần Giấy xác nhận nhập học (CAS) của cơ sở giáo dục được cấp phép tại Đảo Man, trình độ tiếng Anh theo yêu cầu và đủ tiền đóng học phí và sinh sống. Sinh viên bậc đại học được làm thêm tối đa 20 giờ mỗi tuần trong học kỳ, sinh viên dưới bậc đại học tối đa 10 giờ, và được làm toàn thời gian trong kỳ nghỉ. Sinh viên không được nhận việc làm toàn thời gian cố định. Từ ngày 8/4/2026, hồ sơ du học lần đầu của công dân Afghanistan, Cameroon, Myanmar và Sudan bị từ chối, giống như ở Vương quốc Anh. Sinh viên theo diện này không được xin định cư."
+        },
+        "sources": [
+          "im-study"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "im-work",
+        "topic": "work",
+        "text": {
+          "en": "The Worker Migrant visa is for a skilled job offer from an Isle of Man employer, for anyone who is not a British or Irish citizen. The employer applies for the CoE, which has no fee, and you apply for entry clearance online through UK Visas and Immigration up to 3 months before your start date. The first grant lasts up to 3 years and 1 month, and can be extended by up to 3 more years, with a total stay of no more than 6 years. You cannot change employer in the first 12 months. Separately, anyone who is not an Isle of Man worker needs a work permit unless exempt. A visa issued by the Island's Immigration Service for work usually comes with an Immigration Employment Document, which means no separate permit is needed, but a UK-issued or dependant visa usually does.",
+          "vi": "Thị thực Worker Migrant dành cho người có lời mời làm công việc tay nghề cao của một công ty ở Đảo Man, áp dụng cho mọi người không phải công dân Anh hoặc Ireland. Công ty xin CoE (miễn phí), còn bạn nộp hồ sơ xin nhập cảnh trực tuyến qua Cơ quan Thị thực và Di trú Vương quốc Anh (UKVI), sớm nhất 3 tháng trước ngày bắt đầu làm việc. Lần cấp đầu có thời hạn tối đa 3 năm 1 tháng và được gia hạn thêm tối đa 3 năm, với tổng thời gian ở không quá 6 năm. Bạn không được đổi công ty trong 12 tháng đầu. Ngoài ra, người không phải lao động Đảo Man (Isle of Man worker) phải có giấy phép lao động, trừ khi được miễn. Thị thực lao động do Sở Di trú của đảo cấp thường đi kèm Giấy tờ việc làm di trú (Immigration Employment Document), nên không cần giấy phép riêng, nhưng thị thực do Vương quốc Anh cấp hoặc thị thực người phụ thuộc thì thường cần."
+        },
+        "sources": [
+          "im-worker-migrant",
+          "im-work-permit-faq"
+        ],
+        "locators": {}
+      },
+      {
+        "id": "im-fees",
+        "topic": "fees",
+        "text": {
+          "en": "Entry clearance fees are paid when you apply through UK Visas and Immigration. For applications made on the Island, the Immigration Service lists £558 to extend as a Student, £943 to extend as a Worker ICT Migrant, £55 for a CAS and £3,226 for settlement as a Worker Migrant. The Worker Migrant extension fee is on its form. A work permit costs £60, paid by the employer, and it is unlawful for an employer to take this fee from a worker. The work permit fee is not refunded if the permit is refused.",
+          "vi": "Phí xin nhập cảnh được nộp khi bạn nộp hồ sơ qua UKVI. Với hồ sơ nộp trên đảo, Sở Di trú niêm yết 558 bảng Anh để gia hạn diện sinh viên, 943 bảng để gia hạn diện Worker ICT Migrant, 55 bảng cho CAS và 3.226 bảng để định cư diện Worker Migrant. Phí gia hạn diện Worker Migrant ghi trên mẫu đơn. Giấy phép lao động có phí 60 bảng, do công ty trả, và công ty thu khoản phí này từ người lao động là trái luật. Phí giấy phép lao động không được hoàn lại nếu bị từ chối."
+        },
+        "sources": [
+          "im-fees",
+          "im-worker-migrant",
+          "im-work-permit-fees"
+        ],
+        "locators": {}
+      }
+    ]
   }
 }
