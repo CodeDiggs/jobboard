@@ -240,7 +240,7 @@ export default function App() {
     {route.job !== null && !route.view && <JobModal key={route.job} jobId={route.job} country={route.country}
       openedCard={openedCard} {...controls(route.job)} onClose={closeJob} onBrowse={() => navigate(null, null, 1, 1, emptyFilters)} />}
     {auth && <AuthDialog mode={auth} onClose={() => setAuth(null)} />}
-    <footer className="workspace-footer"><span>© {new Date().getFullYear()} CodeDiggs</span>
+    <footer className="workspace-footer"><span>© {new Date().getFullYear()} iJobBoard · CodeDiggs LLC</span>
       {!user && <span>{t("Using this site means you accept the Terms of Use.")}</span>}
       <nav aria-label={t("CodeDiggs links")}><a href="/faq">{faqLabels[language]}</a><a href="/terms">{t("Usage terms")}</a><a href="/privacy">{t("Privacy notice")}</a><a href="https://codediggs.com/">{t("Made by CodeDiggs")}</a><a href="https://truthtableslab.com/">Truth Tables Lab</a><a href="mailto:support@ijoboard.com">{t("Support")}</a></nav>
     </footer>
