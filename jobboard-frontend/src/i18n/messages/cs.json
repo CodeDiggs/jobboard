@@ -254,7 +254,7 @@
   "Retry applications": "Znovu načíst žádosti",
   "Retry loading résumé": "Znovu načíst životopis",
   "Retry pricing": "Znovu načíst ceny",
-  "Reviewed wording": "Ověřené znění",
+  "Translated and checked by AI": "Přeložila a zkontrolovala AI",
   "Résumé saved.": "Životopis byl uložen.",
   "Résumé storage is awaiting configuration.": "Úložiště životopisů ještě není nastaveno.",
   "Résumé storage needs a valid encryption key.": "Úložiště životopisů potřebuje platný šifrovací klíč.",
@@ -636,5 +636,12 @@
   "US citizens and nationals only": "Pouze pro občany a státní příslušníky USA",
   "Only certain groups, such as US federal employees and veterans": "Jen pro určité skupiny, např. federální zaměstnance a veterány USA",
   "EU citizens only": "Pouze pro občany EU",
-  "Dutch nationals only": "Pouze pro státní příslušníky Nizozemska"
+  "Dutch nationals only": "Pouze pro státní příslušníky Nizozemska",
+  "Fixed-term civil service post": "Místo ve státní službě na dobu určitou",
+  "Fixed-term specialist civil service post": "Odborné místo ve státní službě na dobu určitou",
+  "Fixed-term post, Ministry of Foreign Affairs of Japan": "Místo na dobu určitou, Ministerstvo zahraničních věcí Japonska",
+  "Fixed-term specialist post, Ministry of Foreign Affairs of Japan": "Odborné místo na dobu určitou, Ministerstvo zahraničních věcí Japonska",
+  "Primary teacher": "Učitel/ka na prvním stupni",
+  "Secondary teacher": "Učitel/ka na druhém stupni a střední škole",
+  "School teacher": "Učitel/ka"
 }

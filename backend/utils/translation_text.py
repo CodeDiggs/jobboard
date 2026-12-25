@@ -21,6 +21,8 @@ from utils.internship_translation import embassy_internship_title
 from utils.published_fields import EMPLOYER_PASSAGES, published_description, published_pay
 from utils.site_language import CATALOGS, LANGUAGES, ui_text
 from utils.specialist_terms import specialist_meaning_preserved
+from utils.phrase_titles import swedish_driver_title
+from utils.conservatoire_titles import conservatoire_title
 from utils.school_titles import school_title
 from utils.title_qualifiers import qualified_role_title
 from utils.swedish_assignments import (CARE_UNITS, COUNTY_NAMES, assignment_heading, care_unit, clinical_social_work, location_label,
@@ -72,7 +74,7 @@ CARE_TEAM = re.compile(r"vi söker en (?P<role>[\w -]+?) med erfarenhet av (?P<s
 DRIVING_LICENCE = re.compile(r"chauffeur\s+(?:permis\s+)?(?P<category>CE|C)(?P<adr>\s+ADR)?", re.I)
 # Used only to disambiguate exact glossary entries. Employers can write the rest of a
 # listing in any language, including within the same publisher's feed.
-TITLE_VOCABULARIES = {"drhfpnc": "fr", "leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "fr", "platsbanken": "sv", "werkennl": "nl", "taiwanjobs": "zh-Hant"}
+TITLE_VOCABULARIES = {"drhfpnc": "fr", "leforem": "fr", "choisirpublic": "fr", "frdiplomatie": "fr", "platsbanken": "sv", "werkennl": "nl", "taiwanjobs": "zh-Hant", "nva": "lv", "helsinkicity": "fi"}
 
 SWEDISH_ASSIGNMENT_TITLE = re.compile(r'(?P<role>[^.!?\n]{1,100}?)\s+[-–—]\s+(?P<assignment>uppdrag i .{1,120})')
 TAIWAN_EVENT = re.compile(r'《(?P<date>[0-9]{1,2}/[0-9]{1,2})(?P<station>艋舺|信義|北投|西門|景美|南港|內湖)站小徵》\s*')
@@ -86,7 +88,7 @@ TAIWAN_PLACES = {'百貨': 'Department store', '大巨蛋': 'Taipei Dome',
                  '商辦': 'Office building', '豪宅': 'Luxury residential building'}
 TAIWAN_OFFICE_CLEANING = re.compile(r'(?P<size>小型|中型|大型)辦公室清潔(?:人員|員|工)?')
 OFFICE_SIZES = {'小型': 'office_small', '中型': 'office_medium', '大型': 'office_large'}
-CZECH_GENDER = re.compile(r'\s+(?:[-–—]\s+)?(?:M\s*/\s*Ž|\(M\s*/\s*Ž\))$', re.I)
+CZECH_GENDER = re.compile(r'\s+(?:[-–—]\s+)?(?:M\s*[/+]\s*Ž|\(M\s*[/+]\s*Ž\))$', re.I)
 CZECH_STATUS = re.compile(r'\s+(?:[-–—]\s+)?(?:(?P<limit>pouze|přednostně)\s+)?pro\s+(?P<status>ID\s*/\s*OZZ|OZZ\s*/\s*ID|OZZ|OZP)\s*$', re.I)
 CZECH_AUTOMOTIVE = re.compile(r'\b(?:autoelektrikář(?:ka)?|autotroni[kč]\w*|autodiagnostik|(?:silničních )?motorových vozidel)\b', re.I)
 
@@ -116,6 +118,8 @@ class ListingField(NamedTuple):
 
 # Gender markers are fixed publisher labels, not words to translate. A model
 # turns them into unrelated words, such as "(f/m/j)" for German "(w/m/d)".
+FRENCH_GENDER = re.compile(r'\s+(?:H/F|F/H)\s*$', re.I)
+FRENCH_GRADE_CODE = re.compile(r'\s+\d[A-Z]/\d{2}\s*$')
 INNER_GENDER_TAG = re.compile(r'\s*\(\s*[mfwžhdx](?:\s*[/+]\s*[mfwžhdx]){1,2}\s*\)(?=\s)', re.I)
 
 
@@ -131,6 +135,15 @@ def title_parts(field, target):
     if not suffix and field.language in ('cs', '') and (czech := CZECH_GENDER.search(role)) and target in REVIEWED_TERMS['gender_m_f']:
         role = role[:czech.start()]
         suffix = ' (' + REVIEWED_TERMS['gender_m_f'][target] + ')'
+    # French public-service titles end with an unbracketed "H/F" or "F/H"
+    # (homme/femme), which reads as the reviewed label too.
+    if not suffix and 'fr' in (field.language, TITLE_VOCABULARIES.get(field.source)) and (french := FRENCH_GENDER.search(role)) and target in REVIEWED_TERMS['gender_m_f']:
+        role = role[:french.start()]
+        suffix = ' (' + REVIEWED_TERMS['gender_m_f'][target] + ')'
+    # Military hospital posts end with a pay grade code such as "5B/14",
+    # which stays as published.
+    if not suffix and 'fr' in (field.language, TITLE_VOCABULARIES.get(field.source)) and (grade := FRENCH_GRADE_CODE.search(role)):
+        role, suffix = role[:grade.start()], ' · ' + grade[0].strip()
     # This Dutch publisher appends the workplace to the occupation in its headlines.
     island = re.search(r'\s+cura[cç]ao$', role, re.I) if field.language == 'nl' else None
     if island:
@@ -1071,7 +1084,9 @@ def fixed_translation(field, target):
                  or eeas_local_agent_title(field, target)
                  or policy_portfolio_title(field, target)
                  or named_employer_title(field, target) or recruitment_wanted_title(field, target)
-                 or property_management_title(field, target) or reviewed_occupation(field, target)
+                 or property_management_title(field, target) or swedish_driver_title(field, target)
+                 or conservatoire_title(field, target, REVIEWED_TERMS['gender_m_f'])
+                 or reviewed_occupation(field, target)
                  or school_title(field, target))
         if value is None and (plan := qualified_title(field.text, field.source)):
             role_field = field._replace(text=plan.role)

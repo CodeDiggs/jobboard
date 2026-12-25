@@ -749,8 +749,8 @@ else:
 
     def test_vietnamese_reviews_and_originals_are_isolated_by_locale(self):
         # "Teacher of Science" now has reviewed wording in every language (occupation_terms.json).
-        title = ListingField('title', 'Catering Assistant', '', 'dfevacancies')
-        self.assertEqual(fixed_translation(title, 'vi'), 'Nhân viên phụ việc bếp ăn trường học')
+        title = ListingField('title', 'Teaching Assistant Level 2 - KS2', '', 'dfevacancies')
+        self.assertEqual(fixed_translation(title, 'vi'), 'Trợ giảng bậc 2 – giai đoạn tiểu học KS2')
         self.assertIsNone(fixed_translation(title, 'fr'))
         self.assertIsNone(fixed_translation(title._replace(source='other'), 'vi'))
         text = 'Design, build, and optimize scalable data pipelines\n\nProficiency in Python'

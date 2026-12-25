@@ -160,7 +160,7 @@ def exercise_all_reading_languages(browser, origin):
         "en": ("Vacancy Notice: Driver", "TWD 196 hourly"),
         "cs": ("Volné místo: Řidič", "TWD 196 za hodinu"),
         "de": ("Stellenausschreibung: Fahrer", "TWD 196 pro Stunde"),
-        "es": ("Oferta de empleo: Conductor", "TWD 196 por hora"),
+        "es": ("Oferta de empleo: Conductor/a", "TWD 196 por hora"),
         "fr": ("Offre d’emploi : Chauffeur", "TWD 196 par heure"),
         "ms": ("Jawatan kosong: Pemandu", "TWD 196 sejam"),
         "vi": ("Thông báo tuyển dụng: Tài xế", "196 TWD mỗi giờ"),
@@ -193,7 +193,7 @@ def exercise_all_reading_languages(browser, origin):
             expect(card.get_by_role("button", name=title)).to_be_visible()
             expect(card.locator(".pay")).to_have_text(salary)
             if lang == "zh-Hans":
-                expect(card.get_by_text("已核对的译文")).to_be_visible()
+                expect(card.get_by_text("由AI翻译并核对")).to_be_visible()
             card.get_by_role("button", name=title, exact=True).click()
             dialog = page.get_by_role("dialog")
             expect(dialog.get_by_role("heading", name=title, exact=True)).to_be_visible()
@@ -754,7 +754,7 @@ def exercise_named_workplace_and_machine_tasks(browser, origin):
             else:
                 expect(description).to_contain_text("gia công CNC")
                 expect(description).to_contain_text("đo kiểm kích thước")
-            expect(dialog.locator(".listing-language small")).to_have_text("Bản dịch đã được rà soát")
+            expect(dialog.locator(".listing-language small")).to_have_text("Do AI dịch và rà soát")
             dialog.get_by_role("button", name="Xem bản gốc").click()
             expect(dialog.get_by_role("heading")).to_have_text(row["title"])
             dialog.get_by_role("button", name="Đóng", exact=True).click()

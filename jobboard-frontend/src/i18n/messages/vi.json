@@ -254,7 +254,7 @@
   "Retry applications": "Tải lại đơn ứng tuyển",
   "Retry loading résumé": "Tải lại CV",
   "Retry pricing": "Tải lại bảng giá",
-  "Reviewed wording": "Bản dịch đã được rà soát",
+  "Translated and checked by AI": "Do AI dịch và rà soát",
   "Résumé saved.": "Đã lưu CV.",
   "Résumé storage is awaiting configuration.": "Nơi lưu trữ CV đang chờ thiết lập.",
   "Résumé storage needs a valid encryption key.": "Hệ thống lưu trữ CV cần khóa mã hóa hợp lệ.",
@@ -636,5 +636,12 @@
   "US citizens and nationals only": "Chỉ dành cho người có quốc tịch Hoa Kỳ",
   "Only certain groups, such as US federal employees and veterans": "Chỉ dành cho một số nhóm, như nhân viên liên bang và cựu chiến binh Hoa Kỳ",
   "EU citizens only": "Chỉ dành cho công dân EU",
-  "Dutch nationals only": "Chỉ dành cho người có quốc tịch Hà Lan"
+  "Dutch nationals only": "Chỉ dành cho người có quốc tịch Hà Lan",
+  "Fixed-term civil service post": "Vị trí công chức có thời hạn",
+  "Fixed-term specialist civil service post": "Vị trí công chức chuyên môn có thời hạn",
+  "Fixed-term post, Ministry of Foreign Affairs of Japan": "Vị trí có thời hạn, Bộ Ngoại giao Nhật Bản",
+  "Fixed-term specialist post, Ministry of Foreign Affairs of Japan": "Vị trí chuyên môn có thời hạn, Bộ Ngoại giao Nhật Bản",
+  "Primary teacher": "Giáo viên tiểu học",
+  "Secondary teacher": "Giáo viên trung học",
+  "School teacher": "Giáo viên"
 }
