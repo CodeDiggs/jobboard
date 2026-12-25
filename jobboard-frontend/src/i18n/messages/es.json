@@ -646,5 +646,16 @@
   "Narrow by country": "Filtrar por país",
   "Narrow by region": "Filtrar por región",
   "Show all {count}": "Mostrar los {count}",
-  "Show fewer": "Mostrar menos"
+  "Show fewer": "Mostrar menos",
+  "Narrow by state": "Filtrar por estado",
+  "Narrow by province": "Filtrar por provincia",
+  "Narrow by prefecture": "Filtrar por prefectura",
+  "Narrow by county": "Filtrar por condado",
+  "Narrow by district": "Filtrar por distrito",
+  "Narrow by department": "Filtrar por departamento",
+  "Narrow by municipality": "Filtrar por municipio",
+  "Narrow by local authority": "Filtrar por autoridad local",
+  "Narrow by city": "Filtrar por ciudad",
+  "Narrow by town": "Filtrar por localidad",
+  "{count} more here don’t name a more exact place.": "Otros {count} de aquí no indican un lugar más preciso."
 }

@@ -646,5 +646,16 @@
   "Narrow by country": "国で絞り込む",
   "Narrow by region": "地域で絞り込む",
   "Show all {count}": "{count}件すべて表示",
-  "Show fewer": "表示を減らす"
+  "Show fewer": "表示を減らす",
+  "Narrow by state": "州で絞り込む",
+  "Narrow by province": "州（プロビンス）で絞り込む",
+  "Narrow by prefecture": "都道府県で絞り込む",
+  "Narrow by county": "郡で絞り込む",
+  "Narrow by district": "地区で絞り込む",
+  "Narrow by department": "県（デパルトマン）で絞り込む",
+  "Narrow by municipality": "市区町村で絞り込む",
+  "Narrow by local authority": "地方自治体で絞り込む",
+  "Narrow by city": "市で絞り込む",
+  "Narrow by town": "市町村で絞り込む",
+  "{count} more here don’t name a more exact place.": "ほかの{count}件は、より詳しい場所が示されていません。"
 }

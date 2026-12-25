@@ -646,5 +646,16 @@
   "Narrow by country": "Affiner par pays",
   "Narrow by region": "Affiner par région",
   "Show all {count}": "Afficher les {count}",
-  "Show fewer": "Afficher moins"
+  "Show fewer": "Afficher moins",
+  "Narrow by state": "Affiner par État",
+  "Narrow by province": "Affiner par province",
+  "Narrow by prefecture": "Affiner par préfecture",
+  "Narrow by county": "Affiner par comté",
+  "Narrow by district": "Affiner par district",
+  "Narrow by department": "Affiner par département",
+  "Narrow by municipality": "Affiner par commune",
+  "Narrow by local authority": "Affiner par autorité locale",
+  "Narrow by city": "Affiner par ville",
+  "Narrow by town": "Affiner par localité",
+  "{count} more here don’t name a more exact place.": "{count} autres ici n’indiquent pas de lieu plus précis."
 }

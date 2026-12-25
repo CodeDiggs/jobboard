@@ -54,12 +54,14 @@ export function readBrowseLocation() {
   const jobs = params.getAll("job");
   const job = jobs.length > 1 ? "" : jobs[0] ?? null;
   return { job, filters: readFilters(params), collectionPage: Number.isSafeInteger(collectionPage) && collectionPage > 0 ? collectionPage : 1, view: params.get("view"), country: params.get("country"), region: params.get("region"),
+    // Places below the region, as far as the country has levels (US: county, then town).
+    areas: params.get("region") ? [params.get("area2"), params.get("area3")].filter((area, i, all): area is string => Boolean(area) && (i === 0 || Boolean(all[0]))) : [],
     page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
 }
 
-export function browseHref(country: string | null, region: string | null = null, page = 1, collectionPage = 1, filters?: BrowseFilters) {
+export function browseHref(country: string | null, region: string | null = null, page = 1, collectionPage = 1, filters?: BrowseFilters, areas: string[] = []) {
   const url = new URL(window.location.href);
-  for (const key of ["country", "region", "page", "collection_page", "job", "view", "checkout", "plan"]) url.searchParams.delete(key);
+  for (const key of ["country", "region", "area2", "area3", "page", "collection_page", "job", "view", "checkout", "plan"]) url.searchParams.delete(key);
   if (filters) {
     for (const [key, value] of Object.entries(filters)) {
       if (value) url.searchParams.set(key, value);
@@ -68,7 +70,10 @@ export function browseHref(country: string | null, region: string | null = null,
   }
   if (country) {
     url.searchParams.set("country", country);
-    if (region) url.searchParams.set("region", region);
+    if (region) {
+      url.searchParams.set("region", region);
+      areas.slice(0, 2).forEach((area, i) => url.searchParams.set(`area${i + 2}`, area));
+    }
     if (collectionPage > 1) url.searchParams.set("collection_page", String(collectionPage));
     if (page > 1) url.searchParams.set("page", String(page));
   }

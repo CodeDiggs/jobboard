@@ -1,0 +1,19 @@
+{
+  "_comment": "Names of the place levels below country, in order, for the 'Narrow by …' lists. Level 1 is the stored region. Countries not listed use [\"region\"]. Each name needs 'Narrow by {name}' in every catalog.",
+  "US": ["state", "county", "town"],
+  "CA": ["province", "city"],
+  "AU": ["state", "town"],
+  "DE": ["state", "district", "town"],
+  "GB": ["region", "local authority", "town"],
+  "IE": ["county"],
+  "FR": ["department", "town"],
+  "SE": ["county", "municipality"],
+  "CZ": ["region", "district"],
+  "LV": ["municipality"],
+  "NL": ["city"],
+  "JP": ["prefecture", "municipality"],
+  "TW": ["city", "district"],
+  "FI": ["city"],
+  "LU": ["city"],
+  "BE": ["region"]
+}

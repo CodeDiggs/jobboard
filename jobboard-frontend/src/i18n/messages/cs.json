@@ -646,5 +646,16 @@
   "Narrow by country": "Zúžit podle země",
   "Narrow by region": "Zúžit podle regionu",
   "Show all {count}": "Zobrazit všech {count}",
-  "Show fewer": "Zobrazit méně"
+  "Show fewer": "Zobrazit méně",
+  "Narrow by state": "Zúžit podle státu",
+  "Narrow by province": "Zúžit podle provincie",
+  "Narrow by prefecture": "Zúžit podle prefektury",
+  "Narrow by county": "Zúžit podle hrabství",
+  "Narrow by district": "Zúžit podle okresu",
+  "Narrow by department": "Zúžit podle departementu",
+  "Narrow by municipality": "Zúžit podle obce",
+  "Narrow by local authority": "Zúžit podle místní správy",
+  "Narrow by city": "Zúžit podle města",
+  "Narrow by town": "Zúžit podle města či obce",
+  "{count} more here don’t name a more exact place.": "Dalších {count} zde neuvádí přesnější místo."
 }

@@ -646,5 +646,16 @@
   "Narrow by country": "Nach Land eingrenzen",
   "Narrow by region": "Nach Region eingrenzen",
   "Show all {count}": "Alle {count} anzeigen",
-  "Show fewer": "Weniger anzeigen"
+  "Show fewer": "Weniger anzeigen",
+  "Narrow by state": "Nach Bundesstaat eingrenzen",
+  "Narrow by province": "Nach Provinz eingrenzen",
+  "Narrow by prefecture": "Nach Präfektur eingrenzen",
+  "Narrow by county": "Nach County eingrenzen",
+  "Narrow by district": "Nach Bezirk eingrenzen",
+  "Narrow by department": "Nach Département eingrenzen",
+  "Narrow by municipality": "Nach Gemeinde eingrenzen",
+  "Narrow by local authority": "Nach Verwaltungsbezirk eingrenzen",
+  "Narrow by city": "Nach Stadt eingrenzen",
+  "Narrow by town": "Nach Ort eingrenzen",
+  "{count} more here don’t name a more exact place.": "{count} weitere hier nennen keinen genaueren Ort."
 }

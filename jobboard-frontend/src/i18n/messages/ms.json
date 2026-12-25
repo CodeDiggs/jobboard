@@ -646,5 +646,16 @@
   "Narrow by country": "Tapis mengikut negara",
   "Narrow by region": "Tapis mengikut wilayah",
   "Show all {count}": "Tunjukkan kesemua {count}",
-  "Show fewer": "Tunjukkan kurang"
+  "Show fewer": "Tunjukkan kurang",
+  "Narrow by state": "Tapis mengikut negeri",
+  "Narrow by province": "Tapis mengikut provinsi",
+  "Narrow by prefecture": "Tapis mengikut prefektur",
+  "Narrow by county": "Tapis mengikut kaunti",
+  "Narrow by district": "Tapis mengikut daerah",
+  "Narrow by department": "Tapis mengikut département",
+  "Narrow by municipality": "Tapis mengikut perbandaran",
+  "Narrow by local authority": "Tapis mengikut pihak berkuasa tempatan",
+  "Narrow by city": "Tapis mengikut bandar raya",
+  "Narrow by town": "Tapis mengikut bandar",
+  "{count} more here don’t name a more exact place.": "{count} lagi di sini tidak menyatakan tempat yang lebih tepat."
 }

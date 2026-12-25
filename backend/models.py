@@ -36,6 +36,7 @@ class Job(db.Model):
 
     placement = db.relationship("Placement", back_populates="job", uselist=False)
     places = db.relationship("JobPlace", cascade="all, delete-orphan", order_by="(JobPlace.country, JobPlace.region)")
+    areas = db.relationship("JobArea", cascade="all, delete-orphan", order_by="(JobArea.country, JobArea.level1, JobArea.level2, JobArea.level3)")
     support_facts = db.relationship("JobSupportFact", cascade="all, delete-orphan", order_by="JobSupportFact.kind")
     deadline = db.relationship("JobDeadline", uselist=False, cascade="all, delete-orphan")
 
@@ -209,6 +210,20 @@ class JobPlace(db.Model):
     country = db.Column(db.String(120), primary_key=True)
     region = db.Column(db.String(120), primary_key=True)
     __table_args__ = (db.Index("ix_job_place_country_region", "country", "region"),)
+
+
+class JobArea(db.Model):
+    """Places below a workplace's region, only as the source states them or as an official code list maps
+    them exactly (for example a US town lying in one county). level1 is that workplace's region;
+    level2 and level3 are the next levels the country uses ("" when not stated). A job without rows
+    here is still found under its country and region."""
+    job_id = db.Column(db.ForeignKey("job.id"), primary_key=True)
+    country = db.Column(db.String(120), primary_key=True)
+    level1 = db.Column(db.String(120), primary_key=True)
+    level2 = db.Column(db.String(120), primary_key=True)
+    level3 = db.Column(db.String(120), primary_key=True, default="")
+    # No separate rowid copy: the key is the row, which keeps the table small on disk.
+    __table_args__ = (db.Index("ix_job_area_levels", "country", "level1", "level2", "level3"), {"sqlite_with_rowid": False})
 
 
 class JobSupportFact(db.Model):

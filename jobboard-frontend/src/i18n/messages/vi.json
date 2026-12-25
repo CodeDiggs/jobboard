@@ -646,5 +646,16 @@
   "Narrow by country": "Lọc theo quốc gia",
   "Narrow by region": "Lọc theo khu vực",
   "Show all {count}": "Hiện tất cả {count}",
-  "Show fewer": "Thu gọn"
+  "Show fewer": "Thu gọn",
+  "Narrow by state": "Lọc theo bang",
+  "Narrow by province": "Lọc theo tỉnh bang",
+  "Narrow by prefecture": "Lọc theo tỉnh",
+  "Narrow by county": "Lọc theo hạt",
+  "Narrow by district": "Lọc theo quận",
+  "Narrow by department": "Lọc theo tỉnh (département)",
+  "Narrow by municipality": "Lọc theo địa phương",
+  "Narrow by local authority": "Lọc theo chính quyền địa phương",
+  "Narrow by city": "Lọc theo thành phố",
+  "Narrow by town": "Lọc theo thị trấn",
+  "{count} more here don’t name a more exact place.": "Còn {count} việc ở đây không ghi nơi cụ thể hơn."
 }
