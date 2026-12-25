@@ -15,7 +15,7 @@ from extensions import db
 from models import ApplicantResume, User, GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
 from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
 from utils import forem, getonboard, himalayas, nav_feed, solid_jobs
-from utils.browse_filters import country_geography, matching_facts, requested_facts
+from utils.browse_filters import country_geography, matching_facts, requested_facts, restricted_last
 from utils.listing_translation import translate_listings
 from utils.translation_text import needs_title_description
 from utils.site_language import LANGUAGES
@@ -121,6 +121,9 @@ def listing_response(source=None):
     if country in COUNTRY_DEPARTMENTS:
         verified_notice = db.and_(JobOrigin.source == "choisirpublic", Job.apply_url.is_not(None))
         ordering.append(db.case((verified_notice, 1), else_=0).desc())
+    # Paid placements keep their place. Below them, jobs whose source limits who may apply (US citizens
+    # and nationals, or US federal groups) come after jobs with no such stated limit.
+    ordering.append(restricted_last())
     ordering.append(Job.id.desc())
     if "page" in request.args or "page_size" in request.args:
         try:

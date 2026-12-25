@@ -15,7 +15,7 @@ export default function LocaleProvider({ children }: { children: ReactNode }) {
   }
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = translate(language, "International Job Board") + " | CodeDiggs";
+    document.title = translate(language, "International Job Board") + " | iJobBoard";
     document.querySelector('meta[name="description"]')?.setAttribute("content",
       translate(language, "Find job openings by country, territory, or region."));
   }, [language]);

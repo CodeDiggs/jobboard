@@ -59,7 +59,7 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(len(parsed.ids), len(set(parsed.ids)))
         self.assertEqual(parsed.scripts, 0)
         self.assertEqual(parsed.inline_handlers, [])
-        self.assertEqual(parsed.forms, [("post", "/faq/language")])
+        self.assertEqual(parsed.forms, [("post", "/faq/language"), ("post", "/faq/search")])
         self.assertNotIn("data-appearance-choice", page.get_data(as_text=True))
         self.assertNotIn("script-src", page.headers["Content-Security-Policy"])
         self.assertNotIn("connect-src", page.headers["Content-Security-Policy"])
@@ -79,7 +79,7 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(set(DATA["ui"]), set(LANGUAGES))
         self.assertEqual(DATA["fallbacks"], {})
         self.assertEqual(len(DATA["sections"]), 7)
-        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 54)
+        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 58)
         for ui in DATA["ui"].values():
             self.assertEqual(set(ui), set(DATA["ui"]["en"]))
             self.assertTrue(all(text.strip() for key, text in ui.items() if key != "fallback"))
@@ -249,6 +249,81 @@ class FAQTests(unittest.TestCase):
                 self.assertIsNone(self.client.get_cookie(RECEIPT))
                 self.assertEqual(accepted.get_cookie(RECEIPT), receipt)
                 self.assertEqual(agreement_record(), original)
+
+class FAQSearchTests(unittest.TestCase):
+    """Search finds answers in every language, shows nothing it should not, and stores nothing."""
+
+    def setUp(self):
+        self.app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://"})
+        self.client = self.app.test_client()
+
+    def found(self, query, language):
+        page = self.client.post("/faq/search", data={"q": query, "lang": language})
+        self.assertEqual(page.status_code, 200)
+        self.assertNotIn("Set-Cookie", page.headers)
+        self.assertTrue(page.cache_control.no_store)
+        soup = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+        return [s.get_text(strip=True) for s in soup.select(".faq-result summary")], soup
+
+    def test_real_questions_and_misspellings_find_the_answer(self):
+        items = {i["id"]: i for s in DATA["sections"] for i in s["items"]}
+        cases = {
+            "en": [("forgot pasword", "password"), ("upload cv", "resume"), ("how much does it cost to post a job", "listing-cost")],
+            "vi": [("quen mat khau", "password"), ("bảo lãnh visa", "sponsorship"), ("hoàn tiền", "listing-change")],
+            "es": [("olvide mi contraseña", "password"), ("es gratis", "free")],
+            "fr": [("mot de passe oublie", "password"), ("arnaque", "scam-response")],
+            "de": [("passwort vergessen", "password"), ("familie mitnehmen", "family")],
+            "cs": [("zapomenute heslo", "password"), ("smazat ucet", "delete")],
+            "ms": [("lupa kata laluan", "password"), ("muat naik resume", "resume")],
+            "ja": [("パスワードを忘れた", "password"), ("返金", "listing-change")],
+            "zh-Hans": [("忘记密码", "password"), ("上传简历", "resume")],
+            "zh-Hant": [("忘記密碼", "password"), ("上傳履歷", "resume")],
+        }
+        self.assertEqual(set(cases), set(LANGUAGES))
+        for language, pairs in cases.items():
+            for query, expected in pairs:
+                with self.subTest(language=language, query=query):
+                    titles, _ = self.found(query, language)
+                    self.assertIn(items[expected]["q"][language], titles[:3])
+
+    def test_no_match_offers_topics_and_support(self):
+        titles, soup = self.found("zzqx", "en")
+        self.assertEqual(titles, [])
+        self.assertIn("No answers matched", soup.select_one("#faq-results-title").get_text())
+        self.assertTrue(soup.select_one('.faq-results a[href="mailto:support@ijoboard.com"]'))
+        self.assertEqual(len(soup.select(".faq-topics a")), len(DATA["sections"]))
+
+    def test_results_page_names_itself_and_offers_the_full_guide(self):
+        # A screen reader announces the title first, so it must say this is a results page.
+        # Every language's "show all" link must carry its own text (ui.clear once rendered dict.clear).
+        for language in LANGUAGES:
+            ui = DATA["ui"][language]
+            for query in ("password", "zzqx"):
+                with self.subTest(language=language, query=query):
+                    _, soup = self.found(query, language)
+                    heading = soup.select_one("#faq-results-title").get_text()
+                    self.assertTrue(soup.title.get_text().startswith(heading + " · "))
+                    self.assertIn(heading, (ui["results"].replace("{query}", query), ui["no_results"].replace("{query}", query)))
+                    links = [a.get_text() for a in soup.select(".faq-results a")]
+                    self.assertEqual(links[-1], ui["clear"])
+        _, soup = self.found("password", "en")
+        self.assertNotIn("·", soup.select_one("main h1").get_text())
+
+    def test_query_is_escaped_trimmed_and_not_in_the_url(self):
+        attack = '<script>alert(1)</script>"' + "x" * 300
+        page = self.client.post("/faq/search", data={"q": attack, "lang": "en"})
+        html = page.get_data(as_text=True)
+        self.assertNotIn("<script>alert(1)</script>", html)
+        self.assertIn("&lt;script&gt;", html)
+        soup = BeautifulSoup(html, "html.parser")
+        self.assertLessEqual(len(soup.select_one("#faq-q")["value"]), 100)
+        self.assertEqual(self.client.get("/faq/search").status_code, 405)
+        empty = self.client.post("/faq/search", data={"q": "   ", "lang": "vi"})
+        self.assertEqual(empty.status_code, 303)
+        self.assertTrue(empty.headers["Location"].endswith("/faq?lang=vi"))
+        self.assertEqual(self.client.post("/faq/search", data={"q": "visa", "lang": "xx"}).status_code, 400)
+        with self.app.app_context():
+            self.assertEqual(db.session.query(VisitorAgreement).count(), 0)
 
 
 if __name__ == "__main__":

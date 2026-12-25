@@ -1,16 +1,8 @@
 name: Institutional title live audit
+# On demand only until replacement open fixtures exist. Closed: New Caledonia
+# 177376/177377 (publisher 65775/67097) and EEAS Washington 162672/162671;
+# see IJB-TR-0184. Restore the push/pull_request triggers when fixtures are replaced.
 on:
-  pull_request:
-    paths:
-      - 'jobboard-frontend/tests/live_eeas_sections.py'
-      - '.github/workflows/live-eeas-sections.yml'
-      - 'backend/utils/translation_text.py'
-  push:
-    branches: [main]
-    paths:
-      - 'jobboard-frontend/tests/live_eeas_sections.py'
-      - '.github/workflows/live-eeas-sections.yml'
-      - 'backend/utils/translation_text.py'
   workflow_dispatch:
 permissions:
   contents: read

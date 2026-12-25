@@ -14,6 +14,7 @@ FILES = (
     "backend/routes/visa_directory.py",
     "backend/data/visa_guides.json",
     "backend/data/visa_transitions.json",
+    "backend/data/visa_translations.json",
     "backend/app/templates/visa_directory.html",
     "jobboard-frontend/src/i18n/visa_ui.json",
     "jobboard-frontend/public/theme/visa.css",
