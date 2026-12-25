@@ -203,7 +203,7 @@ def exercise_iceland(page, context, origin, data, *, local):
         paragraphs = page.locator(f'article > p[lang="{content}"]')
         expect(paragraphs).to_have_count(7)
         if local:
-            expect(paragraphs).to_have_text([claim["text"][content] for claim in GUIDES["IS"]["claims"]])
+            expect(paragraphs).to_have_text([claim["text"][content] for claim in sorted(GUIDES["IS"]["claims"], key=lambda c: c["topic"] != "work")])
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"IS overflow in {lang}"
 
     follow(page, page.locator('a[href="/boards/visas/updates?country=IS"]'))

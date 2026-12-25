@@ -8,9 +8,15 @@ from xml.etree import ElementTree as ET
 
 from agreed_client import agreed_client
 from app import create_app
+from routes.visa_directory import TRANSLATIONS, UI
 from utils.countries import COUNTRIES
 from utils.visa_monitor import (GUIDES, apply_failure, apply_success, empty_state,
                                 fingerprint, snapshot, pdf_snapshot, load_state, save_state, CheckFailure, run_due)
+
+
+def display_order(claims):
+    """Claims keyed by topic in the order the guide page shows them: work first."""
+    return {c["topic"]: c for c in sorted(claims, key=lambda c: c["topic"] != "work")}
 
 
 class VisaMonitorTests(unittest.TestCase):
@@ -555,7 +561,7 @@ class VisaDirectoryTests(unittest.TestCase):
                                         data={"mode": "guide", "code": "GB", "lang": lang})
                 self.assertEqual(page.status_code, 200)
                 doc = BeautifulSoup(page.data, "html.parser", from_encoding="utf-8")
-                claim = doc.select_one("article p[lang]")
+                claim = doc.select_one("article#gb-entry p[lang]")
                 self.assertEqual(claim["lang"], "vi" if lang == "vi" else "en")
                 self.assertIn(expected, claim.get_text())
                 if lang == "de":
@@ -608,7 +614,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn(b"gov.uk/check-uk-visa", gb.data)
             self.assertEqual(hk.status_code, 200)
             self.assertIn(b"immd.gov.hk", hk.data)
-            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/BR").data)
+            self.assertIn(UI["en"]["pending"].encode(), self.client.get("/boards/visas/BR").data)
             vn = self.client.get("/boards/visas/VN")
             self.assertEqual(vn.status_code, 200)
             self.assertIn(b"393/2026", vn.data)
@@ -693,13 +699,13 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(fi.status_code, 200)
             for expected in (b"EUR 1,600", b"30 hours per week", b"719/2018",
                              b"1336/2025", b"EUR 950", b"31 December 2026",
-                             b"Manual verification required", b"direct HTML returned only a navigation shell"):
+                             UI["en"]["manual"].encode(), b"direct HTML returned only a navigation shell"):
                 self.assertIn(expected, fi.data)
             self.assertNotIn(b"Automated access denied; manual verification required", fi.data)
-            self.assertNotIn(b"Guide not yet verified", fi.data)
+            self.assertNotIn(UI["en"]["pending"].encode(), fi.data)
             self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "FI"})
             localized = self.client.get("/boards/visas/FI")
-            for value in ("1.600 EUR", "30 giờ", "Phần Lan", "Cần xác minh thủ công"):
+            for value in ("1.600 EUR", "30 giờ", "Phần Lan", UI["vi"]["manual"]):
                 self.assertIn(value.encode(), localized.data)
             self.client.post("/boards/visas/language", data={"lang": "en", "mode": "guide", "code": "FI"})
             no = self.client.get("/boards/visas/NO")
@@ -707,11 +713,11 @@ class VisaDirectoryTests(unittest.TestCase):
             for expected in (b"6-29a", b"NOK 341,373", b"NOK 28,448", b"up to six months",
                              b"up to one year in total", b"20 hours", b"NOK 545,400", b"NOK 624,700",
                              b"NOK 6,300", b"four-word code", b"Svalbard and Jan Mayen",
-                             b"Manual verification required"):
+                             UI["en"]["manual"].encode()):
                 self.assertIn(expected, no.data)
             self.assertNotIn(b"NOK 155,034", no.data)
             self.assertNotIn(b"NOK 170,688", no.data)
-            self.assertNotIn(b"Guide not yet verified", no.data)
+            self.assertNotIn(UI["en"]["pending"].encode(), no.data)
             dk = self.client.get("/boards/visas/DK")
             self.assertEqual(dk.status_code, 200)
             for expected in (b"1 October 2026", b"up to one year", b"up to three years",
@@ -720,7 +726,7 @@ class VisaDirectoryTests(unittest.TestCase):
                 self.assertIn(expected, dk.data)
             for territory in ("GL", "FO"):
                 self.assertNotIn(territory, GUIDES)
-                self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/" + territory).data)
+                self.assertIn(UI["en"]["pending"].encode(), self.client.get("/boards/visas/" + territory).data)
             self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "DK"})
             localized = self.client.get("/boards/visas/DK")
             for value in ("01/10/2026", "552.000 DKK", "90 giờ/tháng", "Đan Mạch"):
@@ -736,10 +742,10 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertTrue(dk_sources["dk-business"]["url"].endswith("/Business-visits"))
             self.assertIn("Study---3-years-job-seeking?anchor=canyouapply", dk_sources["dk-grad-search"]["url"])
             self.assertNotIn("SJ", GUIDES)
-            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/SJ").data)
+            self.assertIn(UI["en"]["pending"].encode(), self.client.get("/boards/visas/SJ").data)
             self.client.post("/boards/visas/language", data={"lang": "vi", "mode": "guide", "code": "NO"})
             localized = self.client.get("/boards/visas/NO")
-            for value in ("Na Uy", "341.373 NOK", "20 giờ", "sáu tháng", "Cần xác minh thủ công"):
+            for value in ("Na Uy", "341.373 NOK", "20 giờ", "sáu tháng", UI["vi"]["manual"]):
                 self.assertIn(value.encode(), localized.data)
             self.client.post("/boards/visas/language", data={"lang": "en", "mode": "guide", "code": "NO"})
             nz = self.client.get("/boards/visas/NZ")
@@ -747,7 +753,7 @@ class VisaDirectoryTests(unittest.TestCase):
                              b"Amendment-Circular-2026-12.pdf#page=8"):
                 self.assertIn(expected, nz.data)
             self.assertNotIn("AX", GUIDES)
-            self.assertIn(b"Guide not yet verified", self.client.get("/boards/visas/AX").data)
+            self.assertIn(UI["en"]["pending"].encode(), self.client.get("/boards/visas/AX").data)
             for guide in GUIDES.values():
                 source_ids = {s["id"] for s in guide["sources"]}
                 self.assertEqual({c["topic"] for c in guide["claims"]}, {"visit", "business", "search", "transit", "study", "work", "fees"})
@@ -765,7 +771,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["SG"]["claims"]}
+        claims = display_order(GUIDES["SG"]["claims"])
         sources = {s["id"]: s for s in GUIDES["SG"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 9)
@@ -813,7 +819,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["TW"]["claims"]}
+        claims = display_order(GUIDES["TW"]["claims"])
         sources = {s["id"]: s for s in GUIDES["TW"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 9)
@@ -843,11 +849,14 @@ class VisaDirectoryTests(unittest.TestCase):
                                         data={"lang": lang, "mode": "guide", "code": "TW"})
                 self.assertEqual(page.status_code, 200)
                 doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
-                content = lang if lang in ("en", "vi") else "en"
-                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                translated = TRANSLATIONS.get(lang, {})
+                content = lang if lang in ("en", "vi") or translated else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang not in ("en", "vi") and not translated)
+                self.assertEqual(UI[lang]["translatedAll"] in doc.get_text(), bool(translated))
                 self.assertEqual(len(doc.select("article")), 7)
                 for article, claim in zip(doc.select("article"), claims.values()):
-                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    expected = translated[claim["id"]]["text"] if translated else claim["text"][content]
+                    self.assertEqual(article.find("p", lang=content).get_text(), expected)
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
@@ -861,7 +870,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["MY"]["claims"]}
+        claims = display_order(GUIDES["MY"]["claims"])
         sources = {s["id"]: s for s in GUIDES["MY"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 6)
@@ -905,7 +914,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["PL"]["claims"]}
+        claims = display_order(GUIDES["PL"]["claims"])
         sources = {s["id"]: s for s in GUIDES["PL"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 9)
@@ -937,11 +946,14 @@ class VisaDirectoryTests(unittest.TestCase):
                                         data={"lang": lang, "mode": "guide", "code": "PL"})
                 self.assertEqual(page.status_code, 200)
                 doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
-                content = lang if lang in ("en", "vi") else "en"
-                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                translated = TRANSLATIONS.get(lang, {})
+                content = lang if lang in ("en", "vi") or translated else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang not in ("en", "vi") and not translated)
+                self.assertEqual(UI[lang]["translatedAll"] in doc.get_text(), bool(translated))
                 self.assertEqual(len(doc.select("article")), 7)
                 for article, claim in zip(doc.select("article"), claims.values()):
-                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    expected = translated[claim["id"]]["text"] if translated else claim["text"][content]
+                    self.assertEqual(article.find("p", lang=content).get_text(), expected)
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
@@ -955,7 +967,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["CZ"]["claims"]}
+        claims = display_order(GUIDES["CZ"]["claims"])
         sources = {s["id"]: s for s in GUIDES["CZ"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 8)
@@ -987,11 +999,14 @@ class VisaDirectoryTests(unittest.TestCase):
                                         data={"lang": lang, "mode": "guide", "code": "CZ"})
                 self.assertEqual(page.status_code, 200)
                 doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
-                content = lang if lang in ("en", "vi") else "en"
-                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                translated = TRANSLATIONS.get(lang, {})
+                content = lang if lang in ("en", "vi") or translated else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang not in ("en", "vi") and not translated)
+                self.assertEqual(UI[lang]["translatedAll"] in doc.get_text(), bool(translated))
                 self.assertEqual(len(doc.select("article")), 7)
                 for article, claim in zip(doc.select("article"), claims.values()):
-                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    expected = translated[claim["id"]]["text"] if translated else claim["text"][content]
+                    self.assertEqual(article.find("p", lang=content).get_text(), expected)
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
@@ -1005,7 +1020,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["RO"]["claims"]}
+        claims = display_order(GUIDES["RO"]["claims"])
         sources = {s["id"]: s for s in GUIDES["RO"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 7)
@@ -1055,7 +1070,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["LV"]["claims"]}
+        claims = display_order(GUIDES["LV"]["claims"])
         sources = {s["id"]: s for s in GUIDES["LV"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 6)
@@ -1087,11 +1102,14 @@ class VisaDirectoryTests(unittest.TestCase):
                                         data={"lang": lang, "mode": "guide", "code": "LV"})
                 self.assertEqual(page.status_code, 200)
                 doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
-                content = lang if lang in ("en", "vi") else "en"
-                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                translated = TRANSLATIONS.get(lang, {})
+                content = lang if lang in ("en", "vi") or translated else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang not in ("en", "vi") and not translated)
+                self.assertEqual(UI[lang]["translatedAll"] in doc.get_text(), bool(translated))
                 self.assertEqual(len(doc.select("article")), 7)
                 for article, claim in zip(doc.select("article"), claims.values()):
-                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    expected = translated[claim["id"]]["text"] if translated else claim["text"][content]
+                    self.assertEqual(article.find("p", lang=content).get_text(), expected)
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
@@ -1105,7 +1123,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["BQ"]["claims"]}
+        claims = display_order(GUIDES["BQ"]["claims"])
         sources = {s["id"]: s for s in GUIDES["BQ"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 7)
@@ -1155,7 +1173,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["ES"]["claims"]}
+        claims = display_order(GUIDES["ES"]["claims"])
         sources = {s["id"]: s for s in GUIDES["ES"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 10)
@@ -1205,7 +1223,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["HR"]["claims"]}
+        claims = display_order(GUIDES["HR"]["claims"])
         sources = {s["id"]: s for s in GUIDES["HR"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 7)
@@ -1255,7 +1273,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["IT"]["claims"]}
+        claims = display_order(GUIDES["IT"]["claims"])
         sources = {s["id"]: s for s in GUIDES["IT"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 9)
@@ -1305,7 +1323,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["AT"]["claims"]}
+        claims = display_order(GUIDES["AT"]["claims"])
         sources = {s["id"]: s for s in GUIDES["AT"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 18)
@@ -1375,7 +1393,9 @@ class VisaDirectoryTests(unittest.TestCase):
                                             data={"mode": "guide", "code": code, "lang": lang})
                 doc = BeautifulSoup(response.data, "html.parser", from_encoding="utf-8")
                 article = doc.find("a", href=src["url"]).find_parent("article")
-                self.assertEqual(article.find("p")["lang"], "vi" if lang == "vi" else "en")
+                shown = "vi" if lang == "vi" else (lang if claim_id in TRANSLATIONS.get(lang, {}) else "en")
+                self.assertEqual(article.find("p")["lang"], shown)
+                # A translated section keeps the English one click away.
                 for phrase in expected:
                     self.assertIn(phrase, article.get_text())
         self.assertEqual(self.client.get("/api/visa-directory").get_json()["published"], 0)
@@ -1384,7 +1404,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["BE"]["claims"]}
+        claims = display_order(GUIDES["BE"]["claims"])
         sources = {s["id"]: s for s in GUIDES["BE"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 11)
@@ -1416,11 +1436,14 @@ class VisaDirectoryTests(unittest.TestCase):
                                         data={"lang": lang, "mode": "guide", "code": "BE"})
                 self.assertEqual(page.status_code, 200)
                 doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
-                content = lang if lang in ("en", "vi") else "en"
-                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                translated = TRANSLATIONS.get(lang, {})
+                content = lang if lang in ("en", "vi") or translated else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang not in ("en", "vi") and not translated)
+                self.assertEqual(UI[lang]["translatedAll"] in doc.get_text(), bool(translated))
                 self.assertEqual(len(doc.select("article")), 7)
                 for article, claim in zip(doc.select("article"), claims.values()):
-                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    expected = translated[claim["id"]]["text"] if translated else claim["text"][content]
+                    self.assertEqual(article.find("p", lang=content).get_text(), expected)
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
@@ -1434,7 +1457,7 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["FR"]["claims"]}
+        claims = display_order(GUIDES["FR"]["claims"])
         sources = {s["id"]: s for s in GUIDES["FR"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
         self.assertEqual(len(sources), 9)
@@ -1466,11 +1489,14 @@ class VisaDirectoryTests(unittest.TestCase):
                                         data={"lang": lang, "mode": "guide", "code": "FR"})
                 self.assertEqual(page.status_code, 200)
                 doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
-                content = lang if lang in ("en", "vi") else "en"
-                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
+                translated = TRANSLATIONS.get(lang, {})
+                content = lang if lang in ("en", "vi") or translated else "en"
+                self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang not in ("en", "vi") and not translated)
+                self.assertEqual(UI[lang]["translatedAll"] in doc.get_text(), bool(translated))
                 self.assertEqual(len(doc.select("article")), 7)
                 for article, claim in zip(doc.select("article"), claims.values()):
-                    self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
+                    expected = translated[claim["id"]]["text"] if translated else claim["text"][content]
+                    self.assertEqual(article.find("p", lang=content).get_text(), expected)
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
@@ -1484,10 +1510,10 @@ class VisaDirectoryTests(unittest.TestCase):
         from bs4 import BeautifulSoup
         from routes.visa_directory import UI
 
-        claims = {c["topic"]: c for c in GUIDES["CL"]["claims"]}
+        claims = display_order(GUIDES["CL"]["claims"])
         sources = {s["id"]: s for s in GUIDES["CL"]["sources"]}
         self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(sources), 8)
+        self.assertEqual(len(sources), 9)
         self.assertEqual({key for c in claims.values() for key in c["sources"]}, set(sources))
         self.assertTrue(all(s.get("monitoring") == "manual" and s["monitoring_reason"] for s in sources.values()))
         for lang, phrases in {
@@ -1524,14 +1550,14 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertEqual({a["href"] for a in article.select("a[href]")},
                                      {sources[key]["url"] for key in claim["sources"]})
                 rows = doc.select("main section li")
-                self.assertEqual(len(rows), 8)
+                self.assertEqual(len(rows), 9)
                 self.assertTrue(all(UI[lang]["manual"] in row.get_text() for row in rows))
             response = self.app.test_client().get("/visa-updates.atom?country=CL")
             self.assertEqual(response.status_code, 200)
             self.assertFalse(ET.fromstring(response.data).findall("{http://www.w3.org/2005/Atom}entry"))
 
     def test_iceland_search_and_study_rules_in_both_languages(self):
-        claims = {c["topic"]: c for c in GUIDES["IS"]["claims"]}
+        claims = display_order(GUIDES["IS"]["claims"])
         phrases = {
             "visit": (("continuous stay", "other Schengen countries", "wait outside Iceland"),
                       ("lưu trú liên tục", "các nước Schengen khác", "ở ngoài Iceland")),
@@ -1572,7 +1598,7 @@ class VisaDirectoryTests(unittest.TestCase):
             sources = {s["id"]: s for s in country["sources"]}
             self.assertEqual(len(sources), 20)
             self.assertTrue(all(s["status"] == "manual" and s["monitoring_reason"] for s in sources.values()))
-            claims = GUIDES["IS"]["claims"]
+            claims = list(display_order(GUIDES["IS"]["claims"]).values())
             self.assertEqual({sid for c in claims for sid in c["sources"]}, set(sources))
             for lang, content in (("en", "en"), ("vi", "vi"), ("fr", "en")):
                 with self.subTest(language=lang):
@@ -1594,7 +1620,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertFalse(ET.fromstring(feed.data).findall("{http://www.w3.org/2005/Atom}entry"))
 
     def test_estonia_study_expiry_registration_and_2027_transition(self):
-        claims = {c["topic"]: c for c in GUIDES["EE"]["claims"]}
+        claims = display_order(GUIDES["EE"]["claims"])
         expected = {
             "search": (("scheduled date", "270", "work without a separate", "D visa alone", "revoked"),
                        ("đúng ngày", "270", "được đi làm", "Chỉ có thị thực D", "thu hồi")),
@@ -1643,7 +1669,7 @@ class VisaDirectoryTests(unittest.TestCase):
                     self.assertIn(UI[lang]["disclaimer"], doc.get_text())
                     self.assertEqual(UI[lang]["fallback"] in doc.get_text(), lang != content)
                     self.assertEqual(len(doc.select("article")), 7)
-                    for article, claim in zip(doc.select("article"), guide["claims"]):
+                    for article, claim in zip(doc.select("article"), display_order(guide["claims"]).values()):
                         self.assertEqual(article.find("p", lang=content).get_text(), claim["text"][content])
                         self.assertEqual({a["href"] for a in article.select("a[href]")},
                                          {sources[i]["url"] for i in claim["sources"]})
@@ -1708,7 +1734,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(data["published"], 0)
             response = self.client.get("/boards/visas/AU")
             self.assertEqual(response.status_code, 200)
-            self.assertIn(b"Manual verification required", response.data)
+            self.assertIn(UI["en"]["manual"].encode(), response.data)
         self.assertIn(b"Automated access denied (HTTP 403", response.data)
 
     def test_irish_origin_hold_preserves_history_and_other_authorities(self):
@@ -1857,9 +1883,9 @@ class VisaDirectoryTests(unittest.TestCase):
 
     def test_french_guiana_is_outside_schengen_in_both_languages(self):
         # VISA-20261223-192: overseas visa, EUR 60 fee, French work rules.
-        gf = {c["topic"]: c for c in GUIDES["GF"]["claims"]}
+        gf = display_order(GUIDES["GF"]["claims"])
         self.assertEqual(set(gf), {"visit", "business", "search", "transit", "study", "work", "fees"})
-        self.assertEqual(len(GUIDES["GF"]["sources"]), 7)
+        self.assertEqual(len(GUIDES["GF"]["sources"]), 8)
         self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES["GF"]["sources"]))
         for topic, en, vi in (("visit", "not of the Schengen area", "không thuộc khu vực Schengen"),
                               ("visit", "3 months", "3 tháng"),
@@ -1892,11 +1918,11 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertIn("Nationals of other countries need a U.S. visa", visit["text"]["en"])
             self.assertIn("Công dân các nước khác cần thị thực Hoa Kỳ", visit["text"]["vi"])
             self.assertIn("45 days", visit["text"]["en"])
-        mp = {c["topic"]: c for c in GUIDES["MP"]["claims"]}
+        mp = display_order(GUIDES["MP"]["claims"])
         self.assertIn("31 December 2029", mp["work"]["text"]["en"])
         self.assertIn("31/12/2029", mp["work"]["text"]["vi"])
         self.assertIn("USD 200", mp["fees"]["text"]["en"])
-        self.assertNotIn("CW-1 classification (", {c["topic"]: c for c in GUIDES["PR"]["claims"]}["work"]["text"]["en"])
+        self.assertNotIn("CW-1 classification (", display_order(GUIDES["PR"]["claims"])["work"]["text"]["en"])
 
     def test_french_caribbean_and_reunion_guides_follow_the_overseas_rules(self):
         # VISA-20261223-194: same overseas-visa rules and EUR 60 fee as Guiana.
@@ -1927,7 +1953,7 @@ class VisaDirectoryTests(unittest.TestCase):
         # applications go straight to the embassy since 1 October 2026.
         # VISA-20261223-200: the guide now states the general route for every
         # nationality and keeps Vietnam only as an example.
-        lu = {c["topic"]: c for c in GUIDES["LU"]["claims"]}
+        lu = display_order(GUIDES["LU"]["claims"])
         self.assertEqual(set(lu), {"visit", "business", "search", "transit", "study", "work", "fees"})
         for topic, en, vi in (("visit", "country of residence", "nước bạn đang cư trú"),
                               ("work", "EUR 65,652 a year", "65.652 EUR mỗi năm"),
@@ -1953,7 +1979,7 @@ class VisaDirectoryTests(unittest.TestCase):
             self.assertEqual(set(claims), {"visit", "business", "search", "transit", "study", "work", "fees"})
             self.assertTrue(all(s["monitoring"] == "manual" for s in GUIDES[code]["sources"]))
             self.assertEqual(self.client.get("/boards/visas/" + code).data.count(b"<article"), 7)
-        mt = {c["topic"]: c for c in GUIDES["MT"]["claims"]}
+        mt = display_order(GUIDES["MT"]["claims"])
         for topic, en, vi in (("visit", "representation agreements", "thỏa thuận đại diện"),
                               ("fees", "EUR 600", "600 EUR"),
                               ("study", "20 hours a week", "20 giờ mỗi tuần"),
@@ -1961,7 +1987,7 @@ class VisaDirectoryTests(unittest.TestCase):
                               ("search", "pre-departure course", "khóa học trước khi xuất cảnh")):
             self.assertIn(en, mt[topic]["text"]["en"])
             self.assertIn(vi, mt[topic]["text"]["vi"])
-        pe = {c["topic"]: c for c in GUIDES["PE"]["claims"]}
+        pe = display_order(GUIDES["PE"]["claims"])
         for topic, en, vi in (("visit", "depends on your nationality", "tùy vào quốc tịch"),
                               ("visit", "183 days", "183 ngày"),
                               ("work", "at least one year", "ít nhất một năm"),
@@ -1973,7 +1999,7 @@ class VisaDirectoryTests(unittest.TestCase):
     def test_uruguay_guide_requires_a_prior_authorised_visa(self):
         # VISA-20261223-198: DNM table marks Vietnam "Necesita Visa (5)" (prior
         # authorisation); work visa then temporary residence within 30 days.
-        uy = {c["topic"]: c for c in GUIDES["UY"]["claims"]}
+        uy = display_order(GUIDES["UY"]["claims"])
         self.assertEqual(set(uy), {"visit", "business", "search", "transit", "study", "work", "fees"})
         for topic, en, vi in (("visit", "prior authorisation", "cho phép trước"),
                               ("visit", "20 working days", "20 ngày làm việc"),
@@ -1989,7 +2015,7 @@ class VisaDirectoryTests(unittest.TestCase):
         # VISA-20261223-201: the Isle of Man follows the UK visa-national list,
         # runs its own Worker Migrant route and keeps a separate work permit
         # system for anyone who is not an Isle of Man worker.
-        im = {c["topic"]: c for c in GUIDES["IM"]["claims"]}
+        im = display_order(GUIDES["IM"]["claims"])
         self.assertEqual(set(im), {"visit", "business", "search", "transit", "study", "work", "fees"})
         for topic, en, vi in (("visit", "Common Travel Area", "Common Travel Area"),
                               ("visit", "Schengen visa does not", "thị thực Schengen thì không"),
@@ -2011,7 +2037,7 @@ class VisaDirectoryTests(unittest.TestCase):
         for code, guide in GUIDES.items():
             for claim in guide["claims"]:
                 self.assertNotRegex(claim["text"]["en"], r"(^|\. )If you leave it[^.]*, you need a Schengen visa\.|you need a Schengen visa\.$", claim["id"])
-        be = {c["topic"]: c for c in GUIDES["BE"]["claims"]}
+        be = display_order(GUIDES["BE"]["claims"])
         self.assertTrue(be["business"]["text"]["en"].startswith("If your nationality needs a Schengen visa"))
         # VISA-20261223-203: EES is live for every Schengen guide, ETIAS is not
         # (European Commission, read 23 Dec 2026); neighbour work routes.
@@ -2023,15 +2049,15 @@ class VisaDirectoryTests(unittest.TestCase):
         for code in ("EE", "MT", "PL", "CZ", "RO", "LV"):
             work = {c["topic"]: c for c in GUIDES[code]["claims"]}["work"]
             self.assertIn("EU countries and Switzerland", work["text"]["en"])
-        self.assertIn("subclass 444", {c["topic"]: c for c in GUIDES["AU"]["claims"]}["work"]["text"]["en"])
-        self.assertIn("Mercosur", {c["topic"]: c for c in GUIDES["UY"]["claims"]}["work"]["text"]["en"])
+        self.assertIn("subclass 444", display_order(GUIDES["AU"]["claims"])["work"]["text"]["en"])
+        self.assertIn("Mercosur", display_order(GUIDES["UY"]["claims"])["work"]["text"]["en"])
         for code in ("PR", "VI", "GU", "MP"):
             visit = {c["topic"]: c for c in GUIDES[code]["claims"]}["visit"]
             self.assertIn("U.S. citizens do not need a visa.", visit["text"]["en"])
             self.assertIn("Công dân Hoa Kỳ không cần thị thực.", visit["text"]["vi"])
 
     def test_largest_guides_state_family_members_work_rights(self):
-        # VISA-20261223-204: family members' work rights in the largest guides.
+        # VISA-20261223-204 and -206: family members' work rights in the largest guides.
         guides = GUIDES
         expected = {
             "SE": ("granted a permit to work", "se-family-work"),
@@ -2043,6 +2069,16 @@ class VisaDirectoryTests(unittest.TestCase):
             "DE": ("work without restriction once their residence permit", "de-family-work"),
             "NL": ("partners of students may not work", "nl-partner-work"),
             "TW": ("apply directly to the Ministry of Labor", "tw-fp-act"),
+            "LV": ("Article 44(20)", "lv-immigration"),
+            "GF": ("talent-family card", "gf-talent-family"),
+            "MQ": ("talent-family card", "mq-talent-family"),
+            "PR": ("H-4 status does not allow work by itself", "pr-h4-work"),
+            "GU": ("H-4 status does not allow work by itself", "gu-h4-work"),
+            "CL": ("as dependents may take up paid work", "cl-dependent"),
+            "ES": ("Royal Decree 1155/2024, Article 65", "es-regulation"),
+            "NO": ("without a separate work permit", "no-family-work"),
+            "IT": ("Article 30(2)", "it-immigration-act"),
+            "CA": ("at least 16 months left", "ca-family-owp"),
         }
         for code, (phrase, source_id) in expected.items():
             with self.subTest(code=code):
@@ -2053,6 +2089,111 @@ class VisaDirectoryTests(unittest.TestCase):
         us_work = next(c for c in guides["US"]["claims"] if c["topic"] == "work")
         self.assertIn("us-l2-work", us_work["sources"])
         self.assertIn("L-2S", us_work["text"]["vi"])
+
+    def test_register_time_fields_hold_dates(self):
+        # VISA-20261224-207: records 196-203 were written with guide codes in
+        # their time fields; corrections 205 and 207 supersede those fields.
+        register = Path(__file__).resolve().parents[2] / "docs" / "visa-provenance.jsonl"
+        records = [json.loads(line) for line in register.read_text(encoding="utf-8").splitlines() if line.strip()]
+        corrected = set()
+        for record in records:
+            if record.get("TYPE") == "correction" and "RECORDED_ON" in record.get("ACTION", ""):
+                corrected.update(re.findall(r"VISA-\d{8}-\d{3}", record.get("DERIVED_FROM", "")))
+        date = re.compile(r"\d{4}-\d{2}-\d{2}|Dec(ember)? ?\d{1,2}")
+        for record in records:
+            rid = record["PROVENANCE_ID"]
+            if rid in corrected:
+                continue
+            with self.subTest(record=rid):
+                self.assertRegex(record["RECORDED_ON"], r"^\d{4}-\d{2}-\d{2}$")
+                if record.get("EVENT_TIME") is not None:
+                    self.assertRegex(record["EVENT_TIME"], date)
+        self.assertTrue({"VISA-20261223-%03d" % n for n in range(196, 204)} <= corrected)
+
+    def test_reviewed_translations_show_whole_sections_only(self):
+        # VISA-20261224-208: a section is shown in another site language only
+        # when a reviewed translation was made from exactly the English shown.
+        from bs4 import BeautifulSoup
+        from routes import visa_directory
+        claims = list(display_order(GUIDES["SE"]["claims"]).values())
+        first, second, third = claims[0], claims[1], claims[2]
+        digest = visa_directory.english_digest
+        table = {"es": {
+            first["id"]: {"en_sha256": digest(first["text"]["en"]), "text": "Texto revisado uno", "reviewed": "2026-12-24"},
+            second["id"]: {"en_sha256": digest("older English"), "text": "Texto antiguo", "reviewed": "2026-12-24"},
+            third["id"]: {"en_sha256": digest(third["text"]["en"]), "text": "Borrador sin revisar"},
+        }}
+        labels = visa_directory.UI
+        with patch.object(visa_directory, "TRANSLATIONS", table), \
+                patch("requests.Session.request", side_effect=AssertionError("No authority requests")):
+            page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                    data={"lang": "es", "mode": "guide", "code": "SE"})
+            doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+            articles = doc.select("article")
+            self.assertEqual(len(articles), 7)
+            self.assertEqual(articles[0].find("p", lang="es").get_text(), "Texto revisado uno")
+            self.assertIn(labels["es"]["reviewedTranslation"], articles[0].get_text())
+            self.assertEqual(articles[0].select_one("details p[lang=en]").get_text(), first["text"]["en"])
+            self.assertEqual(articles[0].select_one("details summary").get_text(), labels["es"]["showEnglish"])
+            # Stale English and unreviewed drafts fall back to the whole English section.
+            for article, claim in zip(articles[1:], claims[1:]):
+                self.assertIsNone(article.find("p", lang="es"))
+                self.assertEqual(article.find("p", lang="en").get_text(), claim["text"]["en"])
+                self.assertIsNone(article.find("details"))
+            notice = labels["es"]["partial"].replace("{n}", "1").replace("{total}", "7")
+            self.assertIn(notice, doc.get_text())
+            self.assertNotIn(labels["es"]["fallback"], doc.get_text())
+            self.assertIn("fuentes oficiales", notice)
+            # Other languages and the Vietnamese guide text are unaffected.
+            for lang, content in (("fr", "en"), ("vi", "vi")):
+                page = self.client.post("/boards/visas/language", follow_redirects=True,
+                                        data={"lang": lang, "mode": "guide", "code": "SE"})
+                doc = BeautifulSoup(page.get_data(as_text=True), "html.parser")
+                self.assertEqual(doc.select("article")[0].find("p", lang=content).get_text(), first["text"][content])
+                self.assertIsNone(doc.find("details"))
+                self.assertEqual(labels[lang]["fallback"] in doc.get_text(), lang == "fr")
+
+    def test_translation_file_matches_current_english(self):
+        from routes import visa_directory
+        ids = {c["id"]: c for g in GUIDES.values() for c in g["claims"]}
+        for lang, entries in visa_directory.TRANSLATIONS.items():
+            self.assertIn(lang, visa_directory.UI)
+            self.assertNotIn(lang, ("en", "vi"))
+            for claim_id, entry in entries.items():
+                with self.subTest(lang=lang, claim=claim_id):
+                    self.assertIn(claim_id, ids)
+                    self.assertEqual(entry["en_sha256"], visa_directory.english_digest(ids[claim_id]["text"]["en"]),
+                                     "English changed: re-translate and re-review this section")
+                    self.assertTrue(entry["text"].strip())
+                    self.assertRegex(entry.get("reviewed", ""), r"^\d{4}-\d{2}-\d{2}$")
+        for lang, labels in visa_directory.UI.items():
+            for key in ("partial", "reviewedTranslation", "showEnglish", "translatedAll"):
+                self.assertTrue(labels[key].strip(), (lang, key))
+            self.assertIn("{n}", labels["partial"])
+            self.assertIn("{total}", labels["partial"])
+
+    def test_status_wording_says_how_and_when_it_was_checked(self):
+        # VISA-210: say exactly what was checked, by reading or automatically,
+        # and when; never imply that a person or a lawyer checked the text.
+        from bs4 import BeautifulSoup
+        for lang, labels in UI.items():
+            self.assertIn("{date}", labels["readSince"], lang)
+            for key in ("verified", "readCount", "readSince", "reviewedTranslation", "translatedAll", "partial"):
+                self.assertRegex(labels[key], r"AI|IA|KI", (lang, key))
+            self.assertNotEqual(labels["manual"], labels["checking"])
+        en = UI["en"]
+        for key, value in en.items():
+            self.assertNotIn("Reviewed translation", value)
+            self.assertNotIn("verification required", value)
+        with self.client.session_transaction() as session:
+            session.clear()
+        page = self.client.get("/boards/visas/SE")
+        doc = BeautifulSoup(page.data, "html.parser", from_encoding="utf-8")
+        oldest = min(t.get_text() for t in doc.select("article small time"))
+        self.assertIn(en["readSince"].replace("{date}", oldest), doc.get_text())
+        self.assertEqual(doc.select("article")[0]["id"], "se-work")
+        for article in doc.select("article"):
+            self.assertIn(en["verified"], article.get_text())
 
     def test_guides_serve_applicants_of_every_nationality(self):
         # VISA-20261223-200: guides are for applicants of every nationality.
@@ -2096,7 +2237,7 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertIn("nz-aewv-v2", nz["sources"])
 
     def test_dutch_2027_required_amounts_in_both_languages(self):
-        nl = {c["topic"]: c for c in GUIDES["NL"]["claims"]}
+        nl = display_order(GUIDES["NL"]["claims"])
         source = next(s for s in GUIDES["NL"]["sources"] if s["id"] == "nl-2027-amounts")
         self.assertEqual(source["url"], "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known")
         self.assertEqual(source["monitoring"], "manual")
@@ -2139,7 +2280,7 @@ class VisaDirectoryTests(unittest.TestCase):
         self.assertNotIn("nl-transit-body", nl)
         self.assertEqual(len(nl), 16)
         no = by_code["NO"]["sources"]
-        self.assertEqual(len(no), 17)
+        self.assertEqual(len(no), 18)
         self.assertEqual({s["id"] for s in no if s.get("monitoring") != "manual"}, {"no-schengen"})
         ca = {s["id"]: s for s in by_code["CA"]["sources"]}
         for source_id in ("ca-regulations", "ca-stay", "ca-business"):
