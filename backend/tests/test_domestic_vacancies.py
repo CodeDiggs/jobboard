@@ -127,6 +127,21 @@ class DomesticVacancyTests(unittest.TestCase):
         self.assertEqual(parse_card(card("European Union Agency for Cybersecurity (ENISA)"), 0)[1]["region"], "Lisbon")
         self.assertEqual(parse_card(card("Court of Justice of the European Union (CJEU)"), 0)[1]["company"],
                          "Court of Justice of the European Union (CJEU)")
+        for employer in ("European Defence Agency (EDA)", "European Banking Authority (EBA)", "Fusion for Energy (F4E)",
+                         "European Centre for Disease Prevention and Control (ECDC)",
+                         "European Union Agency for the Space Programme (EUSPA)",
+                         "European Data Protection Board (EDPB)"):
+            self.assertEqual(parse_card(card(employer), 0)[1]["company"], employer)
+        for employer in ("European Union Agency for Law Enforcement Training (CEPOL)",
+                         "Agency for the Cooperation of Energy Regulators (ACER)", "European Parliament",
+                         "European Food Safety Authority (EFSA)",
+                         "European Securities and Markets Authority (ESMA)",
+                         "European Insurance and Occupational Pensions Authority (EIOPA)",
+                         "European Central Bank (ECB)", "European Union Agency for Criminal Justice Cooperation (Eurojust)",
+                         "European Training Foundation (ETF)",
+                         "Authority for Anti-Money Laundering and Countering the Financing of Terrorism (AMLA)",
+                         "Translation Centre for the Bodies of the European Union (CdT)"):
+            self.assertIsNone(parse_card(card(employer), 0)[1])
         # Frontex asks for permission before any non-private reuse.
         self.assertIsNone(parse_card(card("European Border and Coast Guard Agency (FRONTEX)"), 0)[1])
 

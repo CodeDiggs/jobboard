@@ -10,6 +10,14 @@ from models import Job, JobSupportFact
 GEOGRAPHY = json.loads((Path(__file__).resolve().parents[1] / "data/browse_geography.json").read_text())
 VISA = {"sponsored", "employee-card", "blue-card"}
 HOUSING = {"offered"}
+# Who may apply, only where the publisher states a limit. Not a filter: listings with a stated limit come
+# after the rest. A missing fact never means a job is open to everyone, and no label says so.
+RESTRICTED = ("us-citizens", "us-federal-groups", "eu-citizens", "dutch-nationals")
+
+
+def restricted_last():
+    restricted = db.select(JobSupportFact.job_id).where(JobSupportFact.kind.in_(RESTRICTED))
+    return db.case((Job.id.in_(restricted), 1), else_=0)
 
 
 def requested_facts(args):

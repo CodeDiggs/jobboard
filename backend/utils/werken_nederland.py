@@ -158,6 +158,7 @@ def embassy_internship(html, data, url, market, towns):
         return None
     return {"id": ref[1], "country": COUNTRIES[market].name, "region": city, "locations": [],
             "form_url": destination[1], "salary_text": f"EUR {amount:g} per month (internship allowance)",
+            "support_facts": ["dutch-nationals"],
             "description": "Paid embassy internship. Applicants must have Dutch nationality and remain "
                            "enrolled at a recognized educational institution throughout the internship. "
                            "See the employer’s notice for the specific course and language requirements."}

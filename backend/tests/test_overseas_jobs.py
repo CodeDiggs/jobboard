@@ -28,6 +28,30 @@ class OverseasVacancyTests(unittest.TestCase):
                                                 ("Virgin Islands, U.S.", ""), ("USA", "Virginia")])
         self.assertNotEqual(job["locations"][-1][0], "Virgin Islands, U.S.")
 
+    def test_listings_say_who_may_apply_and_restricted_jobs_come_last(self):
+        base = {"positionTitle": "Specialist", "positionOpeningStatus": "Accepting applications",
+                "positionOpenDate": "2026-01-01", "positionCloseDate": "2027-01-01",
+                "positionLocations": [{"positionLocationCountry": "Japan"}]}
+        def facts(paths):
+            return normalize(dict(base, usajobsControlNumber=7, hiringPaths=[{"hiringPath": p} for p in paths]),
+                             date(2026, 12, 1))["support_facts"]
+        self.assertEqual(facts(["The public"]), ["us-citizens"])
+        self.assertEqual(facts(["Veterans", "The public", "Military spouses"]), ["us-citizens"])
+        self.assertEqual(facts(["Internal to an agency", "Military spouses", "Family of overseas employees"]),
+                         ["us-federal-groups"])
+        self.assertEqual(facts([]), [])
+        app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"})
+        rows = [{"id": "1", "country": "Japan", "region": "Tokyo", "title": "Open role"},
+                {"id": "2", "country": "Japan", "region": "Tokyo", "title": "Citizens role", "support_facts": ["us-citizens"]},
+                {"id": "3", "country": "Japan", "region": "Tokyo", "title": "Federal role", "support_facts": ["us-federal-groups"]},
+                {"id": "4", "country": "Japan", "region": "Tokyo", "title": "Newer open role"}]
+        with app.app_context():
+            publish_snapshot("usajobs", rows, 1)
+        listed = agreed_client(app).get("/api/jobs?country=Japan&page=1").json["jobs"]
+        self.assertEqual([job["title"] for job in listed][:2], ["Newer open role", "Open role"])
+        self.assertEqual({job["title"]: job.get("support_facts") for job in listed[2:]},
+                         {"Citizens role": ["us-citizens"], "Federal role": ["us-federal-groups"]})
+
     def test_old_edition_moves_only_federal_workplaces_and_survives_restart(self):
         path = Path(self.enterContext(TemporaryDirectory())) / "legacy.db"
         settings = {"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///" + str(path)}

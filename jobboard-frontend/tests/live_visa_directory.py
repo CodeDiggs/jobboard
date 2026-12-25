@@ -185,7 +185,7 @@ def exercise_iceland(page, context, origin, data, *, local):
     labels = json.loads((ROOT / "jobboard-frontend/src/i18n/visa_ui.json").read_text(encoding="utf-8"))
     country = next(d for d in data["destinations"] if d["code"] == "IS")
     assert country["status"] == "manual" and country["last_success"] is None
-    assert len(country["sources"]) == 19 and all(s["status"] == "manual" for s in country["sources"])
+    assert len(country["sources"]) == 20 and all(s["status"] == "manual" for s in country["sources"])
     open_page(page, origin + "/boards/visas/IS")
     # End in Vietnamese to preserve the preceding guest's language choice.
     languages = ["en", "fr", "vi"]
@@ -196,14 +196,14 @@ def exercise_iceland(page, context, origin, data, *, local):
         follow(page, page.locator(".visa-language button"))
         expect(page.locator("html")).to_have_attribute("lang", lang)
         expect(page.locator(".visa-guest")).to_contain_text(labels[lang]["guest"])
-        expect(page.locator("main section li")).to_have_count(19)
-        expect(page.locator("main section li").filter(has_text=labels[lang]["manual"])).to_have_count(19)
+        expect(page.locator("main section li")).to_have_count(20)
+        expect(page.locator("main section li").filter(has_text=labels[lang]["manual"])).to_have_count(20)
         content = lang if lang in {"en", "vi"} else "en"
         expect(page.get_by_text(labels[lang]["fallback"], exact=True)).to_have_count(int(content != lang))
         paragraphs = page.locator(f'article > p[lang="{content}"]')
         expect(paragraphs).to_have_count(7)
         if local:
-            expect(paragraphs).to_have_text([claim["text"][content] for claim in GUIDES["IS"]["claims"]])
+            expect(paragraphs).to_have_text([claim["text"][content] for claim in sorted(GUIDES["IS"]["claims"], key=lambda c: c["topic"] != "work")])
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"IS overflow in {lang}"
 
     follow(page, page.locator('a[href="/boards/visas/updates?country=IS"]'))
