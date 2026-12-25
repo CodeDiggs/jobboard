@@ -116,6 +116,16 @@ class FAQTests(unittest.TestCase):
                         self.assertIn(str(escape(item["a"][content])), html)
         self.assertEqual(self.client.get("/faq?lang=unknown").status_code, 400)
 
+    def test_search_answer_quotes_the_search_labels(self):
+        # Ships with job title search (#390): the answer names its search box and place lists as the page shows them.
+        answer = next(item for section in DATA["sections"] for item in section["items"] if item["id"] == "search")
+        for language in LANGUAGES:
+            catalog = messages(language)
+            for key in ("Search jobs by title or employer", "Narrow by country", "Narrow by region"):
+                with self.subTest(language=language, label=key):
+                    self.assertIn(key if language == "en" else catalog[key], answer["a"][language])
+        self.assertNotIn("keyword yet", answer["a"]["en"])
+
     def test_navigation_and_shared_language_controls(self):
         labels = json.loads((CATALOGS / "faq_labels.json").read_text(encoding="utf-8"))
         self.assertEqual(set(labels), set(LANGUAGES))
