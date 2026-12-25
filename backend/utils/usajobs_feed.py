@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 
 from utils.countries import COUNTRIES
 from utils.feed_common import date_iso, end_of_day, fetch_response, location_country, pay_range
+from utils.us_places import place_counties, town_area
 
 URL = "https://data.usajobs.gov/api/historicjoa"
 # USAJOBS calls U.S. citizens and nationals "the public". Every other hiring path is a group of
@@ -33,7 +34,7 @@ def territorial_duty_station(country, state):
     return country, state
 
 
-def normalize(record, today):
+def normalize(record, today, counties=None):
     if "positionOpeningStatus" not in record or not record.get("usajobsControlNumber"):
         raise ValueError("Unrecognized USAJOBS announcement")
     if record["positionOpeningStatus"] != "Accepting applications":
@@ -46,13 +47,25 @@ def normalize(record, today):
     paths = [p["hiringPath"] for p in record.get("hiringpaths", record.get("hiringPaths", [])) or [] if p.get("hiringPath")]
     if paths and all(p.casefold() == "custom announcement" for p in paths):
         return None
-    places = []
+    stations = {}
     for place in record.get("positionlocations", record.get("positionLocations", [])) or []:
         country = location_country(place.get("positionLocationCountry"))
         state = (place.get("positionLocationState") or "").strip()
         if country:
-            places.append(territorial_duty_station(country, "" if state == country else state))
-    places = list(dict.fromkeys(places)) or [("Location unspecified", "")]
+            station = territorial_duty_station(country, "" if state == country else state)
+            area = None
+            if station[0] == "USA" and counties is not None:
+                area = town_area(station[1], place.get("positionLocationCity"), counties)
+            stations.setdefault(station, [])
+            if area not in stations[station]:
+                stations[station].append(area)
+    # One place per state, repeated only for each further town named in it, so every town keeps its own area.
+    places, areas = [], []
+    for station, found in stations.items():
+        named = [area for area in found if area] or [None]
+        places.extend([station] * len(named))
+        areas.extend(named)
+    places = places or [("Location unspecified", "")]
     ad_id = str(record["usajobsControlNumber"])
     if not ad_id.isascii() or not ad_id.isdecimal() or not record.get("positionTitle"):
         raise ValueError("Invalid USAJOBS announcement ID or title")
@@ -68,11 +81,13 @@ def normalize(record, today):
         "salary_text": pay_range(record.get("minimumSalary"), record.get("maximumSalary"), "USD", record.get("salaryType")),
         "description": "\n".join(about), "apply_url": "https://www.usajobs.gov/job/" + ad_id,
         "expires_at": end_of_day(end, "America/New_York"), "support_facts": eligibility(paths),
+        **({"areas": areas} if any(areas) else {}),
     }
 
 
 def fetch_usajobs():
     today = datetime.now(ZoneInfo("America/New_York")).date()
+    counties = place_counties()
     params = {"StartPositionCloseDate": today.isoformat(), "EndPositionOpenDate": today.isoformat()}
     next_url = URL
     seen_urls, seen_ids = set(), set()
@@ -100,7 +115,7 @@ def fetch_usajobs():
             if count != expected - len(seen_ids):
                 raise ValueError("USAJOBS inventory changed during pagination; retry the full refresh")
         for record in data["data"]:
-            job = normalize(record, today)
+            job = normalize(record, today, counties)
             seen_ids.add(str(record["usajobsControlNumber"]))
             if job:
                 yield job
