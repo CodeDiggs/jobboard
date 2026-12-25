@@ -640,5 +640,15 @@
   "Job seeker accounts are not available in your country yet.": "Les comptes candidats ne sont pas encore disponibles dans votre pays.",
   "See this job on the publisher’s site": "Voir cette offre sur le site de l’éditeur",
   "Log in or create a free account to read the full job and see how to apply.": "Connectez-vous ou créez un compte gratuit pour lire l’offre complète et savoir comment postuler.",
-  "Create a free account": "Créer un compte gratuit"
+  "Create a free account": "Créer un compte gratuit",
+  "Search jobs by title or employer": "Rechercher des offres par intitulé ou employeur",
+  "Search": "Rechercher",
+  "Jobs matching “{query}”": "Offres correspondant à « {query} »",
+  "No jobs match “{query}”": "Aucune offre ne correspond à « {query} »",
+  "Try another word, or browse by country.": "Essayez un autre mot ou parcourez par pays.",
+  "Clear search": "Effacer la recherche",
+  "Narrow by country": "Affiner par pays",
+  "Narrow by region": "Affiner par région",
+  "Show all {count}": "Afficher les {count}",
+  "Show fewer": "Afficher moins"
 }

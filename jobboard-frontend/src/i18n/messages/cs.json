@@ -640,5 +640,15 @@
   "Job seeker accounts are not available in your country yet.": "Účty pro uchazeče o zaměstnání zatím ve vaší zemi nejsou k dispozici.",
   "See this job on the publisher’s site": "Zobrazit nabídku na webu zadavatele",
   "Log in or create a free account to read the full job and see how to apply.": "Přihlaste se nebo si vytvořte bezplatný účet a uvidíte celou nabídku i postup, jak se ucházet.",
-  "Create a free account": "Vytvořit bezplatný účet"
+  "Create a free account": "Vytvořit bezplatný účet",
+  "Search jobs by title or employer": "Hledat nabídky podle názvu pozice nebo zaměstnavatele",
+  "Search": "Hledat",
+  "Jobs matching “{query}”": "Nabídky odpovídající „{query}“",
+  "No jobs match “{query}”": "Žádná nabídka neodpovídá „{query}“",
+  "Try another word, or browse by country.": "Zkuste jiné slovo nebo procházejte podle země.",
+  "Clear search": "Zrušit hledání",
+  "Narrow by country": "Zúžit podle země",
+  "Narrow by region": "Zúžit podle regionu",
+  "Show all {count}": "Zobrazit vše ({count})",
+  "Show fewer": "Zobrazit méně"
 }

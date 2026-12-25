@@ -640,5 +640,15 @@
   "Job seeker accounts are not available in your country yet.": "Tài khoản dành cho người tìm việc hiện chưa mở tại quốc gia của bạn.",
   "See this job on the publisher’s site": "Xem việc làm này trên trang của đơn vị đăng tin",
   "Log in or create a free account to read the full job and see how to apply.": "Đăng nhập hoặc tạo tài khoản miễn phí để đọc toàn bộ tin tuyển dụng và xem cách ứng tuyển.",
-  "Create a free account": "Tạo tài khoản miễn phí"
+  "Create a free account": "Tạo tài khoản miễn phí",
+  "Search jobs by title or employer": "Tìm việc theo tên công việc hoặc nhà tuyển dụng",
+  "Search": "Tìm",
+  "Jobs matching “{query}”": "Việc làm khớp với “{query}”",
+  "No jobs match “{query}”": "Không có việc làm nào khớp với “{query}”",
+  "Try another word, or browse by country.": "Hãy thử từ khác, hoặc xem theo quốc gia.",
+  "Clear search": "Xóa tìm kiếm",
+  "Narrow by country": "Lọc theo quốc gia",
+  "Narrow by region": "Lọc theo khu vực",
+  "Show all {count}": "Hiện tất cả {count}",
+  "Show fewer": "Thu gọn"
 }
