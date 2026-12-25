@@ -1,4 +1,5 @@
 """The keyless OPM bulk endpoint includes current and historic public announcements."""
+import re
 from datetime import datetime
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
@@ -11,6 +12,30 @@ URL = "https://data.usajobs.gov/api/historicjoa"
 # current or former federal staff, veterans or their families, so applicants from anywhere else
 # cannot apply. Listings say so in plain words.
 PUBLIC_PATH = "the public"
+
+
+# Overseas duty stations carry a city but no state. Japan's US installations sit in a few
+# prefectures, so a known base town gives the prefecture. Unknown towns stay without one.
+JAPAN_BASE_TOWNS = {
+    "Okinawa": ("okinawa", "okinawa city", "kadena", "camp foster", "camp kinser", "camp courtney", "camp hansen",
+                "camp schwab", "camp lester", "camp mctureous", "futenma", "ginowan", "urasoe", "chatan", "naha",
+                "kin", "nago", "torii station", "yomitan", "white beach", "uruma", "kitanakagusuku"),
+    "Kanagawa": ("yokosuka", "atsugi", "camp zama", "zama", "sagamihara", "yokohama", "ayase", "sagami"),
+    "Tokyo": ("yokota", "fussa", "tokyo", "akasaka", "hardy barracks", "tama"),
+    "Yamaguchi": ("iwakuni",),
+    "Nagasaki": ("sasebo",),
+    "Aomori": ("misawa",),
+    "Shizuoka": ("camp fuji", "gotemba"),
+    "Hiroshima": ("kure", "akizuki"),
+    "Kyoto": ("kyogamisaki", "kyotango"),
+}
+BASE_PREFECTURES = {town: prefecture for prefecture, towns in JAPAN_BASE_TOWNS.items() for town in towns}
+
+
+def japan_prefecture(city):
+    name = re.sub(r"[^a-z ]+", " ", str(city or "").casefold())
+    name = re.sub(r"\b(air base|ab|naval air facility|naf|fleet activities|cfa|navy base|army base|marine corps air station|mcas|japan)\b", " ", name)
+    return BASE_PREFECTURES.get(" ".join(name.split()), "")
 
 
 def eligibility(paths):
@@ -51,7 +76,10 @@ def normalize(record, today):
         country = location_country(place.get("positionLocationCountry"))
         state = (place.get("positionLocationState") or "").strip()
         if country:
-            places.append(territorial_duty_station(country, "" if state == country else state))
+            state = "" if state == country else state
+            if country == "Japan" and not state:
+                state = japan_prefecture(place.get("positionLocationCity"))
+            places.append(territorial_duty_station(country, state))
     places = list(dict.fromkeys(places)) or [("Location unspecified", "")]
     ad_id = str(record["usajobsControlNumber"])
     if not ad_id.isascii() or not ad_id.isdecimal() or not record.get("positionTitle"):
