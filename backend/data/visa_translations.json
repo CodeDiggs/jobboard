@@ -490,11 +490,11 @@
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
       },
       "tw-fees": {
-        "en_sha256": "10e9e2c9e104c3d334de6d69471c04cba761070cb30e7e93bf0640be68a97b2e",
-        "text": "Para pasaportes que no sean de Estados Unidos, un visado de visitante de una entrada cuesta 1600 TWD (50 USD) y uno de entradas múltiples 3200 TWD (100 USD). Un visado de residente de una entrada cuesta 2200 TWD (66 USD). La tramitación urgente cuesta más. Las tasas no se reembolsan si se deniega el visado.",
-        "reviewed": "2026-12-24",
+        "en_sha256": "7314308fea14835cb814e7fa2e1639ec293756811d730928194ef2ed4db57b3c",
+        "text": "Para pasaportes que no sean de Estados Unidos, un visado de visitante de una entrada cuesta 1600 TWD (50 USD) y uno de entradas múltiples 3200 TWD (100 USD). Un visado de residente de una entrada cuesta 2200 TWD (66 USD). Los titulares de pasaporte estadounidense pagan en su lugar tasas de reciprocidad: desde el 7 de diciembre de 2026, 6290 TWD (185 USD) por un visado de visitante de una o varias entradas o un visado de residente de una entrada para fines generales, y 10 710 TWD (315 USD) por un visado de inversión. La tramitación urgente cuesta más. Las tasas no se reembolsan si se deniega el visado.",
+        "reviewed": "2026-12-25",
         "drafted_by": "Visa thread (AI)",
-        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer); added sentence second-read 2026-12-25"
       }
     },
     "fr": {
@@ -986,11 +986,11 @@
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
       },
       "tw-fees": {
-        "en_sha256": "10e9e2c9e104c3d334de6d69471c04cba761070cb30e7e93bf0640be68a97b2e",
-        "text": "Pour les passeports autres qu'américains, un visa de visiteur à entrée unique coûte 1 600 TWD (50 USD) et un visa à entrées multiples 3 200 TWD (100 USD). Un visa de résident à entrée unique coûte 2 200 TWD (66 USD). Le traitement accéléré coûte plus cher. Les frais ne sont pas remboursés en cas de refus du visa.",
-        "reviewed": "2026-12-24",
+        "en_sha256": "7314308fea14835cb814e7fa2e1639ec293756811d730928194ef2ed4db57b3c",
+        "text": "Pour les passeports autres qu'américains, un visa de visiteur à entrée unique coûte 1 600 TWD (50 USD) et un visa à entrées multiples 3 200 TWD (100 USD). Un visa de résident à entrée unique coûte 2 200 TWD (66 USD). Les titulaires d'un passeport américain paient à la place des frais de réciprocité : depuis le 7 décembre 2026, 6 290 TWD (185 USD) pour un visa de visiteur à entrée unique ou à entrées multiples ou un visa de résident à entrée unique à des fins générales, et 10 710 TWD (315 USD) pour un visa d'investissement. Le traitement accéléré coûte plus cher. Les frais ne sont pas remboursés en cas de refus du visa.",
+        "reviewed": "2026-12-25",
         "drafted_by": "Visa thread (AI)",
-        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer); added sentence second-read 2026-12-25"
       }
     },
     "zh-Hans": {
@@ -1482,11 +1482,11 @@
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
       },
       "tw-fees": {
-        "en_sha256": "10e9e2c9e104c3d334de6d69471c04cba761070cb30e7e93bf0640be68a97b2e",
-        "text": "美国以外的护照，单次入境访问签证费用为新台币1,600元（50美元），多次入境为新台币3,200元（100美元）。单次入境居留签证费用为新台币2,200元（66美元）。加急办理须另外付费。签证被拒时费用不予退还。",
-        "reviewed": "2026-12-24",
+        "en_sha256": "7314308fea14835cb814e7fa2e1639ec293756811d730928194ef2ed4db57b3c",
+        "text": "美国以外的护照，单次入境停留签证费用为新台币1,600元（50美元），多次入境为新台币3,200元（100美元）。单次入境居留签证费用为新台币2,200元（66美元）。持美国护照者改为缴纳对等处理费：自2026年12月7日起，一般事由的单次或多次入境停留签证及单次入境居留签证为新台币6,290元（185美元），投资事由签证为新台币10,710元（315美元）。加急办理须另外付费。签证被拒时费用不予退还。",
+        "reviewed": "2026-12-25",
         "drafted_by": "Visa thread (AI)",
-        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer); added sentence second-read 2026-12-25"
       }
     },
     "zh-Hant": {
@@ -1978,11 +1978,11 @@
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
       },
       "tw-fees": {
-        "en_sha256": "10e9e2c9e104c3d334de6d69471c04cba761070cb30e7e93bf0640be68a97b2e",
-        "text": "美國以外的護照，單次入境停留簽證費用為新臺幣1,600元（50美元），多次入境為新臺幣3,200元（100美元）。單次入境居留簽證費用為新臺幣2,200元（66美元）。速件須另外付費。簽證遭拒時費用不予退還。",
-        "reviewed": "2026-12-24",
+        "en_sha256": "7314308fea14835cb814e7fa2e1639ec293756811d730928194ef2ed4db57b3c",
+        "text": "美國以外的護照，單次入境停留簽證費用為新臺幣1,600元（50美元），多次入境為新臺幣3,200元（100美元）。單次入境居留簽證費用為新臺幣2,200元（66美元）。持美國護照者改為繳納相對處理費：自2026年12月7日起，一般簽證事由之單次或多次停留簽證及單次居留簽證為新臺幣6,290元（185美元），投資事由簽證為新臺幣10,710元（315美元）。速件須另外付費。簽證遭拒時費用不予退還。",
+        "reviewed": "2026-12-25",
         "drafted_by": "Visa thread (AI)",
-        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer); added sentence second-read 2026-12-25"
       }
     },
     "ja": {
@@ -2474,11 +2474,11 @@
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
       },
       "tw-fees": {
-        "en_sha256": "10e9e2c9e104c3d334de6d69471c04cba761070cb30e7e93bf0640be68a97b2e",
-        "text": "米国以外の旅券の場合、1次訪問ビザは1,600台湾ドル（50米ドル）、数次訪問ビザは3,200台湾ドル（100米ドル）です。1次居留ビザは2,200台湾ドル（66米ドル）です。急ぎの処理には追加料金がかかります。ビザが拒否されても手数料は返金されません。",
-        "reviewed": "2026-12-24",
+        "en_sha256": "7314308fea14835cb814e7fa2e1639ec293756811d730928194ef2ed4db57b3c",
+        "text": "米国以外の旅券の場合、1次訪問ビザは1,600台湾ドル（50米ドル）、数次訪問ビザは3,200台湾ドル（100米ドル）です。1次居留ビザは2,200台湾ドル（66米ドル）です。米国旅券の所持者は、代わりに相互主義に基づく手数料を支払います。2026年12月7日から、一般目的の1次・数次訪問ビザおよび1次居留ビザは6,290台湾ドル（185米ドル）、投資目的のビザは10,710台湾ドル（315米ドル）です。急ぎの処理には追加料金がかかります。ビザが拒否されても手数料は返金されません。",
+        "reviewed": "2026-12-25",
         "drafted_by": "Visa thread (AI)",
-        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer); added sentence second-read 2026-12-25"
       }
     },
     "ms": {
@@ -2970,11 +2970,11 @@
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
       },
       "tw-fees": {
-        "en_sha256": "10e9e2c9e104c3d334de6d69471c04cba761070cb30e7e93bf0640be68a97b2e",
-        "text": "Bagi pasport selain pasport AS, visa pelawat sekali masuk berharga NT$1,600 (US$50) dan visa berbilang masuk NT$3,200 (US$100). Visa pemastautin sekali masuk berharga NT$2,200 (US$66). Pemprosesan segera dikenakan caj tambahan. Yuran tidak dikembalikan jika visa ditolak.",
-        "reviewed": "2026-12-24",
+        "en_sha256": "7314308fea14835cb814e7fa2e1639ec293756811d730928194ef2ed4db57b3c",
+        "text": "Bagi pasport selain pasport AS, visa pelawat sekali masuk berharga NT$1,600 (US$50) dan visa berbilang masuk NT$3,200 (US$100). Visa pemastautin sekali masuk berharga NT$2,200 (US$66). Pemegang pasport AS membayar yuran timbal balas sebagai ganti: mulai 7 Disember 2026, NT$6,290 (US$185) bagi visa pelawat sekali atau berbilang masuk atau visa pemastautin sekali masuk untuk tujuan umum, dan NT$10,710 (US$315) bagi visa pelaburan. Pemprosesan segera dikenakan caj tambahan. Yuran tidak dikembalikan jika visa ditolak.",
+        "reviewed": "2026-12-25",
         "drafted_by": "Visa thread (AI)",
-        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer); added sentence second-read 2026-12-25"
       }
     },
     "de": {
@@ -3466,11 +3466,11 @@
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
       },
       "tw-fees": {
-        "en_sha256": "10e9e2c9e104c3d334de6d69471c04cba761070cb30e7e93bf0640be68a97b2e",
-        "text": "Für andere als US-Pässe kostet ein Besuchervisum für eine Einreise 1.600 TWD (50 USD) und eines für mehrfache Einreisen 3.200 TWD (100 USD). Ein Aufenthaltsvisum für eine Einreise kostet 2.200 TWD (66 USD). Eilbearbeitung kostet extra. Gebühren werden bei Ablehnung des Visums nicht erstattet.",
-        "reviewed": "2026-12-24",
+        "en_sha256": "7314308fea14835cb814e7fa2e1639ec293756811d730928194ef2ed4db57b3c",
+        "text": "Für andere als US-Pässe kostet ein Besuchervisum für eine Einreise 1.600 TWD (50 USD) und eines für mehrfache Einreisen 3.200 TWD (100 USD). Ein Aufenthaltsvisum für eine Einreise kostet 2.200 TWD (66 USD). Inhaber eines US-Passes zahlen stattdessen Gegenseitigkeitsgebühren. Seit dem 7. Dezember 2026 kostet ein Besuchervisum für eine oder mehrfache Einreisen oder ein Aufenthaltsvisum für eine Einreise zu allgemeinen Zwecken 6.290 TWD (185 USD) und ein Investitionsvisum 10.710 TWD (315 USD). Eilbearbeitung kostet extra. Gebühren werden bei Ablehnung des Visums nicht erstattet.",
+        "reviewed": "2026-12-25",
         "drafted_by": "Visa thread (AI)",
-        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer); added sentence second-read 2026-12-25"
       }
     },
     "cs": {
@@ -3962,11 +3962,11 @@
         "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
       },
       "tw-fees": {
-        "en_sha256": "10e9e2c9e104c3d334de6d69471c04cba761070cb30e7e93bf0640be68a97b2e",
-        "text": "U jiných než amerických pasů stojí návštěvnické vízum pro jeden vstup 1 600 TWD (50 USD) a pro opakované vstupy 3 200 TWD (100 USD). Vízum k pobytu pro jeden vstup stojí 2 200 TWD (66 USD). Zrychlené vyřízení stojí navíc. Při zamítnutí víza se poplatky nevracejí.",
-        "reviewed": "2026-12-24",
+        "en_sha256": "7314308fea14835cb814e7fa2e1639ec293756811d730928194ef2ed4db57b3c",
+        "text": "U jiných než amerických pasů stojí návštěvnické vízum pro jeden vstup 1 600 TWD (50 USD) a pro opakované vstupy 3 200 TWD (100 USD). Vízum k pobytu pro jeden vstup stojí 2 200 TWD (66 USD). Držitelé amerického pasu platí místo toho reciproční poplatky, od 7. prosince 2026: 6 290 TWD (185 USD) za návštěvnické vízum pro jeden nebo opakované vstupy nebo za vízum k pobytu pro jeden vstup pro obecné účely a 10 710 TWD (315 USD) za investiční vízum. Zrychlené vyřízení stojí navíc. Při zamítnutí víza se poplatky nevracejí.",
+        "reviewed": "2026-12-25",
         "drafted_by": "Visa thread (AI)",
-        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer)"
+        "reviewed_by": "Translation thread (AI second reader, not a human legal reviewer); added sentence second-read 2026-12-25"
       }
     }
   }
