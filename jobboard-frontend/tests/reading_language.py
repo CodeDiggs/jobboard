@@ -117,7 +117,7 @@ def exercise(browser, origin, width):
         page.goto(origin)
         page.get_by_role("combobox", name="Reading language").select_option("zh-Hans")
         expect(page.get_by_role("heading", name="国际招聘网站")).to_be_visible()
-        search = page.get_by_role("searchbox")
+        search = page.locator(".country-search input")
         search.fill("捷克")
         page.locator('a.country-card[href*="country=CZ"]').click()
         first = page.locator("article.job-card").filter(has=page.get_by_role("button", name="汽车维修技师"))
@@ -245,7 +245,7 @@ def exercise_populated_directory(browser, origin):
             expect(menu.get_by_role("link")).to_have_count(3)
             if width == 390:
                 page.get_by_role("button", name="Close locations").click()
-            page.get_by_role("searchbox").fill("Greenland")
+            page.locator(".country-search input").fill("Greenland")
             expect(cards).to_have_count(0)
             page.get_by_role("button", name="Clear filters").last.click()
             expect(cards).to_have_count(3)
@@ -262,7 +262,7 @@ def exercise_vietnamese(browser, origin):
         page = context.new_page()
         page.goto(origin)
         expect(page.locator("html")).to_have_attribute("lang", "vi")
-        search = page.get_by_role("searchbox")
+        search = page.locator(".country-search input")
         for query, expected in (("duc", "DE"), ("an do", "IN"), ("dai loan", "TW"), ("Mỹ", "US"),
                                 ("MY", "MY"), ("Áo", "AT"), ("AO", "AO"), ("thuỵ điển", "SE")):
             search.fill(query)
@@ -454,6 +454,8 @@ def exercise_device_fallback(browser, origin):
         device_terms = {**TERMS, "🙂 Intro.": "🙂 岗位介绍。", SWEDISH_DESCRIPTION: "我们无法提供签证担保。"}
         page.add_init_script("(() => { const terms = " + json.dumps(device_terms) + ";" + models + " })();")
         page.goto(origin + "/?country=MY")
+        # Device translation starts when a card comes near the screen; the job search box sits above the list.
+        page.locator(".job-grid").scroll_into_view_if_needed()
         expect(page.get_by_role("button", name="工厂维修技术员")).to_be_visible()
         expect(page.get_by_role("button", name="招聘启事：车队协调员")).to_be_visible()
         card = page.locator("article.job-card").filter(has=page.get_by_role("button", name="工厂维修技术员"))

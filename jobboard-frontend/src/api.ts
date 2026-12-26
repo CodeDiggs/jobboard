@@ -5,7 +5,8 @@ export type Translation = {
   language: string;
   /** Changes whenever reviewed wording or the translation safety policy changes. */
   revision?: string | null;
-  fields: Partial<Record<ListingText, string>>;
+  /** "excerpt": reviewed wording of a card excerpt, which on-device translation does not touch. */
+  fields: Partial<Record<ListingText | "excerpt", string>>;
   missing?: ListingText[];
   complete: boolean;
   reviewed?: boolean;
@@ -45,6 +46,13 @@ export interface Job {
   /** Applying through iJobBoard needs a job seeker account with a résumé on file. */
   apply_gate?: "account_resume";
   residence_required?: boolean;
+  /** The opening of the description without contact details, shown on cards. */
+  excerpt?: string;
+  /** Language of the original excerpt, when known, for the lang attribute. */
+  excerpt_language?: string | null;
+  /** Signed out, the full job needs an account; where job seeker signup is closed, the original posting is linked. */
+  details_gate?: "account" | "signup_closed";
+  original_url?: string | null;
 }
 
 export type Country = { name: string; code: string; count: number; aliases: string[];
@@ -122,6 +130,11 @@ type JobPage = { jobs: Job[]; total: number; page: number; pages: number;
   website_collection?: { name: string; total: number; url: string } };
 export const getJobPage = (query: string, signal: AbortSignal) =>
   apiRequest<JobPage>("/api/jobs?" + query, { signal, cache: "no-store" });
+
+// Where the jobs matching a search are: countries (code only) or, inside a country, its regions.
+export type SearchPlace = { code: string; name?: string; count: number };
+export const getSearchPlaces = (query: string, signal: AbortSignal) =>
+  apiRequest<SearchPlace[]>("/api/jobs/places?" + query, { signal, cache: "no-store" });
 
 export type BelgianPage = JobPage & { edition: string; credit: string; license: string; source_url: string };
 export const getBelgianPage = (query: string, signal: AbortSignal) =>

@@ -1,0 +1,14 @@
+/* Card excerpt: the start of the description, fading out toward the bottom of the card. */
+.job-card.has-excerpt { cursor: pointer; }
+.job-excerpt {
+  margin: 0.4rem 0 0.2rem;
+  max-height: 4.8em;
+  overflow: hidden;
+  line-height: 1.6;
+  color: var(--muted, inherit);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+.job-preview .job-excerpt { max-height: 8em; }
+.job-preview-gate { margin-top: 0.75rem; display: grid; gap: 0.5rem; }
+.job-preview-gate p { margin: 0; }

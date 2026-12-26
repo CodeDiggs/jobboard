@@ -1,12 +1,15 @@
 import { useLocale } from "./i18n/locale";
+import { pageTitle } from "./site";
 import visaUI from "./i18n/visa_ui.json";
 import faqLabels from "./i18n/faq_labels.json";
 import { useEffect, useRef, useState } from "react";
-import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, type Job, type Region } from "./api";
+import { getBelgianPage, getJobPage, getDirectory, getRegionGroups, getSearchPlaces, type Job, type Region } from "./api";
 import { useAuth } from "./context/auth";
 import AuthDialog, { type AuthMode } from "./components/AuthDialog";
 import AccountAccess from "./components/AccountAccess";
 import ThemeToggle from "./components/ThemeToggle";
+import JobSearch from "./components/JobSearch";
+import SearchPlaces from "./components/SearchPlaces";
 import ApplicantAccount from "./components/ApplicantAccount";
 import EmployerDesk from "./components/EmployerDesk";
 import BelgianListings from "./components/BelgianListings";
@@ -48,7 +51,8 @@ export default function App() {
   const { revision, streaming } = useListingUpdates();
   const { filters } = route;
   const benefitParams = benefitQuery(filters);
-  const hasBenefits = Boolean(filters.visa || filters.housing);
+  const searching = Boolean(filters.q);
+  const hasBenefits = Boolean(filters.visa || filters.housing || searching);
   const directory = useResource(getDirectory, route.country || route.view ? "" : benefitParams.toString(), revision);
   const requested = route.country?.trim().toLowerCase();
   const country = directory.data?.find(item => item.aliases.some(alias => alias.toLowerCase() === requested));
@@ -59,7 +63,14 @@ export default function App() {
   const query = new URLSearchParams({ country: country?.code ?? "", lang: language, page: String(route.page), page_size: "25" });
   benefitParams.forEach((value, key) => query.set(key, value));
   if (route.region) query.set("region", route.region);
-  const listings = useResource(getJobPage, country ? query.toString() : null, revision);
+  if (searching) query.set("q", filters.q);
+  const searchEverywhere = searching && !route.country && !route.view;
+  const listings = useResource(getJobPage, country || searchEverywhere ? query.toString() : null, revision);
+  // While searching, where the matches are: countries from home, a country's regions inside it.
+  const placesQuery = new URLSearchParams({ q: filters.q, country: country?.code ?? "" });
+  benefitParams.forEach((value, key) => placesQuery.set(key, value));
+  const narrowing = searching && !route.region && (searchEverywhere || Boolean(country));
+  const searchPlaces = useResource(getSearchPlaces, narrowing ? placesQuery.toString() : null, revision);
 
   const collectionQuery = new URLSearchParams({ page: String(route.collectionPage), lang: language, region: route.region ?? "" }).toString();
   const belgian = useResource(getBelgianPage, country?.code === "BE" && !hasBenefits ? collectionQuery : null, revision);
@@ -74,7 +85,23 @@ export default function App() {
     window.addEventListener("popstate", readHistory);
     return () => window.removeEventListener("popstate", readHistory);
   }, []);
-  useEffect(() => { main.current?.scrollTo(0, 0); }, [route.country, route.region, route.page, route.collectionPage, route.view]);
+  useEffect(() => { main.current?.scrollTo(0, 0); window.scrollTo(0, 0); }, [route.country, route.region, route.page, route.collectionPage, route.view]);
+  const jobOpen = route.job !== null && !route.view;
+  const placeName = region?.name ?? label;
+  useEffect(() => {
+    if (jobOpen) return; // The job's own title names the page while it is open.
+    const page = route.view === "account" ? t("My account") : route.view === "employer" ? t("For employers")
+      : placeName ? t("Jobs in {place}", { place: placeName }) : null;
+    document.title = pageTitle(language, page);
+  }, [jobOpen, route.view, placeName, language, t]);
+  // Inside a country the search box sits above the filters, so on a phone the results start below
+  // the first screen. After a search there, bring the first result (or the no-match notice) into view.
+  const searched = useRef(false);
+  useEffect(() => {
+    if (!searched.current || !listings.data) return;
+    searched.current = false;
+    document.querySelector(".job-grid, .notice h2")?.scrollIntoView({ block: "start" });
+  }, [listings.data]);
 
   function navigate(code: string | null, regionCode: string | null = null, page = 1, collectionPage = 1, nextFilters = filters) {
     const href = browseHref(code, regionCode, page, collectionPage, nextFilters);
@@ -128,7 +155,7 @@ export default function App() {
   function chooseRegion(value: Region | null) {
     navigate(country?.code ?? null, value?.code);
   }
-  const marketsWithOpenings = directory.data?.filter(item => item.count > 0 || (!hasBenefits && item.available_collection));
+  const marketsWithOpenings = directory.data?.filter(item => item.count > 0 || (!(filters.visa || filters.housing) && item.available_collection));
   const menu = <LeftNav countries={marketsWithOpenings?.filter(item => inGeography(item, filters))} regions={groups.data} country={country} region={region}
     onCountry={navigate} onRegion={chooseRegion} regionsFailed={groups.failed} retryRegions={groups.retry} />;
   const { jobs = [], total = 0, pages = 1, page: currentPage = 1 } = listings.data ?? {};
@@ -170,11 +197,30 @@ export default function App() {
             ? <div key={user.id}><ApplicantAccount identity={String(user.id)} email={user.email} /><AccountAccess /></div>
             : <section className="market-panel"><h1>{t("My account")}</h1>{user ? <p>{user.email}</p> :
               <><p>{t("Log in to manage your account.")}</p><button className="primary-button" onClick={() => setAuth("login")}>{t("Log in")}</button></>}</section>)
-          : !route.country ? <>
+          : searchEverywhere ? <>
+          <header className="page-heading"><h1>{t("Jobs matching “{query}”", { query: filters.q })}</h1>
+            {listings.data && <p aria-live="polite">{listingCount(total)}</p>}</header>
+          <JobSearch key={filters.q} value={filters.q} onSearch={q => changeFilters({ ...filters, q })} />
+          {searchPlaces.data && <SearchPlaces places={searchPlaces.data} kind="country" onChoose={code => navigate(code)} name={place => {
+            const known = directory.data?.find(item => item.code === place.code);
+            return known ? countryName(known.name, known.code, language) : place.code;
+          }} />}
+          {listings.failed ? <Retry message={t("Job listings could not be loaded.")} onRetry={listings.retry} /> :
+            !listings.data ? <p className="notice" role="status">{t("Loading listings…")}</p> :
+            jobs.length ? <JobList actions={actions} jobs={jobs} /> :
+            <div className="notice"><h2>{t("No jobs match “{query}”", { query: filters.q })}</h2><p>{t("Try another word, or browse by country.")}</p></div>}
+          {pages > 1 && <nav aria-label={t("Listing pages")} className="pagination">
+            <button className="secondary-button" onClick={() => navigate(null, null, currentPage - 1)} disabled={currentPage === 1}>{t("Previous")}</button>
+            <span>{t("Page {page} of {pages}", { page: currentPage, pages })}</span>
+            <button className="secondary-button" onClick={() => navigate(null, null, currentPage + 1)} disabled={currentPage === pages}>{t("Next")}</button>
+          </nav>}
+          <p><button className="secondary-button" onClick={clearFilters}>{t("Clear search")}</button></p>
+        </> : !route.country ? <>
           <section className="directory-hero">
             <div><h1>{t("International Job Board")}</h1><p>{t("Find job openings by country, territory, or region.")}</p><p><a className="secondary-button" href="/boards/visas">{visaUI[language].directory}</a>{" "}<a className="secondary-button" href="/boards/visas/updates">{visaUI[language].updates}</a></p></div>
             <div className="globe" aria-hidden="true"><i /><b /></div>
           </section>
+          <JobSearch value="" onSearch={q => q && changeFilters({ ...filters, q })} />
           <BannerSlot {...banner} />
           <section aria-labelledby="countries-heading">
             <h2 id="countries-heading" className="section-heading">{t("Browse by country")}</h2>
@@ -192,6 +238,9 @@ export default function App() {
             <p><a className="secondary-button" href={`/boards/visas/${country.code}`}>{visaUI[language].guide}</a></p>
             {listings.data && (!hasCollection || collection.data) && (displayedTotal > 0 || !country.available_collection || region || hasBenefits) && <p aria-live="polite">{(showAjiraPlex || partnerBoard) && "iJobBoard · "}{listingCount(displayedTotal)}</p>}
           </header>
+          <JobSearch key={country.code + "/" + filters.q} value={filters.q} onSearch={q => { searched.current = Boolean(q); changeFilters({ ...filters, q }); }} />
+          {searchPlaces.data && <SearchPlaces places={searchPlaces.data} kind="region" onChoose={code => navigate(country.code, code)}
+            name={place => groups.data?.flatMap(group => group.regions).find(r => r.code === place.code)?.name ?? place.name ?? place.code} />}
           <BrowseFilters filters={filters} change={changeFilters} clear={clearFilters} />
           {!region && country.boards.length > 0 &&
             <details className="board-directory" key={country.code} open={!country.has_domestic_source || country.count === 0}>
@@ -212,10 +261,10 @@ export default function App() {
           {listings.failed ? <Retry message={t("Job listings could not be loaded.")} onRetry={listings.retry} /> :
             !listings.data ? <p className="notice" role="status">{t("Loading listings…")}</p> :
             <><JobList actions={actions} jobs={regular} />{!jobs.length && !websiteCollection && !remoteCollection && !showAjiraPlex && !partnerBoard && (!hasCollection || collection.data?.total === 0) && !polish.data?.pending &&
-            <div className="notice"><h2>{t(hasBenefits ? "No listings match these filters" : "No current listings")}</h2>{!hasBenefits && <p>{region ? t("Try browsing the whole country.") : country.has_domestic_source
+            <div className="notice"><h2>{searching ? t("No jobs match “{query}”", { query: filters.q }) : t(hasBenefits ? "No listings match these filters" : "No current listings")}</h2>{!hasBenefits && <p>{region ? t("Try browsing the whole country.") : country.has_domestic_source
               ? t("Our connected sources have no current listings here.") : t("We haven’t connected a domestic job board for {place} yet.", { place: label ?? "" })}</p>}
               <button className="secondary-button" onClick={() => hasBenefits ? clearFilters() : region ? chooseRegion(null) : navigate(null)}>
-                {hasBenefits ? t("Clear filters") : region ? t("Browse all jobs in {place}", { place: label ?? "" }) : t("Browse other countries")}
+                {searching ? t("Clear search") : hasBenefits ? t("Clear filters") : region ? t("Browse all jobs in {place}", { place: label ?? "" }) : t("Browse other countries")}
               </button></div>}</>}
           {pages > 1 && <nav aria-label={t("Listing pages")} className="pagination">
             <button className="secondary-button" onClick={() => navigate(country.code, route.region, currentPage - 1, route.collectionPage)} disabled={currentPage === 1}>{t("Previous")}</button>

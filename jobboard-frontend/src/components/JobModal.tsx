@@ -15,6 +15,8 @@ import AuthDialog, { type AuthMode } from "./AuthDialog";
 import { privateRequest } from "../market";
 import Modal from "./Modal";
 import CopyJobLink from "./CopyJobLink";
+import { pageTitle } from "../site";
+import "./jobPreview.css";
 
 function applicationUrl(value?: string | null) {
   if (!value) return undefined;
@@ -74,6 +76,29 @@ function GatedApplication({ job, url, onResume, onAuth }: {
   </>;
 }
 
+/** Signed out: the excerpt fades out, then a sign-in prompt, or where signup is closed a note and the original posting. */
+function DetailsGate({ job, text, onAuth }: { job: Job; text?: string; onAuth: (mode: AuthMode) => void }) {
+  const { t, language } = useLocale();
+  const original = applicationUrl(job.original_url);
+  // Reviewed (or on-device) wording is in the reading language; the original excerpt carries its own.
+  const translated = !!text && text !== job.description;
+  return <div className="job-preview">
+    {(text ?? job.description) && <p className="job-excerpt" lang={translated ? language : job.excerpt_language ?? undefined}>{text ?? job.description}</p>}
+    <div className="job-preview-gate">
+      {job.details_gate === "signup_closed" ? <>
+        <p className="muted">{t(original ? "Job seeker accounts are not available in your country yet. You can still apply on each publisher’s site."
+          : "Job seeker accounts are not available in your country yet.")}</p>
+        {original && <a className="primary-button" href={original} target="_blank" rel="noopener noreferrer"
+          onClick={event => { if (event.isTrusted) recordHanoiEvent("employer_click", job.source, original); }}>{t("See this job on the publisher’s site")} <span aria-hidden="true">↗</span></a>}
+      </> : <>
+        <p>{t("Log in or create a free account to read the full job and see how to apply.")}</p>
+        <button className="primary-button" onClick={() => onAuth("register")}>{t("Create a free account")}</button>
+        <button className="text-button" onClick={() => onAuth("login")}>{t("Already have an account? Log in")}</button>
+      </>}
+    </div>
+  </div>;
+}
+
 export default function JobModal({ job, jobId, country, openedCard, onClose, onBrowse, original, toggleOriginal }: {
   job?: Job | null; jobId?: string; country?: string | null; openedCard?: Job; onClose: () => void;
   onBrowse?: () => void; original?: boolean; toggleOriginal?: () => void;
@@ -94,9 +119,12 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
   const full = query ? detail.data : job;
   const shown = useMemo(() => carryCardTranslation(full ?? null, openedCard, language), [full, openedCard, language]);
   const { translation } = useListingTranslation(shown, language);
-  const url = applicationUrl(full?.apply_url);
+  // Signed out where signup is closed, the original posting stands in for the application link.
+  const url = applicationUrl(full?.apply_url ?? full?.original_url);
   const source = full?.source;
   useEffect(() => { recordHanoiEvent("vacancy_view", source, url); }, [source, url]);
+  const pageName = shown ? (showOriginal ? undefined : translation?.fields?.title) ?? shown.title : null;
+  useEffect(() => { if (pageName) document.title = pageTitle(language, pageName); }, [pageName, language]);
   if (id == null) return null;
   if (!shown || !full) {
     const message = detail.failed ? t("Job details could not be loaded.") :
@@ -122,7 +150,7 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
     <div className="modal-heading"><div>
       {shown.company && <p className="company">{shown.company}</p>}<h2>{title}</h2>
     </div><button className="close-button" aria-label={t("Close")} onClick={onClose}>×</button></div>
-    {!shortNotice && copyLink}
+    {(!shortNotice || (full.details_gate && !user)) && copyLink}
     <ListingLanguage translation={translation} original={showOriginal} onToggle={toggleOriginal ?? (() => setLocalOriginal(v => !v))} />
     <dl className="job-facts">
       {jobLocation(shown, language) && <><dt>{t("Location")}</dt><dd>{jobLocation(shown, language)}</dd></>}
@@ -134,6 +162,7 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
     </dl>
     {full.locations && <details className="job-places"><summary>{t("All locations ({count})", { count: full.locations.length })}</summary>
       <ul>{full.locations.map(p => <li key={p.country + "/" + p.region}>{jobLocation({ ...shown, ...p }, language)}</li>)}</ul></details>}
+    {full.details_gate && !user ? <DetailsGate job={full} text={fields.description} onAuth={setSigningIn} /> : <>
     {full.description && <p className="description">{fields.description ?? full.description}</p>}
     {(shortNotice || (publisherOnly && gated && !full.description)) && <p className="muted">{t("See the publisher’s notice for the job description.")}</p>}
     {gated ? <GatedApplication job={full} url={url} onAuth={setSigningIn} onResume={() => setResumeRevision(value => value + 1)} /> : <>
@@ -155,6 +184,7 @@ export default function JobModal({ job, jobId, country, openedCard, onClose, onB
     {!url && (!full.application_method || publisherOnly) && (full.source_url
       ? <a className="secondary-button" href={full.source_url} target="_blank" rel="noopener noreferrer">{t("Find this listing on {source}", { source: full.source_name ?? full.source ?? "" })} ↗</a>
       : <p className="muted">{t("An application link is unavailable for this listing.")}</p>)}
+    </>}
     </>}
   </Modal>;
 }

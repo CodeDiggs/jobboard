@@ -29,7 +29,9 @@ def exercise(browser, origin, app):
         # The publisher credit and source notice stay public.
         expect(dialog.get_by_role("link", name="Arbetsförmedlingen", exact=False)).to_be_visible()
         expect(dialog.get_by_role("link", name="Apply on employer’s site")).to_have_count(0)
-        dialog.get_by_role("button", name="Create a free account to apply").click()
+        # Signed out, the job shows an excerpt and asks the visitor to log in or create an account.
+        expect(dialog.get_by_text("Log in or create a free account to read the full job")).to_be_visible()
+        dialog.get_by_role("button", name="Create a free account", exact=True).click()
 
         signup = page.get_by_role("dialog")
         expect(signup.get_by_role("link", name="Privacy notice")).to_have_attribute("href", "/privacy")
@@ -97,8 +99,10 @@ def exercise(browser, origin, app):
         page.goto(origin + "/?country=SE")
         page.locator(".job-card").filter(has_text="Lager AB").get_by_role("button", name="View details").click()
         dialog = page.get_by_role("dialog")
-        expect(dialog.get_by_role("link", name="Apply on original site")).to_have_attribute("href", APPLY)
-        expect(dialog.get_by_role("button", name="Create a free account to apply")).to_have_count(0)
+        # Signed out with no way to sign up: an excerpt, a note and the original posting, not a sign-in prompt.
+        expect(dialog.get_by_text("Job seeker accounts are not available in your country yet.", exact=False)).to_be_visible()
+        expect(dialog.get_by_role("link", name="See this job on the publisher’s site")).to_have_attribute("href", APPLY)
+        expect(dialog.get_by_role("button", name="Create a free account", exact=True)).to_have_count(0)
         dialog.get_by_role("button", name="Close").click()
         page.get_by_role("button", name="Register").first.click()
         signup = page.get_by_role("dialog")
