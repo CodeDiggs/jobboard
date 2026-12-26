@@ -23,8 +23,9 @@ export const eligibilityLabels = {
 export const supportLabels = { ...benefitLabels, ...eligibilityLabels };
 export const isEligibilityFact = (fact: string): fact is keyof typeof eligibilityLabels => Object.hasOwn(eligibilityLabels, fact);
 export type SupportFact = keyof typeof supportLabels;
-export type BrowseFilters = { continent: string; hemisphere: string; visa: string; housing: string };
-export const emptyFilters: BrowseFilters = { continent: "", hemisphere: "", visa: "", housing: "" };
+export type BrowseFilters = { continent: string; hemisphere: string; visa: string; housing: string; q: string };
+export const emptyFilters: BrowseFilters = { continent: "", hemisphere: "", visa: "", housing: "", q: "" };
+export const MAX_SEARCH = 100;
 
 export function readFilters(params: URLSearchParams): BrowseFilters {
   function option(key: keyof BrowseFilters, options: object) {
@@ -32,7 +33,8 @@ export function readFilters(params: URLSearchParams): BrowseFilters {
     return Object.hasOwn(options, value) ? value : "";
   }
   return { continent: option("continent", continents), hemisphere: option("hemisphere", hemispheres),
-    visa: option("visa", visaOptions), housing: option("housing", housingOptions) };
+    visa: option("visa", visaOptions), housing: option("housing", housingOptions),
+    q: (params.get("q") ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_SEARCH) };
 }
 
 export function inGeography(country: Country, filters: BrowseFilters) {
@@ -45,4 +47,8 @@ export function benefitQuery({ visa, housing }: BrowseFilters) {
   if (visa) params.set("visa", visa);
   if (housing) params.set("housing", housing);
   return params;
+}
+
+export function searchQuery({ q }: BrowseFilters) {
+  return q ? new URLSearchParams({ q }) : new URLSearchParams();
 }

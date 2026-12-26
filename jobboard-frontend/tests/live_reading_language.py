@@ -68,7 +68,7 @@ def publisher_check(data):
 def check_market(page, country, expected_source):
     # Limit production translation requests to one page and one detail per market.
     open_page(page, ORIGIN)
-    search = page.get_by_role("searchbox")
+    search = page.locator(".country-search input")
     expect(search).to_be_visible(timeout=60000)
     search.fill(country)
     with page.expect_response(lambda r: "/api/jobs?" in r.url and "country=" + country in r.url and "lang=vi" in r.url,
@@ -256,7 +256,7 @@ def main():
             expect(picker).to_have_value("vi", timeout=60000)
             expect(page.locator("html")).to_have_attribute("lang", "vi")
             print("LIVE manual Vietnamese persisted after reload", flush=True)
-            search = page.get_by_role("searchbox")
+            search = page.locator(".country-search input")
             expect(search).to_be_visible(timeout=60000)
             search.fill("CZ")
             page.locator('a.country-card[href*="country=CZ"]').click(timeout=60000)

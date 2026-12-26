@@ -636,5 +636,15 @@
   "US citizens and nationals only": "仅限美国公民及国民",
   "Only certain groups, such as US federal employees and veterans": "仅限特定群体，如美国联邦雇员和退伍军人",
   "EU citizens only": "仅限欧盟公民",
-  "Dutch nationals only": "仅限荷兰国籍人士"
+  "Dutch nationals only": "仅限荷兰国籍人士",
+  "Search jobs by title or employer": "按职位名称或雇主搜索职位",
+  "Search": "搜索",
+  "Jobs matching “{query}”": "与“{query}”匹配的职位",
+  "No jobs match “{query}”": "没有与“{query}”匹配的职位",
+  "Try another word, or browse by country.": "请换个词试试，或按国家浏览。",
+  "Clear search": "清除搜索",
+  "Narrow by country": "按国家筛选",
+  "Narrow by region": "按地区筛选",
+  "Show all {count}": "显示全部 {count} 个",
+  "Show fewer": "收起"
 }

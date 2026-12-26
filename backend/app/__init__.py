@@ -100,5 +100,7 @@ def create_app(config=None):
         # create_all skips indexes on tables created by older releases.
         deadline_index.create(db.engine, checkfirst=True)
         job_location_index.create(db.engine, checkfirst=True)
+        from utils import job_search
+        job_search.install()
         upgrade_usajobs_places()
     return app

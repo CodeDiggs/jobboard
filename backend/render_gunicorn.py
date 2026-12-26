@@ -51,3 +51,5 @@ def post_worker_init(worker):
         Thread(target=run_stream_loop, args=(app,), daemon=True, name="swedish-job-changes").start()
         for group in ("frequent", "bulk"):
             Thread(target=run_refresh_loop, args=(app, group), daemon=True, name=f"{group}-job-feeds").start()
+        from utils.job_search import run_loop as run_job_search
+        Thread(target=run_job_search, args=(app,), daemon=True, name="job-search-index").start()
