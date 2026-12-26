@@ -13,7 +13,7 @@ from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
 from utils import job_search
-from models import ApplicantResume, User, GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
+from models import ApplicantResume, User, GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, JobSupportFact, Placement, SolidOffer, SolidPlace, SourcePublication
 from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
 from utils import forem, getonboard, himalayas, nav_feed, solid_jobs
 from utils.browse_filters import country_geography, matching_facts, requested_facts, restricted_last
@@ -44,16 +44,22 @@ def hanoi_campaign_event(placement, event):
     return "", 204
 
 
-def visible_jobs(*, indexed_demo=False):
+def visibility_filters(job_id, *, indexed_demo=False):
+    """Publication, freshness and expiry rules, written against a job id column and job_origin only.
+
+    With a job id other than Job.id (an id list from the location indexes), nothing here reads the job
+    table's own rows, whose descriptions make each one large (Reliability, Dec 26: Sweden's page read
+    about 190 MiB from disk per request).
+    """
     # The original checkout shipped a demonstration row. Preserve it on disk.
     demo = db.and_(
         Job.title == "Software Engineer", Job.country == "Japan", Job.region == "Tokyo",
         Job.apply_url.is_not_distinct_from("https://example.com/apply"),
     )
-    if indexed_demo:
+    if indexed_demo or job_id is not Job.id:
         # Look up Tokyo candidates separately so the full count can walk
         # the location index without fetching each job's description page.
-        demo = Job.id.in_(db.select(Job.id).where(demo).correlate(None))
+        demo = job_id.in_(db.select(Job.id).where(demo).correlate(None))
     demo = db.and_(demo, JobOrigin.job_id.is_(None))
     approvals = grants()
     open_sources = {key: item.get("publication_version") for key, item in CATALOG.items() if item["access"] == "open"}
@@ -66,15 +72,21 @@ def visible_jobs(*, indexed_demo=False):
         imported = db.select(SourcePublication.source).where(
             SourcePublication.source == key, SourcePublication.digest == version)
         allowed.append(JobOrigin.source.in_(imported))
-    return db.select(Job).outerjoin(Job.origin).options(
-        contains_eager(Job.origin), db.joinedload(Job.placement).load_only(Placement.plan, Placement.company, Placement.salary_text), db.selectinload(Job.places), db.joinedload(Job.deadline),
-        db.selectinload(Job.support_facts),
-    ).where(
+    expired = db.select(JobDeadline.job_id).where(JobDeadline.job_id == job_id,
+                                                  JobDeadline.expires_at <= int(time.time()))
+    return (
         db.or_(JobOrigin.job_id.is_(None), db.and_(JobOrigin.active.is_(True), db.or_(*allowed))),
         db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(FRESH_INDEXED_SOURCES),
                JobOrigin.source.in_(fresh_sources(FRESH_INDEXED_SOURCES))),
-        ~Job.deadline.has(JobDeadline.expires_at <= int(time.time())), db.not_(demo),
+        ~expired.exists(), db.not_(demo),
     )
+
+
+def visible_jobs(*, indexed_demo=False):
+    return db.select(Job).outerjoin(Job.origin).options(
+        contains_eager(Job.origin), db.joinedload(Job.placement).load_only(Placement.plan, Placement.company, Placement.salary_text), db.selectinload(Job.places), db.joinedload(Job.deadline),
+        db.selectinload(Job.support_facts),
+    ).where(*visibility_filters(Job.id, indexed_demo=indexed_demo))
 
 
 def source_editions():
@@ -94,6 +106,35 @@ def matching_country_names(country):
     return [name for name in stored_country_names() if location_country(name).casefold() == key]
 
 
+def id_listing(candidates, facts, source, searched, country, country_names):
+    """The visible job ids among location candidates, with the same rules as visible_jobs()."""
+    job_id = candidates.c.job_id
+    ids = db.select(job_id).select_from(candidates).outerjoin(JobOrigin, JobOrigin.job_id == job_id).where(
+        *visibility_filters(job_id))
+    for kind in facts:
+        ids = ids.where(job_id.in_(db.select(JobSupportFact.job_id).where(JobSupportFact.kind == kind)))
+    if source:
+        ids = ids.where(JobOrigin.source == source)
+    if searched is not None:
+        ids = ids.where(job_id.in_(searched))
+        if not country:
+            ids = ids.where(db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(job_search.SINGLE_COUNTRY)))
+    return ids
+
+
+def id_ordering(job_id, country, country_names):
+    """listing_response's ordering, on an id column."""
+    featured = db.select(Placement.job_id).where(Placement.plan.in_(("featured", "spotlight")))
+    ordering = [db.case((job_id.in_(featured), 1), else_=0).desc()]
+    if country in COUNTRY_DEPARTMENTS:
+        verified = db.select(Job.id).join(JobOrigin, JobOrigin.job_id == Job.id).where(
+            JobOrigin.source == "choisirpublic", Job.apply_url.is_not(None), Job.country.in_(country_names))
+        ordering.append(db.case((job_id.in_(verified), 1), else_=0).desc())
+    ordering.append(restricted_last(job_id))
+    ordering.append(job_id.desc())
+    return ordering
+
+
 def listing_response(source=None):
     facts = requested_facts(request.args)
     query = matching_facts(visible_jobs(), facts)
@@ -104,6 +145,7 @@ def listing_response(source=None):
     terms = ()
     if region:
         terms = region_terms(region) if not country or country.casefold() == "japan" else (region,)
+    candidates = None
     if country or terms:
         def place_match(model):
             filters = []
@@ -113,9 +155,11 @@ def listing_response(source=None):
                 filters.append(db.or_(*(model.region.icontains(t, autoescape=True) for t in terms)))
             return db.and_(*filters)
         # Look up candidate IDs by workplace before applying publication and expiry rules.
-        primary = db.select(Job.id).where(place_match(Job))
-        additional = db.select(JobPlace.job_id).where(place_match(JobPlace))
+        primary = db.select(Job.id.label("job_id")).where(place_match(Job))
+        additional = db.select(JobPlace.job_id.label("job_id")).where(place_match(JobPlace))
         query = query.where(Job.id.in_(db.union_all(primary, additional)))
+        # Both selects read only the location indexes, never the job rows themselves.
+        candidates = db.union(primary, additional).subquery("candidates")
     if source:
         query = query.where(JobOrigin.source == source)
     searched = job_search.matching_ids(request.args.get("q"))
@@ -141,11 +185,24 @@ def listing_response(source=None):
             return jsonify(message="Page and page size must be integers."), 400
         if page < 1 or not 1 <= page_size <= 100:
             return jsonify(message="Use a positive page and a page size from 1 to 100."), 400
-        total = db.session.scalar(query.with_only_columns(db.func.count(Job.id)))
-        pages = max(1, (total + page_size - 1) // page_size)
-        page = min(page, pages)
-        summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(*ordering)
-        shown = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size)).all()
+        summaries = query.options(defer(Job.description), defer(Job.apply_url))
+        if candidates is not None:
+            # Count and order by id first, touching only indexes and the small tables, then load one page of
+            # jobs. Ordering the full query reads every matching job row (with its description) from disk.
+            ids = id_listing(candidates, facts, source, searched, country, country_names)
+            total = db.session.scalar(db.select(db.func.count()).select_from(ids.subquery()))
+            pages = max(1, (total + page_size - 1) // page_size)
+            page = min(page, pages)
+            page_ids = db.session.scalars(ids.order_by(*id_ordering(ids.selected_columns.job_id, country, country_names))
+                                          .limit(page_size).offset((page - 1) * page_size)).all()
+            found = {job.id: job for job in db.session.scalars(summaries.where(Job.id.in_(page_ids))).unique()} if page_ids else {}
+            shown = [found[job_id] for job_id in page_ids if job_id in found]
+        else:
+            total = db.session.scalar(query.with_only_columns(db.func.count(Job.id)))
+            pages = max(1, (total + page_size - 1) // page_size)
+            page = min(page, pages)
+            shown = db.session.scalars(summaries.order_by(*ordering).limit(page_size)
+                                       .offset((page - 1) * page_size)).all()
         result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in shown],
                   "total": total, "page": page, "pages": pages}
         language = request.args.get("lang")

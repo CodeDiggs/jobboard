@@ -15,9 +15,9 @@ HOUSING = {"offered"}
 RESTRICTED = ("us-citizens", "us-federal-groups", "eu-citizens", "dutch-nationals")
 
 
-def restricted_last():
+def restricted_last(job_id=None):
     restricted = db.select(JobSupportFact.job_id).where(JobSupportFact.kind.in_(RESTRICTED))
-    return db.case((Job.id.in_(restricted), 1), else_=0)
+    return db.case(((Job.id if job_id is None else job_id).in_(restricted), 1), else_=0)
 
 
 def requested_facts(args):
