@@ -35,6 +35,11 @@ def exercise(browser, origin, app):
 
         signup = page.get_by_role("dialog")
         expect(signup.get_by_role("link", name="Privacy notice")).to_have_attribute("href", "/privacy")
+        # Employers also confirm they may post for the business; job seekers confirm only their age.
+        signup.get_by_label("Account type").select_option("employer")
+        expect(signup.get_by_label("I am 16 or older and have authority to post for the business or organization I represent")).to_be_visible()
+        signup.get_by_label("Account type").select_option("seeker")
+        expect(signup.get_by_label("I am 16 or older", exact=True)).to_be_visible()
         signup.get_by_label("Email", exact=True).fill("gate-seeker@example.invalid")
         signup.get_by_label("Password", exact=True).fill("long-browser-password")
         create = signup.get_by_role("button", name="Create an account")
