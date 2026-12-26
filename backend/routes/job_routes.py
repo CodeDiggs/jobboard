@@ -17,6 +17,7 @@ from models import ApplicantResume, User, GetOnBoardOffer, GetOnBoardPlace, Hima
 from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
 from utils import forem, getonboard, himalayas, nav_feed, solid_jobs
 from utils.browse_filters import country_geography, matching_facts, requested_facts, restricted_last
+from utils.job_preview import gate_translation, reviewed_excerpt
 from utils.listing_translation import translate_listings
 from utils.translation_text import needs_title_description
 from utils.site_language import LANGUAGES
@@ -144,8 +145,8 @@ def listing_response(source=None):
         pages = max(1, (total + page_size - 1) // page_size)
         page = min(page, pages)
         summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(*ordering)
-        jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
-        result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in jobs],
+        shown = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size)).all()
+        result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in shown],
                   "total": total, "page": page, "pages": pages}
         language = request.args.get("lang")
         context_ids = [row["id"] for row in result["jobs"] if needs_title_description(row)] if language in LANGUAGES else []
@@ -155,6 +156,12 @@ def listing_response(source=None):
         if context_ids:
             descriptions = dict(db.session.execute(db.select(Job.id, Job.description).where(Job.id.in_(context_ids))).all())
         translate_listings(result["jobs"], language, summary=True, title_descriptions=descriptions)
+        if language in LANGUAGES:
+            # Card excerpts use reviewed wording of the whole description where it exists.
+            full = {job.id: job.description for job in shown}
+            for row in result["jobs"]:
+                if row.get("excerpt") and (text := reviewed_excerpt(row, full.get(row["id"]), language)):
+                    row.setdefault("translation", {}).setdefault("fields", {})["excerpt"] = text
         market = country_code(country)
         if market and not facts and not region and source is None and searched is None:
             remote = himalayas.visible_offers(market).with_only_columns(db.func.count(HimalayasOffer.guid))
@@ -206,7 +213,13 @@ def get_job_detail(job_id):
     if country and result["country"].casefold() != country.casefold():
         abort(404)
     result["country_code"] = country_code(result["country"])
-    translate_listings([result], request.args.get("lang"))
+    if result.get("details_gate"):
+        # Translate the whole description first, so reviewed wording can be used, then keep only its excerpt.
+        result["description"] = job.description
+        translate_listings([result], request.args.get("lang"))
+        gate_translation(result, job.description, request.args.get("lang"))
+    else:
+        translate_listings([result], request.args.get("lang"))
     # The application link depends on the reader's account and country, so no shared cache may keep it.
     return jsonify(result), 200, {"Cache-Control": "private, no-store"}
 

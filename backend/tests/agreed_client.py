@@ -18,7 +18,14 @@ def agreed_client(app):
 
 
 def ready_applicant():
-    """Request job details as a signed-in job seeker with a résumé, who sees gated application links."""
+    """Request job details as a signed-in job seeker with a résumé, who sees full listings and gated links."""
+    from contextlib import contextmanager
     from unittest.mock import patch
-    return patch("routes.job_routes.applicant_state", return_value=dict(
-        applicant_ready=True, residence_closed=False, residence_required=False))
+
+    @contextmanager
+    def signed_in_seeker():
+        with patch("routes.job_routes.applicant_state", return_value=dict(
+                applicant_ready=True, residence_closed=False, residence_required=False)), \
+                patch("models.signed_in", return_value=True):
+            yield
+    return signed_in_seeker()
