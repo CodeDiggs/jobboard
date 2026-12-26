@@ -19,6 +19,10 @@ class Config:
         MACHINE_TRANSLATED_DESCRIPTIONS = os.environ["JOBBOARD_MACHINE_TRANSLATED_DESCRIPTIONS"].lower() in {"1", "true", "yes"}
     if "JOBBOARD_MACHINE_TRANSLATED_PAY_AND_VISA" in os.environ:
         MACHINE_TRANSLATED_PAY_AND_VISA = os.environ["JOBBOARD_MACHINE_TRANSLATED_PAY_AND_VISA"].lower() in {"1", "true", "yes"}
+    # Off unless both are set: the website then sends translation batches to the private translation
+    # service instead of starting the model child in its own memory (IJB-SRE-0217).
+    TRANSLATION_SERVICE_URL = os.environ.get("JOBBOARD_TRANSLATION_SERVICE_URL", "").rstrip("/")
+    TRANSLATION_SERVICE_TOKEN = os.environ.get("TRANSLATION_SERVICE_TOKEN", "")
     TRANSLATOR_KEY = os.environ.get("AZURE_TRANSLATOR_KEY")
     TRANSLATOR_REGION = os.environ.get("AZURE_TRANSLATOR_REGION")
     STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY")
