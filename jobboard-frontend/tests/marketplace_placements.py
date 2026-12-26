@@ -122,7 +122,7 @@ def exercise(browser, origin, app, *, via_webhook=False):
         # An employer learns, before paying, who can apply and that applications are not emailed yet.
         expect(howto).to_contain_text("You see each applicant’s name, email address and résumé.")
         expect(howto).to_contain_text("We don’t email you when someone applies yet")
-        expect(howto).to_contain_text("Norway or Vietnam can see your listing but can’t apply through iJobBoard yet.")
+        expect(howto).to_contain_text("Norway or Vietnam see your listing’s opening lines but can’t apply through iJobBoard yet.")
         for plan in ("standard", "featured", "spotlight"):
             row = desk.locator("#my-placements li").filter(has_text="Japan draft " + plan)
             expect(row.get_by_role("button", name="Edit draft")).to_be_enabled()
