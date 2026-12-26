@@ -234,6 +234,7 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
         <button key={p.id} className="tier" aria-pressed={p.id === plan?.id} onClick={() => choosePlan(p.id)}>
           <span className="tier-name">{known(p.name)}</span><strong>{money(p.amount, language)}</strong><span className="tier-duration">{t("{count} days", { count: p.days })}</span><p>{known(p.description)}</p>
         </button>)}</div>
+      <p className="muted">{t("Standard listings appear with the newest jobs in their location and move down as newer jobs arrive. Featured and Spotlight listings stay above them for their whole run.")}</p>
       <details className="employer-howto"><summary>{t("How it works")}</summary><ul>
         <li>{t("Save your listing as a draft. You can edit it until you pay.")}</li>
         <li>{t("Your placement goes live as soon as Stripe confirms the payment, and runs for the days shown.")}</li>
@@ -245,6 +246,8 @@ export default function EmployerDesk({ countries }: { countries: Country[] }) {
         <li>{t("You can ask for a refund within 24 hours of purchase by emailing support@ijoboard.com. A refunded placement ends.")}</li>
         <li>{t("You can end a placement early. After the first 24 hours, unused time is not refunded.")}</li>
       </ul></details>
+      {!!catalog.checkout_held_countries?.length && <p className="merchant-note">{t("Job listings in {countries} can be saved as drafts but can’t be bought yet, while our launch review there is open. Sponsor banners are not affected.", {
+        countries: catalog.checkout_held_countries.map(code => countryName(countries.find(c => c.code === code)?.name ?? code, code, language)).join(", ") })}</p>}
       {offers.data && !offers.data.public_preview && !offers.data.checkout_ready && <p className="merchant-note">{t("Checkout is awaiting merchant setup. Employers can save drafts now.")}</p>}
       {offers.data?.checkout_mode === "test" && <p className="merchant-note" role="status">{t("Stripe test mode is active. Use a test payment method. No money is collected.")}</p>}
       {previousOffers && offers.data?.checkout_mode === "live" && <p className="merchant-note" role="alert">{t("Checkout is now live. Paying will charge your payment method.")}</p>}

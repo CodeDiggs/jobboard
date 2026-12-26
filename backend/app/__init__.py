@@ -65,6 +65,8 @@ def create_app(config=None):
     from utils.coverage import source_coverage
     from utils.employer_billing import setup_billing_portal
     from utils.resume_retention import resume_retention
+    from utils.email_reminders import send_reminders
+    from utils.mailer import mail_opt_out
     from utils.account_deletion import delete_account
 
     app.register_blueprint(agreement)
@@ -91,6 +93,8 @@ def create_app(config=None):
     app.cli.add_command(source_coverage)
     app.cli.add_command(setup_billing_portal)
     app.cli.add_command(resume_retention)
+    app.cli.add_command(send_reminders)
+    app.cli.add_command(mail_opt_out)
     app.cli.add_command(delete_account)
     with app.app_context():
         from models import deadline_index, job_location_index
