@@ -3,6 +3,7 @@ from flask import current_app
 from extensions import db
 from utils.countries import location_country
 from utils.application_policy import ACCOUNT_RESUME, applicant_signup_closed, apply_gated, gate_source, publisher_only
+from utils.job_preview import details_gated, excerpt, excerpt_language, signed_in
 from utils.source_policy import CATALOG, attribution
 
 
@@ -69,7 +70,11 @@ class Job(db.Model):
             data.update(attribution(self.origin.source))
             if editions and self.origin.source in editions:
                 data["source_date"] = editions[self.origin.source]
-        if not summary:
+        if summary:
+            # Cards show the start of the description, which fades out; contact details never appear in it.
+            data["excerpt"] = excerpt(self.description)
+            data["excerpt_language"] = excerpt_language(data["excerpt"], self.origin and self.origin.source)
+        else:
             data.update(description=self.description, apply_url=self.apply_url)
             if not self.placement and not closed and apply_gated(self.origin and self.origin.source,
                                                                  (c for c, _ in locations)):
@@ -89,6 +94,13 @@ class Job(db.Model):
                 data["locations"] = [{"country": c, "region": r} for c, r in locations]
             if self.deadline:
                 data["expires_at"] = self.deadline.expires_at
+            if details_gated(self) and not signed_in():
+                # Signed out: only the excerpt leaves the server. The credit and source link stay public.
+                data.update(description=excerpt(self.description), apply_url=None,
+                            details_gate="signup_closed" if applicant_signup_closed() else "account")
+                data["excerpt_language"] = excerpt_language(data["description"], self.origin and self.origin.source)
+                if data["details_gate"] == "signup_closed" and not self.placement and self.apply_url:
+                    data["original_url"] = self.apply_url
         return data
 
 

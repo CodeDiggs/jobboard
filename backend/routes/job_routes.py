@@ -12,10 +12,12 @@ from jwt.exceptions import PyJWTError
 from sqlalchemy.orm import contains_eager, defer
 
 from extensions import db
+from utils import job_search
 from models import ApplicantResume, User, GetOnBoardOffer, GetOnBoardPlace, HimalayasCheck, HimalayasOffer, Job, JobDeadline, JobOrigin, JobPlace, Placement, SolidOffer, SolidPlace, SourcePublication
 from utils.french_territorial_notices import COUNTRY_DEPARTMENTS
 from utils import forem, getonboard, himalayas, nav_feed, solid_jobs
 from utils.browse_filters import country_geography, matching_facts, requested_facts, restricted_last
+from utils.job_preview import gate_translation, reviewed_excerpt
 from utils.listing_translation import translate_listings
 from utils.translation_text import needs_title_description
 from utils.site_language import LANGUAGES
@@ -24,7 +26,7 @@ from utils.application_policy import residence_closed, stated_residence
 from utils.source_policy import CATALOG, authorized, grant_digest, grants, market_sources
 from utils.partner_availability import available_collections
 from utils.listing_version import FRESH_INDEXED_SOURCES, fresh_sources, listing_version
-from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, region_terms
+from utils.locations import COUNTRY_REGIONS, JAPAN_GROUPS, PREFECTURES, region_terms
 
 job_bp = Blueprint("job", __name__)
 
@@ -116,6 +118,12 @@ def listing_response(source=None):
         query = query.where(Job.id.in_(db.union_all(primary, additional)))
     if source:
         query = query.where(JobOrigin.source == source)
+    searched = job_search.matching_ids(request.args.get("q"))
+    if searched is not None:
+        query = query.where(Job.id.in_(searched))
+        if not country:
+            # Publisher: some sources' permission covers their own country's page only.
+            query = query.where(db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(job_search.SINGLE_COUNTRY)))
     featured = Job.placement.has(Placement.plan.in_(("featured", "spotlight")))
     ordering = [db.case((featured, 1), else_=0).desc()]
     if country in COUNTRY_DEPARTMENTS:
@@ -137,8 +145,8 @@ def listing_response(source=None):
         pages = max(1, (total + page_size - 1) // page_size)
         page = min(page, pages)
         summaries = query.options(defer(Job.description), defer(Job.apply_url)).order_by(*ordering)
-        jobs = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size))
-        result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in jobs],
+        shown = db.session.scalars(summaries.limit(page_size).offset((page - 1) * page_size)).all()
+        result = {"jobs": [j.to_dict(summary=True, country=country, terms=terms, editions=editions) for j in shown],
                   "total": total, "page": page, "pages": pages}
         language = request.args.get("lang")
         context_ids = [row["id"] for row in result["jobs"] if needs_title_description(row)] if language in LANGUAGES else []
@@ -148,15 +156,21 @@ def listing_response(source=None):
         if context_ids:
             descriptions = dict(db.session.execute(db.select(Job.id, Job.description).where(Job.id.in_(context_ids))).all())
         translate_listings(result["jobs"], language, summary=True, title_descriptions=descriptions)
+        if language in LANGUAGES:
+            # Card excerpts use reviewed wording of the whole description where it exists.
+            full = {job.id: job.description for job in shown}
+            for row in result["jobs"]:
+                if row.get("excerpt") and (text := reviewed_excerpt(row, full.get(row["id"]), language)):
+                    row.setdefault("translation", {}).setdefault("fields", {})["excerpt"] = text
         market = country_code(country)
-        if market and not facts and not region and source is None:
+        if market and not facts and not region and source is None and searched is None:
             remote = himalayas.visible_offers(market).with_only_columns(db.func.count(HimalayasOffer.guid))
             number = db.session.scalar(remote)
             if number:
                 check = db.session.get(HimalayasCheck, market)
                 result["remote_collection"] = {"total": number, "checked": check.last_success,
                                                "url": url_for("himalayas_website.vacancies", market=market)}
-        if market == "SJ" and not facts and not region and source is None:
+        if market == "SJ" and not facts and not region and source is None and searched is None:
             number = nav_feed.count()
             if number:
                 result["website_collection"] = {"name": "NAV Arbeidsplassen", "total": number,
@@ -199,7 +213,13 @@ def get_job_detail(job_id):
     if country and result["country"].casefold() != country.casefold():
         abort(404)
     result["country_code"] = country_code(result["country"])
-    translate_listings([result], request.args.get("lang"))
+    if result.get("details_gate"):
+        # Translate the whole description first, so reviewed wording can be used, then keep only its excerpt.
+        result["description"] = job.description
+        translate_listings([result], request.args.get("lang"))
+        gate_translation(result, job.description, request.args.get("lang"))
+    else:
+        translate_listings([result], request.args.get("lang"))
     # The application link depends on the reader's account and country, so no shared cache may keep it.
     return jsonify(result), 200, {"Cache-Control": "private, no-store"}
 
@@ -392,6 +412,54 @@ def get_regions():
 @job_bp.get("/jobs")
 def get_jobs():
     return listing_response()
+
+
+@job_bp.get("/jobs/places")
+def get_search_places():
+    """Where the jobs matching a search are: countries, or a country's regions, with match counts.
+
+    Lets a visitor narrow a search by place after searching, as well as before. Counts use the same
+    rules as /api/jobs (visible jobs, visa or housing filters, other workplaces of a job)."""
+    searched = job_search.matching_ids(request.args.get("q"))
+    if searched is None:
+        return jsonify([])
+    matching = matching_facts(visible_jobs(), requested_facts(request.args)).where(Job.id.in_(searched))
+    country = location_country(request.args.get("country"))
+    if country:
+        names = matching_country_names(country)
+        if not names:
+            return jsonify([])
+        ids = matching.with_only_columns(Job.id)
+        pairs = db.union(
+            db.select(Job.id.label("job"), Job.region.label("place")).where(Job.id.in_(ids), Job.country.in_(names)),
+            db.select(JobPlace.job_id, JobPlace.region).where(JobPlace.job_id.in_(ids), JobPlace.country.in_(names))).subquery()
+        if country.casefold() == "japan":
+            # Japan's menu lists prefectures by code, and its filter matches a prefecture inside the stored place.
+            # Count each job once per prefecture; places naming no prefecture are left out.
+            jobs_by_code = {}
+            for row in db.session.execute(db.select(pairs.c.job, pairs.c.place).where(pairs.c.place != "")):
+                place = (row.place or "").casefold()
+                for code, name in PREFECTURES.items():
+                    if name.casefold() in place or code.casefold() == place:
+                        jobs_by_code.setdefault(code, set()).add(row.job)
+            places = sorted(((code, len(ids)) for code, ids in jobs_by_code.items()), key=lambda item: (-item[1], item[0]))
+            return jsonify([{"code": code, "name": PREFECTURES[code], "count": count} for code, count in places])
+        rows = db.session.execute(db.select(pairs.c.place, db.func.count()).group_by(pairs.c.place)).all()
+        places = sorted(((region, count) for region, count in rows if region), key=lambda item: (-item[1], item[0]))
+        return jsonify([{"code": region, "name": region, "count": count} for region, count in places])
+    # Publisher: some sources' permission covers their own country's page only.
+    matching = matching.where(db.or_(JobOrigin.source.is_(None), JobOrigin.source.not_in(job_search.SINGLE_COUNTRY)))
+    ids = matching.with_only_columns(Job.id)
+    pairs = db.union(
+        db.select(Job.id.label("job"), Job.country.label("place")).where(Job.id.in_(ids)),
+        db.select(JobPlace.job_id, JobPlace.country).where(JobPlace.job_id.in_(ids))).subquery()
+    counts = {}
+    for name, count in db.session.execute(db.select(pairs.c.place, db.func.count()).group_by(pairs.c.place)):
+        code = country_code(location_country(name)) if name else None
+        if code:
+            counts[code] = counts.get(code, 0) + count
+    places = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    return jsonify([{"code": code, "count": count} for code, count in places])
 
 
 @job_bp.get("/listing-version")

@@ -52,7 +52,7 @@ def exercise(browser, origin, app):
                 assert parse_qs(urlsplit(page.url).query)["region"] == ["Hanoi"]
             page.get_by_role("button", name="Other Hanoi vacancy", exact=True).click()
             details = page.get_by_role("dialog")
-            expect(details.get_by_role("link", name="Apply on original site")).to_be_visible()
+            expect(details.get_by_role("link", name="See this job on the publisher’s site")).to_be_visible()
             details.get_by_role("button", name="Close").click()
             assert signals == []
 
@@ -62,7 +62,7 @@ def exercise(browser, origin, app):
                     card.click()
             else:
                 card.click()
-            apply = details.get_by_role("link", name="Apply on original site")
+            apply = details.get_by_role("link", name="See this job on the publisher’s site")
             expect(apply).to_have_attribute("href", APPLY)
             with page.expect_popup() as employer:
                 if placement:

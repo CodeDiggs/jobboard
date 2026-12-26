@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 import ijson
 from flask import current_app, has_app_context
 
-from utils.french_territorial_notices import TERRITORIES, verify_territorial_links
+from utils.french_territorial_notices import TERRITORIES, territory_code, verify_territorial_links
 from utils.feed_common import date_iso, end_of_day, fetch_response, pay_range, public_url
 from utils.taiwan_pay import regular_monthly_minimum
 
@@ -300,9 +300,13 @@ def fetch_france():
         # The national board also lists foreign stations. Do not geocode an
         # unknown jurisdiction as France. French departments have coded labels.
         dept = re.search(r"\(\s*([0-9]{2,3}|2[AB])\s*\)", region, re.I)
-        if not dept:
+        if dept:
+            country = TERRITORIES[dept[1]][0] if dept[1] in TERRITORIES else "France"
+        elif code := territory_code(region):
+            # Overseas notices sometimes give "98600 Wallis-et-Futuna" with no "(986)".
+            country = TERRITORIES[code][0]
+        else:
             continue
-        country = TERRITORIES[dept[1]][0] if dept[1] in TERRITORIES else "France"
         if ref in jobs:
             jobs[ref]["locations"].add((country, region))
             continue

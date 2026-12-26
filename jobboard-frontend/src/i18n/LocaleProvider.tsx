@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { pageTitle } from "../site";
 import { automaticLanguage, languageCookie, LocaleContext, savedLanguageChoice, translate, type LanguageChoice } from "./locale";
 
 export default function LocaleProvider({ children }: { children: ReactNode }) {
@@ -15,7 +16,7 @@ export default function LocaleProvider({ children }: { children: ReactNode }) {
   }
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = translate(language, "International Job Board") + " | iJobBoard";
+    document.title = pageTitle(language);
     document.querySelector('meta[name="description"]')?.setAttribute("content",
       translate(language, "Find job openings by country, territory, or region."));
   }, [language]);
