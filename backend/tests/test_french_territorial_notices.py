@@ -92,3 +92,58 @@ class TerritorialNoticeTests(unittest.TestCase):
             with ready_applicant():
                 detail = client.get(f"/api/jobs/{linked.id}").get_json()
             self.assertEqual((detail["application_method"], detail["apply_url"]), ("publisher", original))
+
+
+class TerritoryWithoutDepartmentCodeTests(unittest.TestCase):
+    def test_postal_codes_and_names_find_the_territory(self):
+        cases = {
+            "Mata-Utu 98600 Wallis-et-Futuna": "986", "Wallis et Futuna": "986", "98620 Sigave": "986",
+            "Gustavia 97133": "977", "97133 Saint-Barthélemy, Guadeloupe": "977", "Saint-Barthélemy": "977",
+            "Collectivité de Saint-Martin": "978", "Marigot 97150": "978", "97500 Saint-Pierre": "975",
+            "Mamoudzou 97600": "976", "Papeete 98714 Polynésie française": "987", "Nouméa 98800": "988",
+            "Saint-Denis 97400 La Réunion": "974", "Cayenne, Guyane": "973", "Pointe-à-Pitre 97110": "971",
+        }
+        for text, code in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(notices.territory_code(text), code)
+
+    def test_mainland_and_unclear_places_stay_out(self):
+        for text in ("Saint-Martin-d'Hères 38400", "Saint-Barthélemy-d'Anjou", "Saint-Martin-de-Ré",
+                     "Saint-Barthélemy, Isère", "Paris 75015", "Monaco 98000", "Saint-Denis 93200",
+                     "Saint-Denis", "Paris (75)", "Wallis et Futuna (75)", "98600 Paris 75015",
+                     "Guadeloupe et Martinique", "Mata-Utu", "", None):
+            with self.subTest(text=text):
+                self.assertIsNone(notices.territory_code(text))
+
+    def test_notice_check_accepts_a_postal_address_for_the_same_territory_only(self):
+        def page(locality, postal):
+            data = {"@type": "JobPosting", "title": "Conseiller", "jobLocation": {"address": {"addressLocality": locality, "postalCode": postal}}}
+            return f'''<main><p class="number">Réf. Référence : {REF}</p>
+                <script type="application/ld+json">{json.dumps(data)}</script>
+                <a href="mailto:jobs@example.org">Postuler par mail</a></main>'''
+        session = MagicMock()
+        session.get.return_value = response(page("Mata-Utu", "98600"))
+        self.assertEqual(notices.check_notice(session, JOB, "986", NOW)["title"], "Conseiller")
+        for locality, postal in (("Gustavia", "97133"), ("Paris", "75015"), ("Mata-Utu", "")):
+            session.get.return_value = response(page(locality, postal))
+            self.assertIsNone(notices.check_notice(session, JOB, "986", NOW))
+
+
+class FrenchExportPlacementTests(unittest.TestCase):
+    def test_export_places_uncoded_territorial_rows_and_still_skips_unknown_places(self):
+        from utils import public_datasets
+        day = datetime.now(ZoneInfo("Europe/Paris")).date().strftime("%d/%m/%Y")
+        def row(ref, place):
+            return {"Référence": ref, "Intitulé du poste": "Agent " + ref, "Localisation du poste": place,
+                    "Statut du poste": "Vacant", public_datasets.FR_START: day, public_datasets.FR_END: day,
+                    "Employeur": "État"}
+        rows = [row("WF", "Mata-Utu 98600 Wallis-et-Futuna"), row("BL", "Saint-Barthélemy"),
+                row("CODED", "Wallis et Futuna (986)"), row("PARIS", "Paris (75)"),
+                row("HERES", "Saint-Martin-d'Hères 38400"), row("ABROAD", "Ambassade de France à Rabat"),
+                row("MONACO", "Monaco 98000")]
+        with patch.object(public_datasets, "french_resource", return_value=("u", 1, NOW.date())), \
+                patch.object(public_datasets, "french_rows", return_value=rows), \
+                patch.object(public_datasets, "verify_territorial_links"):
+            jobs = {job["id"]: job["country"] for job in public_datasets.fetch_france()}
+        self.assertEqual(jobs, {"WF": "Wallis and Futuna", "BL": "Saint Barthélemy",
+                                "CODED": "Wallis and Futuna", "PARIS": "France"})
