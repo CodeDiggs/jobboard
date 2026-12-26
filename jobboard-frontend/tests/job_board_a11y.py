@@ -35,6 +35,24 @@ def exercise(browser, origin, app):
     assert page.evaluate("() => document.activeElement.innerText") == name
     assert page.title().startswith("Việc làm tại Đức | "), page.title()
     context.close()
+    # Czech permits are offered only where Czech jobs are: Czechia's page and the country directory.
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    permits = lambda: page.locator("select[name=visa] option").all_inner_texts()
+    page.goto(origin + "/?country=DE&lang=en")
+    page.wait_for_selector(".job-title")
+    assert permits() == ["Any", "Visa sponsorship offered"], permits()
+    page.goto(origin + "/?country=CZ&lang=en")
+    page.wait_for_selector("select[name=visa]")
+    assert permits() == ["Any", "Visa sponsorship offered", "Employee Card (Czechia)", "EU Blue Card (Czechia)"], permits()
+    page.goto(origin + "/?lang=en")
+    page.wait_for_selector("select[name=visa]")
+    assert "Employee Card (Czechia)" in permits(), permits()
+    # An old shared link keeps its choice visible, so the empty result can be explained and cleared.
+    page.goto(origin + "/?country=DE&visa=employee-card&lang=en")
+    page.wait_for_selector("text=No listings match these filters")
+    assert page.locator("select[name=visa]").input_value() == "employee-card"
+    context.close()
     for language in ("en", "de", "vi", "ja", "fr", "ms", "cs"):
         context = browser.new_context(viewport={"width": 320, "height": 640})
         page = context.new_page()

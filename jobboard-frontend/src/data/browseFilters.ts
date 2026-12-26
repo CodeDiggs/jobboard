@@ -11,6 +11,13 @@ export const hemispheres = {
 export const visaOptions = {
   sponsored: "Visa sponsorship offered", "employee-card": "Employee Card (Czechia)", "blue-card": "EU Blue Card (Czechia)",
 } as const;
+// Permits that only one country issues. Its own page offers them; other countries' pages don't, because no job
+// there can have them (Czech Labour Office data). The country directory keeps them to find that country.
+const permitCountry: Partial<Record<keyof typeof visaOptions, string>> = { "employee-card": "CZ", "blue-card": "CZ" };
+export function visaChoices(country?: string, selected?: string) {
+  return (Object.keys(visaOptions) as (keyof typeof visaOptions)[]).filter(key =>
+    !country || !permitCountry[key] || permitCountry[key] === country || key === selected);
+}
 export const housingOptions = { offered: "Housing offered" } as const;
 export const benefitLabels = { ...visaOptions, "housing-offered": housingOptions.offered };
 // Publisher limits on who may apply. USAJOBS "the public" means US citizens and nationals.
