@@ -1186,14 +1186,14 @@ class VisaDirectoryTests(unittest.TestCase):
                    "transit": ("airport transit", "international transit area"),
                    "study": ("two months", "IPREM", "30 hours a week", "180 days"),
                    "work": ("hard-to-fill occupations", "eight-day", "one month", "one year", "three months", "1.0 and 1.6"),
-                   "fees": ("VND 2,779,000", "VND 1,389,000", "VND 522,000", "17 December 2025")},
+                   "fees": ("VND 2,779,000", "VND 1,389,000", "VND 522,000", "17 December 2025", "reciprocity charges", "the United Kingdom, Canada, Ethiopia and Mauritania")},
             "vi": {"visit": ("thị thực Schengen", "90 ngày trong bất kỳ khoảng 180 ngày", "118 EUR", "1.065 EUR"),
                    "business": ("thị thực quốc gia", "giấy phép lao động", "cử sang"),
                    "search": ("thị thực tìm việc", "12 tháng", "24 tháng", "60 ngày", "90 ngày"),
                    "transit": ("quá cảnh sân bay", "khu vực quá cảnh quốc tế"),
                    "study": ("hai tháng", "IPREM", "30 giờ mỗi tuần", "180 ngày"),
                    "work": ("nghề khó tuyển", "tám ngày", "một tháng", "một năm", "ba tháng", "1,0 đến 1,6"),
-                   "fees": ("2.779.000 VND", "1.389.000 VND", "522.000 VND", "17/12/2025")},
+                   "fees": ("2.779.000 VND", "1.389.000 VND", "522.000 VND", "17/12/2025", "phí đối ứng", "công dân Mỹ, Úc, Anh, Canada, Ethiopia và Mauritania")},
         }.items():
             for topic, tokens in phrases.items():
                 for token in tokens:

@@ -180,8 +180,9 @@ def publisher(browser, origin, app):
             if reload_page:
                 page.reload()
             modal = page.get_by_role("dialog")
-            expect(modal.locator(".description")).to_contain_text("citoyens guinéens")
-            expect(modal.locator(".description")).to_contain_text("subvention mensuelle")
+            # Signed out where signup is closed: the opening lines (here the whole short text) and the original posting.
+            expect(modal.locator(".job-excerpt")).to_contain_text("citoyens guinéens")
+            expect(modal.locator(".job-excerpt")).to_contain_text("subvention mensuelle")
             expect(modal.locator(".job-facts")).to_contain_text("European External Action Service")
             expect(modal.locator("a.primary-button")).to_have_attribute("href", GUINEA)
         print("Guinea eligibility, monthly grant, attribution and original route passed.")
@@ -207,7 +208,7 @@ def stale_links(browser, origin, app):
         page.unroute("**/api/jobs/172036?*")
         modal.get_by_role("button", name="Try again").click()
         # A guest outside the closed signup regions sees the account step before the employer link.
-        expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
+        expect(modal.get_by_role("button", name="Create a free account", exact=True)).to_be_visible()
         page.unroute("**/api/listing-version")
         with app.app_context():
             db.session.get(Job, 172036).origin.active = False
@@ -270,14 +271,14 @@ def direct(browser, origin, app):
         accept(page, link)
         modal = page.get_by_role("dialog")
         expect(modal.locator("h2")).to_have_text(active["title"])
-        expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
+        expect(modal.get_by_role("button", name="Create a free account", exact=True)).to_be_visible()
         # A first-time applicant is offered signup first; existing accounts can still log in.
         expect(modal.get_by_role("button", name="Already have an account? Log in")).to_be_visible()
         expect(modal.locator("a.primary-button")).to_have_count(0)
         modal.get_by_role("button", name="Copy job link").click()
         expect(modal.get_by_role("textbox")).to_have_value(link)
         page.reload()
-        expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
+        expect(modal.get_by_role("button", name="Create a free account", exact=True)).to_be_visible()
         unavailable(page, origin + "/?country=CA&job=" + private["id"])
         expect(page.locator("body")).not_to_contain_text(private["title"])
         assert api.post("/api/placements/" + order["id"] + "/close", headers=headers).status_code == 200
@@ -328,7 +329,7 @@ def refund(browser, origin, app):
                     accept(page, saved)
                     modal = page.get_by_role("dialog")
                     expect(modal.locator("h2")).to_have_text(order["title"])
-                    expect(modal.get_by_role("button", name="Create a free account to apply")).to_be_visible()
+                    expect(modal.get_by_role("button", name="Create a free account", exact=True)).to_be_visible()
                 else:
                     unavailable(page, saved)
             expect(page).to_have_url(saved)

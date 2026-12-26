@@ -1,6 +1,7 @@
 """Check a selection of DGAFP territorial notices against the live recruitment portal."""
 import json
 import re
+import unicodedata
 from datetime import datetime, time as day_time
 from html import unescape
 from urllib.parse import quote, urljoin
@@ -21,7 +22,50 @@ TERRITORIES = {
     "988": ("New Caledonia", "Pacific/Noumea"),
 }
 COUNTRY_DEPARTMENTS = {country: code for code, (country, _) in TERRITORIES.items()}
+# Some notices give a postal code or the territory's name instead of "(986)".
+# Saint-Barthélemy and Saint-Martin share Guadeloupe's 971 postal range. 980xx is Monaco.
+POSTAL_CODES = {"97133": "977", "97150": "978"}
+POSTAL_PREFIXES = ("971", "972", "973", "974", "975", "976", "986", "987", "988")
+# Names no mainland commune carries. Several mainland communes are called
+# Saint-Martin or Saint-Barthélemy, so those two must match the whole text.
+TERRITORY_NAMES = {
+    "guadeloupe": "971", "martinique": "972", "guyane": "973", "guyane francaise": "973", "la reunion": "974",
+    "ile de la reunion": "974", "saint pierre et miquelon": "975", "mayotte": "976", "wallis et futuna": "986",
+    "polynesie francaise": "987", "nouvelle caledonie": "988",
+}
+WHOLE_NAMES = {"saint barthelemy": "977", "saint barth": "977", "collectivite de saint barthelemy": "977",
+               "saint martin": "978", "collectivite de saint martin": "978"}
 MAX_ATTEMPTS = 8
+
+
+def plain(text):
+    text = unicodedata.normalize("NFKD", text.casefold())
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
+
+
+def territory_code(text):
+    """Territory code from a location without a "(NNN)" department code, or None."""
+    text = str(text or "")
+    if re.search(r"\(\s*([0-9]{2,3}|2[AB])\s*\)", text, re.I):
+        return None  # a coded department decides on its own; never override it
+    codes = set()
+    for postal in re.findall(r"(?<!\d)(\d{5})(?!\d)", text):
+        if postal in POSTAL_CODES:
+            codes.add(POSTAL_CODES[postal])
+        elif postal[:3] in POSTAL_PREFIXES:
+            codes.add(postal[:3])
+        else:
+            # A mainland or Monaco postal code: never move the job to a territory.
+            return None
+    name = plain(re.sub(r"(?<!\d)\d{5}(?!\d)", " ", text))
+    if not codes and name in WHOLE_NAMES:
+        codes.add(WHOLE_NAMES[name])
+    padded = f" {name} "
+    codes.update(code for label, code in TERRITORY_NAMES.items() if f" {label} " in padded)
+    if "977" in codes or "978" in codes:
+        codes.discard("971")  # their postal codes and addresses may also say Guadeloupe
+    return codes.pop() if len(codes) == 1 else None
 MAX_LINKS = 3
 
 
@@ -64,7 +108,10 @@ def check_notice(session, job, code, now):
         return None
     place = posting.get("jobLocation")
     address = place.get("address") if isinstance(place, dict) else None
-    if not isinstance(address, dict) or not any(f"({code})" in str(address.get(k, "")) for k in ("addressLocality", "postalCode")):
+    if not isinstance(address, dict):
+        return None
+    parts = [str(address.get(k) or "") for k in ("addressLocality", "postalCode")]
+    if not any(f"({code})" in part for part in parts) and territory_code(" ".join(parts)) != code:
         return None
     title = posting.get("title")
     if not isinstance(title, str) or not title.strip() or not has_application_link(page):

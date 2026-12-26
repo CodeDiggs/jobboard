@@ -79,7 +79,7 @@ class FAQTests(unittest.TestCase):
         self.assertEqual(set(DATA["ui"]), set(LANGUAGES))
         self.assertEqual(DATA["fallbacks"], {})
         self.assertEqual(len(DATA["sections"]), 7)
-        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 58)
+        self.assertEqual(sum(len(s["items"]) for s in DATA["sections"]), 59)
         for ui in DATA["ui"].values():
             self.assertEqual(set(ui), set(DATA["ui"]["en"]))
             self.assertTrue(all(text.strip() for key, text in ui.items() if key != "fallback"))
@@ -116,6 +116,16 @@ class FAQTests(unittest.TestCase):
                         self.assertIn(str(escape(item["a"][content])), html)
         self.assertEqual(self.client.get("/faq?lang=unknown").status_code, 400)
 
+    def test_search_answer_quotes_the_search_labels(self):
+        # Ships with job title search (#390): the answer names its search box and place lists as the page shows them.
+        answer = next(item for section in DATA["sections"] for item in section["items"] if item["id"] == "search")
+        for language in LANGUAGES:
+            catalog = messages(language)
+            for key in ("Search jobs by title or employer", "Narrow by country", "Narrow by region"):
+                with self.subTest(language=language, label=key):
+                    self.assertIn(key if language == "en" else catalog[key], answer["a"][language])
+        self.assertNotIn("keyword yet", answer["a"]["en"])
+
     def test_navigation_and_shared_language_controls(self):
         labels = json.loads((CATALOGS / "faq_labels.json").read_text(encoding="utf-8"))
         self.assertEqual(set(labels), set(LANGUAGES))
@@ -151,10 +161,10 @@ class FAQTests(unittest.TestCase):
                 if lang in terms:
                     self.assertTrue(TERMS[lang]["title"].casefold().startswith(terms[lang].casefold()))
                 expected = {
-                    "/boards/visas": (VISA_UI[lang]["directory"], 12),
+                    "/boards/visas": (VISA_UI[lang]["directory"], 15),
                     "/boards/visas/updates": (VISA_UI[lang]["updates"], 2),
-                    "/?view=account": (label("My account"), 6),
-                    "/?view=employer": (label("For employers"), 3),
+                    "/?view=account": (label("My account"), 10),
+                    "/?view=employer": (label("For employers"), 7),
                     "/terms": (terms.get(lang, label("Usage terms")), 2),
                     "/privacy": (label("Privacy notice"), 1),
                 }
@@ -173,9 +183,9 @@ class FAQTests(unittest.TestCase):
                 self.assertEqual(doc.select_one('link[rel="canonical"]')["href"], "https://ijoboard.com/faq")
                 self.assertEqual([css["href"] for css in doc.select('link[rel="stylesheet"]')],
                                  ["/theme/palette.css", "/theme/publisher.css", "/theme/faq.css"])
-                expected = Counter({"/": 6, "/boards/visas": 12, "/boards/visas/updates": 2,
-                                    "/?view=account": 6, "/?view=employer": 3, "/terms": 2, "/privacy": 1,
-                                    "mailto:support@ijoboard.com": 6})
+                expected = Counter({"/": 9, "/boards/visas": 15, "/boards/visas/updates": 2,
+                                    "/?view=account": 10, "/?view=employer": 7, "/terms": 2, "/privacy": 1,
+                                    "mailto:support@ijoboard.com": 9})
                 for section in DATA["sections"]:
                     category = doc.find(id=section["id"])
                     topic = doc.select_one(f'.faq-topics a#topic-{section["id"]}')
@@ -192,6 +202,20 @@ class FAQTests(unittest.TestCase):
                     self.assertEqual(back.get_text(strip=True).lstrip("↑"), DATA["ui"][language]["contents"])
                     expected.update([topic["href"], back["href"]])
                 self.assertEqual(Counter(a["href"] for a in doc.select("a")), expected)
+
+    def test_access_answers_quote_the_login_prompt(self):
+        # Ships with signed-out previews (#395): browsing stays open, reading the full job needs a free account.
+        items = {item["id"]: item for section in DATA["sections"] for item in section["items"]}
+        quoted = {"account": ("Create a free account", "Already have an account? Log in", "See this job on the publisher’s site"),
+                  "opening": ("See this job on the publisher’s site",)}
+        for language in LANGUAGES:
+            catalog = messages(language)
+            for answer, keys in quoted.items():
+                for key in keys:
+                    with self.subTest(language=language, answer=answer, label=key):
+                        self.assertIn(key if language == "en" else catalog[key], items[answer]["a"][language])
+        self.assertNotIn("browse every job", items["opening"]["a"]["en"])
+        self.assertIn("without registering", items["account"]["a"]["en"])  # Cards stay open to everyone.
 
     def test_language_preview_keeps_saved_choice_and_agreement(self):
         for saved in LANGUAGES:

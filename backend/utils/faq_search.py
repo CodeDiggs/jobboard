@@ -59,15 +59,19 @@ def tokens(query, language, marks=False):
     return [word for word in _WORD.findall(query) if len(word) >= 2 and word not in stop]
 
 
-def _found(token, text, words):
+def _found(token, text, words, compounds=False):
     """2 for a whole word (or the start of a long word), 1 for a near miss (typo), 0 for none.
 
     Whole words keep short terms from matching inside others ("sah" in "masalah", "echt" in "Recht").
+    A plural "s" or "es" still counts, so "fee" finds "fees". German joins nouns, so there a word of
+    five or more letters also matches the end of a longer one ("visum" in "Arbeitsvisum").
     Japanese and Chinese have no spaces, so their character pairs match anywhere.
     """
     if _CJK.search(token):
         return 2 if token in text else 0
-    if any(word == token or (len(token) >= 4 and word.startswith(token)) for word in words):
+    if any(word == token or (len(token) >= 3 and word in (token + "s", token + "es"))
+           or (len(token) >= 4 and word.startswith(token))
+           or (compounds and len(token) >= 5 and word.endswith(token)) for word in words):
         return 2
     return int(len(token) >= 4 and any(_close(token, word) for word in words if abs(len(word) - len(token)) <= 2))
 
@@ -90,7 +94,7 @@ def search(sections, query, language):
         fields = [(question, 3), (extra, 3), (answer, 1)]
         score = matched = 0
         for token in wanted:
-            best = max(weight * _found(token, text, _WORD.findall(text)) for text, weight in fields)
+            best = max(weight * _found(token, text, _WORD.findall(text), language == "de") for text, weight in fields)
             score += best
             matched += best > 0
         # Most of what was typed must appear somewhere.
