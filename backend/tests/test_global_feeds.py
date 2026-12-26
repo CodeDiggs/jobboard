@@ -182,7 +182,7 @@ class OpenFeedTests(unittest.TestCase):
                      typMzdy={"id": "TypMzdy/" + unit}) for i, (mode, unit) in enumerate(cases, 1)]
         rows[0].update(zamestnaneckaKarta=True, modraKarta=True, vyhodyVolnehoMista=[{"vyhoda": {"id": "VyhodyVolnehoMista/ubyt"}}])
         rows[1].update(zamestnaneckaKarta="false", modraKarta=False, vyhodyVolnehoMista=[{"vyhoda": {"id": "VyhodyVolnehoMista/jine"}}])
-        with patch("utils.public_datasets.fetch_response") as net:
+        with patch("utils.public_datasets.fetch_response") as net, patch("utils.public_datasets.czech_district_regions", return_value={}):
             net.return_value.__enter__.return_value.raw = io.BytesIO(json.dumps({"polozky": rows}).encode())
             jobs = list(fetch_czechia())
         self.assertEqual([j["id"] for j in jobs], ["1", "2", "3"])

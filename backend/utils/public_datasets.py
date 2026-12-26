@@ -1,13 +1,17 @@
 """Vacancy inventories published through the providers' open-data portals."""
 import csv
 import io
+import json
+import logging
 import re
 from datetime import datetime, timezone
+from pathlib import Path
 from tempfile import TemporaryFile
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 import ijson
+from flask import current_app, has_app_context
 
 from utils.french_territorial_notices import TERRITORIES, territory_code, verify_territorial_links
 from utils.feed_common import date_iso, end_of_day, fetch_response, pay_range, public_url
@@ -16,6 +20,17 @@ from utils.taiwan_pay import regular_monthly_minimum
 NYC_URL = "https://data.cityofnewyork.us/resource/kpav-sd4t.json"
 LV_URL = "https://data.gov.lv/dati/api/3/action/datastore_search"
 CZ_URL = "https://data.mpsv.cz/od/soubory/volna-mista/volna-mista.json"
+CZ_DISTRICTS_URL = "https://data.mpsv.cz/od/soubory/ciselniky/okresy.json"
+# MPSV's kraje codelist (stable IDs, with NUTS 3 codes CZ010 to CZ080).
+CZ_REGIONS = {
+    "Kraj/19": "Hlavní město Praha", "Kraj/27": "Středočeský kraj", "Kraj/35": "Jihočeský kraj",
+    "Kraj/43": "Plzeňský kraj", "Kraj/51": "Karlovarský kraj", "Kraj/60": "Ústecký kraj",
+    "Kraj/78": "Liberecký kraj", "Kraj/86": "Královéhradecký kraj", "Kraj/94": "Pardubický kraj",
+    "Kraj/108": "Kraj Vysočina", "Kraj/116": "Jihomoravský kraj", "Kraj/124": "Olomoucký kraj",
+    "Kraj/132": "Moravskoslezský kraj", "Kraj/141": "Zlínský kraj",
+}
+# Only these modes may show where the job is. "anosp" publishes without employer details.
+CZ_PLACE_MODES = {"ZverejnovatVpm/ano", "ZverejnovatVpm/anoeu"}
 TW_URL = "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030144-nkP"
 FR_CATALOG = "https://www.data.gouv.fr/api/1/datasets/les-offres-diffusees-sur-choisir-le-service-public/"
 FR_START = "Date de début de publication par défaut"
@@ -55,6 +70,25 @@ def fetch_nyc():
         raise ValueError("Incomplete Jobs NYC inventory")
 
 
+LV_STATE_CITIES = {"Daugavpils", "Jelgava", "Jēkabpils", "Jūrmala", "Liepāja", "Ogre", "Rēzekne", "Rīga",
+                   "Valmiera", "Ventspils"}
+
+
+def latvian_municipality(place):
+    """The municipality or state city at the end of NVA's "Vieta" address, never the street."""
+    parts = [p.strip() for p in str(place or "").split(",") if p.strip()]
+    while parts and re.fullmatch(r"(LV-?)?\d{4}", parts[-1], re.I):
+        parts.pop()  # a trailing postal code
+    if len(parts) < 2:
+        # A lone part may be just a street or building; accept it only as a known name form.
+        if not parts or not (re.search(r"(?:nov\.|novads)$", parts[0], re.I) or parts[0] in LV_STATE_CITIES):
+            return ""
+    name = re.sub(r"\s+", " ", parts[-1])
+    if re.search(r"\d", name):
+        return ""
+    return re.sub(r"\bnov\.$", "novads", name)
+
+
 def fetch_latvia():
     offset = 0
     expected = None
@@ -81,7 +115,8 @@ def fetch_latvia():
             close = date_iso(row["Pieteiksanas_termins"])
             if close and close < day:
                 continue
-            yield {"id": ref, "title": row["Vakances_nosaukums"], "country": "Latvia", "region": "",
+            yield {"id": ref, "title": row["Vakances_nosaukums"], "country": "Latvia",
+                   "region": latvian_municipality(row.get("Vieta")),
                    "salary_text": pay_range(row.get("Alga_no"), row.get("Alga_lidz"), "EUR"),
                    "description": f"Search the NVA vacancies portal for reference {ref}.",
                    "expires_at": end_of_day(close, "Europe/Riga") if close else None}
@@ -90,8 +125,61 @@ def fetch_latvia():
         raise ValueError("Incomplete NVA inventory")
 
 
+def czech_district_items(data):
+    items = data.get("polozky") if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        return None
+    found = [item for item in items
+             if isinstance(item, dict) and isinstance(item.get("id"), str) and item.get("kraj") in CZ_REGIONS]
+    return found or None
+
+
+def czech_district_cache():
+    return Path(current_app.instance_path) / "mpsv-okresy.json" if has_app_context() else None
+
+
+def czech_district_regions():
+    """Map MPSV district IDs to their region.
+
+    The last good codelist is kept in the instance folder and used when MPSV can't be reached, so one bad
+    day never blanks every Czech region. With no good copy at all the refresh fails and the previous
+    listings stay as they are."""
+    path = czech_district_cache()
+    items = None
+    try:
+        with fetch_response(CZ_DISTRICTS_URL) as response:
+            items = czech_district_items(response.json())
+    except Exception as error:
+        logging.getLogger(__name__).warning("MPSV district codelist unavailable: %s", error)
+    if items and path:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            staged = path.with_suffix(".tmp")
+            staged.write_text(json.dumps({"polozky": items}, ensure_ascii=False), encoding="utf-8")
+            staged.replace(path)
+        except OSError as error:
+            logging.getLogger(__name__).warning("Could not keep the MPSV district codelist: %s", error)
+    if not items and path and path.is_file():
+        try:
+            items = czech_district_items(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            items = None
+    if not items:
+        raise ValueError("MPSV district codelist unavailable and no earlier copy; keeping the previous Czech listings")
+    return {item["id"]: CZ_REGIONS[item["kraj"]] for item in items}
+
+
+def czech_regions(row, districts):
+    if row["zverejnovat"]["id"] not in CZ_PLACE_MODES:
+        return []
+    place = row.get("mistoVykonuPrace")
+    found = [districts.get((d or {}).get("id")) for d in (place or {}).get("okresy") or [] if isinstance(d, dict)]
+    return list(dict.fromkeys(r for r in found if r))
+
+
 def fetch_czechia():
     day = today("Europe/Prague")
+    districts = czech_district_regions()
     with fetch_response(CZ_URL, stream=True) as response:
         response.raw.decode_content = True
         has_records = False
@@ -101,8 +189,8 @@ def fetch_czechia():
                 raise ValueError("Invalid Czech Labour Office record")
             has_records = True
             # All three affirmative modes are publishable. The anonymous mode
-            # forbids disclosing the employer and workplace. We omit those
-            # fields from every Czech record, including old/irregular exports.
+            # forbids disclosing the employer and workplace. We never show the
+            # employer or address; only "ano"/"anoeu" records get a region.
             if row["zverejnovat"]["id"] not in {"ZverejnovatVpm/ano", "ZverejnovatVpm/anoeu", "ZverejnovatVpm/anosp"}:
                 continue
             close = date_iso(row["expirace"])
@@ -121,7 +209,9 @@ def fetch_czechia():
             if any((benefit.get("vyhoda") or {}).get("id") == "VyhodyVolnehoMista/ubyt"
                    for benefit in row.get("vyhodyVolnehoMista") or []):
                 facts.append("housing-offered")
-            yield {"support_facts": facts, "id": str(row["portalId"]), "title": title, "country": "Czechia", "region": "",
+            regions = czech_regions(row, districts)
+            yield {"support_facts": facts, "id": str(row["portalId"]), "title": title, "country": "Czechia",
+                   "region": regions[0] if regions else "", "locations": [("Czechia", r) for r in regions[1:]],
                    "description": f"Search the Czech Labour Office for vacancy {ref}.",
                    "salary_text": salary,
                    "expires_at": end_of_day(close, "Europe/Prague") if close else None}
