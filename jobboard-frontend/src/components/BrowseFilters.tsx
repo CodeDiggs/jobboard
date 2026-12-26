@@ -1,9 +1,10 @@
 import { useLocale, type Message } from "../i18n/locale";
-import { continents, hemispheres, visaOptions, housingOptions, type BrowseFilters as Filters } from "../data/browseFilters";
+import { continents, hemispheres, visaChoices, visaOptions, housingOptions, type BrowseFilters as Filters } from "../data/browseFilters";
 
-type Props = { filters: Filters; geography?: boolean; change: (filters: Filters) => void; clear: () => void };
+// country: on a country page, the code whose own permits are offered (others issue none of its jobs).
+type Props = { filters: Filters; geography?: boolean; country?: string; change: (filters: Filters) => void; clear: () => void };
 
-export default function BrowseFilters({ filters, geography, change, clear }: Props) {
+export default function BrowseFilters({ filters, geography, country, change, clear }: Props) {
   const { t, language } = useLocale();
   const collator = new Intl.Collator(language);
   function localized(options: Record<string, Message>) {
@@ -22,7 +23,7 @@ export default function BrowseFilters({ filters, geography, change, clear }: Pro
     <div className="filter-selects">
       {geography && select("continent", "Continent", continentNames)}
       {geography && select("hemisphere", "Hemisphere", localized(hemispheres))}
-      {select("visa", "Visa or work permit", localized(visaOptions))}
+      {select("visa", "Visa or work permit", visaChoices(country, filters.visa).map(key => [key, t(visaOptions[key])]))}
       {select("housing", "Housing", localized(housingOptions))}
     </div>
     {(benefits || (geography && (filters.continent || filters.hemisphere))) && <div className="filter-actions">

@@ -241,7 +241,7 @@ export default function App() {
           <JobSearch key={country.code + "/" + filters.q} value={filters.q} onSearch={q => { searched.current = Boolean(q); changeFilters({ ...filters, q }); }} />
           {searchPlaces.data && <SearchPlaces places={searchPlaces.data} kind="region" onChoose={code => navigate(country.code, code)}
             name={place => groups.data?.flatMap(group => group.regions).find(r => r.code === place.code)?.name ?? place.name ?? place.code} />}
-          <BrowseFilters filters={filters} change={changeFilters} clear={clearFilters} />
+          <BrowseFilters filters={filters} country={country.code} change={changeFilters} clear={clearFilters} />
           {!region && country.boards.length > 0 &&
             <details className="board-directory" key={country.code} open={!country.has_domestic_source || country.count === 0}>
               <summary>{t("Search local job boards")}</summary>
